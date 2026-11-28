@@ -293,6 +293,7 @@ window.PART4 = [
     ['p','Every system looks good when it works. Trust is built on the screen that says <em>I do not have that</em>. Many AI products design that screen last, or never.'],
     ['key','A system that says “I cannot answer this” and shows a way to a person earns more trust than one that always gives something. People judge a system partly by its refusals, like a shopkeeper who says “not in stock” and tells you who has it. A feature that never refuses teaches users that its sureness means nothing.'],
     ['q','I148'],
+    ["c", "Adding this to an existing product?", "In an existing product, the safest wrong-answer design is often the old behaviour. Keep it as the fallback, and show the AI answer only where it has proved itself in a canary; <a href=\"#/ch/c3\">C3</a> covers this."],
     ['h','What happens when the AI is off'],
     ['p','Last, decide what the feature does when the AI is switched off. In Chapter 18 you saw that a rollback (going back to the old version) and a kill switch are different things.'],
     ['p','A kill switch can only be used if something works underneath it. That could be search without written answers, a form without the AI filling it in, or a queue without the AI sorting it. It is like the plain stairs under a lift: if the lift stops, people can still climb. If turning the AI off leaves a blank screen, the switch only swaps one failure for another.'],

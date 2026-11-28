@@ -1539,6 +1539,7 @@ p.identity{margin:.4rem 0 1rem;font-size:.95rem;color:var(--muted)}
 .gweek.gopt{border-style:dashed;opacity:.97}
 .gweek.gopt .gwn{color:var(--verified)}
 .hubtrackc{margin:2rem 0 0}
+.packbar{display:flex;gap:.8rem;align-items:center;flex-wrap:wrap;margin:0 0 1.2rem}
 
 </style>
 <script>
@@ -4500,6 +4501,7 @@ window.PART1 = [
        then:'Here is a rule to keep. In a RAG system, bad quality is usually an evidence problem, not a model problem. Put your effort into getting the right evidence to the model.'}
     ],
     ['q','I117'],
+    ["c", "Adding this to an existing product?", "Most RAG work adds answers to a help centre or portal that already exists. Run it first beside the old search, with nobody seeing its answers, and keep the old search as the fallback until your scoreboard beats it; <a href=\"#/ch/c3\">C3</a> shows how."],
     ['h','Summary'],
     ['p','You have built a whole RAG system, from cutting chunks to a grounded answer (one backed by evidence). You have seen each part fail. And you have a rule: when answers are bad, check the evidence before you blame the model.'],
     ['p','Part II adds what this version cannot do yet: answers in a fixed form, helpers that press buttons for you, longer inputs and stronger search. Next, you test your system four ways and find these gaps yourself.'],
@@ -4687,6 +4689,7 @@ window.PART2 = [
         ['A red box saying something <em>is not defined</em>','This cell (one box of code) needs something from a cell above it. That cell has not run yet. It is like doing step 3 of a recipe before step 2. Run the cells above it in order, from the top. If you ran them before the page reloaded, press <strong>Restore</strong> in the notebook bar. This is the most common notebook problem. It happens to everyone, and it does not mean your code is wrong.','An authentication error, or the number 401 (your key was not accepted)','Your key (your secret password for the model) did not reach the code. Run the cell that loads the key again. Then check the name you saved it under. It must match <a href="#/setup">Setup</a> exactly, like a password. Capital letters count.','A message that a module (a piece of ready-made code) was not found','The code imports (brings in) a library this page does not have. A library is ready-made code someone else wrote, like a borrowed recipe book. <code>openai</code> is built in. numpy and the other common libraries load by themselves the first time a cell imports them. A library that needs PyTorch cannot run inside a web page. The chapter tells you when that happens.','It runs, but your numbers are different from the ones printed above','That is normal, not a mistake. Models change over time, and your text is not the same as ours. It is like two cooks making the same dish: the taste is close, never exactly the same. Look at which way your numbers move, and roughly by how much. You do not need the exact number. If your numbers move the same way, the experiment worked.']
       ]
     ]],
+    ["c", "Adding this to an existing product?", "Old systems expect exact fields and break on anything else. Put a check between the model and the old system, so an invalid reply goes to the fallback instead of into the database; <a href=\"#/ch/c3\">C3</a> covers the narrow door."],
     ['h','Summary'],
     ['p','Let’s put it together. A polite request for JSON works most of the time, but “most of the time” breaks when many people use it. A schema removes format errors completely. Earlier fixes, like the system prompt, only made problems rarer. When no schema is available, a validation loop (check, then ask again) is your back-up. It costs extra tokens (small pieces of a word, like Lego bricks of text).'],
     ['p','But a well-formed reply can still hold wrong values. How you design the boxes decides how often that happens. That is Chapter 8.5. There you will design boxes that do not push the model to guess.']
@@ -4897,6 +4900,7 @@ window.PART2 = [
       ['p','Set <code>max_steps=50</code> and ask something the tools cannot answer: <em>“What is the policy limit for interstellar travel in Martian credits?”</em>'],
       ['x','The model keeps calling tools, often the same one with slightly different arguments, until the limit stops it. Check your token count. Then set <code>max_steps=5</code> again. Add a rule: two identical calls in a row end the run.']
     ]],
+    ["c", "Adding this to an existing product?", "In a live system, let a new tool read before it writes, and give it one narrow door with an off switch. Run it beside the old way with nobody seeing its results, then let a few users try it, before it can change real records; <a href=\"#/ch/c3\">C3</a> walks through it."],
     ['h','What you have learned'],
     ['p','An agent is a model, a set of functions, a loop and a rule for when to stop. The model only asks for tools. Your code runs them. You also saw four ways a loop goes wrong: a vague description, growing cost, a failing tool and no step limit.'],
     ['p','Carry one question with you. Does this tool only read, or does it act? If it acts, decide where a person must say yes. Next you look at what happens when the notes you send get very long, and how to choose what goes in.']
@@ -5379,6 +5383,7 @@ window.PART2 = [
     ['p','One more idea is worth knowing. You do not have to search just once. You can let the model run several searches by itself. It reads the results, then makes its question sharper. It uses the loop from Chapter 9. A loop means doing a step again and again.'],
     ['p','This can find better proof. But it also makes the cost much bigger, as Chapter 9 showed.'],
     ['q','I105'],
+    ["c", "Adding this to an existing product?", "Changing retrieval in a live product changes every answer at once. Treat each change as a release: run it beside the live version with nobody seeing its answers, then show it to a few users first, against the same answer key; <a href=\"#/ch/c3\">C3</a> shows the steps."],
     ['h','What you have learned'],
     ['p','You improved the same finder four times, and you measured each change. Hybrid search means you need not pick between keywords and meaning. Reranking improves recall and precision together, and costs waiting time. Contextual retrieval saves the orphaned chunks. Filtering stops the mistakes that no sorting can fix.'],
     ['p','All of these help the model find better proof. Next, in Chapter 13, you look at a different danger. What if a document you fetched starts giving orders to the model?']
@@ -6015,6 +6020,7 @@ window.PART3 = [
     ['p','So voice problems are about talking. You must know when the person has finished speaking. You must handle people cutting in. You must decide what to say while the system works. The reasoning models from Chapter 11 (models that think on rough paper) are usually too slow for voice, however good they are.'],
     ['do','Dictate three sentences',[['p','Open any free speech-to-text tool (it writes down what you say), such as the dictation on your phone. Say three starter sentences from the project page aloud in Hinglish. Include the one with the Aadhaar-style number. Paste the written-down words into your notebook. Use only the made-up sentences, never a real number.'],['p','Run each written-down text through the pattern checker from Chapter 5. Press <strong>Restore</strong> if you reloaded. Write down what broke: digits written as words, a number split into groups, a name spelled a new way.'],['x','Speech can turn a twelve-digit number into something a pattern rule cannot see. Add two rows to your answer key. The input is the written-down speech, and the right answer is what you write by hand. You find voice problems by testing, not by reading.']]],
     ['c','Look these up','India has public bodies for Indian-language speech and text. BHASHINI, the government’s language platform, is one, and the reading list names it. Before you rely on it, look up what it offers today and on what terms. Chapter 28 turns this idea into a spoken-numbers test.'],
+    ["c", "Adding this to an existing product?", "Existing document systems already have scanners, queues and people who fix bad scans. Fit the extractor into that flow with a fallback to the manual step, rather than replacing it on day one; <a href=\"#/ch/c3\">C3</a> shows how."],
     ['h','Check your documents before you build'],
     ['p','All this leads to one habit. Before you design anything, look at what your documents really look like, the way you check a house before you buy it.'],
     ['c','Tip','Before any document-AI project, get three numbers. What share of the documents is clean typed text? What share is photos of paper? And what share of the <em>answers people need</em> sits inside tables and figures? The third is usually the biggest, and people rarely ask it. It decides the design of the whole system. One afternoon with fifty documents is enough to estimate it.'],
@@ -6416,6 +6422,7 @@ window.PART3 = [
     ['p','The difference is speed. A rollback needs a new release. A kill switch is a flag (an on/off setting) that sends all traffic to the non-AI path at once. This works only if the non-AI path still exists, and someone tested it recently.'],
     ['c','You already know this','The kill switch is the paper process in a continuity plan, the one you can go back to the same day. Model retirement is the vendor ending support, and you plan for it the same way.'],
     ['q','I108'],
+    ["c", "Adding this to an existing product?", "A PRD for an existing product must also say how the AI part joins the old system and how it is switched off. Add the rollout steps, the fallback and the model-migration plan to the spec; <a href=\"#/ch/c3\">C3</a> has the checklist."],
     ['h','Summary'],
     ['p','You are nearly done with this part of the course. The last job is to look back at everything you built and say honestly what you know and what you do not.'],
     ['do','Write your findings page',[
@@ -6729,6 +6736,7 @@ window.PART4 = [
     ['p','Every system looks good when it works. Trust is built on the screen that says <em>I do not have that</em>. Many AI products design that screen last, or never.'],
     ['key','A system that says “I cannot answer this” and shows a way to a person earns more trust than one that always gives something. People judge a system partly by its refusals, like a shopkeeper who says “not in stock” and tells you who has it. A feature that never refuses teaches users that its sureness means nothing.'],
     ['q','I148'],
+    ["c", "Adding this to an existing product?", "In an existing product, the safest wrong-answer design is often the old behaviour. Keep it as the fallback, and show the AI answer only where it has proved itself in a canary; <a href=\"#/ch/c3\">C3</a> covers this."],
     ['h','What happens when the AI is off'],
     ['p','Last, decide what the feature does when the AI is switched off. In Chapter 18 you saw that a rollback (going back to the old version) and a kill switch are different things.'],
     ['p','A kill switch can only be used if something works underneath it. That could be search without written answers, a form without the AI filling it in, or a queue without the AI sorting it. It is like the plain stairs under a lift: if the lift stops, people can still climb. If turning the AI off leaves a blank screen, the switch only swaps one failure for another.'],
@@ -12857,8 +12865,20 @@ window.APPENDIX = {
     'AI PRD and acceptance criteria',
     'Cloud architecture and deployment',
     'Vendor strategy and total cost of ownership',
-    'Portfolio evidence'
+    'Portfolio evidence',
+    /* Track C (Phase 4, 4.10): appended, so saved ticks (keyed by row) keep their place */
+    'AI lifecycle and probabilistic scoping',
+    'Brownfield integration and triage',
+    'AI procurement and HITL operations',
+    'Day-2 operations and incident response'
   ],
+  /* the chapter that teaches each Track C competency */
+  competencyCh: {
+    'AI lifecycle and probabilistic scoping': 'c1',
+    'Brownfield integration and triage': 'c3',
+    'AI procurement and HITL operations': 'c5',
+    'Day-2 operations and incident response': 'c6'
+  },
   review: [
     'What is the simplest architecture that can meet the acceptance criteria?',
     'What does the model already know, and what must you retrieve or give it?',
@@ -17333,8 +17353,8 @@ Object.assign(window.HING = window.HING || {}, {
     'Parishisht C',
   'The workbench':
     'Kaam ki mez',
-  'Nine reusable templates — experiment records, failure findings, decision records, the AI PRD — as forms you fill and export.':
-    'Nau baar-baar kaam aane wale template — experiment record, failure finding, decision record, AI PRD — aise form jinhen aap bharte hain aur baahar nikaal sakte hain.',
+  '{n} reusable templates — experiment records, failure findings, decision records, the AI PRD, and the Track C delivery forms — as forms you fill and export.':
+    '{n} baar-baar kaam aane wale template — experiment record, failure finding, decision record, AI PRD, aur Track C ke delivery forms — aise form jinhen aap bharte hain aur baahar nikaal sakte hain.',
   'The question bank':
     'Sawaalon ka bank',
   'Fifteen for a live review, thirty-one to study against. You do not need all of them every time — but any one that cannot be answered is a finding, and several of these have stopped systems that demonstrated beautifully.':
@@ -17361,8 +17381,8 @@ Object.assign(window.HING = window.HING || {}, {
     'Yeh copy mita dein? Jo aapne ismein likha hai woh aur kahin nahi rakha hai.',
   'Delete':
     'Mitaiye',
-  'Nine shapes that the work of this course keeps taking. Take a fresh copy whenever you run an experiment, find a failure, or make a decision you would not want to re-argue in six months. Every copy is saved on this device and exports as markdown, so the evidence pack at the end is something you assemble rather than something you write.':
-    'Nau aakaar jo is course ka kaam baar-baar leta hai. Jab bhi aap koi experiment chalayein, koi galti pakdein, ya koi aisa faisla lein jis par chhah mahine baad dobara bahas nahi karna chahte — ek nayi copy le lijiye. Har copy isi device par sahej li jaati hai aur markdown mein baahar aa jaati hai, isliye aakhir mein saboot ka pack likha nahi jaata, jodha jaata hai.',
+  '{n} shapes that the work of this course keeps taking. Take a fresh copy whenever you run an experiment, find a failure, or make a decision you would not want to re-argue in six months. Every copy is saved on this device and exports as markdown, so the evidence pack at the end is something you assemble rather than something you write.':
+    '{n} aakaar jo is course ka kaam baar-baar leta hai. Jab bhi aap koi experiment chalayein, koi galti pakdein, ya koi aisa faisla lein jis par chhah mahine baad dobara bahas nahi karna chahte — ek nayi copy le lijiye. Har copy isi device par sahej li jaati hai aur markdown mein baahar aa jaati hai, isliye aakhir mein saboot ka pack likha nahi jaata, jodha jaata hai.',
   'copies started':
     'copy shuru ki',
   'copy started':
@@ -17371,8 +17391,8 @@ Object.assign(window.HING = window.HING || {}, {
     'copy jinmein kuch likha hai',
   'templates used':
     'template istemaal kiye',
-  '← All nine templates':
-    '← Saare nau template',
+  '← All {n} templates':
+    '← Saare {n} template',
   'What it asks for:':
     'Yeh kya poochhta hai:',
   'Copy':
@@ -29488,6 +29508,34 @@ Object.assign(window.HING = window.HING || {}, {
     "Banaiye",
   "You are done when you have:":
     "Aapka kaam tab poora hai jab aapke paas ho:",
+  "AI lifecycle and probabilistic scoping":
+    "AI lifecycle aur probabilistic scoping",
+  "Brownfield integration and triage":
+    "Brownfield integration aur triage",
+  "AI procurement and HITL operations":
+    "AI khareed aur HITL operations",
+  "Day-2 operations and incident response":
+    "Day-2 operations aur incident response",
+  "Adding this to an existing product?":
+    "Kya ise pehle se maujood product mein jod rahe hain?",
+  "Most RAG work adds answers to a help centre or portal that already exists. Run it first beside the old search, with nobody seeing its answers, and keep the old search as the fallback until your scoreboard beats it; <a href=\"#/ch/c3\">C3</a> shows how.":
+    "Zyadatar RAG kaam pehle se maujood help centre ya portal mein jawaab jodta hai. Pehle ise purane search ke saath chalaiye, jab uske jawaab koi na dekhe, aur jab tak aapka scoreboard use na hara de, purane search ko fallback rakhiye; <a href=\"#/ch/c3\">C3</a> dikhata hai kaise.",
+  "Old systems expect exact fields and break on anything else. Put a check between the model and the old system, so an invalid reply goes to the fallback instead of into the database; <a href=\"#/ch/c3\">C3</a> covers the narrow door.":
+    "Purane systems pakke fields maangte hain aur kuch bhi aur milne par toot jaate hain. Model aur purane system ke beech ek jaanch rakhiye, taaki galat jawaab database ke bajaye fallback mein jaaye; <a href=\"#/ch/c3\">C3</a> patle darwaze ko samjhata hai.",
+  "In a live system, let a new tool read before it writes, and give it one narrow door with an off switch. Run it beside the old way with nobody seeing its results, then let a few users try it, before it can change real records; <a href=\"#/ch/c3\">C3</a> walks through it.":
+    "Live system mein naye tool ko likhne se pehle padhne dijiye, aur use off switch ke saath ek patla darwaza dijiye. Asli records badalne se pehle ise purane tareeke ke saath chalaiye jab iske nateeje koi na dekhe, phir kuch users ko aazmane dijiye; <a href=\"#/ch/c3\">C3</a> ise kadam dar kadam batata hai.",
+  "Changing retrieval in a live product changes every answer at once. Treat each change as a release: run it beside the live version with nobody seeing its answers, then show it to a few users first, against the same answer key; <a href=\"#/ch/c3\">C3</a> shows the steps.":
+    "Live product mein retrieval badalna har jawaab ko ek saath badalta hai. Har badlaav ko release maaniye: ise live version ke saath chalaiye jab iske jawaab koi na dekhe, phir pehle kuch users ko dikhaiye, usi answer key ke against; <a href=\"#/ch/c3\">C3</a> kadam dikhata hai.",
+  "Existing document systems already have scanners, queues and people who fix bad scans. Fit the extractor into that flow with a fallback to the manual step, rather than replacing it on day one; <a href=\"#/ch/c3\">C3</a> shows how.":
+    "Maujood document systems mein pehle se scanners, queues aur kharab scans theek karne wale log hote hain. Extractor ko us flow mein manual kadam ke fallback ke saath fit kijiye, pehle din use badalne ke bajaye; <a href=\"#/ch/c3\">C3</a> dikhata hai kaise.",
+  "A PRD for an existing product must also say how the AI part joins the old system and how it is switched off. Add the rollout steps, the fallback and the model-migration plan to the spec; <a href=\"#/ch/c3\">C3</a> has the checklist.":
+    "Maujood product ke PRD mein yeh bhi likhna hota hai ki AI hissa purane system se kaise judta hai aur kaise band hota hai. Spec mein rollout ke kadam, fallback aur model-migration plan jodiye; <a href=\"#/ch/c3\">C3</a> mein checklist hai.",
+  "In an existing product, the safest wrong-answer design is often the old behaviour. Keep it as the fallback, and show the AI answer only where it has proved itself in a canary; <a href=\"#/ch/c3\">C3</a> covers this.":
+    "Maujood product mein galat jawaab ka sabse surakshit design aksar purana vyavhaar hota hai. Use fallback rakhiye, aur AI jawaab sirf wahan dikhaiye jahan woh canary mein khud ko saabit kar chuka ho; <a href=\"#/ch/c3\">C3</a> ise cover karta hai.",
+  "Export Portfolio Pack":
+    "Portfolio Pack export kijiye",
+  "One ZIP: every filled template, the Decision Log, the Failure Log, the Track C delivery plan, and your sheets as CSV.":
+    "Ek ZIP: har bhara hua template, Decision Log, Failure Log, Track C delivery plan, aur aapki sheets CSV mein.",
 });
 
 /* Hinglish for Your learning system: role, evidence and a capstone problem (chapter:a1), in simple words.
@@ -55419,7 +55467,7 @@ function pageAppendix(){
     h('div',{class:'eyebrow'},[h('span',{text:T('Appendix C')})]),
     h('h3',{text:T('The workbench')}),
     h('p',{class:'dim',style:'font-size:.85rem',
-      html:T('Nine reusable templates — experiment records, failure findings, decision records, the AI PRD — as forms you fill and export.')}),
+      html:T('{n} reusable templates — experiment records, failure findings, decision records, the AI PRD, and the Track C delivery forms — as forms you fill and export.').replace('{n}',(A.templates||[]).length)}),
     h('span',{class:'mono dim',style:'font-size:.75rem',
       text:tplCount+' '+T(tplCount===1?'copy started':'copies started')})]));
   w.appendChild(doors);
@@ -55439,7 +55487,9 @@ function pageAppendix(){
     .concat(cols.map(c=>h('th',{class:'cmpcol'},[
       h('span',{class:'cmplong',text:T(c[0])}),
       h('span',{class:'cmpshort',text:T(c[1])})]))))));
-  t.appendChild(h('tbody',{},rows.map((r,i)=>h('tr',{},[h('td',{text:T(r)})]
+  const cmpCh=A.competencyCh||{};
+  t.appendChild(h('tbody',{},rows.map((r,i)=>h('tr',{},[h('td',{},cmpCh[r]&&byId[cmpCh[r]]?[
+      h('span',{text:T(r)+' '}),h('a',{class:'chip cmpch',href:'#/ch/'+cmpCh[r],text:byId[cmpCh[r]].num})]:[h('span',{text:T(r)})])]
     .concat(cols.map((c,j)=>{
       const key=i+':'+j;
       const box=h('input',{type:'checkbox',
@@ -56088,6 +56138,62 @@ function tplFilled(id){
   const c=S.tpl[id]; if(!c)return 0;
   return Object.values(c.v||{}).filter(v=>v&&String(v).trim()).length;
 }
+/* ---------- Portfolio Pack (audit plan, 4.12) ----------
+   One click, one file: every filled template, the Decision Log and the
+   Failure Log, the Track C delivery plan, and every sheet as CSV (the cost
+   model, the eval scoreboard, the risk register, the sprint plan and the
+   rest). A ZIP made here in the page, stored without compression, so no
+   library is needed and nothing leaves the browser. */
+const CRC32T=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0;}return t;})();
+function crc32(b){let c=0xFFFFFFFF;for(let i=0;i<b.length;i++)c=CRC32T[(c^b[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0;}
+function zipBlob(files){
+  const enc=new TextEncoder(), parts=[], central=[];
+  const u16=n=>[n&255,(n>>>8)&255], u32=n=>[n&255,(n>>>8)&255,(n>>>16)&255,(n>>>24)&255];
+  let off=0, csize=0;
+  for(const f of files){
+    const name=enc.encode(f.name), data=enc.encode(f.text), crc=crc32(data);
+    /* version 20, UTF-8 names (bit 11), stored, date 1 Jan 1980 */
+    const common=[...u16(0x0800),...u16(0),...u16(0),...u16(0x21),...u32(crc),...u32(data.length),...u32(data.length),...u16(name.length),...u16(0)];
+    const local=new Uint8Array([...u32(0x04034b50),...u16(20),...common]);
+    parts.push(local,name,data);
+    const cen=new Uint8Array([...u32(0x02014b50),...u16(20),...u16(20),...common,...u16(0),...u16(0),...u16(0),...u32(0),...u32(off)]);
+    central.push(cen,name); csize+=cen.length+name.length;
+    off+=local.length+name.length+data.length;
+  }
+  const end=new Uint8Array([...u32(0x06054b50),...u16(0),...u16(0),...u16(files.length),...u16(files.length),...u32(csize),...u32(off),...u16(0)]);
+  return new Blob([...parts,...central,end],{type:'application/zip'});
+}
+function portfolioFiles(){
+  S.tpl=S.tpl||{};
+  const day=new Date().toISOString().slice(0,10), files=[];
+  const filled=Object.keys(S.tpl).filter(id=>tplFilled(id)>0).sort();
+  const log=(key,title)=>{
+    const ids=filled.filter(id=>id.startsWith(key+':'));
+    return '# '+title+'\n\n'+(ids.length?ids.map(id=>tplMarkdown(id).replace(/^# /,'## ')).join('\n---\n\n'):'_No entries yet._\n');
+  };
+  filled.forEach(id=>{ const [k,n]=id.split(':'); files.push({name:'templates/'+k+'-'+n+'.md',text:tplMarkdown(id)}); });
+  files.push({name:'decision-log.md',text:log('adr','Decision Log')});
+  files.push({name:'failure-log.md',text:log('fail','Failure Log')});
+  files.push({name:'track-c/delivery-plan.md',text:log('delivery','Track C delivery plan')});
+  const sheets=(window.SHEETS&&window.SHEETS.files)?window.SHEETS.files():[];
+  sheets.forEach(f=>files.push({name:'sheets/'+f.name,text:f.csv}));
+  const readme='# AI From Zero: portfolio pack\n\n_Exported '+day+'_\n\n'+
+    '- '+filled.length+' filled template copies, in `templates/`\n'+
+    '- The Decision Log and the Failure Log\n'+
+    '- The Track C delivery plan, in `track-c/`\n'+
+    '- '+sheets.length+' sheets as CSV, in `sheets/`\n\n'+
+    'Check every file for keys and real personal data before you publish any of it.\n';
+  files.unshift({name:'README.md',text:readme});
+  return files;
+}
+function exportPortfolioPack(){
+  const a=h('a',{href:URL.createObjectURL(zipBlob(portfolioFiles())),download:'ai-from-zero-portfolio-pack.zip'});
+  document.body.appendChild(a); a.click(); a.remove();
+}
+const packButton=()=>h('div',{class:'packbar'},[
+  h('button',{class:'primary sm packbtn',type:'button',onclick:exportPortfolioPack},T('Export Portfolio Pack')),
+  h('span',{class:'dim small',text:T('One ZIP: every filled template, the Decision Log, the Failure Log, the Track C delivery plan, and your sheets as CSV.')})]);
+
 function tplMarkdown(id){
   const t=tplById(id.slice(0,id.indexOf(':'))), c=S.tpl[id];
   if(!t||!c)return '';
@@ -56140,12 +56246,13 @@ function pageTemplates(which){
   w.appendChild(h('header',{class:'phead'},[
     h('div',{class:'eyebrow'},[h('span',{text:T('Appendix C')})]),
     h('h1',{text:T('The workbench')}),
-    h('p',{html:T('Nine shapes that the work of this course keeps taking. Take a fresh copy whenever you run an experiment, find a failure, or make a decision you would not want to re-argue in six months. Every copy is saved on this device and exports as markdown, so the evidence pack at the end is something you assemble rather than something you write.')})]));
+    h('p',{html:T('{n} shapes that the work of this course keeps taking. Take a fresh copy whenever you run an experiment, find a failure, or make a decision you would not want to re-argue in six months. Every copy is saved on this device and exports as markdown, so the evidence pack at the end is something you assemble rather than something you write.').replace('{n}',all.length)})]));
   w.appendChild(h('div',{class:'stats'},[
     tile(T('copies started'),String(copies)),
     tile(T('copies with something in them'),String(filled),filled?'ok':''),
     tile(T('templates used'),new Set(Object.keys(S.tpl).map(k=>k.split(':')[0])).size+' / '+all.length)]));
 
+  w.appendChild(packButton());
   const jump=h('div',{class:'chiprow',style:'margin:1rem 0 1.6rem'});
   all.forEach(t=>jump.appendChild(h('a',{class:'chip',href:'#/templates/'+t.key,
     text:T(t.name)+(tplCopies(t.key).length?' · '+tplCopies(t.key).length:'')})));
@@ -56154,7 +56261,7 @@ function pageTemplates(which){
   const list=all.filter(t=>!which||t.key===which);
   if(which&&!list.length) return pageTemplates(null);
   if(which) w.appendChild(h('div',{style:'margin-bottom:1rem'},
-    h('a',{class:'chip',href:'#/templates',text:T('← All nine templates')})));
+    h('a',{class:'chip',href:'#/templates',text:T('← All {n} templates').replace('{n}',all.length)})));
 
   list.forEach(t=>{
     const sec=h('section',{class:'part tplsec',id:'t-'+t.key});
@@ -56316,6 +56423,7 @@ function pageEvidence(){
   w.appendChild(h('div',{class:'chiprow',style:'margin:0 0 1.2rem'},[
     h('a',{class:'chip',href:'#/decisions',text:T('→ Decision Log')}),
     h('a',{class:'chip',href:'#/failures',text:T('→ Failure Log')})]));
+  w.appendChild(packButton());
 
   const artDone=()=>arts.filter(a=>(S.arts[a[0]]||{}).s===2).length;
   const artWip=()=>arts.filter(a=>(S.arts[a[0]]||{}).s===1).length;

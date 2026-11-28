@@ -1552,6 +1552,7 @@ window.PART1 = [
        then:'Here is a rule to keep. In a RAG system, bad quality is usually an evidence problem, not a model problem. Put your effort into getting the right evidence to the model.'}
     ],
     ['q','I117'],
+    ["c", "Adding this to an existing product?", "Most RAG work adds answers to a help centre or portal that already exists. Run it first beside the old search, with nobody seeing its answers, and keep the old search as the fallback until your scoreboard beats it; <a href=\"#/ch/c3\">C3</a> shows how."],
     ['h','Summary'],
     ['p','You have built a whole RAG system, from cutting chunks to a grounded answer (one backed by evidence). You have seen each part fail. And you have a rule: when answers are bad, check the evidence before you blame the model.'],
     ['p','Part II adds what this version cannot do yet: answers in a fixed form, helpers that press buttons for you, longer inputs and stronger search. Next, you test your system four ways and find these gaps yourself.'],

@@ -515,8 +515,20 @@ window.APPENDIX = {
     'AI PRD and acceptance criteria',
     'Cloud architecture and deployment',
     'Vendor strategy and total cost of ownership',
-    'Portfolio evidence'
+    'Portfolio evidence',
+    /* Track C (Phase 4, 4.10): appended, so saved ticks (keyed by row) keep their place */
+    'AI lifecycle and probabilistic scoping',
+    'Brownfield integration and triage',
+    'AI procurement and HITL operations',
+    'Day-2 operations and incident response'
   ],
+  /* the chapter that teaches each Track C competency */
+  competencyCh: {
+    'AI lifecycle and probabilistic scoping': 'c1',
+    'Brownfield integration and triage': 'c3',
+    'AI procurement and HITL operations': 'c5',
+    'Day-2 operations and incident response': 'c6'
+  },
   review: [
     'What is the simplest architecture that can meet the acceptance criteria?',
     'What does the model already know, and what must you retrieve or give it?',

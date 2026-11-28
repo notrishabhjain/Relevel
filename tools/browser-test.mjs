@@ -982,8 +982,8 @@ const appx = await v4.page.evaluate(() => ({
   sources: document.querySelectorAll('.marks .mark').length,
   doors: [...document.querySelectorAll('.card.door')].map(a => a.getAttribute('href'))
 }));
-ok(appx.rows === 19 && appx.boxes === 76,
-   'the competency worksheet is nineteen rows by four columns',
+ok(appx.rows === 23 && appx.boxes === 92,
+   'the competency worksheet is twenty-three rows (four of them Track C) by four columns',
    'rows=' + appx.rows + ' boxes=' + appx.boxes);
 ok(appx.shortlist === 15, 'the fifteen design-review questions are there', String(appx.shortlist));
 ok(appx.bank === 31, 'and the full question bank behind them', String(appx.bank));
@@ -1879,6 +1879,38 @@ console.log('\n— Track C: AI project and delivery, C1 to C8 —');
   await boot(d.page, '#/ch/c3');
   ok(/Surakshit kadamon mein rollout/.test(await mainText(d.page)), 'and Track C reads in Hinglish');
   await d.page.evaluate(() => { window.STORE.S.lang = null; window.STORE.flush(); });
+  await d.ctx.close();
+}
+
+/* Phase 4 batch 2b (Nov 2026): competencies, brownfield callouts, the Portfolio Pack. */
+console.log('\n— Track C competencies, brownfield callouts, and the Portfolio Pack —');
+{
+  const d = await newDevice(false);
+  await boot(d.page, '#/appendix');
+  const cmp = await d.page.locator('a.cmpch').allTextContents();
+  ok(cmp.join(',') === 'C1,C3,C5,C6', 'the competency worksheet links its four Track C rows to their chapters', cmp.join(','));
+  await boot(d.page, '#/ch/ch9');
+  ok(/Adding this to an existing product\?/.test(await mainText(d.page)) && await d.page.locator('a[href="#/ch/c3"]').count() >= 1,
+    'a core chapter says how to add it to an existing product, and points to C3');
+  /* something to pack: a decision, a delivery plan and a sheet */
+  await d.page.evaluate(() => { const S = window.STORE.S; S.tpl = S.tpl || {};
+    S.tpl['adr:1'] = { v: { 0: 'We chose rules first for Aadhaar numbers' }, at: Date.now(), done: 0 };
+    S.tpl['delivery:1'] = { v: { 0: 'State grievance portal, 95% on the golden dataset' }, at: Date.now(), done: 0 };
+    S.sheets = S.sheets || {}; S.sheets['s-cost'] = { name: 'Cost model', rows: [['tokens in', '800'], ['cost', '=B1*2']], at: Date.now() };
+    window.STORE.flush(); });
+  await boot(d.page, '#/templates');
+  const [dl] = await Promise.all([d.page.waitForEvent('download'), d.page.locator('button.packbtn').click()]);
+  const zipPath = await dl.path();
+  const { execFileSync } = await import('node:child_process');
+  const list = execFileSync('unzip', ['-Z1', zipPath]).toString().trim().split('\n');
+  ok(dl.suggestedFilename() === 'ai-from-zero-portfolio-pack.zip', 'the Workbench exports one Portfolio Pack', dl.suggestedFilename());
+  ok(['README.md', 'templates/adr-1.md', 'templates/delivery-1.md', 'decision-log.md', 'failure-log.md', 'track-c/delivery-plan.md', 'sheets/cost-model.csv'].every(f => list.includes(f)),
+    'it holds the filled templates, both logs, the Track C plan and the sheets as CSV', list.join(' | '));
+  const csv = execFileSync('unzip', ['-p', zipPath, 'sheets/cost-model.csv']).toString();
+  const plan = execFileSync('unzip', ['-p', zipPath, 'track-c/delivery-plan.md']).toString();
+  ok(/tokens in,800/.test(csv) && /cost,1600/.test(csv) && /State grievance portal/.test(plan), 'and the files open, with the sheet worked out', csv.replace(/\n/g, ' / '));
+  await boot(d.page, '#/evidence');
+  ok(await d.page.locator('button.packbtn').count() === 1, 'the Artifact Vault offers the same export');
   await d.ctx.close();
 }
 

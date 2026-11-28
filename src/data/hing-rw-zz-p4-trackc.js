@@ -1754,4 +1754,32 @@ Object.assign(window.HING = window.HING || {}, {
     "Banaiye",
   "You are done when you have:":
     "Aapka kaam tab poora hai jab aapke paas ho:",
+  "AI lifecycle and probabilistic scoping":
+    "AI lifecycle aur probabilistic scoping",
+  "Brownfield integration and triage":
+    "Brownfield integration aur triage",
+  "AI procurement and HITL operations":
+    "AI khareed aur HITL operations",
+  "Day-2 operations and incident response":
+    "Day-2 operations aur incident response",
+  "Adding this to an existing product?":
+    "Kya ise pehle se maujood product mein jod rahe hain?",
+  "Most RAG work adds answers to a help centre or portal that already exists. Run it first beside the old search, with nobody seeing its answers, and keep the old search as the fallback until your scoreboard beats it; <a href=\"#/ch/c3\">C3</a> shows how.":
+    "Zyadatar RAG kaam pehle se maujood help centre ya portal mein jawaab jodta hai. Pehle ise purane search ke saath chalaiye, jab uske jawaab koi na dekhe, aur jab tak aapka scoreboard use na hara de, purane search ko fallback rakhiye; <a href=\"#/ch/c3\">C3</a> dikhata hai kaise.",
+  "Old systems expect exact fields and break on anything else. Put a check between the model and the old system, so an invalid reply goes to the fallback instead of into the database; <a href=\"#/ch/c3\">C3</a> covers the narrow door.":
+    "Purane systems pakke fields maangte hain aur kuch bhi aur milne par toot jaate hain. Model aur purane system ke beech ek jaanch rakhiye, taaki galat jawaab database ke bajaye fallback mein jaaye; <a href=\"#/ch/c3\">C3</a> patle darwaze ko samjhata hai.",
+  "In a live system, let a new tool read before it writes, and give it one narrow door with an off switch. Run it beside the old way with nobody seeing its results, then let a few users try it, before it can change real records; <a href=\"#/ch/c3\">C3</a> walks through it.":
+    "Live system mein naye tool ko likhne se pehle padhne dijiye, aur use off switch ke saath ek patla darwaza dijiye. Asli records badalne se pehle ise purane tareeke ke saath chalaiye jab iske nateeje koi na dekhe, phir kuch users ko aazmane dijiye; <a href=\"#/ch/c3\">C3</a> ise kadam dar kadam batata hai.",
+  "Changing retrieval in a live product changes every answer at once. Treat each change as a release: run it beside the live version with nobody seeing its answers, then show it to a few users first, against the same answer key; <a href=\"#/ch/c3\">C3</a> shows the steps.":
+    "Live product mein retrieval badalna har jawaab ko ek saath badalta hai. Har badlaav ko release maaniye: ise live version ke saath chalaiye jab iske jawaab koi na dekhe, phir pehle kuch users ko dikhaiye, usi answer key ke against; <a href=\"#/ch/c3\">C3</a> kadam dikhata hai.",
+  "Existing document systems already have scanners, queues and people who fix bad scans. Fit the extractor into that flow with a fallback to the manual step, rather than replacing it on day one; <a href=\"#/ch/c3\">C3</a> shows how.":
+    "Maujood document systems mein pehle se scanners, queues aur kharab scans theek karne wale log hote hain. Extractor ko us flow mein manual kadam ke fallback ke saath fit kijiye, pehle din use badalne ke bajaye; <a href=\"#/ch/c3\">C3</a> dikhata hai kaise.",
+  "A PRD for an existing product must also say how the AI part joins the old system and how it is switched off. Add the rollout steps, the fallback and the model-migration plan to the spec; <a href=\"#/ch/c3\">C3</a> has the checklist.":
+    "Maujood product ke PRD mein yeh bhi likhna hota hai ki AI hissa purane system se kaise judta hai aur kaise band hota hai. Spec mein rollout ke kadam, fallback aur model-migration plan jodiye; <a href=\"#/ch/c3\">C3</a> mein checklist hai.",
+  "In an existing product, the safest wrong-answer design is often the old behaviour. Keep it as the fallback, and show the AI answer only where it has proved itself in a canary; <a href=\"#/ch/c3\">C3</a> covers this.":
+    "Maujood product mein galat jawaab ka sabse surakshit design aksar purana vyavhaar hota hai. Use fallback rakhiye, aur AI jawaab sirf wahan dikhaiye jahan woh canary mein khud ko saabit kar chuka ho; <a href=\"#/ch/c3\">C3</a> ise cover karta hai.",
+  "Export Portfolio Pack":
+    "Portfolio Pack export kijiye",
+  "One ZIP: every filled template, the Decision Log, the Failure Log, the Track C delivery plan, and your sheets as CSV.":
+    "Ek ZIP: har bhara hua template, Decision Log, Failure Log, Track C delivery plan, aur aapki sheets CSV mein.",
 });

@@ -2186,7 +2186,7 @@ function pageAppendix(){
     h('div',{class:'eyebrow'},[h('span',{text:T('Appendix C')})]),
     h('h3',{text:T('The workbench')}),
     h('p',{class:'dim',style:'font-size:.85rem',
-      html:T('Nine reusable templates — experiment records, failure findings, decision records, the AI PRD — as forms you fill and export.')}),
+      html:T('{n} reusable templates — experiment records, failure findings, decision records, the AI PRD, and the Track C delivery forms — as forms you fill and export.').replace('{n}',(A.templates||[]).length)}),
     h('span',{class:'mono dim',style:'font-size:.75rem',
       text:tplCount+' '+T(tplCount===1?'copy started':'copies started')})]));
   w.appendChild(doors);
@@ -2206,7 +2206,9 @@ function pageAppendix(){
     .concat(cols.map(c=>h('th',{class:'cmpcol'},[
       h('span',{class:'cmplong',text:T(c[0])}),
       h('span',{class:'cmpshort',text:T(c[1])})]))))));
-  t.appendChild(h('tbody',{},rows.map((r,i)=>h('tr',{},[h('td',{text:T(r)})]
+  const cmpCh=A.competencyCh||{};
+  t.appendChild(h('tbody',{},rows.map((r,i)=>h('tr',{},[h('td',{},cmpCh[r]&&byId[cmpCh[r]]?[
+      h('span',{text:T(r)+' '}),h('a',{class:'chip cmpch',href:'#/ch/'+cmpCh[r],text:byId[cmpCh[r]].num})]:[h('span',{text:T(r)})])]
     .concat(cols.map((c,j)=>{
       const key=i+':'+j;
       const box=h('input',{type:'checkbox',
@@ -2855,6 +2857,62 @@ function tplFilled(id){
   const c=S.tpl[id]; if(!c)return 0;
   return Object.values(c.v||{}).filter(v=>v&&String(v).trim()).length;
 }
+/* ---------- Portfolio Pack (audit plan, 4.12) ----------
+   One click, one file: every filled template, the Decision Log and the
+   Failure Log, the Track C delivery plan, and every sheet as CSV (the cost
+   model, the eval scoreboard, the risk register, the sprint plan and the
+   rest). A ZIP made here in the page, stored without compression, so no
+   library is needed and nothing leaves the browser. */
+const CRC32T=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0;}return t;})();
+function crc32(b){let c=0xFFFFFFFF;for(let i=0;i<b.length;i++)c=CRC32T[(c^b[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0;}
+function zipBlob(files){
+  const enc=new TextEncoder(), parts=[], central=[];
+  const u16=n=>[n&255,(n>>>8)&255], u32=n=>[n&255,(n>>>8)&255,(n>>>16)&255,(n>>>24)&255];
+  let off=0, csize=0;
+  for(const f of files){
+    const name=enc.encode(f.name), data=enc.encode(f.text), crc=crc32(data);
+    /* version 20, UTF-8 names (bit 11), stored, date 1 Jan 1980 */
+    const common=[...u16(0x0800),...u16(0),...u16(0),...u16(0x21),...u32(crc),...u32(data.length),...u32(data.length),...u16(name.length),...u16(0)];
+    const local=new Uint8Array([...u32(0x04034b50),...u16(20),...common]);
+    parts.push(local,name,data);
+    const cen=new Uint8Array([...u32(0x02014b50),...u16(20),...u16(20),...common,...u16(0),...u16(0),...u16(0),...u32(0),...u32(off)]);
+    central.push(cen,name); csize+=cen.length+name.length;
+    off+=local.length+name.length+data.length;
+  }
+  const end=new Uint8Array([...u32(0x06054b50),...u16(0),...u16(0),...u16(files.length),...u16(files.length),...u32(csize),...u32(off),...u16(0)]);
+  return new Blob([...parts,...central,end],{type:'application/zip'});
+}
+function portfolioFiles(){
+  S.tpl=S.tpl||{};
+  const day=new Date().toISOString().slice(0,10), files=[];
+  const filled=Object.keys(S.tpl).filter(id=>tplFilled(id)>0).sort();
+  const log=(key,title)=>{
+    const ids=filled.filter(id=>id.startsWith(key+':'));
+    return '# '+title+'\n\n'+(ids.length?ids.map(id=>tplMarkdown(id).replace(/^# /,'## ')).join('\n---\n\n'):'_No entries yet._\n');
+  };
+  filled.forEach(id=>{ const [k,n]=id.split(':'); files.push({name:'templates/'+k+'-'+n+'.md',text:tplMarkdown(id)}); });
+  files.push({name:'decision-log.md',text:log('adr','Decision Log')});
+  files.push({name:'failure-log.md',text:log('fail','Failure Log')});
+  files.push({name:'track-c/delivery-plan.md',text:log('delivery','Track C delivery plan')});
+  const sheets=(window.SHEETS&&window.SHEETS.files)?window.SHEETS.files():[];
+  sheets.forEach(f=>files.push({name:'sheets/'+f.name,text:f.csv}));
+  const readme='# AI From Zero: portfolio pack\n\n_Exported '+day+'_\n\n'+
+    '- '+filled.length+' filled template copies, in `templates/`\n'+
+    '- The Decision Log and the Failure Log\n'+
+    '- The Track C delivery plan, in `track-c/`\n'+
+    '- '+sheets.length+' sheets as CSV, in `sheets/`\n\n'+
+    'Check every file for keys and real personal data before you publish any of it.\n';
+  files.unshift({name:'README.md',text:readme});
+  return files;
+}
+function exportPortfolioPack(){
+  const a=h('a',{href:URL.createObjectURL(zipBlob(portfolioFiles())),download:'ai-from-zero-portfolio-pack.zip'});
+  document.body.appendChild(a); a.click(); a.remove();
+}
+const packButton=()=>h('div',{class:'packbar'},[
+  h('button',{class:'primary sm packbtn',type:'button',onclick:exportPortfolioPack},T('Export Portfolio Pack')),
+  h('span',{class:'dim small',text:T('One ZIP: every filled template, the Decision Log, the Failure Log, the Track C delivery plan, and your sheets as CSV.')})]);
+
 function tplMarkdown(id){
   const t=tplById(id.slice(0,id.indexOf(':'))), c=S.tpl[id];
   if(!t||!c)return '';
@@ -2907,12 +2965,13 @@ function pageTemplates(which){
   w.appendChild(h('header',{class:'phead'},[
     h('div',{class:'eyebrow'},[h('span',{text:T('Appendix C')})]),
     h('h1',{text:T('The workbench')}),
-    h('p',{html:T('Nine shapes that the work of this course keeps taking. Take a fresh copy whenever you run an experiment, find a failure, or make a decision you would not want to re-argue in six months. Every copy is saved on this device and exports as markdown, so the evidence pack at the end is something you assemble rather than something you write.')})]));
+    h('p',{html:T('{n} shapes that the work of this course keeps taking. Take a fresh copy whenever you run an experiment, find a failure, or make a decision you would not want to re-argue in six months. Every copy is saved on this device and exports as markdown, so the evidence pack at the end is something you assemble rather than something you write.').replace('{n}',all.length)})]));
   w.appendChild(h('div',{class:'stats'},[
     tile(T('copies started'),String(copies)),
     tile(T('copies with something in them'),String(filled),filled?'ok':''),
     tile(T('templates used'),new Set(Object.keys(S.tpl).map(k=>k.split(':')[0])).size+' / '+all.length)]));
 
+  w.appendChild(packButton());
   const jump=h('div',{class:'chiprow',style:'margin:1rem 0 1.6rem'});
   all.forEach(t=>jump.appendChild(h('a',{class:'chip',href:'#/templates/'+t.key,
     text:T(t.name)+(tplCopies(t.key).length?' · '+tplCopies(t.key).length:'')})));
@@ -2921,7 +2980,7 @@ function pageTemplates(which){
   const list=all.filter(t=>!which||t.key===which);
   if(which&&!list.length) return pageTemplates(null);
   if(which) w.appendChild(h('div',{style:'margin-bottom:1rem'},
-    h('a',{class:'chip',href:'#/templates',text:T('← All nine templates')})));
+    h('a',{class:'chip',href:'#/templates',text:T('← All {n} templates').replace('{n}',all.length)})));
 
   list.forEach(t=>{
     const sec=h('section',{class:'part tplsec',id:'t-'+t.key});
@@ -3083,6 +3142,7 @@ function pageEvidence(){
   w.appendChild(h('div',{class:'chiprow',style:'margin:0 0 1.2rem'},[
     h('a',{class:'chip',href:'#/decisions',text:T('→ Decision Log')}),
     h('a',{class:'chip',href:'#/failures',text:T('→ Failure Log')})]));
+  w.appendChild(packButton());
 
   const artDone=()=>arts.filter(a=>(S.arts[a[0]]||{}).s===2).length;
   const artWip=()=>arts.filter(a=>(S.arts[a[0]]||{}).s===1).length;

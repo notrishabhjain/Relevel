@@ -1519,3 +1519,4 @@ p.identity{margin:.4rem 0 1rem;font-size:.95rem;color:var(--muted)}
 .gweek.gopt{border-style:dashed;opacity:.97}
 .gweek.gopt .gwn{color:var(--verified)}
 .hubtrackc{margin:2rem 0 0}
+.packbar{display:flex;gap:.8rem;align-items:center;flex-wrap:wrap;margin:0 0 1.2rem}
