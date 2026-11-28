@@ -1922,6 +1922,22 @@ function pageStart(){
     return det;
   };
 
+  /* Track C (audit plan, 4.13): optional weeks shown right after the core week
+     they build on, on the full route only (the Experienced route has Track C
+     inside its own 16 weeks). They are outside the core count and the next step. */
+  const TCW=R.name==='experienced'?[]:(R.TRACKC_WEEKS||[]);
+  const tcBlock=(tw,i)=>{
+    const done=tw.steps.filter(x=>R.stepDone(x,S)).length;
+    const det=h('details',{class:'part gweek gopt'+(done===tw.steps.length?' done':''),id:'trackc-'+(i+1)});
+    det.appendChild(h('summary',{},[
+      h('span',{class:'gwn',text:T('Optional · Track C')}),
+      h('span',{class:'gwt',text:T(tw.title)}),
+      h('span',{class:'gwd',text:T('after week')+' '+tw.after+' · '+fmtMins(tw.mins)+' · '+done+'/'+tw.steps.length})]));
+    if(tw.why) det.appendChild(h('p',{class:'gwhy'},[h('b',{text:T('Why here')+': '}),h('span',{text:T(tw.why)})]));
+    det.appendChild(h('ol',{class:'gdays'},tw.steps.map(stepRow)));
+    return det;
+  };
+
   /* months, with the curriculum's goal and the monthly review */
   R.MONTHS.forEach(m=>{
     const g=R.name==='experienced'?null:(X.gates||[]).find(x=>x.month===m.n)||null, pg=g?(PL.gates[g.id]||{}):{};
@@ -1930,7 +1946,10 @@ function pageStart(){
     const mdates=R.datesOf(m.from,m.to,st,true);
     sec.appendChild(h('p',{class:'hubmg'},[h('span',{class:'dim',text:mdates+'. '}),h('span',{text:T(m.goal)+' '}),
       h('a',{href:'/plan/#m'+m.n,text:T('Why this month')+' →'})]));
-    R.WEEKS.filter(wk=>wk.n>=m.from&&wk.n<=m.to).forEach(wk=>sec.appendChild(weekBlock(wk)));
+    R.WEEKS.filter(wk=>wk.n>=m.from&&wk.n<=m.to).forEach(wk=>{
+      sec.appendChild(weekBlock(wk));
+      TCW.forEach((tw,i)=>{ if(tw.after===wk.n) sec.appendChild(tcBlock(tw,i)); });
+    });
     if(g){
       const cb=h('input',{type:'checkbox'}); cb.checked=!!pg.passed;
       cb.addEventListener('change',()=>planTouch('gates',g.id,{passed:cb.checked}));
@@ -1943,6 +1962,17 @@ function pageStart(){
     }
     w.appendChild(sec);
   });
+  /* Track C as one block: the same optional weeks, listed together, for anyone
+     who would rather take Track C after the core route. */
+  if(TCW.length){
+    const total=TCW.reduce((a,tw)=>a+tw.mins,0);
+    w.appendChild(h('section',{class:'hubtrackc',id:'trackc'},[
+      h('h2',{class:'hubmh',text:T('Track C as one block')}),
+      h('p',{class:'hubmg',text:WK(T('Optional. {weeks} core weeks, or about {c} weeks with Track C. Take each Track C week after the core week it builds on, or all of them after the core.')).replace('{c}',(R.COUNTS.routes.full||{}).withTrackCWeeks||'')+' '+fmtMins(total)}),
+      h('ol',{class:'gdays'},TCW.map((tw,i)=>h('li',{class:'gday'},[
+        h('a',{href:'#/start#trackc-'+(i+1),text:T(tw.title)}),
+        h('span',{class:'dim',text:' · '+T('after week')+' '+tw.after+' · '+fmtMins(tw.mins)})])))]));
+  }
   w.appendChild(h('p',{class:'dim gpath'},[h('span',{text:T('The plan has the same weeks, plus the parking lot and the rules.')+' '}),
     h('a',{href:'/plan/',text:T('Open the plan')+' →'})]));
   return w;

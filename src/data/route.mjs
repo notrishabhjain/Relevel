@@ -19,12 +19,12 @@ export const START = '2026-10-19';
 export const COUNTS = {
  "weeks": 28,
  "steps": 166,
- "appChapters": 71,
- "bookChapters": 47,
+ "appChapters": 75,
+ "bookChapters": 50,
  "routes": {
   "full": {
    "coreWeeks": 28,
-   "withTrackCWeeks": null,
+   "withTrackCWeeks": 34,
    "hours": {
     "avg": 3,
     "max": 5
@@ -34,8 +34,8 @@ export const COUNTS = {
    "weeks": 16,
    "includesTrackC": true,
    "hours": {
-    "avg": 4,
-    "max": 7
+    "avg": 4.5,
+    "max": 8
    }
   }
  }
@@ -2557,7 +2557,7 @@ export const EXP_WEEKS = [
   "light": false,
   "why": "You grade a thousand answers the way you graded ten, put a price on quality, handle paper, and decide what may leave your hands.",
   "job": "Consulting and public bodies ask for cost estimates and data rules. You make both.",
-  "mins": 325,
+  "mins": 310,
   "steps": [
    {
     "id": "c:ch14",
@@ -2610,7 +2610,7 @@ export const EXP_WEEKS = [
     "ch": "c1",
     "num": "C1",
     "title": "The AI project lifecycle: phases, gates and who owns what",
-    "mins": 50,
+    "mins": 35,
     "what": "Read the chapter and answer the boxes. Run its hands-on steps. Then do the short version of its project task: a few lines, not the whole build. At the end, press “Mark chapter complete”."
    },
    {
@@ -2632,7 +2632,7 @@ export const EXP_WEEKS = [
   "light": false,
   "why": "With quality, cost and data in hand, you write what the system must do, who answers when it is wrong, and how you will prove it helps.",
   "job": "Governance and build-or-buy are the first questions a ministry or a client asks.",
-  "mins": 325,
+  "mins": 310,
   "steps": [
    {
     "id": "c:ch17",
@@ -2694,7 +2694,7 @@ export const EXP_WEEKS = [
     "ch": "c2",
     "num": "C2",
     "title": "Discovery spikes and kill criteria: planning work that may not work",
-    "mins": 45,
+    "mins": 30,
     "what": "Read the chapter and answer the boxes. Run its hands-on steps. Then do the short version of its project task: a few lines, not the whole build. At the end, press “Mark chapter complete”."
    },
    {
@@ -2716,7 +2716,7 @@ export const EXP_WEEKS = [
   "light": false,
   "why": "Part V goes over the same ideas at the depth a real launch needs. If you already write software, the plumbing chapter is a quick check.",
   "job": "AI-native companies ask which model you chose and why, and what the model sees. You answer from your own cases.",
-  "mins": 280,
+  "mins": 265,
   "steps": [
    {
     "id": "c:ch8f",
@@ -2761,7 +2761,7 @@ export const EXP_WEEKS = [
     "ch": "c4",
     "num": "C4",
     "title": "Is an LLM the right tool? Rules, classical ML or a language model",
-    "mins": 45,
+    "mins": 30,
     "what": "Read the chapter and answer the boxes. Run its hands-on steps. Then do the short version of its project task: a few lines, not the whole build. At the end, press “Mark chapter complete”."
    },
    {
@@ -2783,7 +2783,7 @@ export const EXP_WEEKS = [
   "light": false,
   "why": "You chain tools into workflows and agents with limits, connect them the standard way, and add more kinds of input.",
   "job": "Built agents are the proof the hardest door asks for. You publish the numbers.",
-  "mins": 295,
+  "mins": 335,
   "steps": [
    {
     "id": "c:ch12t",
@@ -2822,6 +2822,15 @@ export const EXP_WEEKS = [
     "what": "Read the chapter and answer the boxes. Run its hands-on steps. Then do the short version of its project task: a few lines, not the whole build. At the end, press “Mark chapter complete”."
    },
    {
+    "id": "c:c7",
+    "kind": "chapter",
+    "ch": "c7",
+    "num": "C7",
+    "title": "Delivering AI in government",
+    "mins": 40,
+    "what": "Read the chapter and answer the boxes. Run its hands-on steps. Then do the short version of its project task: a few lines, not the whole build. At the end, press “Mark chapter complete”."
+   },
+   {
     "id": "t:post-agent",
     "kind": "try",
     "title": "Post: workflow against agent",
@@ -2847,7 +2856,7 @@ export const EXP_WEEKS = [
   "light": false,
   "why": "You turn answer keys into a release gate, decide what to watch, assume the worst about the model, and write the spec the capstone is judged against.",
   "job": "Release gates and a risk register show you can run AI, not only specify it.",
-  "mins": 415,
+  "mins": 400,
   "steps": [
    {
     "id": "c:ch16e",
@@ -2900,7 +2909,7 @@ export const EXP_WEEKS = [
     "ch": "c3",
     "num": "C3",
     "title": "Rollout and Day-2 operations: adding AI to systems that already exist",
-    "mins": 55,
+    "mins": 40,
     "what": "Read the chapter and answer the boxes. Run its hands-on steps. Then do the short version of its project task: a few lines, not the whole build. At the end, press “Mark chapter complete”."
    },
    {
@@ -2922,7 +2931,7 @@ export const EXP_WEEKS = [
   "light": false,
   "why": "Every chapter built one piece of Bharat Privacy Guard. This week you put the pieces together and try to break them.",
   "job": "A shipped product sets you apart from someone who has only read about AI.",
-  "mins": 260,
+  "mins": 295,
   "steps": [
    {
     "id": "t:capstone-plan",
@@ -2938,6 +2947,15 @@ export const EXP_WEEKS = [
     "mins": 240,
     "app": "#/ch/ch21cap",
     "what": "Work through the capstone chapter up to its measuring step. Put together the pieces you built in earlier chapters. Then try to break them. Stop at about four hours, even if you want to keep going. Next week you measure it, ship it and defend it."
+   },
+   {
+    "id": "c:c5",
+    "kind": "chapter",
+    "ch": "c5",
+    "num": "C5",
+    "title": "Buying AI: the RFP, the SOW and the SLA",
+    "mins": 35,
+    "what": "Read the chapter and answer the boxes. Run its hands-on steps. Then do the short version of its project task: a few lines, not the whole build. At the end, press “Mark chapter complete”."
    },
    {
     "id": "t:xreview-14",
@@ -2958,7 +2976,7 @@ export const EXP_WEEKS = [
   "light": false,
   "why": "You measure, ship and defend the capstone. The business chapters come as refreshers, each with what changes when AI is involved.",
   "job": "Clients ask who pays and how you would measure success. You can answer both for your own project.",
-  "mins": 335,
+  "mins": 370,
   "steps": [
    {
     "id": "c:ch21cap",
@@ -3030,6 +3048,15 @@ export const EXP_WEEKS = [
     "what": "Take the refresher quiz at the top of the chapter. If you pass, read the chapter on one page and mark it known. If not, read the parts it names, then try again."
    },
    {
+    "id": "c:c6",
+    "kind": "chapter",
+    "ch": "c6",
+    "num": "C6",
+    "title": "People in the loop, and incident operations",
+    "mins": 35,
+    "what": "Read the chapter and answer the boxes. Run its hands-on steps. Then do the short version of its project task: a few lines, not the whole build. At the end, press “Mark chapter complete”."
+   },
+   {
     "id": "t:xreview-15",
     "kind": "look",
     "title": "Look back",
@@ -3048,7 +3075,7 @@ export const EXP_WEEKS = [
   "light": false,
   "why": "The last week turns the project into proof for the job, and practises saying it aloud against a clock.",
   "job": "A recruiter reads one page. The matrix shows you know the role; the case study shows a number you moved.",
-  "mins": 365,
+  "mins": 485,
   "steps": [
    {
     "id": "c:b7",
@@ -3059,6 +3086,15 @@ export const EXP_WEEKS = [
     "mins": 15,
     "refresher": true,
     "what": "Take the refresher quiz at the top of the chapter. If you pass, read the chapter on one page and mark it known. If not, read the parts it names, then try again."
+   },
+   {
+    "id": "c:c8",
+    "kind": "chapter",
+    "ch": "c8",
+    "num": "C8",
+    "title": "Track C capstone: a delivery plan for a government portal",
+    "mins": 120,
+    "what": "Do the short version of the Track C capstone, about two hours: fill the delivery plan from your C1 to C7 templates and put every gate on one timeline. The full defence can come later."
    },
    {
     "id": "t:role-matrix",
@@ -3099,6 +3135,171 @@ export const EXP_WEEKS = [
     "what": "Write three lines in your notepad: what made sense, what did not, and one question. Take a photo if you keep a log."
    }
   ]
+ }
+];
+/* Track C on the full route: optional weeks, each with the core week it follows. */
+export const TRACKC_WEEKS = [
+ {
+  "n": "C·1",
+  "after": 17,
+  "optional": true,
+  "title": "Track C: who owns what, and work that may not work",
+  "why": "You have written the spec and the system card. Track C starts here: the AI project lifecycle, an AI RACI, and spikes with kill criteria.",
+  "steps": [
+   {
+    "id": "b:48-the-department-wants-it-too.html",
+    "kind": "read",
+    "book": "48-the-department-wants-it-too.html",
+    "n": 48,
+    "title": "The Department Wants It Too",
+    "titleHi": "Vibhaag Ko Bhi Chahiye",
+    "mins": 5,
+    "what": "Read the chapter. The page ticks itself when you reach the end."
+   },
+   {
+    "id": "c:c1",
+    "kind": "chapter",
+    "ch": "c1",
+    "num": "C1",
+    "title": "The AI project lifecycle: phases, gates and who owns what",
+    "mins": 35,
+    "what": "Read the chapter and answer the boxes. Run its hands-on steps. Then do the short version of its project task: a few lines, not the whole build. At the end, press “Mark chapter complete”."
+   },
+   {
+    "id": "c:c2",
+    "kind": "chapter",
+    "ch": "c2",
+    "num": "C2",
+    "title": "Discovery spikes and kill criteria: planning work that may not work",
+    "mins": 30,
+    "what": "Read the chapter and answer the boxes. Run its hands-on steps. Then do the short version of its project task: a few lines, not the whole build. At the end, press “Mark chapter complete”."
+   }
+  ],
+  "mins": 70
+ },
+ {
+  "n": "C·2",
+  "after": 18,
+  "optional": true,
+  "title": "Track C: the right tool, and buying it",
+  "why": "Right after build or buy: whether a language model is the right tool at all, and how to buy AI on evidence.",
+  "steps": [
+   {
+    "id": "c:c4",
+    "kind": "chapter",
+    "ch": "c4",
+    "num": "C4",
+    "title": "Is an LLM the right tool? Rules, classical ML or a language model",
+    "mins": 30,
+    "what": "Read the chapter and answer the boxes. Run its hands-on steps. Then do the short version of its project task: a few lines, not the whole build. At the end, press “Mark chapter complete”."
+   },
+   {
+    "id": "c:c5",
+    "kind": "chapter",
+    "ch": "c5",
+    "num": "C5",
+    "title": "Buying AI: the RFP, the SOW and the SLA",
+    "mins": 35,
+    "what": "Read the chapter and answer the boxes. Run its hands-on steps. Then do the short version of its project task: a few lines, not the whole build. At the end, press “Mark chapter complete”."
+   }
+  ],
+  "mins": 65
+ },
+ {
+  "n": "C·3",
+  "after": 22,
+  "optional": true,
+  "title": "Track C: rolling out into a live system",
+  "why": "Next to release gates and watching after launch: shadow mode, a canary, a fallback, and day-2 work such as model migration.",
+  "steps": [
+   {
+    "id": "c:c3",
+    "kind": "chapter",
+    "ch": "c3",
+    "num": "C3",
+    "title": "Rollout and Day-2 operations: adding AI to systems that already exist",
+    "mins": 40,
+    "what": "Read the chapter and answer the boxes. Run its hands-on steps. Then do the short version of its project task: a few lines, not the whole build. At the end, press “Mark chapter complete”."
+   }
+  ],
+  "mins": 40
+ },
+ {
+  "n": "C·4",
+  "after": 23,
+  "optional": true,
+  "title": "Track C: people in the loop, and the night it leaks",
+  "why": "Next to security: review queues, staff adoption, and an incident runbook timed to India’s reporting clocks.",
+  "steps": [
+   {
+    "id": "b:49-the-night-it-leaked.html",
+    "kind": "read",
+    "book": "49-the-night-it-leaked.html",
+    "n": 49,
+    "title": "The Night It Leaked",
+    "titleHi": "Woh Raat Jab Leak Hua",
+    "mins": 5,
+    "what": "Read the chapter. The page ticks itself when you reach the end."
+   },
+   {
+    "id": "c:c6",
+    "kind": "chapter",
+    "ch": "c6",
+    "num": "C6",
+    "title": "People in the loop, and incident operations",
+    "mins": 35,
+    "what": "Read the chapter and answer the boxes. Run its hands-on steps. Then do the short version of its project task: a few lines, not the whole build. At the end, press “Mark chapter complete”."
+   }
+  ],
+  "mins": 40
+ },
+ {
+  "n": "C·5",
+  "after": 26,
+  "optional": true,
+  "title": "Track C: delivering AI in government",
+  "why": "Next to the business chapters: approvals, GeM, hosting in India, GIGW accessibility and the security audit before hosting.",
+  "steps": [
+   {
+    "id": "b:50-the-file-that-moves.html",
+    "kind": "read",
+    "book": "50-the-file-that-moves.html",
+    "n": 50,
+    "title": "The File That Moves",
+    "titleHi": "Woh File Jo Aage Badhti Hai",
+    "mins": 5,
+    "what": "Read the chapter. The page ticks itself when you reach the end."
+   },
+   {
+    "id": "c:c7",
+    "kind": "chapter",
+    "ch": "c7",
+    "num": "C7",
+    "title": "Delivering AI in government",
+    "mins": 40,
+    "what": "Read the chapter and answer the boxes. Run its hands-on steps. Then do the short version of its project task: a few lines, not the whole build. At the end, press “Mark chapter complete”."
+   }
+  ],
+  "mins": 45
+ },
+ {
+  "n": "C·6",
+  "after": 27,
+  "optional": true,
+  "title": "Track C capstone: the delivery plan",
+  "why": "Next to the job week: one delivery plan for a government portal, which is strong proof for delivery and consulting roles.",
+  "steps": [
+   {
+    "id": "c:c8",
+    "kind": "chapter",
+    "ch": "c8",
+    "num": "C8",
+    "title": "Track C capstone: a delivery plan for a government portal",
+    "mins": 240,
+    "what": "Read the chapter and answer the boxes. Run its hands-on steps. Then do the short version of its project task: a few lines, not the whole build. At the end, press “Mark chapter complete”."
+   }
+  ],
+  "mins": 240
  }
 ];
 export const EXP_MONTHS = [

@@ -26,6 +26,14 @@ import { TOPICS, TRY_TOPIC, BEFORE, UI } from './data.mjs';
 import { CSS as PLAN_CSS } from '../plan/build.mjs';
 
 const HERE = p.dirname(fileURLToPath(import.meta.url));
+/* Track C, the optional block (audit plan, 4.13): its chapters in the app and
+   its chapters in the book, outside the core topics and their ticks. */
+const trackCSection = (M, L, hi, base) => !M.trackC || !M.trackC.chapters.length ? '' :
+  `<details class="sub trackc" id="trackc"><summary>${esc(L.trackCTitle)}</summary>
+<p class="intro">${esc(L.trackCLead)}</p>
+<ul class="rd">${M.trackC.chapters.map(c => `<li><a href="${base}app/#/ch/${c.id}" data-tc="${c.id}">${esc(c.num + '. ' + (hi ? c.titleHi : c.title))}</a></li>`).join('')}</ul>
+<ul class="rd">${M.trackC.books.map(b => `<li><a href="${base}book/${hi ? 'hi/' : ''}${b.file}">${esc(L.book + ' ' + b.n + ': ' + (hi ? b.titleHi : b.title))}</a></li>`).join('')}</ul>
+</details>`;
 /* Hours a week on each route (audit plan, 3.4), from the route's own minutes. */
 const hoursLine = L => L.hours.replace('{weeks}', WEEKS.length).replace('{avg}', COUNTS.routes.full.hours.avg)
   .replace('{max}', COUNTS.routes.full.hours.max).replace('{xweeks}', EXP_WEEKS.length).replace('{xavg}', COUNTS.routes.experienced.hours.avg);
@@ -51,8 +59,10 @@ const FIG = (() => {
 export function model(root, C) {
   const H = C.hinglish || {};
   const stages = C.reference.PROJECT.stages;
-  /* Track C (part 8) is optional. Until it gets its own place on the route and
-     the worksheet (audit plan, 4.13, second Phase 4 batch), it is left out here. */
+  /* Track C (part 8) is optional, so it is not part of the core topics: it has
+     its own section at the end of the page (audit plan, 4.13), with its app
+     chapters and the book chapters that retell them. */
+  const trackCIds = new Set(C.chapters.filter(c => c.part === 8).map(c => c.id));
   const chapters = C.chapters.filter(c => c.part !== 8);
   const byId = Object.fromEntries(chapters.map(c => [c.id, c]));
   const byNum = Object.fromEntries(chapters.map(c => [String(c.num), c]));
@@ -75,7 +85,9 @@ export function model(root, C) {
   const hi = fs.existsSync(p.join(hiRoot, 'book.json')) ? loadBook(hiRoot) : null;
   const hiOf = {};
   if (hi) for (const c of [hi.preface, ...hi.chapters, hi.afterword].filter(Boolean)) hiOf[c.file] = c;
-  const books = [en.preface, ...en.chapters, en.afterword].filter(Boolean);
+  const isTrackCBook = b => (b.course || []).length && b.course.every(id => trackCIds.has(id));
+  const trackCBooks = en.chapters.filter(isTrackCBook);
+  const books = [en.preface, ...en.chapters.filter(b => !isTrackCBook(b)), en.afterword].filter(Boolean);
   const bookTopic = {};
   for (const b of books) {
     if (b === en.preface) bookTopic[b.file] = 't0';
@@ -166,7 +178,11 @@ export function model(root, C) {
     title: s.kind === 'chapter' ? s.num + '. ' + s.title : s.title,
     titleHi: s.kind === 'chapter' ? s.num + '. ' + (H[s.title] || s.title) : (s.titleHi || H[s.title] || s.title),
     href: s.kind === 'chapter' ? 'app/#/ch/' + s.ch : s.kind === 'read' ? 'BOOK' + s.book + (s.at ? '#' + s.at : '') : s.app ? 'app/' + s.app : 'plan/#w' + s.week }));
-  return { topics, steps, order, books, chapters, H };
+  const trackC = {
+    chapters: C.chapters.filter(c => c.part === 8).map(c => ({ id: c.id, num: String(c.num), title: c.title, titleHi: H[c.title] || c.title, mins: c.minutes })),
+    books: trackCBooks.map(b => ({ file: b.file, n: b.n, title: b.title, titleHi: (hiOf[b.file] || {}).title || b.title }))
+  };
+  return { topics, steps, order, books, chapters, H, trackC };
 }
 
 /* ---------- consistency ---------- */
@@ -295,6 +311,7 @@ function render(M, lang) {
 <h2 class="pathh">${esc(L.yourPath)}</h2>
 <div id="ws-journey" aria-label="${esc(L.journey)}"></div>
 ${M.topics.map(topic).join('\n')}
+${trackCSection(M, L, hi, base)}
 <details class="tools"><summary>${esc(L.toolsTitle)}</summary>
   <div class="actions"><button type="button" id="ws-print">${L.print}</button><button type="button" id="ws-csv">${L.csv}</button><button type="button" class="quiet" id="ws-open">${L.expand}</button></div>
   <p id="ws-saved" class="small"></p>

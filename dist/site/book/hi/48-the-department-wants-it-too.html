@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="hi-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vibhaag Ko Bhi Chahiye · Chapter 48 · AI From Zero</title>
+<meta name="description" content="Rhea Kapoor ek anurodh lekar lautti hain. Ek rajya vibhaag apne shikayat portal mein guard chahta hai. Koi kuch banaye usse pehle, woh team se likhwati hain ki kaun kiska maalik hai, sabse jokhim bhara idea paanch din mein jaanchwati hain, aur purane system ko tode bina jodne ka plan banwati hain. Aap AI project lifecycle, data gates, AI RACI, spikes, kill criteria, shadow mode aur canary releases se milte hain.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f7f2e8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14110e" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="/book/manifest.webmanifest">
+<link rel="apple-touch-icon" sizes="180x180" href="/book/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="AFZ Book">
+<link rel="alternate" hreflang="en" href="/book/48-the-department-wants-it-too.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&display=swap">
+<link rel="stylesheet" href="/book/style.css">
+<script>try{var t=localStorage.getItem('aifz-book-theme');if(t)document.documentElement.setAttribute('data-theme',t);var s=localStorage.getItem('aifz-book-size');if(s)document.documentElement.style.setProperty('--fs',s+'rem')}catch(e){}</script>
+</head>
+<body class="is-chapter" data-lang="hi" data-base="/book/hi/" style="--hue:#b4492a">
+<a class="skip" href="#text">Seedhe text par jaaiye</a>
+<div class="progress" id="progress" aria-hidden="true"><i></i></div>
+<header class="bar">
+  <button class="b menu" id="menu" type="button" aria-controls="toc" aria-expanded="false" aria-label="Vishay-soochi"><span aria-hidden="true">☰</span><span class="lbl">Vishay-soochi</span></button>
+  <a class="brand" href="/book/hi/"><span class="mark">AI From Zero</span><span class="ed">Padhne wala edition (Hinglish)</span></a>
+  <span class="sp"></span>
+  <a class="b lang" href="/book/48-the-department-wants-it-too.html" hreflang="en" title="Read this in English" data-switch>English</a>
+  <button class="b" id="size-down" type="button" aria-label="Chhota text" title="Chhota text">A−</button>
+  <button class="b" id="size-up" type="button" aria-label="Bada text" title="Bada text">A+</button>
+  <button class="b" id="theme" type="button" aria-label="Rang badliye" title="Rang badliye">◐</button>
+  <a class="b app" href="/app/" title="Course app kholiye">Course app →</a>
+</header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Vishay-soochi">
+<div class="tochead"><label class="find"><span class="sr">Chapter ya shabd dhoondhiye</span><input id="q" type="search" placeholder="Chapter ya shabd dhoondhiye" autocomplete="off"></label></div>
+<ol>
+<li class="top"><a href="/book/hi/"><span class="n dot"></span><span class="t">Vishay-soochi</span></a></li>
+<li data-t="shuru karne se pehle"><a href="/book/hi/preface.html" data-file="preface.html"><span class="n dot"></span><span class="t">Shuru karne se pehle</span></a></li>
+<li class="sec" style="--hue:#b4492a"><span>Woh problem jo hal karne layak hai</span></li>
+<li style="--hue:#b4492a" data-t="chat mein woh number"><a href="/book/hi/01-the-number-in-the-chat.html" data-file="01-the-number-in-the-chat.html"><span class="n">1</span><span class="t">Chat Mein Woh Number</span></a></li>
+<li style="--hue:#b4492a" data-t="banane se pehle chaar sawaal"><a href="/book/hi/02-four-questions-before-building.html" data-file="02-four-questions-before-building.html"><span class="n">2</span><span class="t">Banane Se Pehle Chaar Sawaal</span></a></li>
+<li style="--hue:#b4492a" data-t="kal ke baare mein poochhna"><a href="/book/hi/03-asking-about-yesterday.html" data-file="03-asking-about-yesterday.html"><span class="n">3</span><span class="t">Kal Ke Baare Mein Poochhna</span></a></li>
+<li style="--hue:#b4492a" data-t="yahan aur kaun khada hai"><a href="/book/hi/04-who-else-is-standing-here.html" data-file="04-who-else-is-standing-here.html"><span class="n">4</span><span class="t">Yahan Aur Kaun Khada Hai</span></a></li>
+<li style="--hue:#b4492a" data-t="kya nahi karna hai, yeh chunna"><a href="/book/hi/05-choosing-what-not-to-do.html" data-file="05-choosing-what-not-to-do.html"><span class="n">5</span><span class="t">Kya Nahi Karna Hai, Yeh Chunna</span></a></li>
+<li style="--hue:#b4492a" data-t="aisa plan jis par doosre bharosa karein"><a href="/book/hi/06-a-plan-others-can-believe.html" data-file="06-a-plan-others-can-believe.html"><span class="n">6</span><span class="t">Aisa Plan Jis Par Doosre Bharosa Karein</span></a></li>
+<li style="--hue:#b4492a" data-t="likh kar rakhna taaki doosre bana sakein"><a href="/book/hi/07-writing-it-down.html" data-file="07-writing-it-down.html"><span class="n">7</span><span class="t">Likh Kar Rakhna Taaki Doosre Bana Sakein</span></a></li>
+<li class="sec" style="--hue:#2f6f73"><span>Machine se mulaqaat</span></li>
+<li style="--hue:#2f6f73" data-t="machine asal mein kya hai"><a href="/book/hi/08-what-the-machine-is.html" data-file="08-what-the-machine-is.html"><span class="n">8</span><span class="t">Machine Asal Mein Kya Hai</span></a></li>
+<li style="--hue:#2f6f73" data-t="pehli baatcheet"><a href="/book/hi/09-the-first-conversation.html" data-file="09-the-first-conversation.html"><span class="n">9</span><span class="t">Pehli Baatcheet</span></a></li>
+<li style="--hue:#2f6f73" data-t="ek dimaag jise kuch yaad nahi rehta"><a href="/book/hi/10-a-mind-with-no-memory.html" data-file="10-a-mind-with-no-memory.html"><span class="n">10</span><span class="t">Ek Dimaag Jise Kuch Yaad Nahi Rehta</span></a></li>
+<li style="--hue:#2f6f73" data-t="instructions dena"><a href="/book/hi/11-giving-instructions.html" data-file="11-giving-instructions.html"><span class="n">11</span><span class="t">Instructions Dena</span></a></li>
+<li style="--hue:#2f6f73" data-t="kaise pata chale ki yeh kaam karta hai"><a href="/book/hi/12-knowing-whether-it-works.html" data-file="12-knowing-whether-it-works.html"><span class="n">12</span><span class="t">Kaise Pata Chale Ki Yeh Kaam Karta Hai</span></a></li>
+<li style="--hue:#2f6f73" data-t="chhaantna aur summary likhna"><a href="/book/hi/13-sorting-and-summarising.html" data-file="13-sorting-and-summarising.html"><span class="n">13</span><span class="t">Chhaantna Aur Summary Likhna</span></a></li>
+<li class="sec" style="--hue:#6b5ca5"><span>Cheezein dhoondhna, aur poori machine</span></li>
+<li style="--hue:#6b5ca5" data-t="ek baar mein padhne ke liye bahut lamba"><a href="/book/hi/14-too-long-to-read-at-once.html" data-file="14-too-long-to-read-at-once.html"><span class="n">14</span><span class="t">Ek Baar Mein Padhne Ke Liye Bahut Lamba</span></a></li>
+<li style="--hue:#6b5ca5" data-t="words se dhoondhna"><a href="/book/hi/15-finding-by-words.html" data-file="15-finding-by-words.html"><span class="n">15</span><span class="t">Words Se Dhoondhna</span></a></li>
+<li style="--hue:#6b5ca5" data-t="matlab se dhoondhna"><a href="/book/hi/16-finding-by-meaning.html" data-file="16-finding-by-meaning.html"><span class="n">16</span><span class="t">Matlab Se Dhoondhna</span></a></li>
+<li style="--hue:#6b5ca5" data-t="kitna achha hai achha"><a href="/book/hi/17-how-good-is-good.html" data-file="17-how-good-is-good.html"><span class="n">17</span><span class="t">Kitna Achha Hai Achha</span></a></li>
+<li style="--hue:#6b5ca5" data-t="poori machine"><a href="/book/hi/18-the-whole-machine.html" data-file="18-the-whole-machine.html"><span class="n">18</span><span class="t">Poori Machine</span></a></li>
+<li style="--hue:#6b5ca5" data-t="aise jawaab jo program istemaal kar sake"><a href="/book/hi/19-answers-a-program-can-use.html" data-file="19-answers-a-program-can-use.html"><span class="n">19</span><span class="t">Aise Jawaab Jo Program Istemaal Kar Sake</span></a></li>
+<li class="sec" style="--hue:#9a7b1f"><span>Machine ko kaam dena</span></li>
+<li style="--hue:#9a7b1f" data-t="machine ko haath dena"><a href="/book/hi/20-giving-the-machine-hands.html" data-file="20-giving-the-machine-hands.html"><span class="n">20</span><span class="t">Machine Ko Haath Dena</span></a></li>
+<li style="--hue:#9a7b1f" data-t="lambi windows, sambhal kar bhare kamre"><a href="/book/hi/21-long-windows-careful-rooms.html" data-file="21-long-windows-careful-rooms.html"><span class="n">21</span><span class="t">Lambi Windows, Sambhal Kar Bhare Kamre</span></a></li>
+<li style="--hue:#9a7b1f" data-t="pehle sochne wali machines"><a href="/book/hi/22-machines-that-think-first.html" data-file="22-machines-that-think-first.html"><span class="n">22</span><span class="t">Pehle Sochne Wali Machines</span></a></li>
+<li style="--hue:#9a7b1f" data-t="search ko behtar banana"><a href="/book/hi/23-searching-better.html" data-file="23-searching-better.html"><span class="n">23</span><span class="t">Search Ko Behtar Banana</span></a></li>
+<li style="--hue:#9a7b1f" data-t="jab page hukm dene lage"><a href="/book/hi/24-when-the-page-gives-orders.html" data-file="24-when-the-page-gives-orders.html"><span class="n">24</span><span class="t">Jab Page Hukm Dene Lage</span></a></li>
+<li style="--hue:#9a7b1f" data-t="hazaar jawaabon ko marks dena"><a href="/book/hi/25-grading-a-thousand-answers.html" data-file="25-grading-a-thousand-answers.html"><span class="n">25</span><span class="t">Hazaar Jawaabon Ko Marks Dena</span></a></li>
+<li style="--hue:#9a7b1f" data-t="asal mein kitna kharch hota hai"><a href="/book/hi/26-what-it-really-costs.html" data-file="26-what-it-really-costs.html"><span class="n">26</span><span class="t">Asal Mein Kitna Kharch Hota Hai</span></a></li>
+<li class="sec" style="--hue:#3f7a4a"><span>Asli duniya ki uljhanein</span></li>
+<li style="--hue:#3f7a4a" data-t="paper, photos aur scans"><a href="/book/hi/27-paper-photos-and-scans.html" data-file="27-paper-photos-and-scans.html"><span class="n">27</span><span class="t">Paper, Photos Aur Scans</span></a></li>
+<li style="--hue:#3f7a4a" data-t="aap kya bhej sakte hain"><a href="/book/hi/28-what-you-may-send.html" data-file="28-what-you-may-send.html"><span class="n">28</span><span class="t">Aap Kya Bhej Sakte Hain</span></a></li>
+<li style="--hue:#3f7a4a" data-t="rules, risk aur zimmedaari"><a href="/book/hi/29-rules-risk-and-responsibility.html" data-file="29-rules-risk-and-responsibility.html"><span class="n">29</span><span class="t">Rules, Risk Aur Zimmedaari</span></a></li>
+<li style="--hue:#3f7a4a" data-t="the spec for a thing that varies"><a href="/book/hi/30-the-spec-for-a-thing-that-varies.html" data-file="30-the-spec-for-a-thing-that-varies.html"><span class="n">30</span><span class="t">The Spec for a Thing That Varies</span></a></li>
+<li style="--hue:#3f7a4a" data-t="build, buy or teach it"><a href="/book/hi/31-build-buy-or-teach-it.html" data-file="31-build-buy-or-teach-it.html"><span class="n">31</span><span class="t">Build, Buy or Teach It</span></a></li>
+<li style="--hue:#3f7a4a" data-t="galat jawaab ke liye design"><a href="/book/hi/32-designing-for-the-wrong-answer.html" data-file="32-designing-for-the-wrong-answer.html"><span class="n">32</span><span class="t">Galat Jawaab Ke Liye Design</span></a></li>
+<li class="sec" style="--hue:#a2455e"><span>Bonnet ke neeche</span></li>
+<li style="--hue:#a2455e" data-t="jaadu ke neeche ki plumbing"><a href="/book/hi/33-the-plumbing-under-the-magic.html" data-file="33-the-plumbing-under-the-magic.html"><span class="n">33</span><span class="t">Jaadu Ke Neeche Ki Plumbing</span></a></li>
+<li style="--hue:#a2455e" data-t="apne cases par model chunna"><a href="/book/hi/34-choosing-a-model-on-your-own-cases.html" data-file="34-choosing-a-model-on-your-own-cases.html"><span class="n">34</span><span class="t">Apne Cases Par Model Chunna</span></a></li>
+<li style="--hue:#a2455e" data-t="review mein tikne wala retrieval"><a href="/book/hi/35-retrieval-that-survives-a-review.html" data-file="35-retrieval-that-survives-a-review.html"><span class="n">35</span><span class="t">Review Mein Tikne Wala Retrieval</span></a></li>
+<li style="--hue:#a2455e" data-t="workflows, agents aur standard plug"><a href="/book/hi/36-workflows-agents-and-the-standard-plug.html" data-file="36-workflows-agents-and-the-standard-plug.html"><span class="n">36</span><span class="t">Workflows, Agents Aur Standard Plug</span></a></li>
+<li style="--hue:#a2455e" data-t="pages, tasveerein aur awaazein"><a href="/book/hi/37-pages-pictures-and-voices.html" data-file="37-pages-pictures-and-voices.html"><span class="n">37</span><span class="t">Pages, Tasveerein Aur Awaazein</span></a></li>
+<li style="--hue:#a2455e" data-t="gates, traces aur rollbacks"><a href="/book/hi/38-gates-traces-and-rollbacks.html" data-file="38-gates-traces-and-rollbacks.html"><span class="n">38</span><span class="t">Gates, Traces Aur Rollbacks</span></a></li>
+<li style="--hue:#a2455e" data-t="sabse bure ko maan kar chalna"><a href="/book/hi/39-assuming-the-worst.html" data-file="39-assuming-the-worst.html"><span class="n">39</span><span class="t">Sabse Bure Ko Maan Kar Chalna</span></a></li>
+<li class="sec" style="--hue:#2d5d8f"><span>Ek asli product, aur ek naukri</span></li>
+<li style="--hue:#2d5d8f" data-t="ek product, demo nahi"><a href="/book/hi/40-a-product-not-a-demo.html" data-file="40-a-product-not-a-demo.html"><span class="n">40</span><span class="t">Ek Product, Demo Nahi</span></a></li>
+<li style="--hue:#2d5d8f" data-t="poori cheez ship karna"><a href="/book/hi/41-shipping-the-whole-thing.html" data-file="41-shipping-the-whole-thing.html"><span class="n">41</span><span class="t">Poori Cheez Ship Karna</span></a></li>
+<li style="--hue:#2d5d8f" data-t="kaun paisa deta hai, aur kitna"><a href="/book/hi/42-who-pays-and-how-much.html" data-file="42-who-pays-and-how-much.html"><span class="n">42</span><span class="t">Kaun Paisa Deta Hai, Aur Kitna</span></a></li>
+<li style="--hue:#2d5d8f" data-t="log product kaise dhoondhte hain aur kyun tikte hain"><a href="/book/hi/43-how-people-find-it-and-stay.html" data-file="43-how-people-find-it-and-stay.html"><span class="n">43</span><span class="t">Log Product Kaise Dhoondhte Hain Aur Kyun Tikte Hain</span></a></li>
+<li style="--hue:#2d5d8f" data-t="jo maayne rakhta hai use ginna"><a href="/book/hi/44-counting-what-matters.html" data-file="44-counting-what-matters.html"><span class="n">44</span><span class="t">Jo Maayne Rakhta Hai Use Ginna</span></a></li>
+<li style="--hue:#2d5d8f" data-t="tools aur harness"><a href="/book/hi/45-tools-and-harness.html" data-file="45-tools-and-harness.html"><span class="n">45</span><span class="t">Tools Aur Harness</span></a></li>
+<li style="--hue:#2d5d8f" data-t="asli log, asli use"><a href="/book/hi/46-real-people-real-use.html" data-file="46-real-people-real-use.html"><span class="n">46</span><span class="t">Asli Log, Asli Use</span></a></li>
+<li style="--hue:#2d5d8f" data-t="kaam aur naukri"><a href="/book/hi/47-the-job.html" data-file="47-the-job.html"><span class="n">47</span><span class="t">Kaam Aur Naukri</span></a></li>
+<li class="sec" style="--hue:#b4492a"><span>Vaikalpik: ek sarkari vibhaag ke andar</span></li>
+<li style="--hue:#b4492a" class="here" data-t="vibhaag ko bhi chahiye"><a href="/book/hi/48-the-department-wants-it-too.html" aria-current="page" data-file="48-the-department-wants-it-too.html"><span class="n">48</span><span class="t">Vibhaag Ko Bhi Chahiye</span></a></li>
+<li style="--hue:#b4492a" data-t="woh raat jab leak hua"><a href="/book/hi/49-the-night-it-leaked.html" data-file="49-the-night-it-leaked.html"><span class="n">49</span><span class="t">Woh Raat Jab Leak Hua</span></a></li>
+<li style="--hue:#b4492a" data-t="woh file jo aage badhti hai"><a href="/book/hi/50-the-file-that-moves.html" data-file="50-the-file-that-moves.html"><span class="n">50</span><span class="t">Woh File Jo Aage Badhti Hai</span></a></li>
+<li data-t="book ke baad"><a href="/book/hi/afterword.html" data-file="afterword.html"><span class="n dot"></span><span class="t">Book Ke Baad</span></a></li>
+<li data-t="shabd, saral bhasha mein"><a href="/book/hi/glossary.html" data-file="glossary.html"><span class="n dot"></span><span class="t">Shabd, saral bhasha mein</span></a></li>
+</ol>
+<p class="nomatch" hidden>Kuch nahi mila.</p>
+<p class="tocapp"><button type="button" class="b" data-install hidden></button> <a href="/app/#/start">Aapka raasta →</a> <a href="/plan/">Plan →</a> <a href="/worksheet/hi/">Worksheet →</a></p>
+</nav>
+<div class="scrim" id="scrim" hidden></div>
+<main id="text">
+<article class="chapter" data-file="48-the-department-wants-it-too.html" data-title="Vibhaag Ko Bhi Chahiye" data-n="48">
+<header class="chead">
+<p class="eyebrow"><span class="num">48</span><span>Chapter 48 <i>·</i> Vaikalpik: ek sarkari vibhaag ke andar</span></p>
+<h1 data-s="0">Vibhaag Ko Bhi Chahiye</h1><p class="dek">Rhea Kapoor ek anurodh lekar lautti hain. Ek rajya vibhaag apne shikayat portal mein guard chahta hai. Koi kuch banaye usse pehle, woh team se likhwati hain ki kaun kiska maalik hai, sabse jokhim bhara idea paanch din mein jaanchwati hain, aur purane system ko tode bina jodne ka plan banwati hain. Aap AI project lifecycle, data gates, AI RACI, spikes, kill criteria, shadow mode aur canary releases se milte hain.</p>
+<p class="meta"><span>5 min padhai</span><span>2 naye shabd</span><button type="button" class="listen" id="listen" hidden><span class="li" aria-hidden="true">▶</span><span class="lt">Suniye</span></button></p>
+<p class="retells">App ke yeh chapters is kahani mein hain: <a href="/app/#/ch/c1" title="AI project lifecycle: charan, gates aur kaun kiska maalik hai">C1</a>, <a href="/app/#/ch/c2" title="Discovery spikes aur kill criteria: aise kaam ki planning jo shayad na chale">C2</a> aur <a href="/app/#/ch/c3" title="Rollout aur Day-2 operations: pehle se maujood systems mein AI jodna">C3</a></p>
+</header>
+<aside class="goals"><h2>Is chapter mein</h2><ul><li>bataiye ki AI project saadharan software project se kaise alag hai, aur data gates rakhiye</li><li>har AI kaam ke liye ek jawaabdeh insaan ke saath AI RACI likhiye</li><li>samay-seema, threshold aur kill criterion ke saath spike plan kijiye</li><li>purane system mein shadow mode aur canary se, fallback ke saath, roll out kijiye</li></ul></aside>
+<div class="prose">
+<h2 id="s-48-1" data-s="1"><span class="sn">48.1</span>March mein ek phone</h2>
+<p data-s="2">Rhea Kapoor ne ek Tuesday ko phone kiya. Ek saal pehle unhone Anaya se apne CV mein madad maangi thi. Ab woh ek rajya vibhaag ki delivery lead thin, aur unhe kuch chahiye tha.</p>
+<p data-s="3">&quot;Hamara shikayat portal mahine mein ek lakh shikayatein leta hai,&quot; unhone kaha. &quot;Log khule text mein apne Aadhaar number, phone number aur pate likhte hain. Staff sab padhta hai. Kuch bahari tools ko bhi jaata hai. Kya aapka guard iske aage baith sakta hai?&quot;</p>
+<p data-s="4">Anaya ne sochne se pehle haan keh diya. Rhea hansin. &quot;Achha. Ab ise theek se karte hain.&quot;</p>
+<p data-s="5">Anaya jaanti thin ki Rhea ne unhe kyun bulaya. Guard banane ke ek saal ne unki team ko kuch chalta hua banana sikhaya tha. Usne yeh nahi sikhaya tha ki sarkari vibhaag ek tool kaise khareedta, manzoor karta aur chalata hai. Rhea ne table ke us taraf das saal bitaye the. Unhone achhe software ko mahinon bekaar pade dekha tha, kyunki kisi ne demo ke baad ka hissa plan nahi kiya tha. Unka woh dobara dekhne ka koi iraada nahi tha.</p>
+<div class="bookfig" data-fig="ai-lifecycle" data-label="Figure 48.1"></div>
+<h2 id="s-48-2" data-s="6"><span class="sn">48.2</span>Kaun kiska maalik hai</h2>
+<p data-s="7">Rhea ki pehli meeting mein koi code nahi tha. Unhone whiteboard par ek table banayi. Ek taraf kaam the. Upar log the: Anaya, Imran, vibhaag ka ek data engineer, ek senior clerk jo shikayatein jaanta tha, security team aur Lakshmi.</p>
+<p data-s="8">&quot;Yeh <a class="term" href="/book/hi/glossary.html#t-raci" title="shaadi ki list jo bataye kaun pakata hai, kaun paise deta hai, kisse poochha jaata hai aur kise bataya jaata hai. Har kaam ke liye ek insaan jawaabdeh, baaki kaam karte hain, kuch se salaah li jaati hai aur kuch ko bataya jaata hai">RACI</a> hai,&quot; unhone kaha. &quot;Har kaam ke liye ek insaan jawaabdeh hai. Sirf ek.&quot;</p>
+<p data-s="9">Saadharan kaam jaldi bhar gaye. Phir unhone chaar aur jode. Golden dataset ko taaza kaun rakhega? Evaluation par sign-off kaun karega? Live jaane se pehle model upgrade kaun test karega? Aur raat do baje switch kaun kheenchega?</p>
+<p data-s="10">Aakhri sawaal par kamra chup ho gaya. Imran ne kaha, &quot;Main, shayad.&quot; Rhea ne unka naam likha, phir ek backup. &quot;Shayad se hi cheezein fail hoti hain,&quot; unhone kaha.</p>
+<p data-s="11">Unhone evaluation sign-off ke liye senior clerk ko jawaabdeh rakha. &quot;Jisne ise banaya, wahi yeh na kahe ki yeh chalta hai,&quot; unhone kaha. Imran ne bahas nahi ki.</p>
+<div class="bookfig" data-fig="spike-zones" data-label="Figure 48.2"></div>
+<h2 id="s-48-3" data-s="12"><span class="sn">48.3</span>Woh gate jisne mana kiya</h2>
+<p data-s="13">Phir data aaya. Rhea ke teen sawaal the, aur woh unhe gates kehti thin. Kya shikayaton ko is kaam ke liye use karne ki anumati hai? Kya kaafi asli udaharan hain? Kya golden dataset taiyaar hai, kaam jaanne wale ne label kiya hua?</p>
+<p data-s="14">Pehla gate vibhaag ki chitthi ke saath paar hua. Teesre mein ek hafta lagta. Doosra fail hua.</p>
+<p data-s="15">Kai shikayatein scan kiye forms ki tarah aati thin. Unhe mile chaalees scans mein se sirf teen mein haath se likha Aadhaar number tha. &quot;Teen test nahi hai,&quot; Lakshmi ne kaha. &quot;Teen ek kahani hai.&quot;</p>
+<div class="bookfig" data-fig="rollout-steps" data-label="Figure 48.3"></div>
+<h2 id="s-48-4" data-s="16"><span class="sn">48.4</span>Clerk ki answer key</h2>
+<p data-s="17">Teesre gate mein ek hafte se zyada laga. Senior clerk, Mr. Pillai, bees saal se shikayatein padh rahe the. Rhea ne unse do sau shikayaton ko haath se label karne ko kaha: har Aadhaar number, har phone number, har pata.</p>
+<p data-s="18">Pehle woh dheere the. Phir woh aisi cheezein dhoondhne lage jo team ne kabhi nahi sochi thin. Ek pension number jo phone number jaisa dikhta tha. Ek gaon ka naam jo kisi insaan ka naam bhi tha. Ek shikayat jo Aadhaar number ankon mein nahi, shabdon mein deti thi.</p>
+<p data-s="19">&quot;Yahi cases hamein chot denge,&quot; Anaya ne kaha.</p>
+<p data-s="20">&quot;Yahi cases roz aate hain,&quot; Mr. Pillai ne kaha.</p>
+<p data-s="21">Unke do sau labels golden dataset ban gaye. Rhea ne RACI mein uske saamne unka naam likha, us insaan ki tarah jo ise taaza rakhega. Har mahine woh bees nayi asli shikayatein jodte, taaki test kabhi purana na pade. Imran ne poochha ki Mr. Pillai chhutti par gaye to kya hoga. Rhea ne ek doosra naam likha.</p>
+<h2 id="s-48-5" data-s="22"><span class="sn">48.5</span>Paanch din, aur pehle likha number</h2>
+<p data-s="23">Kisi ko nahi pata tha ki model haath ki likhaai kaafi achhe se padh sakta hai ya nahi. Isliye Rhea ne andaaza nahi maanga. Unhone spike maanga.</p>
+<p data-s="24">Anaya ne card likha. Sawaal: kya guard unke scans mein haath se likhe Aadhaar numbers dhoondh sakta hai? Samay-seema: paanch kaam ke din. Haan ka matlab tha pachaas label kiye scans par kam se kam nabbe pratishat mile. Rukne ka matlab tha sattar se neeche. Beech mein, woh pehle type kiye forms ship karte aur handwriting ko baad ki list mein daalte.</p>
+<p data-s="25">Vibhaag ne pachaas aur scans bheje. Clerk ne unhe label kiya. Paanchve din score bayaasi pratishat tha.</p>
+<p data-s="26">&quot;Ek hafta aur, aur hum nabbe chhoo lenge,&quot; Imran ne kaha.</p>
+<p data-s="27">Anaya ne card ki taraf ishaara kiya. Dhoondhle kshetra ka niyam pehle se likha tha. Type kiye forms pehle jaate. Handwriting kill-criterion log mein gayi, taareekh aur score ke saath. Imran budbudaye, phir maan gaye. Ek hafte baad unhone maana ki woh extra hafta ek mahina ban jaata.</p>
+<h2 id="s-48-6" data-s="28"><span class="sn">48.6</span>Purana system</h2>
+<p data-s="29">Portal das saal purana tha. Rhea ka niyam saral tha: ek patla darwaza. Guard ko har call ek chhoti seva se jaati thi jiski maalik team thi, use band karne ke ek switch ke saath.</p>
+<p data-s="30">Pehle <a class="term" href="/book/hi/glossary.html#t-shadow-mode" title="ek trainee driver jo chalane se pehle dekhta hai. Naya hissa asli traffic par chalta hai, par uske jawaab koi nahi dekhta; unhe log karke asal mein hue se milaya jaata hai">shadow mode</a>. Do hafte guard asli shikayaton par chala, par uska output kisi ne nahi dekha. Unhone log kiya ki woh kya chhupata, aur use milaya ki ek insaan kya chhupata.</p>
+<p data-s="31">Shadow ke nateeje vinamra karne wale the. Guard achhi tarah chhupata tha, par woh cheezein bhi chhupata tha jo nahi chhupani chahiye thin. Woh har lambit case wali shikayat mein court case number dhak deta tha, kyunki woh number ID jaisa dikhta tha. Staff ke haath se woh ek detail chali jaati jiski unhe zaroorat thi.</p>
+<p data-s="32">Mr. Pillai ne ise sabse pehle logs mein pakda. Unhone court case numbers ke liye ek rule joda aur shadow mode ek hafta aur chalaya. Kamre ke bahar kisi ne kabhi woh galti nahi dekhi, aur shadow mode ka poora matlab yahi tha.</p>
+<p data-s="33">Phir canary. Paanch pratishat shikayatein sach mein guard se gayin. Masking ki chookein chaar pratishat se ek ho gayin. Par forms ke &quot;atakne&quot; ki shikayatein roz do se pandrah ho gayin.</p>
+<p data-s="34">Imran ne ise ek dopahar mein pakda. Purana database har shaam dheema hota tha, aur guard uska intezaar karta tha. Rhea ne canary samooh ko purane flow, yaani fallback, par wapas kiya, jab tak Imran ne timeout theek kiya. Phir unhone canary dobara chalaya, paar karne ke unhi numbers ke saath.</p>
+<p data-s="35">&quot;Har number,&quot; Rhea ne kaha. &quot;Sirf woh nahi jiske badalne ki aapko ummeed thi.&quot;</p>
+<h2 id="s-48-7" data-s="36"><span class="sn">48.7</span>Saar</h2>
+<p data-s="37">AI project ek loop hai, line nahi. Data ise rok sakta hai, iske jawaab badalte hain, aur yeh launch ke baad bhi badalta rehta hai.</p>
+<ul data-s="38"><li>Data gates teen cheezein poochhte hain: anumati, kaafi aur taiyaar. Jo gate kabhi mana nahi karta, woh gate nahi hai.</li><li>AI RACI un kaamon ke liye ek jawaabdeh insaan ka naam rakhta hai jo sirf AI projects mein hote hain, raat 2 baje ke switch samet.</li><li>Spike mein ek sawaal, samay-seema, threshold aur kill criterion hota hai, shuru hone se pehle likhe hue.</li><li>Purane system se ek patle darwaze se judiye. Shadow mode aur canary se roll out kijiye, har kadam par fallback ke saath.</li></ul>
+<p data-s="39">Aage, guard ko har kaam ke liye sahi tool, ek contract, use review karne wale log, aur us raat ka plan chahiye jab kuch galat ho.</p>
+</div>
+<aside class="wordsbox" aria-label="Mukhya shabd"><h2>Mukhya shabd</h2><p class="sub">Saral matlab, usi kram mein jis kram mein aap inse milenge.</p><dl><div><dt id="w-raci">RACI</dt><dd>shaadi ki list jo bataye kaun pakata hai, kaun paise deta hai, kisse poochha jaata hai aur kise bataya jaata hai. Har kaam ke liye ek insaan jawaabdeh, baaki kaam karte hain, kuch se salaah li jaati hai aur kuch ko bataya jaata hai</dd></div><div><dt id="w-shadow-mode">shadow mode</dt><dd>ek trainee driver jo chalane se pehle dekhta hai. Naya hissa asli traffic par chalta hai, par uske jawaab koi nahi dekhta; unhe log karke asal mein hue se milaya jaata hai</dd></div></dl></aside>
+<aside class="deeper" aria-label="Aur gehraai mein"><h2>Aur gehraai mein</h2><p class="sub">Kahan is chapter ke ideas ne asli duniya mein kuch tay kiya, aur woh kis research se aate hain.</p><h3>Asli duniya mein</h3><ul><li><a href="https://www.pmi.org/standards/artificial-intelligence" target="_blank" rel="noopener">The Standard for Artificial Intelligence in Portfolio, Program, and Project Management</a> <span class="who">· Project Management Institute, 2026</span><p>Project kaam mein AI ke liye PMI ka pehla standard: siddhant, performance domains aur life cycle, logon ko loop mein rakhte hue.</p></li><li><a href="https://developers.google.com/machine-learning/guides/rules-of-ml" target="_blank" rel="noopener">Rules of Machine Learning</a> <span class="who">· Martin Zinkevich, Google</span><p>Saral shuruaat, pehle naapna, aur bina ML ke launch ke liye taiyaar rehna: spikes aur kill criteria ke peeche ki aadatein.</p></li><li><a href="https://sre.google/workbook/canarying-releases/" target="_blank" rel="noopener">Canarying releases</a> <span class="who">· Google, The Site Reliability Workbook</span><p>Canary asal mein kaise chalaya jaata hai: traffic ka chhota hissa, faisla karne wale numbers, aur kab wapas jaana hai.</p></li></ul><h3>Research</h3><ul><li><a href="https://doi.org/10.3390/make3020020" target="_blank" rel="noopener">Towards CRISP-ML(Q): A Machine Learning Process Model with Quality Assurance Methodology</a> <span class="who">· Studer et al., 2021</span><p>Har kadam par quality jaanch wala chhe charanon ka process model. Overview figure aur charanon ki table padhiye.</p></li><li><a href="https://doi.org/10.1109/ICSE-SEIP.2019.00042" target="_blank" rel="noopener">Software Engineering for Machine Learning: A Case Study</a> <span class="who">· Amershi et al., Microsoft, 2019</span><p>Microsoft ki teams sach mein ML kaise banati hain: nau charan ka workflow aur yeh saadharan software se kahan alag hai, khaas kar data mein.</p></li><li><a href="https://papers.nips.cc/paper/5656-hidden-technical-debt-in-machine-learning-systems" target="_blank" rel="noopener">Hidden Technical Debt in Machine Learning Systems</a> <span class="who">· Sculley et al., Google, NeurIPS 2015</span><p>Model beech ka chhota sa dabba hai; kharcha uske aas-paas ki har cheez ka hai. LLMs ke saath bhi sach.</p></li></ul></aside>
+
+<aside class="inapp"><span class="lead">Yahi ideas, kaam ke saath, course app mein</span><span class="chips"><a href="/app/#/ch/c1">AI project lifecycle: charan, gates aur kaun kiska maalik hai<span aria-hidden="true"> →</span></a><a href="/app/#/ch/c2">Discovery spikes aur kill criteria: aise kaam ki planning jo shayad na chale<span aria-hidden="true"> →</span></a><a href="/app/#/ch/c3">Rollout aur Day-2 operations: pehle se maujood systems mein AI jodna<span aria-hidden="true"> →</span></a></span></aside>
+<nav class="pager" aria-label="Pichhla aur agla chapter"><a class="prev" href="/book/hi/47-the-job.html" rel="prev"><span class="dir">← Pichhla</span><span class="nm"><b>47</b>Kaam Aur Naukri</span></a><a class="next" href="/book/hi/49-the-night-it-leaked.html" rel="next"><span class="dir">Agla →</span><span class="nm"><b>49</b>Woh Raat Jab Leak Hua</span></a></nav>
+</article>
+</main>
+</div>
+<script src="/progress.js" defer></script>
+<script src="/install.js" defer></script>
+<script src="/book/reader.js" defer></script>
+<script src="/figs.js" defer></script>
+<script src="/book/listen.js" defer></script>
+</body>
+</html>

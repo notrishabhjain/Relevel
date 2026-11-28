@@ -1515,3 +1515,7 @@ p.identity{margin:.4rem 0 1rem;font-size:.95rem;color:var(--muted)}
 .routepick .rpopt.on{border-color:var(--verified)}
 .routepick .rpline{margin:0;line-height:1.5}
 .routepick .stsuggest{font-weight:600}
+/* Track C optional weeks on the route page (Phase 4, 4.13) */
+.gweek.gopt{border-style:dashed;opacity:.97}
+.gweek.gopt .gwn{color:var(--verified)}
+.hubtrackc{margin:2rem 0 0}

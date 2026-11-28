@@ -74,6 +74,7 @@ const WHAT = {
   readPart1: n => 'Read sections ' + SPLIT[n][1] + ', then stop, even if you want to keep going.',
   readPart2: n => 'Read from section ' + SPLIT[n][2].split(' ')[0] + ' to the end of the chapter.',
   refresher: 'Take the refresher quiz at the top of the chapter. If you pass, read the chapter on one page and mark it known. If not, read the parts it names, then try again.',
+  trackcCap: 'Do the short version of the Track C capstone, about two hours: fill the delivery plan from your C1 to C7 templates and put every gate on one timeline. The full defence can come later.',
   check: 'Take the Check yourself quiz at the top of the chapter. If you pass, mark it known. If not, read the parts it names, then try again.',
   chapter: 'Read the chapter and answer the boxes. Run its hands-on steps. Then do the short version of its project task: a few lines, not the whole build. At the end, press “Mark chapter complete”.',
   firstPass: 'First pass: read the chapter and answer the boxes. Then press “Mark chapter complete”. The long “Build it” part is optional. Keep it for later.',
@@ -243,15 +244,40 @@ const weeks = W.map(([title, ship, how, items, light, why, job], i) => {
     mins: steps.reduce((s, x) => s + x.mins, 0), steps };
 });
 
-/* every course chapter and every book chapter appears exactly once */
-const chs = weeks.flatMap(w => w.steps.filter(s => s.kind === 'chapter').map(s => s.ch));
-/* Track C (part 8) is optional on the full route. Until its weeks are placed
-   next to the core weeks (audit plan, 4.13, second Phase 4 batch), only these
-   four may be missing from it; any other chapter still fails the build. */
-const TRACKC_PENDING = new Set(['c1', 'c2', 'c3', 'c4']);
-const missing = C.chapters.map(c => c.id).filter(id => !chs.includes(id) && !TRACKC_PENDING.has(id));
+/* Track C (audit plan, 4.13): optional weeks, each placed after the core week
+   it builds on. They are not part of the 28 core weeks, nextStep or the
+   ticks that count the core route; the route page shows them in place, and
+   also as one block. [label, after core week, title, items, why] */
+const TW = [
+  ['C·1', 17, 'Track C: who owns what, and work that may not work', ['bk:48', 'ch:c1', 'ch:c2'],
+    'You have written the spec and the system card. Track C starts here: the AI project lifecycle, an AI RACI, and spikes with kill criteria.'],
+  ['C·2', 18, 'Track C: the right tool, and buying it', ['ch:c4', 'ch:c5'],
+    'Right after build or buy: whether a language model is the right tool at all, and how to buy AI on evidence.'],
+  ['C·3', 22, 'Track C: rolling out into a live system', ['ch:c3'],
+    'Next to release gates and watching after launch: shadow mode, a canary, a fallback, and day-2 work such as model migration.'],
+  ['C·4', 23, 'Track C: people in the loop, and the night it leaks', ['bk:49', 'ch:c6'],
+    'Next to security: review queues, staff adoption, and an incident runbook timed to India’s reporting clocks.'],
+  ['C·5', 26, 'Track C: delivering AI in government', ['bk:50', 'ch:c7'],
+    'Next to the business chapters: approvals, GeM, hosting in India, GIGW accessibility and the security audit before hosting.'],
+  ['C·6', 27, 'Track C capstone: the delivery plan', ['ch:c8'],
+    'Next to the job week: one delivery plan for a government portal, which is strong proof for delivery and consulting roles.'],
+];
+const tweeks = TW.map(([label, after, title, items, why]) => {
+  const steps = items.map(it => {
+    const [k, ref] = it.split(':');
+    if (k === 'ch') { const c = ch(ref); return { id: 'c:' + ref, kind: 'chapter', ch: ref, num: String(c.num), title: c.title, mins: c.minutes, what: WHAT.chapter }; }
+    if (k === 'bk') { const b = bk(+ref), h = bkHi(+ref); return { id: 'b:' + b.file, kind: 'read', book: b.file, n: +ref, title: b.title, titleHi: h.title, mins: rmin(b.words), what: WHAT.read }; }
+    throw new Error('bad Track C item ' + it);
+  });
+  return { n: label, after, optional: true, title, why, steps, mins: steps.reduce((a, x) => a + x.mins, 0) };
+});
+
+/* every course chapter and every book chapter appears exactly once, across the
+   core weeks and the optional Track C weeks */
+const chs = [...weeks, ...tweeks].flatMap(w => w.steps.filter(s => s.kind === 'chapter').map(s => s.ch));
+const missing = C.chapters.map(c => c.id).filter(id => !chs.includes(id));
 const dup = chs.filter((x, i) => chs.indexOf(x) !== i);
-const books = new Set(weeks.flatMap(w => w.steps.filter(s => s.kind === 'read').map(s => s.book)));
+const books = new Set([...weeks, ...tweeks].flatMap(w => w.steps.filter(s => s.kind === 'read').map(s => s.book)));
 const bmiss = B.chapters.map(c => c.file).filter(f => !books.has(f));
 if (missing.length || dup.length || bmiss.length) throw new Error('coverage: missing ' + missing + ' dup ' + dup + ' book missing ' + bmiss);
 
@@ -330,7 +356,7 @@ const XW = [
     'Part V goes over the same ideas at the depth a real launch needs. If you already write software, the plumbing chapter is a quick check.',
     'AI-native companies ask which model you chose and why, and what the model sees. You answer from your own cases.'],
   ['Workflows, agents, the standard plug, pictures and voice', 'A workflow, a bounded agent, a tool access policy, and the numbers you posted.',
-    ['ch:ch12t', 'ch:ch13a', 'ch:ch14p', 'ch:ch15mm', 'try:post-agent', 'review'],
+    ['ch:ch12t', 'ch:ch13a', 'ch:ch14p', 'ch:ch15mm', 'ch:c7', 'try:post-agent', 'review'],
     'You chain tools into workflows and agents with limits, connect them the standard way, and add more kinds of input.',
     'Built agents are the proof the hardest door asks for. You publish the numbers.'],
   ['Gates, traces, security and the spec', 'A release gate, a watch plan, a risk register, the full spec and a decision pack.',
@@ -338,15 +364,15 @@ const XW = [
     'You turn answer keys into a release gate, decide what to watch, assume the worst about the model, and write the spec the capstone is judged against.',
     'Release gates and a risk register show you can run AI, not only specify it.'],
   ['Capstone, part 1: build it and break it', 'The capstone plan, and a first version you have tried to break.',
-    ['try:capstone-plan', 'try:capstone-build', 'review'],
+    ['try:capstone-plan', 'try:capstone-build', 'ch:c5', 'review'],
     'Every chapter built one piece of Bharat Privacy Guard. This week you put the pieces together and try to break them.',
     'A shipped product sets you apart from someone who has only read about AI.'],
   ['Capstone, part 2, and the business side in brief', 'Bharat Privacy Guard shipped and defended, and the business refreshers passed.',
-    ['ch:ch21cap', 'rf:b1', 'rf:b2', 'rf:b3', 'rf:b4', 'rf:b5', 'rf:b6', 'review'],
+    ['ch:ch21cap', 'rf:b1', 'rf:b2', 'rf:b3', 'rf:b4', 'rf:b5', 'rf:b6', 'ch:c6', 'review'],
     'You measure, ship and defend the capstone. The business chapters come as refreshers, each with what changes when AI is involved.',
     'Clients ask who pays and how you would measure success. You can answer both for your own project.'],
   ['The job', 'A role matrix, a case study with real numbers, practice interviews, and a look back.',
-    ['rf:b7', 'try:role-matrix', 'try:case-study', 'try:interviews', 'try:retro', 'review'],
+    ['rf:b7', 'ch:c8', 'try:role-matrix', 'try:case-study', 'try:interviews', 'try:retro', 'review'],
     'The last week turns the project into proof for the job, and practises saying it aloud against a clock.',
     'A recruiter reads one page. The matrix shows you know the role; the case study shows a number you moved.'],
 ];
@@ -365,8 +391,9 @@ const xweeks = XW.map(([title, ship, items, why, job], i) => {
     if (k === 'ch') {
       const c = ch(ref);
       return { id: 'c:' + ref, kind: 'chapter', ch: ref, num: String(c.num), title: c.title,
-        mins: ref === 'ch21cap' ? 240 : c.minutes + (c.capstone ? TASK : 0),
-        what: ref === 'ch21cap' ? weeks.flatMap(w => w.steps).find(s => s.ch === 'ch21cap').what : WHAT.chapter };
+        /* the Track C capstone takes its own short version here, about two hours */
+        mins: ref === 'ch21cap' ? 240 : ref === 'c8' ? 120 : c.minutes + (c.capstone ? TASK : 0),
+        what: ref === 'c8' ? WHAT.trackcCap : ref === 'ch21cap' ? weeks.flatMap(w => w.steps).find(s => s.ch === 'ch21cap').what : WHAT.chapter };
     }
     if (k === 'try') return { id: 't:' + ref, kind: 'try', ...TRY[ref], ...(TRY[ref].app ? { app: TRY[ref].app } : {}) };
     if (it === 'review') return { id: 't:xreview-' + (i + 1), kind: 'look', title: 'Look back', mins: 5, what: WHAT.review };
@@ -405,7 +432,7 @@ const COUNTS = {
   appChapters: C.chapters.length,
   bookChapters: B.chapters.length,
   routes: {
-    full: { coreWeeks: weeks.length, withTrackCWeeks: null, hours: hoursOf(weeks) },
+    full: { coreWeeks: weeks.length, withTrackCWeeks: weeks.length + tweeks.length, hours: hoursOf(weeks) },
     experienced: { weeks: xweeks.length, includesTrackC: true, hours: hoursOf(xweeks) }
   }
 };
@@ -434,6 +461,8 @@ export const MONTHS = ${JSON.stringify(MONTHS, null, 1)};
    thing, so a chapter, a task or a book page ticked on one route is ticked on
    the other. A learner picks a route on the home page (S.route). */
 export const EXP_WEEKS = ${JSON.stringify(xweeks, null, 1)};
+/* Track C on the full route: optional weeks, each with the core week it follows. */
+export const TRACKC_WEEKS = ${JSON.stringify(tweeks, null, 1)};
 export const EXP_MONTHS = ${JSON.stringify(XMONTHS, null, 1)};
 
 /* Has this step been done, given a progress record (the playbook's saved state)? */

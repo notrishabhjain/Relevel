@@ -18,7 +18,7 @@
 import fs from 'node:fs';
 import p from 'node:path';
 import { RESOURCES, MONTHS, WEEKS, GATES, RULES } from './data.mjs';
-import { STEPS, COUNTS, EXP_WEEKS } from '../src/data/route.mjs';
+import { STEPS, COUNTS, EXP_WEEKS, TRACKC_WEEKS } from '../src/data/route.mjs';
 import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
 import { loadBook } from '../book/build.mjs';
@@ -533,7 +533,9 @@ export function buildPlan(root, outDir) {
   const R_ = COUNTS.routes;
   for (const t of TABS) text[t.md] = fs.readFileSync(p.join(src, t.md), 'utf8').replace(/\{\{weeks\}\}/g, String(COUNTS.weeks))
     .replace(/\{\{hours\}\}/g, String(R_.full.hours.avg)).replace(/\{\{hoursMax\}\}/g, String(R_.full.hours.max))
-    .replace(/\{\{xweeks\}\}/g, String(EXP_WEEKS.length)).replace(/\{\{xhours\}\}/g, String(R_.experienced.hours.avg));
+    .replace(/\{\{xweeks\}\}/g, String(EXP_WEEKS.length)).replace(/\{\{xhours\}\}/g, String(R_.experienced.hours.avg))
+    .replace(/\{\{withC\}\}/g, String(R_.full.withTrackCWeeks))
+    .replace(/\{\{trackcList\}\}/g, TRACKC_WEEKS.map(w => `- **${w.title}**, after week ${w.after}: ${w.steps.map(x => x.kind === 'chapter' ? x.num + '. ' + x.title : 'Book ' + x.n + ': ' + x.title).join('; ')}.`).join('\n'));
 
   /* recipes first: id -> title, and the weeks each recipe says it serves */
   const recipes = new Map(), recipeWeeks = new Map();

@@ -1,6 +1,6 @@
 /* Track C — AI project and delivery (audit plan, Phase 4). Optional, and
-   woven into the route next to the core chapters it builds on. These are
-   the first four of eight (C1–C4); C5–C8 follow in the second batch.
+   woven into the route next to the core chapters it builds on. Eight
+   chapters: C1–C8, with C8 the Track C capstone.
    Every line has its Hinglish in src/data/hing-rw-zz-p4-trackc.js. */
 window.PART8 = [
  {
@@ -1076,6 +1076,936 @@ window.PART8 = [
      "a": 2,
      "why": "A mix gets the cost of rules and the reach of a model.",
      "see": "Three kinds of tool"
+    }
+   ]
+  }
+ },
+ {
+  "id": "c5",
+  "num": "C5",
+  "part": 8,
+  "curriculumTier": "selective",
+  "phase": 6,
+  "prerequisites": [
+   "c4",
+   "ch185"
+  ],
+  "nextUnits": [
+   "c6"
+  ],
+  "minutes": 35,
+  "labs": [],
+  "title": "Buying AI: the RFP, the SOW and the SLA",
+  "concept": "Often you will buy an AI system rather than build one. Buying well means asking the right questions before you sign. You will write RFP questions that test a vendor on your own cases. You will list the deliverables a statement of work must name. And you will draft the service-level clauses that matter for AI: accuracy, speed, data handling, notice of model changes and a way out.",
+  "needs": [
+   [
+    "Build or buy is a decision you can measure",
+    "Chapter 18.5 compared a vendor with your own build.",
+    18.5
+   ],
+   [
+    "Write down what would change a decision",
+    "Your C4 decision record has a revisit line.",
+    "C4"
+   ]
+  ],
+  "takeaway": [
+   "Write RFP questions a vendor can only answer with evidence from your own cases.",
+   "Name the deliverables an AI statement of work must include.",
+   "Draft SLA clauses for accuracy, latency, data handling, model-change notice and exit.",
+   "Score vendors on measured results, not on demos."
+  ],
+  "story": [
+   [
+    "c",
+    "Before you start",
+    "Track C, optional, no code. Bring your golden dataset from earlier chapters. In this chapter it becomes your most useful buying tool."
+   ],
+   [
+    "p",
+    "Three documents shape most purchases. An RFP (request for proposal) is the list of questions you send to vendors. A SOW (statement of work) says what the vendor will deliver. An SLA (service-level agreement) says how well the service must run, and what happens when it does not."
+   ],
+   [
+    "h",
+    "RFP questions that need evidence"
+   ],
+   [
+    "p",
+    "A demo is a vendor’s best day. Your questions should show you their ordinary day, on your data. Think of hiring a cook: you do not ask for their best dish, you ask them to cook your family’s meal."
+   ],
+   [
+    "l",
+    [
+     "<strong>Run our test set.</strong> “Here are 50 cases we have labelled. Return your answers. We will score them.”",
+     "<strong>Show the failures.</strong> “Which of our cases did you get wrong, and why?”",
+     "<strong>Say where data goes.</strong> “Where is our data stored, for how long, and is it used to train any model?”",
+     "<strong>Say what changes.</strong> “How much notice do you give before you change the model behind the service?”"
+    ]
+   ],
+   [
+    "h",
+    "What the statement of work must name"
+   ],
+   [
+    "p",
+    "An ordinary SOW lists features. An AI SOW must also list the things that prove the features work, and keep working."
+   ],
+   [
+    "l",
+    [
+     "The evaluation report on the agreed golden dataset, before go-live and after every model change.",
+     "A runbook: how to switch the AI part off, and what the fallback is.",
+     "Access to traces and logs for your own audits, for an agreed period.",
+     "A handover pack: your data, your labels and your prompts, returned in a usable form."
+    ]
+   ],
+   [
+    "h",
+    "SLA clauses that matter for AI"
+   ],
+   [
+    "tb",
+    [
+     "Clause",
+     "What it says",
+     "Why AI needs it"
+    ],
+    [
+     [
+      "Accuracy",
+      "At least 95% on the agreed test set, measured each month",
+      "Uptime alone says nothing about wrong answers"
+     ],
+     [
+      "Latency",
+      "p95 under 2 seconds at our normal load",
+      "The slow tail is what users feel"
+     ],
+     [
+      "Data handling",
+      "Stored in India, kept 30 days, never used for training",
+      "Prompts can hold personal data"
+     ],
+     [
+      "Model-change notice",
+      "60 days’ notice, with a new evaluation report",
+      "A new model can break what worked"
+     ],
+     [
+      "Exit",
+      "Data, labels and prompts returned in 30 days; then deleted",
+      "You must be able to leave"
+     ]
+    ]
+   ],
+   [
+    "key",
+    "An AI contract without an accuracy clause on your own test set is a contract for uptime, not for quality."
+   ],
+   [
+    "pred",
+    {
+     "id": "c5-score",
+     "short": true,
+     "ph": "Which vendor, and why",
+     "ask": "Vendor A gave the best demo and the lowest price, but will not run your 50-case test set before signing. Vendor B costs 20% more, ran your test set and scored 93%, with its failures listed. Which do you shortlist?",
+     "reveal": "Vendor B. A vendor that will not run your test set is asking you to buy a demo. Vendor B gave you evidence, including its failures, which tells you where you will need human review. Then negotiate on price, or ask A to run the test set as a condition for staying in the process.",
+     "then": "Score every vendor on the same cases, with the same rules, written down before the bids arrive."
+    }
+   ],
+   [
+    "h",
+    "Buying for government"
+   ],
+   [
+    "p",
+    "Government buyers in India follow the General Financial Rules. Under Rule 149 of GFR 2017, goods and services that are available on GeM, the Government e-Marketplace, must be bought through it. So check GeM first, and write your evaluation criteria so they can be used there too."
+   ],
+   [
+    "c",
+    "Last verified: November 2026",
+    "GFR 2017 Rule 149 (as amended) and the Department of Expenditure’s office memoranda on GeM, listed on gem.gov.in. Procurement rules change, so check the current text with your finance team before a purchase."
+   ],
+   [
+    "h",
+    "Write the buying pack for an outside masking service"
+   ],
+   [
+    "p",
+    "The department may buy a masking service instead of running Bharat Privacy Guard itself. Write the pack it would send to vendors."
+   ],
+   [
+    "n",
+    [
+     "Write six RFP questions, at least two of which need your own test set to answer.",
+     "List the four SOW deliverables, with a date for each.",
+     "Draft the five SLA clauses with numbers.",
+     "Write the scoring rule you will use for every bid."
+    ]
+   ],
+   [
+    "p",
+    "You are done when you have:"
+   ],
+   [
+    "l",
+    [
+     "Six evidence-based RFP questions.",
+     "A SOW deliverables list and five SLA clauses with numbers.",
+     "A scoring rule written before the bids."
+    ]
+   ],
+   [
+    "c",
+    "Build it",
+    "Use the RFP, SOW and SLA clause library template on the Workbench. Short version for the route, about 25 minutes: steps 1 and 3."
+   ],
+   [
+    "h",
+    "What you have learned"
+   ],
+   [
+    "p",
+    "Buy on evidence, not demos. Ask vendors to run your test set and show their failures. Make the SOW name the evaluation report, the runbook, trace access and a handover pack. Put accuracy, latency, data handling, model-change notice and exit into the SLA. In government, check GeM first."
+   ],
+   [
+    "p",
+    "Next, in C6, the system is live. People review its answers, and one day something goes wrong."
+   ]
+  ],
+  "selfcheck": {
+   "kind": "check",
+   "pass": 0.8,
+   "items": [
+    {
+     "q": "Which RFP question gives you the strongest evidence?",
+     "opts": [
+      "“How accurate is your product?”",
+      "“Here are 50 cases we labelled. Return your answers, and we will score them.”",
+      "“Can we see a demo?”",
+      "“Which big clients use you?”"
+     ],
+     "a": 1,
+     "why": "A demo is a vendor’s best day; your test set shows their ordinary day.",
+     "see": "RFP questions that need evidence"
+    },
+    {
+     "q": "Which is an AI-specific deliverable a SOW should name?",
+     "opts": [
+      "A logo for the product",
+      "A weekly status email",
+      "A list of the vendor’s staff",
+      "An evaluation report on the agreed golden dataset, after every model change"
+     ],
+     "a": 3,
+     "why": "The SOW must name what proves the features keep working.",
+     "see": "What the statement of work must name"
+    },
+    {
+     "q": "Why does an AI SLA need an accuracy clause?",
+     "opts": [
+      "Because accuracy is always 100%",
+      "Because lawyers require it",
+      "Because uptime alone says nothing about wrong answers",
+      "It does not need one"
+     ],
+     "a": 2,
+     "why": "Without it, the contract is for uptime, not quality.",
+     "see": "SLA clauses that matter for AI"
+    },
+    {
+     "q": "What should the model-change clause require?",
+     "opts": [
+      "Notice before the change, with a new evaluation report",
+      "Nothing; vendors may change models freely",
+      "A new logo",
+      "A lower price"
+     ],
+     "a": 0,
+     "why": "A new model can break what worked.",
+     "see": "SLA clauses that matter for AI"
+    },
+    {
+     "q": "A vendor will not run your test set before signing. What does that tell you?",
+     "opts": [
+      "They are the most accurate",
+      "Test sets are not needed",
+      "Their price must be lowest",
+      "You would be buying a demo, not evidence"
+     ],
+     "a": 3,
+     "why": "Shortlist vendors that give evidence on your cases.",
+     "see": "RFP questions that need evidence"
+    },
+    {
+     "q": "In Indian government buying, what does GFR 2017 Rule 149 require?",
+     "opts": [
+      "Every purchase goes to open tender",
+      "Goods and services available on GeM are bought through GeM",
+      "Only foreign vendors may bid",
+      "AI may not be bought"
+     ],
+     "a": 1,
+     "why": "Check GeM first.",
+     "see": "Buying for government"
+    }
+   ]
+  }
+ },
+ {
+  "id": "c6",
+  "num": "C6",
+  "part": 8,
+  "curriculumTier": "selective",
+  "phase": 6,
+  "prerequisites": [
+   "c3",
+   "ch18s"
+  ],
+  "nextUnits": [
+   "c7"
+  ],
+  "minutes": 35,
+  "labs": [],
+  "title": "People in the loop, and incident operations",
+  "concept": "Many AI systems keep a person in the loop: someone who reviews what the model is unsure about. That only works if the queue is designed, the reviewers are trained and the staff actually adopt the tool. You will design a review queue, plan the change for the people who use it, and write an incident runbook timed to India’s reporting clocks.",
+  "needs": [
+   [
+    "Report clocks: CERT-In’s 6 hours and the DPDP breach notices",
+    "Chapters 16.5 and 31 set them out.",
+    31
+   ],
+   [
+    "A rollout needs a switch and a fallback",
+    "You planned both in C3.",
+    "C3"
+   ]
+  ],
+  "takeaway": [
+   "Design a review queue: what goes to people, how fast, and how reviewers are checked.",
+   "Plan staff adoption: training, a feedback route and a measure of real use.",
+   "Write an incident runbook with a clock: detect, contain, report and review."
+  ],
+  "story": [
+   [
+    "c",
+    "Before you start",
+    "Track C, optional, no code. Keep your C3 rollout plan open; this chapter runs the system after it is live."
+   ],
+   [
+    "h",
+    "Designing the review queue"
+   ],
+   [
+    "p",
+    "A person in the loop is like a senior checking a junior’s work. It helps only if the senior sees the right files, has time to read them, and is checked too."
+   ],
+   [
+    "l",
+    [
+     "<strong>What goes in.</strong> Only the cases the model is unsure about, plus a small random sample of the sure ones, so you learn whether “sure” can be trusted.",
+     "<strong>How fast.</strong> A target time for each case, set by what waiting costs the citizen, and a plan for when the queue is full.",
+     "<strong>Checking the checkers.</strong> A second reviewer re-checks a sample. If two reviewers often disagree, the rule they follow is unclear."
+    ]
+   ],
+   [
+    "key",
+    "A reviewer who approves everything is a rubber stamp. Measure how often reviewers change the model’s answer."
+   ],
+   [
+    "h",
+    "Helping staff adopt it"
+   ],
+   [
+    "p",
+    "A tool nobody uses has a perfect score and no value. Plan the change for the staff as carefully as the software. Show them what changes in their day, and train them on real cases. Give them one easy way to report a wrong answer. Then measure real use, not logins."
+   ],
+   [
+    "h",
+    "The incident runbook, with a clock"
+   ],
+   [
+    "p",
+    "An incident runbook is a fire drill on paper. Write it before the fire. In India, two clocks may start at once. One is CERT-In’s 6 hours for listed cyber incidents. The other is the DPDP duty to tell affected people and the Board without delay, with a full report to the Board within 72 hours."
+   ],
+   [
+    "tb",
+    [
+     "When",
+     "What happens",
+     "Who"
+    ],
+    [
+     [
+      "Minute 0",
+      "Someone notices; the on-call person is paged",
+      "Anyone, then on-call"
+     ],
+     [
+      "Within 30 minutes",
+      "Contain: switch the AI part off, fallback on, keep the logs",
+      "On-call"
+     ],
+     [
+      "Within 6 hours",
+      "If CERT-In lists the incident, report it through the named contact",
+      "Security lead"
+     ],
+     [
+      "Without delay",
+      "If personal data leaked: tell the affected people and the Board",
+      "Data Protection Officer"
+     ],
+     [
+      "Within 72 hours",
+      "Full report to the Data Protection Board",
+      "Data Protection Officer"
+     ],
+     [
+      "Within 2 weeks",
+      "Blameless review: cause, fix, and a new test case",
+      "Delivery Manager"
+     ]
+    ]
+   ],
+   [
+    "pred",
+    {
+     "id": "c6-clock",
+     "short": true,
+     "ph": "What you do first",
+     "ask": "At 11 p.m., a reviewer notices that unmasked Aadhaar numbers have been showing on a public page since 6 p.m. Your manager says, “Let’s look at it in the morning.” What do you do?",
+     "reveal": "Follow the runbook now, not in the morning. Contain first: switch the AI part off, turn the fallback on, take the page down and keep the logs. Personal data has leaked, so the DPDP clock has started: the affected people and the Board must be told without delay. Ask the security lead whether this is an incident CERT-In lists; if it is, the 6 hours run from when it was noticed.",
+     "then": "A runbook is only useful if it overrules “let’s look at it in the morning”."
+    }
+   ],
+   [
+    "c",
+    "Last verified: November 2026",
+    "The reporting clocks were checked for this course. CERT-In’s Directions of 28 April 2022 set 6 hours. The DPDP Rules 2025 say to tell affected people and the Board without delay, with a full report within 72 hours; the main duties start on 13 May 2027. Check each with your legal team for your organisation."
+   ],
+   [
+    "h",
+    "Write the HITL procedure and the incident runbook for the guard"
+   ],
+   [
+    "p",
+    "The guard is live on the portal. Write how people review its unsure cases, and what happens, minute by minute, when something leaks."
+   ],
+   [
+    "n",
+    [
+     "Write the queue rule: which cases go to people, the sample of sure cases, and the time target.",
+     "Write how reviewers are trained and checked, and the number you will watch.",
+     "Write the timed incident runbook, with a named person at each step."
+    ]
+   ],
+   [
+    "p",
+    "You are done when you have:"
+   ],
+   [
+    "l",
+    [
+     "A queue rule with a time target and a sample of sure cases.",
+     "A reviewer check with a number to watch.",
+     "A timed incident runbook with names."
+    ]
+   ],
+   [
+    "c",
+    "Build it",
+    "Use the HITL operating procedure template on the Workbench. Short version for the route, about 25 minutes: steps 1 and 3."
+   ],
+   [
+    "h",
+    "What you have learned"
+   ],
+   [
+    "p",
+    "A review queue needs the right cases, a time target and checks on the checkers. Staff adoption is planned like software and measured by real use. And an incident runbook, written in advance, runs on a clock: contain in minutes, report within 6 hours where CERT-In applies, tell people without delay when data leaks, and review without blame."
+   ],
+   [
+    "p",
+    "Next, in C7, everything comes together inside a government department, with its own approvals and audits."
+   ]
+  ],
+  "selfcheck": {
+   "kind": "check",
+   "pass": 0.8,
+   "items": [
+    {
+     "q": "Which cases should go to the human review queue?",
+     "opts": [
+      "The unsure ones, plus a small random sample of the sure ones",
+      "Every single case",
+      "None; the model is enough",
+      "Only the cases from VIP users"
+     ],
+     "a": 0,
+     "why": "The sample tells you whether “sure” can be trusted.",
+     "see": "Designing the review queue"
+    },
+    {
+     "q": "How do you spot a rubber-stamp reviewer?",
+     "opts": [
+      "They work slowly",
+      "They ask many questions",
+      "They take breaks",
+      "They almost never change the model’s answer"
+     ],
+     "a": 3,
+     "why": "Measure how often reviewers change the answer, and re-check a sample.",
+     "see": "Designing the review queue"
+    },
+    {
+     "q": "How should staff adoption be measured?",
+     "opts": [
+      "By the number of training sessions held",
+      "By real use in their daily work, not by logins",
+      "By the tool’s accuracy",
+      "It cannot be measured"
+     ],
+     "a": 1,
+     "why": "A tool nobody uses has a perfect score and no value.",
+     "see": "Helping staff adopt it"
+    },
+    {
+     "q": "An incident leaks personal data at 6 p.m. What is the first step?",
+     "opts": [
+      "Contain: switch the AI part off, turn the fallback on, keep the logs",
+      "Wait until morning",
+      "Delete the logs",
+      "Post on social media"
+     ],
+     "a": 0,
+     "why": "Contain in minutes, then report on the clock.",
+     "see": "The incident runbook, with a clock"
+    },
+    {
+     "q": "Within how many hours must a listed cyber incident be reported to CERT-In?",
+     "opts": [
+      "24 hours",
+      "72 hours",
+      "6 hours",
+      "7 days"
+     ],
+     "a": 2,
+     "why": "The 6 hours run from when the incident is noticed.",
+     "see": "The incident runbook, with a clock"
+    },
+    {
+     "q": "Under the DPDP Rules, when is the full report to the Board due after a breach?",
+     "opts": [
+      "Within 6 hours",
+      "Within 72 hours, after telling the Board without delay",
+      "Within 30 days",
+      "Only if a citizen complains"
+     ],
+     "a": 1,
+     "why": "Affected people are also told without delay.",
+     "see": "The incident runbook, with a clock"
+    }
+   ]
+  }
+ },
+ {
+  "id": "c7",
+  "num": "C7",
+  "part": 8,
+  "curriculumTier": "selective",
+  "phase": 6,
+  "prerequisites": [
+   "c5",
+   "c6"
+  ],
+  "nextUnits": [
+   "c8"
+  ],
+  "minutes": 40,
+  "labs": [],
+  "title": "Delivering AI in government",
+  "concept": "Government work adds its own gates: written approvals, audit trails, buying through GeM, hosting in India, accessibility and a security audit before go-live. None of them is hard on its own. Missing one can stop a launch on the last day. You will build a go-live readiness checklist that names each gate, who signs it and how long it takes.",
+  "needs": [
+   [
+    "Buying rules and SLA clauses",
+    "You drafted them in C5.",
+    "C5"
+   ],
+   [
+    "Reporting clocks and a runbook",
+    "You wrote one in C6.",
+    "C6"
+   ]
+  ],
+  "takeaway": [
+   "List the government gates an AI service must pass before go-live, and who owns each.",
+   "Keep an audit trail that shows who approved what, and on what evidence.",
+   "Plan the long lead items early: the security audit, accessibility and hosting."
+  ],
+  "story": [
+   [
+    "c",
+    "Before you start",
+    "Track C, optional, no code. This chapter is about India’s central and state government. Rules differ between departments, so treat it as a map of what to ask, not as legal advice."
+   ],
+   [
+    "p",
+    "In a company, a launch can move fast if the team agrees. In government, a launch moves when the file moves. Every decision needs a written approval at the right level, and an auditor may read the file years later."
+   ],
+   [
+    "h",
+    "The gates before go-live"
+   ],
+   [
+    "n",
+    [
+     "<strong>Approval and audit trail.</strong> The decision to use AI, its purpose and its limits are approved in writing, with the evaluation report attached. Every later change is approved the same way.",
+     "<strong>Buying.</strong> Under GFR 2017 Rule 149, goods and services available on GeM must be bought through GeM.",
+     "<strong>Hosting and data in India.</strong> Government data usually stays in India, on a MeitY-empanelled cloud, audited by STQC. Check where every part runs, including the model.",
+     "<strong>Data protection.</strong> The DPDP Act applies to public bodies too, with some exemptions for the State in specific cases. Ask the legal team which duties apply to your service.",
+     "<strong>Accessibility.</strong> Government websites and apps follow GIGW 3.0, which aims for WCAG 2.1 Level AA. STQC certifies websites against it.",
+     "<strong>Security audit.</strong> Before production hosting, GIGW asks for a security audit and a clearance certificate from NIC, STQC, an STQC-empanelled lab or a CERT-In-empanelled auditor."
+    ]
+   ],
+   [
+    "key",
+    "The security audit and the accessibility check take weeks. Book them when you start building, not when you finish."
+   ],
+   [
+    "pred",
+    {
+     "id": "c7-late",
+     "short": true,
+     "ph": "What went wrong, and what now",
+     "ask": "The guard passes every evaluation in March. The portal team plans go-live for 1 April. On 25 March, someone asks for the security clearance certificate. Nobody has booked the audit. What happened, and what do you do now?",
+     "reveal": "A long-lead gate was treated as a last step. Do not go live without the certificate. Book a CERT-In-empanelled or STQC auditor at once, move the date, and tell the approvers in writing why. Then put every long-lead gate on the plan from week one, each with an owner and a booking date.",
+     "then": "A checklist read on the last day is a list of reasons for delay. Read it on the first day."
+    }
+   ],
+   [
+    "h",
+    "A sector example: banking"
+   ],
+   [
+    "p",
+    "Sector regulators add their own expectations. For banks and lenders, the Reserve Bank of India’s FREE-AI report of August 2025 sets out seven principles and 26 recommendations. A public-sector bank would read it alongside everything above."
+   ],
+   [
+    "c",
+    "Last verified: November 2026",
+    "GIGW 3.0 and its security guideline 5.3.1, on guidelines.india.gov.in; STQC website quality certification; GFR 2017 Rule 149 and the GeM office memoranda; MeitY cloud empanelment through STQC audits. Rules differ by department and change over time, so confirm each gate with the department’s own IT and finance teams."
+   ],
+   [
+    "h",
+    "Build the go-live readiness checklist for the department"
+   ],
+   [
+    "p",
+    "Before the guard goes live on the state portal, the department needs a checklist that names every gate, its owner and its lead time."
+   ],
+   [
+    "n",
+    [
+     "List the six gates, each with its owner and its lead time.",
+     "Put the two longest gates on a calendar, starting from week one.",
+     "Write what goes into the approval file, so an auditor can follow it later."
+    ]
+   ],
+   [
+    "p",
+    "You are done when you have:"
+   ],
+   [
+    "l",
+    [
+     "A checklist of six gates with owners and lead times.",
+     "A calendar with the long-lead gates booked early.",
+     "A list of what goes into the approval file."
+    ]
+   ],
+   [
+    "c",
+    "Build it",
+    "Use the Public-sector go-live readiness checklist template on the Workbench. Short version for the route, about 25 minutes: steps 1 and 2."
+   ],
+   [
+    "h",
+    "What you have learned"
+   ],
+   [
+    "p",
+    "Government delivery adds gates: written approvals and an audit trail, buying through GeM, hosting and data in India, DPDP duties, GIGW accessibility and a security audit before hosting. Book the long ones early, name an owner for each, and keep the file complete enough for an auditor to follow years later."
+   ],
+   [
+    "p",
+    "Next, in C8, you bring all of Track C together into one delivery plan."
+   ]
+  ],
+  "selfcheck": {
+   "kind": "check",
+   "pass": 0.8,
+   "items": [
+    {
+     "q": "Which government gate takes the longest and should be booked first?",
+     "opts": [
+      "The security audit and clearance certificate",
+      "Choosing the logo",
+      "Writing the press note",
+      "Picking a meeting room"
+     ],
+     "a": 0,
+     "why": "Book the long-lead gates when you start building.",
+     "see": "The gates before go-live"
+    },
+    {
+     "q": "Who can issue the security clearance GIGW asks for before hosting?",
+     "opts": [
+      "The vendor that built the system",
+      "Any software company",
+      "NIC, STQC, an STQC-empanelled lab or a CERT-In-empanelled auditor",
+      "The project team itself"
+     ],
+     "a": 2,
+     "why": "CERT-In lists empanelled auditors; the organisation chooses one.",
+     "see": "The gates before go-live"
+    },
+    {
+     "q": "Which accessibility level does GIGW 3.0 aim for?",
+     "opts": [
+      "No accessibility rules",
+      "WCAG 2.1 Level AA",
+      "Colour contrast only",
+      "WCAG 1.0 Level A"
+     ],
+     "a": 1,
+     "why": "STQC certifies websites against GIGW.",
+     "see": "The gates before go-live"
+    },
+    {
+     "q": "Where does government data usually have to stay?",
+     "opts": [
+      "Anywhere the vendor likes",
+      "Only on staff laptops",
+      "In the cheapest region worldwide",
+      "In India, for example on a MeitY-empanelled cloud"
+     ],
+     "a": 3,
+     "why": "Check where every part runs, including the model.",
+     "see": "The gates before go-live"
+    },
+    {
+     "q": "Why keep an audit trail of approvals?",
+     "opts": [
+      "Because files look neater",
+      "To slow the project down",
+      "So an auditor can see who approved what, and on what evidence, years later",
+      "It is optional in government"
+     ],
+     "a": 2,
+     "why": "Attach the evaluation report to every approval.",
+     "see": "The gates before go-live"
+    },
+    {
+     "q": "Does the DPDP Act apply to public bodies?",
+     "opts": [
+      "Yes, with some exemptions for the State in specific cases, so check with legal",
+      "No, never",
+      "Only to banks",
+      "Only to private hospitals"
+     ],
+     "a": 0,
+     "why": "Ask the legal team which duties apply to your service.",
+     "see": "The gates before go-live"
+    }
+   ]
+  }
+ },
+ {
+  "id": "c8",
+  "num": "C8",
+  "part": 8,
+  "curriculumTier": "selective",
+  "phase": 6,
+  "prerequisites": [
+   "c1",
+   "c2",
+   "c3",
+   "c4",
+   "c5",
+   "c6",
+   "c7"
+  ],
+  "nextUnits": [],
+  "minutes": 240,
+  "labs": [],
+  "title": "Track C capstone: a delivery plan for a government portal",
+  "concept": "This is the project for Track C. You write one delivery plan for adding Bharat Privacy Guard to an existing government portal, using everything from C1 to C7. A plan a department could approve, fund and audit is worth more in an interview than any single template.",
+  "needs": [
+   [
+    "Every Track C template",
+    "You filled them in C1 to C7.",
+    "C7"
+   ],
+   [
+    "The core capstone",
+    "Chapter 34 shipped the guard itself.",
+    34
+   ]
+  ],
+  "takeaway": [
+   "Join the Track C templates into one delivery plan a department could approve.",
+   "Defend the plan’s riskiest assumption with evidence.",
+   "Present it in ten minutes to someone who can say no."
+  ],
+  "story": [
+   [
+    "c",
+    "Before you start",
+    "Track C, optional. This is the longest Track C chapter: about four hours. Have your C1 to C7 templates open on the Workbench."
+   ],
+   [
+    "p",
+    "The situation: a state department runs a citizen grievance portal. Citizens type complaints in English, Hindi and Hinglish, often with Aadhaar numbers, phone numbers and addresses. The department wants Bharat Privacy Guard to mask them before staff and outside tools see the text."
+   ],
+   [
+    "h",
+    "What the plan contains"
+   ],
+   [
+    "n",
+    [
+     "<strong>Charter and RACI</strong> from C1: the goal score, the three data gates, one accountable person per AI job, and the review-board decision.",
+     "<strong>Spikes</strong> from C2: the open questions, such as handwriting, each with a time box and a kill criterion.",
+     "<strong>Integration and rollout</strong> from C3: the narrow door into the portal, shadow mode, the canary, the fallback and the model-migration checklist.",
+     "<strong>Tool choices</strong> from C4: rules for IDs, a model only for unclear context, each with its record.",
+     "<strong>Buying</strong> from C5: what is bought, through GeM, with which SLA clauses.",
+     "<strong>Operations</strong> from C6: the review queue, staff adoption and the timed incident runbook.",
+     "<strong>Government gates</strong> from C7: every gate with its owner, booked from week one."
+    ]
+   ],
+   [
+    "key",
+    "A delivery plan is judged by its weakest gate. Read it as the auditor would, and fix the gate you would fail first."
+   ],
+   [
+    "try",
+    {
+     "id": "c8-weak",
+     "mins": 10,
+     "min": 80,
+     "rows": 5,
+     "task": "Read your plan as a sceptical finance secretary. Write the one question you are most afraid they will ask, and your answer with evidence.",
+     "ph": "Their question: … My answer: … The evidence: …",
+     "after": "If your answer has no number in it, the evidence is missing. Go back to the template that should hold it."
+    }
+   ],
+   [
+    "h",
+    "Write and defend the delivery plan"
+   ],
+   [
+    "p",
+    "Bring C1 to C7 together into one delivery plan for adding Bharat Privacy Guard to the state grievance portal, then defend it."
+   ],
+   [
+    "n",
+    [
+     "Fill each section of the delivery plan from your C1 to C7 templates.",
+     "Put every gate and spike on one timeline, with owners and lead times.",
+     "Write the three biggest risks, each with the gate or test that catches it.",
+     "Present it in ten minutes to someone who can say no, and note every question you could not answer."
+    ]
+   ],
+   [
+    "p",
+    "You are done when you have:"
+   ],
+   [
+    "l",
+    [
+     "A complete delivery plan with every section filled.",
+     "One timeline with every gate and spike.",
+     "A list of questions you could not answer, with what you will do about each."
+    ]
+   ],
+   [
+    "c",
+    "Build it",
+    "Use the Delivery plan template on the Workbench. Short version for the route, about 2 hours: steps 1, 2 and 4."
+   ],
+   [
+    "h",
+    "What you have learned"
+   ],
+   [
+    "p",
+    "Track C was the project half of the course: phases and owners, spikes, rollout into old systems, the right tool, buying, people in the loop, incidents, and government gates. The delivery plan puts them on one page that a department can approve, fund and audit."
+   ]
+  ],
+  "selfcheck": {
+   "kind": "check",
+   "pass": 0.8,
+   "items": [
+    {
+     "q": "What is the Track C capstone?",
+     "opts": [
+      "A new model trained from scratch",
+      "A marketing plan",
+      "A list of job adverts",
+      "One delivery plan for adding the guard to an existing government portal"
+     ],
+     "a": 3,
+     "why": "It joins C1 to C7 into a plan a department can approve, fund and audit.",
+     "see": "What the plan contains"
+    },
+    {
+     "q": "How is a delivery plan judged?",
+     "opts": [
+      "By its length",
+      "By its colours",
+      "By its weakest gate",
+      "By its strongest section"
+     ],
+     "a": 2,
+     "why": "Read it as the auditor would, and fix the gate you would fail first.",
+     "see": "What the plan contains"
+    },
+    {
+     "q": "Which part comes from C3?",
+     "opts": [
+      "The narrow door into the portal, shadow mode, the canary and the fallback",
+      "The RFP questions",
+      "The review-board decision",
+      "The GeM purchase"
+     ],
+     "a": 0,
+     "why": "C3 is rollout and Day-2 operations.",
+     "see": "What the plan contains"
+    },
+    {
+     "q": "An answer to the finance secretary has no number in it. What does that mean?",
+     "opts": [
+      "The answer is strong",
+      "Numbers are not needed in government",
+      "Add a chart instead",
+      "The evidence is missing; go back to the template that should hold it"
+     ],
+     "a": 3,
+     "why": "A plan is defended with evidence, not confidence.",
+     "see": "What the plan contains"
+    },
+    {
+     "q": "Who should you present the plan to?",
+     "opts": [
+      "Only your friends",
+      "Someone who can say no",
+      "Nobody; just publish it",
+      "Only the vendor"
+     ],
+     "a": 1,
+     "why": "Note every question you could not answer.",
+     "see": "What the plan contains"
     }
    ]
   }

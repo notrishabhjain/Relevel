@@ -1,4 +1,4 @@
-/* Hinglish for Track C, chapters C1–C4, their quizzes, templates and terms (audit plan, Phase 4). Keyed on the English. */
+/* Hinglish for Track C, chapters C1–C8, their quizzes, templates and terms (audit plan, Phase 4). Keyed on the English. */
 Object.assign(window.HING = window.HING || {}, {
   "The AI project lifecycle: phases, gates and who owns what":
     "AI project lifecycle: charan, gates aur kaun kiska maalik hai",
@@ -458,6 +458,388 @@ Object.assign(window.HING = window.HING || {}, {
     "Golden dataset par kam se kam ek naapi gayi tulna.",
   "Decision records that name what would change the choice.":
     "Aise decision records jo bataayein ki kya cheez chunaav badlegi.",
+  "Last verified: November 2026":
+    "Aakhri baar jaancha gaya: November 2026",
+  "Buying AI: the RFP, the SOW and the SLA":
+    "AI khareedna: RFP, SOW aur SLA",
+  "Often you will buy an AI system rather than build one. Buying well means asking the right questions before you sign. You will write RFP questions that test a vendor on your own cases. You will list the deliverables a statement of work must name. And you will draft the service-level clauses that matter for AI: accuracy, speed, data handling, notice of model changes and a way out.":
+    "Aksar aap AI system banane ke bajaye khareedenge. Achhi tarah khareedne ka matlab hai sign karne se pehle sahi sawaal poochhna. Aap aise RFP sawaal likhenge jo vendor ko aapke apne cases par jaanchein. Aap woh deliverables list karenge jo statement of work mein hone chahiye. Aur aap AI ke liye zaroori service-level clauses likhenge: sateekta, speed, data ka sambhaal, model badlaav ki soochna aur nikalne ka raasta.",
+  "Build or buy is a decision you can measure":
+    "Build ya buy ek aisa faisla hai jise naapa ja sakta hai",
+  "Chapter 18.5 compared a vendor with your own build.":
+    "Chapter 18.5 ne vendor ko aapke apne build se milaya.",
+  "Write down what would change a decision":
+    "Likhiye ki kya cheez faisla badlegi",
+  "Your C4 decision record has a revisit line.":
+    "Aapke C4 decision record mein dobara-dekhne wali line hai.",
+  "Write RFP questions a vendor can only answer with evidence from your own cases.":
+    "Aise RFP sawaal likhiye jinka jawaab vendor sirf aapke apne cases ke saboot se de sake.",
+  "Name the deliverables an AI statement of work must include.":
+    "Woh deliverables bataiye jo AI statement of work mein hone chahiye.",
+  "Draft SLA clauses for accuracy, latency, data handling, model-change notice and exit.":
+    "Sateekta, latency, data sambhaal, model-badlaav soochna aur exit ke SLA clauses likhiye.",
+  "Score vendors on measured results, not on demos.":
+    "Vendors ko demo par nahi, naape gaye nateejon par score kijiye.",
+  "Track C, optional, no code. Bring your golden dataset from earlier chapters. In this chapter it becomes your most useful buying tool.":
+    "Track C, vaikalpik, bina code. Pichhle chapters se apna golden dataset laiye. Is chapter mein yeh aapka sabse kaam ka khareedne ka tool ban jaata hai.",
+  "Three documents shape most purchases. An RFP (request for proposal) is the list of questions you send to vendors. A SOW (statement of work) says what the vendor will deliver. An SLA (service-level agreement) says how well the service must run, and what happens when it does not.":
+    "Zyadatar khareed teen documents se aakaar leti hai. RFP (request for proposal) sawaalon ki woh list hai jo aap vendors ko bhejte hain. SOW (statement of work) batata hai ki vendor kya deliver karega. SLA (service-level agreement) batata hai ki seva kitni achhi chalni chahiye, aur na chalne par kya hota hai.",
+  "RFP questions that need evidence":
+    "Aise RFP sawaal jinhe saboot chahiye",
+  "A demo is a vendor’s best day. Your questions should show you their ordinary day, on your data. Think of hiring a cook: you do not ask for their best dish, you ask them to cook your family’s meal.":
+    "Demo vendor ka sabse achha din hai. Aapke sawaal unka saadharan din dikhane chahiye, aapke data par. Sochiye ek rasoiya rakhna: aap unki sabse achhi dish nahi maangte, aap unse apne parivaar ka khana banwate hain.",
+  "<strong>Run our test set.</strong> “Here are 50 cases we have labelled. Return your answers. We will score them.”":
+    "<strong>Hamara test set chalaiye.</strong> “Yeh 50 cases hain jo humne label kiye hain. Apne jawaab lautaiye. Hum unhe score karenge.”",
+  "<strong>Show the failures.</strong> “Which of our cases did you get wrong, and why?”":
+    "<strong>Galtiyan dikhaiye.</strong> “Hamare kaunse cases aapne galat kiye, aur kyun?”",
+  "<strong>Say where data goes.</strong> “Where is our data stored, for how long, and is it used to train any model?”":
+    "<strong>Data kahan jaata hai, bataiye.</strong> “Hamara data kahan rakha jaata hai, kitne samay tak, aur kya ise kisi model ko sikhane mein use kiya jaata hai?”",
+  "<strong>Say what changes.</strong> “How much notice do you give before you change the model behind the service?”":
+    "<strong>Kya badalta hai, bataiye.</strong> “Seva ke peechhe ka model badalne se pehle aap kitni soochna dete hain?”",
+  "What the statement of work must name":
+    "Statement of work mein kya hona zaroori hai",
+  "An ordinary SOW lists features. An AI SOW must also list the things that prove the features work, and keep working.":
+    "Saadharan SOW features list karta hai. AI SOW ko woh cheezein bhi list karni chahiye jo saabit karein ki features kaam karte hain, aur karte rehte hain.",
+  "The evaluation report on the agreed golden dataset, before go-live and after every model change.":
+    "Tay golden dataset par evaluation report, go-live se pehle aur har model badlaav ke baad.",
+  "A runbook: how to switch the AI part off, and what the fallback is.":
+    "Ek runbook: AI hissa kaise band karein, aur fallback kya hai.",
+  "Access to traces and logs for your own audits, for an agreed period.":
+    "Apne audits ke liye traces aur logs tak pahunch, ek tay samay tak.",
+  "A handover pack: your data, your labels and your prompts, returned in a usable form.":
+    "Ek handover pack: aapka data, aapke labels aur aapke prompts, use karne laayak roop mein lautaye hue.",
+  "SLA clauses that matter for AI":
+    "AI ke liye zaroori SLA clauses",
+  "Clause":
+    "Clause",
+  "What it says":
+    "Yeh kya kehta hai",
+  "Why AI needs it":
+    "AI ko iski zaroorat kyun",
+  "Accuracy":
+    "Sateekta",
+  "At least 95% on the agreed test set, measured each month":
+    "Tay test set par kam se kam 95%, har mahine naapa hua",
+  "Uptime alone says nothing about wrong answers":
+    "Sirf uptime galat jawaabon ke baare mein kuch nahi kehta",
+  "Latency":
+    "Latency",
+  "p95 under 2 seconds at our normal load":
+    "Hamare saadharan load par p95 2 second se kam",
+  "The slow tail is what users feel":
+    "Dheemi poonchh hi user mehsoos karte hain",
+  "Data handling":
+    "Data sambhaal",
+  "Stored in India, kept 30 days, never used for training":
+    "India mein rakha, 30 din, kabhi training mein nahi",
+  "Prompts can hold personal data":
+    "Prompts mein personal data ho sakta hai",
+  "Model-change notice":
+    "Model-badlaav soochna",
+  "60 days’ notice, with a new evaluation report":
+    "60 din ki soochna, nayi evaluation report ke saath",
+  "A new model can break what worked":
+    "Naya model chalti cheez tod sakta hai",
+  "Exit":
+    "Exit",
+  "Data, labels and prompts returned in 30 days; then deleted":
+    "30 din mein data, labels aur prompts lautaye; phir mitaye",
+  "You must be able to leave":
+    "Aapko chhod sakne ki azaadi chahiye",
+  "An AI contract without an accuracy clause on your own test set is a contract for uptime, not for quality.":
+    "Aapke apne test set par sateekta clause ke bina AI contract uptime ka contract hai, quality ka nahi.",
+  "Which vendor, and why":
+    "Kaunsa vendor, aur kyun",
+  "Vendor A gave the best demo and the lowest price, but will not run your 50-case test set before signing. Vendor B costs 20% more, ran your test set and scored 93%, with its failures listed. Which do you shortlist?":
+    "Vendor A ne sabse achha demo aur sabse kam daam diya, par sign karne se pehle aapka 50-case test set chalane se mana karta hai. Vendor B 20% mehenga hai, usne aapka test set chalaya aur 93% score kiya, apni galtiyon ki list ke saath. Aap kise shortlist karenge?",
+  "Vendor B. A vendor that will not run your test set is asking you to buy a demo. Vendor B gave you evidence, including its failures, which tells you where you will need human review. Then negotiate on price, or ask A to run the test set as a condition for staying in the process.":
+    "Vendor B. Jo vendor aapka test set nahi chalata, woh aapse demo khareedne ko keh raha hai. Vendor B ne aapko saboot diya, galtiyon samet, jo batata hai ki kahan aapko insaani review chahiye hoga. Phir daam par baat kijiye, ya A se prakriya mein bane rehne ki shart ke roop mein test set chalwaiye.",
+  "Score every vendor on the same cases, with the same rules, written down before the bids arrive.":
+    "Har vendor ko ek hi cases par, ek hi niyamon se score kijiye, jo bids aane se pehle likhe gaye hon.",
+  "Buying for government":
+    "Sarkar ke liye khareedna",
+  "Government buyers in India follow the General Financial Rules. Under Rule 149 of GFR 2017, goods and services that are available on GeM, the Government e-Marketplace, must be bought through it. So check GeM first, and write your evaluation criteria so they can be used there too.":
+    "India mein sarkari khareedaar General Financial Rules maante hain. GFR 2017 ke Rule 149 ke tahat, jo goods aur services GeM, yaani Government e-Marketplace, par uplabdh hain, unhe wahin se khareedna hota hai. Isliye pehle GeM dekhiye, aur apne evaluation criteria aise likhiye ki woh wahan bhi use ho sakein.",
+  "GFR 2017 Rule 149 (as amended) and the Department of Expenditure’s office memoranda on GeM, listed on gem.gov.in. Procurement rules change, so check the current text with your finance team before a purchase.":
+    "GFR 2017 Rule 149 (sanshodhit) aur GeM par Department of Expenditure ke office memoranda, gem.gov.in par listed. Khareed ke niyam badalte hain, isliye khareedne se pehle apni finance team ke saath maujooda text jaanchiye.",
+  "Buy on evidence, not demos. Ask vendors to run your test set and show their failures. Make the SOW name the evaluation report, the runbook, trace access and a handover pack. Put accuracy, latency, data handling, model-change notice and exit into the SLA. In government, check GeM first.":
+    "Demo par nahi, saboot par khareediye. Vendors se apna test set chalwaiye aur unki galtiyan dekhiye. SOW mein evaluation report, runbook, trace access aur handover pack likhwaiye. SLA mein sateekta, latency, data sambhaal, model-badlaav soochna aur exit daaliye. Sarkar mein pehle GeM dekhiye.",
+  "Next, in C6, the system is live. People review its answers, and one day something goes wrong.":
+    "Aage, C6 mein, system live hai. Log iske jawaab review karte hain, aur ek din kuch galat ho jaata hai.",
+  "Write the buying pack for an outside masking service":
+    "Bahari masking seva ke liye khareed pack likhiye",
+  "The department may buy a masking service instead of running Bharat Privacy Guard itself. Write the pack it would send to vendors.":
+    "Vibhaag Bharat Privacy Guard khud chalane ke bajaye ek masking seva khareed sakta hai. Woh pack likhiye jo woh vendors ko bhejega.",
+  "Use the RFP, SOW and SLA clause library template on the Workbench. Short version for the route, about 25 minutes: steps 1 and 3.":
+    "Workbench par RFP, SOW and SLA clause library template use kijiye. Route ke liye chhota version, lagbhag 25 minute: kadam 1 aur 3.",
+  "Write six RFP questions, at least two of which need your own test set to answer.":
+    "Chhe RFP sawaal likhiye, jinmein se kam se kam do ka jawaab aapke apne test set ke bina na diya ja sake.",
+  "List the four SOW deliverables, with a date for each.":
+    "Chaar SOW deliverables list kijiye, har ek ki taareekh ke saath.",
+  "Draft the five SLA clauses with numbers.":
+    "Paanch SLA clauses numbers ke saath likhiye.",
+  "Write the scoring rule you will use for every bid.":
+    "Woh scoring niyam likhiye jo aap har bid par use karenge.",
+  "Six evidence-based RFP questions.":
+    "Chhe saboot par tike RFP sawaal.",
+  "A SOW deliverables list and five SLA clauses with numbers.":
+    "SOW deliverables ki list aur numbers ke saath paanch SLA clauses.",
+  "A scoring rule written before the bids.":
+    "Bids se pehle likha scoring niyam.",
+  "People in the loop, and incident operations":
+    "Loop mein log, aur incident operations",
+  "Many AI systems keep a person in the loop: someone who reviews what the model is unsure about. That only works if the queue is designed, the reviewers are trained and the staff actually adopt the tool. You will design a review queue, plan the change for the people who use it, and write an incident runbook timed to India’s reporting clocks.":
+    "Kai AI systems loop mein ek insaan rakhte hain: koi jo un jawaabon ko review kare jinke baare mein model pakka nahi hai. Yeh tabhi kaam karta hai jab queue design ki gayi ho, reviewers trained hon aur staff sach mein tool apnaye. Aap ek review queue design karenge, use karne wale logon ke liye badlaav ki planning karenge, aur India ki reporting ghadiyon ke hisaab se ek incident runbook likhenge.",
+  "Report clocks: CERT-In’s 6 hours and the DPDP breach notices":
+    "Report ki ghadiyan: CERT-In ke 6 ghante aur DPDP breach soochnayein",
+  "Chapters 16.5 and 31 set them out.":
+    "Chapters 16.5 aur 31 ne inhe samjhaya.",
+  "A rollout needs a switch and a fallback":
+    "Rollout ko switch aur fallback chahiye",
+  "You planned both in C3.":
+    "Aapne C3 mein dono plan kiye.",
+  "Design a review queue: what goes to people, how fast, and how reviewers are checked.":
+    "Review queue design kijiye: kya logon ke paas jaata hai, kitni jaldi, aur reviewers ki jaanch kaise hoti hai.",
+  "Plan staff adoption: training, a feedback route and a measure of real use.":
+    "Staff ke apnane ki planning kijiye: training, feedback ka raasta aur asli use ka maap.",
+  "Write an incident runbook with a clock: detect, contain, report and review.":
+    "Ghadi ke saath incident runbook likhiye: pakdna, rokna, report karna aur review karna.",
+  "Track C, optional, no code. Keep your C3 rollout plan open; this chapter runs the system after it is live.":
+    "Track C, vaikalpik, bina code. Apna C3 rollout plan khula rakhiye; yeh chapter live hone ke baad system chalata hai.",
+  "Designing the review queue":
+    "Review queue design karna",
+  "A person in the loop is like a senior checking a junior’s work. It helps only if the senior sees the right files, has time to read them, and is checked too.":
+    "Loop mein insaan ek senior jaisa hai jo junior ka kaam jaanchta hai. Yeh tabhi madad karta hai jab senior sahi files dekhe, unhe padhne ka samay ho, aur unki bhi jaanch ho.",
+  "<strong>What goes in.</strong> Only the cases the model is unsure about, plus a small random sample of the sure ones, so you learn whether “sure” can be trusted.":
+    "<strong>Kya jaata hai.</strong> Sirf woh cases jinke baare mein model pakka nahi hai, aur pakke cases ka ek chhota random sample, taaki aap jaanein ki “pakka” par bharosa ho sakta hai ya nahi.",
+  "<strong>How fast.</strong> A target time for each case, set by what waiting costs the citizen, and a plan for when the queue is full.":
+    "<strong>Kitni jaldi.</strong> Har case ke liye lakshya samay, jo is se tay ho ki intezaar nagrik ko kitna mehenga padta hai, aur queue bhar jaane par ek plan.",
+  "<strong>Checking the checkers.</strong> A second reviewer re-checks a sample. If two reviewers often disagree, the rule they follow is unclear.":
+    "<strong>Jaanchne walon ki jaanch.</strong> Ek doosra reviewer ek sample dobara jaanchta hai. Agar do reviewers aksar asehmat hon, to unka niyam aspasht hai.",
+  "A reviewer who approves everything is a rubber stamp. Measure how often reviewers change the model’s answer.":
+    "Jo reviewer sab kuch manzoor kare, woh rubber stamp hai. Naapiye ki reviewers kitni baar model ka jawaab badalte hain.",
+  "Helping staff adopt it":
+    "Staff ko ise apnane mein madad",
+  "A tool nobody uses has a perfect score and no value. Plan the change for the staff as carefully as the software. Show them what changes in their day, and train them on real cases. Give them one easy way to report a wrong answer. Then measure real use, not logins.":
+    "Jise koi use nahi karta, us tool ka score poora aur value shunya hai. Staff ke liye badlaav ki planning software jitni dhyaan se kijiye. Unhe dikhaiye ki unke din mein kya badalta hai, aur asli cases par training dijiye. Galat jawaab report karne ka ek aasaan raasta dijiye. Phir logins nahi, asli use naapiye.",
+  "The incident runbook, with a clock":
+    "Ghadi ke saath incident runbook",
+  "An incident runbook is a fire drill on paper. Write it before the fire. In India, two clocks may start at once. One is CERT-In’s 6 hours for listed cyber incidents. The other is the DPDP duty to tell affected people and the Board without delay, with a full report to the Board within 72 hours.":
+    "Incident runbook kaagaz par fire drill hai. Aag lagne se pehle likhiye. India mein do ghadiyan ek saath shuru ho sakti hain. Ek hai listed cyber incidents ke liye CERT-In ke 6 ghante. Doosri hai prabhavit logon aur Board ko bina der kiye batane ki DPDP duty, Board ko 72 ghante mein poori report ke saath.",
+  "When":
+    "Kab",
+  "What happens":
+    "Kya hota hai",
+  "Who":
+    "Kaun",
+  "Minute 0":
+    "Minute 0",
+  "Someone notices; the on-call person is paged":
+    "Kisi ko pata chalta hai; on-call insaan ko bulaya jaata hai",
+  "Anyone, then on-call":
+    "Koi bhi, phir on-call",
+  "Within 30 minutes":
+    "30 minute ke andar",
+  "Contain: switch the AI part off, fallback on, keep the logs":
+    "Rokiye: AI hissa band, fallback chalu, logs surakshit",
+  "On-call":
+    "On-call",
+  "Within 6 hours":
+    "6 ghante ke andar",
+  "If CERT-In lists the incident, report it through the named contact":
+    "Agar CERT-In incident ko list karta hai, to naamit sampark se report",
+  "Security lead":
+    "Security lead",
+  "Without delay":
+    "Bina der kiye",
+  "If personal data leaked: tell the affected people and the Board":
+    "Agar personal data leak hua: prabhavit logon aur Board ko bataiye",
+  "Data Protection Officer":
+    "Data Protection Officer",
+  "Within 72 hours":
+    "72 ghante ke andar",
+  "Full report to the Data Protection Board":
+    "Data Protection Board ko poori report",
+  "Within 2 weeks":
+    "2 hafte ke andar",
+  "Blameless review: cause, fix, and a new test case":
+    "Bina dosh ka review: kaaran, fix, aur ek naya test case",
+  "Delivery Manager":
+    "Delivery Manager",
+  "What you do first":
+    "Aap pehle kya karenge",
+  "At 11 p.m., a reviewer notices that unmasked Aadhaar numbers have been showing on a public page since 6 p.m. Your manager says, “Let’s look at it in the morning.” What do you do?":
+    "Raat 11 baje ek reviewer dekhta hai ki shaam 6 baje se ek public page par bina chhupaye Aadhaar numbers dikh rahe hain. Aapke manager kehte hain, “Subah dekhte hain.” Aap kya karenge?",
+  "Follow the runbook now, not in the morning. Contain first: switch the AI part off, turn the fallback on, take the page down and keep the logs. Personal data has leaked, so the DPDP clock has started: the affected people and the Board must be told without delay. Ask the security lead whether this is an incident CERT-In lists; if it is, the 6 hours run from when it was noticed.":
+    "Runbook ka paalan abhi kijiye, subah nahi. Pehle rokiye: AI hissa band, fallback chalu, page hataiye aur logs surakshit rakhiye. Personal data leak hua hai, isliye DPDP ghadi shuru ho gayi hai: prabhavit logon aur Board ko bina der kiye batana hoga. Security lead se poochhiye ki kya CERT-In is incident ko list karta hai; agar haan, to 6 ghante pata chalne ke samay se chalte hain.",
+  "A runbook is only useful if it overrules “let’s look at it in the morning”.":
+    "Runbook tabhi kaam ka hai jab woh “subah dekhte hain” ko palat de.",
+  "The reporting clocks were checked for this course. CERT-In’s Directions of 28 April 2022 set 6 hours. The DPDP Rules 2025 say to tell affected people and the Board without delay, with a full report within 72 hours; the main duties start on 13 May 2027. Check each with your legal team for your organisation.":
+    "Report ki ghadiyan is course ke liye jaanchi gayin. 28 April 2022 ke CERT-In Directions 6 ghante tay karte hain. DPDP Rules 2025 kehte hain ki prabhavit logon aur Board ko bina der kiye bataiye, 72 ghante mein poori report ke saath; mukhya duties 13 May 2027 se shuru hoti hain. Apni sanstha ke liye har ek ko apni legal team ke saath jaanchiye.",
+  "A review queue needs the right cases, a time target and checks on the checkers. Staff adoption is planned like software and measured by real use. And an incident runbook, written in advance, runs on a clock: contain in minutes, report within 6 hours where CERT-In applies, tell people without delay when data leaks, and review without blame.":
+    "Review queue ko sahi cases, samay ka lakshya aur jaanchne walon ki jaanch chahiye. Staff ka apnana software ki tarah plan hota hai aur asli use se naapa jaata hai. Aur pehle se likha incident runbook ghadi par chalta hai: minuton mein rokiye, jahan CERT-In laagu ho wahan 6 ghante mein report kijiye, data leak hone par logon ko bina der kiye bataiye, aur bina dosh ke review kijiye.",
+  "Next, in C7, everything comes together inside a government department, with its own approvals and audits.":
+    "Aage, C7 mein, sab kuch ek sarkari vibhaag ke andar saath aata hai, uske apne approvals aur audits ke saath.",
+  "Write the HITL procedure and the incident runbook for the guard":
+    "Guard ke liye HITL procedure aur incident runbook likhiye",
+  "The guard is live on the portal. Write how people review its unsure cases, and what happens, minute by minute, when something leaks.":
+    "Guard portal par live hai. Likhiye ki log iske anishchit cases kaise review karte hain, aur kuch leak hone par minute dar minute kya hota hai.",
+  "Use the HITL operating procedure template on the Workbench. Short version for the route, about 25 minutes: steps 1 and 3.":
+    "Workbench par HITL operating procedure template use kijiye. Route ke liye chhota version, lagbhag 25 minute: kadam 1 aur 3.",
+  "Write the queue rule: which cases go to people, the sample of sure cases, and the time target.":
+    "Queue ka niyam likhiye: kaunse cases logon ke paas jaate hain, pakke cases ka sample, aur samay ka lakshya.",
+  "Write how reviewers are trained and checked, and the number you will watch.":
+    "Likhiye ki reviewers ko kaise train aur jaancha jaata hai, aur aap kaunsa number dekhenge.",
+  "Write the timed incident runbook, with a named person at each step.":
+    "Samay wala incident runbook likhiye, har kadam par ek naamit insaan ke saath.",
+  "A queue rule with a time target and a sample of sure cases.":
+    "Samay ke lakshya aur pakke cases ke sample ke saath queue ka niyam.",
+  "A reviewer check with a number to watch.":
+    "Dekhne wale number ke saath reviewers ki jaanch.",
+  "A timed incident runbook with names.":
+    "Naamon ke saath samay wala incident runbook.",
+  "Delivering AI in government":
+    "Sarkar mein AI deliver karna",
+  "Government work adds its own gates: written approvals, audit trails, buying through GeM, hosting in India, accessibility and a security audit before go-live. None of them is hard on its own. Missing one can stop a launch on the last day. You will build a go-live readiness checklist that names each gate, who signs it and how long it takes.":
+    "Sarkari kaam apne gates jodta hai: likhit approvals, audit trails, GeM se khareed, India mein hosting, accessibility aur go-live se pehle security audit. Inmein se koi akele mushkil nahi hai. Ek bhi chhoot jaaye to launch aakhri din ruk sakta hai. Aap ek go-live readiness checklist banayenge jo har gate, uske sign karne wale aur lagne wale samay ka naam batayegi.",
+  "Buying rules and SLA clauses":
+    "Khareed ke niyam aur SLA clauses",
+  "You drafted them in C5.":
+    "Aapne unhe C5 mein likha.",
+  "Reporting clocks and a runbook":
+    "Report ki ghadiyan aur runbook",
+  "You wrote one in C6.":
+    "Aapne C6 mein ek likha.",
+  "List the government gates an AI service must pass before go-live, and who owns each.":
+    "Woh sarkari gates list kijiye jo AI seva ko go-live se pehle paar karne hain, aur har ek ka maalik kaun hai.",
+  "Keep an audit trail that shows who approved what, and on what evidence.":
+    "Aisa audit trail rakhiye jo dikhaye ki kisne kya manzoor kiya, aur kis saboot par.",
+  "Plan the long lead items early: the security audit, accessibility and hosting.":
+    "Lambe samay wale kaam jaldi plan kijiye: security audit, accessibility aur hosting.",
+  "Track C, optional, no code. This chapter is about India’s central and state government. Rules differ between departments, so treat it as a map of what to ask, not as legal advice.":
+    "Track C, vaikalpik, bina code. Yeh chapter India ki kendra aur rajya sarkar ke baare mein hai. Niyam vibhaagon mein alag hote hain, isliye ise poochhne wali baaton ka naqsha maaniye, kaanooni salaah nahi.",
+  "In a company, a launch can move fast if the team agrees. In government, a launch moves when the file moves. Every decision needs a written approval at the right level, and an auditor may read the file years later.":
+    "Company mein team sehmat ho to launch tezi se ho sakta hai. Sarkar mein launch tab hota hai jab file aage badhti hai. Har faisle ko sahi star par likhit approval chahiye, aur saalon baad koi auditor file padh sakta hai.",
+  "The gates before go-live":
+    "Go-live se pehle ke gates",
+  "<strong>Approval and audit trail.</strong> The decision to use AI, its purpose and its limits are approved in writing, with the evaluation report attached. Every later change is approved the same way.":
+    "<strong>Approval aur audit trail.</strong> AI use karne ka faisla, uska uddeshya aur uski seemayein likhit mein manzoor hoti hain, evaluation report ke saath. Har baad ka badlaav bhi usi tarah manzoor hota hai.",
+  "<strong>Buying.</strong> Under GFR 2017 Rule 149, goods and services available on GeM must be bought through GeM.":
+    "<strong>Khareed.</strong> GFR 2017 Rule 149 ke tahat, GeM par uplabdh goods aur services GeM se hi khareedni hoti hain.",
+  "<strong>Hosting and data in India.</strong> Government data usually stays in India, on a MeitY-empanelled cloud, audited by STQC. Check where every part runs, including the model.":
+    "<strong>India mein hosting aur data.</strong> Sarkari data aam taur par India mein, MeitY-empanelled cloud par, STQC ke audit ke saath rehta hai. Jaanchiye ki har hissa kahan chalta hai, model samet.",
+  "<strong>Data protection.</strong> The DPDP Act applies to public bodies too, with some exemptions for the State in specific cases. Ask the legal team which duties apply to your service.":
+    "<strong>Data protection.</strong> DPDP Act sarkari sansthaon par bhi laagu hota hai, kuch khaas cases mein Rajya ke liye chhoot ke saath. Legal team se poochhiye ki aapki seva par kaunsi duties laagu hain.",
+  "<strong>Accessibility.</strong> Government websites and apps follow GIGW 3.0, which aims for WCAG 2.1 Level AA. STQC certifies websites against it.":
+    "<strong>Accessibility.</strong> Sarkari websites aur apps GIGW 3.0 maante hain, jiska lakshya WCAG 2.1 Level AA hai. STQC websites ko iske against certify karta hai.",
+  "<strong>Security audit.</strong> Before production hosting, GIGW asks for a security audit and a clearance certificate from NIC, STQC, an STQC-empanelled lab or a CERT-In-empanelled auditor.":
+    "<strong>Security audit.</strong> Production hosting se pehle GIGW security audit aur clearance certificate maangta hai, NIC, STQC, STQC-empanelled lab ya CERT-In-empanelled auditor se.",
+  "The security audit and the accessibility check take weeks. Book them when you start building, not when you finish.":
+    "Security audit aur accessibility jaanch mein hafte lagte hain. Unhe banana shuru karte samay book kijiye, khatam karte samay nahi.",
+  "What went wrong, and what now":
+    "Kya galat hua, aur ab kya",
+  "The guard passes every evaluation in March. The portal team plans go-live for 1 April. On 25 March, someone asks for the security clearance certificate. Nobody has booked the audit. What happened, and what do you do now?":
+    "Guard March mein har evaluation pass karta hai. Portal team 1 April ko go-live plan karti hai. 25 March ko koi security clearance certificate maangta hai. Kisi ne audit book nahi kiya. Kya hua, aur ab aap kya karenge?",
+  "A long-lead gate was treated as a last step. Do not go live without the certificate. Book a CERT-In-empanelled or STQC auditor at once, move the date, and tell the approvers in writing why. Then put every long-lead gate on the plan from week one, each with an owner and a booking date.":
+    "Lambe samay wale gate ko aakhri kadam maana gaya. Certificate ke bina go-live mat kijiye. Turant CERT-In-empanelled ya STQC auditor book kijiye, taareekh aage badhaiye, aur manzoori dene walon ko likhit mein kaaran bataiye. Phir har lambe samay wale gate ko pehle hafte se plan mein daaliye, har ek ke maalik aur booking ki taareekh ke saath.",
+  "A checklist read on the last day is a list of reasons for delay. Read it on the first day.":
+    "Aakhri din padhi gayi checklist deri ke kaaranon ki list hai. Ise pehle din padhiye.",
+  "A sector example: banking":
+    "Ek sector ka udaharan: banking",
+  "Sector regulators add their own expectations. For banks and lenders, the Reserve Bank of India’s FREE-AI report of August 2025 sets out seven principles and 26 recommendations. A public-sector bank would read it alongside everything above.":
+    "Sector regulators apni ummeedein jodte hain. Banks aur lenders ke liye, Reserve Bank of India ki August 2025 ki FREE-AI report saat siddhant aur 26 sifarishein rakhti hai. Ek sarkari bank ise upar likhi har cheez ke saath padhega.",
+  "GIGW 3.0 and its security guideline 5.3.1, on guidelines.india.gov.in; STQC website quality certification; GFR 2017 Rule 149 and the GeM office memoranda; MeitY cloud empanelment through STQC audits. Rules differ by department and change over time, so confirm each gate with the department’s own IT and finance teams.":
+    "GIGW 3.0 aur uski security guideline 5.3.1, guidelines.india.gov.in par; STQC website quality certification; GFR 2017 Rule 149 aur GeM office memoranda; STQC audits ke zariye MeitY cloud empanelment. Niyam vibhaag ke hisaab se alag hote hain aur samay ke saath badalte hain, isliye har gate ko vibhaag ki apni IT aur finance teams se pakka kijiye.",
+  "Government delivery adds gates: written approvals and an audit trail, buying through GeM, hosting and data in India, DPDP duties, GIGW accessibility and a security audit before hosting. Book the long ones early, name an owner for each, and keep the file complete enough for an auditor to follow years later.":
+    "Sarkari delivery gates jodti hai: likhit approvals aur audit trail, GeM se khareed, India mein hosting aur data, DPDP duties, GIGW accessibility aur hosting se pehle security audit. Lambe walon ko jaldi book kijiye, har ek ka maalik tay kijiye, aur file itni poori rakhiye ki saalon baad auditor use samajh sake.",
+  "Next, in C8, you bring all of Track C together into one delivery plan.":
+    "Aage, C8 mein, aap poore Track C ko ek delivery plan mein jodenge.",
+  "Build the go-live readiness checklist for the department":
+    "Vibhaag ke liye go-live readiness checklist banaiye",
+  "Before the guard goes live on the state portal, the department needs a checklist that names every gate, its owner and its lead time.":
+    "Guard ke rajya portal par live hone se pehle, vibhaag ko ek checklist chahiye jo har gate, uske maalik aur uske lead time ka naam bataye.",
+  "Use the Public-sector go-live readiness checklist template on the Workbench. Short version for the route, about 25 minutes: steps 1 and 2.":
+    "Workbench par Public-sector go-live readiness checklist template use kijiye. Route ke liye chhota version, lagbhag 25 minute: kadam 1 aur 2.",
+  "List the six gates, each with its owner and its lead time.":
+    "Chhe gates list kijiye, har ek ke maalik aur lead time ke saath.",
+  "Put the two longest gates on a calendar, starting from week one.":
+    "Do sabse lambe gates ko pehle hafte se ek calendar par daaliye.",
+  "Write what goes into the approval file, so an auditor can follow it later.":
+    "Likhiye ki approval file mein kya jaata hai, taaki auditor baad mein use samajh sake.",
+  "A checklist of six gates with owners and lead times.":
+    "Maalikon aur lead times ke saath chhe gates ki checklist.",
+  "A calendar with the long-lead gates booked early.":
+    "Jaldi book kiye lambe gates ke saath ek calendar.",
+  "A list of what goes into the approval file.":
+    "Approval file mein jaane wali cheezon ki list.",
+  "Track C capstone: a delivery plan for a government portal":
+    "Track C capstone: sarkari portal ke liye delivery plan",
+  "This is the project for Track C. You write one delivery plan for adding Bharat Privacy Guard to an existing government portal, using everything from C1 to C7. A plan a department could approve, fund and audit is worth more in an interview than any single template.":
+    "Yeh Track C ka project hai. Aap Bharat Privacy Guard ko ek maujood sarkari portal mein jodne ke liye ek delivery plan likhenge, C1 se C7 tak sab kuch use karte hue. Aisa plan jise vibhaag manzoor kar sake, paisa de sake aur audit kar sake, interview mein kisi bhi ek template se zyada keemti hai.",
+  "Every Track C template":
+    "Track C ka har template",
+  "You filled them in C1 to C7.":
+    "Aapne unhe C1 se C7 mein bhara.",
+  "The core capstone":
+    "Core capstone",
+  "Chapter 34 shipped the guard itself.":
+    "Chapter 34 ne guard khud ship kiya.",
+  "Join the Track C templates into one delivery plan a department could approve.":
+    "Track C templates ko ek delivery plan mein jodiye jise vibhaag manzoor kar sake.",
+  "Defend the plan’s riskiest assumption with evidence.":
+    "Plan ke sabse jokhim bhare andaaze ka saboot ke saath bachaav kijiye.",
+  "Present it in ten minutes to someone who can say no.":
+    "Ise das minute mein aise insaan ke saamne rakhiye jo mana kar sakta hai.",
+  "Track C, optional. This is the longest Track C chapter: about four hours. Have your C1 to C7 templates open on the Workbench.":
+    "Track C, vaikalpik. Yeh Track C ka sabse lamba chapter hai: lagbhag chaar ghante. Workbench par apne C1 se C7 ke templates khule rakhiye.",
+  "The situation: a state department runs a citizen grievance portal. Citizens type complaints in English, Hindi and Hinglish, often with Aadhaar numbers, phone numbers and addresses. The department wants Bharat Privacy Guard to mask them before staff and outside tools see the text.":
+    "Sthiti: ek rajya vibhaag nagrik shikayat portal chalata hai. Nagrik English, Hindi aur Hinglish mein shikayatein likhte hain, aksar Aadhaar numbers, phone numbers aur pate ke saath. Vibhaag chahta hai ki Bharat Privacy Guard unhe staff aur bahari tools ke dekhne se pehle chhupa de.",
+  "What the plan contains":
+    "Plan mein kya hai",
+  "<strong>Charter and RACI</strong> from C1: the goal score, the three data gates, one accountable person per AI job, and the review-board decision.":
+    "<strong>Charter aur RACI</strong> C1 se: lakshya score, teen data gates, har AI kaam ka ek jawaabdeh insaan, aur review board ka faisla.",
+  "<strong>Spikes</strong> from C2: the open questions, such as handwriting, each with a time box and a kill criterion.":
+    "<strong>Spikes</strong> C2 se: khule sawaal, jaise handwriting, har ek samay-seema aur kill criterion ke saath.",
+  "<strong>Integration and rollout</strong> from C3: the narrow door into the portal, shadow mode, the canary, the fallback and the model-migration checklist.":
+    "<strong>Integration aur rollout</strong> C3 se: portal ka patla darwaza, shadow mode, canary, fallback aur model-migration checklist.",
+  "<strong>Tool choices</strong> from C4: rules for IDs, a model only for unclear context, each with its record.":
+    "<strong>Tool ke chunaav</strong> C4 se: IDs ke liye rules, sirf aspasht sandarbh ke liye model, har ek ke record ke saath.",
+  "<strong>Buying</strong> from C5: what is bought, through GeM, with which SLA clauses.":
+    "<strong>Khareed</strong> C5 se: kya khareeda jaata hai, GeM se, kaunse SLA clauses ke saath.",
+  "<strong>Operations</strong> from C6: the review queue, staff adoption and the timed incident runbook.":
+    "<strong>Operations</strong> C6 se: review queue, staff ka apnana aur samay wala incident runbook.",
+  "<strong>Government gates</strong> from C7: every gate with its owner, booked from week one.":
+    "<strong>Sarkari gates</strong> C7 se: har gate apne maalik ke saath, pehle hafte se book.",
+  "A delivery plan is judged by its weakest gate. Read it as the auditor would, and fix the gate you would fail first.":
+    "Delivery plan apne sabse kamzor gate se aanka jaata hai. Ise auditor ki tarah padhiye, aur woh gate theek kijiye jismein aap pehle fail honge.",
+  "Read your plan as a sceptical finance secretary. Write the one question you are most afraid they will ask, and your answer with evidence.":
+    "Apna plan ek shakki finance secretary ki tarah padhiye. Woh ek sawaal likhiye jiske poochhe jaane se aap sabse zyada darte hain, aur saboot ke saath apna jawaab.",
+  "Their question: … My answer: … The evidence: …":
+    "Unka sawaal: … Mera jawaab: … Saboot: …",
+  "If your answer has no number in it, the evidence is missing. Go back to the template that should hold it.":
+    "Agar aapke jawaab mein koi number nahi hai, to saboot gayab hai. Us template par wapas jaaiye jismein woh hona chahiye.",
+  "Track C was the project half of the course: phases and owners, spikes, rollout into old systems, the right tool, buying, people in the loop, incidents, and government gates. The delivery plan puts them on one page that a department can approve, fund and audit.":
+    "Track C course ka project wala aadha tha: charan aur maalik, spikes, purane systems mein rollout, sahi tool, khareed, loop mein log, incidents, aur sarkari gates. Delivery plan inhe ek page par rakhta hai jise vibhaag manzoor kar sake, paisa de sake aur audit kar sake.",
+  "Write and defend the delivery plan":
+    "Delivery plan likhiye aur uska bachaav kijiye",
+  "Bring C1 to C7 together into one delivery plan for adding Bharat Privacy Guard to the state grievance portal, then defend it.":
+    "C1 se C7 tak ko ek delivery plan mein jodiye, Bharat Privacy Guard ko rajya shikayat portal mein jodne ke liye, phir uska bachaav kijiye.",
+  "Use the Delivery plan template on the Workbench. Short version for the route, about 2 hours: steps 1, 2 and 4.":
+    "Workbench par Delivery plan template use kijiye. Route ke liye chhota version, lagbhag 2 ghante: kadam 1, 2 aur 4.",
+  "Fill each section of the delivery plan from your C1 to C7 templates.":
+    "Delivery plan ka har hissa apne C1 se C7 ke templates se bhariye.",
+  "Put every gate and spike on one timeline, with owners and lead times.":
+    "Har gate aur spike ko ek timeline par rakhiye, maalikon aur lead times ke saath.",
+  "Write the three biggest risks, each with the gate or test that catches it.":
+    "Teen sabse bade khatre likhiye, har ek ke saath woh gate ya test jo use pakadta hai.",
+  "Present it in ten minutes to someone who can say no, and note every question you could not answer.":
+    "Ise das minute mein aise insaan ke saamne rakhiye jo mana kar sakta hai, aur har woh sawaal likhiye jiska aap jawaab nahi de paaye.",
+  "A complete delivery plan with every section filled.":
+    "Har hissa bhare hue ek poora delivery plan.",
+  "One timeline with every gate and spike.":
+    "Har gate aur spike ke saath ek timeline.",
+  "A list of questions you could not answer, with what you will do about each.":
+    "Un sawaalon ki list jinka aap jawaab nahi de paaye, har ek par aap kya karenge uske saath.",
   "What makes an AI project different from a normal software project?":
     "AI project saadharan software project se kis baat mein alag hai?",
   "It depends on data, its answers vary, and it keeps changing after launch":
@@ -916,8 +1298,458 @@ Object.assign(window.HING = window.HING || {}, {
     "Sochiye, bahut se label kiye parcels par sikhaayi gayi chhantne wali machine. Classical machine learning kai label kiye udaharanon se seekh kar naye ko chhant’ti ya score karti hai, sasta aur tez, bina text likhe.",
   "AI project and delivery":
     "AI project aur delivery",
-  "Optional. Delivering AI inside a real organisation: the AI project lifecycle and who owns what, spikes and kill criteria, rolling out into systems that already exist, and choosing whether a language model is the right tool at all.":
-    "Vaikalpik. Ek asli sanstha ke andar AI deliver karna: AI project lifecycle aur kaun kiska maalik hai, spikes aur kill criteria, maujood systems mein roll out karna, aur yeh chunna ki language model sahi tool hai bhi ya nahi.",
+  "Optional. Delivering AI inside a real organisation: the project lifecycle and who owns what, spikes and kill criteria, rolling out into existing systems, choosing the right tool, buying AI, people in the loop and incidents, delivering in government, and a delivery plan that brings it all together.":
+    "Vaikalpik. Ek asli sanstha ke andar AI deliver karna: project lifecycle aur kaun kiska maalik hai, spikes aur kill criteria, maujood systems mein roll out karna, sahi tool chunna, AI khareedna, loop mein log aur incidents, sarkar mein delivery, aur ek delivery plan jo sab ko saath laata hai.",
+  "Which RFP question gives you the strongest evidence?":
+    "Kaunsa RFP sawaal sabse mazboot saboot deta hai?",
+  "“Here are 50 cases we labelled. Return your answers, and we will score them.”":
+    "“Yeh 50 cases hain jo humne label kiye. Apne jawaab lautaiye, hum unhe score karenge.”",
+  "“How accurate is your product?”":
+    "“Aapka product kitna sateek hai?”",
+  "“Can we see a demo?”":
+    "“Kya hum demo dekh sakte hain?”",
+  "“Which big clients use you?”":
+    "“Kaunse bade clients aapko use karte hain?”",
+  "A demo is a vendor’s best day; your test set shows their ordinary day.":
+    "Demo vendor ka sabse achha din hai; aapka test set unka saadharan din dikhata hai.",
+  "Which is an AI-specific deliverable a SOW should name?":
+    "Kaunsa AI-khaas deliverable SOW mein hona chahiye?",
+  "An evaluation report on the agreed golden dataset, after every model change":
+    "Har model badlaav ke baad tay golden dataset par evaluation report",
+  "A logo for the product":
+    "Product ka logo",
+  "A weekly status email":
+    "Hafte ka status email",
+  "A list of the vendor’s staff":
+    "Vendor ke staff ki list",
+  "The SOW must name what proves the features keep working.":
+    "SOW mein woh hona chahiye jo saabit kare ki features kaam karte rehte hain.",
+  "Why does an AI SLA need an accuracy clause?":
+    "AI SLA ko sateekta clause kyun chahiye?",
+  "Because uptime alone says nothing about wrong answers":
+    "Kyunki sirf uptime galat jawaabon ke baare mein kuch nahi kehta",
+  "Because accuracy is always 100%":
+    "Kyunki sateekta hamesha 100% hoti hai",
+  "Because lawyers require it":
+    "Kyunki vakeel ise zaroori karte hain",
+  "It does not need one":
+    "Ise iski zaroorat nahi",
+  "Without it, the contract is for uptime, not quality.":
+    "Iske bina contract uptime ka hai, quality ka nahi.",
+  "What should the model-change clause require?":
+    "Model-badlaav clause mein kya zaroori hona chahiye?",
+  "Notice before the change, with a new evaluation report":
+    "Badlaav se pehle soochna, nayi evaluation report ke saath",
+  "Nothing; vendors may change models freely":
+    "Kuch nahi; vendors aazaadi se model badal sakte hain",
+  "A new logo":
+    "Naya logo",
+  "A lower price":
+    "Kam daam",
+  "A new model can break what worked.":
+    "Naya model chalti cheez tod sakta hai.",
+  "A vendor will not run your test set before signing. What does that tell you?":
+    "Ek vendor sign karne se pehle aapka test set nahi chalata. Isse aapko kya pata chalta hai?",
+  "You would be buying a demo, not evidence":
+    "Aap saboot nahi, demo khareed rahe honge",
+  "They are the most accurate":
+    "Woh sabse sateek hain",
+  "Test sets are not needed":
+    "Test sets ki zaroorat nahi",
+  "Their price must be lowest":
+    "Unka daam sabse kam hoga",
+  "Shortlist vendors that give evidence on your cases.":
+    "Un vendors ko shortlist kijiye jo aapke cases par saboot dein.",
+  "In Indian government buying, what does GFR 2017 Rule 149 require?":
+    "Indian sarkari khareed mein GFR 2017 Rule 149 kya zaroori karta hai?",
+  "Goods and services available on GeM are bought through GeM":
+    "GeM par uplabdh goods aur services GeM se khareede jaate hain",
+  "Every purchase goes to open tender":
+    "Har khareed open tender mein jaati hai",
+  "Only foreign vendors may bid":
+    "Sirf videshi vendors bid kar sakte hain",
+  "AI may not be bought":
+    "AI khareeda nahi ja sakta",
+  "Check GeM first.":
+    "Pehle GeM dekhiye.",
+  "Which cases should go to the human review queue?":
+    "Kaunse cases insaani review queue mein jaane chahiye?",
+  "The unsure ones, plus a small random sample of the sure ones":
+    "Anishchit cases, aur pakke cases ka ek chhota random sample",
+  "Every single case":
+    "Har ek case",
+  "None; the model is enough":
+    "Koi nahi; model kaafi hai",
+  "Only the cases from VIP users":
+    "Sirf VIP users ke cases",
+  "The sample tells you whether “sure” can be trusted.":
+    "Sample batata hai ki “pakka” par bharosa ho sakta hai ya nahi.",
+  "How do you spot a rubber-stamp reviewer?":
+    "Rubber-stamp reviewer ko kaise pehchaanein?",
+  "They almost never change the model’s answer":
+    "Woh lagbhag kabhi model ka jawaab nahi badalte",
+  "They work slowly":
+    "Woh dheere kaam karte hain",
+  "They ask many questions":
+    "Woh kai sawaal poochhte hain",
+  "They take breaks":
+    "Woh break lete hain",
+  "Measure how often reviewers change the answer, and re-check a sample.":
+    "Naapiye ki reviewers kitni baar jawaab badalte hain, aur ek sample dobara jaanchiye.",
+  "How should staff adoption be measured?":
+    "Staff ke apnane ko kaise naapna chahiye?",
+  "By real use in their daily work, not by logins":
+    "Unke rozana kaam mein asli use se, logins se nahi",
+  "By the number of training sessions held":
+    "Hui training sessions ki ginti se",
+  "By the tool’s accuracy":
+    "Tool ki sateekta se",
+  "It cannot be measured":
+    "Ise naapa nahi ja sakta",
+  "A tool nobody uses has a perfect score and no value.":
+    "Jise koi use nahi karta, us tool ka score poora aur value shunya hai.",
+  "An incident leaks personal data at 6 p.m. What is the first step?":
+    "Shaam 6 baje ek incident personal data leak karta hai. Pehla kadam kya hai?",
+  "Contain: switch the AI part off, turn the fallback on, keep the logs":
+    "Rokiye: AI hissa band, fallback chalu, logs surakshit",
+  "Wait until morning":
+    "Subah tak intezaar kijiye",
+  "Delete the logs":
+    "Logs mita dijiye",
+  "Post on social media":
+    "Social media par post kijiye",
+  "Contain in minutes, then report on the clock.":
+    "Minuton mein rokiye, phir ghadi ke hisaab se report kijiye.",
+  "Within how many hours must a listed cyber incident be reported to CERT-In?":
+    "Listed cyber incident ko CERT-In ko kitne ghanton mein report karna hota hai?",
+  "6 hours":
+    "6 ghante",
+  "24 hours":
+    "24 ghante",
+  "72 hours":
+    "72 ghante",
+  "7 days":
+    "7 din",
+  "The 6 hours run from when the incident is noticed.":
+    "6 ghante incident ke pata chalne ke samay se chalte hain.",
+  "Under the DPDP Rules, when is the full report to the Board due after a breach?":
+    "DPDP Rules ke tahat breach ke baad Board ko poori report kab deni hai?",
+  "Within 72 hours, after telling the Board without delay":
+    "72 ghante ke andar, Board ko bina der kiye batane ke baad",
+  "Within 30 days":
+    "30 din ke andar",
+  "Only if a citizen complains":
+    "Sirf agar koi nagrik shikayat kare",
+  "Affected people are also told without delay.":
+    "Prabhavit logon ko bhi bina der kiye bataya jaata hai.",
+  "Which government gate takes the longest and should be booked first?":
+    "Kaunsa sarkari gate sabse lamba hai aur pehle book hona chahiye?",
+  "The security audit and clearance certificate":
+    "Security audit aur clearance certificate",
+  "Choosing the logo":
+    "Logo chunna",
+  "Writing the press note":
+    "Press note likhna",
+  "Picking a meeting room":
+    "Meeting room chunna",
+  "Book the long-lead gates when you start building.":
+    "Lambe samay wale gates banana shuru karte samay book kijiye.",
+  "Who can issue the security clearance GIGW asks for before hosting?":
+    "Hosting se pehle GIGW jo security clearance maangta hai, use kaun de sakta hai?",
+  "NIC, STQC, an STQC-empanelled lab or a CERT-In-empanelled auditor":
+    "NIC, STQC, STQC-empanelled lab ya CERT-In-empanelled auditor",
+  "The vendor that built the system":
+    "System banane wala vendor",
+  "Any software company":
+    "Koi bhi software company",
+  "The project team itself":
+    "Project team khud",
+  "CERT-In lists empanelled auditors; the organisation chooses one.":
+    "CERT-In empanelled auditors ki list rakhta hai; sanstha ek chunti hai.",
+  "Which accessibility level does GIGW 3.0 aim for?":
+    "GIGW 3.0 kaunse accessibility star ka lakshya rakhta hai?",
+  "WCAG 2.1 Level AA":
+    "WCAG 2.1 Level AA",
+  "No accessibility rules":
+    "Koi accessibility niyam nahi",
+  "Colour contrast only":
+    "Sirf rang ka contrast",
+  "WCAG 1.0 Level A":
+    "WCAG 1.0 Level A",
+  "STQC certifies websites against GIGW.":
+    "STQC websites ko GIGW ke against certify karta hai.",
+  "Where does government data usually have to stay?":
+    "Sarkari data aam taur par kahan rehna chahiye?",
+  "In India, for example on a MeitY-empanelled cloud":
+    "India mein, jaise MeitY-empanelled cloud par",
+  "Anywhere the vendor likes":
+    "Jahan vendor chahe",
+  "Only on staff laptops":
+    "Sirf staff ke laptops par",
+  "In the cheapest region worldwide":
+    "Duniya ke sabse saste region mein",
+  "Check where every part runs, including the model.":
+    "Jaanchiye ki har hissa kahan chalta hai, model samet.",
+  "Why keep an audit trail of approvals?":
+    "Approvals ka audit trail kyun rakhein?",
+  "So an auditor can see who approved what, and on what evidence, years later":
+    "Taaki saalon baad auditor dekh sake ki kisne kya manzoor kiya, aur kis saboot par",
+  "Because files look neater":
+    "Kyunki files saaf dikhti hain",
+  "To slow the project down":
+    "Project dheema karne ke liye",
+  "It is optional in government":
+    "Sarkar mein yeh vaikalpik hai",
+  "Attach the evaluation report to every approval.":
+    "Har approval ke saath evaluation report jodiye.",
+  "Does the DPDP Act apply to public bodies?":
+    "Kya DPDP Act sarkari sansthaon par laagu hota hai?",
+  "Yes, with some exemptions for the State in specific cases, so check with legal":
+    "Haan, khaas cases mein Rajya ke liye kuch chhoot ke saath, isliye legal se jaanchiye",
+  "No, never":
+    "Nahi, kabhi nahi",
+  "Only to banks":
+    "Sirf banks par",
+  "Only to private hospitals":
+    "Sirf private aspataalon par",
+  "Ask the legal team which duties apply to your service.":
+    "Legal team se poochhiye ki aapki seva par kaunsi duties laagu hain.",
+  "What is the Track C capstone?":
+    "Track C capstone kya hai?",
+  "One delivery plan for adding the guard to an existing government portal":
+    "Guard ko ek maujood sarkari portal mein jodne ka ek delivery plan",
+  "A new model trained from scratch":
+    "Shuru se sikhaya naya model",
+  "A marketing plan":
+    "Marketing plan",
+  "A list of job adverts":
+    "Naukri ke vigyapanon ki list",
+  "It joins C1 to C7 into a plan a department can approve, fund and audit.":
+    "Yeh C1 se C7 ko aise plan mein jodta hai jise vibhaag manzoor kar sake, paisa de sake aur audit kar sake.",
+  "How is a delivery plan judged?":
+    "Delivery plan ko kaise aanka jaata hai?",
+  "By its weakest gate":
+    "Uske sabse kamzor gate se",
+  "By its length":
+    "Uski lambai se",
+  "By its colours":
+    "Uske rangon se",
+  "By its strongest section":
+    "Uske sabse mazboot hisse se",
+  "Read it as the auditor would, and fix the gate you would fail first.":
+    "Ise auditor ki tarah padhiye, aur woh gate theek kijiye jismein aap pehle fail honge.",
+  "Which part comes from C3?":
+    "Kaunsa hissa C3 se aata hai?",
+  "The narrow door into the portal, shadow mode, the canary and the fallback":
+    "Portal ka patla darwaza, shadow mode, canary aur fallback",
+  "The RFP questions":
+    "RFP sawaal",
+  "The review-board decision":
+    "Review board ka faisla",
+  "The GeM purchase":
+    "GeM khareed",
+  "C3 is rollout and Day-2 operations.":
+    "C3 rollout aur Day-2 operations hai.",
+  "An answer to the finance secretary has no number in it. What does that mean?":
+    "Finance secretary ko diye jawaab mein koi number nahi hai. Iska kya matlab hai?",
+  "The evidence is missing; go back to the template that should hold it":
+    "Saboot gayab hai; us template par wapas jaaiye jismein woh hona chahiye",
+  "The answer is strong":
+    "Jawaab mazboot hai",
+  "Numbers are not needed in government":
+    "Sarkar mein numbers ki zaroorat nahi",
+  "Add a chart instead":
+    "Uski jagah chart jodiye",
+  "A plan is defended with evidence, not confidence.":
+    "Plan ka bachaav saboot se hota hai, aatmavishwas se nahi.",
+  "Who should you present the plan to?":
+    "Plan kiske saamne rakhna chahiye?",
+  "Someone who can say no":
+    "Aise insaan ke jo mana kar sake",
+  "Only your friends":
+    "Sirf dost",
+  "Nobody; just publish it":
+    "Kisi ko nahi; bas publish kijiye",
+  "Only the vendor":
+    "Sirf vendor",
+  "Note every question you could not answer.":
+    "Har woh sawaal likhiye jiska aap jawaab nahi de paaye.",
+  "RFP, SOW and SLA clause library":
+    "RFP, SOW and SLA clause library",
+  "Fill it in before you send anything to a vendor. It keeps your questions evidence-based and your contract about quality, not only uptime.":
+    "Vendor ko kuch bhejne se pehle ise bhariye. Yeh aapke sawaalon ko saboot par tika aur aapke contract ko sirf uptime nahi, quality ke baare mein rakhta hai.",
+  "RFP questions that need our test set":
+    "Hamare test set wale RFP sawaal",
+  "At least two, with the test set attached":
+    "Kam se kam do, test set ke saath",
+  "Other RFP questions":
+    "Baaki RFP sawaal",
+  "Failures, data location, retention, training use, model-change notice":
+    "Galtiyan, data ki jagah, retention, training mein use, model-badlaav soochna",
+  "SOW deliverables":
+    "SOW deliverables",
+  "Evaluation report, runbook, trace access, handover pack, with dates":
+    "Evaluation report, runbook, trace access, handover pack, taareekhon ke saath",
+  "SLA: accuracy":
+    "SLA: sateekta",
+  "At least …% on the agreed test set, measured …":
+    "Tay test set par kam se kam …%, … naapa hua",
+  "SLA: latency":
+    "SLA: latency",
+  "p95 under … seconds at our normal load":
+    "Hamare saadharan load par p95 … second se kam",
+  "SLA: data handling":
+    "SLA: data sambhaal",
+  "Where stored, how long, never used for training":
+    "Kahan rakha, kitne samay, kabhi training mein nahi",
+  "SLA: model-change notice":
+    "SLA: model-badlaav soochna",
+  "… days’ notice, with a new evaluation report":
+    "… din ki soochna, nayi evaluation report ke saath",
+  "SLA: exit":
+    "SLA: exit",
+  "Data, labels and prompts returned in … days, then deleted":
+    "… din mein data, labels aur prompts lautaye, phir mitaye",
+  "Scoring rule":
+    "Scoring niyam",
+  "Weights, written before the bids arrive":
+    "Vazan, bids aane se pehle likhe hue",
+  "Government route":
+    "Sarkari raasta",
+  "Is it on GeM? Which category?":
+    "Kya yeh GeM par hai? Kaunsi category?",
+  "HITL operating procedure and incident flow":
+    "HITL operating procedure and incident flow",
+  "Fill it in before go-live. It says how people review the model’s unsure cases, how adoption is measured, and what happens, minute by minute, in an incident.":
+    "Go-live se pehle ise bhariye. Yeh batata hai ki log model ke anishchit cases kaise review karte hain, apnana kaise naapa jaata hai, aur incident mein minute dar minute kya hota hai.",
+  "What goes to review":
+    "Review mein kya jaata hai",
+  "The unsure cases, and the sample of sure ones":
+    "Anishchit cases, aur pakke cases ka sample",
+  "Time target and full-queue plan":
+    "Samay ka lakshya aur bhari queue ka plan",
+  "Per case, and what happens when the queue is full":
+    "Har case ka, aur queue bharne par kya hota hai",
+  "Checking the checkers":
+    "Jaanchne walon ki jaanch",
+  "Second review sample, and the change rate you watch":
+    "Doosre review ka sample, aur aap kaunsi badlaav dar dekhte hain",
+  "Staff adoption":
+    "Staff ka apnana",
+  "Training, the feedback route, and the measure of real use":
+    "Training, feedback ka raasta, aur asli use ka maap",
+  "Minute 0 to 30: contain":
+    "Minute 0 se 30: rokiye",
+  "Who switches off, who turns on the fallback, where logs are kept":
+    "Kaun band karta hai, kaun fallback chalu karta hai, logs kahan rakhe jaate hain",
+  "Within 6 hours: CERT-In":
+    "6 ghante mein: CERT-In",
+  "Who decides if it is listed, and who reports":
+    "Kaun tay karta hai ki yeh listed hai, aur kaun report karta hai",
+  "Without delay, then 72 hours: DPDP":
+    "Bina der kiye, phir 72 ghante: DPDP",
+  "Who tells the affected people and the Board, and who writes the report":
+    "Kaun prabhavit logon aur Board ko batata hai, aur kaun report likhta hai",
+  "Blameless review":
+    "Bina dosh ka review",
+  "Within … days: cause, fix and new test case":
+    "… din mein: kaaran, fix aur naya test case",
+  "Public-sector go-live readiness checklist":
+    "Public-sector go-live readiness checklist",
+  "Fill it in on the first day of a government project, not the last. Every gate has an owner and a lead time, and the long ones are booked early.":
+    "Ise sarkari project ke pehle din bhariye, aakhri din nahi. Har gate ka maalik aur lead time hota hai, aur lambe wale jaldi book hote hain.",
+  "Approval and audit trail":
+    "Approval aur audit trail",
+  "Who approves, at what level, with which evidence attached":
+    "Kaun manzoor karta hai, kis star par, kaunse saboot ke saath",
+  "Buying (GeM)":
+    "Khareed (GeM)",
+  "What is bought, the GeM category, the owner":
+    "Kya khareeda jaata hai, GeM category, maalik",
+  "Hosting and data in India":
+    "India mein hosting aur data",
+  "Where every part runs, including the model; the cloud’s empanelment":
+    "Har hissa kahan chalta hai, model samet; cloud ka empanelment",
+  "DPDP duties":
+    "DPDP duties",
+  "Which duties apply, confirmed by legal, and the DPO":
+    "Kaunsi duties laagu hain, legal se pakki, aur DPO",
+  "Accessibility (GIGW 3.0)":
+    "Accessibility (GIGW 3.0)",
+  "WCAG 2.1 AA check, STQC certification if needed, booking date":
+    "WCAG 2.1 AA jaanch, zaroorat ho to STQC certification, booking ki taareekh",
+  "Security audit and clearance":
+    "Security audit aur clearance",
+  "Auditor (NIC, STQC or CERT-In-empanelled), booking date, lead time":
+    "Auditor (NIC, STQC ya CERT-In-empanelled), booking ki taareekh, lead time",
+  "Sector rules":
+    "Sector ke niyam",
+  "For example RBI FREE-AI for a bank":
+    "Jaise bank ke liye RBI FREE-AI",
+  "Go-live date":
+    "Go-live ki taareekh",
+  "Set only after every gate above has a date":
+    "Tabhi tay kijiye jab upar ke har gate ki taareekh ho",
+  "Delivery plan":
+    "Delivery plan",
+  "The Track C capstone. Fill it from your C1 to C7 templates, so a department can approve, fund and audit the work.":
+    "Track C capstone. Ise apne C1 se C7 ke templates se bhariye, taaki vibhaag kaam ko manzoor kar sake, paisa de sake aur audit kar sake.",
+  "Situation and goal score":
+    "Sthiti aur lakshya score",
+  "The portal, the users, and the score to reach":
+    "Portal, users, aur paane wala score",
+  "Charter and RACI (C1)":
+    "Charter aur RACI (C1)",
+  "Data gates, owners, review-board decision":
+    "Data gates, maalik, review board ka faisla",
+  "Spikes (C2)":
+    "Spikes (C2)",
+  "Open questions, each with a time box and a kill criterion":
+    "Khule sawaal, har ek samay-seema aur kill criterion ke saath",
+  "Integration and rollout (C3)":
+    "Integration aur rollout (C3)",
+  "The narrow door, shadow mode, canary, fallback, migration":
+    "Patla darwaza, shadow mode, canary, fallback, migration",
+  "Tool choices (C4)":
+    "Tool ke chunaav (C4)",
+  "Rules, classical ML or a model, per job":
+    "Har kaam ke liye rules, classical ML ya model",
+  "Buying (C5)":
+    "Khareed (C5)",
+  "What is bought, through GeM, with which SLA clauses":
+    "Kya khareeda jaata hai, GeM se, kaunse SLA clauses ke saath",
+  "Operations (C6)":
+    "Operations (C6)",
+  "Review queue, adoption, incident runbook":
+    "Review queue, apnana, incident runbook",
+  "Government gates (C7)":
+    "Sarkari gates (C7)",
+  "Every gate with its owner and booking date":
+    "Har gate apne maalik aur booking ki taareekh ke saath",
+  "Timeline":
+    "Timeline",
+  "Every gate and spike on one line, with lead times":
+    "Har gate aur spike ek line par, lead times ke saath",
+  "Three biggest risks":
+    "Teen sabse bade khatre",
+  "Each with the gate or test that catches it":
+    "Har ek ke saath woh gate ya test jo use pakadta hai",
+  "Think of a shopping list sent to several shops, asking each for a quote. An RFP is the set of questions a buyer sends to vendors before choosing one; for AI, the best questions make the vendor run your own test cases.":
+    "Sochiye, kai dukaanon ko bheji gayi khareed ki list, har ek se quote maangte hue. RFP sawaalon ka woh set hai jo khareedaar vendor chunne se pehle unhe bhejta hai; AI ke liye sabse achhe sawaal vendor se aapke apne test cases chalwate hain.",
+  "Think of the work order you give a builder: what will be built, by when. A SOW lists what a vendor will deliver; for AI it also names the evaluation report, the runbook and the handover pack.":
+    "Sochiye, builder ko diya gaya work order: kya banega, kab tak. SOW batata hai ki vendor kya deliver karega; AI ke liye isme evaluation report, runbook aur handover pack bhi hote hain.",
+  "Think of one official market where government offices shop. GeM is India’s online marketplace for government buying; under GFR 2017 Rule 149, goods and services available on it must be bought through it.":
+    "Sochiye, ek sarkari bazaar jahan sarkari daftar khareedte hain. GeM sarkari khareed ka India ka online bazaar hai; GFR 2017 Rule 149 ke tahat, us par uplabdh goods aur services wahin se khareedni hoti hain.",
+  "Think of a tray of files waiting for a senior’s signature. A review queue holds the cases a model is unsure about until a trained person checks them, with a time target and a sample of sure cases checked too.":
+    "Sochiye, senior ke sign ka intezaar karti files ki tray. Review queue un cases ko rakhti hai jinke baare mein model pakka nahi hai, jab tak koi trained insaan unhe jaanch na le, samay ke lakshya aur pakke cases ke sample ke saath.",
+  "Think of a fire drill written on paper. An incident runbook says, step by step and against a clock, who contains a problem, who reports it to whom, and how it is reviewed afterwards.":
+    "Sochiye, kaagaz par likhi fire drill. Incident runbook kadam dar kadam aur ghadi ke hisaab se batata hai ki samasya kaun rokta hai, kise kaun report karta hai, aur baad mein review kaise hota hai.",
+  "Think of the building code for government websites. The Guidelines for Indian Government Websites (GIGW 3.0) set rules for quality, accessibility (WCAG 2.1 AA) and security, including a security audit before hosting.":
+    "Sochiye, sarkari websites ka building code. Guidelines for Indian Government Websites (GIGW 3.0) quality, accessibility (WCAG 2.1 AA) aur security ke niyam rakhti hain, hosting se pehle security audit samet.",
+  "Think of a government testing lab that stamps “checked”. STQC (Standardisation Testing and Quality Certification) is MeitY’s directorate that certifies government websites and audits empanelled cloud services.":
+    "Sochiye, ek sarkari testing lab jo “jaancha gaya” ki mohar lagata hai. STQC (Standardisation Testing and Quality Certification) MeitY ka directorate hai jo sarkari websites ko certify karta hai aur empanelled cloud services ka audit karta hai.",
+  "Think of a wedding plan that covers the venue, the food, the permits and who handles what. A delivery plan puts the charter, spikes, rollout, tool choices, buying, operations and government gates on one timeline with owners.":
+    "Sochiye, shaadi ka plan jo jagah, khana, anumatiyan aur kaun kya sambhalega sab cover kare. Delivery plan charter, spikes, rollout, tool chunaav, khareed, operations aur sarkari gates ko maalikon ke saath ek timeline par rakhta hai.",
   "Build it":
     "Banaiye",
   "You are done when you have:":

@@ -631,5 +631,53 @@ R.b7 = [DELLACQUA,
     'Khuli PM roles, AI PM roles aur hiring managers kya maangte hain, charts ke saath.'),
   YEAR];
 
+/* Track C — AI project and delivery (audit plan, Phase 4) */
+const CRISPMLQ = P('Towards CRISP-ML(Q): A Machine Learning Process Model with Quality Assurance Methodology', 'Studer et al., 2021', 'https://doi.org/10.3390/make3020020',
+  'The six-phase process model with a quality check at every step. Read the overview figure and the table of phases.',
+  'Har kadam par quality jaanch wala chhe charanon ka process model. Overview figure aur charanon ki table padhiye.');
+const PMISTD = C('The Standard for Artificial Intelligence in Portfolio, Program, and Project Management', 'Project Management Institute, 2026', 'https://www.pmi.org/standards/artificial-intelligence',
+  'PMI’s first standard for AI in project work: principles, performance domains and a life cycle, with people kept in the loop.',
+  'Project kaam mein AI ke liye PMI ka pehla standard: siddhant, performance domains aur life cycle, logon ko loop mein rakhte hue.');
+const SE4ML = P('Software Engineering for Machine Learning: A Case Study', 'Amershi et al., Microsoft, 2019', 'https://doi.org/10.1109/ICSE-SEIP.2019.00042',
+  'How Microsoft teams actually build ML: a nine-stage workflow and where it differs from ordinary software, especially data.',
+  'Microsoft ki teams sach mein ML kaise banati hain: nau charan ka workflow aur yeh saadharan software se kahan alag hai, khaas kar data mein.');
+R.c1 = [PMISTD, CRISPMLQ];
+R.c2 = [C('Rules of Machine Learning', 'Martin Zinkevich, Google', 'https://developers.google.com/machine-learning/guides/rules-of-ml',
+    'Start simple, measure first, and be ready to launch without ML: the habits behind spikes and kill criteria.',
+    'Saral shuruaat, pehle naapna, aur bina ML ke launch ke liye taiyaar rehna: spikes aur kill criteria ke peeche ki aadatein.'),
+  SE4ML];
+R.c3 = [C('Canarying releases', 'Google, The Site Reliability Workbook', 'https://sre.google/workbook/canarying-releases/',
+    'How a canary is run in practice: a small share of traffic, the numbers that decide, and when to roll back.',
+    'Canary asal mein kaise chalaya jaata hai: traffic ka chhota hissa, faisla karne wale numbers, aur kab wapas jaana hai.'),
+  TECHDEBT];
+R.c4 = [C('Rules of Machine Learning, rule 1', 'Martin Zinkevich, Google', 'https://developers.google.com/machine-learning/guides/rules-of-ml',
+    '“Don’t be afraid to launch a product without machine learning.” Rules first, a model where it earns its cost.',
+    '“Bina machine learning ke product launch karne se mat dariye.” Pehle rules, model wahan jahan woh apna kharcha kamaye.'),
+  P('On the Opportunities and Risks of Foundation Models', 'Bommasani et al., Stanford, 2021', 'https://arxiv.org/abs/2108.07258',
+    'Where large general models help and where they bring new risks. Read the sections on adaptation and on evaluation.',
+    'Bade general models kahan madad karte hain aur kahan naye khatre laate hain. Adaptation aur evaluation wale hisse padhiye.')];
+R.c5 = [C('Government e-Marketplace (GeM)', 'Government of India', 'https://gem.gov.in/',
+    'Where Indian government buying happens. Browse a services category to see how bids and evaluation criteria are written.',
+    'Jahan Indian sarkari khareed hoti hai. Ek services category dekhiye ki bids aur evaluation criteria kaise likhe jaate hain.'),
+  P('Holistic Evaluation of Language Models (HELM)', 'Liang et al., Stanford, 2022', 'https://arxiv.org/abs/2211.09110',
+    'Why one accuracy number is not enough to choose a model: many scenarios and many measures, side by side.',
+    'Model chunne ke liye ek sateekta number kaafi kyun nahi: kai scenarios aur kai maap, saath saath.')];
+R.c6 = [C('Cyber Security Directions of 28 April 2022', 'CERT-In', 'https://www.cert-in.org.in/Directions70B.jsp',
+    'The source of the 6-hour reporting rule, with the FAQs that say what counts. Read the list of reportable incidents.',
+    '6 ghante wale reporting niyam ka source, FAQs ke saath jo batate hain kya ginta hai. Report karne laayak incidents ki list padhiye.'),
+  P('Guidelines for Human-AI Interaction', 'Amershi et al., Microsoft, 2019', 'https://www.microsoft.com/en-us/research/publication/guidelines-for-human-ai-interaction/',
+    'Eighteen tested guidelines for systems where people work with AI, including how to support correction and when to ask a person.',
+    'Un systems ke liye athaarah jaanchi gayi guidelines jahan log AI ke saath kaam karte hain, sudhaar mein madad aur insaan se kab poochhna samet.')];
+R.c7 = [C('Guidelines for Indian Government Websites (GIGW 3.0)', 'Government of India', 'https://guidelines.india.gov.in/',
+    'The rules for quality, accessibility and security of government websites and apps, including the security audit before hosting.',
+    'Sarkari websites aur apps ki quality, accessibility aur security ke niyam, hosting se pehle security audit samet.'),
+  P('India AI Governance Guidelines', 'MeitY, November 2025', 'https://www.pib.gov.in/PressReleasePage.aspx?PRID=2186639',
+    'The seven principles and the plan for institutions. Read how voluntary measures sit next to existing law.',
+    'Saat siddhant aur sansthaon ki yojana. Padhiye ki svaichhik upay maujooda kaanoon ke saath kaise baithte hain.')];
+R.c8 = [PMISTD,
+  P('The ML Test Score: A Rubric for ML Production Readiness and Technical Debt Reduction', 'Breck et al., Google, 2017', 'https://research.google/pubs/the-ml-test-score-a-rubric-for-ml-production-readiness-and-technical-debt-reduction/',
+    'A checklist of tests that shows whether an ML system is ready for production. A good model for your delivery plan’s gates.',
+    'Tests ki ek checklist jo dikhati hai ki ML system production ke liye taiyaar hai ya nahi. Aapke delivery plan ke gates ke liye achha namoona.')];
+
 window.READING = R;
 })();

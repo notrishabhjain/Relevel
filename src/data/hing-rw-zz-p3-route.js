@@ -164,4 +164,40 @@ Object.assign(window.HING = window.HING || {}, {
     "Route badaliye",
   "Each week does its chapters in order. The product chapters and the basics are short quizzes: pass one and the chapter counts as known, with the product ones on one page. Every AI chapter is kept whole. The book stays open beside you, but it is not on this route.":
     "Har hafta apne chapters kram se karta hai. Product chapters aur buniyadi baatein chhote quizzes hain: ek pass kijiye aur chapter “aata hai” gina jaata hai, product wale ek page par. Har AI chapter poora rakha gaya hai. Kitaab aapke saath khuli rehti hai, par is route par nahi hai.",
+  "Do the short version of the Track C capstone, about two hours: fill the delivery plan from your C1 to C7 templates and put every gate on one timeline. The full defence can come later.":
+    "Track C capstone ka chhota version kijiye, lagbhag do ghante: apne C1 se C7 ke templates se delivery plan bhariye aur har gate ko ek timeline par rakhiye. Poora bachaav baad mein ho sakta hai.",
+  "Track C: who owns what, and work that may not work":
+    "Track C: kaun kiska maalik hai, aur aisa kaam jo shayad na chale",
+  "You have written the spec and the system card. Track C starts here: the AI project lifecycle, an AI RACI, and spikes with kill criteria.":
+    "Aapne spec aur system card likh liya hai. Track C yahan shuru hota hai: AI project lifecycle, AI RACI, aur kill criteria ke saath spikes.",
+  "Track C: the right tool, and buying it":
+    "Track C: sahi tool, aur use khareedna",
+  "Right after build or buy: whether a language model is the right tool at all, and how to buy AI on evidence.":
+    "Build ya buy ke turant baad: kya language model sahi tool hai bhi, aur saboot par AI kaise khareedein.",
+  "Track C: rolling out into a live system":
+    "Track C: live system mein roll out karna",
+  "Next to release gates and watching after launch: shadow mode, a canary, a fallback, and day-2 work such as model migration.":
+    "Release gates aur launch ke baad ki nigraani ke saath: shadow mode, canary, fallback, aur model migration jaisa day-2 kaam.",
+  "Track C: people in the loop, and the night it leaks":
+    "Track C: loop mein log, aur woh raat jab leak ho",
+  "Next to security: review queues, staff adoption, and an incident runbook timed to India’s reporting clocks.":
+    "Security ke saath: review queues, staff ka apnana, aur India ki reporting ghadiyon ke hisaab se incident runbook.",
+  "Track C: delivering AI in government":
+    "Track C: sarkar mein AI deliver karna",
+  "Next to the business chapters: approvals, GeM, hosting in India, GIGW accessibility and the security audit before hosting.":
+    "Business chapters ke saath: approvals, GeM, India mein hosting, GIGW accessibility aur hosting se pehle security audit.",
+  "Track C capstone: the delivery plan":
+    "Track C capstone: delivery plan",
+  "Next to the job week: one delivery plan for a government portal, which is strong proof for delivery and consulting roles.":
+    "Naukri wale hafte ke saath: ek sarkari portal ke liye delivery plan, jo delivery aur consulting roles ke liye mazboot saboot hai.",
+  "Optional · Track C":
+    "Vaikalpik · Track C",
+  "after week":
+    "hafte ke baad",
+  "Why here":
+    "Yahan kyun",
+  "Track C as one block":
+    "Track C ek block ki tarah",
+  "Optional. {weeks} core weeks, or about {c} weeks with Track C. Take each Track C week after the core week it builds on, or all of them after the core.":
+    "Vaikalpik. {weeks} core hafte, ya Track C ke saath lagbhag {c} hafte. Har Track C hafta us core hafte ke baad kijiye jis par woh tika hai, ya sab core ke baad.",
 });

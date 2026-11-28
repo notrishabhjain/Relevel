@@ -1042,8 +1042,9 @@ console.log('\n— one route: the playbook, the book and the plan agree —');
   ok(lead && /Your route · Week 1 · step 1 \/ 6/.test(lead.lbl) && lead.h === '#/ch/ch0', 'a new visitor’s Next is the route’s first step, Start here', JSON.stringify(lead));
   await boot(gs.page, '#/start');
   const pg = await gs.page.evaluate(() => ({
-    steps: document.querySelectorAll('.gday').length, all: window.ROUTE.STEPS.length,
-    weeks: document.querySelectorAll('.gweek').length, open: [...document.querySelectorAll('.gweek[open]')].map(d => d.id),
+    /* the core route; Track C's optional weeks (.gopt) are tested with Track C */
+    steps: document.querySelectorAll('.gweek:not(.gopt) .gday').length, all: window.ROUTE.STEPS.length,
+    weeks: document.querySelectorAll('.gweek:not(.gopt)').length, open: [...document.querySelectorAll('.gweek[open]')].map(d => d.id),
     next: (document.querySelector('.gday.today') || {}).id,
     w: document.documentElement.scrollWidth <= innerWidth
   }));
@@ -1301,8 +1302,8 @@ console.log('\n— the worksheet: the whole course by topic, with notes that fol
     reading: document.querySelectorAll('#t1 ul.rd li').length, words: document.querySelectorAll('#t1 dl.words dt').length,
     weekLink: !!document.querySelector('#t1 a[href$="plan/#w3"]')
   }));
-  /* Track C (part 8) joins the worksheet with its route weeks in the second
-     Phase 4 batch (audit plan, 4.13); until then the worksheet holds the rest. */
+  /* Track C (part 8) is optional: the worksheet lists it in its own section
+     (audit plan, 4.13), outside the core topics counted here. */
   const wsChapters = EXPECT.chapters.filter(c => c.part !== 8).length;
   ok(w.topics === 14 && w.apps === wsChapters && w.books === 49 && w.before >= 8,
      `one page holds before-you-start, ${wsChapters} app chapters and the 49 pieces of the book, in 14 topics`, JSON.stringify(w));
@@ -1844,13 +1845,14 @@ console.log('\n— Which route fits you: the starting check, switching, and hour
   await d.ctx.close();
 }
 
-/* Phase 4 of the audit plan (Nov 2026), first batch: Track C, chapters C1–C4. */
-console.log('\n— Track C: AI project and delivery, C1 to C4 —');
+/* Phase 4 of the audit plan (Nov 2026): Track C, chapters C1–C8. */
+console.log('\n— Track C: AI project and delivery, C1 to C8 —');
 {
   const d = await newDevice(false);
   await boot(d.page, '#/library');
   ok(/AI project and delivery/.test(await mainText(d.page)), 'the course map lists Track C');
-  for (const [id, words] of [['c1', /AI RACI/], ['c2', /kill criterion/], ['c3', /Shadow mode/], ['c4', /classical ML|Classical ML/]]) {
+  for (const [id, words] of [['c1', /AI RACI/], ['c2', /kill criterion/], ['c3', /Shadow mode/], ['c4', /classical ML|Classical ML/],
+    ['c5', /SLA clauses/], ['c6', /review queue/], ['c7', /GIGW 3\.0/], ['c8', /delivery plan/]]) {
     await boot(d.page, '#/ch/' + id);
     await d.page.waitForTimeout(300);
     const t = await mainText(d.page);
@@ -1858,10 +1860,21 @@ console.log('\n— Track C: AI project and delivery, C1 to C4 —');
     const quiz = await d.page.locator('details.selfcheck').count();
     ok(words.test(t) && fig >= 1 && quiz === 1, `${id} teaches its topic, with a figure and a Check yourself quiz`, `fig ${fig} quiz ${quiz}`);
   }
-  const tpl = await d.page.evaluate(() => (window.APPENDIX.templates || []).filter(x => /^c[1-4]$/.test(x.ch)).map(x => x.key).join(','));
-  ok(tpl === 'raci,spike,rollout,toolchoice', 'each chapter has its template', tpl);
-  const exp = await d.page.evaluate(() => ['c1', 'c2', 'c3', 'c4'].every(id => window.ROUTE.EXP_STEPS.some(s => s.ch === id)));
-  ok(exp, 'the Experienced route includes C1 to C4');
+  const tpl = await d.page.evaluate(() => (window.APPENDIX.templates || []).filter(x => /^c[1-8]$/.test(x.ch)).map(x => x.key).join(','));
+  ok(tpl === 'raci,spike,rollout,toolchoice,clauses,hitl,golive,delivery', 'each chapter has its template', tpl);
+  const exp = await d.page.evaluate(() => ['c1', 'c2', 'c3', 'c4', 'c5', 'c6', 'c7', 'c8'].every(id => window.ROUTE.EXP_STEPS.some(s => s.ch === id)));
+  ok(exp, 'the Experienced route includes all of Track C, and stays 16 weeks', String(exp));
+  /* the full route: 28 core weeks, Track C as optional weeks in place and as one block */
+  const tc = await d.page.evaluate(() => ({ n: window.ROUTE.TRACKC_WEEKS.length, withC: window.ROUTE.COUNTS.routes.full.withTrackCWeeks,
+    core: window.ROUTE.STEPS.some(s => /^c\d$/.test(s.ch || '')) }));
+  ok(tc.n === 6 && tc.withC === 34 && !tc.core, 'the full route keeps 28 core weeks, with Track C as six optional weeks (34 in all)', JSON.stringify(tc));
+  await boot(d.page, '#/start');
+  ok(await d.page.locator('details.gweek.gopt').count() === 6 && /Track C as one block/.test(await mainText(d.page)),
+    'the route page shows the Track C weeks in place, and as one block');
+  await d.page.goto(B + '/worksheet/');
+  await d.page.waitForTimeout(500);
+  ok(await d.page.locator('#trackc a[data-tc="c8"]').count() === 1, 'the worksheet lists Track C as optional, with C8');
+  await boot(d.page, '#/');
   await d.page.evaluate(() => { window.STORE.S.lang = 'hi'; window.STORE.flush(); });
   await boot(d.page, '#/ch/c3');
   ok(/Surakshit kadamon mein rollout/.test(await mainText(d.page)), 'and Track C reads in Hinglish');
