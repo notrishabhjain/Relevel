@@ -671,20 +671,20 @@ const nav = await newDevice(false);
 await boot(nav.page);
 /* Everything in the sidebar that is visible without opening "More". */
 const railLinks = async page => page.evaluate(() =>
-  [...document.querySelectorAll('#rail .railsec a')].map(a => a.getAttribute('href')));
+  [...document.querySelectorAll('#rail .railsec:not(.railcourse) a')].map(a => a.getAttribute('href')));
 const top = await railLinks(nav.page);
 ok(top.includes('#/setup'), 'the setup page is in the main nav, not the drawer', top.join(' | '));
-ok(top.includes('#/install'), 'and so is the install page');
-ok(top.includes('#/later'), 'and so is the page that says what you can safely ignore');
-ok(['#/', '#/library', '#/project', '#/practice', '#/skills'].every(h => top.includes(h)),
-   'the five daily places come first', top.slice(0, 6).join(' '));
+ok(['#/', '#/start', '/worksheet/', '#/project', '#/practice', '#/skills'].every(h => top.includes(h)),
+   'the daily places are in the main nav', top.join(' '));
+/* Phase 5.2: about eight places before "More" (the chapter outline is not counted) */
+ok(top.length >= 7 && top.length <= 9, 'the main nav is trimmed to about eight places', String(top.length));
 ok(top.length === new Set(top).size, 'no page is listed twice in the sidebar');
 ok(!top.includes('#/glossary'), 'the drawer is closed until asked for');
 
 console.log('\n— the sidebar is grouped by what you are doing —');
 {
   const order = await nav.page.evaluate(() => [...document.querySelectorAll('#rail .railsec > h2')].map(h => h.textContent.trim()));
-  ok(order.join(' | ') === 'Follow the course | Read | The course | Try it | Me', 'five short groups, named for what you are doing', order.join(' | '));
+  ok(order.join(' | ') === 'Follow the course | Practise and check | The course', 'two short groups and the course outline', order.join(' | '));
   const pos = await nav.page.evaluate(() => {
     const all = [...document.querySelectorAll('#rail a')].map(a => a.getAttribute('href'));
     return { route: all.indexOf('#/start'), sheet: all.indexOf('/worksheet/'), firstCh: all.findIndex(h => /^#\/ch\//.test(h)) };
@@ -731,8 +731,10 @@ await nav.page.evaluate(() => { document.querySelector('#rail .railtog').click()
 const drawer = await railLinks(nav.page);
 ok(drawer.includes('#/glossary') && drawer.includes('#/notebook') && drawer.includes('#/data'),
    'More opens the drawer');
-ok(await nav.page.evaluate(() => document.querySelectorAll('#rail .railgrp').length) === 4,
-   'grouped under four headings, not one list of eighteen');
+ok(['#/install', '#/later', '#/library', '#/workbench', '#/playground', '#/sheets'].every(h => drawer.includes(h)),
+   'every page that left the main nav is still in the drawer', drawer.join(' '));
+ok(await nav.page.evaluate(() => document.querySelectorAll('#rail .railgrp').length) === 5,
+   'grouped under five headings, not one long list');
 ok(drawer.length === new Set(drawer).size, 'and still nothing is listed twice');
 await nav.page.evaluate(() => { document.querySelector('#rail .railtog').click(); });
 
@@ -1911,6 +1913,56 @@ console.log('\n— Track C competencies, brownfield callouts, and the Portfolio 
   ok(/tokens in,800/.test(csv) && /cost,1600/.test(csv) && /State grievance portal/.test(plan), 'and the files open, with the sheet worked out', csv.replace(/\n/g, ' / '));
   await boot(d.page, '#/evidence');
   ok(await d.page.locator('button.packbtn').count() === 1, 'the Artifact Vault offers the same export');
+  await d.ctx.close();
+}
+
+/* Phase 5 of the audit plan (Nov 2026): one learner home with one progress bar
+   across the app, the book and the worksheet; a shorter sidebar; a signpost
+   at the top of each surface. */
+console.log('\n— Phase 5: one home, one progress bar, a signpost on every surface —');
+{
+  const d = await newDevice(false);
+  await boot(d.page, '#/');
+  ok(await d.page.locator('p.signpost.home').count() === 1, 'the home says in one line what it is for');
+  const total = await d.page.evaluate(() => window.ROUTE.STEPS.length);
+  ok(await text(d.page, '.homeprog .hpn') === '0 of ' + total + ' steps done', 'the home has one progress bar, counting the route’s steps', await text(d.page, '.homeprog .hpn'));
+  /* one app chapter, one book chapter and one task, each done somewhere else */
+  await d.page.evaluate(() => { const R = window.ROUTE, S = window.STORE.S;
+    const ch = R.STEPS.find(s => s.kind === 'chapter'), bk = R.STEPS.find(s => s.kind === 'read'), tk = R.STEPS.find(s => s.kind === 'try' || s.kind === 'look');
+    S.done[ch.ch] = Date.now(); S.read = S.read || {}; S.read[bk.book] = Date.now(); S.steps = S.steps || {}; S.steps[tk.id] = Date.now();
+    window.STORE.flush(); });
+  await revisit(d.page);
+  const want = '3 of ' + total + ' steps done';
+  ok(await text(d.page, '.homeprog .hpn') === want, 'a chapter finished, a book chapter read and a task ticked all move the one bar', await text(d.page, '.homeprog .hpn'));
+  const parts = await d.page.evaluate(() => [...document.querySelectorAll('.homeprog .hpart b')].map(b => b.textContent));
+  ok(parts.length === 3 && parts.every(x => /^1 \/ \d+$/.test(x)), 'and it says how much of each kind is done', parts.join(' | '));
+  for (const [path, label] of [['/book/', 'the book'], ['/plan/', 'the plan'], ['/worksheet/', 'the worksheet']]) {
+    await d.page.goto(B + path);
+    await d.page.waitForFunction(() => document.querySelector('[data-signpost] a.sp-prog'));
+    const sp = await d.page.evaluate(() => { const e = document.querySelector('[data-signpost]'); return { what: e.querySelector('.sp-what').textContent, n: (e.querySelector('.sp-n') || {}).textContent, home: e.querySelector('a.sp-prog').getAttribute('href') }; });
+    /* the worksheet shows the number in its own overview just below, so its signpost keeps only the link */
+    ok(sp.what.length > 30 && (path === '/worksheet/' ? sp.n === undefined : sp.n === want) && /app\/#\/$/.test(sp.home), label + ' opens with a signpost line and the same progress, linked to the home', JSON.stringify(sp));
+  }
+  await d.page.waitForFunction(() => /steps done/.test(document.getElementById('ov-steps').textContent));
+  ok(await text(d.page, '#ov-steps') === want, 'the worksheet’s own overall number is the same one', await text(d.page, '#ov-steps'));
+  await d.page.goto(B + '/book/hi/');
+  await d.page.waitForFunction(() => document.querySelector('[data-signpost] .sp-n'));
+  ok(await text(d.page, '[data-signpost] .sp-n') === total + ' mein se 3 steps ho gaye', 'and in Hinglish', await text(d.page, '[data-signpost] .sp-n'));
+  /* the Experienced route counts its own steps, everywhere */
+  await boot(d.page, '#/');
+  await d.page.evaluate(() => { window.STORE.S.route = 'experienced'; window.STORE.flush(); });
+  await revisit(d.page);
+  const xt = await d.page.evaluate(() => window.ROUTE.STEPS.length);
+  ok(/ of \d+ steps done$/.test(await text(d.page, '.homeprog .hpn')) && (await text(d.page, '.homeprog .hpn')).endsWith(' of ' + xt + ' steps done'), 'on the Experienced route the bar counts that route', await text(d.page, '.homeprog .hpn'));
+  ok(await d.page.locator('.homeprog .hp-book').count() === 0, 'and leaves out the book, which that route does not use');
+  await d.page.goto(B + '/book/');
+  await d.page.waitForFunction(() => document.querySelector('[data-signpost] .sp-n'));
+  ok((await text(d.page, '[data-signpost] .sp-n')).endsWith(' of ' + xt + ' steps done'), 'the book shows the same route’s number', await text(d.page, '[data-signpost] .sp-n'));
+  /* old links keep working after the sidebar was trimmed */
+  for (const [hash, head] of [['#/later', 'Not yet'], ['#/install', 'home screen'], ['#/library', 'course map'], ['#/workbench', 'Workbench']]) {
+    await boot(d.page, hash);
+    ok(new RegExp(head, 'i').test(await mainText(d.page)), 'the old address ' + hash + ' still opens its page');
+  }
   await d.ctx.close();
 }
 

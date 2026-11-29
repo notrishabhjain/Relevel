@@ -3153,7 +3153,7 @@ export const TRACKC_WEEKS = [
     "n": 48,
     "title": "The Department Wants It Too",
     "titleHi": "Vibhaag Ko Bhi Chahiye",
-    "mins": 5,
+    "mins": 6,
     "what": "Read the chapter. The page ticks itself when you reach the end."
    },
    {
@@ -3175,7 +3175,7 @@ export const TRACKC_WEEKS = [
     "what": "Read the chapter and answer the boxes. Run its hands-on steps. Then do the short version of its project task: a few lines, not the whole build. At the end, press “Mark chapter complete”."
    }
   ],
-  "mins": 70
+  "mins": 71
  },
  {
   "n": "C·2",
@@ -3238,7 +3238,7 @@ export const TRACKC_WEEKS = [
     "n": 49,
     "title": "The Night It Leaked",
     "titleHi": "Woh Raat Jab Leak Hua",
-    "mins": 5,
+    "mins": 6,
     "what": "Read the chapter. The page ticks itself when you reach the end."
    },
    {
@@ -3251,7 +3251,7 @@ export const TRACKC_WEEKS = [
     "what": "Read the chapter and answer the boxes. Run its hands-on steps. Then do the short version of its project task: a few lines, not the whole build. At the end, press “Mark chapter complete”."
    }
   ],
-  "mins": 40
+  "mins": 41
  },
  {
   "n": "C·5",
@@ -3267,7 +3267,7 @@ export const TRACKC_WEEKS = [
     "n": 50,
     "title": "The File That Moves",
     "titleHi": "Woh File Jo Aage Badhti Hai",
-    "mins": 5,
+    "mins": 6,
     "what": "Read the chapter. The page ticks itself when you reach the end."
    },
    {
@@ -3280,7 +3280,7 @@ export const TRACKC_WEEKS = [
     "what": "Read the chapter and answer the boxes. Run its hands-on steps. Then do the short version of its project task: a few lines, not the whole build. At the end, press “Mark chapter complete”."
    }
   ],
-  "mins": 45
+  "mins": 46
  },
  {
   "n": "C·6",
@@ -3356,6 +3356,21 @@ export function routeOf(S) {
 }
 /* The first step not yet done, in route order, or null when all are done. */
 export function nextStep(S) { return routeOf(S).STEPS.find(s => !stepDone(s, S)) || null; }
+/* The one progress number every surface shows (the learner home, the book,
+   the plan and the worksheet): steps done on your route, split into app
+   chapters, book chapters, and the tasks and look-backs ticked on the
+   worksheet, the plan or the route. steps defaults to your route's steps. */
+export function progressOf(S, steps) {
+  steps = steps || routeOf(S).STEPS;
+  const g = { chapters: { d: 0, n: 0 }, book: { d: 0, n: 0 }, tasks: { d: 0, n: 0 } };
+  let d = 0;
+  steps.forEach(s => {
+    const k = s.kind === 'chapter' ? 'chapters' : s.kind === 'read' ? 'book' : 'tasks';
+    g[k].n++;
+    if (stepDone(s, S)) { g[k].d++; d++; }
+  });
+  return { done: d, total: steps.length, pct: steps.length ? Math.round(d * 100 / steps.length) : 0, chapters: g.chapters, book: g.book, tasks: g.tasks };
+}
 /* Where a step opens. Book pages are absolute so they work from any page. */
 export function stepHref(step, hi) {
   if (step.kind === 'chapter') return '/app/#/ch/' + step.ch;

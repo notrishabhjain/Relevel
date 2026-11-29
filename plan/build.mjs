@@ -345,6 +345,7 @@ function page({ title, desc, panels }) {
   <button id="theme" type="button" aria-label="Switch colour theme">&#9680;</button>
 </header>
 <main>
+<p class="signpost" data-signpost data-lang="en" data-home="../app/#/"><span class="sp-what">The plan is the same route as a week-by-week schedule, with reviews and a parking lot. What you tick here counts on your home.</span></p>
 ${panels}
 <p class="note">Planning document, not advice. The route was set on 21 October 2026; job-market, price and regulatory details were checked on 7 October 2026 and will change. Confirm anything that matters at the source.</p>
 </main>

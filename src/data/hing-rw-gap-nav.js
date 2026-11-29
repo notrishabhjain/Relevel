@@ -4,7 +4,6 @@ Object.assign(window.HING = window.HING || {}, {
   'Read': 'Padhiye',
   'Try it': 'Karke dekhiye',
   'Me': 'Main',
-  'Home: today’s step': 'Home: aaj ka step',
   'Your route: {weeks} weeks': 'Aapka route: {weeks} hafte',
   'Worksheet: the course by topic': 'Worksheet: poora course topic ke hisaab se',
   'Your project': 'Aapka project',

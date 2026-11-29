@@ -46,6 +46,8 @@
       var bar = $('summary .pbar i', sec); if (bar) bar.style.width = pct + '%';
       var tc = $('summary .tc', sec); if (tc) tc.textContent = x.d + '/' + x.n;
     });
+    /* the overall number is the learner home's, so every surface agrees (Phase 5.1) */
+    if (P && P.summary) { var sm = P.summary(S); got = sm.done; total = sm.total; }
     $('#overview .pbar i').style.width = (total ? Math.round(got * 100 / total) : 0) + '%';
     $('#ov-steps').textContent = fill(L.overall, { n: got, of: total });
     var can = TOPICS.filter(function (t) { return (mine.topics[t[0]] || {}).can; }).length;
