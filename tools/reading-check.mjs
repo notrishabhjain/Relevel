@@ -12,7 +12,7 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const ctx = { window: {} }; vm.createContext(ctx);
-for (const f of ['partA', 'part1', 'part2', 'part3', 'part4', 'part5', 'partB', 'reading'])
+for (const f of ['partA', 'part1', 'part2', 'part3', 'part4', 'part5', 'partB', 'partC', 'reading'])
   vm.runInContext(fs.readFileSync(path.join(ROOT, 'src/data', f + '.js'), 'utf8'), ctx);
 const W = ctx.window, R = W.READING || {};
 const chapters = Object.keys(W).filter(k => /^PART/.test(k)).flatMap(k => W[k]).filter(c => c && c.id);

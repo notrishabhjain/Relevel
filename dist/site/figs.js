@@ -1129,6 +1129,49 @@ window.FIGDATA = Object.assign(window.FIGDATA || {}, {
       { l: ['Language model', 'Language model'], ic: 'chat', v: [['Highest, per token', 'Sabse zyada, har token par'], ['Slowest', 'Sabse dheema'], ['Hardest', 'Sabse mushkil'], ['A few examples, or none', 'Kuch udaharan, ya koi nahi'], ['Messy language and context', 'Bikhri bhasha aur sandarbh']], d: ['“My wife’s number ends in 4321.”', '“Meri patni ka number 4321 par khatam hota hai.”'] }
     ],
     cap: ['The best systems use rules first, and send only the unclear cases to a model.', 'Sabse achhe systems pehle rules use karte hain, aur sirf aspasht cases model ko bhejte hain.'] },
+
+  'sla-clauses': { t: 'compare',
+    title: ['What an AI contract must promise, beyond uptime', 'AI contract ko uptime ke alawa kya vaada karna chahiye'],
+    rows: [['The clause says', 'Clause kehta hai'], ['Without it', 'Iske bina']],
+    cols: [
+      { l: ['Accuracy', 'Sateekta'], ic: 'target', v: [['At least 95% on your test set, monthly', 'Aapke test set par kam se kam 95%, har mahine'], ['A contract for uptime only', 'Sirf uptime ka contract']], d: ['Measured on your cases, not the vendor’s.', 'Aapke cases par naapa hua, vendor ke nahi.'] },
+      { l: ['Model-change notice', 'Model-badlaav soochna'], ic: 'calendar', v: [['60 days, with a new evaluation report', '60 din, nayi evaluation report ke saath'], ['A silent change breaks what worked', 'Chup-chaap badlaav chalti cheez todta hai']], d: ['Treat a new model as a new release.', 'Naye model ko nayi release maaniye.'] },
+      { l: ['Data and exit', 'Data aur exit'], ic: 'lock', v: [['Kept in India, never trained on, returned on exit', 'India mein, kabhi training nahi, exit par lautaya'], ['You cannot leave, or your data leaks', 'Aap chhod nahi sakte, ya data leak hota hai']], d: ['Prompts can hold personal data.', 'Prompts mein personal data ho sakta hai.'] }
+    ],
+    cap: ['Uptime says the service answered. These clauses say it answered well, and safely.', 'Uptime batata hai ki seva ne jawaab diya. Yeh clauses batate hain ki achha aur surakshit jawaab diya.'] },
+
+  'incident-clock': { t: 'flow',
+    title: ['An incident runbook runs on a clock', 'Incident runbook ghadi par chalta hai'],
+    steps: [
+      { l: ['Notice', 'Pata chalna'], ic: 'eye', d: ['The clock starts when someone notices.', 'Ghadi tab shuru hoti hai jab kisi ko pata chalta hai.'] },
+      { l: ['Contain, in minutes', 'Rokiye, minuton mein'], ic: 'stop', d: ['AI part off, fallback on, logs kept.', 'AI hissa band, fallback chalu, logs surakshit.'] },
+      { l: ['CERT-In, within 6 hours', 'CERT-In, 6 ghante mein'], ic: 'clock', d: ['If the incident is one CERT-In lists.', 'Agar CERT-In incident ko list karta hai.'] },
+      { l: ['DPDP, without delay', 'DPDP, bina der kiye'], ic: 'people', d: ['Affected people and the Board, then a full report within 72 hours.', 'Prabhavit log aur Board, phir 72 ghante mein poori report.'] },
+      { l: ['Blameless review', 'Bina dosh ka review'], ic: 'pen', d: ['Cause, fix, and a new test case.', 'Kaaran, fix, aur naya test case.'] }
+    ],
+    cap: ['Written before the incident, so nobody waits for the morning.', 'Incident se pehle likha, taaki koi subah ka intezaar na kare.'] },
+
+  'gov-gates': { t: 'flow',
+    title: ['Government gates before an AI service goes live', 'AI seva ke live hone se pehle sarkari gates'],
+    steps: [
+      { l: ['Approval and audit trail', 'Approval aur audit trail'], ic: 'doc', d: ['Purpose and limits approved in writing, with the evaluation attached.', 'Uddeshya aur seemayein likhit mein manzoor, evaluation ke saath.'] },
+      { l: ['Buy through GeM', 'GeM se khareed'], ic: 'money', d: ['GFR 2017 Rule 149, for what GeM lists.', 'GFR 2017 Rule 149, jo GeM par listed hai.'] },
+      { l: ['Host and keep data in India', 'India mein hosting aur data'], ic: 'cloud', d: ['A MeitY-empanelled cloud, checked part by part.', 'MeitY-empanelled cloud, hissa dar hissa jaancha.'] },
+      { l: ['Accessibility (GIGW 3.0)', 'Accessibility (GIGW 3.0)'], ic: 'people', d: ['WCAG 2.1 Level AA; STQC certifies.', 'WCAG 2.1 Level AA; STQC certify karta hai.'] },
+      { l: ['Security audit and clearance', 'Security audit aur clearance'], ic: 'shield', d: ['NIC, STQC or a CERT-In-empanelled auditor, before hosting.', 'Hosting se pehle NIC, STQC ya CERT-In-empanelled auditor.'] }
+    ],
+    cap: ['The last two take weeks: book them when you start building.', 'Aakhri do mein hafte lagte hain: banana shuru karte samay book kijiye.'] },
+
+  'delivery-plan': { t: 'flow',
+    title: ['The Track C delivery plan joins seven chapters into one', 'Track C delivery plan saat chapters ko ek mein jodta hai'],
+    steps: [
+      { l: ['C1 Charter and RACI', 'C1 Charter aur RACI'], ic: 'people', d: ['Goal score, data gates, owners.', 'Lakshya score, data gates, maalik.'] },
+      { l: ['C2 Spikes', 'C2 Spikes'], ic: 'flag', d: ['Open questions with kill criteria.', 'Kill criteria ke saath khule sawaal.'] },
+      { l: ['C3 and C4 Rollout and tools', 'C3 aur C4 Rollout aur tools'], ic: 'tool', d: ['Narrow door, canary, fallback, the right tool per job.', 'Patla darwaza, canary, fallback, har kaam ka sahi tool.'] },
+      { l: ['C5 and C6 Buying and operations', 'C5 aur C6 Khareed aur operations'], ic: 'gear', d: ['SLA clauses, review queue, incident clock.', 'SLA clauses, review queue, incident ghadi.'] },
+      { l: ['C7 Government gates', 'C7 Sarkari gates'], ic: 'shield', d: ['Every gate with an owner, booked early.', 'Har gate maalik ke saath, jaldi book.'] }
+    ],
+    cap: ['A plan a department can approve, fund and audit.', 'Aisa plan jise vibhaag manzoor kar sake, paisa de sake aur audit kar sake.'] },
 });
 
 window.FIGPLACE = Object.assign(window.FIGPLACE || {}, {
@@ -1136,6 +1179,10 @@ window.FIGPLACE = Object.assign(window.FIGPLACE || {}, {
   c2: [['spike-zones', 'h:1']],
   c3: [['rollout-steps', 'h:2']],
   c4: [['tool-choice', 'h:1']],
+  c5: [['sla-clauses', 'h:3']],
+  c6: [['incident-clock', 'h:3']],
+  c7: [['gov-gates', 'h:1']],
+  c8: [['delivery-plan', 'h:1']],
   ch8f: [['http-call', 'h:2']],
   ch9m: [['model-bench', 'h:3']],
   ch10c: [['memory-arch', 'h:2']],

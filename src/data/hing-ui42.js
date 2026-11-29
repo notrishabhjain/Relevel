@@ -29,8 +29,8 @@ Object.assign(window.HING = window.HING || {}, {
     'Parishisht C',
   'The workbench':
     'Kaam ki mez',
-  'Nine reusable templates — experiment records, failure findings, decision records, the AI PRD — as forms you fill and export.':
-    'Nau baar-baar kaam aane wale template — experiment record, failure finding, decision record, AI PRD — aise form jinhen aap bharte hain aur baahar nikaal sakte hain.',
+  '{n} reusable templates — experiment records, failure findings, decision records, the AI PRD, and the Track C delivery forms — as forms you fill and export.':
+    '{n} baar-baar kaam aane wale template — experiment record, failure finding, decision record, AI PRD, aur Track C ke delivery forms — aise form jinhen aap bharte hain aur baahar nikaal sakte hain.',
   'The question bank':
     'Sawaalon ka bank',
   'Fifteen for a live review, thirty-one to study against. You do not need all of them every time — but any one that cannot be answered is a finding, and several of these have stopped systems that demonstrated beautifully.':
@@ -57,8 +57,8 @@ Object.assign(window.HING = window.HING || {}, {
     'Yeh copy mita dein? Jo aapne ismein likha hai woh aur kahin nahi rakha hai.',
   'Delete':
     'Mitaiye',
-  'Nine shapes that the work of this course keeps taking. Take a fresh copy whenever you run an experiment, find a failure, or make a decision you would not want to re-argue in six months. Every copy is saved on this device and exports as markdown, so the evidence pack at the end is something you assemble rather than something you write.':
-    'Nau aakaar jo is course ka kaam baar-baar leta hai. Jab bhi aap koi experiment chalayein, koi galti pakdein, ya koi aisa faisla lein jis par chhah mahine baad dobara bahas nahi karna chahte — ek nayi copy le lijiye. Har copy isi device par sahej li jaati hai aur markdown mein baahar aa jaati hai, isliye aakhir mein saboot ka pack likha nahi jaata, jodha jaata hai.',
+  '{n} shapes that the work of this course keeps taking. Take a fresh copy whenever you run an experiment, find a failure, or make a decision you would not want to re-argue in six months. Every copy is saved on this device and exports as markdown, so the evidence pack at the end is something you assemble rather than something you write.':
+    '{n} aakaar jo is course ka kaam baar-baar leta hai. Jab bhi aap koi experiment chalayein, koi galti pakdein, ya koi aisa faisla lein jis par chhah mahine baad dobara bahas nahi karna chahte — ek nayi copy le lijiye. Har copy isi device par sahej li jaati hai aur markdown mein baahar aa jaati hai, isliye aakhir mein saboot ka pack likha nahi jaata, jodha jaata hai.',
   'copies started':
     'copy shuru ki',
   'copy started':
@@ -67,8 +67,8 @@ Object.assign(window.HING = window.HING || {}, {
     'copy jinmein kuch likha hai',
   'templates used':
     'template istemaal kiye',
-  '← All nine templates':
-    '← Saare nau template',
+  '← All {n} templates':
+    '← Saare {n} template',
   'What it asks for:':
     'Yeh kya poochhta hai:',
   'Copy':

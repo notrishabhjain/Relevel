@@ -197,6 +197,12 @@ The capstone gets two weeks: build it and break it, then measure it, ship it and
 
 [This month in one view, in the playbook](../app/#/start#month-6): every week with its chapters, book pages and your notes.
 
+## Track C (optional): AI project and delivery {#trackc}
+
+Track C is the project half of the course: delivering AI inside a real organisation, ending in a delivery plan for a government portal. It is optional. The core route is {{weeks}} weeks; with Track C it is about {{withC}} weeks. Each Track C week sits after the core week it builds on, or you can take them all as one block after the core. The Experienced route already includes Track C inside its {{xweeks}} weeks.
+
+{{trackcList}}
+
 ## The project: Bharat Privacy Guard
 
 The course builds one project from start to finish. **Bharat Privacy Guard** is a small tool that sits between a person and a website, an app or an AI chatbot. Think of a guard at a gate. It spots Indian identity numbers and other personal details in what someone is about to send. It warns them, or covers the details, before they leave. The [project page in the playbook](../app/#/project) shows its thirteen stages and which chapters build each one.

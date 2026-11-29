@@ -1,0 +1,83 @@
+---
+title: Woh Raat Jab Leak Hua
+summary: Vibhaag ko ek sasta guard chahiye, phir ek contract, phir uska kaam jaanchne wale log. Anaya seekhti hain ki kab bees lines ke rules model ko harate hain, saboot par AI kaise khareedein, aur review queue kaise chalayein. Phir ek raat numbers ek public page par leak ho jaate hain, aur Rhea ka likhwaya runbook tay karta hai ki aage kya hoga. Aap tool chunaav, RFPs, SLAs, review queues aur samay wale incident runbooks se milte hain.
+course: c4 c5 c6
+goals:
+  - ek kaam ke liye rules, classical ML aur language model mein ek number ke saath chuniye
+  - aise RFP sawaal aur SLA clauses likhiye jo demo nahi, quality khareedein
+  - pakke cases ke sample aur jaanchne walon ki jaanch ke saath review queue design kijiye
+  - India ki reporting ghadiyon ke hisaab se incident chalaiye
+terms:
+  - review queue | senior ke sign ka intezaar karti files ki tray. Yeh un cases ko rakhti hai jinke baare mein model pakka nahi hai, jab tak koi trained insaan unhe na jaanche, samay ke lakshya aur pakke cases ke sample ke saath | review queues
+---
+
+## Bees lines ke rules
+
+Finance officer ka Anaya ke liye ek sawaal tha. "Har shikayat model ke paas kyun jaati hai? Har call ka paisa lagta hai."
+
+Anaya ke paas achha jawaab nahi tha. Us shaam unhone aur Imran ne guard ke kaamon ko teen dher mein baanta.
+
+Aadhaar numbers ka pakka aakaar hota hai: baarah ank, ant mein ek jaanch ank ke saath. Ek rule ise theek theek, muft mein jaanch sakta tha, aur har jawaab samjha sakta tha. Phone numbers aur PIN codes bhi waise hi the. Sirf ek kaam sach mein bikhra tha: "mere pati ka number 4321 par khatam hota hai" jaise vaakya. Uske liye model chahiye tha.
+
+Unhone guard ko pehle rules ke saath dobara banaya. Model ab nau mein se ek shikayat dekhta tha. Mahine ka bill zyadatar gir gaya, aur scores nahi hile.
+
+Rhea ne decision record mein ek aur line jodi. "Dobara dekhiye agar rules do pratishat se zyada chookein." Unhe aise records pasand the jinhe jaancha ja sake.
+
+## Theek se khareedna
+
+Vibhaag Anaya ki team ko seedhe paise nahi de sakta tha. Use GeM, sarkar ke apne bazaar, se khareedna tha, aur vendors ko milaana tha.
+
+Rhea ne Anaya ke saath sawaal likhe. Pehla sawaal "aap kitne sateek hain?" nahi tha. Woh tha: yeh pachaas shikayatein hain jo humne label kin; hamein apne jawaab bhejiye. Doosra poochhta tha ki har vendor ne kaunse galat kiye, aur kyun. Baaki poochhte the ki data kahan rakha jaata hai, kya training mein use hota hai, aur model badalne se pehle kitni soochna di jaati hai.
+
+Ek vendor ne sundar demo diya aur pachaas cases chalane se mana kar diya. Rhea ne use kaat diya. "Hum demo nahi khareed rahe," unhone kaha.
+
+Koi bid aane se pehle Rhea ne likh diya ki bids ko kaise score kiya jaayega. Aadhe ank pachaas label ki hui shikayaton ke score ko gaye. Paanchva hissa contract ki sharton ko. Baaki daam ko. "Agar hum bids dekhne ke baad vazan likhenge," unhone kaha, "to hum use chunne ka kaaran dhoondh lenge jo hamein pehle se pasand hai." Anaya ne jaancha ki seva GeM par listed hai. Thi, ek aisi category mein jiske hone ka unhe pata nahi tha.
+
+Contract mein paanch clauses maayne rakhte the. Tay test set par kam se kam pachaanve pratishat sateekta, har mahine naapi hui. Do second se kam p95 speed. India mein rakha data, kabhi training mein nahi. Model badlaav se pehle saath din ki soochna, nayi evaluation report ke saath. Aur nikalne ka raasta, unka data aur labels lautaye hue.
+
+## Loop mein log
+
+Guard zyadatar shikayaton ke baare mein pakka tha. Baaki review queue mein jaati thin. Chaar clerks unhe jaanchte the.
+
+Rhea ne do cheezein jodin jo team ne nahi sochi thin. Pakke cases ka ek chhota random sample bhi queue mein jaata tha. "Nahi to aap kabhi nahi jaanenge ki pakka ka matlab pakka hai ya nahi," unhone kaha. Aur ek doosra clerk har reviewer ke kuch cases dobara jaanchta tha.
+
+Ek mahine baad, ek reviewer ne guard ke bheje har case ko manzoor kiya tha. Rhea ne use dosh nahi diya. Woh ek dopahar uske saath baithin. Clerk ne bataya ki use pata hi nahi tha ki woh machine se asehmat ho sakti hai. Usi hafte unhone training dobara likhi.
+
+## Clerks se ise use karwana
+
+Tool chalta tha, par pehle mahine aadhe clerks ne review queue ko andekha kiya. Woh purane tareeke se shikayatein poori padhte rahe, aur haath se chhupate rahe.
+
+Rhea ne circular nahi bheja. Woh do subah shikayat daftar mein baithin aur dekhti rahin. Queue har case ko uske aas-paas ke vaakya ke bina dikhati thi, isliye clerks use aank nahi paate the. Woh poori shikayat par lautte the kyunki pakka hone ka yahi ek tareeka tha.
+
+Imran ne screen badli taaki har case poora vaakya dikhaye. Rhea ne do sabse tez clerks se baaki ko us hafte ke asli cases par sikhwaya. Unhone logins ginna band kiya aur queue se nipte cases ginna shuru kiya. Mahine ke ant tak queue har din lunch se pehle saaf ho jaati thi.
+
+## Woh raat jab leak hua
+
+Raat gyaarah baje ek reviewer ne ek public status page par kuch dekha. Shaam chhe baje se kuch shikayatein bina chhupaye Aadhaar numbers ke saath dikh rahi thin. Page ke ek chhote badlaav ne guard ko chhod diya tha.
+
+Anaya ke manager ne kaha, "Subah dekhte hain."
+
+Anaya ne uski jagah runbook khola. Usmein samay likhe the. Tees minute ke andar Imran ne badlaav band kiya, purana page wapas lagaya aur logs surakshit kiye. Aadhi raat tak Lakshmi phone par thin. Personal data leak hua tha, isliye DPDP ghadi shuru ho gayi thi: prabhavit logon aur Board ko bina der kiye batana tha, bahattar ghante mein poori report ke saath. Security lead ne jaancha ki kya yeh CERT-In ka listed incident hai. Tha, isliye chhe ghante reviewer ke dekhne ke samay se chale.
+
+Subah paanch baje tak report CERT-In ko chali gayi thi. Dopahar tak har prabhavit nagrik ke paas ek saral chitthi thi jo batati thi ki kya hua aur kise phone karein.
+
+Do hafte baad unhone review kiya. Kisi ko dosh nahi diya gaya. Kaaran ek page tha jo patle darwaze ko chhod deta tha. Fix ek test tha jo fail ho jaata agar koi page aisa kare. Rhea ne use regression suite mein joda.
+
+## Sab theek kyun hua
+
+Baad mein Lakshmi ne Anaya se poochha ki woh raat itni aasaani se kyun nipti. Anaya ne socha. Gyaarah baje kisi ko kuch naya tay nahi karna pada tha. Har faisla hafton pehle, din ki roshni mein, aise logon ne liya tha jo dare hue nahi the.
+
+AI hissa kaun band karta hai? Imran, ek naamit backup ke saath. CERT-In ko batana hai ya nahi, yeh kaun tay karta hai? Security lead. Nagrikon ko kaun likhta hai? Lakshmi. Chitthi mein kya jaata hai? Ek template jo unhone pehle se likha tha. Runbook ne kisi ko bahadur nahi banaya. Usne bahaduri ki zaroorat hi khatam kar di.
+
+Review se nikla test ab bhi har badlaav par chalta hai. Tab se woh kabhi fail nahi hua. Rhea kehti hain ki yeh sabse achha test hai: woh jo us darwaze ki raksha karta hai jiske baare mein aap pehle se jaante hain.
+
+## Saar
+
+Jo pakka hai uske liye rules aur jo nahi sirf uske liye model use kijiye. Saboot par khareediye. Loop mein logon ko dhyaan se chalaiye. Aur incident runbook us raat se pehle likhiye jab uski zaroorat ho.
+
+- Aadhaar numbers jaise pakke aakaar ke liye rules muft, tez aur samjhane laayak hain. Model bikhri bhasha par apna kharcha kamaata hai.
+- RFP sawaal vendors se aapka test set chalwayein. AI SLA ko sateekta, latency, data sambhaal, model-badlaav soochna aur exit chahiye.
+- Review queue ko pakke cases ka sample aur jaanchne walon ki jaanch chahiye.
+- Incident runbook ghadi par chalta hai: minuton mein rokiye, jahan laagu ho wahan 6 ghante mein CERT-In, aur bina der kiye DPDP soochnayein.
+
+Aage, guard taiyaar hai, par file nahi. Rhea team ko dikhati hain ki sarkar ke andar live jaane mein kya lagta hai.

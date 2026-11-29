@@ -515,6 +515,26 @@ if (tumForm.length)
   }
 }
 
+/* Phase 4 batch 2b. 4.11: the chapters where an AI part usually joins an
+   existing product each say so, and point to C3. 4.10: each Track C
+   competency on the worksheet links to a real Track C chapter. */
+{
+  const BROWN = ['ch7', 'ch8', 'ch9', 'ch12', 'ch16', 'ch18', 'ch20'];
+  for (const id of BROWN) {
+    const c = C.chapters.find(x => x.id === id);
+    const box = c && (c.story || []).find(b => Array.isArray(b) && b[0] === 'c' && b[1] === 'Adding this to an existing product?');
+    if (!box) fail(`${id}: needs the "Adding this to an existing product?" callout (4.11)`);
+    else if (!/#\/ch\/c3/.test(box[2])) fail(`${id}: the brownfield callout must point to C3`);
+  }
+  const AP2 = C.reference.APPENDIX || {}, links = AP2.competencyCh || {};
+  const trackC = new Set(C.chapters.filter(c => c.part === 8).map(c => c.id));
+  if (Object.keys(links).length < 4) fail('the competency worksheet needs its four Track C competencies (4.10)');
+  for (const [row, id] of Object.entries(links)) {
+    if (!(AP2.competency || []).includes(row)) fail(`competency "${row}" is linked but not on the worksheet`);
+    if (!trackC.has(id)) fail(`competency "${row}" links to ${id}, which is not a Track C chapter`);
+  }
+}
+
 /* Fast-moving facts carry a date (audit plan, Phase 2). Each chapter that
    teaches a rule, a standard, a price or a serving number has a callout
    titled "Last verified: <Month> <Year>", and Appendix E gives every dated
