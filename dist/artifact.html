@@ -5930,6 +5930,14 @@ window.PART3 = [
     ["p", "To split costs by feature, many finance teams use one shared format for bills, the <strong>FOCUS billing format</strong> from the FinOps Foundation. Version 1.4 is current. Today AI calls appear in it like any other line on the bill. Version 1.5, planned for December 2026, is meant to add model names and token counts."],
     ["pred", {"id": "ch15-success", "short": true, "ph": "Your working", "ask": "Model A costs ₹0.30 per try and works 60% of the time. Model B costs ₹0.45 per try and works 90% of the time. Which is cheaper per successful answer?", "reveal": "They cost the same: ₹0.30 ÷ 0.6 = ₹0.50, and ₹0.45 ÷ 0.9 = ₹0.50. So cost does not decide it. Model B wins, because fewer users wait for a retry, and every retry also adds time. Always divide by the success rate before you compare prices.", "then": "Put cost per successful answer next to cost per query in your cost model."}],
     ["c", "Last verified: November 2026", "Cache prices: Anthropic’s pricing and prompt-caching pages, and OpenAI’s prompt-caching guide. FOCUS: focus.finops.org (version 1.4, ratified on 4 June 2026) and the FOCUS release plan for 1.5. Prices change often, so check the official page on the day you quote one."],
+    ["h", "Send easy work to a smaller model"],
+    ["p", "Not every request needs your biggest model. Think of a hospital: a nurse sees most patients first, and only some go on to the specialist. <strong>Model routing</strong> works the same way. A small, cheap model answers the easy requests, and the big model gets only the hard ones."],
+    ["p", "Routing pays only if the small model is good enough on its share. So test it on the same answer key first. Send a kind of request to it only where it passes."],
+    ["p", "Agents raise cost in a second way. An agent may call the model many times to finish one task: it plans, calls a tool, reads the result and tries again. So count <strong>model calls per task</strong>, not only the cost of one call. Ten calls per task cost ten times as much."],
+    ["key", "Put a hard spending cap in front of every model call. Many teams do this in an <strong>AI gateway</strong>: one checkpoint that every call passes through. It can count spend, apply limits and switch models."],
+    ["p", "The Cost model sheet has rows for this: the share of calls sent to the small model, model calls per task, and a monthly cap. Open it from Sheets and change one row at a time."],
+    ["q", "I621"],
+    ["c", "Last verified: November 2026", "Routing and spending caps follow the FinOps Foundation’s FinOps for AI guidance (finops.org). The prices in the sheet are made up: use your provider’s price page."],
     ['h','The margin question'],
     ['p','There is one more question, and it decides most AI features. It has nothing to do with tokens: <strong>does the feature make money at scale?</strong> Think of a chai stall. If each cup costs more than the price you charge, selling more cups only loses more money.'],
     ['p','Say a query costs three rupees, and the value it protects is two rupees. No amount of fine-tuning the prompt will fix that. So answer this question on day one, before the pilot (the small first trial).'],
@@ -8021,6 +8029,13 @@ window.PART5 = [
        ph:'Tool — class — why',
        after:'The line between reversible and irreversible is where a person should confirm. If a tool was hard to place, give it a smaller scope (a smaller area of power).'}
     ],
+    ["h", "MCP and A2A: two different plugs"],
+    ["p", "MCP connects one agent to its tools and data, like a socket for a kettle. <strong>A2A</strong>, short for Agent2Agent, connects one agent to another agent, like a phone line between two offices. With A2A, an agent can find another agent, hand it a task and get the result back, even when the two come from different companies."],
+    ["p", "A2A started at Google in 2025. It is now run by the Linux Foundation, a neutral home for open standards, and it has reached version 1.0, its first stable version."],
+    ["p", "For a project manager, the key question is who answers for the work. The message format matters less. When your agent hands a task to a supplier’s agent, write down four things: who the other agent is, what it may do, what it must send back, and who is accountable when it gets something wrong."],
+    ["key", "MCP is agent to tool. A2A is agent to agent. Neither one decides what is allowed. That stays in your design and your contracts."],
+    ["q", "I622"],
+    ["c", "Last verified: November 2026", "The Linux Foundation’s releases on the Agent2Agent project (June 2025) and its one-year update (2026), and a2a-protocol.org. Check the current version before you quote it."],
     ['h','Summary'],
     ['p','To sum up. MCP is a standard way to connect tools, just as a plug socket is a standard. It makes tools easy to plug in. It does not make an unsafe tool safe. Consent, authorisation and trust boundaries are still your job.'],
     ['p','Next, Chapter 28 changes the kind of input: from text to documents, images and audio. The same context and evaluation design stay.']
@@ -8519,6 +8534,13 @@ window.PART5 = [
     ['h','Cost is an architecture metric'],
     ['p','A trace shows where the time goes. The same is true of money, like a shop till slip. Every token, every search and every call to a tool adds to the bill. So cost is part of how you design the system. It is not only something finance checks at the end of the month.'],
     ['key','Work out the cost of one user task from start to finish: input tokens, output tokens, embeddings (addresses for meaning), retrieval, and tool and API calls (messages sent over the internet). Then you can compare two designs before building either.'],
+    ["h", "Traces any tool can read: OpenTelemetry"],
+    ["p", "<strong>OpenTelemetry</strong> is a free, open standard for traces, metrics and logs, and most monitoring tools can read it. It has a shared set of names for AI calls, all starting with <code>gen_ai</code>. For example, <code>gen_ai.operation.name</code> says what kind of call it was, and <code>gen_ai.provider.name</code> says which provider answered."],
+    ["p", "Why it matters to you: if your system writes traces with these shared names, you can change your monitoring tool later without rebuilding the system. If it writes only one vendor’s own format, you are tied to that vendor."],
+    ["key", "Write it into the contract with any supplier: traces use the OpenTelemetry GenAI names, and you can export them whenever you ask."],
+    ["p", "Two cautions. The GenAI names are still marked “Development”, so some may change: record which version you used. And the text of prompts and replies can hold personal data, so decide before launch whether it is stored at all."],
+    ["q", "I623"],
+    ["c", "Last verified: November 2026", "opentelemetry.io, Semantic conventions for generative AI (status: Development), and the semantic-conventions-genai repository on GitHub. Check the current names before you write them into a contract."],
     ['h','Change one thing at a time'],
     ['p','You will hear terms like canary release, shadow traffic, rollback and drift. They all come from one habit, and it is simple. Change one thing at a time. Let a few users see it first. Keep the old version ready. And keep watching after the release.'],
     ['key','Most incidents can be prevented in four ways. Change one variable (one thing that can change) at a time. Give version numbers to prompts, models, indexes and tool contracts. Make sure every part can be rolled back. And never let a prompt change skip evaluation. Teams break that last rule most often, because editing a prompt does not feel like a release.'],
@@ -10791,6 +10813,13 @@ window.PART8 = [
      "then": "“One more week” is the most expensive sentence in AI delivery. Answer it with the rule, not with hope."
     }
    ],
+   ["h", "Is the data ready? A gate before the spike"],
+   ["p", "Many AI projects stall for one dull reason: the data is not ready. Before you start a spike, check the data the way a cook checks the kitchen before promising a dish."],
+   ["n", ["<strong>Source and shape.</strong> Where does the data come from, and does its format stay the same? Agree a <strong>data contract</strong> with the team that owns it: a short note on the fields, the format, how often it changes, and who warns whom before a change.", "<strong>Labels and people.</strong> Who will write the right answers for the golden set? Book named experts and their hours in writing. Their time, not the model, is often the slowest part.", "<strong>Agreement.</strong> Give the same 50 cases to two experts. If they often disagree, the guideline is unclear, and the model cannot beat them. This check is called <strong>inter-annotator agreement</strong>. Fix the guideline before you label more.", "<strong>Change.</strong> Rules and circulars change. Decide who notices a new circular, how fast it reaches the documents the system searches, and when the search index is rebuilt."]],
+   ["p", "Teams often score agreement with Cohen’s kappa. It runs from 0, agreement by chance, to 1, full agreement. There is no single pass mark, so agree one before you start."],
+   ["key", "No data contract, no booked experts, or experts who disagree: the spike waits. Starting anyway only measures the mess."],
+   ["q", "I624"],
+   ["c", "Last verified: November 2026", "Cohen’s kappa: Cohen (1960), “A coefficient of agreement for nominal scales”. On writing guidelines and checking agreement: the Text Annotation Handbook (arXiv:2310.11780)."],
    [
     "h",
     "Estimating work that may not work"
@@ -11778,6 +11807,12 @@ window.PART8 = [
     "p",
     "A tool nobody uses has a perfect score and no value. Plan the change for the staff as carefully as the software. Show them what changes in their day, and train them on real cases. Give them one easy way to report a wrong answer. Then measure real use, not logins."
    ],
+   ["h", "Adoption is a delivery number"],
+   ["p", "In a department, success means officers trust the tool enough to use it, and still check it when they should. Sign-ups do not show that. Track three numbers every week, next to accuracy:"],
+   ["n", ["<strong>Override rate:</strong> how often officers change or reject the tool’s answer. Very high means they do not trust it. Close to zero can mean they have stopped checking.", "<strong>Escalations:</strong> how many cases go up to a senior officer or the review queue, and why.", "<strong>Time to trust:</strong> how many weeks pass before an officer uses the tool on most of the cases it is meant for."]],
+   ["p", "Plan the change like a delivery, with owners and dates. Name a champion in each office. Train officers on their own real cases. Keep the old way of working ready as a fallback for the first weeks. And say clearly which public chat tools are not allowed for office files, with an approved tool to use instead, or shadow AI fills the gap."],
+   ["key", "If officers do not use the tool, or use it without checking, the project has not delivered, whatever the accuracy."],
+   ["q", "I625"],
    [
     "h",
     "The incident runbook, with a clock"
@@ -12041,6 +12076,12 @@ window.PART8 = [
      "then": "A checklist read on the last day is a list of reasons for delay. Read it on the first day."
     }
    ],
+   ["h", "When a system integrator builds it"],
+   ["p", "Government projects are often built by a <strong>system integrator</strong>: an outside firm hired to build and run the system. When an answer is wrong, each side can blame the other. The firm says the department’s old data was dirty. The department says the model drifted. Settle it before it happens."],
+   ["n", ["<strong>The integrator owns:</strong> the pipeline, response time, uptime, traces in an open format, and fixing its own faults on time.", "<strong>The department owns:</strong> the golden dataset, sign-off on the evaluation by its own experts, the source data and its data contracts, and the decision to switch the tool off.", "<strong>Both write down:</strong> who may switch the tool off at 2 a.m., how a wrong answer is traced to the data or to the model, and who pays to fix each kind."]],
+   ["p", "Hosting adds one more line. Government data usually stays on a MeitY-empanelled cloud in India. If any part, the model included, runs elsewhere, the RACI must say who approved that, and why."],
+   ["key", "Put the split into the RACI and the contract on day one. A blame argument during an incident costs hours you do not have."],
+   ["q", "I626"],
    [
     "h",
     "A sector example: banking"
@@ -12666,6 +12707,12 @@ window.GLOSSARY = [
   ["Canary release", "Think of tasting a new dish with a few guests before serving everyone. A canary release shows a change to a small share of real users first, and goes back if the numbers drop.", "C3", "dg"],
   ["Model deprecation", "Think of a bus route being withdrawn with a notice on the stop. Model deprecation is a provider announcing that a model will stop answering on a date, so every product using it must move to another model.", "C3", "dg"],
   ["Classical ML", "Think of a sorting machine trained on many labelled parcels. Classical machine learning learns from many labelled examples to sort or score new ones, cheaply and fast, without writing text.", "C4", "dg"],
+  ["A2A (Agent2Agent)", "Think of a phone line between two offices. A2A is an open protocol that lets one AI agent find another agent, hand it a task and get the result back, even across companies. The Linux Foundation runs it.", 27, "dg"],
+  ["OpenTelemetry", "Think of a shipping label every courier can read. OpenTelemetry is an open standard for traces, metrics and logs. Its gen_ai names describe AI calls the same way in every monitoring tool.", 30, "dg"],
+  ["AI gateway", "Think of a toll booth on the only road out. An AI gateway is one checkpoint that every model call passes through, where spend is counted, limits are applied and models can be switched.", 15, "dg"],
+  ["Inter-annotator agreement", "Think of two teachers marking the same answer sheet. Inter-annotator agreement is how often two experts give the same label to the same case. Low agreement means the labelling guideline is unclear. Cohen’s kappa is one common score for it.", "C2", "dg"],
+  ["Override rate", "Think of how often a driver takes over from cruise control. The override rate is how often people change or reject the tool’s answer. Very high means low trust; close to zero can mean nobody checks any more.", "C6", "dg"],
+  ["System integrator", "Think of a building contractor hired to build and look after an office. A system integrator is an outside firm hired to build and run a system for a department. The RACI and the contract say which faults are theirs.", "C7", "dg"],
   ["RFP (request for proposal)", "Think of a shopping list sent to several shops, asking each for a quote. An RFP is the set of questions a buyer sends to vendors before choosing one; for AI, the best questions make the vendor run your own test cases.", "C5", "dg"],
   ["SOW (statement of work)", "Think of the work order you give a builder: what will be built, by when. A SOW lists what a vendor will deliver; for AI it also names the evaluation report, the runbook and the handover pack.", "C5", "dg"],
   ["GeM (Government e-Marketplace)", "Think of one official market where government offices shop. GeM is India’s online marketplace for government buying; under GFR 2017 Rule 149, goods and services available on it must be bought through it.", "C5", "dg"],
@@ -13212,6 +13259,8 @@ Object.assign(window.APPENDIX, {
     {"key": "clauses", "ch": "c5", "name": "RFP, SOW and SLA clause library", "why": "Fill it in before you send anything to a vendor. It keeps your questions evidence-based and your contract about quality, not only uptime.", "fields": [["RFP questions that need our test set", "At least two, with the test set attached", "long"], ["Other RFP questions", "Failures, data location, retention, training use, model-change notice", "long"], ["SOW deliverables", "Evaluation report, runbook, trace access, handover pack, with dates", "long"], ["SLA: accuracy", "At least …% on the agreed test set, measured …"], ["SLA: latency", "p95 under … seconds at our normal load"], ["SLA: data handling", "Where stored, how long, never used for training"], ["SLA: model-change notice", "… days’ notice, with a new evaluation report"], ["SLA: exit", "Data, labels and prompts returned in … days, then deleted"], ["Scoring rule", "Weights, written before the bids arrive", "long"], ["Government route", "Is it on GeM? Which category?"]]},
     {"key": "hitl", "ch": "c6", "name": "HITL operating procedure and incident flow", "why": "Fill it in before go-live. It says how people review the model’s unsure cases, how adoption is measured, and what happens, minute by minute, in an incident.", "fields": [["What goes to review", "The unsure cases, and the sample of sure ones", "long"], ["Time target and full-queue plan", "Per case, and what happens when the queue is full"], ["Checking the checkers", "Second review sample, and the change rate you watch"], ["Staff adoption", "Training, the feedback route, and the measure of real use", "long"], ["Minute 0 to 30: contain", "Who switches off, who turns on the fallback, where logs are kept", "long"], ["Within 6 hours: CERT-In", "Who decides if it is listed, and who reports"], ["Without delay, then 72 hours: DPDP", "Who tells the affected people and the Board, and who writes the report"], ["Blameless review", "Within … days: cause, fix and new test case"]]},
     {"key": "golive", "ch": "c7", "name": "Public-sector go-live readiness checklist", "why": "Fill it in on the first day of a government project, not the last. Every gate has an owner and a lead time, and the long ones are booked early.", "fields": [["Approval and audit trail", "Who approves, at what level, with which evidence attached", "long"], ["Buying (GeM)", "What is bought, the GeM category, the owner"], ["Hosting and data in India", "Where every part runs, including the model; the cloud’s empanelment", "long"], ["DPDP duties", "Which duties apply, confirmed by legal, and the DPO"], ["Accessibility (GIGW 3.0)", "WCAG 2.1 AA check, STQC certification if needed, booking date"], ["Security audit and clearance", "Auditor (NIC, STQC or CERT-In-empanelled), booking date, lead time"], ["Sector rules", "For example RBI FREE-AI for a bank"], ["Go-live date", "Set only after every gate above has a date"]]},
+    {"key": "datagate", "ch": "c2", "name": "Data readiness gate", "why": "Fill it before a spike starts. If any line is empty, the spike waits.", "fields": [["Data source and owner", "Where the data comes from, and the team that owns it"], ["Data contract", "Fields, format, how often it changes, and who warns whom before a change", "long"], ["Experts for the golden set", "Names, hours booked, and who approved their time"], ["Agreement check", "Cases given to two experts, how many they agreed on, and the score agreed in advance", "long"], ["When rules change", "Who notices a new circular, how fast documents are updated, and when the index is rebuilt", "long"], ["Gate decision", "Go, or wait, and what is missing"]]},
+    {"key": "adoption", "ch": "c6", "name": "Adoption plan", "why": "Fill it before launch. It names who must use the tool, how they learn it, and the weekly numbers that show whether they trust it.", "fields": [["Who must use it", "Offices, roles and how many officers"], ["Champions", "One named person in each office"], ["Training on real cases", "Which cases, when, and who leads it", "long"], ["Fallback", "How the old way keeps working, and until when"], ["Weekly numbers", "Override rate, escalations and time to trust: the targets, and who reads them", "long"], ["Approved tool and shadow AI", "What staff may use for office files, and what they may not", "long"], ["Signs it is not working", "The numbers that would make you pause the rollout", "long"]]},
     {"key": "delivery", "ch": "c8", "name": "Delivery plan", "why": "The Track C capstone. Fill it from your C1 to C7 templates, so a department can approve, fund and audit the work.", "fields": [["Situation and goal score", "The portal, the users, and the score to reach", "long"], ["Charter and RACI (C1)", "Data gates, owners, review-board decision", "long"], ["Spikes (C2)", "Open questions, each with a time box and a kill criterion", "long"], ["Integration and rollout (C3)", "The narrow door, shadow mode, canary, fallback, migration", "long"], ["Tool choices (C4)", "Rules, classical ML or a model, per job", "long"], ["Buying (C5)", "What is bought, through GeM, with which SLA clauses", "long"], ["Operations (C6)", "Review queue, adoption, incident runbook", "long"], ["Government gates (C7)", "Every gate with its owner and booking date", "long"], ["Timeline", "Every gate and spike on one line, with lead times", "long"], ["Three biggest risks", "Each with the gate or test that catches it", "long"]]}
   ],
 
@@ -13592,7 +13641,9 @@ window.DOMAINS = [
   {id:'eval', name:'Evaluation',         blurb:'Turning “is it good?” into numbers you measured yourself.'},
   {id:'sys',  name:'Systems & Agents',   blurb:'How the pieces fit, how the system acts, what it sees, and how much it may think.'},
   {id:'risk', name:'Risk & Governance',  blurb:'Where attackers can break it, and what you must ship alongside it.'},
-  {id:'prod', name:'Product Judgment',   blurb:'The decisions that are yours to make.'}
+  {id:'prod', name:'Product Judgment',   blurb:'The decisions that are yours to make.'},
+  /* Track C: delivering AI work, from scoping to adoption (audit, Nov 2026) */
+  {id:'del',  name:"Delivery & Operations", blurb:"Scoping, buying, rolling out and running AI work, and getting people to use it."}
 ];
 
 /* levels: what a person at each level can actually DO. Deliberately behavioural —
@@ -13869,7 +13920,20 @@ window.SKILLS = [
  L:['Knows which kind of AI PM role they are targeting',
     'Can write resume bullets as action, decision and measurable result',
     'Can answer product sense, metrics and AI system-design questions with a clear structure',
-    'Can defend a portfolio case study, including what failed, under hard questions']}
+    'Can defend a portfolio case study, including what failed, under hard questions']},
+/* ---- Delivery & Operations (Track C) ---- */
+{id:"S44", d:'del', n:"Scoping AI work under uncertainty", ch:["C1", "C2"], labs:[],
+ core:"Turn an open AI question into a time-boxed spike, with data that is ready and a reason to stop written first.",
+ L:["Knows an AI result is a chance, not a promise", "Can write a spike with a time box, a threshold and a kill criterion", "Can run a data readiness gate: data contract, booked experts, agreement check", "Can give a range estimate with a confidence and defend it to a funder"]},
+{id:"S45", d:'del', n:"Rollout & Day-2 operations", ch:["C3", "C6"], labs:[],
+ core:"Put an AI part into a live system in safe steps, and keep it safe after launch.",
+ L:["Knows launch is the start of the work, not the end", "Can plan shadow mode, a canary release and a fallback", "Can write an incident runbook timed to the reporting rules", "Can plan a model migration before a deprecation date"]},
+{id:"S46", d:'del', n:"Buying AI & managing suppliers", ch:["C5", "C7"], labs:[],
+ core:"Buy AI on your own evidence, and split the work with suppliers so faults can be traced.",
+ L:["Knows a vendor benchmark is not your test", "Can write RFP questions and SLA clauses tied to your own test set", "Can split jobs between an integrator and the department in a RACI", "Can take a buying pack through GeM and the government gates"]},
+{id:"S47", d:'del', n:"Adoption & change management", ch:["C6", "C8"], labs:[],
+ core:"Get officers and staff to use the tool, and to keep checking it, and measure both.",
+ L:["Knows a tool nobody uses has delivered nothing", "Can track override rate, escalations and time to trust", "Can plan champions, training on real cases and a fallback", "Can spot and answer shadow AI with an approved tool"]}
 ];
 
 window.LEVEL_NAMES = ['Untested','Aware','Working','Proficient','Authoritative'];
@@ -14975,6 +15039,23 @@ window.ITEMS7 = [
  2,
  'Each gate needs its own evidence. Technical strength does not show that anyone will pay, or that each customer makes you money. Add the cost model and pricing from B1 before the defence.']
 
+];
+
+/* Question bank for the audit's delivery gaps (Nov 2026): routing, A2A, OpenTelemetry, and
+   Track C's Delivery & Operations skills (S44–S47).
+   Row: [id, skill, difficulty 1–3, type, stem, options, answer, why]. */
+window.ITEMS8 = [
+  ["I621", "S26", 2, "mcq", "A small model costs a tenth of the big one per call. You plan to send it 70% of requests. What must you check before you count the saving?", ["That the small model is newer than the big one", "That the small model passes the answer key on the kinds of request you will send it", "That the provider offers a discount for volume", "Nothing: a cheaper model is always a saving"], 1, "Routing saves money only where the small model is good enough. If it fails on its share, users wait for retries and the big model gets the work anyway. Test it on the same answer key, per kind of request, before you route anything to it."],
+  ["I622", "S22", 2, "mcq", "Your agent hands a refund check to a supplier’s agent over A2A. What does A2A settle for you?", ["Who is accountable if the refund is wrong", "Whether the supplier’s agent may see the customer’s data", "A standard way to find the other agent, hand over the task and get the result back", "That the supplier’s agent gives correct answers"], 2, "A2A carries the hand-over, as MCP carries a tool call. Who may see what, who is accountable and how good the answers are stay in your design and your contract."],
+  ["I623", "S10", 2, "mcq", "Why ask a supplier to write traces with the OpenTelemetry GenAI names?", ["So you can move to another monitoring tool without rebuilding the system", "Because it makes the model more accurate", "Because the names will never change", "Because it removes personal data from prompts"], 0, "Shared names keep your traces readable by many tools, so you are not tied to one vendor. They do not improve accuracy, they are still marked Development, and they do nothing about personal data: you decide what is stored."],
+  ["I624", "S44", 2, "mcq", "Two experts label the same 50 cases and disagree on 18 of them. What do you do next?", ["Start the spike: the model will sort it out", "Keep the labels of the more senior expert", "Fix the labelling guideline with both experts, then check agreement again", "Label more cases so the disagreement averages out"], 2, "Frequent disagreement means the rule is unclear, and no model can beat its own answer key. Clear the guideline first, check agreement again, and only then label the golden set."],
+  ["I625", "S47", 2, "mcq", "Six weeks after launch, officers override the tool on almost no cases. What should you check first?", ["Nothing: a low override rate proves the tool is right", "Whether officers have stopped checking the answers, using a sample of cases they approved", "Whether to remove the review queue to save time", "Whether the officers need a new login"], 1, "An override rate close to zero can mean trust, or it can mean nobody checks any more. Pull a sample of approved cases and compare them with the right answer. If errors slipped through, retrain and add sure-case sampling to the queue."],
+  ["I626", "S46", 2, "mcq", "An integrator’s system gives a wrong answer. The firm blames old department data; the department blames model drift. What would have settled this quickly?", ["A bigger model", "A RACI and contract, written on day one, that split the jobs and say how a wrong answer is traced to data or model", "A meeting with both sides after the incident", "Switching to a new integrator"], 1, "Blame fights are settled before they start. The RACI and the contract name who owns the pipeline and who owns the data, and how a fault is traced. With traces in an open format, either side can check the claim."],
+  ["I627", "S44", 1, "mcq", "What makes a spike different from an ordinary task?", ["It has no deadline", "It answers one question in a fixed time, with a pass mark and a reason to stop written first", "It is always done by the vendor", "It ends with a launch"], 1, "A spike buys an answer, not a feature. The time box, the threshold for yes and the kill criterion are written before it starts, so the result decides the next step."],
+  ["I628", "S45", 2, "mcq", "A new extraction model is ready. What is the safest first step on the live portal?", ["Switch every user to it on Monday", "Run it in shadow mode on real traffic, compare with what really happened, then show it to a small share first", "Ask users to report any problems", "Wait for the vendor’s approval"], 1, "Shadow mode tests on real traffic with no one affected. A canary release then shows it to a few users first, with a way back if the numbers drop."],
+  ["I629", "S45", 2, "mcq", "Personal data leaks through the tool at 11 p.m. Under the CERT-In directions, how soon must the incident be reported?", ["Within 6 hours of noticing it", "Within 72 hours", "At the next monthly review", "Only if a customer complains"], 0, "CERT-In’s 2022 directions ask for reportable incidents within 6 hours of noticing them. The DPDP breach notices run on their own clock as well, so the runbook names who files each one."],
+  ["I630", "S46", 2, "mcq", "Which SLA clause protects you best when you buy an AI service?", ["The vendor’s accuracy on its own benchmark", "Accuracy on your own test set, with notice before any model change", "A promise that the model is the latest one", "Unlimited calls for a fixed fee"], 1, "A benchmark is the vendor’s exam, not yours. Tie the SLA to your own test set, and ask for notice before the model behind the service changes, so you can test it again."],
+  ["I631", "S47", 1, "mcq", "Which step helps officers adopt a new tool most?", ["A launch email with a user manual", "Training on their own real cases, with a named champion in each office and the old way kept as a fallback", "Counting logins every day", "Removing the old way of working on day one"], 1, "People trust what they have seen work on their own cases. A champion answers questions nearby, and a fallback lowers the risk of trying. Logins measure visits, not use."]
 ];
 
 /* Applied work: exercises (produce a deliverable, score it against a rubric,
@@ -29605,6 +29686,380 @@ Object.assign(window.HING = window.HING || {}, {
     "Poora course dekhiye",
   "Back to one step at a time":
     "Wapas ek samay par ek step"
+});
+
+/* Hinglish for the audit's delivery gaps (Nov 2026): routing and gateways, A2A, OpenTelemetry,
+   the data readiness gate, adoption numbers, the system integrator, Track C skills and questions,
+   two templates, six glossary terms and the cost sheet's new rows. Keyed on the English. */
+Object.assign(window.HING = window.HING || {}, {
+  "Send easy work to a smaller model":
+    "Aasaan kaam chhote model ko bhejiye",
+  "Not every request needs your biggest model. Think of a hospital: a nurse sees most patients first, and only some go on to the specialist. <strong>Model routing</strong> works the same way. A small, cheap model answers the easy requests, and the big model gets only the hard ones.":
+    "Har request ko aapke sabse bade model ki zaroorat nahin hoti. Ek hospital sochiye: zyaadatar mareezon ko pehle nurse dekhti hai, aur sirf kuch hi specialist tak jaate hain. <strong>Model routing</strong> isi tarah kaam karti hai. Aasaan requests ka jawaab ek chhota, sasta model deta hai, aur bade model ko sirf mushkil wali milti hain.",
+  "Routing pays only if the small model is good enough on its share. So test it on the same answer key first. Send a kind of request to it only where it passes.":
+    "Routing tabhi faayda deti hai jab chhota model apne hisse ke kaam par kaafi achha ho. Isliye pehle use usi answer key par test kijiye. Kisi tarah ki request use tabhi bhejiye jab woh usmein pass ho.",
+  "Agents raise cost in a second way. An agent may call the model many times to finish one task: it plans, calls a tool, reads the result and tries again. So count <strong>model calls per task</strong>, not only the cost of one call. Ten calls per task cost ten times as much.":
+    "Agents kharcha ek doosre tareeke se bhi badhate hain. Ek task poora karne ke liye agent model ko kai baar bula sakta hai: woh plan banata hai, tool bulata hai, nateeja padhta hai aur phir koshish karta hai. Isliye sirf ek call ka kharcha nahin, <strong>har task mein model calls</strong> giniye. Ek task mein das calls ka matlab das guna kharcha.",
+  "Put a hard spending cap in front of every model call. Many teams do this in an <strong>AI gateway</strong>: one checkpoint that every call passes through. It can count spend, apply limits and switch models.":
+    "Har model call ke aage kharche ki ek pakki seema lagaiye. Kai teams yeh ek <strong>AI gateway</strong> mein karti hain: ek checkpoint jisse har call guzarti hai. Woh kharcha gin sakta hai, seema laga sakta hai aur model badal sakta hai.",
+  "The Cost model sheet has rows for this: the share of calls sent to the small model, model calls per task, and a monthly cap. Open it from Sheets and change one row at a time.":
+    "Cost model sheet mein iske liye rows hain: chhote model ko bheji gayi calls ka hissa, har task mein model calls, aur mahine ki seema. Ise Sheets se kholiye aur ek baar mein ek row badaliye.",
+  "Routing and spending caps follow the FinOps Foundation’s FinOps for AI guidance (finops.org). The prices in the sheet are made up: use your provider’s price page.":
+    "Routing aur kharche ki seema FinOps Foundation ki FinOps for AI guidance (finops.org) ke hisaab se hain. Sheet ki keematein banaavti hain: apne provider ka price page dekhiye.",
+  "MCP and A2A: two different plugs":
+    "MCP aur A2A: do alag plug",
+  "MCP connects one agent to its tools and data, like a socket for a kettle. <strong>A2A</strong>, short for Agent2Agent, connects one agent to another agent, like a phone line between two offices. With A2A, an agent can find another agent, hand it a task and get the result back, even when the two come from different companies.":
+    "MCP ek agent ko uske tools aur data se jodta hai, jaise kettle ke liye socket. <strong>A2A</strong>, yaani Agent2Agent, ek agent ko doosre agent se jodta hai, jaise do offices ke beech phone line. A2A se ek agent doosre agent ko dhoondh sakta hai, use kaam saunp sakta hai aur nateeja wapas le sakta hai, chahe dono alag companies ke hon.",
+  "A2A started at Google in 2025. It is now run by the Linux Foundation, a neutral home for open standards, and it has reached version 1.0, its first stable version.":
+    "A2A 2025 mein Google mein shuru hua. Ab ise Linux Foundation chalaati hai, jo open standards ka ek nishpaksh ghar hai, aur yeh version 1.0 tak pahunch chuka hai, iska pehla stable version.",
+  "For a project manager, the key question is who answers for the work. The message format matters less. When your agent hands a task to a supplier’s agent, write down four things: who the other agent is, what it may do, what it must send back, and who is accountable when it gets something wrong.":
+    "Project manager ke liye asli sawaal yeh hai ki kaam ki zimmedaari kiski hai. Message ka format kam maayne rakhta hai. Jab aapka agent kisi supplier ke agent ko kaam saunpe, to chaar cheezein likhiye: doosra agent kaun hai, woh kya kar sakta hai, use kya wapas bhejna hai, aur galti hone par jawaabdeh kaun hai.",
+  "MCP is agent to tool. A2A is agent to agent. Neither one decides what is allowed. That stays in your design and your contracts.":
+    "MCP agent se tool hai. A2A agent se agent hai. Inmein se koi bhi tay nahin karta ki kya allowed hai. Woh aapke design aur aapke contracts mein hi rehta hai.",
+  "The Linux Foundation’s releases on the Agent2Agent project (June 2025) and its one-year update (2026), and a2a-protocol.org. Check the current version before you quote it.":
+    "Agent2Agent project par Linux Foundation ki releases (June 2025) aur uska ek saal ka update (2026), aur a2a-protocol.org. Quote karne se pehle maujooda version check kijiye.",
+  "Traces any tool can read: OpenTelemetry":
+    "Aise traces jo har tool padh sake: OpenTelemetry",
+  "<strong>OpenTelemetry</strong> is a free, open standard for traces, metrics and logs, and most monitoring tools can read it. It has a shared set of names for AI calls, all starting with <code>gen_ai</code>. For example, <code>gen_ai.operation.name</code> says what kind of call it was, and <code>gen_ai.provider.name</code> says which provider answered.":
+    "<strong>OpenTelemetry</strong> traces, metrics aur logs ka ek muft, open standard hai, aur zyaadatar monitoring tools ise padh sakte hain. Ismein AI calls ke liye naamon ka ek saajha set hai, jo sab <code>gen_ai</code> se shuru hote hain. Jaise, <code>gen_ai.operation.name</code> batata hai ki call kis tarah ki thi, aur <code>gen_ai.provider.name</code> batata hai ki kis provider ne jawaab diya.",
+  "Why it matters to you: if your system writes traces with these shared names, you can change your monitoring tool later without rebuilding the system. If it writes only one vendor’s own format, you are tied to that vendor.":
+    "Aapke liye yeh kyon zaroori hai: agar aapka system in saajhe naamon se traces likhta hai, to aap baad mein bina system dobara banaye monitoring tool badal sakte hain. Agar woh sirf ek vendor ka apna format likhta hai, to aap us vendor se bandh jaate hain.",
+  "Write it into the contract with any supplier: traces use the OpenTelemetry GenAI names, and you can export them whenever you ask.":
+    "Kisi bhi supplier ke contract mein likhiye: traces OpenTelemetry GenAI ke naam use karte hain, aur aap jab chahein unhein export kar sakte hain.",
+  "Two cautions. The GenAI names are still marked “Development”, so some may change: record which version you used. And the text of prompts and replies can hold personal data, so decide before launch whether it is stored at all.":
+    "Do saavdhaaniyan. GenAI naam abhi bhi “Development” mark hain, isliye kuch badal sakte hain: likhiye ki aapne kaunsa version use kiya. Aur prompts aur jawaabon ke text mein personal data ho sakta hai, isliye launch se pehle tay kijiye ki use store kiya jaaye ya nahin.",
+  "opentelemetry.io, Semantic conventions for generative AI (status: Development), and the semantic-conventions-genai repository on GitHub. Check the current names before you write them into a contract.":
+    "opentelemetry.io, generative AI ke semantic conventions (status: Development), aur GitHub par semantic-conventions-genai repository. Contract mein likhne se pehle maujooda naam check kijiye.",
+  "Is the data ready? A gate before the spike":
+    "Kya data taiyaar hai? Spike se pehle ek gate",
+  "Many AI projects stall for one dull reason: the data is not ready. Before you start a spike, check the data the way a cook checks the kitchen before promising a dish.":
+    "Kai AI projects ek seedhi si wajah se ruk jaate hain: data taiyaar nahin hota. Spike shuru karne se pehle data ko waise jaanchiye jaise ek cook dish ka vaada karne se pehle rasoi jaanchta hai.",
+  "<strong>Source and shape.</strong> Where does the data come from, and does its format stay the same? Agree a <strong>data contract</strong> with the team that owns it: a short note on the fields, the format, how often it changes, and who warns whom before a change.":
+    "<strong>Srot aur roop.</strong> Data kahan se aata hai, aur kya uska format ek jaisa rehta hai? Jo team iski maalik hai, uske saath ek <strong>data contract</strong> tay kijiye: fields, format, yeh kitni baar badalta hai, aur badlaav se pehle kaun kise batayega, is par ek chhota note.",
+  "<strong>Labels and people.</strong> Who will write the right answers for the golden set? Book named experts and their hours in writing. Their time, not the model, is often the slowest part.":
+    "<strong>Labels aur log.</strong> Golden set ke sahi jawaab kaun likhega? Naam wale experts aur unke ghante likhit mein book kijiye. Aksar sabse dheema hissa model nahin, unka samay hota hai.",
+  "<strong>Agreement.</strong> Give the same 50 cases to two experts. If they often disagree, the guideline is unclear, and the model cannot beat them. This check is called <strong>inter-annotator agreement</strong>. Fix the guideline before you label more.":
+    "<strong>Sahmati.</strong> Wahi 50 cases do experts ko dijiye. Agar woh aksar asahmat hon, to guideline saaf nahin hai, aur model unse behtar nahin kar sakta. Is jaanch ko <strong>inter-annotator agreement</strong> kehte hain. Aur labels lagane se pehle guideline theek kijiye.",
+  "<strong>Change.</strong> Rules and circulars change. Decide who notices a new circular, how fast it reaches the documents the system searches, and when the search index is rebuilt.":
+    "<strong>Badlaav.</strong> Niyam aur circulars badalte hain. Tay kijiye ki naya circular kaun dekhega, woh system ke khoje jaane wale documents tak kitni jaldi pahunchega, aur search index kab dobara banega.",
+  "Teams often score agreement with Cohen’s kappa. It runs from 0, agreement by chance, to 1, full agreement. There is no single pass mark, so agree one before you start.":
+    "Teams aksar sahmati ko Cohen’s kappa se naapti hain. Yeh 0 se chalta hai, yaani sanyog se sahmati, 1 tak, yaani poori sahmati. Koi ek pass mark nahin hai, isliye shuru karne se pehle ek tay kar lijiye.",
+  "No data contract, no booked experts, or experts who disagree: the spike waits. Starting anyway only measures the mess.":
+    "Data contract nahin, experts book nahin, ya experts asahmat: spike rukta hai. Phir bhi shuru karna sirf gadbad ko naapta hai.",
+  "Cohen’s kappa: Cohen (1960), “A coefficient of agreement for nominal scales”. On writing guidelines and checking agreement: the Text Annotation Handbook (arXiv:2310.11780).":
+    "Cohen’s kappa: Cohen (1960), “A coefficient of agreement for nominal scales”. Guidelines likhne aur sahmati jaanchne par: Text Annotation Handbook (arXiv:2310.11780).",
+  "Adoption is a delivery number":
+    "Apnaana bhi ek delivery number hai",
+  "In a department, success means officers trust the tool enough to use it, and still check it when they should. Sign-ups do not show that. Track three numbers every week, next to accuracy:":
+    "Ek vibhaag mein safalta ka matlab hai ki adhikari tool par itna bharosa karein ki use use karein, aur zaroorat par phir bhi use jaanchein. Sign-ups yeh nahin dikhaate. Har hafte accuracy ke saath teen numbers dekhiye:",
+  "<strong>Override rate:</strong> how often officers change or reject the tool’s answer. Very high means they do not trust it. Close to zero can mean they have stopped checking.":
+    "<strong>Override rate:</strong> adhikari kitni baar tool ka jawaab badalte ya thukraate hain. Bahut zyaada ka matlab hai ki unhein bharosa nahin. Lagbhag shoonya ka matlab ho sakta hai ki unhone jaanchna band kar diya hai.",
+  "<strong>Escalations:</strong> how many cases go up to a senior officer or the review queue, and why.":
+    "<strong>Escalations:</strong> kitne cases senior adhikari ya review queue tak jaate hain, aur kyon.",
+  "<strong>Time to trust:</strong> how many weeks pass before an officer uses the tool on most of the cases it is meant for.":
+    "<strong>Bharose ka samay:</strong> kitne hafte baad ek adhikari tool ko un zyaadatar cases par use karta hai jinke liye woh bana hai.",
+  "Plan the change like a delivery, with owners and dates. Name a champion in each office. Train officers on their own real cases. Keep the old way of working ready as a fallback for the first weeks. And say clearly which public chat tools are not allowed for office files, with an approved tool to use instead, or shadow AI fills the gap.":
+    "Badlaav ko ek delivery ki tarah plan kijiye, owners aur taareekhon ke saath. Har office mein ek champion chuniye. Adhikariyon ko unke apne asli cases par training dijiye. Pehle kuch hafton ke liye kaam ka purana tareeka fallback ke roop mein taiyaar rakhiye. Aur saaf bataaiye ki office files ke liye kaunse public chat tools allowed nahin hain, saath mein ek approved tool dijiye, warna shadow AI woh jagah bhar deta hai.",
+  "If officers do not use the tool, or use it without checking, the project has not delivered, whatever the accuracy.":
+    "Agar adhikari tool use nahin karte, ya bina jaanche use karte hain, to project ne deliver nahin kiya, accuracy chahe jo ho.",
+  "When a system integrator builds it":
+    "Jab system integrator ise banata hai",
+  "Government projects are often built by a <strong>system integrator</strong>: an outside firm hired to build and run the system. When an answer is wrong, each side can blame the other. The firm says the department’s old data was dirty. The department says the model drifted. Settle it before it happens.":
+    "Sarkaari projects aksar ek <strong>system integrator</strong> banata hai: ek bahari firm jise system banane aur chalaane ke liye rakha jaata hai. Jab koi jawaab galat hota hai, to dono taraf ek doosre ko dosh de sakte hain. Firm kehti hai ki vibhaag ka purana data ganda tha. Vibhaag kehta hai ki model badal gaya. Ise hone se pehle hi suljha lijiye.",
+  "<strong>The integrator owns:</strong> the pipeline, response time, uptime, traces in an open format, and fixing its own faults on time.":
+    "<strong>Integrator ki zimmedaari:</strong> pipeline, response time, uptime, open format mein traces, aur apni galtiyon ko samay par theek karna.",
+  "<strong>The department owns:</strong> the golden dataset, sign-off on the evaluation by its own experts, the source data and its data contracts, and the decision to switch the tool off.":
+    "<strong>Vibhaag ki zimmedaari:</strong> golden dataset, apne experts dwara evaluation par sign-off, source data aur uske data contracts, aur tool ko band karne ka faisla.",
+  "<strong>Both write down:</strong> who may switch the tool off at 2 a.m., how a wrong answer is traced to the data or to the model, and who pays to fix each kind.":
+    "<strong>Dono likhte hain:</strong> raat 2 baje tool ko kaun band kar sakta hai, galat jawaab ko data ya model tak kaise trace kiya jaata hai, aur har tarah ki galti theek karne ka kharcha kaun uthata hai.",
+  "Hosting adds one more line. Government data usually stays on a MeitY-empanelled cloud in India. If any part, the model included, runs elsewhere, the RACI must say who approved that, and why.":
+    "Hosting ek aur line jodti hai. Sarkaari data aam taur par India mein MeitY-empanelled cloud par rehta hai. Agar koi hissa, model samet, kahin aur chalta hai, to RACI mein likha hona chahiye ki use kisne approve kiya, aur kyon.",
+  "Put the split into the RACI and the contract on day one. A blame argument during an incident costs hours you do not have.":
+    "Yeh bantwaara pehle din hi RACI aur contract mein daaliye. Incident ke dauraan dosh ki behas un ghanton ko kha jaati hai jo aapke paas nahin hote.",
+  "A small model costs a tenth of the big one per call. You plan to send it 70% of requests. What must you check before you count the saving?":
+    "Ek chhota model har call par bade model ka dasvaan hissa kharcha karta hai. Aap use 70% requests bhejna chahte hain. Bachat ginne se pehle aapko kya jaanchna chahiye?",
+  "That the small model is newer than the big one":
+    "Ki chhota model bade se naya hai",
+  "That the small model passes the answer key on the kinds of request you will send it":
+    "Ki chhota model un tarah ki requests par answer key pass karta hai jo aap use bhejenge",
+  "That the provider offers a discount for volume":
+    "Ki provider zyaada istemaal par chhoot deta hai",
+  "Nothing: a cheaper model is always a saving":
+    "Kuch nahin: sasta model hamesha bachat hai",
+  "Routing saves money only where the small model is good enough. If it fails on its share, users wait for retries and the big model gets the work anyway. Test it on the same answer key, per kind of request, before you route anything to it.":
+    "Routing paisa tabhi bachaati hai jahan chhota model kaafi achha ho. Agar woh apne hisse par fail hota hai, to users retries ka intezaar karte hain aur kaam phir bhi bade model ke paas jaata hai. Kuch bhi route karne se pehle use usi answer key par, har tarah ki request ke liye, test kijiye.",
+  "Your agent hands a refund check to a supplier’s agent over A2A. What does A2A settle for you?":
+    "Aapka agent A2A ke zariye ek refund check supplier ke agent ko saunpta hai. A2A aapke liye kya tay karta hai?",
+  "Who is accountable if the refund is wrong":
+    "Agar refund galat ho to jawaabdeh kaun hai",
+  "Whether the supplier’s agent may see the customer’s data":
+    "Kya supplier ka agent customer ka data dekh sakta hai",
+  "A standard way to find the other agent, hand over the task and get the result back":
+    "Doosre agent ko dhoondhne, kaam saunpne aur nateeja wapas lene ka ek standard tareeka",
+  "That the supplier’s agent gives correct answers":
+    "Ki supplier ka agent sahi jawaab deta hai",
+  "A2A carries the hand-over, as MCP carries a tool call. Who may see what, who is accountable and how good the answers are stay in your design and your contract.":
+    "A2A kaam saunpne ko le jaata hai, jaise MCP tool call ko le jaata hai. Kaun kya dekh sakta hai, jawaabdeh kaun hai aur jawaab kitne achhe hain, yeh aapke design aur aapke contract mein hi rehta hai.",
+  "Why ask a supplier to write traces with the OpenTelemetry GenAI names?":
+    "Supplier se OpenTelemetry GenAI naamon ke saath traces likhne ko kyon kahein?",
+  "So you can move to another monitoring tool without rebuilding the system":
+    "Taaki aap bina system dobara banaye doosre monitoring tool par ja sakein",
+  "Because it makes the model more accurate":
+    "Kyonki isse model zyaada sahi hota hai",
+  "Because the names will never change":
+    "Kyonki naam kabhi nahin badlenge",
+  "Because it removes personal data from prompts":
+    "Kyonki yeh prompts se personal data hata deta hai",
+  "Shared names keep your traces readable by many tools, so you are not tied to one vendor. They do not improve accuracy, they are still marked Development, and they do nothing about personal data: you decide what is stored.":
+    "Saajhe naam aapke traces ko kai tools ke liye padhne laayak rakhte hain, isliye aap ek vendor se nahin bandhte. Inse accuracy nahin badhti, yeh abhi bhi Development mark hain, aur personal data ke baare mein kuch nahin karte: kya store hoga, yeh aap tay karte hain.",
+  "Two experts label the same 50 cases and disagree on 18 of them. What do you do next?":
+    "Do experts wahi 50 cases label karte hain aur unmein se 18 par asahmat hain. Aage aap kya karte hain?",
+  "Start the spike: the model will sort it out":
+    "Spike shuru kijiye: model ise suljha lega",
+  "Keep the labels of the more senior expert":
+    "Zyaada senior expert ke labels rakhiye",
+  "Fix the labelling guideline with both experts, then check agreement again":
+    "Dono experts ke saath labelling guideline theek kijiye, phir sahmati dobara jaanchiye",
+  "Label more cases so the disagreement averages out":
+    "Aur cases label kijiye taaki asahmati ka ausat nikal jaaye",
+  "Frequent disagreement means the rule is unclear, and no model can beat its own answer key. Clear the guideline first, check agreement again, and only then label the golden set.":
+    "Baar-baar asahmati ka matlab hai ki niyam saaf nahin hai, aur koi model apni hi answer key se behtar nahin kar sakta. Pehle guideline saaf kijiye, sahmati dobara jaanchiye, aur tab golden set label kijiye.",
+  "Six weeks after launch, officers override the tool on almost no cases. What should you check first?":
+    "Launch ke chhe hafte baad, adhikari lagbhag kisi bhi case par tool ko override nahin karte. Aapko pehle kya jaanchna chahiye?",
+  "Nothing: a low override rate proves the tool is right":
+    "Kuch nahin: kam override rate saabit karta hai ki tool sahi hai",
+  "Whether officers have stopped checking the answers, using a sample of cases they approved":
+    "Approve kiye gaye cases ke ek namoone se, kya adhikariyon ne jawaab jaanchna band kar diya hai",
+  "Whether to remove the review queue to save time":
+    "Kya samay bachaane ke liye review queue hata di jaaye",
+  "Whether the officers need a new login":
+    "Kya adhikariyon ko naya login chahiye",
+  "An override rate close to zero can mean trust, or it can mean nobody checks any more. Pull a sample of approved cases and compare them with the right answer. If errors slipped through, retrain and add sure-case sampling to the queue.":
+    "Shoonya ke paas override rate ka matlab bharosa ho sakta hai, ya yeh ki ab koi jaanchta hi nahin. Approve kiye gaye cases ka ek namoona nikaaliye aur sahi jawaab se milaaiye. Agar galtiyan nikal gayin, to dobara training dijiye aur queue mein pakke cases ki sampling jodiye.",
+  "An integrator’s system gives a wrong answer. The firm blames old department data; the department blames model drift. What would have settled this quickly?":
+    "Ek integrator ka system galat jawaab deta hai. Firm vibhaag ke purane data ko dosh deti hai; vibhaag model drift ko. Ise jaldi kya suljha deta?",
+  "A bigger model":
+    "Ek bada model",
+  "A RACI and contract, written on day one, that split the jobs and say how a wrong answer is traced to data or model":
+    "Pehle din likha gaya ek RACI aur contract, jo kaam baantta hai aur batata hai ki galat jawaab data ya model tak kaise trace hota hai",
+  "A meeting with both sides after the incident":
+    "Incident ke baad dono pakshon ki meeting",
+  "Switching to a new integrator":
+    "Naya integrator le lena",
+  "Blame fights are settled before they start. The RACI and the contract name who owns the pipeline and who owns the data, and how a fault is traced. With traces in an open format, either side can check the claim.":
+    "Dosh ki ladaiyan shuru hone se pehle hi suljhaayi jaati hain. RACI aur contract batate hain ki pipeline kiski hai aur data kiska, aur galti kaise trace hoti hai. Open format mein traces hon, to koi bhi paksh daave ko jaanch sakta hai.",
+  "What makes a spike different from an ordinary task?":
+    "Spike ek aam task se kaise alag hai?",
+  "It has no deadline":
+    "Iski koi deadline nahin hoti",
+  "It answers one question in a fixed time, with a pass mark and a reason to stop written first":
+    "Yeh tay samay mein ek sawaal ka jawaab deta hai, pass mark aur rukne ki wajah pehle se likhi hoti hai",
+  "It is always done by the vendor":
+    "Ise hamesha vendor karta hai",
+  "It ends with a launch":
+    "Iska ant launch se hota hai",
+  "A spike buys an answer, not a feature. The time box, the threshold for yes and the kill criterion are written before it starts, so the result decides the next step.":
+    "Spike ek jawaab khareedta hai, feature nahin. Samay ki seema, haan ki seema aur kill criterion shuru hone se pehle likhe jaate hain, taaki nateeja agla kadam tay kare.",
+  "A new extraction model is ready. What is the safest first step on the live portal?":
+    "Ek naya extraction model taiyaar hai. Live portal par sabse surakshit pehla kadam kya hai?",
+  "Switch every user to it on Monday":
+    "Somvaar ko har user ko us par switch kar dijiye",
+  "Run it in shadow mode on real traffic, compare with what really happened, then show it to a small share first":
+    "Ise asli traffic par shadow mode mein chalaaiye, jo sach mein hua usse milaaiye, phir pehle ek chhote hisse ko dikhaaiye",
+  "Ask users to report any problems":
+    "Users se koi bhi dikkat batane ko kahiye",
+  "Wait for the vendor’s approval":
+    "Vendor ki manzoori ka intezaar kijiye",
+  "Shadow mode tests on real traffic with no one affected. A canary release then shows it to a few users first, with a way back if the numbers drop.":
+    "Shadow mode asli traffic par bina kisi ko prabhaavit kiye test karta hai. Phir canary release ise pehle kuch users ko dikhaata hai, aur numbers girein to wapas jaane ka raasta rehta hai.",
+  "Personal data leaks through the tool at 11 p.m. Under the CERT-In directions, how soon must the incident be reported?":
+    "Raat 11 baje tool se personal data leak hota hai. CERT-In directions ke hisaab se incident kitni jaldi report karna hai?",
+  "Within 6 hours of noticing it":
+    "Pata chalne ke 6 ghante ke andar",
+  "Within 72 hours":
+    "72 ghante ke andar",
+  "At the next monthly review":
+    "Agle mahine ki review par",
+  "Only if a customer complains":
+    "Sirf tab jab koi customer shikaayat kare",
+  "CERT-In’s 2022 directions ask for reportable incidents within 6 hours of noticing them. The DPDP breach notices run on their own clock as well, so the runbook names who files each one.":
+    "CERT-In ke 2022 ke directions report karne laayak incidents ko pata chalne ke 6 ghante ke andar maangte hain. DPDP breach notices ki apni alag ghadi bhi hoti hai, isliye runbook batata hai ki har ek kaun file karega.",
+  "Which SLA clause protects you best when you buy an AI service?":
+    "AI service khareedte samay kaunsa SLA clause aapko sabse achhi suraksha deta hai?",
+  "The vendor’s accuracy on its own benchmark":
+    "Vendor ki apne benchmark par accuracy",
+  "Accuracy on your own test set, with notice before any model change":
+    "Aapke apne test set par accuracy, aur model badalne se pehle soochna",
+  "A promise that the model is the latest one":
+    "Vaada ki model sabse naya hai",
+  "Unlimited calls for a fixed fee":
+    "Ek tay fees par unlimited calls",
+  "A benchmark is the vendor’s exam, not yours. Tie the SLA to your own test set, and ask for notice before the model behind the service changes, so you can test it again.":
+    "Benchmark vendor ka imtihaan hai, aapka nahin. SLA ko apne test set se jodiye, aur service ke peeche ka model badalne se pehle soochna maangiye, taaki aap use dobara test kar sakein.",
+  "Which step helps officers adopt a new tool most?":
+    "Naya tool apnaane mein adhikariyon ki sabse zyaada madad kaunsa kadam karta hai?",
+  "A launch email with a user manual":
+    "User manual ke saath ek launch email",
+  "Training on their own real cases, with a named champion in each office and the old way kept as a fallback":
+    "Unke apne asli cases par training, har office mein ek naam wala champion aur purana tareeka fallback ke roop mein",
+  "Counting logins every day":
+    "Har din logins ginna",
+  "Removing the old way of working on day one":
+    "Pehle din hi kaam ka purana tareeka hata dena",
+  "People trust what they have seen work on their own cases. A champion answers questions nearby, and a fallback lowers the risk of trying. Logins measure visits, not use.":
+    "Log us par bharosa karte hain jo unhone apne cases par kaam karte dekha ho. Champion paas mein sawaalon ke jawaab deta hai, aur fallback koshish karne ka jokhim kam karta hai. Logins aana-jaana naapte hain, istemaal nahin.",
+  "Scoping, buying, rolling out and running AI work, and getting people to use it.":
+    "AI ke kaam ka scope tay karna, khareedna, rollout karna aur chalaana, aur logon se use karwana.",
+  "Turn an open AI question into a time-boxed spike, with data that is ready and a reason to stop written first.":
+    "Ek khule AI sawaal ko samay-seema wale spike mein badaliye, taiyaar data aur pehle se likhi rukne ki wajah ke saath.",
+  "Knows an AI result is a chance, not a promise":
+    "Jaanta hai ki AI ka nateeja ek sambhavna hai, vaada nahin",
+  "Can write a spike with a time box, a threshold and a kill criterion":
+    "Samay-seema, threshold aur kill criterion ke saath spike likh sakta hai",
+  "Can run a data readiness gate: data contract, booked experts, agreement check":
+    "Data readiness gate chala sakta hai: data contract, book kiye experts, sahmati ki jaanch",
+  "Can give a range estimate with a confidence and defend it to a funder":
+    "Confidence ke saath range estimate de sakta hai aur funder ke saamne uska bachaav kar sakta hai",
+  "Put an AI part into a live system in safe steps, and keep it safe after launch.":
+    "Ek AI hissa live system mein surakshit kadmon mein daaliye, aur launch ke baad bhi use surakshit rakhiye.",
+  "Knows launch is the start of the work, not the end":
+    "Jaanta hai ki launch kaam ki shuruaat hai, ant nahin",
+  "Can plan shadow mode, a canary release and a fallback":
+    "Shadow mode, canary release aur fallback plan kar sakta hai",
+  "Can write an incident runbook timed to the reporting rules":
+    "Reporting ke niyamon ke hisaab se samay wala incident runbook likh sakta hai",
+  "Can plan a model migration before a deprecation date":
+    "Deprecation ki taareekh se pehle model migration plan kar sakta hai",
+  "Buy AI on your own evidence, and split the work with suppliers so faults can be traced.":
+    "Apne saboot par AI khareediye, aur suppliers ke saath kaam aise baantiye ki galtiyan trace ho sakein.",
+  "Knows a vendor benchmark is not your test":
+    "Jaanta hai ki vendor ka benchmark aapka test nahin hai",
+  "Can write RFP questions and SLA clauses tied to your own test set":
+    "Apne test set se jude RFP sawaal aur SLA clauses likh sakta hai",
+  "Can split jobs between an integrator and the department in a RACI":
+    "RACI mein integrator aur vibhaag ke beech kaam baant sakta hai",
+  "Can take a buying pack through GeM and the government gates":
+    "Buying pack ko GeM aur sarkaari gates se guzaar sakta hai",
+  "Get officers and staff to use the tool, and to keep checking it, and measure both.":
+    "Adhikariyon aur staff se tool use karwaaiye, aur use jaanchte rehne ko kahiye, aur dono ko naapiye.",
+  "Knows a tool nobody uses has delivered nothing":
+    "Jaanta hai ki jo tool koi use nahin karta, usne kuch deliver nahin kiya",
+  "Can track override rate, escalations and time to trust":
+    "Override rate, escalations aur bharose ka samay track kar sakta hai",
+  "Can plan champions, training on real cases and a fallback":
+    "Champions, asli cases par training aur fallback plan kar sakta hai",
+  "Can spot and answer shadow AI with an approved tool":
+    "Shadow AI ko pehchaan sakta hai aur approved tool se jawaab de sakta hai",
+  "Data readiness gate":
+    "Data readiness gate",
+  "Fill it before a spike starts. If any line is empty, the spike waits.":
+    "Spike shuru hone se pehle ise bhariye. Agar koi line khaali hai, to spike rukta hai.",
+  "Data source and owner":
+    "Data ka srot aur maalik",
+  "Where the data comes from, and the team that owns it":
+    "Data kahan se aata hai, aur kaunsi team uski maalik hai",
+  "Data contract":
+    "Data contract",
+  "Fields, format, how often it changes, and who warns whom before a change":
+    "Fields, format, yeh kitni baar badalta hai, aur badlaav se pehle kaun kise batata hai",
+  "Experts for the golden set":
+    "Golden set ke experts",
+  "Names, hours booked, and who approved their time":
+    "Naam, book kiye ghante, aur unka samay kisne approve kiya",
+  "Agreement check":
+    "Sahmati ki jaanch",
+  "Cases given to two experts, how many they agreed on, and the score agreed in advance":
+    "Do experts ko diye cases, kitnon par woh sahmat the, aur pehle se tay score",
+  "When rules change":
+    "Jab niyam badlein",
+  "Who notices a new circular, how fast documents are updated, and when the index is rebuilt":
+    "Naya circular kaun dekhega, documents kitni jaldi update honge, aur index kab dobara banega",
+  "Gate decision":
+    "Gate ka faisla",
+  "Go, or wait, and what is missing":
+    "Aage badhiye, ya rukiye, aur kya kami hai",
+  "Adoption plan":
+    "Apnaane ka plan",
+  "Fill it before launch. It names who must use the tool, how they learn it, and the weekly numbers that show whether they trust it.":
+    "Launch se pehle ise bhariye. Yeh batata hai ki tool kise use karna hai, woh use kaise seekhenge, aur har hafte ke woh numbers jo dikhate hain ki unhein bharosa hai ya nahin.",
+  "Who must use it":
+    "Ise kise use karna hai",
+  "Offices, roles and how many officers":
+    "Offices, roles aur kitne adhikari",
+  "Champions":
+    "Champions",
+  "One named person in each office":
+    "Har office mein ek naam wala vyakti",
+  "Training on real cases":
+    "Asli cases par training",
+  "Which cases, when, and who leads it":
+    "Kaunse cases, kab, aur kaun karayega",
+  "Fallback":
+    "Fallback",
+  "How the old way keeps working, and until when":
+    "Purana tareeka kaise chalta rahega, aur kab tak",
+  "Weekly numbers":
+    "Har hafte ke numbers",
+  "Override rate, escalations and time to trust: the targets, and who reads them":
+    "Override rate, escalations aur bharose ka samay: lakshya, aur unhein kaun padhta hai",
+  "Approved tool and shadow AI":
+    "Approved tool aur shadow AI",
+  "What staff may use for office files, and what they may not":
+    "Office files ke liye staff kya use kar sakta hai, aur kya nahin",
+  "Signs it is not working":
+    "Kaam na karne ke sanket",
+  "The numbers that would make you pause the rollout":
+    "Woh numbers jinse aap rollout rok denge",
+  "Think of a phone line between two offices. A2A is an open protocol that lets one AI agent find another agent, hand it a task and get the result back, even across companies. The Linux Foundation runs it.":
+    "Do offices ke beech ek phone line sochiye. A2A ek open protocol hai jisse ek AI agent doosre agent ko dhoondh sakta hai, use kaam saunp sakta hai aur nateeja wapas le sakta hai, alag companies ke beech bhi. Ise Linux Foundation chalaati hai.",
+  "Think of a shipping label every courier can read. OpenTelemetry is an open standard for traces, metrics and logs. Its gen_ai names describe AI calls the same way in every monitoring tool.":
+    "Ek shipping label sochiye jo har courier padh sake. OpenTelemetry traces, metrics aur logs ka ek open standard hai. Iske gen_ai naam har monitoring tool mein AI calls ko ek hi tarah se bataate hain.",
+  "Think of a toll booth on the only road out. An AI gateway is one checkpoint that every model call passes through, where spend is counted, limits are applied and models can be switched.":
+    "Bahar jaane wali ikloti sadak par ek toll booth sochiye. AI gateway ek checkpoint hai jisse har model call guzarti hai, jahan kharcha gina jaata hai, seema lagti hai aur model badle ja sakte hain.",
+  "Think of two teachers marking the same answer sheet. Inter-annotator agreement is how often two experts give the same label to the same case. Low agreement means the labelling guideline is unclear. Cohen’s kappa is one common score for it.":
+    "Ek hi answer sheet jaanchte do teachers sochiye. Inter-annotator agreement yeh hai ki do experts ek hi case ko kitni baar ek jaisa label dete hain. Kam sahmati ka matlab hai ki labelling guideline saaf nahin hai. Cohen’s kappa iska ek aam score hai.",
+  "Think of how often a driver takes over from cruise control. The override rate is how often people change or reject the tool’s answer. Very high means low trust; close to zero can mean nobody checks any more.":
+    "Sochiye ki driver kitni baar cruise control se control wapas leta hai. Override rate yeh hai ki log kitni baar tool ka jawaab badalte ya thukraate hain. Bahut zyaada ka matlab kam bharosa; lagbhag shoonya ka matlab ho sakta hai ki ab koi jaanchta nahin.",
+  "Think of a building contractor hired to build and look after an office. A system integrator is an outside firm hired to build and run a system for a department. The RACI and the contract say which faults are theirs.":
+    "Ek office banane aur sambhaalne ke liye rakha gaya building contractor sochiye. System integrator ek bahari firm hai jise vibhaag ke liye system banane aur chalaane ke liye rakha jaata hai. RACI aur contract batate hain ki kaunsi galtiyan unki hain.",
+  "Share of calls sent to the small model (%)":
+    "Chhote model ko bheji gayi calls ka hissa (%)",
+  "Small model: price per 1M input tokens ($)":
+    "Chhota model: har 1M input tokens ki keemat ($)",
+  "Small model: price per 1M output tokens ($)":
+    "Chhota model: har 1M output tokens ki keemat ($)",
+  "Model calls per task":
+    "Har task mein model calls",
+  "1 for a single answer; an agent that loops may call the model many times":
+    "Ek jawaab ke liye 1; loop karne wala agent model ko kai baar bula sakta hai",
+  "Monthly budget cap (₹)":
+    "Mahine ki budget seema (₹)",
+  "the AI gateway stops calls past this":
+    "AI gateway iske baad calls rok deta hai",
+  "Big model: input cost per call ($)":
+    "Bada model: har call ka input kharcha ($)",
+  "Big model: output cost per call ($)":
+    "Bada model: har call ka output kharcha ($)",
+  "Big model: cost per call ($)":
+    "Bada model: har call ka kharcha ($)",
+  "Small model: cost per call ($)":
+    "Chhota model: har call ka kharcha ($)",
+  "Cost per call after routing ($)":
+    "Routing ke baad har call ka kharcha ($)",
+  "Model calls per successful answer":
+    "Har safal jawaab par model calls",
+  "retries and agent loops both add calls":
+    "retries aur agent loops dono calls badhate hain",
+  "Budget left this month (₹)":
+    "Is mahine bacha budget (₹)",
+  "below zero means over the cap":
+    "shoonya se neeche ka matlab seema se upar",
+  "Cost per successful answer, big model only ($)":
+    "Har safal jawaab ka kharcha, sirf bada model ($)",
+  "Saving from routing (%)":
+    "Routing se bachat (%)",
+  "test the small model on the answer key first":
+    "pehle chhote model ko answer key par test kijiye",
 });
 
 /* Hinglish for "Start the course again", the guarded reset (Nov 2026). Keyed on the English. */
@@ -45318,18 +45773,8 @@ Object.assign(window.HING = window.HING || {}, {
     'Nateeja',
   'How it is worked out':
     'Kaise nikala',
-  'Input cost per call ($)':
-    'Har call ka input kharcha ($)',
   'cached and uncached input, priced apart':
     'cached aur bina-cache input, alag daam par',
-  'Output cost per call ($)':
-    'Har call ka output kharcha ($)',
-  'Cost per call ($)':
-    'Har call ka kharcha ($)',
-  'Calls per successful answer':
-    'Ek safal jawaab ke liye calls',
-  'retries mean more than one call per answer':
-    'retry ka matlab ek jawaab ke liye ek se zyada call',
   'Cost per successful answer ($)':
     'Ek safal jawaab ka kharcha ($)',
   'the number to watch':
@@ -45470,8 +45915,8 @@ Object.assign(window.HING = window.HING || {}, {
     'Aapki sheets',
   'Your own sheets will appear here. Open a starter above, or start from a chapter that asks for a spreadsheet.':
     'Aapki apni sheets yahan dikhengi. Upar se ek starter kholiye, ya us chapter se shuru kijiye jo spreadsheet maangta hai.',
-  'What one answer costs, and a month of them. Change the retry rate or the cache hit rate and watch the cost per successful answer move.':
-    'Ek jawaab ka kharcha, aur ek mahine ka. Retry rate ya cache hit rate badaliye aur ek safal jawaab ka kharcha badalte dekhiye.',
+  'What one answer costs, and a month of them. Change the retry rate, the cache hit rate, the share sent to a small model or the calls per task, and watch the cost per successful answer move.':
+    'Ek jawaab ka kharcha, aur ek mahine ka. Retry rate, cache hit rate, chhote model ko bheja gaya hissa ya har task ki calls badaliye, aur ek safal jawaab ka kharcha badalte dekhiye.',
   '25-case eval scoreboard':
     '25 cases ka eval scoreboard',
   'Twenty-five test messages with the right answer written first, like a teacher’s answer key. Mark each 1 (pass) or 0 (fail) and read the pass rate.':
@@ -47176,7 +47621,7 @@ function newAnswerKey(){
    Hinglish. All numbers and names are invented: replace them with yours. */
 const L=s=>T(s);
 const STARTERS=[
-  {id:'cost-model', title:'Cost model', what:'What one answer costs, and a month of them. Change the retry rate or the cache hit rate and watch the cost per successful answer move.',
+  {id:'cost-model', title:'Cost model', what:'What one answer costs, and a month of them. Change the retry rate, the cache hit rate, the share sent to a small model or the calls per task, and watch the cost per successful answer move.',
    rows:()=>[
     [L('Input'),L('Value'),L('Note')],
     [L('Input tokens per call'),'1200',L('the note you send, in tokens (Lego bricks of text)')],
@@ -47188,15 +47633,25 @@ const STARTERS=[
     [L('Retry / failure rate (%)'),'10%',L('share of calls that fail and must be sent again')],
     [L('Successful answers needed per month'),'30000',''],
     [L('Rupees per dollar'),'88',L('check today’s rate')],
+    [L('Share of calls sent to the small model (%)'),'70%',L('test the small model on the answer key first')],
+    [L('Small model: price per 1M input tokens ($)'),'0.25',L('made-up price')],
+    [L('Small model: price per 1M output tokens ($)'),'1.25',L('made-up price')],
+    [L('Model calls per task'),'1',L('1 for a single answer; an agent that loops may call the model many times')],
+    [L('Monthly budget cap (₹)'),'20000',L('the AI gateway stops calls past this')],
     ['','',''],
     [L('Result'),L('Value'),L('How it is worked out')],
-    [L('Input cost per call ($)'),'=(B2*(1-B7)*B4+B2*B7*B6)/1000000',L('cached and uncached input, priced apart')],
-    [L('Output cost per call ($)'),'=B3*B5/1000000',''],
-    [L('Cost per call ($)'),'=B13+B14',''],
-    [L('Calls per successful answer'),'=1/(1-B8)',L('retries mean more than one call per answer')],
-    [L('Cost per successful answer ($)'),'=B15*B16',L('the number to watch')],
-    [L('Cost per month ($)'),'=B17*B9',''],
-    [L('Cost per month (₹)'),'=ROUND(B18*B10,0)','']]},
+    [L('Big model: input cost per call ($)'),'=(B2*(1-B7)*B4+B2*B7*B6)/1000000',L('cached and uncached input, priced apart')],
+    [L('Big model: output cost per call ($)'),'=B3*B5/1000000',''],
+    [L('Big model: cost per call ($)'),'=B18+B19',''],
+    [L('Small model: cost per call ($)'),'=(B2*B12+B3*B13)/1000000',''],
+    [L('Cost per call after routing ($)'),'=(1-B11)*B20+B11*B21',''],
+    [L('Model calls per successful answer'),'=B14/(1-B8)',L('retries and agent loops both add calls')],
+    [L('Cost per successful answer ($)'),'=B22*B23',L('the number to watch')],
+    [L('Cost per month ($)'),'=B24*B9',''],
+    [L('Cost per month (₹)'),'=ROUND(B25*B10,0)',''],
+    [L('Budget left this month (₹)'),'=B15-B26',L('below zero means over the cap')],
+    [L('Cost per successful answer, big model only ($)'),'=B20*B23',''],
+    [L('Saving from routing (%)'),'=ROUND((1-B24/B28)*100,0)','']]},
   {id:'eval-scoreboard', title:'25-case eval scoreboard', what:'Twenty-five test messages with the right answer written first, like a teacher’s answer key. Mark each 1 (pass) or 0 (fail) and read the pass rate.',
    rows:()=>{
     const cases=[
@@ -47389,7 +47844,7 @@ const BUILT_IN = {
      fourteen fewer questions than the one on screen. */
   items: [].concat(window.ITEMS1 || [], window.ITEMS2 || [], window.ITEMS3 || [],
                    window.ITEMS4 || [], window.ITEMS5 || [], window.ITEMS6 || [],
-                   window.ITEMS7 || []),
+                   window.ITEMS7 || [], window.ITEMS8 || []),
   exercises: [].concat(window.EXERCISES || [], window.EXERCISES5 || []),
   processes: window.PROCESSES || [],
   hinglish: window.HING || {},
@@ -52619,7 +53074,8 @@ function skillPage(id){
     h('h3',{text:'Exercise: '+e.t}),h('p',{text:e.brief.slice(0,130)+'…'}),
     h('span',{class:'go',text:'~'+e.mins+' min →'})])));
   s.ch.forEach(c=>{
-    const ch=(window.PART1.concat(window.PART2,window.PART3)).find(x=>x.num===c);
+    /* any chapter, by its number: 15, 'B2' or a Track C 'C5' */
+    const ch=(window.CHAPTERS||window.PART1.concat(window.PART2,window.PART3)).find(x=>String(x.num)===String(c));
     if(ch)res.appendChild(h('a',{class:'card act',href:'#/ch/'+ch.id},[
       h('h3',{text:'Read: Chapter '+c+' — '+TR(ch.title)}),h('p',{text:TR(ch.concept)}),
       h('span',{class:'go',text:'~'+ch.minutes+' min →'})]));

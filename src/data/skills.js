@@ -13,7 +13,9 @@ window.DOMAINS = [
   {id:'eval', name:'Evaluation',         blurb:'Turning “is it good?” into numbers you measured yourself.'},
   {id:'sys',  name:'Systems & Agents',   blurb:'How the pieces fit, how the system acts, what it sees, and how much it may think.'},
   {id:'risk', name:'Risk & Governance',  blurb:'Where attackers can break it, and what you must ship alongside it.'},
-  {id:'prod', name:'Product Judgment',   blurb:'The decisions that are yours to make.'}
+  {id:'prod', name:'Product Judgment',   blurb:'The decisions that are yours to make.'},
+  /* Track C: delivering AI work, from scoping to adoption (audit, Nov 2026) */
+  {id:'del',  name:"Delivery & Operations", blurb:"Scoping, buying, rolling out and running AI work, and getting people to use it."}
 ];
 
 /* levels: what a person at each level can actually DO. Deliberately behavioural —
@@ -290,7 +292,20 @@ window.SKILLS = [
  L:['Knows which kind of AI PM role they are targeting',
     'Can write resume bullets as action, decision and measurable result',
     'Can answer product sense, metrics and AI system-design questions with a clear structure',
-    'Can defend a portfolio case study, including what failed, under hard questions']}
+    'Can defend a portfolio case study, including what failed, under hard questions']},
+/* ---- Delivery & Operations (Track C) ---- */
+{id:"S44", d:'del', n:"Scoping AI work under uncertainty", ch:["C1", "C2"], labs:[],
+ core:"Turn an open AI question into a time-boxed spike, with data that is ready and a reason to stop written first.",
+ L:["Knows an AI result is a chance, not a promise", "Can write a spike with a time box, a threshold and a kill criterion", "Can run a data readiness gate: data contract, booked experts, agreement check", "Can give a range estimate with a confidence and defend it to a funder"]},
+{id:"S45", d:'del', n:"Rollout & Day-2 operations", ch:["C3", "C6"], labs:[],
+ core:"Put an AI part into a live system in safe steps, and keep it safe after launch.",
+ L:["Knows launch is the start of the work, not the end", "Can plan shadow mode, a canary release and a fallback", "Can write an incident runbook timed to the reporting rules", "Can plan a model migration before a deprecation date"]},
+{id:"S46", d:'del', n:"Buying AI & managing suppliers", ch:["C5", "C7"], labs:[],
+ core:"Buy AI on your own evidence, and split the work with suppliers so faults can be traced.",
+ L:["Knows a vendor benchmark is not your test", "Can write RFP questions and SLA clauses tied to your own test set", "Can split jobs between an integrator and the department in a RACI", "Can take a buying pack through GeM and the government gates"]},
+{id:"S47", d:'del', n:"Adoption & change management", ch:["C6", "C8"], labs:[],
+ core:"Get officers and staff to use the tool, and to keep checking it, and measure both.",
+ L:["Knows a tool nobody uses has delivered nothing", "Can track override rate, escalations and time to trust", "Can plan champions, training on real cases and a fallback", "Can spot and answer shadow AI with an approved tool"]}
 ];
 
 window.LEVEL_NAMES = ['Untested','Aware','Working','Proficient','Authoritative'];

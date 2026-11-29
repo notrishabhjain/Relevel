@@ -586,7 +586,8 @@ function skillPage(id){
     h('h3',{text:'Exercise: '+e.t}),h('p',{text:e.brief.slice(0,130)+'…'}),
     h('span',{class:'go',text:'~'+e.mins+' min →'})])));
   s.ch.forEach(c=>{
-    const ch=(window.PART1.concat(window.PART2,window.PART3)).find(x=>x.num===c);
+    /* any chapter, by its number: 15, 'B2' or a Track C 'C5' */
+    const ch=(window.CHAPTERS||window.PART1.concat(window.PART2,window.PART3)).find(x=>String(x.num)===String(c));
     if(ch)res.appendChild(h('a',{class:'card act',href:'#/ch/'+ch.id},[
       h('h3',{text:'Read: Chapter '+c+' — '+TR(ch.title)}),h('p',{text:TR(ch.concept)}),
       h('span',{class:'go',text:'~'+ch.minutes+' min →'})]));

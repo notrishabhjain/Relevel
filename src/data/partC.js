@@ -433,6 +433,13 @@ window.PART8 = [
      "then": "“One more week” is the most expensive sentence in AI delivery. Answer it with the rule, not with hope."
     }
    ],
+   ["h", "Is the data ready? A gate before the spike"],
+   ["p", "Many AI projects stall for one dull reason: the data is not ready. Before you start a spike, check the data the way a cook checks the kitchen before promising a dish."],
+   ["n", ["<strong>Source and shape.</strong> Where does the data come from, and does its format stay the same? Agree a <strong>data contract</strong> with the team that owns it: a short note on the fields, the format, how often it changes, and who warns whom before a change.", "<strong>Labels and people.</strong> Who will write the right answers for the golden set? Book named experts and their hours in writing. Their time, not the model, is often the slowest part.", "<strong>Agreement.</strong> Give the same 50 cases to two experts. If they often disagree, the guideline is unclear, and the model cannot beat them. This check is called <strong>inter-annotator agreement</strong>. Fix the guideline before you label more.", "<strong>Change.</strong> Rules and circulars change. Decide who notices a new circular, how fast it reaches the documents the system searches, and when the search index is rebuilt."]],
+   ["p", "Teams often score agreement with Cohen’s kappa. It runs from 0, agreement by chance, to 1, full agreement. There is no single pass mark, so agree one before you start."],
+   ["key", "No data contract, no booked experts, or experts who disagree: the spike waits. Starting anyway only measures the mess."],
+   ["q", "I624"],
+   ["c", "Last verified: November 2026", "Cohen’s kappa: Cohen (1960), “A coefficient of agreement for nominal scales”. On writing guidelines and checking agreement: the Text Annotation Handbook (arXiv:2310.11780)."],
    [
     "h",
     "Estimating work that may not work"
@@ -1420,6 +1427,12 @@ window.PART8 = [
     "p",
     "A tool nobody uses has a perfect score and no value. Plan the change for the staff as carefully as the software. Show them what changes in their day, and train them on real cases. Give them one easy way to report a wrong answer. Then measure real use, not logins."
    ],
+   ["h", "Adoption is a delivery number"],
+   ["p", "In a department, success means officers trust the tool enough to use it, and still check it when they should. Sign-ups do not show that. Track three numbers every week, next to accuracy:"],
+   ["n", ["<strong>Override rate:</strong> how often officers change or reject the tool’s answer. Very high means they do not trust it. Close to zero can mean they have stopped checking.", "<strong>Escalations:</strong> how many cases go up to a senior officer or the review queue, and why.", "<strong>Time to trust:</strong> how many weeks pass before an officer uses the tool on most of the cases it is meant for."]],
+   ["p", "Plan the change like a delivery, with owners and dates. Name a champion in each office. Train officers on their own real cases. Keep the old way of working ready as a fallback for the first weeks. And say clearly which public chat tools are not allowed for office files, with an approved tool to use instead, or shadow AI fills the gap."],
+   ["key", "If officers do not use the tool, or use it without checking, the project has not delivered, whatever the accuracy."],
+   ["q", "I625"],
    [
     "h",
     "The incident runbook, with a clock"
@@ -1683,6 +1696,12 @@ window.PART8 = [
      "then": "A checklist read on the last day is a list of reasons for delay. Read it on the first day."
     }
    ],
+   ["h", "When a system integrator builds it"],
+   ["p", "Government projects are often built by a <strong>system integrator</strong>: an outside firm hired to build and run the system. When an answer is wrong, each side can blame the other. The firm says the department’s old data was dirty. The department says the model drifted. Settle it before it happens."],
+   ["n", ["<strong>The integrator owns:</strong> the pipeline, response time, uptime, traces in an open format, and fixing its own faults on time.", "<strong>The department owns:</strong> the golden dataset, sign-off on the evaluation by its own experts, the source data and its data contracts, and the decision to switch the tool off.", "<strong>Both write down:</strong> who may switch the tool off at 2 a.m., how a wrong answer is traced to the data or to the model, and who pays to fix each kind."]],
+   ["p", "Hosting adds one more line. Government data usually stays on a MeitY-empanelled cloud in India. If any part, the model included, runs elsewhere, the RACI must say who approved that, and why."],
+   ["key", "Put the split into the RACI and the contract on day one. A blame argument during an incident costs hours you do not have."],
+   ["q", "I626"],
    [
     "h",
     "A sector example: banking"

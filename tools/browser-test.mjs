@@ -1714,8 +1714,10 @@ console.log('\n— one route, made-up data only, worked starter sheets —');
   await d.page.locator('button.shstarter').first().click();
   await d.page.waitForTimeout(400);
   const cost = await d.page.evaluate(() => { const id = location.hash.split('/')[2]; const sh = window.STORE.S.sheets[id];
-    const ev = window.SHEETS.evaluate(sh.rows); return window.SHEETS.show(ev(16, 1)); });
-  ok(cost === '0.00684', 'the cost model works out the cost per successful answer', cost);
+    const ev = window.SHEETS.evaluate(sh.rows); return { routed: window.SHEETS.show(ev(23, 1)), big: window.SHEETS.show(ev(27, 1)), saving: window.SHEETS.show(ev(28, 1)) }; });
+  ok(cost.big === '0.00684', 'the cost model works out the cost per successful answer on the big model', JSON.stringify(cost));
+  /* the audit: routing to a small model, calls per task and a monthly cap */
+  ok(cost.routed === '0.002577' && cost.saving === '62', 'and with 70% routed to a small model it is about a third of that', JSON.stringify(cost));
   ok(/Sign in to keep your work on every device/.test(await text(d.page, '#syncpill')), 'a signed-out learner is told how to keep their work on every device');
   await d.ctx.close();
 }
@@ -1888,7 +1890,7 @@ console.log('\n— Track C: AI project and delivery, C1 to C8 —');
     ok(words.test(t) && fig >= 1 && quiz === 1, `${id} teaches its topic, with a figure and a Check yourself quiz`, `fig ${fig} quiz ${quiz}`);
   }
   const tpl = await d.page.evaluate(() => (window.APPENDIX.templates || []).filter(x => /^c[1-8]$/.test(x.ch)).map(x => x.key).join(','));
-  ok(tpl === 'raci,spike,rollout,toolchoice,clauses,hitl,golive,delivery', 'each chapter has its template', tpl);
+  ok(tpl === 'raci,spike,rollout,toolchoice,clauses,hitl,golive,datagate,adoption,delivery', 'each chapter has its template (C2 and C6 also have the audit\u2019s data gate and adoption plan)', tpl);
   const exp = await d.page.evaluate(() => ['c1', 'c2', 'c3', 'c4', 'c5', 'c6', 'c7', 'c8'].every(id => window.ROUTE.EXP_STEPS.some(s => s.ch === id)));
   ok(exp, 'the Experienced route includes all of Track C, and stays 16 weeks', String(exp));
   /* the full route: 28 core weeks, Track C as optional weeks in place and as one block */
@@ -2055,6 +2057,31 @@ console.log('\n— search finds the glossary —');
   await d.page.waitForFunction(() => window.CONTENT && document.querySelector('#main'));
   await d.page.waitForTimeout(400);
   ok(/STQC/.test(await mainText(d.page)) && await d.page.evaluate(() => document.querySelector('#main input').value === 'STQC'), 'and opens the glossary filtered to it');
+  await d.ctx.close();
+}
+
+/* The audit's delivery gaps (Nov 2026). */
+console.log('\n— the audit: routing, A2A, OpenTelemetry, data readiness, adoption, the integrator —');
+{
+  const d = await newDevice(false);
+  for (const [id, words] of [['ch15', /Send easy work to a smaller model[\s\S]*AI gateway/], ['ch14p', /MCP and A2A: two different plugs[\s\S]*Agent2Agent/],
+    ['ch17o', /OpenTelemetry[\s\S]*gen_ai\.operation\.name/], ['c2', /Is the data ready\?[\s\S]*inter-annotator agreement/], ['c6', /Adoption is a delivery number[\s\S]*Override rate/],
+    ['c7', /When a system integrator builds it[\s\S]*The department owns/]]) {
+    await boot(d.page, '#/ch/' + id);
+    ok(words.test(await mainText(d.page)), id + ' teaches its new section');
+  }
+  await boot(d.page, '#/skills');
+  const sk = await d.page.evaluate(() => ({ dom: window.DOMAINS.map(x => x.id), del: window.SKILLS.filter(s => s.d === 'del').map(s => s.id),
+    items: window.SKILLS.filter(s => s.d === 'del').map(s => (window.ENG.bySkill[s.id] || []).length), text: document.querySelector('#main').textContent }));
+  ok(sk.dom.includes('del') && sk.del.join() === 'S44,S45,S46,S47' && /Delivery & Operations/.test(sk.text), 'the skill tracker has a Delivery & Operations group with four Track C skills', JSON.stringify(sk.del));
+  ok(sk.items.every(n => n >= 2), 'each with questions to drill', JSON.stringify(sk.items));
+  ok(/Model Mechanics/.test(sk.text) && /Retrieval/.test(sk.text), 'and Model Mechanics and Retrieval are still there');
+  await boot(d.page, '#/skill/S46');
+  ok(await d.page.locator('#main a[href="#/ch/c5"]').count() === 1, 'a Track C skill links to its chapters');
+  await boot(d.page, '#/templates');
+  ok(/Data readiness gate/.test(await mainText(d.page)) && /Adoption plan/.test(await mainText(d.page)), 'two new templates: the data readiness gate and the adoption plan');
+  const g = await d.page.evaluate(() => ['A2A (Agent2Agent)', 'OpenTelemetry', 'AI gateway', 'Inter-annotator agreement', 'Override rate', 'System integrator'].filter(t => window.GLOSSARY.some(x => x[0] === t && x[3] === 'dg')).length);
+  ok(g === 6, 'and six new Delivery & Governance terms', String(g));
   await d.ctx.close();
 }
 

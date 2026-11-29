@@ -40,18 +40,8 @@ Object.assign(window.HING = window.HING || {}, {
     'Nateeja',
   'How it is worked out':
     'Kaise nikala',
-  'Input cost per call ($)':
-    'Har call ka input kharcha ($)',
   'cached and uncached input, priced apart':
     'cached aur bina-cache input, alag daam par',
-  'Output cost per call ($)':
-    'Har call ka output kharcha ($)',
-  'Cost per call ($)':
-    'Har call ka kharcha ($)',
-  'Calls per successful answer':
-    'Ek safal jawaab ke liye calls',
-  'retries mean more than one call per answer':
-    'retry ka matlab ek jawaab ke liye ek se zyada call',
   'Cost per successful answer ($)':
     'Ek safal jawaab ka kharcha ($)',
   'the number to watch':
@@ -192,8 +182,8 @@ Object.assign(window.HING = window.HING || {}, {
     'Aapki sheets',
   'Your own sheets will appear here. Open a starter above, or start from a chapter that asks for a spreadsheet.':
     'Aapki apni sheets yahan dikhengi. Upar se ek starter kholiye, ya us chapter se shuru kijiye jo spreadsheet maangta hai.',
-  'What one answer costs, and a month of them. Change the retry rate or the cache hit rate and watch the cost per successful answer move.':
-    'Ek jawaab ka kharcha, aur ek mahine ka. Retry rate ya cache hit rate badaliye aur ek safal jawaab ka kharcha badalte dekhiye.',
+  'What one answer costs, and a month of them. Change the retry rate, the cache hit rate, the share sent to a small model or the calls per task, and watch the cost per successful answer move.':
+    'Ek jawaab ka kharcha, aur ek mahine ka. Retry rate, cache hit rate, chhote model ko bheja gaya hissa ya har task ki calls badaliye, aur ek safal jawaab ka kharcha badalte dekhiye.',
   '25-case eval scoreboard':
     '25 cases ka eval scoreboard',
   'Twenty-five test messages with the right answer written first, like a teacher’s answer key. Mark each 1 (pass) or 0 (fail) and read the pass rate.':

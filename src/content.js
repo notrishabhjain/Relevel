@@ -22,7 +22,7 @@ const BUILT_IN = {
      fourteen fewer questions than the one on screen. */
   items: [].concat(window.ITEMS1 || [], window.ITEMS2 || [], window.ITEMS3 || [],
                    window.ITEMS4 || [], window.ITEMS5 || [], window.ITEMS6 || [],
-                   window.ITEMS7 || []),
+                   window.ITEMS7 || [], window.ITEMS8 || []),
   exercises: [].concat(window.EXERCISES || [], window.EXERCISES5 || []),
   processes: window.PROCESSES || [],
   hinglish: window.HING || {},

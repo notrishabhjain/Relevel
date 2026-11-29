@@ -181,7 +181,7 @@ function usage(D) {
   const count = new Map();
   const bump = (scope, s) => { s = s.trim(); if (!count.has(s)) count.set(s, new Set()); count.get(s).add(scope); };
   D.chapters.forEach(c => chapterLines(c).forEach(l => bump('chapter:' + c.id, l.en)));
-  const items = [].concat(D.W.ITEMS1 || [], D.W.ITEMS2 || [], D.W.ITEMS3 || [], D.W.ITEMS4 || [], D.W.ITEMS5 || [], D.W.ITEMS6 || [], D.W.ITEMS7 || []);
+  const items = [].concat(D.W.ITEMS1 || [], D.W.ITEMS2 || [], D.W.ITEMS3 || [], D.W.ITEMS4 || [], D.W.ITEMS5 || [], D.W.ITEMS6 || [], D.W.ITEMS7 || [], D.W.ITEMS8 || []);
   itemLines(items).forEach(l => bump('items', l.en));
   const ref = walker();
   ['GLOSSARY', 'SETUP', 'PROJECT', 'PARTS', 'APPENDIX', 'LATER', 'DOMAINS'].forEach(k => ref.walk(k, D.W[k]));
