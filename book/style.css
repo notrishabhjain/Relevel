@@ -350,3 +350,4 @@ body.listening #aifz-rem{bottom:calc(4.9rem + env(safe-area-inset-bottom,0px))}
 /* which app chapters this book chapter retells, under its title */
 .retells{margin:.5rem 0 0;font-size:.9rem;color:var(--muted)}
 .retells a{font-weight:600;color:var(--accent)}
+.signpost{font-family:Inter,system-ui,sans-serif;max-width:36rem}

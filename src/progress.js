@@ -18,6 +18,19 @@
   if (window.AIFZ_PROGRESS) return;
   var KEY = 'aifz2027', MKEY = KEY + ':srv';
   var stepDone = /*STEP_DONE*/null;
+  /* both routes' steps ([id, kind, chapter or book file]) and the one rule that
+     counts them, from src/data/route.mjs, filled in by build.js */
+  var ROUTE_STEPS = /*ROUTE_STEPS*/null, progressOf = /*PROGRESS_OF*/null;
+  function stepsOf(list) { return (list || []).map(function (x) { return { id: x[0], kind: x[1], ch: x[1] === 'chapter' ? x[2] : undefined, book: x[1] === 'read' ? x[2] : undefined }; }); }
+  var FULL = stepsOf(ROUTE_STEPS && ROUTE_STEPS.full), EXP = stepsOf(ROUTE_STEPS && ROUTE_STEPS.experienced), TC = stepsOf(ROUTE_STEPS && ROUTE_STEPS.trackc);
+  /* The same progress the learner home shows: steps done on your route. */
+  function summary(S) {
+    S = S || load();
+    var r = progressOf(S, S.route === 'experienced' ? EXP : FULL);
+    r.route = S.route === 'experienced' ? 'experienced' : 'full';
+    if (r.route === 'full') { var t = progressOf(S, TC); r.trackc = { d: t.done, n: t.total }; }
+    return r;
+  }
 
   function get(k, d) { try { var v = JSON.parse(localStorage.getItem(k) || 'null'); return v == null ? d : v; } catch (e) { return d; } }
   function put(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
@@ -171,8 +184,56 @@
   function emit(S) { listeners.forEach(function (f) { try { f(S); } catch (e) {} }); }
   window.addEventListener('storage', function (e) { if (e.key === KEY) emit(load()); });
 
+  /* The signpost at the top of the book, the plan and the worksheet: one line
+     saying what the page is for (written into the page), then the same
+     progress number as the learner home, which it links to. */
+  var SP = {
+    en: { of: '{n} of {of} steps done', parts: 'App chapters {a} of {an} · book chapters {b} of {bn} · tasks and look-backs {t} of {tn}', home: 'Your home' },
+    hi: { of: '{of} mein se {n} steps ho gaye', parts: 'App ke chapters {an} mein se {a} · kitaab ke chapters {bn} mein se {b} · tasks aur look-backs {tn} mein se {t}', home: 'Aapka home' }
+  };
+  function fillT(t, o) { return String(t).replace(/\{(\w+)\}/g, function (_, k) { return o[k] != null ? o[k] : ''; }); }
+  function signposts(S) {
+    var els = document.querySelectorAll('[data-signpost]');
+    if (!els.length) return;
+    var r = summary(S);
+    for (var i = 0; i < els.length; i++) {
+      var el = els[i], L = SP[el.getAttribute('data-lang') === 'hi' ? 'hi' : 'en'];
+      var box = el.querySelector('.sp-prog');
+      if (!box) { box = document.createElement('a'); box.className = 'sp-prog'; el.appendChild(document.createTextNode(' ')); el.appendChild(box); }
+      box.href = el.getAttribute('data-home') || '/app/#/';
+      box.title = fillT(L.parts, { a: r.chapters.d, an: r.chapters.n, b: r.book.d, bn: r.book.n, t: r.tasks.d, tn: r.tasks.n });
+      box.innerHTML = '';
+      var bar = document.createElement('span'); bar.className = 'sp-bar'; bar.setAttribute('aria-hidden', 'true');
+      var fillEl = document.createElement('i'); fillEl.style.width = r.pct + '%'; bar.appendChild(fillEl);
+      var txt = document.createElement('span'); txt.className = 'sp-n'; txt.textContent = fillT(L.of, { n: r.done, of: r.total });
+      /* a page that already shows this number (the worksheet) keeps only the link */
+      if (el.hasAttribute('data-noprog')) { box.appendChild(document.createTextNode(L.home + ' \u2192')); continue; }
+      box.appendChild(bar); box.appendChild(txt); box.appendChild(document.createTextNode(' · ' + L.home + ' \u2192'));
+    }
+  }
+  function signpostStyle() {
+    if (document.getElementById('sp-style')) return;
+    var st = document.createElement('style'); st.id = 'sp-style';
+    st.textContent = '.signpost{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem .8rem;margin:.6rem 0 1rem;padding:.55rem .8rem;border:1px solid color-mix(in srgb,currentColor 18%,transparent);border-radius:8px;font-size:.9rem;line-height:1.45}' +
+      '.signpost .sp-what{flex:1 1 22rem}.signpost .sp-prog{display:inline-flex;align-items:center;gap:.5rem;color:inherit;text-decoration:none;font-weight:600;white-space:nowrap}' +
+      '.signpost .sp-prog:hover .sp-n{text-decoration:underline}.signpost .sp-bar{display:inline-block;width:5.5rem;height:.45rem;border-radius:99px;background:color-mix(in srgb,currentColor 15%,transparent);overflow:hidden}' +
+      '.signpost .sp-bar i{display:block;height:100%;background:currentColor;opacity:.75}';
+    (document.head || document.documentElement).appendChild(st);
+  }
+  function startSignposts() {
+    if (!document.querySelector('[data-signpost]')) return;
+    signpostStyle(); signposts(load());
+    listeners.push(signposts);
+  }
+  /* Draw it now when the signpost is already on the page (it sits above this
+     script), so the line has its full height before a page scrolls to an
+     anchor; otherwise once the page has loaded. */
+  if (document.readyState !== 'loading' || document.querySelector('[data-signpost]')) startSignposts();
+  else document.addEventListener('DOMContentLoaded', startSignposts);
+
   window.AIFZ_PROGRESS = {
-    load: load, pull: pull, stepDone: stepDone, signedIn: function () { return me().then(function (u) { return !!u; }); },
+    summary: summary,
+    load: load, pull: function () { return pull().then(function (s) { try { signposts(s); } catch (e) {} return s; }); }, stepDone: stepDone, signedIn: function () { return me().then(function (u) { return !!u; }); },
     markRead: function (file) { return mark(function (S) { S.read = S.read || {}; if (!S.read[file]) S.read[file] = Date.now(); }); },
     unmarkRead: function (file, id) { return mark(function (S) { if (S.read) delete S.read[file]; if (S.steps && id) delete S.steps[id]; }); },
     tick: function (id, on) { return mark(function (S) { S.steps = S.steps || {}; if (on === false) delete S.steps[id]; else if (!S.steps[id]) S.steps[id] = Date.now(); }); },

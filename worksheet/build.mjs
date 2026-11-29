@@ -301,6 +301,7 @@ function render(M, lang) {
 </header>
 <main>
 <h1>${esc(L.title)}</h1>
+<p class="signpost" data-signpost data-noprog data-lang="${lang}" data-home="${base}app/#/"><span class="sp-what">${esc(L.signpost)}</span></p>
 <p class="lead">${esc(L.lead)}</p>
 <p class="lead hours">${esc(hoursLine(L))}</p>
 <section id="overview" class="panel" aria-live="polite">

@@ -1225,6 +1225,8 @@ button:disabled{opacity:.4;cursor:not-allowed}
 @media (max-width:620px){
   .tbar{gap:.35rem}
   .tbar .kbd{display:none}
+  /* the sign-in pill gives way first, so Theme stays on screen */
+  .tbar .syncpill{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
   .crow .crm{display:none}
   .cpp .cpbar{display:none}
   .cpb{padding-left:1rem}
@@ -1520,3 +1522,17 @@ p.identity{margin:.4rem 0 1rem;font-size:.95rem;color:var(--muted)}
 .gweek.gopt .gwn{color:var(--verified)}
 .hubtrackc{margin:2rem 0 0}
 .packbar{display:flex;gap:.8rem;align-items:center;flex-wrap:wrap;margin:0 0 1.2rem}
+/* Phase 5: the learner home's one progress bar, and the signpost line */
+.signpost.home{margin:.4rem 0 1rem;padding:.55rem .8rem;border:1px solid var(--rule);border-radius:var(--r);background:var(--raised);font-size:.92rem;line-height:1.5;color:var(--ink-2)}
+.homeprog{margin:1.4rem 0;padding:.9rem 1rem;border:1px solid var(--rule);border-radius:var(--r);background:var(--raised)}
+.homeprog .hprow{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.3rem 1rem}
+.homeprog .hprow .sec{margin:0}
+.homeprog .hpn{font-weight:600}
+.homeprog .hpbar{height:.6rem;border-radius:99px;background:var(--rule);overflow:hidden;margin:.6rem 0 .8rem}
+.homeprog .hpbar i{display:block;height:100%;background:var(--verified)}
+.homeprog .hparts{display:grid;grid-template-columns:repeat(auto-fit,minmax(10rem,1fr));gap:.5rem}
+.homeprog .hpart{display:flex;flex-direction:column;gap:.1rem;padding:.5rem .7rem;border:1px solid var(--rule);border-radius:var(--r);text-decoration:none;color:inherit}
+.homeprog .hpart:hover{border-color:var(--ink-2)}
+.homeprog .hpart b{font-size:1.05rem}
+.homeprog .hpart span{font-size:.85rem;color:var(--ink-2)}
+.homeprog p{margin:.7rem 0 0}

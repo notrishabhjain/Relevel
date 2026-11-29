@@ -594,6 +594,7 @@ ${letters.map(l => `<h2 id="a-${l}">${l}</h2><dl>${all.filter(t => t.term[0].toU
 <h1>${esc(book.title)}</h1>
 <p class="subtitle">${esc(book.subtitle)}</p>
 <p class="tag">${esc(book.tagline)}</p>
+<p class="signpost" data-signpost data-lang="${lang}" data-home="/app/#/"><span class="sp-what">${lang === 'hi' ? 'Yeh kitaab poore course ko ek kahani ki tarah sunaati hai. Yahan ek chapter padhiye, phir app mein uski practice kijiye.' : 'The book tells the whole course as a story. Read a chapter here, then practise it in the app.'}</span></p>
 <p class="startrow"><a class="go" id="begin" href="${href(B.preface ? B.preface.file : B.chapters[0].file)}">${ui.begin}</a><a class="go ghost" id="resume" href="#" hidden>${ui.resume}</a></p>
 <p class="meta"><span>${B.chapters.length} ${ui.chapters}</span><span>${ui.approx} ${Math.round(totalWords / 1000)}${ui.k}</span><span>${all.length} ${ui.explained}</span></p>
 <div class="prog" id="prog" hidden><span class="bar"><i></i></span><span class="txt"></span></div>

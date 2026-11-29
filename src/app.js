@@ -947,6 +947,39 @@ function routePicker(){
 }
 window.ROUTE_PICKER=routePicker;
 
+/* The learner home's one progress bar (audit plan, Phase 5.1): steps done on
+   your route, counting app chapters finished, book chapters read, and the
+   tasks and look-backs ticked on the worksheet, the plan or the route. The
+   book, the plan and the worksheet show the same number in their signpost
+   (src/progress.js), from the same rule (route.mjs progressOf). */
+function routeProgress(){ const R=window.ROUTE; return R&&R.progressOf?R.progressOf(S,R.STEPS):null; }
+function progressText(r){ return T('{n} of {of} steps done').replace('{n}',r.done).replace('{of}',r.total); }
+function progressCard(){
+  const R=window.ROUTE; if(!R||!R.progressOf) return null;
+  const r=R.progressOf(S,R.STEPS);
+  const part=(cls,label,x,href)=>h('a',{class:'hpart '+cls,href},[
+    h('b',{text:x.d+' / '+x.n}),h('span',{text:T(label)})]);
+  const hi=S.lang==='hi';
+  const box=h('section',{class:'homeprog','aria-label':T('Your progress')},[
+    h('div',{class:'hprow'},[
+      h('h2',{class:'sec',text:T('Your progress')}),
+      h('span',{class:'hpn',text:T('{n} of {of} steps done').replace('{n}',r.done).replace('{of}',r.total)})]),
+    h('div',{class:'hpbar',role:'progressbar','aria-valuemin':'0','aria-valuemax':String(r.total),'aria-valuenow':String(r.done)},
+      h('i',{style:'width:'+r.pct+'%'})),
+    h('div',{class:'hparts'},[
+      part('hp-ch','App chapters finished',r.chapters,'#/library'),
+      r.book.n?part('hp-book','Book chapters read',r.book,bookHere()?bookBase():(hi?'/book/hi/':'/book/')):null,
+      part('hp-task','Tasks and look-backs ticked',r.tasks,hi?'/worksheet/hi/':'/worksheet/')]),
+    h('p',{class:'dim small',text:T('One bar for the whole course. The book, the plan and the worksheet show the same number at the top.')})]);
+  if(R.name!=='experienced'&&R.TRACKC_WEEKS){
+    const tc=R.progressOf(S,R.TRACKC_WEEKS.flatMap(w=>w.steps));
+    box.appendChild(h('p',{class:'dim small hptc'},[T('Track C (optional)')+': '+T('{n} of {of} steps done').replace('{n}',tc.done).replace('{of}',tc.total)+' ',
+      h('a',{href:'#/start#trackc',text:T('See Track C')+' →'})]));
+  }
+  return box;
+}
+window.PROGRESS_CARD=progressCard;
+
 function renderChapter(c){
   const w=h('div',{class:'wrap'});
   CTX={ch:c.id,i:0,bar:false,files:true,noModel:!!c.noModel};
@@ -2573,13 +2606,13 @@ function railOutline(){
 }
 function renderRail(){
   const r=$('#rail');r.innerHTML='';
-  const m=window.ENG?window.ENG.overall(S):0;
-  const tested=window.ENG?window.SKILLS.filter(s=>window.ENG.skillState(S,s.id).n>0).length:0;
+  /* the same one progress number as the learner home (Phase 5.1) */
+  const pr=routeProgress();
   r.appendChild(h('div',{class:'brand'},[
     h('a',{href:'#/',style:'text-decoration:none;color:inherit'},[h('h1',{text:'AI From Zero'})]),
     h('span',{class:'ed',text:T('Skill tracker')+' \u00b7 2027'}),
-    h('div',{class:'prog'},[h('div',{class:'bar'},[h('i',{style:'width:'+m+'%'})]),
-      h('span',{class:'pct',text:Math.round(m)+'% '+T('mastery')+' \u00b7 '+tested+'/'+window.SKILLS.length+' '+T('skills measured')})])]));
+    h('a',{class:'prog',href:'#/',style:'display:block;text-decoration:none;color:inherit'},[h('div',{class:'bar'},[h('i',{style:'width:'+(pr?pr.pct:0)+'%'})]),
+      h('span',{class:'pct',text:pr?progressText(pr):''})])]));
   const here='#'+(location.hash.split('#')[1]||'/');
   const sec=(title,items)=>{
     const s=h('div',{class:'railsec'},[h('h2',{text:T(title)})]);
@@ -2589,41 +2622,33 @@ function renderRail(){
     return s;};
   const dueN=window.ENG?window.ENG.dueList(S).length:0;
 
-  /* Four short groups, each named for what you are doing. The route and the
-     worksheet are at the top because they say what to do next; the chapter
-     outline is a reference and sits below them. */
+  /* About eight places in two short groups (audit plan, Phase 5.2): the ones
+     that say what to do next, then the ones for practising and checking.
+     The chapter outline sits below them as a reference, and everything else
+     is under "More", grouped by what it is for. Every old address still
+     opens the same page. */
   r.appendChild(sec('Follow the course',[
-    ['#/','\u25c9','Home: today\u2019s step'],
-    ['#/start','\u25b8','Your route: {weeks} weeks'],
-    [S.lang==='hi'?'/worksheet/hi/':'/worksheet/','\u25a4','Worksheet: the course by topic'],
-    ['#/project','\u25c8','Your project']]));
+    ['#/','◉','Home: your next step and progress'],
+    ['#/start','▸','Your route: {weeks} weeks'],
+    [S.lang==='hi'?'/worksheet/hi/':'/worksheet/','▤','Worksheet: the course by topic'],
+    ...(bookHere()?[[bookBase(),'❝','The book: the course as a story']]:[]),
+    ['#/project','◈','Your project']]));
 
-  r.appendChild(sec('Read',[
-    ...(bookHere()?[[bookBase(),'\u275d','The book: the course as a story']]:[]),
-    ['#/library','\u25a4','The course map: every chapter']]));
+  r.appendChild(sec('Practise and check',[
+    ['#/practice','▶','Practice: questions'],
+    ['#/setup','⚙','Connect a model'],
+    ['#/skills','▦','My skills']]));
 
   /* The course, as an outline: every chapter one click away, with a tick on
      the ones you have finished. */
   r.appendChild(railOutline());
-
-  r.appendChild(sec('Try it',[
-    ['#/practice','\u25b6','Practice: questions'],
-    ['#/setup','\u2699','Connect a model'],
-    ['#/workbench','\u25b7','Workbench: run code here'],
-    ['#/playground','\u25cc','Playground: try prompts'],
-    ['#/sheets','\u25a6','Sheets: spreadsheets here']]));
-
-  r.appendChild(sec('Me',[
-    ['#/skills','\u25a6','My progress'],
-    ['#/later','\u25d4','Not yet \u2014 what to ignore for now'],
-    ['#/install','\u25a2','Install on iPad or phone']]));
 
   const openMore=!!S.railmore;
   const nDraft=window.STUDIO?window.STUDIO.dirtyKinds().length:0;
   const more=h('div',{class:'railsec'});
   /* An unpublished draft is not something to hide behind a disclosure. */
   more.appendChild(h('button',{class:'railtog',onclick:()=>{S.railmore=!S.railmore;save();renderRail();}},
-    (openMore?'\u25be ':'\u25b8 ')+T('More')+
+    (openMore?'▾ ':'▸ ')+T('More')+
     (nDraft?('  ('+nDraft+' '+T(nDraft>1?'drafts':'draft')+')'):'')));
   if(openMore){
     const group=(title,items)=>{
@@ -2632,39 +2657,45 @@ function renderRail(){
         h('li',{},[h('a',{href,class:here===href?'on':''},[
           h('span',{class:'nnum',text:num}),h('span',{style:'flex:1',text:T(label)+(extra||'')})])]))));
     };
-    group('Practise and build',[
-      ['#/labs','\u25a7','Interactive tools'],
-      ['#/exercises','\u270e','Longer exercises'],
-      ['#/processes','\u27f3','Repeatable work routines'],
-      ['#/card','\u25a3','Governance doc builder'],
-      ['#/vendor','\u2317','Questions to ask vendors'],
-      ['#/map','\u25c6','Where AI systems break'],
-      ['#/templates','\u25a7','Fill-in templates']]);
+    group('Try it here',[
+      ['#/workbench','▷','Workbench: run code here'],
+      ['#/playground','◌','Playground: try prompts'],
+      ['#/sheets','▦','Sheets: spreadsheets here'],
+      ['#/labs','▧','Interactive tools'],
+      ['#/exercises','✎','Longer exercises'],
+      ['#/processes','⟳','Repeatable work routines']]);
+    group('Build documents',[
+      ['#/templates','▧','Fill-in templates'],
+      ['#/card','▣','Governance doc builder'],
+      ['#/vendor','⌗','Questions to ask vendors'],
+      ['#/map','◆','Where AI systems break']]);
     group('My records',[
-      ['#/notebook','\u270f','My notes'],
-      ['#/analytics','\u25d4','How I am doing over time'],
-      ['#/ledger','\u2206','My predictions vs reality'],
-      ['#/decisions','\u25c8','Decision log'],
-      ['#/failures','\u2717','Failure log'],
-      ['#/evidence','\u25a4','Artifact vault']]);
+      ['#/notebook','✏','My notes'],
+      ['#/analytics','◔','How I am doing over time'],
+      ['#/ledger','∆','My predictions vs reality'],
+      ['#/decisions','◈','Decision log'],
+      ['#/failures','✗','Failure log'],
+      ['#/evidence','▤','Artifact vault']]);
     group('Look things up',[
-      ['#/glossary','\u220e','Glossary of every term'],
-      ['#/appendix','\u2261','Worksheet, question bank, sources']]);
+      ['#/library','▤','The course map: every chapter'],
+      ['#/later','◔','Not yet — what to ignore for now'],
+      ['#/glossary','∎','Glossary of every term'],
+      ['#/appendix','≡','Worksheet, question bank, sources']]);
     group('Settings',[
-      ['#/language','\u0905','Language: English or Hinglish'],
-      ['#/data','\u21c4','My data and backups'],
-      ['#/studio','\u2726','Edit this course',nDraft?'  ('+nDraft+')':'']]);
+      ['#/language','अ','Language: English or Hinglish'],
+      ['#/install','▢','Install on iPad or phone'],
+      ['#/data','⇄','My data and backups'],
+      ['#/studio','✦','Edit this course',nDraft?'  ('+nDraft+')':'']]);
   }
   r.appendChild(more);
 }
 
 function updateProgress(){
   try{renderNextBar();}catch(e){}
-  const m=window.ENG?window.ENG.overall(S):0;
-  const tested=window.ENG?window.SKILLS.filter(s=>window.ENG.skillState(S,s.id).n>0).length:0;
+  const pr=routeProgress();
   const b=$('.brand .bar i'),p=$('.brand .pct');
-  if(b)b.style.width=m+'%';
-  if(p)p.textContent=Math.round(m)+'% mastery · '+tested+'/'+window.SKILLS.length+' skills measured';
+  if(b&&pr)b.style.width=pr.pct+'%';
+  if(p&&pr)p.textContent=progressText(pr);
 }
 
 /* ---------------- install as an app ----------------
@@ -3255,7 +3286,7 @@ const ROUTES={'':()=>V().dashboard(),'library':pageHome,'start':pageStart,
   'decisions':pageDecisionLog,'failures':pageFailureLog,
   'progress':pageProgress,'labs':pageLabs,'data':()=>V().data(),
   'studio':()=>window.STUDIO.studio([])};
-const CRUMB={'':'Home','library':'The course map','start':'Your route','skills':'My progress','analytics':'How I am doing over time',
+const CRUMB={'':'Home','library':'The course map','start':'Your route','skills':'My skills','analytics':'How I am doing over time',
   'exercises':'Longer exercises','processes':'Repeatable work routines','practice':'Practice','skill':'Skill',
   'data':'My data and backups','studio':'Edit this course','install':'Install on iPad or phone',
   'language':'Language','setup':'Connect a model','workbench':'Workbench','playground':'Playground','sheets':'Sheets','appendix':'Worksheet, question bank, sources','project':'Your project',

@@ -10,7 +10,6 @@ Object.assign(window.HING = window.HING || {}, {
   'The course': 'Course',
   'Home': 'Home',
   'Practice': 'Practice',
-  'My progress': 'Meri progress',
   'More': 'Aur',
   'draft': 'draft',
   'drafts': 'drafts',
@@ -19,7 +18,6 @@ Object.assign(window.HING = window.HING || {}, {
   'skills measured': 'skills naape gaye',
   'Search': 'Search',
 
-  'Practise and build': 'Practice aur build',
   'My records': 'Mere records',
   'Look things up': 'Cheezein dhoondhiye',
   'Settings': 'Settings',

@@ -107,7 +107,11 @@ function dashboard(){
      is a reason to close the tab. This comes first instead: one action, one
      time estimate, and a smaller version of it for an evening with nothing
      left in it. */
+  /* what this page is for, in one line (Phase 5.3) */
+  w.appendChild(h('p',{class:'signpost home',text:TR('This is your home. It shows your next step, and one progress bar for the app, the book and the worksheet together.')}));
   w.appendChild(resumePanel(st, eng));
+  /* one progress bar across the app, the book and the worksheet (Phase 5.1) */
+  if(window.PROGRESS_CARD){ const pc=window.PROGRESS_CARD(); if(pc) w.appendChild(pc); }
   /* which route fits you: the starting check and the picker (Phase 3c) */
   if(window.ROUTE_PICKER) w.appendChild(window.ROUTE_PICKER());
   /* everything below the next step: open once there is something measured */
@@ -501,7 +505,7 @@ function practiceMenu(){
 function skills(){
   const st=S(), eng=E();
   const w=h('div',{class:'wrap-wide'});
-  w.appendChild(phead('30 tracked skills','My progress',
+  w.appendChild(phead('30 tracked skills','My skills',
     'Mastery is earned by measured evidence and decays without practice. A skill you have not exercised in six weeks is shown as it stands <em>today</em>, not at its peak.'));
   const legend=h('div',{class:'legend'},LN().map((n,i)=>
     h('span',{class:'lgi'},[h('span',{class:'spark l'+i}),h('span',{text:n})])));

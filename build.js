@@ -148,8 +148,8 @@ function planExtras() {
 const routeJs = '(function(){\nconst START=' + JSON.stringify(ROUTE.START) + ', COUNTS=' + JSON.stringify(ROUTE.COUNTS) + ', WEEKS=' + JSON.stringify(ROUTE.WEEKS) +
   ', MONTHS=' + JSON.stringify(ROUTE.MONTHS) + ', EXP_WEEKS=' + JSON.stringify(ROUTE.EXP_WEEKS) + ', EXP_MONTHS=' + JSON.stringify(ROUTE.EXP_MONTHS) + ', TRACKC_WEEKS=' + JSON.stringify(ROUTE.TRACKC_WEEKS) +
   ';\nconst STEPS=WEEKS.flatMap(w=>w.steps.map(s=>Object.assign({week:w.n},s)));\nconst EXP_STEPS=EXP_WEEKS.flatMap(w=>w.steps.map(s=>Object.assign({week:w.n},s)));\n' +
-  [ROUTE.stepDone, ROUTE.routeOf, ROUTE.nextStep, ROUTE.stepHref, ROUTE.startOf, ROUTE.weekOf, ROUTE.datesOf, ROUTE.todayIST, ROUTE.mondayOf, ROUTE.isFresh].map(f => f.toString()).join('\n') +
-  '\nwindow.ROUTE={START,COUNTS,WEEKS,MONTHS,STEPS,EXP_WEEKS,EXP_MONTHS,EXP_STEPS,TRACKC_WEEKS,stepDone,routeOf,nextStep,stepHref,startOf,weekOf,datesOf,todayIST,mondayOf,isFresh};\n})();';
+  [ROUTE.stepDone, ROUTE.routeOf, ROUTE.nextStep, ROUTE.progressOf, ROUTE.stepHref, ROUTE.startOf, ROUTE.weekOf, ROUTE.datesOf, ROUTE.todayIST, ROUTE.mondayOf, ROUTE.isFresh].map(f => f.toString()).join('\n') +
+  '\nwindow.ROUTE={START,COUNTS,WEEKS,MONTHS,STEPS,EXP_WEEKS,EXP_MONTHS,EXP_STEPS,TRACKC_WEEKS,stepDone,routeOf,nextStep,progressOf,stepHref,startOf,weekOf,datesOf,todayIST,mondayOf,isFresh};\n})();';
 const jsSource = js.map(f => f === 'src/app.js' ? bookJs + '\n' + routeJs + '\n' + read(f) : read(f)).join('\n');
 
 const TITLE = 'AI From Zero';
@@ -353,7 +353,14 @@ out('dist/site/reminder.js', fs.readFileSync(p.join(R, 'src/reminder.js'), 'utf8
 {
   const src = read('src/progress.js');
   if (!src.includes('/*STEP_DONE*/null')) throw new Error('src/progress.js lost its STEP_DONE marker');
-  out('dist/site/progress.js', src.replace('/*STEP_DONE*/null', '(' + ROUTE.stepDone.toString() + ')'));
+  if (!src.includes('/*ROUTE_STEPS*/null') || !src.includes('/*PROGRESS_OF*/null')) throw new Error('src/progress.js lost its ROUTE_STEPS or PROGRESS_OF marker');
+  /* both routes' steps, cut down to what "done" needs, so the book, the plan
+     and the worksheet show the same progress number as the learner home */
+  const slim = list => list.map(s => [s.id, s.kind, s.ch || s.book || '']);
+  const tc = ROUTE.TRACKC_WEEKS.flatMap(w => w.steps);
+  out('dist/site/progress.js', src.replace('/*STEP_DONE*/null', '(' + ROUTE.stepDone.toString() + ')')
+    .replace('/*ROUTE_STEPS*/null', JSON.stringify({ full: slim(ROUTE.STEPS), experienced: slim(ROUTE.EXP_STEPS), trackc: slim(tc) }))
+    .replace('/*PROGRESS_OF*/null', '(' + ROUTE.progressOf.toString() + ')'));
   /* the made-up Indian data the course tests with: never real numbers */
   out('dist/site/data/synthetic-indian-pii.csv', read('src/data/datasets/synthetic-indian-pii.csv'));
 }
