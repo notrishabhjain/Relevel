@@ -42,6 +42,19 @@ const revisit = async page => {
   await page.waitForFunction(() => window.CONTENT && window.STUDIO && document.querySelector('#main'));
   await page.waitForTimeout(300);
 };
+/* The home opens one step at a time; tests of the whole-course view open that view first. */
+const fullHome = async page => {
+  await page.evaluate(() => { window.STORE.S.homeAll = true; window.STORE.flush(); });
+  await revisit(page);
+};
+/* Start the course again, the guarded way: open the panel, skip the backup, type the word. */
+const guardedReset = async page => {
+  await boot(page, '#/data');
+  await page.locator('details#reset > summary').click();
+  await page.check('#reset input.rsnone');
+  await page.fill('#reset input.rsword', 'RESTART');
+  await page.locator('#reset button.rsgo').click();
+};
 const boot = async (page, hash = '') => {
   await page.goto(B + '/app/' + hash);
   await page.waitForFunction(() => window.CONTENT && window.STUDIO && document.querySelector('#main'));
@@ -343,6 +356,7 @@ ok(await n1.page.locator('.needs').count() === 0, 'the ground-floor chapter stan
 console.log('\n— the app makes it hard to quit —');
 const q1 = await newDevice(true, 'quitter');
 await boot(q1.page, '#/');
+await fullHome(q1.page);
 await q1.page.waitForSelector('.resume');
 const fresh = await text(q1.page, '.resume');
 ok(/~\d+ min/.test(fresh), 'the next step is named with a time on it', fresh.slice(0, 90));
@@ -803,12 +817,9 @@ const hadState = await rst.page.evaluate(() =>
   (localStorage.getItem(window.STORE.KEY) || '').includes('must not survive'));
 ok(hadState, 'progress is on the device to begin with');
 
-await rst.page.evaluate(() => { window.confirm = () => true; });
 await boot(rst.page, '#/progress');
-await rst.page.evaluate(() => {
-  const b = [...document.querySelectorAll('button')].find(x => /Reset everything/.test(x.textContent));
-  b.click();
-});
+ok(await rst.page.locator('a[href="#/data#reset"]').count() === 1, 'the progress page points to Start the course again');
+await guardedReset(rst.page);
 await rst.page.waitForTimeout(1200);
 const wiped = await rst.page.evaluate(() => ({
   stored: (localStorage.getItem(window.STORE.KEY) || ''),
@@ -842,11 +853,7 @@ const onServer = await ra.page.evaluate(async () => {
 });
 ok(onServer, 'the note reached the server to begin with');
 
-await ra.page.evaluate(() => { window.confirm = () => true; });
-await boot(ra.page, '#/progress');
-await ra.page.evaluate(() => {
-  [...document.querySelectorAll('button')].find(x => /Reset everything/.test(x.textContent)).click();
-});
+await guardedReset(ra.page);
 await ra.page.waitForTimeout(2000);
 const afterReset = await ra.page.evaluate(async () => {
   const r = await window.REMOTE.pull();
@@ -893,15 +900,25 @@ ok(await rd.page.evaluate(async () => {
      return JSON.stringify(r.data || {}).includes('must not survive');
    }), 'the note reached the server to begin with');
 
-await rd.page.evaluate(() => { window.confirm = () => true; });
+/* Start the course again is guarded (the learner's own ask): folded shut,
+   then a backup (or "I do not need one") and a typed word before it works. */
+await rd.page.evaluate(() => { window.confirm = () => { throw new Error('the guarded reset must not need a dialog'); };
+  localStorage.setItem('aifz-worksheet-v1', JSON.stringify({ topics: { t3: { can: true, note: 'old', u: 1 } }, ticks: {} })); });
 await boot(rd.page, '#/data');
-const foundBtn = await rd.page.evaluate(() => {
-  const b = [...document.querySelectorAll('button')]
-    .find(x => /Erase all progress/i.test(x.textContent));
-  if (!b) return false;
-  b.click(); return true;
-});
-ok(foundBtn, 'the data page still offers a reset button to press');
+ok(await rd.page.locator('details#reset:not([open])').count() === 1, 'the data page offers Start the course again, folded shut');
+await rd.page.locator('details#reset > summary').click();
+const rsOff = async () => rd.page.evaluate(() => document.querySelector('#reset button.rsgo').disabled);
+ok(await rsOff(), 'its red button starts switched off');
+await rd.page.fill('#reset input.rsword', 'RESTART');
+ok(await rsOff(), 'typing the word alone does not switch it on: a backup comes first');
+await rd.page.fill('#reset input.rsword', '');
+await rd.page.check('#reset input.rsnone');
+ok(await rsOff(), 'and saying no backup is needed does not either, without the word');
+await rd.page.fill('#reset input.rsword', 'restar');
+ok(await rsOff(), 'a wrong word keeps it off');
+await rd.page.fill('#reset input.rsword', 'RESTART');
+ok(!(await rsOff()), 'both together switch it on');
+await rd.page.locator('#reset button.rsgo').click();
 await rd.page.waitForTimeout(2000);
 const erased = await rd.page.evaluate(async () => {
   const r = await window.REMOTE.pull();
@@ -911,6 +928,7 @@ const erased = await rd.page.evaluate(async () => {
   };
 });
 ok(!erased.server, 'the server copy is emptied by the data-page reset too');
+ok(await rd.page.evaluate(() => localStorage.getItem('aifz-worksheet-v1') === null), 'and the worksheet notes on this device are gone too');
 ok(erased.notes === 0, 'and the device is empty after the reload',
    'notes=' + erased.notes);
 /* the actual user-visible bug: it all came back on the next load */
@@ -1022,6 +1040,7 @@ ok(!(await mainText(v4.page)).includes('English-only for now'),
 console.log('\n— the course is one path, reachable from the landing page —');
 const navp = await newDevice(false);
 await boot(navp.page);
+await fullHome(navp.page);
 const rows = await navp.page.evaluate(() =>
   [...document.querySelectorAll('.partrows .partrow')].map(a => ({
     label: (a.querySelector('h3') || {}).textContent,
@@ -1037,6 +1056,7 @@ console.log('\n— one route: the playbook, the book and the plan agree —');
 {
   const gs = await newDevice(false);
   await boot(gs.page);
+  await fullHome(gs.page);
   const lead = await gs.page.evaluate(() => {
     const r = document.querySelector('.resumelead');
     return r ? { lbl: r.querySelector('.cplbl').textContent, h: r.querySelector('a.btnlink').getAttribute('href') } : null;
@@ -1312,7 +1332,8 @@ console.log('\n— the worksheet: the whole course by topic, with notes that fol
   ok(w.a1 && !w.a2 && w.t0 === '2/2' && /A1\.5/.test(w.next), 'its ticks come from the shared progress, and it names the next step', JSON.stringify(w));
   ok(w.a1g && w.a4s && w.chpy, 'the short skills chapters sit in the topic that needs them');
   ok(w.project > 0 && w.reading > 0 && w.words > 0 && w.weekLink, 'each topic carries its project step, reading, words and plan weeks', JSON.stringify(w));
-  /* your marks: saved here and to the account */
+  /* your marks: saved here and to the account (the topics are shown on request) */
+  await ws.page.locator('#ws-showall').click();
   const put = ws.page.waitForResponse(r => r.url().endsWith('/api/plan') && r.request().method() === 'PUT');
   await ws.page.evaluate(() => { document.querySelector('#t3 details.tp').open = true; });
   await ws.page.check('[data-can="t3"]');
@@ -1368,9 +1389,11 @@ console.log('\n— figures: every portal draws its diagrams, and they answer to 
   /* every chapter has at least one */
   const placed = await pg.evaluate(() => window.CHAPTERS.filter(c => window.withFigs(c).some(b => b[0] === 'fig')).length);
   ok(placed === N.chapters, `all ${N.chapters} chapters carry a figure`, placed);
-  /* the home page: the 28 weeks as one strip */
+  /* the home page: the 28 weeks as one strip, on the whole-course view (the focused home is one step only) */
   await boot(pg, '#/');
-  ok(await pg.locator('.weekstrip .fx-wk').count() === 28, 'the home page shows the 28 weeks as one strip');
+  ok(await pg.locator('.weekstrip').count() === 0, 'the focused home leaves the strip out');
+  await fullHome(pg);
+  ok(await pg.locator('.weekstrip .fx-wk').count() === 28, 'the whole-course home shows the 28 weeks as one strip');
   await boot(pg, '#/project');
   ok(await pg.locator('.pagevis .fx-jn').count() === 13, 'the project page shows its 13 stages as one path');
   await boot(pg, '#/setup');
@@ -1396,6 +1419,7 @@ console.log('\n— figures: every portal draws its diagrams, and they answer to 
   ok(await pg.locator('details.idea').count() === 28, 'every plan week has a picture of its idea, drawn when opened');
   /* the worksheet */
   await pg.goto(B + '/worksheet/');
+  await pg.locator('#ws-showall').click();
   await pg.waitForSelector('#ws-journey .fx-jn');
   ok(await pg.locator('#ws-journey .fx-jn').count() === 14, 'the worksheet shows its 14 topics as one path');
   await pg.click('#ws-journey [data-t="t5"]');
@@ -1801,6 +1825,7 @@ console.log('\n— Which route fits you: the starting check, switching, and hour
 {
   const d = await newDevice(false);
   await boot(d.page, '#/');
+  await fullHome(d.page);
   const home = await mainText(d.page);
   ok(/Full route: 28 weeks, about \d+(\.5)? hours a week/.test(home) && /Experienced route: 16 weeks, about \d+(\.5)? hours a week/.test(home),
     'the home page shows both routes with their hours a week');
@@ -1923,6 +1948,7 @@ console.log('\n— Phase 5: one home, one progress bar, a signpost on every surf
 {
   const d = await newDevice(false);
   await boot(d.page, '#/');
+  await fullHome(d.page);
   ok(await d.page.locator('p.signpost.home').count() === 1, 'the home says in one line what it is for');
   const total = await d.page.evaluate(() => window.ROUTE.STEPS.length);
   ok(await text(d.page, '.homeprog .hpn') === '0 of ' + total + ' steps done', 'the home has one progress bar, counting the route’s steps', await text(d.page, '.homeprog .hpn'));
@@ -1963,6 +1989,72 @@ console.log('\n— Phase 5: one home, one progress bar, a signpost on every surf
     await boot(d.page, hash);
     ok(new RegExp(head, 'i').test(await mainText(d.page)), 'the old address ' + hash + ' still opens its page');
   }
+  await d.ctx.close();
+}
+
+/* The learner's own ask (Nov 2026): the home and the worksheet, one step at a time. */
+console.log('\n— one step at a time: the home and the worksheet —');
+{
+  const d = await newDevice(false);
+  await boot(d.page, '#/');
+  const first = await d.page.evaluate(() => ({ focus: document.querySelectorAll('#main .focus').length, parts: document.querySelectorAll('#main .partrows').length,
+    lbl: (document.querySelector('.focus .flbl') || {}).textContent, title: (document.querySelector('.focus .ftitle') || {}).textContent,
+    open: (document.querySelector('.focus a.fopen') || {}).getAttribute && document.querySelector('.focus a.fopen').getAttribute('href'),
+    bar: !document.getElementById('nextbar') || document.getElementById('nextbar').hidden }));
+  ok(first.focus === 1 && first.parts === 0, 'the home shows one step and nothing else', JSON.stringify(first));
+  ok(/^Step 1 of \d+ · Week 1$/.test(first.lbl) && /Start here/.test(first.title) && first.open === '#/ch/ch0', 'it is the first step on the route, with one button to open it', JSON.stringify(first));
+  ok(first.bar, 'and the bar at the bottom is not repeated on it');
+  await d.page.locator('.focus button.fdone').click();
+  await d.page.waitForTimeout(300);
+  const after = await d.page.evaluate(() => ({ lbl: document.querySelector('.focus .flbl').textContent, undo: (document.querySelector('.focus .fundo') || {}).textContent || '', done: !!window.STORE.S.done.ch0 }));
+  ok(after.done && /^Step 2 of/.test(after.lbl), 'I’ve done it marks the step done and shows the next', JSON.stringify(after));
+  ok(/Marked as done:.*Start here/.test(after.undo), 'and says what was marked, with an Undo', after.undo);
+  await d.page.locator('.focus button.fundobtn').click();
+  await d.page.waitForTimeout(300);
+  ok(await d.page.evaluate(() => !window.STORE.S.done.ch0 && /^Step 1 of/.test(document.querySelector('.focus .flbl').textContent)), 'Undo puts it back');
+  await d.page.locator('#main button.showall').click();
+  await d.page.waitForTimeout(400);
+  ok(await d.page.evaluate(() => !!document.querySelector('#main .partrows') && !!document.querySelector('#main .routepick') && !document.querySelector('#main .focus')), 'See the whole course opens the full home');
+  await revisit(d.page);
+  ok(await d.page.locator('#main .partrows').count() === 1, 'and the choice is kept');
+  await d.page.locator('#main button.onestep').click();
+  await d.page.waitForTimeout(400);
+  ok(await d.page.locator('#main .focus').count() === 1, 'one click goes back to one step at a time');
+  /* the worksheet: the next step, its own "I've done it", and the topics behind one button */
+  await d.page.goto(B + '/worksheet/');
+  await d.page.waitForFunction(() => document.querySelector('#ov-next .nc-title'));
+  const ws = await d.page.evaluate(() => ({ title: document.querySelector('#ov-next .nc-title').textContent, topics: getComputedStyle(document.getElementById('ws-all')).display }));
+  ok(/Start here/.test(ws.title) && ws.topics === 'none', 'the worksheet opens on the next step, with the topics put away', JSON.stringify(ws));
+  await d.page.locator('#ov-next button.nc-done').click();
+  await d.page.waitForFunction(() => !/Start here/.test(document.querySelector('#ov-next .nc-title').textContent));
+  ok(/Marked as done:/.test(await text(d.page, '#ov-next .nc-undo')), 'its I’ve done it moves on too, with an Undo');
+  ok(await d.page.evaluate(() => JSON.parse(localStorage.getItem('aifz2027')).done.ch0 === true), 'and it is the same tick the app reads');
+  await d.page.locator('#ov-next .nc-undo button').click();
+  await d.page.waitForFunction(() => /Start here/.test(document.querySelector('#ov-next .nc-title').textContent));
+  ok(await d.page.evaluate(() => !(JSON.parse(localStorage.getItem('aifz2027')).done || {}).ch0), 'Undo works there as well');
+  await d.page.locator('#ws-showall').click();
+  ok(await d.page.evaluate(() => getComputedStyle(document.getElementById('ws-all')).display !== 'none'), 'one button shows every topic');
+  await d.page.goto(B + '/worksheet/#t3'); await d.page.reload();
+  await d.page.waitForTimeout(500);
+  ok(await d.page.evaluate(() => getComputedStyle(document.getElementById('ws-all')).display !== 'none'), 'and a link to a topic always shows it');
+  await d.ctx.close();
+}
+
+/* The audit: search skipped the glossary of every term. */
+console.log('\n— search finds the glossary —');
+{
+  const d = await newDevice(false);
+  await boot(d.page, '#/glossary');
+  await d.page.keyboard.press('Control+k');
+  await d.page.evaluate(() => { const i = document.getElementById('palinput'); if (!document.getElementById('pal').classList.contains('open')) document.querySelector('.tbar button[title^="Search"]').click(); });
+  await d.page.fill('#palinput', 'STQC');
+  await d.page.waitForTimeout(200);
+  const hit = await d.page.evaluate(() => [...document.querySelectorAll('#palres a')].map(a => ({ k: a.querySelector('.pk').textContent, h: a.getAttribute('href') })).find(x => x.k === 'glossary'));
+  ok(hit && /^#\/glossary#q=STQC$/.test(hit.h), 'a glossary term turns up in search', JSON.stringify(hit));
+  await d.page.goto(B + '/app/#/glossary#q=STQC'); await d.page.reload();
+  await d.page.waitForFunction(() => window.CONTENT && document.querySelector('#main'));
+  await d.page.waitForTimeout(400);
+  ok(/STQC/.test(await mainText(d.page)) && await d.page.evaluate(() => document.querySelector('#main input').value === 'STQC'), 'and opens the glossary filtered to it');
   await d.ctx.close();
 }
 

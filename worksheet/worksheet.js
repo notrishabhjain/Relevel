@@ -59,12 +59,24 @@
   }
 
   /* the one thing to do now: a big card with a single button, and the same step marked in its topic */
-  var firstPaint = true;
+  var firstPaint = true, undo = null;
+  function doStep(st, on) {
+    var p = st.kind === 'chapter' ? P.markDone(st.ch, on) : st.kind === 'read' ? (on ? P.markRead(st.book) : P.unmarkRead(st.book, st.id)) : P.tick(st.id, on);
+    S = P.load(); paint();
+    if (p && p.then) p.then(function (x) { if (x) S = x; paint(); }, function () { });
+  }
   function nextCard(nx) {
     var box = $('#ov-next'); box.innerHTML = '';
     $$('.it.now').forEach(function (r) { r.classList.toggle('now', false); var ib = $('.ib', r); if (ib) ib.removeAttribute('data-next'); });
     function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
-    if (!nx) { box.appendChild(el('p', 'nc-done', L.allDone)); return; }
+    if (undo) {
+      var u = el('p', 'nc-undo'); u.setAttribute('role', 'status');
+      u.appendChild(document.createTextNode(L.marked + ' ' + undo.title + ' '));
+      var ub = el('button', null, L.undo); ub.type = 'button';
+      ub.addEventListener('click', function () { var was = undo.s; undo = null; doStep(was, false); });
+      u.appendChild(ub); box.appendChild(u);
+    }
+    if (!nx) { box.appendChild(el('p', 'nc-alldone', L.allDone)); return; }
     var kind = nx.kind === 'chapter' ? 'chapter' : nx.kind === 'read' ? 'read' : nx.kind === 'try' ? 'try' : 'look';
     var tp = TOPICS.filter(function (t) { return t[0] === nx.t; })[0];
     box.appendChild(el('span', 'nc-lbl', L.nextLbl));
@@ -78,6 +90,15 @@
     if (job) { var jb = el('span', 'nc-job'); jb.appendChild(el('b', null, L.forJob + ': ')); jb.appendChild(document.createTextNode(job)); box.appendChild(jb); }
     var act = el('div', 'nc-act'), go = el('a', 'nc-go', L['go_' + kind] + ' →');
     go.href = base + nx.href; go.setAttribute('data-title', nx.title); act.appendChild(go);
+    /* I've done it: mark this step in the one shared record, then show the next */
+    if (P) {
+      var dn = el('button', 'nc-done', L.doneNext); dn.type = 'button';
+      dn.addEventListener('click', function () {
+        undo = { s: nx, title: nx.title };
+        doStep(nx, true);
+      });
+      act.appendChild(dn);
+    }
     if (tp) { var more = el('a', 'nc-more', L.seeTopic); more.href = '#' + tp[0]; act.appendChild(more); }
     box.appendChild(act);
     /* mark the same step in its topic */
@@ -226,6 +247,19 @@
     el.classList.add('flash'); setTimeout(function () { el.classList.remove('flash'); }, 1400);
   }
   window.addEventListener('hashchange', openHash);
+  /* one step at a time: the topics are shown only when asked for (kept in this browser),
+     or when a link points into them */
+  var SHOW = 'aifz-ws-showall';
+  function showAll(on, keepIt) {
+    document.body.classList.toggle('ws-showall', !!on);
+    var b = $('#ws-showall'); if (b) { b.setAttribute('aria-expanded', on ? 'true' : 'false'); b.innerHTML = ''; b.textContent = on ? '\u2039 ' + L.showOne : L.showAll + ' \u203a'; }
+    if (keepIt) try { if (on) localStorage.setItem(SHOW, '1'); else localStorage.removeItem(SHOW); } catch (e) { }
+    if (on && typeof paint === 'function') setTimeout(paint, 0);
+  }
+  var wantAll = false; try { wantAll = localStorage.getItem(SHOW) === '1'; } catch (e) { }
+  showAll(wantAll || (location.hash.length > 1 && !!document.getElementById(location.hash.slice(1))), false);
+  if ($('#ws-showall')) $('#ws-showall').addEventListener('click', function () { showAll(!document.body.classList.contains('ws-showall'), true); });
+  window.addEventListener('hashchange', function () { if (location.hash.length > 1 && document.getElementById(location.hash.slice(1))) showAll(true, false); });
   var allOpen = false;
   $('#ws-open').addEventListener('click', function () {
     allOpen = !allOpen;
