@@ -159,6 +159,12 @@ console.log('\n— plan tracker —');
   r = await api('/api/plan-status?id=' + sid);
   ok(r.status === 404, 'turning sharing off kills the old link', r.status);
   cookie = saved;
+  /* Start the course again: reset empties the document instead of merging into it */
+  r = await api('/api/plan', { method: 'PUT', body: { data: {}, reset: true } });
+  ok(r.status === 200 && !Object.keys(r.body.data.topics).length && !Object.keys(r.body.data.weeks).length && !Object.keys(r.body.data.ticks).length,
+     'a reset empties the plan and worksheet notes', r.body.data);
+  r = await api('/api/plan');
+  ok(!JSON.stringify(r.body.data).includes('zq-worksheet-note'), 'and they stay empty');
 }
 
 console.log('\n— the calendar restart reaches the check-in summary —');

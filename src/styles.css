@@ -1536,3 +1536,24 @@ p.identity{margin:.4rem 0 1rem;font-size:.95rem;color:var(--muted)}
 .homeprog .hpart b{font-size:1.05rem}
 .homeprog .hpart span{font-size:.85rem;color:var(--ink-2)}
 .homeprog p{margin:.7rem 0 0}
+/* One step at a time: the home as the step you are on */
+.focus{margin:1rem 0;padding:1.4rem 1.4rem 1.1rem;border:1px solid var(--rule);border-left:4px solid var(--verified);border-radius:var(--r);background:var(--raised)}
+.focus .ftitle{font-family:var(--serif);font-weight:500;font-size:1.7rem;line-height:1.25;margin:.35rem 0 .3rem}
+.focus .fmeta{margin:0 0 .6rem;color:var(--ink-2);font-size:.92rem}
+.focus .fwhat{margin:0 0 1rem;line-height:1.6;max-width:62ch}
+.focus .fact{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
+.focus .fopen{font-size:1rem;padding:.6rem 1.1rem}
+.focus .fdone{padding:.55rem .9rem}
+.focus .fprog{display:flex;flex-direction:column;gap:.35rem;margin-top:1.2rem}
+.focus .fundo{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin:0 0 .8rem;padding:.45rem .7rem;border-radius:var(--r);background:var(--paper);font-size:.9rem}
+.fall{margin:.6rem 0 1rem}
+/* Start the course again: folded shut, two steps before the red button works */
+.resetbox{border:1px solid var(--rule);border-radius:var(--r);background:var(--raised);padding:.2rem .9rem}
+.resetbox>summary{cursor:pointer;padding:.6rem 0;font-weight:600}
+.resetbox .rsbody{padding:.2rem 0 1rem}
+.resetbox .rssteps{margin:.6rem 0 0;padding-left:1.3rem;display:flex;flex-direction:column;gap:.9rem}
+.resetbox .rsrow{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-top:.45rem}
+.resetbox .rsword{max-width:12rem;font-family:var(--mono);letter-spacing:.08em}
+.resetbox button[disabled]{opacity:.45;cursor:not-allowed}
+.resetbox label.rsrow{font:inherit;font-size:.95rem;text-transform:none;letter-spacing:0;color:var(--ink);cursor:pointer;display:flex}
+.resetbox input[type=checkbox]{width:auto;margin:0}

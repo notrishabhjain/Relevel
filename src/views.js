@@ -107,6 +107,16 @@ function dashboard(){
      is a reason to close the tab. This comes first instead: one action, one
      time estimate, and a smaller version of it for an evening with nothing
      left in it. */
+  /* One step at a time: unless the learner asked to see everything, the
+     home is the step they are on, and a way to see the rest. */
+  if(window.FOCUS_CARD && !window.HOME_ALL()){
+    const f=h('div',{class:'wrap'});
+    f.appendChild(h('p',{class:'signpost home',text:TR('This is your home. It shows one step at a time: do it, mark it done, and the next one appears.')}));
+    const fc=window.FOCUS_CARD(); if(fc) f.appendChild(fc);
+    f.appendChild(h('p',{class:'fall'},[h('button',{class:'linkbtn showall',onclick:()=>window.HOME_ALL(true)},TR('See the whole course')+' \u203a')]));
+    return f;
+  }
+  if(window.HOME_ALL) w.appendChild(h('p',{class:'fall'},[h('button',{class:'linkbtn onestep',onclick:()=>window.HOME_ALL(false)},'\u2039 '+TR('Back to one step at a time'))]));
   /* what this page is for, in one line (Phase 5.3) */
   w.appendChild(h('p',{class:'signpost home',text:TR('This is your home. It shows your next step, and one progress bar for the app, the book and the worksheet together.')}));
   w.appendChild(resumePanel(st, eng));
@@ -576,7 +586,8 @@ function skillPage(id){
     h('h3',{text:'Exercise: '+e.t}),h('p',{text:e.brief.slice(0,130)+'…'}),
     h('span',{class:'go',text:'~'+e.mins+' min →'})])));
   s.ch.forEach(c=>{
-    const ch=(window.PART1.concat(window.PART2,window.PART3)).find(x=>x.num===c);
+    /* any chapter, by its number: 15, 'B2' or a Track C 'C5' */
+    const ch=(window.CHAPTERS||window.PART1.concat(window.PART2,window.PART3)).find(x=>String(x.num)===String(c));
     if(ch)res.appendChild(h('a',{class:'card act',href:'#/ch/'+ch.id},[
       h('h3',{text:'Read: Chapter '+c+' — '+TR(ch.title)}),h('p',{text:TR(ch.concept)}),
       h('span',{class:'go',text:'~'+ch.minutes+' min →'})]));
@@ -1012,13 +1023,10 @@ function data(){
 
   /* --- danger --- */
   const sec4=h('section',{class:'part'});
-  sec4.appendChild(sectionHead2('05','Reset',''));
-  sec4.appendChild(h('div',{style:'display:flex;gap:.5rem;flex-wrap:wrap'},[
-    /* Calls the shared reset rather than clearing localStorage here. Clearing
-       only the device looks like it worked and then the account restores the
-       lot on the next load, which is exactly the bug this button had. */
-    h('button',{class:'red',onclick:()=>window.RESET_EVERYTHING()},
-      'Erase all progress')]));
+  sec4.appendChild(sectionHead2('05',TR('Start the course again'),''));
+  /* The guarded panel (window.RESET_PANEL) calls the shared reset, which also
+     clears the account; clearing only the device is the bug this once had. */
+  if(window.RESET_PANEL) sec4.appendChild(window.RESET_PANEL());
   w.appendChild(sec4);
   return w;
 }

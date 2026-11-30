@@ -223,7 +223,7 @@ function newAnswerKey(){
    Hinglish. All numbers and names are invented: replace them with yours. */
 const L=s=>T(s);
 const STARTERS=[
-  {id:'cost-model', title:'Cost model', what:'What one answer costs, and a month of them. Change the retry rate or the cache hit rate and watch the cost per successful answer move.',
+  {id:'cost-model', title:'Cost model', what:'What one answer costs, and a month of them. Change the retry rate, the cache hit rate, the share sent to a small model or the calls per task, and watch the cost per successful answer move.',
    rows:()=>[
     [L('Input'),L('Value'),L('Note')],
     [L('Input tokens per call'),'1200',L('the note you send, in tokens (Lego bricks of text)')],
@@ -235,15 +235,25 @@ const STARTERS=[
     [L('Retry / failure rate (%)'),'10%',L('share of calls that fail and must be sent again')],
     [L('Successful answers needed per month'),'30000',''],
     [L('Rupees per dollar'),'88',L('check today’s rate')],
+    [L('Share of calls sent to the small model (%)'),'70%',L('test the small model on the answer key first')],
+    [L('Small model: price per 1M input tokens ($)'),'0.25',L('made-up price')],
+    [L('Small model: price per 1M output tokens ($)'),'1.25',L('made-up price')],
+    [L('Model calls per task'),'1',L('1 for a single answer; an agent that loops may call the model many times')],
+    [L('Monthly budget cap (₹)'),'20000',L('the AI gateway stops calls past this')],
     ['','',''],
     [L('Result'),L('Value'),L('How it is worked out')],
-    [L('Input cost per call ($)'),'=(B2*(1-B7)*B4+B2*B7*B6)/1000000',L('cached and uncached input, priced apart')],
-    [L('Output cost per call ($)'),'=B3*B5/1000000',''],
-    [L('Cost per call ($)'),'=B13+B14',''],
-    [L('Calls per successful answer'),'=1/(1-B8)',L('retries mean more than one call per answer')],
-    [L('Cost per successful answer ($)'),'=B15*B16',L('the number to watch')],
-    [L('Cost per month ($)'),'=B17*B9',''],
-    [L('Cost per month (₹)'),'=ROUND(B18*B10,0)','']]},
+    [L('Big model: input cost per call ($)'),'=(B2*(1-B7)*B4+B2*B7*B6)/1000000',L('cached and uncached input, priced apart')],
+    [L('Big model: output cost per call ($)'),'=B3*B5/1000000',''],
+    [L('Big model: cost per call ($)'),'=B18+B19',''],
+    [L('Small model: cost per call ($)'),'=(B2*B12+B3*B13)/1000000',''],
+    [L('Cost per call after routing ($)'),'=(1-B11)*B20+B11*B21',''],
+    [L('Model calls per successful answer'),'=B14/(1-B8)',L('retries and agent loops both add calls')],
+    [L('Cost per successful answer ($)'),'=B22*B23',L('the number to watch')],
+    [L('Cost per month ($)'),'=B24*B9',''],
+    [L('Cost per month (₹)'),'=ROUND(B25*B10,0)',''],
+    [L('Budget left this month (₹)'),'=B15-B26',L('below zero means over the cap')],
+    [L('Cost per successful answer, big model only ($)'),'=B20*B23',''],
+    [L('Saving from routing (%)'),'=ROUND((1-B24/B28)*100,0)','']]},
   {id:'eval-scoreboard', title:'25-case eval scoreboard', what:'Twenty-five test messages with the right answer written first, like a teacher’s answer key. Mark each 1 (pass) or 0 (fail) and read the pass rate.',
    rows:()=>{
     const cases=[

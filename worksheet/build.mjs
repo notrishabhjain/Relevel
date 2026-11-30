@@ -302,17 +302,20 @@ function render(M, lang) {
 <main>
 <h1>${esc(L.title)}</h1>
 <p class="signpost" data-signpost data-noprog data-lang="${lang}" data-home="${base}app/#/"><span class="sp-what">${esc(L.signpost)}</span></p>
-<p class="lead">${esc(L.lead)}</p>
-<p class="lead hours">${esc(hoursLine(L))}</p>
 <section id="overview" class="panel" aria-live="polite">
   <div id="ov-next" class="nextcard">${esc(L.loading)}</div>
   <div class="ov"><span class="pbar big"><i></i></span><span id="ov-steps"></span><span id="ov-can"></span></div>
   <details class="how"><summary>${esc(L.howTitle)}</summary><ol>${L.how.map(x => `<li>${esc(x)}</li>`).join('')}</ol></details>
 </section>
+<p class="lead">${esc(L.lead)}</p>
+<p class="lead hours">${esc(hoursLine(L))}</p>
+<p class="ws-toggle"><button type="button" class="linkish" id="ws-showall" aria-expanded="false" aria-controls="ws-all">${esc(L.showAll)} &rsaquo;</button></p>
+<div class="ws-all" id="ws-all">
 <h2 class="pathh">${esc(L.yourPath)}</h2>
 <div id="ws-journey" aria-label="${esc(L.journey)}"></div>
 ${M.topics.map(topic).join('\n')}
 ${trackCSection(M, L, hi, base)}
+</div>
 <details class="tools"><summary>${esc(L.toolsTitle)}</summary>
   <div class="actions"><button type="button" id="ws-print">${L.print}</button><button type="button" id="ws-csv">${L.csv}</button><button type="button" class="quiet" id="ws-open">${L.expand}</button></div>
   <p id="ws-saved" class="small"></p>
@@ -410,8 +413,15 @@ ol.items,ul.ticks,.builds ul,ul.rd{list-style:none;margin:0;padding:0}
 .nc-act{display:flex;flex-wrap:wrap;gap:.6rem 1rem;align-items:center;margin-top:.4rem}
 a.nc-go{display:inline-block;background:var(--accent);color:var(--raised);text-decoration:none;font:600 1.05rem var(--sans);padding:.75rem 1.5rem;border-radius:6px}
 a.nc-go:hover{filter:brightness(1.1)}
+button.nc-done{font:600 .95rem var(--sans);padding:.65rem 1.1rem;border-radius:6px;border:1px solid var(--accent);background:var(--raised);color:var(--accent);cursor:pointer}
+.nc-undo{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:0 0 .7rem;padding:.4rem .7rem;border-radius:6px;background:var(--sunk);font-size:.9rem}
+.nc-undo button{font:inherit;border:1px solid var(--rule);background:var(--raised);border-radius:5px;padding:.15rem .6rem;cursor:pointer}
+/* one step at a time: the topics wait behind one button until asked for */
+.ws-toggle{margin:.4rem 0 1.4rem}
+button.linkish{background:none;border:0;padding:0;font:inherit;color:var(--accent);text-decoration:underline;cursor:pointer}
+html.js body:not(.ws-showall) .ws-all{display:none}
 a.nc-go:focus-visible{outline:3px solid var(--accent-wash);outline-offset:2px}
-.nc-done{font:600 1.2rem var(--serif)}
+.nc-alldone{font:600 1.2rem var(--serif)}
 details.how,details.tools{margin:.8rem 0 0;border-top:1px solid var(--rule-soft);padding-top:.6rem}
 details.how>summary,details.tools>summary{cursor:pointer;font-size:.88rem;color:var(--ink-2)}
 details.how ol{margin:.5rem 0 0;padding-left:1.3rem;color:var(--ink-2)}
@@ -462,7 +472,7 @@ body.reading{padding-right:min(62vw,1100px)}
 body.reading header.bar{position:sticky}
 .it.reading{background:var(--accent-wash);border-radius:6px}
 @media (max-width:900px){.reader{width:100vw;border-left:0}body.reading{padding-right:0;overflow:hidden}.rd-close span{display:none}}
-@media print{.reader{display:none!important}body.reading{padding-right:0}}
+@media print{.reader{display:none!important}body.reading{padding-right:0}html.js body .ws-all{display:block!important}.ws-toggle{display:none}}
 @media print{
   :root{--paper:#fff;--raised:#fff;--sunk:#f3f4f1;--ink:#000;--ink-2:#222;--muted:#555;--rule:#bbb;--rule-soft:#ddd;--accent:#1F6F5C;--good:#2c7a4b}
   body{font-size:11pt;background:#fff}

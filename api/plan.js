@@ -6,6 +6,7 @@ import { clean, merge } from './_lib/plan.js';
 /* Tracker for the 28-week plan, one document per signed-in person.
    GET  -> { data, updatedAt, shareId }
    PUT  { data }           merges the device's copy into the stored one, returns the result
+   PUT  { data, reset: true } empties it instead (starting the course again)
    POST { share: true }    creates an unguessable id for the read-only status link
    POST { share: false }   removes it (the old link stops working) */
 export default guard(async (req, res, user) => {
@@ -20,7 +21,8 @@ export default guard(async (req, res, user) => {
 
   if (req.method === 'PUT') {
     if (!body || typeof body.data !== 'object') return send(res, 400, { error: 'bad_request' });
-    const next = merge(cur, body.data), t = Date.now();
+    /* reset: true empties the document (starting the course again); otherwise merge */
+    const next = body.reset === true ? clean({}) : merge(cur, body.data), t = Date.now();
     await query(
       `INSERT INTO plan_progress (user_id, updated_at, data) VALUES ($1,$2,$3)
        ON CONFLICT (user_id) DO UPDATE SET updated_at=$2, data=$3`, [user.id, t, JSON.stringify(next)]);

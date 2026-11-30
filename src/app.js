@@ -888,7 +888,7 @@ function routeLine(name){
     .replace('{n}',x.weeks).replace('{avg}',x.avg).replace('{max}',x.max);
 }
 function routePicker(){
-  const box=h('section',{class:'routepick'});
+  const box=h('section',{class:'routepick',id:'routepick'});
   const key='start-check';
   let openCheck=false;
   function setRoute(name){
@@ -979,6 +979,59 @@ function progressCard(){
   return box;
 }
 window.PROGRESS_CARD=progressCard;
+
+/* One step at a time (the learner's own request, Nov 2026): the home opens on
+   the step you are on and nothing else. One button opens it; another marks it
+   done and shows the next, with an Undo in case it was pressed by mistake.
+   The rest of the home (progress, route picker, skill tracker, the parts) is
+   one click away under "See the whole course", and that choice is kept. */
+let focusUndo=null;
+function stepKey(x){ return x.kind==='chapter'?['done',x.ch]:x.kind==='read'?['read',x.book]:['steps',x.id]; }
+function stepTitle(x){ const hi=S.lang==='hi'; return x.kind==='chapter'?x.num+'. '+T(x.title):(hi&&x.titleHi?x.titleHi:T(x.title)); }
+function focusCard(){
+  const R=window.ROUTE; if(!R||!R.nextStep) return null;
+  S.steps=S.steps||{}; S.read=S.read||{};
+  const hi=S.lang==='hi', box=h('section',{class:'focus','aria-label':T('Your next step')});
+  const draw=()=>{
+    box.innerHTML='';
+    const nx=R.nextStep(S), all=R.STEPS, pr=R.progressOf(S,all);
+    if(focusUndo) box.appendChild(h('p',{class:'fundo',role:'status'},[
+      T('Marked as done:')+' '+focusUndo.title+' ',
+      h('button',{class:'sm fundobtn',onclick:()=>{
+        const [k,id]=focusUndo.key; S[k]=S[k]||{};
+        if(focusUndo.prev===undefined) delete S[k][id]; else S[k][id]=focusUndo.prev;
+        focusUndo=null; save(); updateProgress(); draw(); }},T('Undo'))]));
+    if(!nx){
+      box.appendChild(h('h2',{class:'ftitle',text:T('You have finished every step on your route.')}));
+    } else {
+      const at=all.findIndex(x=>x.id===nx.id)+1;
+      const kind={chapter:T('Chapter'),read:T('Book'),try:T('Try'),look:T('Look back')}[nx.kind]||'';
+      box.appendChild(h('span',{class:'cplbl flbl',text:T('Step {i} of {n}').replace('{i}',at).replace('{n}',all.length)+' · '+T('Week')+' '+nx.week}));
+      box.appendChild(h('h2',{class:'ftitle',text:stepTitle(nx)}));
+      box.appendChild(h('p',{class:'fmeta',text:kind+(nx.mins?' · '+T('about')+' '+fmtMins(nx.mins):'')}));
+      if(nx.what) box.appendChild(h('p',{class:'fwhat',text:T(nx.what)}));
+      box.appendChild(h('div',{class:'fact'},[
+        h('a',{class:'btnlink fopen',href:R.stepHref(nx,hi).replace(/^\/app\/(#\/)/,'$1'),
+          text:T(nx.kind==='read'?'Read it':nx.kind==='chapter'?'Do it':'Open it')+' →'}),
+        h('button',{class:'sm fdone',onclick:()=>{
+          const key=stepKey(nx); S[key[0]]=S[key[0]]||{};
+          focusUndo={key,prev:S[key[0]][key[1]],title:stepTitle(nx)};
+          S[key[0]][key[1]]=key[0]==='done'?true:Date.now();
+          if(key[0]==='done') S.sittings.push({ch:nx.ch,at:Date.now()});
+          save(); updateProgress(); draw(); }},T('I’ve done it, show me the next'))]));
+    }
+    /* which route this is, and the way to change it (the picker is on the whole-course view) */
+    box.appendChild(h('p',{class:'dim small froute'},[routeLine(S.route==='experienced'?'experienced':'full')+' ',
+      h('a',{href:'#/#routepick',onclick:()=>{S.homeAll=true;save();}},T('Change route')+' \u2192')]));
+    box.appendChild(h('div',{class:'fprog'},[
+      h('span',{class:'cpbar big'},h('i',{style:'width:'+pr.pct+'%'})),
+      h('span',{class:'dim',text:T('{n} of {of} steps done').replace('{n}',pr.done).replace('{of}',pr.total)})]));
+  };
+  draw();
+  return box;
+}
+window.FOCUS_CARD=focusCard;
+window.HOME_ALL=v=>{ if(v===undefined) return !!S.homeAll; if(v) S.homeAll=true; else delete S.homeAll; save(); route(); };
 
 function renderChapter(c){
   const w=h('div',{class:'wrap'});
@@ -2350,6 +2403,9 @@ function pageGlossary(){
     }
   }
   q.addEventListener('input',render);
+  /* a search result for a glossary term opens the glossary filtered to it (#/glossary#q=term) */
+  const pre=(location.hash.split('#')[2]||'').match(/^q=(.*)$/);
+  if(pre){ try{ q.value=decodeURIComponent(pre[1]); }catch(e){ q.value=pre[1]; } }
   w.append(h('div',{class:'ctl'},[ctlL('filter',q),h('div',{style:'flex:0'},[h('label',{text:' '}),drill]),
     h('div',{style:'flex:0'},[h('label',{text:' '}),dg])]),body);
   render();
@@ -2490,7 +2546,7 @@ function pageProgress(){
   }
   w.appendChild(h('div',{style:'display:flex;gap:.5rem;margin-top:2rem;flex-wrap:wrap'},[
     h('button',{class:'primary',onclick:exportNotebook},'Export findings + notebook'),
-    h('button',{onclick:()=>resetEverything()},'Reset everything')]));
+    h('a',{class:'chip',href:'#/data#reset',text:T('Start the course again')+' \u2192'})]));
   return w;
 }
 /* Reset used to clear localStorage and reload, and it did not work — twice
@@ -2504,10 +2560,13 @@ function pageProgress(){
    autoSync sees an empty local against a full remote, treats that as a device
    with nothing on it, and pulls the whole lot back down. Wiping the synced
    copy is therefore part of resetting, not an extra. */
-async function resetEverything(){
+async function resetEverything(opts){
   /* Progress lives in three places and a reset that misses any one of them is
      undone on the next load — which is what happened twice. localStorage, the
-     signed-in account on the server, and the optional GitHub gist. */
+     signed-in account on the server, and the optional GitHub gist. The
+     worksheet's and the plan's own notes are cleared too, so "start again"
+     really is the very beginning. Called with {confirmed:true} only by the
+     guarded panel below, which has already asked twice. */
   const onAccount = !!(window.ACCOUNT && window.ACCOUNT.user);
   const onGist = !!(window.SYNC && window.SYNC.gh && window.SYNC.gh.config().gistId);
   const where = [onAccount && 'your account', onGist && 'your GitHub backup']
@@ -2517,9 +2576,10 @@ async function resetEverything(){
       + where + '?\n\nClearing ' + where + ' is what stops it coming back on the '
       + 'next load. This cannot be undone.'
     : 'Reset ALL progress, notes, marks and predictions? This cannot be undone.';
-  if(!confirm(msg)) return;
+  if(!(opts&&opts.confirmed) && !confirm(msg)) return;
 
   try{ if(window.SYNC && window.SYNC.takeSessionBackup) window.SYNC.takeSessionBackup(); }catch(e){}
+  ['aifz-worksheet-v1','aipm-plan-v1','aifz-ws-showall'].forEach(k=>{ try{ localStorage.removeItem(k); }catch(e){} });
   /* replace() swaps the contents of the live state object, so the engine and
      views keep working against the same reference, and writes the blank
      through — which is what the reload will then read. */
@@ -2529,6 +2589,11 @@ async function resetEverything(){
   if(onAccount){
     try{ await window.ACCOUNT.wipeServer(); }
     catch(e){ failed.push('your account (' + e.message + ')'); }
+  }
+  if(onAccount){
+    try{ const r=await fetch('/api/plan',{method:'PUT',credentials:'same-origin',headers:{'content-type':'application/json','x-aifz':'1'},
+      body:JSON.stringify({data:{},reset:true})}); if(!r.ok) throw new Error('status '+r.status); }
+    catch(e){ failed.push('your worksheet and plan notes (' + e.message + ')'); }
   }
   if(onGist){
     try{ await window.SYNC.gh.push(); }
@@ -2546,6 +2611,40 @@ async function resetEverything(){
    function fixed the button nobody presses while the one under the heading
    "Reset" stayed broken. Anything offering to reset calls this. */
 window.RESET_EVERYTHING = resetEverything;
+
+/* Start the course again, with restraints (the learner's own ask, Nov 2026):
+   it cannot happen by one stray click. The panel is folded shut; inside it
+   you first save a backup (or tick that you do not want one), then type a
+   word, and only then does the red button switch on. */
+const RESET_WORD='RESTART';
+function resetPanel(){
+  const SY=window.SYNC;
+  const det=h('details',{class:'resetbox',id:'reset'});
+  det.appendChild(h('summary',{text:T('Start the course again from the very beginning')}));
+  const body=h('div',{class:'rsbody'});
+  det.appendChild(body);
+  body.appendChild(h('p',{text:T('This erases everything you have done: ticks, chapters marked complete, quiz and question answers, notes, filled templates, sheets, and the worksheet and plan notes. It erases them on this device and in your account. Your language and colour settings stay.')}));
+  let saved=false;
+  const btn=h('button',{class:'red rsgo',disabled:'disabled',onclick:()=>{ if(ok()) window.RESET_EVERYTHING({confirmed:true}); }},T('Erase everything and start again'));
+  const word=h('input',{type:'text',class:'rsword',autocomplete:'off',spellcheck:'false','aria-label':T('Type the word to confirm')});
+  const none=h('input',{type:'checkbox',class:'rsnone',id:'rsnone'});
+  const msg=h('span',{class:'dim rsmsg'});
+  const ok=()=> (saved||none.checked) && word.value.trim().toUpperCase()===RESET_WORD;
+  const upd=()=>{ if(ok()) btn.removeAttribute('disabled'); else btn.setAttribute('disabled','disabled'); };
+  word.addEventListener('input',upd); none.addEventListener('change',upd);
+  body.appendChild(h('ol',{class:'rssteps'},[
+    h('li',{},[h('b',{text:T('Save a backup first.')}),' ',T('If you change your mind, you can bring everything back with “Import a backup file” above.'),
+      h('div',{class:'rsrow'},[
+        h('button',{class:'rsbackup',onclick:async()=>{
+          if(SY.canDownload()) SY.exportFile(); else await SY.copyText(SY.exportText());
+          saved=true; msg.textContent=T('Backup saved.'); upd(); }},T('Save a backup')),
+        msg]),
+      h('label',{class:'rsrow',for:'rsnone'},[none,' '+T('I do not need a backup')])]),
+    h('li',{},[h('b',{text:T('Type RESTART to confirm.')}),h('div',{class:'rsrow'},[word])]),
+    h('li',{},[btn])]));
+  return det;
+}
+window.RESET_PANEL=resetPanel;
 
 function tile(l,v,cls,s){return h('div',{class:'stat'},[h('span',{class:'l',text:l}),
   h('span',{class:'v '+(cls||''),text:v}),s?h('span',{class:'s',text:s}):h('span')]);}
@@ -3404,7 +3503,8 @@ function pageVisual(key,sub,node){
   if(!window.FIGS||!node||!node.querySelector) return;
   const head=node.querySelector('.phead');
   const put=el=>{ if(!el) return; if(head&&head.parentNode) head.parentNode.insertBefore(el,head.nextSibling); else node.insertBefore(el,node.firstChild); if(el._draw) el._draw(); };
-  if(key===''||key==='start') put(weekStrip());
+  /* the focused home is one step and nothing else; the strip is on the whole-course view */
+  if((key===''&&S.homeAll)||key==='start') put(weekStrip());
   else if(key==='library') put(partPath());
   else if(key==='project') put(stagePath());
   else if(PAGE_FIG[key]&&!sub) put(h('div',{class:'pagevis','data-fig':PAGE_FIG[key]}));
@@ -3450,6 +3550,8 @@ function buildIndex(){
   window.VENDOR.forEach(v=>idx.push({k:'claim',t:v.claim,d:'Ch '+v.ch,h:'#/vendor'}));
   window.REDMARKS.forEach(r=>idx.push({k:'failure',t:r.t,d:'Ch '+r.ch,h:'#/map'}));
   window.SKILLS.forEach(s=>idx.push({k:'skill',t:s.n,d:s.core,h:'#/skill/'+s.id}));
+  /* the glossary of every term, by name and by what it means (the audit found search skipped it) */
+  (window.GLOSSARY||[]).forEach(g=>idx.push({k:'glossary',t:T(g[0]),d:String(T(g[1])||'').replace(/<[^>]+>/g,''),h:'#/glossary#q='+encodeURIComponent(g[0])}));
   window.EXERCISES.forEach(e=>idx.push({k:'exercise',t:e.t,d:'~'+e.mins+' min',h:'#/exercises#'+e.id}));
   window.PROCESSES.forEach(p=>idx.push({k:'process',t:p.n,d:p.cad,h:'#/processes#'+p.id}));
   return idx;
@@ -3590,7 +3692,9 @@ function renderNextBar(){
   }
   bar.innerHTML='';
   document.body.classList.toggle('hasnext',!!nx);
-  if(!nx){ bar.hidden=true; return; }
+  /* the focused home already shows this step as its whole page */
+  const homeNow=(location.hash.replace(/^#\/?/,'').split('#')[0]==='')&&!S.homeAll;
+  if(!nx||homeNow){ bar.hidden=true; document.body.classList.toggle('hasnext',false); return; }
   bar.hidden=false;
   const title=nx.kind==='chapter'?nx.num+'. '+T(nx.title):(hi&&nx.titleHi?nx.titleHi:T(nx.title));
   const kind={chapter:T('Chapter'),read:T('Book'),try:T('Try'),look:T('Look back')}[nx.kind]||'';
