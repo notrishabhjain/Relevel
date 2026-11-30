@@ -5,6 +5,7 @@ course: c7 c8
 goals:
   - name the gates an AI service passes before going live in government, and who owns each
   - book the long-lead gates early, and keep an audit trail an auditor can follow
+  - split the work with a system integrator so a fault can be traced, not argued about
   - join the Track C work into one delivery plan, and defend its weakest point
 terms:
   - GIGW | the building code for government websites. The Guidelines for Indian Government Websites set rules for quality, accessibility and security, including an audit before hosting | GIGW 3.0
@@ -43,6 +44,16 @@ Nobody on the team had thought of how a masked number sounds. Anaya had only eve
 Imran had assumed everything ran in India. Rhea asked him to prove it, part by part. The portal did. The guard did. The model ran on a cloud the department already used, empanelled by MeitY after an STQC audit.
 
 Then he checked the small things. A logging service sent error reports to a server abroad, and an error report could hold a complaint. He switched it to a service inside the empanelled cloud. It took an afternoon. Finding it in an audit would have taken a month.
+
+## Whose fault it is
+
+The portal itself was run by a system integrator, an outside firm the department had hired years before. In the second week of testing, the guard missed a phone number on one form. The firm said the department's old data was dirty. The department said the model had drifted.
+
+Imran opened the traces. They were written in a common format that both sides could read. The form had a new field, added by the firm the week before, and the guard had never seen it. Nobody had used the data contract.
+
+Rhea called both sides into one room and added three rows to the RACI. The firm owned the pipeline, the speed, the uptime and the traces. The department owned the golden dataset, the sign-off on the evaluation and the source data. Both signed the line about the switch at two in the morning, and about how a wrong answer would be traced to the data or to the model.
+
+"Write it now," she said, "while nobody is angry."
 
 ## One plan
 

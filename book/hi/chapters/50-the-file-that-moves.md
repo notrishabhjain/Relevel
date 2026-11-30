@@ -5,6 +5,7 @@ course: c7 c8
 goals:
   - woh gates bataiye jo AI seva sarkar mein live hone se pehle paar karti hai, aur har ek ka maalik
   - lambe samay wale gates jaldi book kijiye, aur aisa audit trail rakhiye jise auditor samajh sake
+  - system integrator ke saath kaam aise baantiye ki galti trace ho sake, us par behas na ho
   - Track C ke kaam ko ek delivery plan mein jodiye, aur uske sabse kamzor hisse ka bachaav kijiye
 terms:
   - GIGW | sarkari websites ka building code. Guidelines for Indian Government Websites quality, accessibility aur security ke niyam rakhti hain, hosting se pehle audit samet | GIGW 3.0
@@ -43,6 +44,16 @@ Team mein kisi ne nahi socha tha ki chhupaya hua number sunne mein kaisa lagta h
 Imran ne maan liya tha ki sab kuch India mein chalta hai. Rhea ne unse hissa dar hissa saabit karne ko kaha. Portal India mein tha. Guard bhi. Model ek aise cloud par chalta tha jise vibhaag pehle se use karta tha, STQC audit ke baad MeitY dwara empanelled.
 
 Phir unhone chhoti cheezein jaanchin. Ek logging seva error reports videsh ke ek server ko bhejti thi, aur ek error report mein shikayat ho sakti thi. Unhone use empanelled cloud ke andar ki seva par badal diya. Ismein ek dopahar laga. Audit mein ise pakde jaane mein ek mahina lagta.
+
+## Galti kiski hai
+
+Portal khud ek system integrator chalaata tha, ek bahari firm jise vibhaag ne saalon pehle rakha tha. Testing ke doosre hafte mein guard ek form par ek phone number chook gaya. Firm ne kaha ki vibhaag ka purana data ganda tha. Vibhaag ne kaha ki model badal gaya hai.
+
+Imran ne traces khole. Woh ek saajhe format mein likhe the jise dono paksh padh sakte the. Form mein ek naya field tha, jo firm ne pichhle hafte joda tha, aur guard ne use kabhi dekha hi nahi tha. Kisi ne data contract use nahi kiya tha.
+
+Rhea ne dono pakshon ko ek kamre mein bulaaya aur RACI mein teen rows jodi. Firm ki zimmedaari thi pipeline, speed, uptime aur traces. Vibhaag ki zimmedaari thi golden dataset, evaluation par sign-off aur source data. Dono ne raat do baje ke switch wali line par sign kiya, aur us line par bhi ki galat jawaab ko data ya model tak kaise trace kiya jaayega.
+
+"Abhi likhiye," unhone kaha, "jab koi naaraz nahi hai."
 
 ## Ek plan
 
