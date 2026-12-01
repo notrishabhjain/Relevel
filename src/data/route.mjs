@@ -1086,7 +1086,7 @@ export const WEEKS = [
   "light": false,
   "why": "You can now measure quality at scale. This week you put a price on it. You handle paper and photos. And you decide which data may leave your hands at all.",
   "job": "A consulting firm or a public body is asked for cost estimates. This week’s cost model is how you would make one.",
-  "mins": 193,
+  "mins": 198,
   "steps": [
    {
     "id": "b:26-what-it-really-costs.html",
@@ -1104,7 +1104,7 @@ export const WEEKS = [
     "ch": "ch15",
     "num": "15",
     "title": "Cost modelling: what an AI feature really costs",
-    "mins": 45,
+    "mins": 50,
     "what": "Read the chapter and answer the boxes. Run its hands-on steps. Then do the short version of its project task: a few lines, not the whole build. At the end, press “Mark chapter complete”."
    },
    {
@@ -1174,7 +1174,7 @@ export const WEEKS = [
   "light": false,
   "why": "You now have quality, cost and data rules in hand. So you can write down what the system must do. You also write who is responsible when it is wrong. The spec in A7 gets its AI version.",
   "job": "Governance is on every consulting posting. The system card is what you would hand a ministry’s review committee.",
-  "mins": 131,
+  "mins": 136,
   "steps": [
    {
     "id": "b:29-rules-risk-and-responsibility.html",
@@ -1192,7 +1192,7 @@ export const WEEKS = [
     "ch": "ch17",
     "num": "17",
     "title": "AI governance: risk tiers, system cards and oversight",
-    "mins": 45,
+    "mins": 50,
     "what": "Read the chapter and answer the boxes. Run its hands-on steps. Then do the short version of its project task: a few lines, not the whole build. At the end, press “Mark chapter complete”."
    },
    {
@@ -1235,7 +1235,7 @@ export const WEEKS = [
   "light": false,
   "why": "The spec raises two decisions that stay yours. Do you build, buy or train? And what does the product do when the model is wrong? Then you plan how to prove it helps. That closes Parts I to IV.",
   "job": "Build or buy is the first question a ministry or a client asks. You make the call and defend it.",
-  "mins": 225,
+  "mins": 230,
   "steps": [
    {
     "id": "b:31-build-buy-or-teach-it.html",
@@ -1253,7 +1253,7 @@ export const WEEKS = [
     "ch": "ch185",
     "num": "18.5",
     "title": "Build or buy: comparing a vendor with your own build",
-    "mins": 40,
+    "mins": 45,
     "what": "Read the chapter and answer the boxes. Run its hands-on steps. Then do the short version of its project task: a few lines, not the whole build. At the end, press “Mark chapter complete”."
    },
    {
@@ -1435,7 +1435,7 @@ export const WEEKS = [
   "light": false,
   "why": "In Week 13 a model called one tool. This week you chain tools into workflows and agents. An agent is a helper with a list of errands and a step limit. You set limits on what they may do alone.",
   "job": "Built agents are the proof that the hardest door asks for. You build a workflow and an agent, and you publish the numbers.",
-  "mins": 182,
+  "mins": 187,
   "steps": [
    {
     "id": "b:36-workflows-agents-and-the-standard-plug.html",
@@ -1462,7 +1462,7 @@ export const WEEKS = [
     "ch": "ch13a",
     "num": "26",
     "title": "Agents: loops, stopping conditions and control",
-    "mins": 75,
+    "mins": 80,
     "what": "Read the chapter and answer the boxes. Run its hands-on steps. Then do the short version of its project task: a few lines, not the whole build. At the end, press “Mark chapter complete”."
    },
    {
@@ -1493,7 +1493,7 @@ export const WEEKS = [
   "light": false,
   "why": "Last week’s agents need a standard way to reach tools. So this week starts with that plug. More kinds of input mean more ways to fail. So you also turn your answer keys into a release gate, and decide what to watch after launch.",
   "job": "Release gates and standard tool connections show you can run AI, not only specify it. Both are in this week.",
-  "mins": 294,
+  "mins": 309,
   "steps": [
    {
     "id": "c:ch14p",
@@ -1501,7 +1501,7 @@ export const WEEKS = [
     "ch": "ch14p",
     "num": "27",
     "title": "MCP and interoperability: standard connections to tools",
-    "mins": 60,
+    "mins": 65,
     "what": "Read the chapter and answer the boxes. Run its hands-on steps. Then do the short version of its project task: a few lines, not the whole build. At the end, press “Mark chapter complete”."
    },
    {
@@ -1539,7 +1539,7 @@ export const WEEKS = [
     "ch": "ch16e",
     "num": "29",
     "title": "Evaluation engineering: test sets and release gates",
-    "mins": 75,
+    "mins": 80,
     "what": "Read the chapter and answer the boxes. Run its hands-on steps. Then do the short version of its project task: a few lines, not the whole build. At the end, press “Mark chapter complete”."
    },
    {
@@ -1548,7 +1548,7 @@ export const WEEKS = [
     "ch": "ch17o",
     "num": "30",
     "title": "Observability and LLMOps: traces, cost and rollback",
-    "mins": 70,
+    "mins": 75,
     "what": "Read the chapter and answer the boxes. Run its hands-on steps. Then do the short version of its project task: a few lines, not the whole build. At the end, press “Mark chapter complete”."
    },
    {
@@ -2557,7 +2557,7 @@ export const EXP_WEEKS = [
   "light": false,
   "why": "You grade a thousand answers the way you graded ten, put a price on quality, handle paper, and decide what may leave your hands.",
   "job": "Consulting and public bodies ask for cost estimates and data rules. You make both.",
-  "mins": 310,
+  "mins": 315,
   "steps": [
    {
     "id": "c:ch14",
@@ -2583,7 +2583,7 @@ export const EXP_WEEKS = [
     "ch": "ch15",
     "num": "15",
     "title": "Cost modelling: what an AI feature really costs",
-    "mins": 45,
+    "mins": 50,
     "what": "Read the chapter and answer the boxes. Run its hands-on steps. Then do the short version of its project task: a few lines, not the whole build. At the end, press “Mark chapter complete”."
    },
    {
@@ -2632,7 +2632,7 @@ export const EXP_WEEKS = [
   "light": false,
   "why": "With quality, cost and data in hand, you write what the system must do, who answers when it is wrong, and how you will prove it helps.",
   "job": "Governance and build-or-buy are the first questions a ministry or a client asks.",
-  "mins": 310,
+  "mins": 325,
   "steps": [
    {
     "id": "c:ch17",
@@ -2640,7 +2640,7 @@ export const EXP_WEEKS = [
     "ch": "ch17",
     "num": "17",
     "title": "AI governance: risk tiers, system cards and oversight",
-    "mins": 45,
+    "mins": 50,
     "what": "Read the chapter and answer the boxes. Run its hands-on steps. Then do the short version of its project task: a few lines, not the whole build. At the end, press “Mark chapter complete”."
    },
    {
@@ -2658,7 +2658,7 @@ export const EXP_WEEKS = [
     "ch": "ch185",
     "num": "18.5",
     "title": "Build or buy: comparing a vendor with your own build",
-    "mins": 40,
+    "mins": 45,
     "what": "Read the chapter and answer the boxes. Run its hands-on steps. Then do the short version of its project task: a few lines, not the whole build. At the end, press “Mark chapter complete”."
    },
    {
@@ -2694,7 +2694,7 @@ export const EXP_WEEKS = [
     "ch": "c2",
     "num": "C2",
     "title": "Discovery spikes and kill criteria: planning work that may not work",
-    "mins": 30,
+    "mins": 35,
     "what": "Read the chapter and answer the boxes. Run its hands-on steps. Then do the short version of its project task: a few lines, not the whole build. At the end, press “Mark chapter complete”."
    },
    {
@@ -2783,7 +2783,7 @@ export const EXP_WEEKS = [
   "light": false,
   "why": "You chain tools into workflows and agents with limits, connect them the standard way, and add more kinds of input.",
   "job": "Built agents are the proof the hardest door asks for. You publish the numbers.",
-  "mins": 335,
+  "mins": 350,
   "steps": [
    {
     "id": "c:ch12t",
@@ -2800,7 +2800,7 @@ export const EXP_WEEKS = [
     "ch": "ch13a",
     "num": "26",
     "title": "Agents: loops, stopping conditions and control",
-    "mins": 75,
+    "mins": 80,
     "what": "Read the chapter and answer the boxes. Run its hands-on steps. Then do the short version of its project task: a few lines, not the whole build. At the end, press “Mark chapter complete”."
    },
    {
@@ -2809,7 +2809,7 @@ export const EXP_WEEKS = [
     "ch": "ch14p",
     "num": "27",
     "title": "MCP and interoperability: standard connections to tools",
-    "mins": 60,
+    "mins": 65,
     "what": "Read the chapter and answer the boxes. Run its hands-on steps. Then do the short version of its project task: a few lines, not the whole build. At the end, press “Mark chapter complete”."
    },
    {
@@ -2827,7 +2827,7 @@ export const EXP_WEEKS = [
     "ch": "c7",
     "num": "C7",
     "title": "Delivering AI in government",
-    "mins": 40,
+    "mins": 45,
     "what": "Read the chapter and answer the boxes. Run its hands-on steps. Then do the short version of its project task: a few lines, not the whole build. At the end, press “Mark chapter complete”."
    },
    {
@@ -2856,7 +2856,7 @@ export const EXP_WEEKS = [
   "light": false,
   "why": "You turn answer keys into a release gate, decide what to watch, assume the worst about the model, and write the spec the capstone is judged against.",
   "job": "Release gates and a risk register show you can run AI, not only specify it.",
-  "mins": 400,
+  "mins": 410,
   "steps": [
    {
     "id": "c:ch16e",
@@ -2864,7 +2864,7 @@ export const EXP_WEEKS = [
     "ch": "ch16e",
     "num": "29",
     "title": "Evaluation engineering: test sets and release gates",
-    "mins": 75,
+    "mins": 80,
     "what": "Read the chapter and answer the boxes. Run its hands-on steps. Then do the short version of its project task: a few lines, not the whole build. At the end, press “Mark chapter complete”."
    },
    {
@@ -2873,7 +2873,7 @@ export const EXP_WEEKS = [
     "ch": "ch17o",
     "num": "30",
     "title": "Observability and LLMOps: traces, cost and rollback",
-    "mins": 70,
+    "mins": 75,
     "what": "Read the chapter and answer the boxes. Run its hands-on steps. Then do the short version of its project task: a few lines, not the whole build. At the end, press “Mark chapter complete”."
    },
    {
@@ -2976,7 +2976,7 @@ export const EXP_WEEKS = [
   "light": false,
   "why": "You measure, ship and defend the capstone. The business chapters come as refreshers, each with what changes when AI is involved.",
   "job": "Clients ask who pays and how you would measure success. You can answer both for your own project.",
-  "mins": 370,
+  "mins": 375,
   "steps": [
    {
     "id": "c:ch21cap",
@@ -3053,7 +3053,7 @@ export const EXP_WEEKS = [
     "ch": "c6",
     "num": "C6",
     "title": "People in the loop, and incident operations",
-    "mins": 35,
+    "mins": 40,
     "what": "Read the chapter and answer the boxes. Run its hands-on steps. Then do the short version of its project task: a few lines, not the whole build. At the end, press “Mark chapter complete”."
    },
    {
@@ -3153,7 +3153,7 @@ export const TRACKC_WEEKS = [
     "n": 48,
     "title": "The Department Wants It Too",
     "titleHi": "Vibhaag Ko Bhi Chahiye",
-    "mins": 6,
+    "mins": 7,
     "what": "Read the chapter. The page ticks itself when you reach the end."
    },
    {
@@ -3171,11 +3171,11 @@ export const TRACKC_WEEKS = [
     "ch": "c2",
     "num": "C2",
     "title": "Discovery spikes and kill criteria: planning work that may not work",
-    "mins": 30,
+    "mins": 35,
     "what": "Read the chapter and answer the boxes. Run its hands-on steps. Then do the short version of its project task: a few lines, not the whole build. At the end, press “Mark chapter complete”."
    }
   ],
-  "mins": 71
+  "mins": 77
  },
  {
   "n": "C·2",
@@ -3238,7 +3238,7 @@ export const TRACKC_WEEKS = [
     "n": 49,
     "title": "The Night It Leaked",
     "titleHi": "Woh Raat Jab Leak Hua",
-    "mins": 6,
+    "mins": 7,
     "what": "Read the chapter. The page ticks itself when you reach the end."
    },
    {
@@ -3247,11 +3247,11 @@ export const TRACKC_WEEKS = [
     "ch": "c6",
     "num": "C6",
     "title": "People in the loop, and incident operations",
-    "mins": 35,
+    "mins": 40,
     "what": "Read the chapter and answer the boxes. Run its hands-on steps. Then do the short version of its project task: a few lines, not the whole build. At the end, press “Mark chapter complete”."
    }
   ],
-  "mins": 41
+  "mins": 47
  },
  {
   "n": "C·5",
@@ -3276,11 +3276,11 @@ export const TRACKC_WEEKS = [
     "ch": "c7",
     "num": "C7",
     "title": "Delivering AI in government",
-    "mins": 40,
+    "mins": 45,
     "what": "Read the chapter and answer the boxes. Run its hands-on steps. Then do the short version of its project task: a few lines, not the whole build. At the end, press “Mark chapter complete”."
    }
   ],
-  "mins": 46
+  "mins": 51
  },
  {
   "n": "C·6",
