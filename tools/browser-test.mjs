@@ -55,10 +55,17 @@ const guardedReset = async page => {
   await page.fill('#reset input.rsword', 'RESTART');
   await page.locator('#reset button.rsgo').click();
 };
-const boot = async (page, hash = '') => {
+/* Chapters open one part at a time (lesson mode). Tests of what a chapter contains
+   read and click across the whole chapter, so they open it on one page; the
+   lesson-mode tests pass { lesson: true } and see the parts. */
+const boot = async (page, hash = '', opts = {}) => {
   await page.goto(B + '/app/' + hash);
   await page.waitForFunction(() => window.CONTENT && window.STUDIO && document.querySelector('#main'));
   await page.waitForTimeout(250);
+  if (/^#\/ch\//.test(hash) && !opts.lesson && await page.evaluate(() => !window.STORE.S.lessonAll)) {
+    await page.evaluate(() => { window.STORE.S.lessonAll = true; window.STORE.flush(); });
+    await revisit(page);
+  }
 };
 
 console.log('\n— the app loads from the database —');
@@ -717,6 +724,12 @@ console.log('\n— the next step stays on screen —');
   ok(await nav.page.evaluate(() => { const r = document.getElementById('nextbar').getBoundingClientRect(); return Math.abs(r.bottom - innerHeight) < 2; }),
      'pinned to the bottom of the screen');
   ok(await nav.page.evaluate(() => /#\/ch\/ch0$/.test(document.querySelector('#nextbar a.nbgo').getAttribute('href'))), 'its button opens that step');
+  await nav.page.evaluate(() => { location.hash = '#/ch/ch0'; });
+  await nav.page.waitForTimeout(700);
+  ok(await bar() === null, 'in a lesson the bar steps aside: the lesson has its own Continue button');
+  /* the whole-chapter view keeps the bar */
+  await nav.page.evaluate(() => { window.STORE.S.lessonAll = true; window.STORE.flush(); location.hash = '#/glossary'; });
+  await nav.page.waitForTimeout(300);
   await nav.page.evaluate(() => { location.hash = '#/ch/ch0'; });
   await nav.page.waitForTimeout(700);
   ok(await nav.page.evaluate(() => !!document.querySelector('#nextbar button.nbgo')), 'on the step\u2019s own page the button takes you to Mark chapter complete');
@@ -2114,6 +2127,62 @@ console.log('\n— the fresh audit: synthetic data, computer use, labelling and 
   const q = await d.page.evaluate(() => ['I632', 'I633', 'I634', 'I635'].filter(i => window.ENG.ITEMS.some(x => x.id === i)).length);
   ok(q === 4, 'and a question for each', String(q));
   await d.ctx.close();
+}
+
+/* The learner's ask (Dec 2026): chapters one part at a time, with progress and a reward at the end. */
+console.log('\n— lesson mode: a chapter one part at a time —');
+{
+  const d = await newDevice(false);
+  await boot(d.page, '#/ch/a2', { lesson: true });
+  const s1 = await d.page.evaluate(() => ({ on: document.querySelectorAll('.lpart.on').length, n: document.querySelectorAll('.lpart').length,
+    pos: (document.querySelector('.lessonbar .lpos') || {}).textContent, info: !!document.querySelector('details.chinfo:not([open]) .routeline'),
+    title: !!document.querySelector('.lpart.on .chead h1'), bar: !document.getElementById('nextbar') || document.getElementById('nextbar').hidden }));
+  ok(s1.on === 1 && s1.n >= 4, 'a chapter shows one part at a time', JSON.stringify(s1));
+  ok(/^Part 1 of \d+ · about .+ left$/.test(s1.pos || ''), 'with the part and the time left at the top', s1.pos);
+  ok(s1.info && s1.title, 'the chapter info is folded into one line, and the title opens the first part');
+  ok(s1.bar, 'and nothing else competes with Continue');
+  await d.page.locator('.lpart.on .lnext').click();
+  await d.page.waitForTimeout(300);
+  ok(/^Part 2 of/.test(await text(d.page, '.lessonbar .lpos')), 'Continue opens the next part');
+  await revisit(d.page);
+  ok(/^Part 2 of/.test(await text(d.page, '.lessonbar .lpos')), 'and your place is kept');
+  await d.page.locator('.lpart.on .lback').click();
+  await d.page.waitForTimeout(300);
+  ok(/^Part 1 of/.test(await text(d.page, '.lessonbar .lpos')), 'Back goes back');
+  await d.page.goto(B + '/app/#/ch/a2#capstone'); await d.page.reload();
+  await d.page.waitForFunction(() => window.CONTENT && document.querySelector('.lessonbar'));
+  await d.page.waitForTimeout(500);
+  ok(await d.page.evaluate(() => { const c = document.getElementById('capstone'); return !!c && !!c.closest('.lpart.on'); }), 'a link into a later part opens that part');
+  await d.page.locator('.lessonbar .lsall').click();
+  await d.page.waitForTimeout(400);
+  ok(await d.page.evaluate(() => !document.querySelector('.lpart') && !!document.querySelector('#story') && !!document.querySelector('button.lsone')), 'Whole chapter shows it all on one page');
+  await d.page.locator('button.lsone').click();
+  await d.page.waitForTimeout(400);
+  ok(await d.page.locator('.lpart.on').count() === 1, 'and one click goes back to one part at a time');
+  const n = await d.page.evaluate(() => document.querySelectorAll('.lpart').length);
+  await d.page.evaluate(n => window.scrollTo(0, 0), n);
+  for (let i = 0; i < n; i++) { if (await d.page.locator('.lpart.on .lnext').count()) { await d.page.locator('.lpart.on .lnext').click(); await d.page.waitForTimeout(120); } }
+  await d.page.locator('.lpart.on .lfinish').click();
+  await d.page.waitForTimeout(600);
+  const dn = await d.page.evaluate(() => ({ done: !!window.STORE.S.done.a2, shown: !document.querySelector('.lessondone').hidden,
+    t: document.querySelector('.lessondone').textContent, next: !!document.querySelector('.lessondone a.ldnext') }));
+  ok(dn.done && dn.shown && /Chapter A2 done/.test(dn.t), 'Finish marks the chapter complete and says so', JSON.stringify({ done: dn.done, shown: dn.shown }));
+  ok(/You can now/.test(dn.t) && /steps done on your route/.test(dn.t) && /in a row/.test(dn.t) && dn.next, 'with what you can now do, your progress, your streak and the next step');
+  await d.page.evaluate(() => { window.STORE.S.lang = 'hi'; window.STORE.flush(); });
+  await boot(d.page, '#/ch/a3', { lesson: true });
+  ok(/mein se hissa 1/.test(await text(d.page, '.lessonbar .lpos')), 'in Hinglish too', await text(d.page, '.lessonbar .lpos'));
+  await d.ctx.close();
+  const m = await browser.newContext({ serviceWorkers: 'block', viewport: { width: 390, height: 844 } });
+  await m.route('**/*', r => r.request().url().startsWith(B) ? r.continue() : r.abort());
+  const mp = await m.newPage();
+  for (const id of ['a2', 'ch5', 'c2']) {
+    await mp.goto(B + '/app/#/ch/' + id); await mp.waitForFunction(() => window.CONTENT && document.querySelector('.lessonbar')); await mp.waitForTimeout(400);
+    const w = await mp.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.scrollHeight]);
+    ok(w[0] <= 391 && w[1] < 6000, id + ' fits a phone, and a part is a few screens, not twenty', JSON.stringify(w));
+  }
+  await mp.goto(B + '/app/#/'); await mp.waitForFunction(() => document.querySelector('.focus')); await mp.waitForTimeout(300);
+  ok(await mp.locator('.focus .fstreak').count() === 1, 'the home card counts the days in a row');
+  await m.close();
 }
 
 await browser.close();
