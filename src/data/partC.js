@@ -365,7 +365,7 @@ window.PART8 = [
   "nextUnits": [
    "c3"
   ],
-  "minutes": 30,
+  "minutes": 35,
   "labs": [],
   "title": "Discovery spikes and kill criteria: planning work that may not work",
   "concept": "Some AI work cannot be estimated, because nobody knows yet whether it is possible. You will plan it as a spike: a short, time-boxed experiment with a question, a threshold and a rule for stopping. Then you will plan sprints that promise learning, not dates, and keep a log of what you stopped and why.",
@@ -1372,7 +1372,7 @@ window.PART8 = [
   "nextUnits": [
    "c7"
   ],
-  "minutes": 35,
+  "minutes": 40,
   "labs": [],
   "title": "People in the loop, and incident operations",
   "concept": "Many AI systems keep a person in the loop: someone who reviews what the model is unsure about. That only works if the queue is designed, the reviewers are trained and the staff actually adopt the tool. You will design a review queue, plan the change for the people who use it, and write an incident runbook timed to India’s reporting clocks.",
@@ -1635,7 +1635,7 @@ window.PART8 = [
   "nextUnits": [
    "c8"
   ],
-  "minutes": 40,
+  "minutes": 45,
   "labs": [],
   "title": "Delivering AI in government",
   "concept": "Government work adds its own gates: written approvals, audit trails, buying through GeM, hosting in India, accessibility and a security audit before go-live. None of them is hard on its own. Missing one can stop a launch on the last day. You will build a go-live readiness checklist that names each gate, who signs it and how long it takes.",

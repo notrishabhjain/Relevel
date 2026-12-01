@@ -110,10 +110,10 @@
 <header class="chead">
 <p class="eyebrow"><span class="num">50</span><span>Chapter 50 <i>·</i> Optional: inside a government department</span></p>
 <h1 data-s="0">The File That Moves</h1><p class="dek">The guard works, but the launch moves only when the file moves. Rhea walks the team through the gates of government delivery: approvals, GeM, hosting in India, accessibility and a security audit before hosting. Then Anaya writes one delivery plan and defends it to the finance secretary. You meet government go-live gates and the Track C delivery plan.</p>
-<p class="meta"><span>5 min read</span><span>1 new words</span><button type="button" class="listen" id="listen" hidden><span class="li" aria-hidden="true">▶</span><span class="lt">Listen</span></button></p>
+<p class="meta"><span>6 min read</span><span>1 new words</span><button type="button" class="listen" id="listen" hidden><span class="li" aria-hidden="true">▶</span><span class="lt">Listen</span></button></p>
 <p class="retells">Retells app chapters <a href="/app/#/ch/c7" title="Delivering AI in government">C7</a> and <a href="/app/#/ch/c8" title="Track C capstone: a delivery plan for a government portal">C8</a></p>
 </header>
-<aside class="goals"><h2>In this chapter</h2><ul><li>name the gates an AI service passes before going live in government, and who owns each</li><li>book the long-lead gates early, and keep an audit trail an auditor can follow</li><li>join the Track C work into one delivery plan, and defend its weakest point</li></ul></aside>
+<aside class="goals"><h2>In this chapter</h2><ul><li>name the gates an AI service passes before going live in government, and who owns each</li><li>book the long-lead gates early, and keep an audit trail an auditor can follow</li><li>split the work with a system integrator so a fault can be traced, not argued about</li><li>join the Track C work into one delivery plan, and defend its weakest point</li></ul></aside>
 <div class="prose">
 <h2 id="s-50-1" data-s="1"><span class="sn">50.1</span>The file</h2>
 <p data-s="2">Rhea had a habit Anaya found strange at first. Every decision, however small, went into the file: what was decided, by whom, and on what evidence. The evaluation report was attached to the approval to use the guard. The canary results were attached to the approval to go wider.</p>
@@ -134,28 +134,33 @@
 <h2 id="s-50-4" data-s="15"><span class="sn">50.4</span>The hosting check</h2>
 <p data-s="16">Imran had assumed everything ran in India. Rhea asked him to prove it, part by part. The portal did. The guard did. The model ran on a cloud the department already used, empanelled by MeitY after an STQC audit.</p>
 <p data-s="17">Then he checked the small things. A logging service sent error reports to a server abroad, and an error report could hold a complaint. He switched it to a service inside the empanelled cloud. It took an afternoon. Finding it in an audit would have taken a month.</p>
-<h2 id="s-50-5" data-s="18"><span class="sn">50.5</span>One plan</h2>
-<p data-s="19">The finance secretary wanted one document. Anaya wrote the delivery plan over two weekends.</p>
-<p data-s="20">It began with the charter and the RACI: the goal score, the three data gates and one accountable person for each AI job. Then came the spikes, with the handwriting result and its kill-criterion entry. Then the rollout: the narrow door, shadow mode, the canary and the fallback. Then the tool choices, the contract clauses, the review queue, the incident runbook and the gates, each with an owner and a date.</p>
-<p data-s="21">Rhea read it like an auditor. She circled one line. &quot;What happens when the model is retired?&quot; Anaya pointed to the model-migration checklist. Rhea nodded and circled another.</p>
-<h2 id="s-50-6" data-s="22"><span class="sn">50.6</span>Reading it like an auditor</h2>
-<p data-s="23">Rhea spent a whole afternoon on the plan before anyone senior saw it. She read it the way an auditor would, five years from now, with no one to ask.</p>
-<p data-s="24">Every claim needed a source in the file. &quot;Accuracy ninety-six per cent&quot; pointed to the evaluation report, with its date and the golden dataset version. &quot;Data stays in India&quot; pointed to Imran's part-by-part hosting check. &quot;Security cleared&quot; pointed to the auditor's certificate, with the auditor's empanelment number.</p>
-<p data-s="25">Two lines had no source. One said staff adoption was &quot;good&quot;. Rhea crossed out the word and wrote the number of cases cleared each day instead. The other said the vendor would &quot;inform us&quot; of model changes. She replaced it with the contract clause: sixty days' notice and a new evaluation report.</p>
-<p data-s="26">&quot;An auditor cannot check 'good',&quot; she said. &quot;An auditor can check a number and a date.&quot;</p>
-<h2 id="s-50-7" data-s="27"><span class="sn">50.7</span>The question she feared</h2>
-<p data-s="28">The meeting took ten minutes. The finance secretary asked the question Anaya had been afraid of. &quot;If it costs this much now, what does it cost when complaints double?&quot;</p>
-<p data-s="29">Anaya had the number. Rules handled eight complaints in nine. Doubling the complaints doubled a small bill, not a large one. She showed the line from the cost model, and the revisit rule in the decision record.</p>
-<p data-s="30">The secretary signed. Afterwards Rhea said only one thing. &quot;You answered with a number. That is why it moved.&quot;</p>
-<h2 id="s-50-8" data-s="31"><span class="sn">50.8</span>Live</h2>
-<p data-s="32">The guard went live for every complaint on a Monday in September. Nothing dramatic happened, which was the point. Mr. Pillai added his twenty new complaints that month, as he did every month after. The score held. The review queue was cleared before lunch. The first model-change notice from the vendor arrived in November, with sixty days to spare and a new evaluation report attached. Imran ran the golden dataset against the new model, found one small drop on Hinglish complaints, and fixed the prompt before the switch. Nobody outside the team noticed. That, Rhea said, is what good delivery looks like from the outside: nothing at all.</p>
-<h2 id="s-50-9" data-s="33"><span class="sn">50.9</span>What Rhea kept</h2>
-<p data-s="34">On the last day, Rhea gave Anaya a folder. Inside was a copy of everything: the charter, the RACI, the spike card, the kill-criterion log, the rollout plan, the contract clauses, the review procedure, the runbook, the gate checklist and the delivery plan.</p>
-<p data-s="35">&quot;Keep this,&quot; she said. &quot;Next time someone asks if you can deliver, not just build, show them this folder.&quot;</p>
-<p data-s="36">Anaya realised the folder was the second half of the course. The first half had taught her to build something that works. This half had taught her to get it used, safely, inside an organisation that could not afford to get it wrong.</p>
-<aside class="carry"><h2 data-s="37">Chapter summary</h2>
-<p data-s="38">Government delivery adds gates, and a launch moves only when the file moves.</p>
-<ul data-s="39"><li>Keep a file that answers for you: every decision, who made it, and the evidence attached.</li><li>The gates are approval, buying through GeM, hosting and data in India, accessibility under GIGW 3.0, and a security audit before hosting.</li><li>Book the long-lead gates in week one.</li><li>A delivery plan joins the charter, spikes, rollout, tools, buying, operations and gates. Defend its weakest point with a number.</li></ul>
+<h2 id="s-50-5" data-s="18"><span class="sn">50.5</span>Whose fault it is</h2>
+<p data-s="19">The portal itself was run by a system integrator, an outside firm the department had hired years before. In the second week of testing, the guard missed a phone number on one form. The firm said the department's old data was dirty. The department said the model had drifted.</p>
+<p data-s="20">Imran opened the traces. They were written in a common format that both sides could read. The form had a new field, added by the firm the week before, and the guard had never seen it. Nobody had used the data contract.</p>
+<p data-s="21">Rhea called both sides into one room and added three rows to the RACI. The firm owned the pipeline, the speed, the uptime and the traces. The department owned the golden dataset, the sign-off on the evaluation and the source data. Both signed the line about the switch at two in the morning, and about how a wrong answer would be traced to the data or to the model.</p>
+<p data-s="22">&quot;Write it now,&quot; she said, &quot;while nobody is angry.&quot;</p>
+<h2 id="s-50-6" data-s="23"><span class="sn">50.6</span>One plan</h2>
+<p data-s="24">The finance secretary wanted one document. Anaya wrote the delivery plan over two weekends.</p>
+<p data-s="25">It began with the charter and the RACI: the goal score, the three data gates and one accountable person for each AI job. Then came the spikes, with the handwriting result and its kill-criterion entry. Then the rollout: the narrow door, shadow mode, the canary and the fallback. Then the tool choices, the contract clauses, the review queue, the incident runbook and the gates, each with an owner and a date.</p>
+<p data-s="26">Rhea read it like an auditor. She circled one line. &quot;What happens when the model is retired?&quot; Anaya pointed to the model-migration checklist. Rhea nodded and circled another.</p>
+<h2 id="s-50-7" data-s="27"><span class="sn">50.7</span>Reading it like an auditor</h2>
+<p data-s="28">Rhea spent a whole afternoon on the plan before anyone senior saw it. She read it the way an auditor would, five years from now, with no one to ask.</p>
+<p data-s="29">Every claim needed a source in the file. &quot;Accuracy ninety-six per cent&quot; pointed to the evaluation report, with its date and the golden dataset version. &quot;Data stays in India&quot; pointed to Imran's part-by-part hosting check. &quot;Security cleared&quot; pointed to the auditor's certificate, with the auditor's empanelment number.</p>
+<p data-s="30">Two lines had no source. One said staff adoption was &quot;good&quot;. Rhea crossed out the word and wrote the number of cases cleared each day instead. The other said the vendor would &quot;inform us&quot; of model changes. She replaced it with the contract clause: sixty days' notice and a new evaluation report.</p>
+<p data-s="31">&quot;An auditor cannot check 'good',&quot; she said. &quot;An auditor can check a number and a date.&quot;</p>
+<h2 id="s-50-8" data-s="32"><span class="sn">50.8</span>The question she feared</h2>
+<p data-s="33">The meeting took ten minutes. The finance secretary asked the question Anaya had been afraid of. &quot;If it costs this much now, what does it cost when complaints double?&quot;</p>
+<p data-s="34">Anaya had the number. Rules handled eight complaints in nine. Doubling the complaints doubled a small bill, not a large one. She showed the line from the cost model, and the revisit rule in the decision record.</p>
+<p data-s="35">The secretary signed. Afterwards Rhea said only one thing. &quot;You answered with a number. That is why it moved.&quot;</p>
+<h2 id="s-50-9" data-s="36"><span class="sn">50.9</span>Live</h2>
+<p data-s="37">The guard went live for every complaint on a Monday in September. Nothing dramatic happened, which was the point. Mr. Pillai added his twenty new complaints that month, as he did every month after. The score held. The review queue was cleared before lunch. The first model-change notice from the vendor arrived in November, with sixty days to spare and a new evaluation report attached. Imran ran the golden dataset against the new model, found one small drop on Hinglish complaints, and fixed the prompt before the switch. Nobody outside the team noticed. That, Rhea said, is what good delivery looks like from the outside: nothing at all.</p>
+<h2 id="s-50-10" data-s="38"><span class="sn">50.10</span>What Rhea kept</h2>
+<p data-s="39">On the last day, Rhea gave Anaya a folder. Inside was a copy of everything: the charter, the RACI, the spike card, the kill-criterion log, the rollout plan, the contract clauses, the review procedure, the runbook, the gate checklist and the delivery plan.</p>
+<p data-s="40">&quot;Keep this,&quot; she said. &quot;Next time someone asks if you can deliver, not just build, show them this folder.&quot;</p>
+<p data-s="41">Anaya realised the folder was the second half of the course. The first half had taught her to build something that works. This half had taught her to get it used, safely, inside an organisation that could not afford to get it wrong.</p>
+<aside class="carry"><h2 data-s="42">Chapter summary</h2>
+<p data-s="43">Government delivery adds gates, and a launch moves only when the file moves.</p>
+<ul data-s="44"><li>Keep a file that answers for you: every decision, who made it, and the evidence attached.</li><li>The gates are approval, buying through GeM, hosting and data in India, accessibility under GIGW 3.0, and a security audit before hosting.</li><li>Book the long-lead gates in week one.</li><li>A delivery plan joins the charter, spikes, rollout, tools, buying, operations and gates. Defend its weakest point with a number.</li></ul>
 </aside>
 </div>
 <aside class="wordsbox" aria-label="Key terms"><h2>Key terms</h2><p class="sub">Plain meanings, in the order you meet them.</p><dl><div><dt id="w-gigw">GIGW</dt><dd>the building code for government websites. The Guidelines for Indian Government Websites set rules for quality, accessibility and security, including an audit before hosting</dd></div></dl></aside>

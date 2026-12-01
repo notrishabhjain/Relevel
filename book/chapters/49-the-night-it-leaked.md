@@ -51,6 +51,14 @@ Rhea did not send a circular. She sat in the grievance office for two mornings a
 
 Imran changed the screen so each case showed the whole sentence. Rhea asked the two fastest clerks to train the others, on real cases from that week. She stopped counting logins and started counting cases cleared from the queue. By the end of the month, the queue was being cleared every day before lunch.
 
+Rhea did not stop at cases cleared. She added three numbers to the weekly report, next to accuracy. How often clerks changed the guard's answer. How many cases they sent up to a senior. And how many weeks it took a new clerk to use the queue on most complaints.
+
+In the fourth week, the first number dropped almost to zero. Imran was pleased. Rhea was not. She pulled twenty cases the clerks had approved that week and checked them against the right answer. Three were wrong, and nobody had changed them.
+
+"Nobody overrides a tool they have stopped reading," she said. The fastest clerks ran a short session on those three cases. After that, the queue also showed a few cases the guard was sure about, so the clerks kept checking.
+
+Then Mr. Pillai mentioned that some staff still pasted long complaints into a free chat app on their phones, to get a summary. Rhea did not scold anyone. She asked the department to approve one summary tool inside its own cloud, and to say plainly that public chat apps were not for office files.
+
 ## The night it leaked
 
 At eleven at night, a reviewer noticed something on a public status page. Since six that evening, a few complaints had been showing with their Aadhaar numbers unmasked. A small change to the page had bypassed the guard.
@@ -78,6 +86,7 @@ Use rules for what is certain and a model only for what is not. Buy on evidence.
 - Rules are free, fast and explainable for fixed shapes such as Aadhaar numbers. A model earns its cost on messy language.
 - RFP questions should make vendors run your test set. An AI SLA needs accuracy, latency, data handling, model-change notice and exit.
 - A review queue needs a sample of sure cases and a check on the checkers.
+- Count adoption in numbers: how often staff change the answer, how many cases go up, and how long it takes to trust the tool. A number near zero can mean nobody checks.
 - An incident runbook runs on a clock: contain in minutes, CERT-In within 6 hours where it applies, and DPDP notices without delay.
 
 Next, the guard is ready, but the file is not. Rhea shows the team what it takes to go live inside government.

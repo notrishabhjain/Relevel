@@ -215,7 +215,7 @@
     if (document.getElementById('sp-style')) return;
     var st = document.createElement('style'); st.id = 'sp-style';
     st.textContent = '.signpost{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem .8rem;margin:.6rem 0 1rem;padding:.55rem .8rem;border:1px solid color-mix(in srgb,currentColor 18%,transparent);border-radius:8px;font-size:.9rem;line-height:1.45}' +
-      '.signpost .sp-what{flex:1 1 22rem}.signpost .sp-prog{display:inline-flex;align-items:center;gap:.5rem;color:inherit;text-decoration:none;font-weight:600;white-space:nowrap}' +
+      '.signpost .sp-what{flex:1 1 22rem;min-width:0}.signpost .sp-prog{display:inline-flex;flex-wrap:wrap;align-items:center;gap:.25rem .5rem;min-width:0;max-width:100%;color:inherit;text-decoration:none;font-weight:600}.signpost .sp-n{white-space:nowrap}' +
       '.signpost .sp-prog:hover .sp-n{text-decoration:underline}.signpost .sp-bar{display:inline-block;width:5.5rem;height:.45rem;border-radius:99px;background:color-mix(in srgb,currentColor 15%,transparent);overflow:hidden}' +
       '.signpost .sp-bar i{display:block;height:100%;background:currentColor;opacity:.75}';
     (document.head || document.documentElement).appendChild(st);

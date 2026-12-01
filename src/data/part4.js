@@ -7,7 +7,7 @@
 
 window.PART4 = [
 {
-  id:'ch185', num:18.5, part:4, curriculumTier:'selective', phase:2, prerequisites:['ch18','ch6'], nextUnits:['ch20d','b1'], minutes:25, labs:[],
+  id:'ch185', num:18.5, part:4, curriculumTier:'selective', phase:2, prerequisites:['ch18','ch6'], nextUnits:['ch20d','b1'], minutes:30, labs:[],
   title:'Build or buy: comparing a vendor with your own build',
   concept:'People often decide build or buy by price and by how good the demo looked. Both matter less than they seem. You will test a vendor (the company selling the product) with your own answer key. You will work out the cost of both options over two years, like comparing a rented flat with a flat you build. And you will write down, before you decide, what would change your mind.',
   needs:[
@@ -50,6 +50,13 @@ window.PART4 = [
       ['x','Building usually costs two to four times your first guess. The option you buy often has a price rise at the next tier (the next size of plan) that nobody has read. Find both before you decide.'],
       ['p','Then add how long each option takes to reach a user. A build that costs less over two years but arrives six months later can still be the wrong choice.']
     ]],
+    ["h", "A smaller model taught by a bigger one"],
+    ["p", "There is a middle path between buying the biggest model and training your own. In <strong>distillation</strong>, a big model answers many examples of your task, and a small model is trained to copy those answers. It is like a senior officer writing model answers that a trainee learns from."],
+    ["p", "The small model can then do that one task faster and more cheaply, and it can run on your own servers. It will be worse at everything else, so it suits a narrow, steady job, such as finding ID numbers in complaints."],
+    ["n", ["Check the big model’s terms first. Some providers do not allow their answers to be used to train another model.", "Test the small model on the same answer key, never on the big model’s own answers.", "Plan to repeat it when the task changes, because the small model learns nothing new by itself."]],
+    ["key", "Distillation buys speed and cost for one narrow task. Use it after the task is stable and measured, not before."],
+    ["q", "I635"],
+    ["c", "Last verified: November 2026", "Hinton, Vinyals and Dean (2015), “Distilling the Knowledge in a Neural Network”, arXiv:1503.02531. For whether you may train on a provider’s answers, read that provider’s current terms of use."],
     ['h','Decide what would change your mind'],
     ['p','Decisions like this are rarely final. So before you decide, say which new facts would make you reverse it.'],
     [

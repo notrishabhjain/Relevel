@@ -207,7 +207,7 @@ window.PART3 = [
 },
 {
 
-  id:'ch15', num:15, part:3, curriculumTier:'selective', phase:2, prerequisites:['ch1','ch11'], nextUnits:['ch18','ch17o','b1'], minutes:30, labs:['costmodel'],
+  id:'ch15', num:15, part:3, curriculumTier:'selective', phase:2, prerequisites:['ch1','ch11'], nextUnits:['ch18','ch17o','b1'], minutes:35, labs:['costmodel'],
   title:'Cost modelling: what an AI feature really costs',
   concept:'Most business cases guess an AI feature\'s cost at three to twenty times too low. They price one clean call, like one SMS, and forget the rest. Here you measure real token counts (tokens are small pieces of text, like Lego bricks). You apply the four multipliers, build a cheaper cascade, and answer the margin question.',
   needs:[
@@ -591,7 +591,7 @@ window.PART3 = [
 },
 {
 
-  id:'ch17', num:17, part:3, curriculumTier:'selective', phase:2, prerequisites:['ch14','ch12','ch13'], nextUnits:['ch18'], minutes:30, labs:['systemcard'],
+  id:'ch17', num:17, part:3, curriculumTier:'selective', phase:2, prerequisites:['ch14','ch12','ch13'], nextUnits:['ch18'], minutes:35, labs:['systemcard'],
   title:'AI governance: risk tiers, system cards and oversight',
   concept:'An AI feature now comes with governance documents (papers that show a system is safe and watched). Almost every question in them is a product choice. You put your system in a risk tier (a box for how much harm it could do) and write a system card (a one-page description). Then you run a deletion drill. You also design oversight that still works at real volume.',
   needs:[
@@ -735,6 +735,14 @@ window.PART3 = [
       ['x','People often leave out the last one, and it is the subject of Chapter 18. A 30-day notice to retire the model your high-risk system was tested on is an emergency with a date.']
     ]],
     ['q','I134','I135'],
+    ["h", "Who owns what it makes, and how to label it"],
+    ["p", "Two questions come up in almost every AI product. Who owns what the model writes or draws? And how do people know a picture, voice or video was made by AI? The rules are still moving, so treat this section as a map, and ask your legal team before you decide."],
+    ["p", "On training, India has not settled the law. In December 2025, DPIIT published a working paper that proposes one licence for training on lawfully reached content, with royalties paid when the AI tool earns money. It is a proposal, not a rule. Until the law is clear, prefer providers that say what their models were trained on and that offer protection if someone claims copyright."],
+    ["p", "On labelling, the rule is already here. India’s IT Amendment Rules, 2026, in force from 20 February 2026, say that platforms must label <strong>synthetically generated information</strong>: audio, images or video made or changed by software so that it looks real. The label must be easy to see, and it must stay with the content."],
+    ["p", "One way to keep the label with the content is <strong>Content Credentials</strong>, an open standard from the C2PA group. It attaches a signed record of how a file was made. A visible note for people and a signed record for software work best together."],
+    ["key", "If your product makes realistic images, voices or video, plan the label in the first sprint, not after a complaint."],
+    ["q", "I634"],
+    ["c", "Last verified: November 2026", "IT Amendment Rules, 2026 (G.S.R. 120(E), 10 February 2026, in force 20 February 2026), on meity.gov.in and the eGazette. DPIIT working paper on generative AI and copyright, Part I (8 December 2025). C2PA specification on spec.c2pa.org. Check the Gazette text before you quote a clause."],
     ['h','Shadow AI'],
     ['p','There is one more risk, and it sits outside every system you build. Staff are already pasting office documents into public chat tools. This is called shadow AI, like a back-door shop nobody told the owner about.'],
     ['p','A ban rarely works, because the tools are useful. A ban changes the policy, not what people really do. A better answer is an approved option that is good enough, plus clear guidance on what may be pasted.'],

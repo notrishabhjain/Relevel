@@ -51,6 +51,14 @@ Rhea ne circular nahi bheja. Woh do subah shikayat daftar mein baithin aur dekht
 
 Imran ne screen badli taaki har case poora vaakya dikhaye. Rhea ne do sabse tez clerks se baaki ko us hafte ke asli cases par sikhwaya. Unhone logins ginna band kiya aur queue se nipte cases ginna shuru kiya. Mahine ke ant tak queue har din lunch se pehle saaf ho jaati thi.
 
+Rhea niptaaye gaye cases par nahi rukin. Unhone weekly report mein accuracy ke saath teen numbers jode. Clerk kitni baar guard ka jawaab badalte hain. Kitne cases woh kisi senior ko bhejte hain. Aur ek naye clerk ko zyaadatar shikayaton par queue use karne mein kitne hafte lagte hain.
+
+Chauthe hafte pehla number lagbhag shoonya tak gir gaya. Imran khush the. Rhea nahi thin. Unhone us hafte clerkon ke approve kiye bees cases nikaale aur sahi jawaab se milaaye. Teen galat the, aur kisi ne unhe nahi badla tha.
+
+"Jis tool ko log padhna band kar dete hain, use koi override nahi karta," unhone kaha. Sabse tez clerkon ne un teen cases par ek chhota session chalaya. Uske baad queue mein kuch aise cases bhi dikhne lage jin par guard pakka tha, taaki clerk jaanchte rahein.
+
+Phir Mr. Pillai ne bataya ki kuch staff abhi bhi lambi shikayatein summary ke liye apne phone par ek muft chat app mein paste karte hain. Rhea ne kisi ko daanta nahi. Unhone vibhaag se uske apne cloud mein ek summary tool approve karne ko kaha, aur saaf kehne ko kaha ki public chat apps office files ke liye nahi hain.
+
 ## Woh raat jab leak hua
 
 Raat gyaarah baje ek reviewer ne ek public status page par kuch dekha. Shaam chhe baje se kuch shikayatein bina chhupaye Aadhaar numbers ke saath dikh rahi thin. Page ke ek chhote badlaav ne guard ko chhod diya tha.
@@ -78,6 +86,7 @@ Jo pakka hai uske liye rules aur jo nahi sirf uske liye model use kijiye. Saboot
 - Aadhaar numbers jaise pakke aakaar ke liye rules muft, tez aur samjhane laayak hain. Model bikhri bhasha par apna kharcha kamaata hai.
 - RFP sawaal vendors se aapka test set chalwayein. AI SLA ko sateekta, latency, data sambhaal, model-badlaav soochna aur exit chahiye.
 - Review queue ko pakke cases ka sample aur jaanchne walon ki jaanch chahiye.
+- Apnaane ko numbers mein giniye: staff kitni baar jawaab badalta hai, kitne cases upar jaate hain, aur tool par bharosa hone mein kitna samay lagta hai. Shoonya ke paas number ka matlab ho sakta hai ki koi jaanch nahi raha.
 - Incident runbook ghadi par chalta hai: minuton mein rokiye, jahan laagu ho wahan 6 ghante mein CERT-In, aur bina der kiye DPDP soochnayein.
 
 Aage, guard taiyaar hai, par file nahi. Rhea team ko dikhati hain ki sarkar ke andar live jaane mein kya lagta hai.

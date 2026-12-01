@@ -5,10 +5,12 @@ course: c1 c2 c3
 goals:
   - say how an AI project differs from a normal software project, and set data gates
   - write an AI RACI with one accountable person for each AI job
+  - check that two experts agree on labels, and agree a data contract with the data's owner
   - plan a spike with a time box, a threshold and a kill criterion
   - roll out into an old system through shadow mode and a canary, with a fallback
 terms:
   - RACI | a wedding list that says who cooks, who pays, who is asked and who is told. For each job, one person is accountable, others do the work, some are consulted and some are informed | RACIs
+  - inter-annotator agreement | two teachers marking the same answer sheet. How often two experts give the same label to the same case; low agreement means the rules are unclear | 
   - shadow mode | a trainee driver who watches before driving. A new part runs on real traffic, but nobody sees its answers; they are logged and compared with what really happened | 
 ---
 
@@ -54,6 +56,20 @@ He was slow at first. Then he started finding things the team had never thought 
 
 His two hundred labels became the golden dataset. Rhea wrote his name next to it in the RACI, as the person who would keep it fresh. Every month he would add twenty new real complaints, so the test never went stale. Imran asked what happened if Mr. Pillai went on leave. Rhea wrote a second name.
 
+## A second pair of eyes
+
+Rhea was not finished with the data. She asked a second clerk, Mrs. Das, to label fifty of the same complaints, without seeing Mr. Pillai's answers.
+
+They agreed on forty-one. Most of the nine they disagreed on were pension numbers. Mr. Pillai masked them. Mrs. Das left them, because the rule sheet never mentioned them.
+
+"If two people who know the work cannot agree, the model will not either," Lakshmi said. "This check has a name: inter-annotator agreement. Low agreement means the rules are unclear. It does not mean the people are careless."
+
+They added one line to the rule sheet about pension numbers. On the next fifty complaints, the two clerks agreed on forty-eight.
+
+Then Rhea went to the portal team. "When you change a field on the form, who tells us?" Nobody had an answer. So they wrote a data contract: one page with the fields, their format, how often they changed, and who must warn whom a week before any change. The portal team's lead signed it.
+
+"And when the department sends a new circular?" Mr. Pillai asked. Rhea added a line for that too. He would flag each new circular, and Imran would update the documents the guard checked within two days.
+
 ## Five days, and a number written first
 
 Nobody knew if the model could read handwriting well enough. So Rhea did not ask for an estimate. She asked for a spike.
@@ -88,6 +104,7 @@ An AI project is a loop, not a line. Data can stop it, its answers vary, and it 
 
 - Data gates ask three things: allowed, enough and ready. A gate that never says no is not a gate.
 - An AI RACI names one accountable person for the jobs only AI projects have, including the 2 a.m. switch.
+- Before you label more, check that two experts agree, and write a data contract with the team that owns the data.
 - A spike has a question, a time box, a threshold and a kill criterion, written before it starts.
 - Join an old system through one narrow door. Roll out through shadow mode and a canary, with a fallback at every step.
 

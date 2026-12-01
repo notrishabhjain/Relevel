@@ -2085,6 +2085,37 @@ console.log('\n— the audit: routing, A2A, OpenTelemetry, data readiness, adopt
   await d.ctx.close();
 }
 
+/* Every surface fits a phone, in both languages (the Hinglish signpost once pushed the book's cover wider). */
+console.log('\n— every surface fits a phone, in both languages —');
+{
+  const ctx = await browser.newContext({ serviceWorkers: 'block', viewport: { width: 390, height: 844 } });
+  await ctx.route('**/*', r => r.request().url().startsWith(B) ? r.continue() : r.abort());
+  const pg = await ctx.newPage();
+  for (const u of ['/book/', '/book/hi/', '/plan/', '/worksheet/', '/worksheet/hi/']) {
+    await pg.goto(B + u);
+    await pg.waitForFunction(() => document.querySelector('[data-signpost] a.sp-prog'));
+    const w = await pg.evaluate(() => document.documentElement.scrollWidth);
+    ok(w <= 391, u + ' fits a 390-pixel screen with its signpost', String(w));
+  }
+  await ctx.close();
+}
+
+/* The fresh audit's missing topics (Dec 2026). */
+console.log('\n— the fresh audit: synthetic data, computer use, labelling and copyright, distillation —');
+{
+  const d = await newDevice(false);
+  for (const [id, words] of [['ch16e', /synthetic data[\s\S]*Never let the model you are testing write its own test cases/], ['ch13a', /Agents that use a screen[\s\S]*computer use/],
+    ['ch17', /IT Amendment Rules, 2026[\s\S]*Content Credentials/], ['ch185', /distillation[\s\S]*terms/]]) {
+    await boot(d.page, '#/ch/' + id);
+    ok(words.test(await mainText(d.page)), id + ' teaches its new section');
+  }
+  const g = await d.page.evaluate(() => ['Synthetic data', 'Computer use', 'Content Credentials', 'Distillation'].filter(t => window.GLOSSARY.some(x => x[0] === t && x[3] === 'dg')).length);
+  ok(g === 4, 'with four new glossary terms', String(g));
+  const q = await d.page.evaluate(() => ['I632', 'I633', 'I634', 'I635'].filter(i => window.ENG.ITEMS.some(x => x.id === i)).length);
+  ok(q === 4, 'and a question for each', String(q));
+  await d.ctx.close();
+}
+
 await browser.close();
 console.log('\n' + pass + ' passed, ' + fail + ' failed\n');
 process.exit(fail ? 1 : 0);

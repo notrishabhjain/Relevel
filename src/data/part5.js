@@ -853,7 +853,7 @@ window.PART5 = [
 
 /* --------------------------------------------------------------- 26 / bk 13 */
 {
-  id:'ch13a', num:26, part:5, curriculumTier:'core', phase:3, prerequisites:['ch12t','ch1'], nextUnits:['ch14p','b5'], minutes:60, labs:['agentloop'],
+  id:'ch13a', num:26, part:5, curriculumTier:'core', phase:3, prerequisites:['ch12t','ch1'], nextUnits:['ch14p','b5'], minutes:65, labs:['agentloop'],
   title:'Agents: loops, stopping conditions and control',
   concept:'An agent picks actions, checks what came back and keeps going toward a goal. The hard part is control, not brains. You will build an agent with firm limits, add stopping conditions (rules for when to stop), and measure it against the fixed workflow from Chapter 25.',
   plan:{
@@ -1022,6 +1022,13 @@ window.PART5 = [
        ph:'Correct: … Tool calls: … Cost: … Compared with the workflow: …',
        after:'If the agent is not clearly better on a number you care about, the workflow wins. That is a fair result to bring to a review.'}
     ],
+    ["h", "Agents that use a screen"],
+    ["p", "Some agents do not call tools through a neat interface. They look at a screen and click, type and scroll, like a person at a computer. This is called <strong>computer use</strong>, and browser agents are the most common kind. They can work with old portals that have no interface for software."],
+    ["p", "That reach is also the danger. Every page the agent reads can carry hidden instructions, so a web page can try to steer it. A wrong click can submit a form, pay a bill or delete a record. And it is slower and costs more than a direct tool call."],
+    ["n", ["Use a direct tool or interface when one exists. Keep screen control for the systems that have none.", "Run it in a separate, locked-down browser or machine, with no saved logins it does not need.", "Make a person confirm any step that pays, submits, sends or deletes.", "Record every step with a screenshot, so you can see what it did."]],
+    ["key", "A screen-using agent can do anything the screen allows. Limit the screen, not just the instructions."],
+    ["q", "I633"],
+    ["c", "Last verified: November 2026", "The risks follow OWASP’s Top 10 for Agentic Applications (genai.owasp.org). Check your provider’s own guide to computer use before you build."],
     ['h','Summary'],
     ['p','Here is what to take away. An agent is a loop, and a loop needs limits: a step budget, a timeout, a cost ceiling and a place where a person steps in. Most failures come from missing control. And a second agent, or even a first one, has to earn its place with numbers.'],
     ['p','Next, Chapter 27 looks at the standards for connecting tools and agents to the things they use, like one plug shape that fits every socket.']
@@ -1050,7 +1057,7 @@ window.PART5 = [
 
 /* --------------------------------------------------------------- 27 / bk 14 */
 {
-  id:'ch14p', num:27, part:5, curriculumTier:'core', phase:3, prerequisites:['ch12t','ch13a'], nextUnits:['ch15mm'], minutes:45, labs:[],
+  id:'ch14p', num:27, part:5, curriculumTier:'core', phase:3, prerequisites:['ch12t','ch13a'], nextUnits:['ch15mm'], minutes:50, labs:[],
   title:'MCP and interoperability: standard connections to tools',
   concept:'MCP is a standard way to connect AI apps to tools and data. Think of a plug socket: any plug fits. You will see how it works. You will see what a standard does not make safe. You will sort tools by what they may change.',
   plan:{
@@ -1362,7 +1369,7 @@ window.PART5 = [
 
 /* --------------------------------------------------------------- 29 / bk 16 */
 {
-  id:'ch16e', num:29, part:5, curriculumTier:'core', phase:4, prerequisites:['ch6','ch14','ch145'], nextUnits:['ch17o','ch19pm','ch20d','b3'], minutes:60, labs:['judge'],
+  id:'ch16e', num:29, part:5, curriculumTier:'core', phase:4, prerequisites:['ch6','ch14','ch145'], nextUnits:['ch17o','ch19pm','ch20d','b3'], minutes:65, labs:['judge'],
   title:'Evaluation engineering: test sets and release gates',
   concept:'In Chapter 6 you learned to measure. Now you turn that measuring into a release process. It has a test set with a version number, scores at several levels, and a gate that decides if a change goes live.',
   plan:{
@@ -1535,6 +1542,12 @@ window.PART5 = [
     ["tb", ["Kind of eval", "Score you want", "What it tells you"], [["Capability eval", "Starts low, then climbs", "Can the system do something new?"], ["Regression suite", "Near 100%", "Did a change break something that worked?"]]],
     ["pred", {"id": "ch29-saturated", "short": true, "ph": "What you keep, and what you add", "ask": "Your answer key now scores 99% on every release, and the last three changes all scored the same. A teammate says “evals are done”. What do you do with the answer key, and what do you add?", "reveal": "The answer key is saturated, so it can no longer tell a good change from a bad one. Keep it as a regression suite, so a release that drops below about 99% is stopped. Then write new cases from real failures, such as your error-analysis piles from Chapter 14.5, so the capability eval starts low again. Also check pass^k on the hardest cases.", "then": "A flat score is a signal to write harder cases, not a sign that the work is finished."}],
     ["c", "Last verified: November 2026", "The split between capability evals and regression evals, and the idea of saturation, follow Anthropic’s engineering guide “Demystifying evals for AI agents”."],
+    ["h", "Test cases you cannot collect: synthetic data"],
+    ["p", "Some cases are rare, and some are too private to copy into a test set. A real complaint with a citizen’s Aadhaar number should not sit in a spreadsheet. So teams make <strong>synthetic data</strong>: made-up cases that look like real ones but describe nobody. This course’s own Indian test messages are made this way."],
+    ["p", "A model can write hundreds of such cases in a minute. That speed is also the risk. Cases written by a model tend to sound like that model, so they can miss the messy ways real people write. And a model that is tested on its own style can look better than it is."],
+    ["n", ["Start from real patterns: ask an expert for the shapes that really come, then generate cases in those shapes.", "Have a person read a sample of the made-up cases and throw out the ones nobody would write.", "Keep synthetic and real cases apart in the scores, so you can see if the tool does worse on real ones.", "Never let the model you are testing write its own test cases."]],
+    ["key", "Synthetic data fills gaps and protects privacy. It does not replace real cases: the score that counts is the score on real ones."],
+    ["q", "I632"],
     ['h','Summary'],
     ['p','So here is the whole chapter in a few lines. Keep a test set with a version number. Score at several levels, so a good total cannot hide a broken part. Use a model as judge only after you check it against people. Agree the pass mark before you look at the results.'],
     ['p','Next, in Chapter 30, you will see how to keep watching the system once it is live.']
@@ -1562,7 +1575,7 @@ window.PART5 = [
 
 /* --------------------------------------------------------------- 30 / bk 17 */
 {
-  id:'ch17o', num:30, part:5, curriculumTier:'core', phase:4, prerequisites:['ch115','ch15','ch16e'], nextUnits:['ch18s','ch20d','b5'], minutes:55, labs:['cache'],
+  id:'ch17o', num:30, part:5, curriculumTier:'core', phase:4, prerequisites:['ch115','ch15','ch16e'], nextUnits:['ch18s','ch20d','b5'], minutes:60, labs:['cache'],
   title:'Observability and LLMOps: traces, cost and rollback',
   concept:'When an answer is wrong, slow or expensive, you want to know why, without guessing. Think of a lost parcel: the scan list shows where it got stuck. You will design a trace record. You will treat cost as an architecture metric (a number you watch while you design). And you will give every part a version number, so any change can be rolled back (undone).',
   plan:{

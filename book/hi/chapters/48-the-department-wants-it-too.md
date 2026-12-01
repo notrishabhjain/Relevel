@@ -5,10 +5,12 @@ course: c1 c2 c3
 goals:
   - bataiye ki AI project saadharan software project se kaise alag hai, aur data gates rakhiye
   - har AI kaam ke liye ek jawaabdeh insaan ke saath AI RACI likhiye
+  - jaanchiye ki do experts labels par sahmat hain, aur data ke maalik ke saath data contract tay kijiye
   - samay-seema, threshold aur kill criterion ke saath spike plan kijiye
   - purane system mein shadow mode aur canary se, fallback ke saath, roll out kijiye
 terms:
   - RACI | shaadi ki list jo bataye kaun pakata hai, kaun paise deta hai, kisse poochha jaata hai aur kise bataya jaata hai. Har kaam ke liye ek insaan jawaabdeh, baaki kaam karte hain, kuch se salaah li jaati hai aur kuch ko bataya jaata hai | RACIs
+  - inter-annotator agreement | ek hi answer sheet jaanchte do teachers. Do experts ek hi case ko kitni baar ek jaisa label dete hain; kam sahmati ka matlab hai ki niyam saaf nahi hain | 
   - shadow mode | ek trainee driver jo chalane se pehle dekhta hai. Naya hissa asli traffic par chalta hai, par uske jawaab koi nahi dekhta; unhe log karke asal mein hue se milaya jaata hai | 
 ---
 
@@ -54,6 +56,20 @@ Pehle woh dheere the. Phir woh aisi cheezein dhoondhne lage jo team ne kabhi nah
 
 Unke do sau labels golden dataset ban gaye. Rhea ne RACI mein uske saamne unka naam likha, us insaan ki tarah jo ise taaza rakhega. Har mahine woh bees nayi asli shikayatein jodte, taaki test kabhi purana na pade. Imran ne poochha ki Mr. Pillai chhutti par gaye to kya hoga. Rhea ne ek doosra naam likha.
 
+## Doosri jodi aankhein
+
+Rhea ka data ke saath kaam abhi khatam nahi hua tha. Unhone ek doosri clerk, Mrs. Das, se wahi pachaas shikayatein label karne ko kaha, Mr. Pillai ke jawaab dekhe bina.
+
+Dono iktalees par sahmat the. Jin nau par asahmati thi, unmein zyaadatar pension numbers the. Mr. Pillai ne unhe mask kiya. Mrs. Das ne chhod diya, kyonki niyam ki sheet mein unka zikr hi nahi tha.
+
+"Agar kaam jaanne waale do log sahmat nahi ho sakte, to model bhi nahi hoga," Lakshmi ne kaha. "Is jaanch ka ek naam hai: inter-annotator agreement. Kam sahmati ka matlab hai ki niyam saaf nahi hain. Iska matlab yeh nahi ki log laparwaah hain."
+
+Unhone niyam ki sheet mein pension numbers ke baare mein ek line jodi. Agli pachaas shikayaton par dono clerk adtalees par sahmat the.
+
+Phir Rhea portal team ke paas gayin. "Jab aap form ka koi field badalte hain, to hamein kaun batata hai?" Kisi ke paas jawaab nahi tha. To unhone ek data contract likha: ek page jismein fields, unka format, woh kitni baar badalte hain, aur kisi bhi badlaav se ek hafta pehle kaun kise batayega, sab likha tha. Portal team ke lead ne us par sign kiya.
+
+"Aur jab vibhaag naya circular bheje?" Mr. Pillai ne poochha. Rhea ne uske liye bhi ek line jodi. Woh har naye circular ko flag karenge, aur Imran do din ke andar un documents ko update karenge jo guard jaanchta hai.
+
 ## Paanch din, aur pehle likha number
 
 Kisi ko nahi pata tha ki model haath ki likhaai kaafi achhe se padh sakta hai ya nahi. Isliye Rhea ne andaaza nahi maanga. Unhone spike maanga.
@@ -88,6 +104,7 @@ AI project ek loop hai, line nahi. Data ise rok sakta hai, iske jawaab badalte h
 
 - Data gates teen cheezein poochhte hain: anumati, kaafi aur taiyaar. Jo gate kabhi mana nahi karta, woh gate nahi hai.
 - AI RACI un kaamon ke liye ek jawaabdeh insaan ka naam rakhta hai jo sirf AI projects mein hote hain, raat 2 baje ke switch samet.
+- Aur labels lagane se pehle jaanchiye ki do experts sahmat hain, aur jis team ka data hai uske saath data contract likhiye.
 - Spike mein ek sawaal, samay-seema, threshold aur kill criterion hota hai, shuru hone se pehle likhe hue.
 - Purane system se ek patle darwaze se judiye. Shadow mode aur canary se roll out kijiye, har kadam par fallback ke saath.
 
