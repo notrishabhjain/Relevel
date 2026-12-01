@@ -1557,3 +1557,109 @@ p.identity{margin:.4rem 0 1rem;font-size:.95rem;color:var(--muted)}
 .resetbox button[disabled]{opacity:.45;cursor:not-allowed}
 .resetbox label.rsrow{font:inherit;font-size:.95rem;text-transform:none;letter-spacing:0;color:var(--ink);cursor:pointer;display:flex}
 .resetbox input[type=checkbox]{width:auto;margin:0}
+
+/* ================= Warmer look (Dec 2026) =================
+   The learner found every page complicated and flat: grey paper with a
+   graph-paper grid, small monospace capitals on every label, square boxes.
+   Same layout, friendlier surface: warm paper, white cards with soft corners
+   and shadows, one saffron accent for progress and "you are here", sentence-
+   case labels in the body font, and more air between things. */
+:root:not([data-theme="dark"]){
+  --paper:#FAF7F2; --raised:#FFFFFF; --sunk:#F2EDE4;
+  --ink:#1D2125; --ink-2:#434A52; --muted:#6B7177;
+  --rule:#E5DDD0; --rule-soft:#EEE8DE;
+  --verified:#0F7A6C; --verified-wash:#0F7A6C14;
+  --grid:transparent;
+  --shadow:0 1px 2px #1D21250A, 0 10px 28px -16px #1D21252E;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){ --grid:transparent; } }
+:root[data-theme="dark"]{ --grid:transparent; }
+:root{ --accent:#D25A10; --accent-wash:#D25A1016; --r:12px; }
+body{background-image:none}
+/* labels: sentence case, body font, quieter */
+.eyebrow,.callout .lbl,.stat .l,.pill,.kicker,.meta .l,.tbar .crumb,h3.sec2,.qtitle,.cplbl,.lbl,.tinylbl,.stucklbl,
+.projline .lbl,.routeline .lbl,.nblbl,.reading .rdh,.railgrp,.cabout summary,.selfcheck .scaitag,.mpk,.flbl,.chainlbl{
+  font-family:var(--sans)!important;text-transform:none!important;letter-spacing:.01em!important;font-weight:600}
+.eyebrow,.cplbl,.flbl,.nblbl{color:var(--accent)}
+.tbar .crumb{font-size:.8rem;color:var(--muted)}
+/* cards and buttons */
+.card,.callout,.lab,.qcard,.focus,.homeprog,.routepick .rpopt,.resume,.selfcheck,.chfig,.signpost.home,.capstone,.cpart,.partrow,.herecard{border-radius:var(--r)!important}
+.card,.qcard,.lab,.chfig,.focus,.homeprog,.resume{box-shadow:var(--shadow);border-color:var(--rule-soft)}
+button,.btnlink,.chip,input,textarea,select{border-radius:10px}
+button.primary,.btnlink{background:var(--ink);border-color:var(--ink)}
+.callout{border-left-width:4px}
+.keyline{border-radius:10px;background:var(--accent-wash);border-left:4px solid var(--accent);padding:.8rem 1rem}
+.cpbar i,.bar i,.hpbar i,.meter i{background:var(--accent)!important}
+.focus{border-left-color:var(--accent)!important}
+.prose p,.lbody p{line-height:1.75}
+#rail{background:var(--raised)}
+
+/* ================= lesson mode ================= */
+.lesson{padding-bottom:5rem}
+.lessonbar{position:sticky;top:3rem;z-index:15;display:grid;grid-template-columns:minmax(0,1fr) minmax(8rem,2fr) auto;gap:.6rem 1rem;align-items:center;
+  margin:0 -.5rem 1.4rem;padding:.65rem .9rem;background:color-mix(in srgb,var(--raised) 92%,transparent);backdrop-filter:blur(8px);
+  border:1px solid var(--rule-soft);border-radius:14px;box-shadow:var(--shadow)}
+.lessonbar[hidden]{display:none}
+.lessonbar .lbt{display:flex;gap:.5rem;align-items:baseline;min-width:0}
+.lessonbar .lnum{font-weight:700;color:var(--accent)}
+.lessonbar .ltitle{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lessonbar .lprog{display:flex;gap:4px;height:.55rem}
+.lessonbar .lprog i{border-radius:99px;background:var(--sunk);min-width:6px;transition:background .3s}
+.lessonbar .lprog i.past{background:var(--verified)}
+.lessonbar .lprog i.now{background:var(--accent)}
+.lessonbar .lmeta{display:flex;gap:.8rem;align-items:center;font-size:.85rem;color:var(--ink-2);white-space:nowrap}
+.lessonbar .lsall{font-size:.82rem;color:var(--muted)}
+@media (max-width:760px){
+  .lessonbar{grid-template-columns:1fr auto;top:2.7rem;margin:0 -.4rem 1rem}
+  .lessonbar .lprog{grid-column:1 / -1;order:3}
+  .lessonbar .lbt{display:none}
+  .lessonbar .lmeta{grid-column:1 / -1;justify-content:space-between}
+}
+.lpart{display:none}
+.lpart.on{display:block;animation:lfade .35s ease}
+@keyframes lfade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.lpart.on{animation:none}}
+.lpart .lbody>h3.sh:first-child{font-family:var(--serif);font-weight:500;font-size:1.75rem;line-height:1.25;margin:.2rem 0 1rem}
+.lesson .chead .chnum{display:none}
+.lesson .chead h1{margin-top:.2rem}
+.chinfo{margin:1.2rem 0 1.6rem;border:1px solid var(--rule-soft);border-radius:var(--r);background:var(--raised);padding:.1rem .9rem}
+.chinfo>summary{cursor:pointer;padding:.65rem 0;color:var(--ink-2);font-size:.92rem}
+.chinfo .chinfobody{padding:.2rem 0 .9rem}
+.lnav{display:flex;justify-content:space-between;align-items:center;gap:.8rem;margin:2.4rem 0 1rem;padding-top:1.2rem;border-top:1px solid var(--rule-soft)}
+.lnav .lnext,.lnav .lfinish{font-size:1rem;padding:.75rem 1.2rem;background:var(--accent);border-color:var(--accent);color:#fff;max-width:70%;text-align:left}
+.lnav .lnext .lnt{font-weight:400;opacity:.92}
+@media (max-width:520px){.lnav .lnext .lnt{display:none}.lnav .lnext,.lnav .lfinish{max-width:none}}
+.lnav .lback{background:none;border:1px solid var(--rule)}
+.lessonswitch{margin:.4rem 0 .8rem;font-size:.88rem}
+/* chapter done */
+.lessondone{max-width:40rem;margin:2rem auto;text-align:center}
+.lessondone[hidden]{display:none}
+.ldburst{position:relative;width:6.5rem;height:6.5rem;margin:0 auto 1.2rem}
+.ldcheck{position:absolute;inset:0;display:grid;place-items:center;border-radius:50%;background:var(--verified);color:#fff;font-size:3rem;font-weight:700;animation:ldpop .5s cubic-bezier(.2,1.4,.4,1)}
+.ldburst i{position:absolute;left:50%;top:50%;width:.55rem;height:.55rem;margin:-.275rem;border-radius:2px;background:var(--accent);
+  transform:rotate(var(--a)) translateY(0);opacity:0;animation:ldfly .9s .15s ease-out forwards}
+.ldburst i:nth-child(odd){background:var(--verified)}
+@keyframes ldpop{from{transform:scale(.3);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes ldfly{0%{opacity:1;transform:rotate(var(--a)) translateY(0)}100%{opacity:0;transform:rotate(var(--a)) translateY(-4.6rem)}}
+@media (prefers-reduced-motion:reduce){.ldcheck,.ldburst i{animation:none}.ldburst i{display:none}}
+.ldtitle{font-family:var(--serif);font-weight:500;font-size:2.2rem;margin:.2rem 0}
+.ldsub{color:var(--ink-2);margin:0 0 1.6rem}
+.ldcan{text-align:left;background:var(--raised);border:1px solid var(--rule-soft);border-radius:var(--r);box-shadow:var(--shadow);padding:1rem 1.2rem;margin-bottom:1.2rem}
+.ldcan h3{margin:0 0 .4rem;font-size:1rem}
+.ldstats{display:grid;grid-template-columns:repeat(auto-fit,minmax(12rem,1fr));gap:.8rem;margin-bottom:1.4rem}
+.ldstat{display:flex;flex-direction:column;gap:.3rem;padding:.9rem 1rem;background:var(--raised);border:1px solid var(--rule-soft);border-radius:var(--r);text-align:left}
+.ldstat b{font-size:1.5rem}
+.ldstat span{color:var(--ink-2);font-size:.9rem}
+.ldact{display:flex;flex-direction:column;align-items:center;gap:.8rem}
+.ldact .ldnext{background:var(--accent);border-color:var(--accent);font-size:1.02rem;padding:.75rem 1.3rem}
+.ldguard{margin-top:1.2rem;text-align:left}
+.lesson .chead{margin-top:.4rem;padding-top:0}
+.railsec h2,.brand .ed,.brand .pct,.syncpill,.railpart .rpt b,.rpp,.nnum{font-family:var(--sans)!important;text-transform:none!important;letter-spacing:.01em!important}
+.railsec h2{font-size:.78rem;font-weight:600;color:var(--muted)}
+.brand .pct{font-size:.8rem;color:var(--ink-2)}
+.brand .ed{font-size:.78rem;color:var(--muted)}
+.syncpill{font-size:.78rem}
+.focus .fstreak{display:flex;align-items:center;gap:.6rem;margin:.9rem 0 0;font-size:.92rem;color:var(--ink-2)}
+.focus .fstreak .fsdays{display:inline-grid;place-items:center;min-width:2.1rem;height:2.1rem;padding:0 .4rem;border-radius:99px;background:var(--accent-wash);color:var(--accent);font-weight:700}
+.lesson .chtrail.lstory{margin:.2rem 0 .8rem;display:flex}
+.lesson .chtrail.lstory a.story{border:1px solid var(--rule);border-radius:99px;padding:.3rem .8rem;font-size:.88rem;text-decoration:none;color:var(--ink-2);background:var(--raised)}

@@ -1026,6 +1026,11 @@ function focusCard(){
     box.appendChild(h('div',{class:'fprog'},[
       h('span',{class:'cpbar big'},h('i',{style:'width:'+pr.pct+'%'})),
       h('span',{class:'dim',text:T('{n} of {of} steps done').replace('{n}',pr.done).replace('{of}',pr.total)})]));
+    /* a reason to come back tomorrow: days in a row, and a word for the week so far */
+    const sd=window.ENG&&window.ENG.streakDetail?window.ENG.streakDetail(S):{days:0};
+    box.appendChild(h('p',{class:'fstreak'},[
+      h('span',{class:'fsdays',text:String(sd.days||0)}),
+      h('span',{text:sd.days>1?T('days in a row. Keep it going: one step today is enough.'):sd.days===1?T('day so far. Come back tomorrow to make it two.'):T('Do one step today to start your streak.')})]));
   };
   draw();
   return box;
@@ -1450,6 +1455,147 @@ function renderChapter(c){
       text:'← '+CH[CH.indexOf(c)-1].num+'. '+T(CH[CH.indexOf(c)-1].title)}):h('span'),
     next?h('a',{href:'#/ch/'+next.id,text:next.num+'. '+T(next.title)+' →'}):h('span')]));
   return w;
+}
+
+/* ---------------- lesson mode: one part at a time ----------------
+
+   The learner's own ask (Dec 2026): a chapter was one page of 13,000 to
+   18,000 pixels, opened by a stack of route and project boxes, with no sense
+   of how far through you were. Lesson mode keeps every block exactly as the
+   chapter renders it, and only arranges the page:
+   - the chapter info (where it sits, what it stands on, checkpoints) folds
+     into one line, "About this chapter";
+   - the walkthrough splits at its own section headings into parts, and the
+     project task and wrap-up after it become the last parts;
+   - one part shows at a time, with "Part 2 of 6 · about 8 min left" and a
+     bar at the top, and Back / Continue at the bottom;
+   - Finish marks the chapter complete and opens a "Chapter done" screen with
+     what you can now do, your progress, your streak and the next step.
+   S.lessonAll shows the whole chapter on one page instead; S.lpos keeps your
+   place in each chapter. Links into a part (#/ch/x#id) open that part. */
+let LESSON=null;
+function lessonize(w,c){
+  window.LESSON_REVEAL=null; LESSON=null;
+  if(S.lessonAll){
+    w.insertBefore(h('p',{class:'lessonswitch'},[h('button',{class:'linkbtn lsone',onclick:()=>{delete S.lessonAll;save();route();}},T('Show one part at a time'))]),w.firstChild);
+    return w;
+  }
+  const story=w.querySelector('#story');
+  if(!story) return w;
+  const words=el=>(el.textContent||'').trim().split(/\s+/).filter(Boolean).length;
+  const live=el=>!!(el.querySelector&&el.querySelector('input,textarea,button,select,.qslot,.chfig,[data-fig]'));
+  /* 1. what comes before the walkthrough */
+  const pre=[]; for(const n of [...w.children]){ if(n===story) break; pre.push(n); }
+  const head=pre.find(n=>n.classList&&n.classList.contains('chead'));
+  const keep=new Set([head, ...pre.filter(n=>n.classList&&(n.classList.contains('selfcheck')||n.classList.contains('learn')||n.classList.contains('synth')))]);
+  const info=h('details',{class:'chinfo'},[h('summary',{text:T('About this chapter: where it sits, what it builds on, your checkpoints')})]);
+  const infoBody=h('div',{class:'chinfobody'}); info.appendChild(infoBody);
+  pre.forEach(n=>{ if(!keep.has(n)) infoBody.appendChild(n); });
+  /* 2. the walkthrough, split at its headings */
+  const heads=[...story.querySelectorAll('h3.sh')];
+  const segs=[];
+  if(heads.length){
+    const box=heads[0].parentElement;
+    let cur={title:T('Getting started'),nodes:[]};
+    [...box.childNodes].forEach(n=>{
+      if(n.nodeType===1&&n.matches('h3.sh')&&n.parentElement===box){ if(cur.nodes.length) segs.push(cur); cur={title:n.textContent.trim(),nodes:[n]}; }
+      else cur.nodes.push(n);
+    });
+    if(cur.nodes.length) segs.push(cur);
+    /* anything in the story outside that box (a section label) goes with the first part */
+    const outside=[...story.childNodes].filter(n=>!n.contains(box));
+    if(segs[0]) segs[0].nodes=outside.concat(segs[0].nodes);
+  } else segs.push({title:T('The chapter'),nodes:[...story.childNodes]});
+  /* fold a tiny part with nothing to do into the next one */
+  for(let i=0;i<segs.length-1;i++){
+    const tmp=h('div'); segs[i].nodes.forEach(n=>tmp.appendChild(n.cloneNode(true)));
+    if(words(tmp)<45&&!live(tmp)){ segs[i+1].nodes=segs[i].nodes.concat(segs[i+1].nodes); segs[i+1].title=segs[i].title===T('Getting started')?segs[i+1].title:segs[i+1].title; segs.splice(i,1); i--; }
+  }
+  /* 3. after the walkthrough: the project task, then everything else */
+  const post=[]; let seen=false;
+  for(const n of [...w.children]){ if(n===story){seen=true;continue;} if(seen) post.push(n); }
+  const cap=post.filter(n=>n.classList&&n.classList.contains('capstone'));
+  const rest=post.filter(n=>!cap.includes(n));
+  if(cap.length) segs.push({title:T('Your project task'),nodes:cap});
+  segs.push({title:T('Wrap up'),nodes:rest,last:true});
+  /* 4. build the page */
+  const out=h('div',{class:'wrap lesson'});
+  const total=segs.reduce((a,s)=>{ const t=h('div'); s.nodes.forEach(n=>t.appendChild(n.cloneNode(true))); s.w=Math.max(1,words(t)); return a+s.w; },0);
+  const mins=c.minutes||30;
+  const bar=h('div',{class:'lessonbar'});
+  out.appendChild(bar);
+  const p1=h('div',{class:'lpart lfirst'});
+  if(head) p1.appendChild(head);
+  pre.filter(n=>keep.has(n)&&n!==head).forEach(n=>p1.appendChild(n));
+  /* "Read it as a story" stays in sight: the book chapter is meant to come first */
+  const story1=info.querySelector('a.story');
+  if(story1){ story1.textContent='\u275d '+T('Read it as a story first'); p1.insertBefore(h('nav',{class:'chtrail lstory'},[story1]),head?head.nextSibling:p1.firstChild); }
+  p1.appendChild(info);
+  const parts=segs.map((sg,i)=>{
+    const el=i===0?p1:h('div',{class:'lpart'});
+    const body=h('div',{class:sg.last||sg.title===T('Your project task')?'lbody':'lbody prose'});
+    sg.nodes.forEach(n=>body.appendChild(n));
+    el.appendChild(body);
+    return el;
+  });
+  const done=h('div',{class:'lessondone',hidden:'hidden'});
+  parts.forEach(p=>out.appendChild(p));
+  out.appendChild(done);
+  const fmt=m=>m>=90?T('about {h} hours').replace('{h}',Math.round(m/30)/2):T('about {m} min').replace('{m}',Math.max(1,Math.round(m)));
+  let at=Math.min((S.lpos||{})[c.id]||0,parts.length-1);
+  if(S.done[c.id]&&!(S.lpos||{})[c.id]) at=0;
+  function nav(i){
+    const row=h('div',{class:'lnav'});
+    row.appendChild(i>0?h('button',{class:'lback',onclick:()=>show(i-1,true)},'‹ '+T('Back')):h('span'));
+    if(i<parts.length-1) row.appendChild(h('button',{class:'primary lnext',onclick:()=>show(i+1,true)},[h('span',{class:'lnk',text:T('Continue')}),h('span',{class:'lnt',text:': '+segs[i+1].title+' →'})]));
+    else row.appendChild(h('button',{class:'primary lfinish',onclick:finish},S.done[c.id]?T('See your progress')+' →':T('Finish the chapter')+' ✓'));
+    return row;
+  }
+  parts.forEach((p,i)=>{ p.appendChild(nav(i)); });
+  function drawBar(i){
+    const before=segs.slice(0,i).reduce((a,s)=>a+s.w,0), left=mins*(total-before)/total;
+    bar.innerHTML='';
+    bar.append(
+      h('div',{class:'lbt'},[h('span',{class:'lnum',text:String(c.num)}),h('span',{class:'ltitle',text:T(c.title)})]),
+      h('div',{class:'lprog',role:'progressbar','aria-valuemin':'0','aria-valuemax':String(parts.length),'aria-valuenow':String(i+1)},
+        segs.map((s,j)=>h('i',{class:j<i?'past':j===i?'now':'',style:'flex:'+s.w,title:s.title}))),
+      h('div',{class:'lmeta'},[h('span',{class:'lpos',text:T('Part {i} of {n}').replace('{i}',i+1).replace('{n}',parts.length)+' · '+fmt(left)+' '+T('left')}),
+        h('button',{class:'linkbtn lsall',onclick:()=>{S.lessonAll=true;save();route();}},T('Whole chapter'))]));
+  }
+  function show(i,scroll){
+    at=i; done.hidden=true;
+    parts.forEach((p,j)=>p.classList.toggle('on',j===i));
+    bar.hidden=false; drawBar(i);
+    S.lpos=S.lpos||{}; S.lpos[c.id]=i; save();
+    if(scroll) window.scrollTo(0,0);
+  }
+  function finish(){
+    if(!S.done[c.id]){ S.done[c.id]=true; S.sittings.push({ch:c.id,at:Date.now()}); updateProgress(); renderRail(); }
+    S.lpos=S.lpos||{}; delete S.lpos[c.id]; save();
+    parts.forEach(p=>p.classList.remove('on')); bar.hidden=true;
+    done.innerHTML=''; done.hidden=false;
+    const R=window.ROUTE, pr=R&&R.progressOf?R.progressOf(S,R.STEPS):null, nx=R&&R.nextStep?R.nextStep(S):null;
+    const sd=window.ENG&&window.ENG.streakDetail?window.ENG.streakDetail(S):{days:0};
+    const hi=S.lang==='hi';
+    done.append(
+      h('div',{class:'ldburst','aria-hidden':'true'},[h('span',{class:'ldcheck',text:'✓'})].concat(Array.from({length:12},(_,k)=>h('i',{style:'--a:'+(k*30)+'deg'})))),
+      h('h2',{class:'ldtitle',text:T('Chapter {n} done').replace('{n}',c.num)}),
+      h('p',{class:'ldsub',text:T(c.title)}),
+      (c.takeaway||[]).length?h('div',{class:'ldcan'},[h('h3',{text:T('You can now')}),h('ul',{class:'plain'},c.takeaway.map(t=>h('li',{html:T(t)})))]):null,
+      h('div',{class:'ldstats'},[
+        pr?h('div',{class:'ldstat'},[h('b',{text:pr.done+' / '+pr.total}),h('span',{text:T('steps done on your route')}),h('span',{class:'cpbar big'},h('i',{style:'width:'+pr.pct+'%'}))]):null,
+        h('div',{class:'ldstat'},[h('b',{text:String(sd.days||1)}),h('span',{text:T(sd.days>1?'days in a row':'day in a row: come back tomorrow to make it two')})])]),
+      h('div',{class:'ldact'},[
+        nx?h('a',{class:'btnlink ldnext',href:R.stepHref(nx,hi).replace(/^\/app\/(#\/)/,'$1')},T('Next')+': '+stepTitle(nx)+' →'):h('a',{class:'btnlink',href:'#/'},T('Back to your home')+' →'),
+        h('button',{class:'linkbtn ldagain',onclick:()=>show(0,true)},T('Look back over the chapter'))]),
+      h('div',{class:'ldguard',html:sittingGuard()}));
+    window.scrollTo(0,0);
+  }
+  /* a link to something inside a part opens that part */
+  window.LESSON_REVEAL=el=>{ const i=parts.findIndex(p=>p.contains(el)); if(i>=0&&!parts[i].classList.contains('on')) show(i,false); };
+  LESSON={show,finish,parts};
+  show(at,false);
+  return out;
 }
 
 /* The step after a chapter on the route, with a label and a link. */
@@ -3406,7 +3552,7 @@ function route(){
   const MOVED={b8:'ch21cap'};
   if(parts[0]==='ch'&&MOVED[parts[1]]){location.replace('#/ch/'+MOVED[parts[1]]);return;}
   if(parts[0]==='ch'&&byId[parts[1]]){
-    const c=byId[parts[1]];node=renderChapter(c);
+    const c=byId[parts[1]];node=lessonize(renderChapter(c),c);
     crumb=partName(c.part)+' · Chapter '+c.num;
     document.title=c.num+'. '+c.title+' — AI From Zero';
   } else if(parts[0]==='practice'){
@@ -3457,7 +3603,7 @@ function route(){
   /* a secondary hash (#/exercises#E01) targets an element on the rendered page */
   const anchor=location.hash.split('#')[2];
   if(anchor){const el=document.getElementById(anchor);
-    if(el){el.scrollIntoView({block:'start'});return;}}
+    if(el){if(window.LESSON_REVEAL)window.LESSON_REVEAL(el);el.scrollIntoView({block:'start'});return;}}
   window.scrollTo(0,0);
   $('#rail').classList.remove('open');
   try{renderNextBar();}catch(e){}
@@ -3694,7 +3840,9 @@ function renderNextBar(){
   document.body.classList.toggle('hasnext',!!nx);
   /* the focused home already shows this step as its whole page */
   const homeNow=(location.hash.replace(/^#\/?/,'').split('#')[0]==='')&&!S.homeAll;
-  if(!nx||homeNow){ bar.hidden=true; document.body.classList.toggle('hasnext',false); return; }
+  /* a chapter in lesson mode has its own Continue button; the bar would compete with it */
+  const inLesson=/^#\/ch\//.test(location.hash)&&!S.lessonAll;
+  if(!nx||homeNow||inLesson){ bar.hidden=true; document.body.classList.toggle('hasnext',false); return; }
   bar.hidden=false;
   const title=nx.kind==='chapter'?nx.num+'. '+T(nx.title):(hi&&nx.titleHi?nx.titleHi:T(nx.title));
   const kind={chapter:T('Chapter'),read:T('Book'),try:T('Try'),look:T('Look back')}[nx.kind]||'';
@@ -3706,7 +3854,7 @@ function renderNextBar(){
     h('span',{class:'nbmeta',text:kind+(nx.mins?' · ~'+nx.mins+' '+T('min'):'')})]));
   if(onIt){
     bar.appendChild(h('button',{class:'primary nbgo',onclick:()=>{
-      const d=$('#chdone'); if(d){ d.scrollIntoView({block:'center',behavior:'smooth'}); d.focus({preventScroll:true}); }
+      const d=$('#chdone'); if(d){ if(window.LESSON_REVEAL)window.LESSON_REVEAL(d); d.scrollIntoView({block:'center',behavior:'smooth'}); d.focus({preventScroll:true}); }
     }},T('Finished? Mark it complete')+' ↓'));
   } else {
     bar.appendChild(h('a',{class:'primary nbgo',href:R.stepHref(nx,hi).replace(/^\/app\/(#\/)/,'$1')},

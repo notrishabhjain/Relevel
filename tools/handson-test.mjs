@@ -119,6 +119,8 @@ page.on('pageerror', e => errors.push(e.message));
 await page.goto(BASE + '/app/');
 await page.evaluate(f => {
   localStorage.setItem('aifz.pyodideUrl', '/_pyodide/');
+  /* chapters open one part at a time; these tests run every cell, so open them whole */
+  if (window.STORE) { window.STORE.S.lessonAll = true; window.STORE.flush(); }
   localStorage.setItem('aifz.llm', JSON.stringify({ provider: 'custom', base: f, keys: { custom: 'test-key' }, route: 'site', chat: 'fake-chat', embed: 'fake-embed' }));
 }, FAKE);
 const runCell = async (loc) => {

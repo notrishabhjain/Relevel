@@ -420,6 +420,17 @@ button.nc-done{font:600 .95rem var(--sans);padding:.65rem 1.1rem;border-radius:6
 .ws-toggle{margin:.4rem 0 1.4rem}
 button.linkish{background:none;border:0;padding:0;font:inherit;color:var(--accent);text-decoration:underline;cursor:pointer}
 html.js body:not(.ws-showall) .ws-all{display:none}
+/* warmer look (Dec 2026): softer corners and shadows, sentence-case labels, a saffron "do this now" */
+.panel,details.tp,#ws-journey{border-radius:14px;border-color:var(--rule-soft);box-shadow:0 1px 2px #1D21250A,0 10px 28px -16px #1D21252E}
+button,textarea,input{border-radius:10px}
+a.nc-go{background:var(--hot);border-radius:12px}
+button.nc-done{border-radius:12px}
+.it.now{background:var(--hot-wash)}
+.it.now .ib::after{background:var(--hot);text-transform:none;letter-spacing:.01em;border-radius:6px}
+.tag{text-transform:none;letter-spacing:.01em;border-radius:6px}
+.nc-lbl{color:var(--hot)!important;text-transform:none!important;letter-spacing:.01em!important}
+.pbar i{background:var(--hot)!important}
+details.tp>summary{border-radius:14px}
 a.nc-go:focus-visible{outline:3px solid var(--accent-wash);outline-offset:2px}
 .nc-alldone{font:600 1.2rem var(--serif)}
 details.how,details.tools{margin:.8rem 0 0;border-top:1px solid var(--rule-soft);padding-top:.6rem}
