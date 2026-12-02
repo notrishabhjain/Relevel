@@ -243,7 +243,8 @@ await page.waitForSelector('.pyscratch textarea');
 await page.locator('.pyscratch textarea').first().fill('print(open("sheets/2-2-testing-prompts.csv").read())');
 out = await runCell(page.locator('.pyscratch .pycell').first());
 ok(/runs,\n4,100/.test(out), 'and the notebook reads it as a CSV file', out.slice(0, 160));
-await page.goto(BASE + '/app/#/project');
+await page.goto(BASE + '/app/#/project#samples');   /* the starter sentences sit in a fold; a link to them opens it */
+await page.waitForTimeout(400);
 await page.locator('button', { hasText: 'Open these ten as your answer key' }).click();
 await page.waitForSelector('.sheet .shcell');
 ok(/#\/sheets\/answer-key/.test(page.url()) && (await page.locator('.shcell[data-r="1"][data-c="2"]').inputValue()).includes('Rahul Verma'),

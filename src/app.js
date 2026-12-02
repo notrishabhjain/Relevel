@@ -1457,6 +1457,67 @@ function renderChapter(c){
   return w;
 }
 
+/* ---------------- the other long pages, one thing at a time ----------------
+   Same idea as the home and lesson mode (Dec 2026): what you need now comes
+   first and open; everything else folds into one line each. Nothing is
+   removed, and a link to anything inside a fold opens it. */
+function foldBox(cls,summary,nodes,open){
+  const d=h('details',{class:'pfold '+(cls||'')},[h('summary',{},summary)]);
+  const b=h('div',{class:'pfoldbody'}); nodes.forEach(n=>b.appendChild(n)); d.appendChild(b);
+  if(open) d.open=true;
+  return d;
+}
+function simplifyPage(key,node){
+  const root=node&&node.firstElementChild&&node.firstElementChild.tagName!=='HEADER'?node:node;
+  const box=node.querySelector('.phead')?node.querySelector('.phead').parentElement:node;
+  if(key==='start'){
+    if(S.routeAll){ box.insertBefore(h('p',{class:'lessonswitch'},[h('button',{class:'linkbtn routeone',onclick:()=>{delete S.routeAll;save();route();}},T('Show this month first'))]),box.querySelector('.phead').nextSibling); return node; }
+    const months=[...box.querySelectorAll(':scope > section.hubmonth')];
+    const here=months.find(m=>m.querySelector('.gday.today'))||months.find(m=>m.querySelector('.gday:not(.done)'))||months[0];
+    const rest=[...box.children].filter(n=>!n.classList.contains('phead')&&!n.classList.contains('gprog')&&!n.classList.contains('gstate')&&n!==here);
+    const wk=(window.ROUTE&&window.ROUTE.WEEKS||[]).length;
+    const fold=foldBox('routerest',[T('See all {n} weeks, the book and plan links, and calendar settings').replace('{n}',wk)],rest,false);
+    fold.addEventListener('toggle',()=>{ if(fold.open){ S.routeAll=true; save(); } });
+    if(here) here.after(fold); else box.appendChild(fold);
+    return node;
+  }
+  if(key==='project'){
+    const cur=window.ENG&&window.ENG.currentChapter?window.ENG.currentChapter(S):null;
+    const stg=cur&&window.stageOfChapter?window.stageOfChapter(cur.c.id):null;
+    const stages=[...box.querySelectorAll(':scope > section.stagebox')];
+    const about=[...box.querySelectorAll(':scope > section.part:not(.stagebox)')];
+    stages.forEach(sec=>{
+      const n=(sec.id||'').replace('stage-s',''), t=(sec.querySelector('h2,h3')||{}).textContent||'';
+      const open=stg?sec.id==='stage-'+stg.id:n==='1';
+      const d=foldBox('stagefold'+(open?' now':''),[h('span',{class:'sfn',text:n}),h('span',{class:'sft',text:t.replace(/^\d+/,'').trim()}),open?h('span',{class:'pill ok',text:T('You are here')}):null],[],open);
+      sec.replaceWith(d); d.querySelector('.pfoldbody').appendChild(sec);
+    });
+    if(about.length){
+      const first=about[0];
+      const holder=h('div',{class:'aboutfolds'});
+      first.before(holder);
+      about.forEach(sec=>{ const t=((sec.querySelector('h2,h3')||{}).textContent||'').replace(/^◈/,'').trim();
+        holder.appendChild(foldBox('aboutfold',[t],[sec],false)); });
+      holder.before(h('h2',{class:'sec',text:T('About the project')}));
+    }
+    return node;
+  }
+  if(key==='skills'){
+    const doms=[...box.querySelectorAll(':scope > section.part')];
+    let opened=false;
+    doms.forEach(sec=>{
+      const head=sec.querySelector('.parthead,.domhead')||sec.firstElementChild;
+      const name=(sec.querySelector('h2')||{}).textContent||sec.id, idx=(sec.querySelector('.idx')||{}).textContent||'';
+      const n=sec.querySelectorAll('.skrow,.skillrow,a[href^="#/skill/"]').length;
+      const d=foldBox('domfold',[h('span',{class:'dfn',text:name}),h('span',{class:'dfm',text:idx+(n?' · '+n+' '+T('skills'):'')})],[],!opened);
+      opened=true;
+      sec.replaceWith(d); d.querySelector('.pfoldbody').appendChild(sec);
+    });
+    return node;
+  }
+  return node;
+}
+
 /* ---------------- lesson mode: one part at a time ----------------
 
    The learner's own ask (Dec 2026): a chapter was one page of 13,000 to
@@ -2881,6 +2942,7 @@ function renderRail(){
 
   r.appendChild(sec('Practise and check',[
     ['#/practice','▶','Practice: questions'],
+    ['#/interview','◇','Interview practice'],
     ['#/setup','⚙','Connect a model'],
     ['#/skills','▦','My skills']]));
 
@@ -3170,16 +3232,81 @@ function portfolioFiles(){
   files.push({name:'decision-log.md',text:log('adr','Decision Log')});
   files.push({name:'failure-log.md',text:log('fail','Failure Log')});
   files.push({name:'track-c/delivery-plan.md',text:log('delivery','Track C delivery plan')});
+  files.push({name:'interview-practice.md',text:interviewMarkdown()});
   const sheets=(window.SHEETS&&window.SHEETS.files)?window.SHEETS.files():[];
   sheets.forEach(f=>files.push({name:'sheets/'+f.name,text:f.csv}));
   const readme='# AI From Zero: portfolio pack\n\n_Exported '+day+'_\n\n'+
     '- '+filled.length+' filled template copies, in `templates/`\n'+
     '- The Decision Log and the Failure Log\n'+
     '- The Track C delivery plan, in `track-c/`\n'+
+    '- Your interview practice drafts\n'+
     '- '+sheets.length+' sheets as CSV, in `sheets/`\n\n'+
     'Check every file for keys and real personal data before you publish any of it.\n';
   files.unshift({name:'README.md',text:readme});
   return files;
+}
+/* ---------------- interview practice (the audit's hiring proof) ----------------
+   Twelve questions an AI project or product manager is asked (src/data/interview.js),
+   each with the four points a strong answer covers and the chapter that teaches
+   it. One question open at a time; the draft and the ticks are saved in S.iv, a
+   two-minute timer helps you say it out loud, and the case study template is the
+   material every answer should draw on. Drafts go into the Portfolio Pack. */
+function interviewMarkdown(){
+  const IV=window.INTERVIEW||{questions:[],groups:[]}; S.iv=S.iv||{};
+  let md='# '+T('Interview practice: your drafts')+'\n\n';
+  IV.questions.forEach(q=>{ const r=S.iv[q.id]||{};
+    md+='## '+T(q.q)+'\n\n'+((r.a||'').trim()||'_'+T('Not drafted yet.')+'_')+'\n\n';
+    md+=q.covers.map((c,i)=>'- ['+((r.c||[])[i]?'x':' ')+'] '+T(c)).join('\n')+'\n\n'; });
+  return md;
+}
+function pageInterview(){
+  const IV=window.INTERVIEW||{questions:[],groups:[]}; S.iv=S.iv||{};
+  const w=h('div',{class:'wrap interview'});
+  w.appendChild(h('header',{class:'phead'},[h('h1',{text:T('Interview practice')}),
+    h('p',{text:T('Twelve questions an AI project or product manager is asked, with what a strong answer covers. Draft your answer, tick what it covers, then say it out loud in two minutes.')})]));
+  const sum=h('div',{class:'ivsum'}); w.appendChild(sum);
+  const drawSum=()=>{ const qs=IV.questions, drafted=qs.filter(q=>((S.iv[q.id]||{}).a||'').trim().length>20).length;
+    const pts=qs.reduce((a,q)=>a+((S.iv[q.id]||{}).c||[]).filter(Boolean).length,0), all=qs.length*4;
+    sum.innerHTML='';
+    sum.append(h('div',{class:'ivstat'},[h('b',{text:T('{n} of {of} questions drafted').replace('{n}',drafted).replace('{of}',qs.length)}),h('span',{class:'cpbar big'},h('i',{style:'width:'+Math.round(drafted*100/qs.length)+'%'}))]),
+      h('div',{class:'ivstat'},[h('b',{text:T('{n} of {of} points covered').replace('{n}',pts).replace('{of}',all)}),h('span',{class:'cpbar big'},h('i',{style:'width:'+Math.round(pts*100/all)+'%'}))])); };
+  drawSum();
+  w.appendChild(h('div',{class:'callout ivcase'},[h('span',{class:'lbl',text:T('Build your answers on your own case study first:')}),
+    h('p',{},[h('a',{href:'#/templates/casestudy',text:T('Open the case study template')+' →'}),' ',T('Never use real names, ID numbers, case numbers or confidential figures. Round numbers or give ranges.')])]));
+  let timer=null;
+  IV.groups.forEach(([g,title])=>{
+    w.appendChild(h('h2',{class:'sec',text:T(title)}));
+    IV.questions.filter(q=>q.g===g).forEach(q=>{
+      const r=S.iv[q.id]=S.iv[q.id]||{a:'',c:[]};
+      const det=h('details',{class:'ivq',id:'iv-'+q.id});
+      const cnt=h('span',{class:'ivcnt'});
+      const upd=()=>{ const n=(r.c||[]).filter(Boolean).length; cnt.textContent=n+' / 4'; cnt.classList.toggle('ok',n===4); det.classList.toggle('drafted',(r.a||'').trim().length>20); drawSum(); };
+      det.appendChild(h('summary',{},[h('span',{class:'ivqt',text:T(q.q)}),cnt]));
+      const ta=h('textarea',{rows:5,class:'ivans',placeholder:T('Your answer, in a few lines')}); ta.value=r.a||'';
+      ta.addEventListener('input',()=>{r.a=ta.value;save();upd();});
+      const ul=h('ul',{class:'ivcov'},q.covers.map((c,i)=>{
+        const cb=h('input',{type:'checkbox',id:'ivc-'+q.id+'-'+i}); cb.checked=!!(r.c||[])[i];
+        cb.addEventListener('change',()=>{r.c=r.c||[];r.c[i]=cb.checked;save();upd();});
+        return h('li',{},[cb,h('label',{for:'ivc-'+q.id+'-'+i,text:' '+T(c)})]); }));
+      const tm=h('span',{class:'ivtime'});
+      const tb=h('button',{class:'sm ivtimer',onclick:()=>{
+        if(timer){clearInterval(timer.id); const was=timer.b; timer.t.textContent=''; was.textContent=T('Start a 2-minute timer'); timer=null; if(was===tb)return;}
+        let left=120; tb.textContent=T('Stop'); tm.textContent='2:00';
+        timer={b:tb,t:tm,id:setInterval(()=>{ left--; tm.textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0');
+          if(left<=0){clearInterval(timer.id); tm.textContent=T('Time is up. Say your last sentence and stop.'); tb.textContent=T('Start a 2-minute timer'); timer=null;} },1000)}; }},T('Start a 2-minute timer'));
+      const ch=byId[q.ch];
+      det.appendChild(h('div',{class:'ivbody'},[
+        h('p',{class:'ivlbl',text:T('A strong answer covers')}), ul, ta,
+        h('div',{class:'ivrow'},[tb,tm, ch?h('a',{class:'ivlearn',href:'#/ch/'+ch.id,text:T('Learn it in')+' '+ch.num+'. '+T(ch.title)+' →'}):null])]));
+      det.addEventListener('toggle',()=>{ if(det.open) w.querySelectorAll('details.ivq[open]').forEach(o=>{ if(o!==det) o.open=false; }); });
+      upd();
+      w.appendChild(det);
+    });
+  });
+  const first=IV.questions.find(q=>((S.iv[q.id]||{}).a||'').trim().length<=20);
+  if(first){ const d=w.querySelector('#iv-'+first.id); if(d) d.open=true; }
+  w.appendChild(packButton());
+  return w;
 }
 function exportPortfolioPack(){
   const a=h('a',{href:URL.createObjectURL(zipBlob(portfolioFiles())),download:'ai-from-zero-portfolio-pack.zip'});
@@ -3526,12 +3653,12 @@ const ROUTES={'':()=>V().dashboard(),'library':pageHome,'start':pageStart,
   'workbench':()=>window.PY.page(),'playground':()=>window.PLAYGROUND.page(),
   'notebook':pageNotebook,'ledger':pageLedger,
   'project':pageProject,
-  'later':pageLater,'glossary':pageGlossary,'vendor':pageVendor,'map':pageMap,'card':pageCard,
+  'later':pageLater,'interview':pageInterview,'glossary':pageGlossary,'vendor':pageVendor,'map':pageMap,'card':pageCard,
   'appendix':pageAppendix,'evidence':pageEvidence,
   'decisions':pageDecisionLog,'failures':pageFailureLog,
   'progress':pageProgress,'labs':pageLabs,'data':()=>V().data(),
   'studio':()=>window.STUDIO.studio([])};
-const CRUMB={'':'Home','library':'The course map','start':'Your route','skills':'My skills','analytics':'How I am doing over time',
+const CRUMB={'':'Home','interview':'Interview practice','library':'The course map','start':'Your route','skills':'My skills','analytics':'How I am doing over time',
   'exercises':'Longer exercises','processes':'Repeatable work routines','practice':'Practice','skill':'Skill',
   'data':'My data and backups','studio':'Edit this course','install':'Install on iPad or phone',
   'language':'Language','setup':'Connect a model','workbench':'Workbench','playground':'Playground','sheets':'Sheets','appendix':'Worksheet, question bank, sources','project':'Your project',
@@ -3584,6 +3711,7 @@ function route(){
   }
   main.appendChild(node);
   pageVisual(parts[0]||'',parts[1]||'',node);
+  if(['start','project','skills'].includes(parts[0])&&!parts[1]) simplifyPage(parts[0],node);
   if(window.FIGS) window.FIGS.mount(main,{lang:S.lang==='hi'?'hi':'en'});
   /* Hinglish on and not one line of this page had a translation. That is a
      real fault — most likely this device is reading content the translations
@@ -3603,7 +3731,7 @@ function route(){
   /* a secondary hash (#/exercises#E01) targets an element on the rendered page */
   const anchor=location.hash.split('#')[2];
   if(anchor){const el=document.getElementById(anchor);
-    if(el){if(window.LESSON_REVEAL)window.LESSON_REVEAL(el);el.scrollIntoView({block:'start'});return;}}
+    if(el){if(window.LESSON_REVEAL)window.LESSON_REVEAL(el);for(let a=el;a;a=a.parentElement){if(a.tagName==='DETAILS')a.open=true;}el.scrollIntoView({block:'start'});return;}}
   window.scrollTo(0,0);
   $('#rail').classList.remove('open');
   try{renderNextBar();}catch(e){}
@@ -3673,7 +3801,7 @@ function buildIndex(){
     {k:'page',t:'The Labs',h:'#/labs'},{k:'page',t:'Red-Mark Map',h:'#/map'},
     {k:'page',t:'Prediction Ledger',h:'#/ledger'},{k:'page',t:'Notebook',h:'#/notebook'},
     {k:'page',t:'System Card',h:'#/card'},{k:'page',t:'Vendor Deck',h:'#/vendor'},
-    {k:'page',t:'Glossary',h:'#/glossary'},
+    {k:'page',t:'Glossary',h:'#/glossary'},{k:'page',t:'Interview practice',h:'#/interview'},
     {k:'page',t:'Where You Are',h:'#/progress'},
     {k:'page',t:'Appendices',h:'#/appendix'},
     {k:'page',t:'The Artifact Vault \u2014 29 artifacts and the study map',h:'#/evidence'},

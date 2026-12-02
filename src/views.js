@@ -493,15 +493,20 @@ function practiceMenu(){
   w.appendChild(phead('Practice','Choose a session',
     'Every answer carries a confidence rating, because tracking whether you <em>knew</em> you knew is as useful as tracking whether you were right.'));
   const modes=[
-    ['diagnostic','Placement check','18 questions across all six domains. Sets your baseline.','~12 min'],
+    ['diagnostic','Placement check','18 questions across every skill group. Sets your baseline.','~12 min'],
     ['due','Review what is due',due?due+' items have decayed back into the queue.':'Nothing due right now.','~'+Math.max(3,Math.ceil(due*0.8))+' min'],
     ['weak','Weakest skills','Ten items drawn from your six lowest skills.','~8 min'],
     ['analysis','Analysis only','Judgment and multi-step items. No recall questions.','~10 min'],
     ['mixed','Mixed practice','Ten items, difficulty matched to your current level.','~8 min'],
     ['exam','Full assessment','One item per skill. Run it monthly and compare.','~25 min']
   ];
+  /* one session is marked "Start here": the placement check before anything is
+     measured, then what is due, then mixed practice */
+  const tested=window.SKILLS.filter(s=>eng.skillState(st,s.id).n>0).length;
+  const lead=!tested?'diagnostic':due?'due':'mixed';
   w.appendChild(h('div',{class:'grid2'},modes.map(([k,t,d,mins])=>
-    h('a',{class:'card act'+(k==='due'&&!due?' off':''),href:'#/practice/'+k},[
+    h('a',{class:'card act'+(k==='due'&&!due?' off':'')+(k===lead?' lead startpick':''),href:'#/practice/'+k},[
+      k===lead?h('span',{class:'pill ok starthere',text:TR('Start here')}):null,
       h('h3',{text:t}),h('p',{text:d}),
       h('span',{class:'go',text:mins+'  →'})]))));
 
@@ -515,7 +520,7 @@ function practiceMenu(){
 function skills(){
   const st=S(), eng=E();
   const w=h('div',{class:'wrap-wide'});
-  w.appendChild(phead('30 tracked skills','My skills',
+  w.appendChild(phead(window.SKILLS.length+' tracked skills','My skills',
     'Mastery is earned by measured evidence and decays without practice. A skill you have not exercised in six weeks is shown as it stands <em>today</em>, not at its peak.'));
   const legend=h('div',{class:'legend'},LN().map((n,i)=>
     h('span',{class:'lgi'},[h('span',{class:'spark l'+i}),h('span',{text:n})])));

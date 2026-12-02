@@ -887,6 +887,7 @@ window.PART7 = [
       ['x','You should end up with three bullets, each with a decision and a number. Then test it: pick a bullet where you cannot find a number. What would you measure next time?']
     ]],
 
+    ["c", "Practise it here", "Two places in this course turn your work into interview answers. The <a href=\"#/templates/casestudy\">GovTech case study template</a> holds one real project, told with numbers and with every name removed. The <a href=\"#/interview\">Interview practice</a> page has twelve questions you will be asked, with what a strong answer covers and a two-minute timer."],
     ['h','Idea 3: Product sense, strategy, metrics and execution interviews'],
     ['p','Now for the interviews themselves. Most PM interview loops (the set of interview rounds) have four kinds of question. Each kind has a plan that keeps you on track, so you do not freeze or ramble. Think of a recipe card for each dish. The table gives an example question and a plan for each.'],
     ['tb',['Type','Example','Plan'],[

@@ -66,6 +66,12 @@ const boot = async (page, hash = '', opts = {}) => {
     await page.evaluate(() => { window.STORE.S.lessonAll = true; window.STORE.flush(); });
     await revisit(page);
   }
+  /* the route, project and skills pages fold everything but what you need now;
+     tests of their contents open the folds, as a learner would */
+  if (/^#\/(start|project|skills)/.test(hash) && !opts.focus) {
+    await page.evaluate(() => document.querySelectorAll('details.pfold').forEach(d => { d.open = true; }));
+    await page.waitForTimeout(100);
+  }
 };
 
 console.log('\n— the app loads from the database —');
@@ -2183,6 +2189,68 @@ console.log('\n— lesson mode: a chapter one part at a time —');
   await mp.goto(B + '/app/#/'); await mp.waitForFunction(() => document.querySelector('.focus')); await mp.waitForTimeout(300);
   ok(await mp.locator('.focus .fstreak').count() === 1, 'the home card counts the days in a row');
   await m.close();
+}
+
+/* The audit's hiring proof (Dec 2026): a sanitised case study and interview practice. */
+console.log('\n— the hiring proof: case study template and interview practice —');
+{
+  const d = await newDevice(false);
+  await boot(d.page, '#/interview');
+  const iv = await d.page.evaluate(() => ({ q: document.querySelectorAll('details.ivq').length, open: document.querySelectorAll('details.ivq[open]').length,
+    groups: [...document.querySelectorAll('#main h2.sec')].map(h => h.textContent), rail: !!document.querySelector('#rail a[href="#/interview"]'),
+    cs: !!document.querySelector('a[href="#/templates/casestudy"]') }));
+  ok(iv.q === 12 && iv.open === 1, 'twelve questions, one open at a time', JSON.stringify(iv));
+  ok(iv.groups.length === 4 && iv.rail && iv.cs, 'in four groups, in the sidebar, pointing to the case study template');
+  await d.page.fill('details.ivq[open] textarea.ivans', 'Our state GST notice queue took 21 days; rules caught GSTIN formats, a model sorted the free text; the golden set went from 71% to 92%.');
+  await d.page.check('details.ivq[open] .ivcov input >> nth=0');
+  await d.page.check('details.ivq[open] .ivcov input >> nth=2');
+  ok(await text(d.page, 'details.ivq[open] .ivcnt') === '2 / 4', 'ticking what the answer covers counts it');
+  ok(/1 of 12 questions drafted/.test(await mainText(d.page)) && /2 of 48 points covered/.test(await mainText(d.page)), 'and the totals move');
+  await d.page.locator('details.ivq[open] button.ivtimer').click();
+  await d.page.waitForTimeout(1200);
+  ok(/^1:5\d$/.test(await text(d.page, 'details.ivq[open] .ivtime')), 'a two-minute timer counts down', await text(d.page, 'details.ivq[open] .ivtime'));
+  await d.page.locator('details.ivq[open] button.ivtimer').click();
+  await revisit(d.page);
+  ok(await d.page.evaluate(() => (window.STORE.S.iv.cs1 || {}).a.includes('golden set')), 'the draft is kept');
+  const [dl] = await Promise.all([d.page.waitForEvent('download'), d.page.locator('button.packbtn').click()]);
+  const { execFileSync } = await import('node:child_process');
+  const md = execFileSync('unzip', ['-p', await dl.path(), 'interview-practice.md']).toString();
+  ok(/golden set went from 71% to 92%/.test(md) && /- \[x\] The problem, with a number/.test(md), 'the Portfolio Pack carries the drafts and the ticks');
+  await boot(d.page, '#/templates/casestudy');
+  ok(/GovTech case study \(sanitised\)/.test(await mainText(d.page)) && /Sanitise check/.test(await mainText(d.page)), 'the case study template asks for numbers and a sanitise check');
+  await boot(d.page, '#/ch/b7');
+  ok(await d.page.locator('#main a[href="#/interview"]').count() >= 1, 'chapter B7 points to both');
+  await d.page.evaluate(() => { window.STORE.S.lang = 'hi'; window.STORE.flush(); });
+  await boot(d.page, '#/interview');
+  ok(/Interview practice/.test(await mainText(d.page)) && /Achha jawaab yeh batata hai/.test(await mainText(d.page)), 'in Hinglish too');
+  await d.ctx.close();
+}
+
+/* The other long pages, one thing at a time (Dec 2026). */
+console.log('\n— the route, project, skills and practice pages lead with what you need now —');
+{
+  const d = await newDevice(false);
+  await boot(d.page, '#/start', { focus: true });
+  const r = await d.page.evaluate(() => ({ months: [...document.querySelectorAll('section.hubmonth')].filter(m => m.checkVisibility()).length,
+    fold: (document.querySelector('details.routerest:not([open]) > summary') || {}).textContent || '', h: document.documentElement.scrollHeight }));
+  ok(r.months === 1 && /See all 28 weeks/.test(r.fold), 'the route shows this month, with the rest folded into one line', JSON.stringify(r));
+  await d.page.locator('details.routerest > summary').click();
+  await revisit(d.page);
+  ok(await d.page.evaluate(() => !document.querySelector('details.routerest') && document.querySelectorAll('section.hubmonth').length === 6 && !!document.querySelector('button.routeone')), 'opening it once keeps the whole route open, with a way back');
+  await boot(d.page, '#/project', { focus: true });
+  const pj = await d.page.evaluate(() => ({ stages: document.querySelectorAll('details.stagefold').length, open: document.querySelectorAll('details.stagefold[open]').length,
+    now: !!document.querySelector('details.stagefold.now[open]'), about: document.querySelectorAll('details.aboutfold:not([open])').length }));
+  ok(pj.stages === 13 && pj.open === 1 && pj.now && pj.about >= 6, 'the project page opens your stage, and folds the other twelve and the background', JSON.stringify(pj));
+  await d.page.goto(B + '/app/#/project#samples'); await d.page.reload();
+  await d.page.waitForFunction(() => window.CONTENT && document.querySelector('#main')); await d.page.waitForTimeout(500);
+  ok(await d.page.evaluate(() => { const e = document.getElementById('samples'); return !!e && e.checkVisibility(); }), 'a link into a fold opens it');
+  await boot(d.page, '#/skills', { focus: true });
+  const sk = await d.page.evaluate(() => ({ n: document.querySelectorAll('details.domfold').length, open: document.querySelectorAll('details.domfold[open]').length, eb: document.querySelector('.phead .eyebrow').textContent, real: window.SKILLS.length }));
+  ok(sk.n === 8 && sk.open === 1, 'the skills page folds each group to one line, the first open', JSON.stringify(sk));
+  ok(sk.eb.trim() === sk.real + ' tracked skills' && sk.real >= 47, 'and counts the skills it really has', sk.eb);
+  await boot(d.page, '#/practice');
+  ok(await d.page.evaluate(() => document.querySelectorAll('.card.startpick').length === 1 && /Placement check/.test(document.querySelector('.card.startpick').textContent)), 'practice marks one session: Start here');
+  await d.ctx.close();
 }
 
 await browser.close();

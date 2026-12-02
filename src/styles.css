@@ -1663,3 +1663,42 @@ button.primary,.btnlink{background:var(--ink);border-color:var(--ink)}
 .focus .fstreak .fsdays{display:inline-grid;place-items:center;min-width:2.1rem;height:2.1rem;padding:0 .4rem;border-radius:99px;background:var(--accent-wash);color:var(--accent);font-weight:700}
 .lesson .chtrail.lstory{margin:.2rem 0 .8rem;display:flex}
 .lesson .chtrail.lstory a.story{border:1px solid var(--rule);border-radius:99px;padding:.3rem .8rem;font-size:.88rem;text-decoration:none;color:var(--ink-2);background:var(--raised)}
+/* interview practice */
+.interview .ivsum{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:.7rem;margin:1rem 0}
+.interview .ivstat{display:flex;flex-direction:column;gap:.4rem;padding:.8rem 1rem;background:var(--raised);border:1px solid var(--rule-soft);border-radius:var(--r)}
+.interview details.ivq{background:var(--raised);border:1px solid var(--rule-soft);border-radius:var(--r);margin:.6rem 0;box-shadow:var(--shadow)}
+.interview details.ivq>summary{display:flex;gap:.8rem;align-items:flex-start;cursor:pointer;padding:.85rem 1rem;font-weight:600;line-height:1.4}
+.interview details.ivq.drafted>summary .ivqt::before{content:'\2713  ';color:var(--verified)}
+.interview .ivqt{flex:1}
+.interview .ivcnt{font-size:.82rem;color:var(--muted);white-space:nowrap;padding:.1rem .5rem;border-radius:99px;background:var(--sunk)}
+.interview .ivcnt.ok{background:var(--verified-wash);color:var(--verified)}
+.interview .ivbody{padding:0 1rem 1rem}
+.interview .ivlbl{margin:.2rem 0 .3rem;font-weight:600;color:var(--accent);font-size:.88rem}
+.interview .ivcov{list-style:none;padding:0;margin:0 0 .8rem;display:flex;flex-direction:column;gap:.35rem}
+.interview .ivcov li{display:flex;gap:.4rem;align-items:flex-start}
+.interview .ivcov input{width:auto;margin-top:.3rem}
+.interview .ivcov label{font:inherit;text-transform:none;letter-spacing:0;color:var(--ink);font-size:.95rem}
+.interview textarea.ivans{width:100%;margin-bottom:.6rem}
+.interview .ivrow{display:flex;flex-wrap:wrap;gap:.6rem 1rem;align-items:center}
+.interview .ivtime{font-weight:600;color:var(--accent)}
+.interview .ivlearn{margin-left:auto;font-size:.88rem}
+/* folded sections on the route, project and skills pages */
+details.pfold{background:var(--raised);border:1px solid var(--rule-soft);border-radius:var(--r);margin:.6rem 0;box-shadow:var(--shadow)}
+details.pfold>summary{display:flex;align-items:center;gap:.7rem;cursor:pointer;padding:.85rem 1rem;font-weight:600;line-height:1.35;list-style:none}
+details.pfold>summary::-webkit-details-marker{display:none}
+details.pfold>summary::after{content:'\25be';margin-left:auto;color:var(--muted);transition:transform .2s}
+details.pfold[open]>summary::after{transform:rotate(180deg)}
+details.pfold>.pfoldbody{padding:0 1rem 1rem}
+details.pfold>.pfoldbody>section.part{margin-top:0;border:0;padding-top:0}
+details.stagefold .sfn{display:inline-grid;place-items:center;min-width:2rem;height:2rem;border-radius:99px;background:var(--sunk);font-weight:700}
+details.stagefold.now{border-color:var(--accent)}
+details.stagefold.now .sfn{background:var(--accent);color:#fff}
+details.domfold .dfm{margin-left:auto;margin-right:.6rem;font-weight:400;color:var(--muted);font-size:.9rem}
+details.routerest{margin-top:1.4rem}
+.card.startpick{border-color:var(--accent)!important}
+.card .starthere{display:inline-block;margin-bottom:.5rem}
+/* skills: domain titles and ids in sentence case */
+.parthead h2,.parthead .idx,.skrow .sid,.part .sid{font-family:var(--sans)!important;text-transform:none!important;letter-spacing:.01em!important}
+details.domfold .parthead h2,details.domfold .parthead .idx{display:none}
+details.domfold .parthead{justify-content:flex-end;border:0;margin:0 0 .4rem;padding:0}
+.gweek .gwn,.gtoday,.gn,.gtick,.gweek summary .dim{font-family:var(--sans)!important;text-transform:none!important;letter-spacing:.01em!important}
