@@ -2057,9 +2057,11 @@ console.log('\n— one step at a time: the home and the worksheet —');
   ok(await d.page.evaluate(() => !(JSON.parse(localStorage.getItem('aifz2027')).done || {}).ch0), 'Undo works there as well');
   const shown = () => d.page.evaluate(() => [...document.querySelectorAll('section.topic')].filter(x => getComputedStyle(x).display !== 'none').map(x => x.id).join());
   await d.page.click('#ws-map a[data-t="t6"]');
+  await d.page.waitForFunction(() => document.getElementById('t6').classList.contains('cur')).catch(() => {});
   ok(await shown() === 't6' && await d.page.evaluate(() => document.querySelector('#ws-map a[data-t="t6"]').getAttribute('aria-current') === 'true'),
      'one tap on the map moves to another topic', await shown());
   await d.page.click('#t6 .tnav a.tnext');
+  await d.page.waitForFunction(() => document.getElementById('t7').classList.contains('cur')).catch(() => {});
   ok(await shown() === 't7', 'and each topic ends with a button to the next one', await shown());
   await d.page.goto(B + '/worksheet/#t3'); await d.page.reload();
   await d.page.waitForTimeout(500);
@@ -2249,6 +2251,8 @@ console.log('\n— the route, project, skills and practice pages lead with what 
     fold: (document.querySelector('details.routerest:not([open]) > summary') || {}).textContent || '', h: document.documentElement.scrollHeight }));
   ok(r.months === 1 && /See all 28 weeks/.test(r.fold), 'the route shows this month, with the rest folded into one line', JSON.stringify(r));
   await d.page.locator('details.routerest > summary').click();
+  /* the fold remembers itself on its toggle event, which comes just after the click */
+  await d.page.waitForFunction(() => window.STORE && window.STORE.S.routeAll === true).catch(() => {});
   await revisit(d.page);
   ok(await d.page.evaluate(() => !document.querySelector('details.routerest') && document.querySelectorAll('section.hubmonth').length === 6 && !!document.querySelector('button.routeone')), 'opening it once keeps the whole route open, with a way back');
   await boot(d.page, '#/project', { focus: true });
