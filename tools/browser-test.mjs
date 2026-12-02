@@ -1334,7 +1334,7 @@ console.log('\n— the worksheet: the whole course by topic, with notes that fol
     apps: new Set([...document.querySelectorAll('[data-ch]')].map(e => e.getAttribute('data-ch'))).size,
     books: document.querySelectorAll('[data-book]').length,
     before: document.querySelectorAll('[data-tick^="pre-"]').length,
-    t0: document.querySelector('#t0 summary .tc').textContent,
+    t0: document.querySelector('#t0 .thead .tc').textContent,
     a1: document.querySelector('[data-ch="a1"]').classList.contains('done'),
     a2: document.querySelector('[data-ch="a2"]').classList.contains('done'),
     next: document.getElementById('ov-next').textContent,
@@ -1351,10 +1351,9 @@ console.log('\n— the worksheet: the whole course by topic, with notes that fol
   ok(w.a1 && !w.a2 && w.t0 === '2/2' && /A1\.5/.test(w.next), 'its ticks come from the shared progress, and it names the next step', JSON.stringify(w));
   ok(w.a1g && w.a4s && w.chpy, 'the short skills chapters sit in the topic that needs them');
   ok(w.project > 0 && w.reading > 0 && w.words > 0 && w.weekLink, 'each topic carries its project step, reading, words and plan weeks', JSON.stringify(w));
-  /* your marks: saved here and to the account (the topics are shown on request) */
-  await ws.page.locator('#ws-showall').click();
+  /* your marks: saved here and to the account (one tap on the map opens topic 3) */
   const put = ws.page.waitForResponse(r => r.url().endsWith('/api/plan') && r.request().method() === 'PUT');
-  await ws.page.evaluate(() => { document.querySelector('#t3 details.tp').open = true; });
+  await ws.page.click('#ws-map a[data-t="t3"]');
   await ws.page.check('[data-can="t3"]');
   await ws.page.fill('[data-note="t3"]', 'An answer key before trusting it');
   await ws.page.click('h1');
@@ -1438,12 +1437,12 @@ console.log('\n— figures: every portal draws its diagrams, and they answer to 
   ok(await pg.locator('details.idea').count() === 28, 'every plan week has a picture of its idea, drawn when opened');
   /* the worksheet */
   await pg.goto(B + '/worksheet/');
-  await pg.locator('#ws-showall').click();
-  await pg.waitForSelector('#ws-journey .fx-jn');
-  ok(await pg.locator('#ws-journey .fx-jn').count() === 14, 'the worksheet shows its 14 topics as one path');
-  await pg.click('#ws-journey [data-t="t5"]');
-  await pg.waitForSelector('#t5 details.tp[open] .wsfig .fx-svg');
-  ok(true, 'tapping a topic on the path opens it, with its pictures');
+  await pg.waitForSelector('#ws-map a.tile');
+  ok(await pg.locator('#ws-map a.tile').count() === 14, 'the worksheet shows its 14 topics on one map');
+  await pg.click('#ws-map a[data-t="t5"]');
+  await pg.locator('#t5 .wsfig').first().scrollIntoViewIfNeeded();
+  await pg.waitForSelector('#t5.cur .wsfig .fx-svg');
+  ok(true, 'tapping a topic on the map opens it, with its pictures');
   /* the second round: pictures for the newer ideas, a caption on every figure, motion that stays out of the way */
   await boot(pg, '#/ch/ch9');
   await pg.locator('[data-fig="traj-eval"]').scrollIntoViewIfNeeded();
@@ -1480,7 +1479,7 @@ console.log('\n— the worksheet leads with one next step —');
   const n = await pg.evaluate(() => ({
     title: document.querySelector('#ov-next .nc-title').textContent,
     marked: document.querySelectorAll('.it.now').length,
-    open: [...document.querySelectorAll('details.tp[open]')].map(d => d.parentNode.id).join(),
+    open: [...document.querySelectorAll('section.topic')].filter(x => getComputedStyle(x).display !== 'none').map(x => x.id).join(),
     numbered: document.querySelectorAll('#t1 ol.path > li.it').length > 5 && document.querySelectorAll('#t1 .kind').length > 5,
     cols: document.querySelectorAll('.cols').length
   }));
@@ -2044,8 +2043,11 @@ console.log('\n— one step at a time: the home and the worksheet —');
   /* the worksheet: the next step, its own "I've done it", and the topics behind one button */
   await d.page.goto(B + '/worksheet/');
   await d.page.waitForFunction(() => document.querySelector('#ov-next .nc-title'));
-  const ws = await d.page.evaluate(() => ({ title: document.querySelector('#ov-next .nc-title').textContent, topics: getComputedStyle(document.getElementById('ws-all')).display }));
-  ok(/Start here/.test(ws.title) && ws.topics === 'none', 'the worksheet opens on the next step, with the topics put away', JSON.stringify(ws));
+  const ws = await d.page.evaluate(() => ({ title: document.querySelector('#ov-next .nc-title').textContent,
+    shown: [...document.querySelectorAll('section.topic')].filter(x => getComputedStyle(x).display !== 'none').map(x => x.id).join(),
+    here: (document.querySelector('#ws-map a.tile.here') || {}).dataset?.t, hello: document.getElementById('ws-hello').textContent }));
+  ok(/Start here/.test(ws.title) && ws.shown === 't0' && ws.here === 't0' && /Welcome/.test(ws.hello),
+     'the worksheet opens on a welcome, the next step, a map of all topics and only the topic you are in', JSON.stringify(ws));
   await d.page.locator('#ov-next button.nc-done').click();
   await d.page.waitForFunction(() => !/Start here/.test(document.querySelector('#ov-next .nc-title').textContent));
   ok(/Marked as done:/.test(await text(d.page, '#ov-next .nc-undo')), 'its I’ve done it moves on too, with an Undo');
@@ -2053,11 +2055,23 @@ console.log('\n— one step at a time: the home and the worksheet —');
   await d.page.locator('#ov-next .nc-undo button').click();
   await d.page.waitForFunction(() => /Start here/.test(document.querySelector('#ov-next .nc-title').textContent));
   ok(await d.page.evaluate(() => !(JSON.parse(localStorage.getItem('aifz2027')).done || {}).ch0), 'Undo works there as well');
-  await d.page.locator('#ws-showall').click();
-  ok(await d.page.evaluate(() => getComputedStyle(document.getElementById('ws-all')).display !== 'none'), 'one button shows every topic');
+  const shown = () => d.page.evaluate(() => [...document.querySelectorAll('section.topic')].filter(x => getComputedStyle(x).display !== 'none').map(x => x.id).join());
+  await d.page.click('#ws-map a[data-t="t6"]');
+  ok(await shown() === 't6' && await d.page.evaluate(() => document.querySelector('#ws-map a[data-t="t6"]').getAttribute('aria-current') === 'true'),
+     'one tap on the map moves to another topic', await shown());
+  await d.page.click('#t6 .tnav a.tnext');
+  ok(await shown() === 't7', 'and each topic ends with a button to the next one', await shown());
   await d.page.goto(B + '/worksheet/#t3'); await d.page.reload();
   await d.page.waitForTimeout(500);
-  ok(await d.page.evaluate(() => getComputedStyle(document.getElementById('ws-all')).display !== 'none'), 'and a link to a topic always shows it');
+  ok(await shown() === 't3', 'and a link to a topic always shows it', await shown());
+  /* finishing a topic is celebrated, and the open topic follows you to the next */
+  await d.page.goto(B + '/worksheet/'); await d.page.waitForSelector('#ov-next button.nc-done');
+  while (await d.page.evaluate(() => document.querySelector('#ws-map a.tile.here').dataset.t === 't0')) {
+    await d.page.locator('#ov-next button.nc-done').click(); await d.page.waitForTimeout(150);
+  }
+  await d.page.waitForFunction(() => !document.getElementById('ws-cheer').hidden);
+  ok(/Topic 0 complete/.test(await text(d.page, '#ws-cheer')) && await shown() === 't1' && /Topic 0 is done/.test(await text(d.page, '#ws-hello')),
+     'finishing topic 0 says so, and topic 1 opens by itself', await shown());
   await d.ctx.close();
 }
 

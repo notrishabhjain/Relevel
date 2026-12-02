@@ -40,11 +40,11 @@
       var t = el.closest('[data-topic]').getAttribute('data-topic');
       per[t] = per[t] || { d: 0, n: 0 }; per[t].d += d; per[t].n += ids.length; got += d; total += ids.length;
     });
-    drawJourney(per);
+    lastPer = per;
     Object.keys(per).forEach(function (t) {
       var sec = document.getElementById(t), x = per[t], pct = x.n ? Math.round(x.d * 100 / x.n) : 0;
-      var bar = $('summary .pbar i', sec); if (bar) bar.style.width = pct + '%';
-      var tc = $('summary .tc', sec); if (tc) tc.textContent = x.d + '/' + x.n;
+      var bar = $('.thead .pbar i', sec); if (bar) bar.style.width = pct + '%';
+      var tc = $('.thead .tc', sec); if (tc) tc.textContent = x.d + '/' + x.n;
     });
     /* the overall number is the learner home's, so every surface agrees (Phase 5.1) */
     if (P && P.summary) { var sm = P.summary(S); got = sm.done; total = sm.total; }
@@ -55,14 +55,64 @@
     var nx = null;
     for (var i = 0; i < STEPS.length; i++) if (!done(STEPS[i][0])) { nx = byId[STEPS[i][0]]; break; }
     nextCard(nx);
+    drawMap(per, nx);
+    hello(nx, got);
     redate();
+  }
+  var lastPer = {};
+
+  /* one encouraging line above the next step */
+  var cheered = null;
+  function hello(nx, got) {
+    var el = $('#ws-hello'); if (!el) return;
+    if (!nx) { el.textContent = ''; return; }
+    var m = nx.mins || 10, prevT = nx.i > 0 ? byId[STEPS[nx.i - 1][0]].t : null;
+    var tp = TOPICS.filter(function (t) { return t[0] === nx.t; })[0];
+    var x = prevT && lastPer[prevT];
+    if (got && prevT && prevT !== nx.t && x && x.d === x.n && tp)
+      el.textContent = fill(L.helloTopic, { k: prevT.slice(1), j: nx.t.slice(1), t: tp[2] || tp[1] });
+    else el.textContent = fill(got ? L.helloBack : L.hello0, { n: got, m: m });
+  }
+  function cheer(t) {
+    var el = $('#ws-cheer'); if (!el || cheered === t) return;
+    cheered = t; el.hidden = true; void el.offsetWidth;
+    el.textContent = '\u2728 ' + fill(L.cheer, { k: t.slice(1) }); el.hidden = false;
+    clearTimeout(cheer._t); cheer._t = setTimeout(function () { el.hidden = true; }, 2900);
+  }
+
+  /* the map of all topics: how far each is, where you are, one tap to open one */
+  var here = null, cur = null, picked = location.hash.length > 1 && !!document.getElementById(location.hash.slice(1));
+  function drawMap(per, nx) {
+    here = nx ? nx.t : null;
+    $$('#ws-map a.tile').forEach(function (a) {
+      var t = a.getAttribute('data-t'), x = per[t] || { d: 0, n: 0 }, pct = x.n ? Math.round(x.d * 100 / x.n) : 0;
+      var isDone = x.n > 0 && x.d === x.n, can = !!(mine.topics[t] || {}).can;
+      $('.ring', a).style.setProperty('--p', pct);
+      a.classList.toggle('done', isDone);
+      a.classList.toggle('here', t === here);
+      $('.ts', a).textContent = t === here ? L.hereTag : isDone ? '\u2713 ' + L.done : x.d ? x.d + '/' + x.n : '';
+      a.setAttribute('title', (can ? '\u2713 ' : '') + x.d + '/' + x.n);
+    });
+    /* the open topic follows your next step, until you open another yourself */
+    if (!picked && (here || !cur)) select(here || 't0');
+  }
+  function select(t) {
+    if (!t) return;
+    cur = t;
+    $$('section.topic').forEach(function (sec) { sec.classList.toggle('cur', sec.id === t); });
+    $$('#ws-map a.tile').forEach(function (a) {
+      if (a.getAttribute('data-t') !== t) { a.removeAttribute('aria-current'); return; }
+      a.setAttribute('aria-current', 'true');
+      var ol = a.closest('ol'); if (ol && ol.scrollWidth > ol.clientWidth) ol.scrollLeft = a.parentNode.offsetLeft - 16;
+    });
   }
 
   /* the one thing to do now: a big card with a single button, and the same step marked in its topic */
-  var firstPaint = true, undo = null;
+  var undo = null;
   function doStep(st, on) {
     var p = st.kind === 'chapter' ? P.markDone(st.ch, on) : st.kind === 'read' ? (on ? P.markRead(st.book) : P.unmarkRead(st.book, st.id)) : P.tick(st.id, on);
     S = P.load(); paint();
+    if (on && st.t && lastPer[st.t] && lastPer[st.t].n && lastPer[st.t].d === lastPer[st.t].n) cheer(st.t);
     if (p && p.then) p.then(function (x) { if (x) S = x; paint(); }, function () { });
   }
   function nextCard(nx) {
@@ -99,29 +149,11 @@
       });
       act.appendChild(dn);
     }
-    if (tp) { var more = el('a', 'nc-more', L.seeTopic); more.href = '#' + tp[0]; act.appendChild(more); }
     box.appendChild(act);
     /* mark the same step in its topic */
     var row = null;
     $$('[data-steps]').forEach(function (r) { if (!row && (' ' + r.getAttribute('data-steps') + ' ').indexOf(' ' + nx.id + ' ') >= 0) row = r; });
     if (row) { row.classList.add('now'); var ib2 = $('.ib', row); if (ib2) ib2.setAttribute('data-next', L.nextTag); }
-    /* on arrival, open the topic you are in (unless a link named another) */
-    if (firstPaint) {
-      firstPaint = false;
-      if (!location.hash && tp) $$('details.tp').forEach(function (d) { d.open = d.parentNode.id === tp[0]; });
-    }
-  }
-
-  /* the topics as one path: how much of each is done, and which you can explain */
-  function drawJourney(per) {
-    var el = document.getElementById('ws-journey');
-    if (!el || !window.FIGS) return;
-    var firstOpen = null;
-    TOPICS.forEach(function (t) { var x = per[t[0]]; if (!firstOpen && x && x.d < x.n) firstOpen = t[0]; });
-    window.FIGS.journey(el, { label: L.journey, nodes: TOPICS.map(function (t) {
-      var x = per[t[0]] || { d: 0, n: 0 };
-      return { id: t[0], n: t[0].slice(1), label: t[1], pct: x.n ? x.d / x.n : 0, can: !!(mine.topics[t[0]] || {}).can, here: t[0] === firstOpen };
-    }), onPick: function (id) { location.hash = '#' + id; openHash(true); } });
   }
 
   /* plan weeks follow a restarted calendar */
@@ -163,7 +195,7 @@
     $$('[data-can]').forEach(function (el) {
       var t = el.getAttribute('data-can'), on = !!(mine.topics[t] || {}).can;
       el.checked = on;
-      var badge = $('#' + t + ' summary .tcan'); if (badge) badge.hidden = !on;
+      var badge = $('#' + t + ' .thead .tcan'); if (badge) badge.hidden = !on;
     });
     $$('[data-note]').forEach(function (el) { if (document.activeElement !== el) el.value = (mine.topics[el.getAttribute('data-note')] || {}).note || ''; });
   }
@@ -234,37 +266,26 @@
     var t = el.getAttribute('data-note');
     if (noteT[t]) { clearTimeout(noteT[t]); noteT[t] = null; if (((mine.topics[t] || {}).note || '') !== el.value) edit('topics', t, { note: el.value.slice(0, 2000) }); }
   });
-  /* a link to a topic opens it */
-  function openHash(initial) {
+  /* a link to a topic, or to anything inside one, opens that topic */
+  function openHash() {
     var id = location.hash.slice(1), el = id && document.getElementById(id);
     if (!el) return;
-    var d = el.querySelector('details.tp') || el.closest('details');
-    /* arriving on a topic's link: show that topic, not the two open by default above it */
-    if (initial === true) $$('details.tp').forEach(function (x) { if (x !== d) x.open = false; });
-    if (d) d.open = true;
-    var go = function () { el.scrollIntoView(); };
+    var sec = el.closest && el.closest('section.topic');
+    if (sec) { picked = true; select(sec.id); }
+    var d = el.closest && el.closest('details'); if (d) d.open = true;
+    /* a whole topic: keep the map in view above it, so the next tap is right there */
+    var to = sec === el ? (document.getElementById('ws-map') || el) : el;
+    var go = function () { to.scrollIntoView({ block: 'start' }); };
     go(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(go);
-    el.classList.add('flash'); setTimeout(function () { el.classList.remove('flash'); }, 1400);
+    if (sec !== el) { el.classList.add('flash'); setTimeout(function () { el.classList.remove('flash'); }, 1400); }
   }
   window.addEventListener('hashchange', openHash);
-  /* one step at a time: the topics are shown only when asked for (kept in this browser),
-     or when a link points into them */
-  var SHOW = 'aifz-ws-showall';
-  function showAll(on, keepIt) {
-    document.body.classList.toggle('ws-showall', !!on);
-    var b = $('#ws-showall'); if (b) { b.setAttribute('aria-expanded', on ? 'true' : 'false'); b.innerHTML = ''; b.textContent = on ? '\u2039 ' + L.showOne : L.showAll + ' \u203a'; }
-    if (keepIt) try { if (on) localStorage.setItem(SHOW, '1'); else localStorage.removeItem(SHOW); } catch (e) { }
-    if (on && typeof paint === 'function') setTimeout(paint, 0);
-  }
-  var wantAll = false; try { wantAll = localStorage.getItem(SHOW) === '1'; } catch (e) { }
-  showAll(wantAll || (location.hash.length > 1 && !!document.getElementById(location.hash.slice(1))), false);
-  if ($('#ws-showall')) $('#ws-showall').addEventListener('click', function () { showAll(!document.body.classList.contains('ws-showall'), true); });
-  window.addEventListener('hashchange', function () { if (location.hash.length > 1 && document.getElementById(location.hash.slice(1))) showAll(true, false); });
-  var allOpen = false;
+  /* every topic at once, for those who want the whole course on one page */
+  var every = false;
   $('#ws-open').addEventListener('click', function () {
-    allOpen = !allOpen;
-    $$('details.tp').forEach(function (d) { d.open = allOpen; });
-    this.textContent = allOpen ? L.collapse : L.expand;
+    every = !every;
+    document.body.classList.toggle('ws-every', every);
+    this.textContent = every ? L.collapse : L.expand;
   });
 
   /* Save as PDF: every topic open, notes printed as text, the date printed */
@@ -290,7 +311,7 @@
     var rows = [L.csvHead], q = function (v) { v = String(v == null ? '' : v); return /[",\n\r]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
     var abs = function (h) { try { return new URL(h, location.href).href; } catch (e) { return h; } };
     $$('section.topic').forEach(function (sec) {
-      var tname = $('summary .tn', sec).textContent + '. ' + $('summary .tt', sec).textContent;
+      var tname = $('.thead .tn', sec).textContent + '. ' + $('.thead .tt', sec).textContent;
       $$('[data-tick]', sec).forEach(function (el) {
         var kind = el.getAttribute('data-tick').indexOf('pre-') === 0 ? L.kPre : L.kMake;
         rows.push([tname, kind, el.parentNode.textContent.trim(), el.checked ? L.done : L.notYet, '']);
@@ -422,7 +443,7 @@
   }
 
   /* ---------- start ---------- */
-  loadMine(); show(); paint(); openHash(true);
+  loadMine(); show(); paint(); openHash();
   if (P) {
     P.onChange(function (s) { S = s; paint(); });
     P.pull().then(function (s) { S = s || S; paint(); }, function () { });
