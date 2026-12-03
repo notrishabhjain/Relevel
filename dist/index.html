@@ -1683,6 +1683,49 @@ button.primary,.btnlink{background:var(--ink);border-color:var(--ink)}
 .focus .fstreak .fsdays{display:inline-grid;place-items:center;min-width:2.1rem;height:2.1rem;padding:0 .4rem;border-radius:99px;background:var(--accent-wash);color:var(--accent);font-weight:700}
 .lesson .chtrail.lstory{margin:.2rem 0 .8rem;display:flex}
 .lesson .chtrail.lstory a.story{border:1px solid var(--rule);border-radius:99px;padding:.3rem .8rem;font-size:.88rem;text-decoration:none;color:var(--ink-2);background:var(--raised)}
+/* interview practice */
+.interview .ivsum{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:.7rem;margin:1rem 0}
+.interview .ivstat{display:flex;flex-direction:column;gap:.4rem;padding:.8rem 1rem;background:var(--raised);border:1px solid var(--rule-soft);border-radius:var(--r)}
+.interview details.ivq{background:var(--raised);border:1px solid var(--rule-soft);border-radius:var(--r);margin:.6rem 0;box-shadow:var(--shadow)}
+.interview details.ivq>summary{display:flex;gap:.8rem;align-items:flex-start;cursor:pointer;padding:.85rem 1rem;font-weight:600;line-height:1.4}
+.interview details.ivq.drafted>summary .ivqt::before{content:'\2713  ';color:var(--verified)}
+.interview .ivqt{flex:1}
+.interview .ivcnt{font-size:.82rem;color:var(--muted);white-space:nowrap;padding:.1rem .5rem;border-radius:99px;background:var(--sunk)}
+.interview .ivcnt.ok{background:var(--verified-wash);color:var(--verified)}
+.interview .ivbody{padding:0 1rem 1rem}
+.interview .ivlbl{margin:.2rem 0 .3rem;font-weight:600;color:var(--accent);font-size:.88rem}
+.interview .ivcov{list-style:none;padding:0;margin:0 0 .8rem;display:flex;flex-direction:column;gap:.35rem}
+.interview .ivcov li{display:flex;gap:.4rem;align-items:flex-start}
+.interview .ivcov input{width:auto;margin-top:.3rem}
+.interview .ivcov label{font:inherit;text-transform:none;letter-spacing:0;color:var(--ink);font-size:.95rem}
+.interview textarea.ivans{width:100%;margin-bottom:.6rem}
+.interview .ivrow{display:flex;flex-wrap:wrap;gap:.6rem 1rem;align-items:center}
+.interview .ivtime{font-weight:600;color:var(--accent)}
+.interview .ivlearn{margin-left:auto;font-size:.88rem}
+/* folded sections on the route, project and skills pages */
+details.pfold{background:var(--raised);border:1px solid var(--rule-soft);border-radius:var(--r);margin:.6rem 0;box-shadow:var(--shadow)}
+details.pfold>summary{display:flex;align-items:center;gap:.7rem;cursor:pointer;padding:.85rem 1rem;font-weight:600;line-height:1.35;list-style:none}
+details.pfold>summary::-webkit-details-marker{display:none}
+details.pfold>summary::after{content:'\25be';margin-left:auto;color:var(--muted);transition:transform .2s}
+details.pfold[open]>summary::after{transform:rotate(180deg)}
+details.pfold>.pfoldbody{padding:0 1rem 1rem}
+details.pfold>.pfoldbody>section.part{margin-top:0;border:0;padding-top:0}
+details.stagefold .sfn{display:inline-grid;place-items:center;min-width:2rem;height:2rem;border-radius:99px;background:var(--sunk);font-weight:700}
+details.stagefold.now{border-color:var(--accent)}
+details.stagefold.now .sfn{background:var(--accent);color:#fff}
+details.domfold .dfm{margin-left:auto;margin-right:.6rem;font-weight:400;color:var(--muted);font-size:.9rem}
+details.routerest{margin-top:1.4rem}
+.card.startpick{border-color:var(--accent)!important}
+.card .starthere{display:inline-block;margin-bottom:.5rem}
+/* skills: domain titles and ids in sentence case */
+.parthead h2,.parthead .idx,.skrow .sid,.part .sid{font-family:var(--sans)!important;text-transform:none!important;letter-spacing:.01em!important}
+details.domfold .parthead h2,details.domfold .parthead .idx{display:none}
+details.domfold .parthead{justify-content:flex-end;border:0;margin:0 0 .4rem;padding:0}
+.gweek .gwn,.gtoday,.gn,.gtick,.gweek summary .dim{font-family:var(--sans)!important;text-transform:none!important;letter-spacing:.01em!important}
+
+/* Dec 2026: the home's one button matches the worksheet's warm "do this now" */
+.focus .fopen{background:var(--hot,#D25A10);border-color:var(--hot,#D25A10);color:#fff;border-radius:12px}
+.focus .fopen:hover{filter:brightness(1.08)}
 
 </style>
 <script>
@@ -10469,6 +10512,7 @@ window.PART7 = [
       ['x','You should end up with three bullets, each with a decision and a number. Then test it: pick a bullet where you cannot find a number. What would you measure next time?']
     ]],
 
+    ["c", "Practise it here", "Two places in this course turn your work into interview answers. The <a href=\"#/templates/casestudy\">GovTech case study template</a> holds one real project, told with numbers and with every name removed. The <a href=\"#/interview\">Interview practice</a> page has twelve questions you will be asked, with what a strong answer covers and a two-minute timer."],
     ['h','Idea 3: Product sense, strategy, metrics and execution interviews'],
     ['p','Now for the interviews themselves. Most PM interview loops (the set of interview rounds) have four kinds of question. Each kind has a plan that keeps you on track, so you do not freeze or ramble. Think of a recipe card for each dish. The table gives an example question and a plan for each.'],
     ['tb',['Type','Example','Plan'],[
@@ -13414,7 +13458,8 @@ Object.assign(window.APPENDIX, {
     {"key": "golive", "ch": "c7", "name": "Public-sector go-live readiness checklist", "why": "Fill it in on the first day of a government project, not the last. Every gate has an owner and a lead time, and the long ones are booked early.", "fields": [["Approval and audit trail", "Who approves, at what level, with which evidence attached", "long"], ["Buying (GeM)", "What is bought, the GeM category, the owner"], ["Hosting and data in India", "Where every part runs, including the model; the cloud’s empanelment", "long"], ["DPDP duties", "Which duties apply, confirmed by legal, and the DPO"], ["Accessibility (GIGW 3.0)", "WCAG 2.1 AA check, STQC certification if needed, booking date"], ["Security audit and clearance", "Auditor (NIC, STQC or CERT-In-empanelled), booking date, lead time"], ["Sector rules", "For example RBI FREE-AI for a bank"], ["Go-live date", "Set only after every gate above has a date"]]},
     {"key": "datagate", "ch": "c2", "name": "Data readiness gate", "why": "Fill it before a spike starts. If any line is empty, the spike waits.", "fields": [["Data source and owner", "Where the data comes from, and the team that owns it"], ["Data contract", "Fields, format, how often it changes, and who warns whom before a change", "long"], ["Experts for the golden set", "Names, hours booked, and who approved their time"], ["Agreement check", "Cases given to two experts, how many they agreed on, and the score agreed in advance", "long"], ["When rules change", "Who notices a new circular, how fast documents are updated, and when the index is rebuilt", "long"], ["Gate decision", "Go, or wait, and what is missing"]]},
     {"key": "adoption", "ch": "c6", "name": "Adoption plan", "why": "Fill it before launch. It names who must use the tool, how they learn it, and the weekly numbers that show whether they trust it.", "fields": [["Who must use it", "Offices, roles and how many officers"], ["Champions", "One named person in each office"], ["Training on real cases", "Which cases, when, and who leads it", "long"], ["Fallback", "How the old way keeps working, and until when"], ["Weekly numbers", "Override rate, escalations and time to trust: the targets, and who reads them", "long"], ["Approved tool and shadow AI", "What staff may use for office files, and what they may not", "long"], ["Signs it is not working", "The numbers that would make you pause the rollout", "long"]]},
-    {"key": "delivery", "ch": "c8", "name": "Delivery plan", "why": "The Track C capstone. Fill it from your C1 to C7 templates, so a department can approve, fund and audit the work.", "fields": [["Situation and goal score", "The portal, the users, and the score to reach", "long"], ["Charter and RACI (C1)", "Data gates, owners, review-board decision", "long"], ["Spikes (C2)", "Open questions, each with a time box and a kill criterion", "long"], ["Integration and rollout (C3)", "The narrow door, shadow mode, canary, fallback, migration", "long"], ["Tool choices (C4)", "Rules, classical ML or a model, per job", "long"], ["Buying (C5)", "What is bought, through GeM, with which SLA clauses", "long"], ["Operations (C6)", "Review queue, adoption, incident runbook", "long"], ["Government gates (C7)", "Every gate with its owner and booking date", "long"], ["Timeline", "Every gate and spike on one line, with lead times", "long"], ["Three biggest risks", "Each with the gate or test that catches it", "long"]]}
+    {"key": "delivery", "ch": "c8", "name": "Delivery plan", "why": "The Track C capstone. Fill it from your C1 to C7 templates, so a department can approve, fund and audit the work.", "fields": [["Situation and goal score", "The portal, the users, and the score to reach", "long"], ["Charter and RACI (C1)", "Data gates, owners, review-board decision", "long"], ["Spikes (C2)", "Open questions, each with a time box and a kill criterion", "long"], ["Integration and rollout (C3)", "The narrow door, shadow mode, canary, fallback, migration", "long"], ["Tool choices (C4)", "Rules, classical ML or a model, per job", "long"], ["Buying (C5)", "What is bought, through GeM, with which SLA clauses", "long"], ["Operations (C6)", "Review queue, adoption, incident runbook", "long"], ["Government gates (C7)", "Every gate with its owner and booking date", "long"], ["Timeline", "Every gate and spike on one line, with lead times", "long"], ["Three biggest risks", "Each with the gate or test that catches it", "long"]]},
+    {"key": "casestudy", "ch": "b7", "name": "GovTech case study (sanitised)", "why": "Your strongest proof for an interview: one real project, told with numbers, with every name and confidential figure removed. Fill it once, then use it for every answer on the Interview practice page.", "fields": [["One-line summary", "A state department’s GST notice queue, in one sentence, with no names"], ["Your role and the team", "What you owned, and the roles around you (no names)"], ["The problem, and who it hurt", "With one number, rounded: time, backlog, error rate", "long"], ["Why AI, and why not only rules", "What rules handled, and what needed a model", "long"], ["Data and privacy", "Which data, what you masked, which DPDP duties applied", "long"], ["How you measured it", "Golden set, pass mark, the score before and after", "long"], ["Cost and speed", "Cost per successful answer, and response time, as ranges"], ["Rollout and adoption", "Shadow mode, canary, override rate, time to trust", "long"], ["What went wrong, and what you changed", "A real failure, how you found it, the fix and its evidence", "long"], ["The result", "In percentages or ranges, not confidential totals"], ["What you would do differently", "One or two honest lines"], ["Sanitise check", "Removed: names, IDs, case numbers, exact figures. Employer’s permission, if needed"]]}
   ],
 
   /* Appendix D — the question bank. The fifteen in `review` are the short list
@@ -16484,6 +16529,25 @@ R.c8 = [PMISTD,
 
 window.READING = R;
 })();
+
+/* Interview practice (Dec 2026, the audit's hiring proof): twelve questions an AI project or
+   product manager is asked, each with four points a strong answer covers, and the chapter that
+   teaches it. Rendered at #/interview; drafts are saved in S.iv. Hinglish is keyed on the English. */
+window.INTERVIEW = {groups: [["case", "Your case study"], ["design", "AI system design"], ["deliver", "Delivery and governance"], ["product", "Product and metrics"]],
+ questions: [
+  {"id": "cs1", "g": "case", "q": "Walk me through one AI project you led, from the problem to the result.", "covers": ["The problem, with a number and who it hurt", "Why AI, and why not only rules", "How you measured it, before and after", "The result, and what you would change"], "ch": "b7"},
+  {"id": "cs2", "g": "case", "q": "What went wrong, and what did you do about it?", "covers": ["A real failure, not a strength in disguise", "How you found it: the evaluation, the logs or the users", "The fix, and the evidence that it worked", "What you changed in the way you work"], "ch": "b7"},
+  {"id": "cs3", "g": "case", "q": "How did you know the system was good enough to launch?", "covers": ["A golden set built before the build", "A pass mark agreed in writing", "Tested on real cases, not only made-up ones", "What would make you roll it back"], "ch": "ch16e"},
+  {"id": "cs4", "g": "case", "q": "How did you protect citizens’ personal data?", "covers": ["Which data, and why it was needed", "Masking and keeping less data", "DPDP duties: notice, consent, deletion", "Who could see what, with logs"], "ch": "ch165"},
+  {"id": "sd1", "g": "design", "q": "Design a tool that answers taxpayers’ GST questions from official circulars.", "covers": ["Search over circulars, with their dates and versions", "Every answer shows its source", "A test set of real questions with right answers", "What it will not answer, and the hand-over to a person"], "ch": "ch7"},
+  {"id": "sd2", "g": "design", "q": "The answers got worse after a model upgrade. What do you do?", "covers": ["Run the golden set before any switch", "Compare versions, and roll back if needed", "Find which kinds of case broke", "A contract clause for notice before model changes"], "ch": "ch17o"},
+  {"id": "sd3", "g": "design", "q": "How would you cut the cost of this assistant by half?", "covers": ["Cost per successful answer as the starting number", "Caching and shorter prompts", "Easy requests to a small model, tested first", "A cap on agent loops and on monthly spend"], "ch": "ch15"},
+  {"id": "dg1", "g": "deliver", "q": "A vendor says its model is 95% accurate. What do you ask?", "covers": ["Accurate on whose data?", "Run our own test set, and show the errors", "Errors by kind, not one average", "An SLA tied to our set, with change notice and an exit"], "ch": "c5"},
+  {"id": "dg2", "g": "deliver", "q": "Personal data leaked through the tool at night. Walk me through the first six hours.", "covers": ["Contain it first: switch the tool off", "Who decides, named in the RACI", "CERT-In within 6 hours, and the DPDP notices", "A record of what happened, and the root cause"], "ch": "c6"},
+  {"id": "dg3", "g": "deliver", "q": "Officers are not using the new tool. What do you do?", "covers": ["Watch them work before changing anything", "Measure override rate, escalations and time to trust", "Fix the screen, and train on their real cases", "Champions in each office, and a fallback"], "ch": "c6"},
+  {"id": "pm1", "g": "product", "q": "How would you measure the success of an AI feature in a government portal?", "covers": ["An outcome number, such as time to resolve a complaint", "A quality number on the golden set", "A guardrail: harm and complaints", "Adoption: who uses it, and how"], "ch": "b3"},
+  {"id": "pm2", "g": "product", "q": "When should you not use AI?", "covers": ["When fixed rules can do it, such as ID formats", "When a mistake is unacceptable and nobody can check it", "When there is no data and no way to test", "When it costs more than the value it brings"], "ch": "c4"}
+]};
 
 /* Hinglish: glossary definitions.
 
@@ -30398,6 +30462,232 @@ Object.assign(window.HING = window.HING || {}, {
     "din ab tak. Kal phir aaiye taaki yeh do ho jaayein.",
   "Do one step today to start your streak.":
     "Apni streak shuru karne ke liye aaj ek step kijiye."
+});
+
+/* Hinglish for interview practice and the GovTech case study template (Dec 2026). Keyed on the English. */
+Object.assign(window.HING = window.HING || {}, {
+  "Show this month first":
+    "Pehle yeh mahina dikhaiye",
+  "See all {n} weeks, the book and plan links, and calendar settings":
+    "Saare {n} hafte, kitaab aur plan ke links, aur calendar settings dekhiye",
+  "About the project":
+    "Project ke baare mein",
+  "skills":
+    "skills",
+  "You are here":
+    "Aap yahan hain",
+  "Practise it here":
+    "Yahin practice kijiye",
+  "Two places in this course turn your work into interview answers. The <a href=\"#/templates/casestudy\">GovTech case study template</a> holds one real project, told with numbers and with every name removed. The <a href=\"#/interview\">Interview practice</a> page has twelve questions you will be asked, with what a strong answer covers and a two-minute timer.":
+    "Is course mein do jagah aapke kaam ko interview ke jawaabon mein badalti hain. <a href=\"#/templates/casestudy\">GovTech case study template</a> mein ek asli project hai, numbers ke saath aur har naam hata kar. <a href=\"#/interview\">Interview practice</a> page par woh baarah sawaal hain jo aapse poochhe jaayenge, saath mein achhe jawaab mein kya hota hai, aur do minute ka timer.",
+  "Your case study":
+    "Aapki case study",
+  "AI system design":
+    "AI system design",
+  "Delivery and governance":
+    "Delivery aur governance",
+  "Product and metrics":
+    "Product aur metrics",
+  "Walk me through one AI project you led, from the problem to the result.":
+    "Ek AI project ke baare mein bataiye jise aapne lead kiya, problem se nateeje tak.",
+  "The problem, with a number and who it hurt":
+    "Problem, ek number ke saath, aur kise nuksaan hua",
+  "Why AI, and why not only rules":
+    "AI kyon, aur sirf rules kyon nahin",
+  "How you measured it, before and after":
+    "Aapne ise kaise naapa, pehle aur baad mein",
+  "The result, and what you would change":
+    "Nateeja, aur aap kya badlenge",
+  "What went wrong, and what did you do about it?":
+    "Kya galat hua, aur aapne uske baare mein kya kiya?",
+  "A real failure, not a strength in disguise":
+    "Asli galti, chhupi hui khoobi nahin",
+  "How you found it: the evaluation, the logs or the users":
+    "Aapko kaise pata chala: evaluation, logs ya users se",
+  "The fix, and the evidence that it worked":
+    "Sudhaar, aur saboot ki woh kaam kiya",
+  "What you changed in the way you work":
+    "Aapne kaam ke tareeke mein kya badla",
+  "How did you know the system was good enough to launch?":
+    "Aapko kaise pata chala ki system launch ke liye kaafi achha hai?",
+  "A golden set built before the build":
+    "Banane se pehle bana golden set",
+  "A pass mark agreed in writing":
+    "Likhit mein tay pass mark",
+  "Tested on real cases, not only made-up ones":
+    "Asli cases par test, sirf banaavti par nahin",
+  "What would make you roll it back":
+    "Kis baat par aap ise wapas le lenge",
+  "How did you protect citizens’ personal data?":
+    "Aapne naagrikon ke personal data ki suraksha kaise ki?",
+  "Which data, and why it was needed":
+    "Kaunsa data, aur woh kyon zaroori tha",
+  "Masking and keeping less data":
+    "Masking aur kam data rakhna",
+  "DPDP duties: notice, consent, deletion":
+    "DPDP ke kartavya: soochna, sahmati, mitaana",
+  "Who could see what, with logs":
+    "Kaun kya dekh sakta tha, logs ke saath",
+  "Design a tool that answers taxpayers’ GST questions from official circulars.":
+    "Aisa tool design kijiye jo official circulars se taxpayers ke GST sawaalon ke jawaab de.",
+  "Search over circulars, with their dates and versions":
+    "Circulars par search, unki taareekh aur version ke saath",
+  "Every answer shows its source":
+    "Har jawaab apna srot dikhata hai",
+  "A test set of real questions with right answers":
+    "Asli sawaalon aur sahi jawaabon ka test set",
+  "What it will not answer, and the hand-over to a person":
+    "Woh kya jawaab nahin dega, aur insaan ko saunpna",
+  "The answers got worse after a model upgrade. What do you do?":
+    "Model upgrade ke baad jawaab kharab ho gaye. Aap kya karte hain?",
+  "Run the golden set before any switch":
+    "Kisi bhi badlaav se pehle golden set chalaana",
+  "Compare versions, and roll back if needed":
+    "Versions milaana, aur zaroorat ho to wapas jaana",
+  "Find which kinds of case broke":
+    "Pata lagaana ki kis tarah ke case toote",
+  "A contract clause for notice before model changes":
+    "Model badlaav se pehle soochna ka contract clause",
+  "How would you cut the cost of this assistant by half?":
+    "Aap is assistant ka kharcha aadha kaise karenge?",
+  "Cost per successful answer as the starting number":
+    "Har safal jawaab ka kharcha shuruaati number",
+  "Caching and shorter prompts":
+    "Caching aur chhote prompts",
+  "Easy requests to a small model, tested first":
+    "Aasaan requests chhote model ko, pehle test karke",
+  "A cap on agent loops and on monthly spend":
+    "Agent loops aur mahine ke kharche par seema",
+  "A vendor says its model is 95% accurate. What do you ask?":
+    "Ek vendor kehta hai uska model 95% sahi hai. Aap kya poochhenge?",
+  "Accurate on whose data?":
+    "Kiske data par sahi?",
+  "Run our own test set, and show the errors":
+    "Hamara apna test set chalaaiye, aur galtiyan dikhaaiye",
+  "Errors by kind, not one average":
+    "Galtiyan prakaar ke hisaab se, ek ausat nahin",
+  "An SLA tied to our set, with change notice and an exit":
+    "Hamare set se juda SLA, badlaav ki soochna aur exit ke saath",
+  "Personal data leaked through the tool at night. Walk me through the first six hours.":
+    "Raat mein tool se personal data leak hua. Pehle chhe ghante ke baare mein bataiye.",
+  "Contain it first: switch the tool off":
+    "Pehle rokiye: tool band kijiye",
+  "Who decides, named in the RACI":
+    "Kaun faisla karta hai, RACI mein naam ke saath",
+  "CERT-In within 6 hours, and the DPDP notices":
+    "6 ghante mein CERT-In, aur DPDP soochnayein",
+  "A record of what happened, and the root cause":
+    "Kya hua uska record, aur mool kaaran",
+  "Officers are not using the new tool. What do you do?":
+    "Adhikari naya tool use nahin kar rahe. Aap kya karte hain?",
+  "Watch them work before changing anything":
+    "Kuch badalne se pehle unhe kaam karte dekhiye",
+  "Measure override rate, escalations and time to trust":
+    "Override rate, escalations aur bharose ka samay naapiye",
+  "Fix the screen, and train on their real cases":
+    "Screen theek kijiye, aur unke asli cases par training dijiye",
+  "Champions in each office, and a fallback":
+    "Har office mein champions, aur ek fallback",
+  "How would you measure the success of an AI feature in a government portal?":
+    "Sarkaari portal mein ek AI feature ki safalta kaise naapenge?",
+  "An outcome number, such as time to resolve a complaint":
+    "Nateeje ka number, jaise shikaayat suljhaane ka samay",
+  "A quality number on the golden set":
+    "Golden set par quality ka number",
+  "A guardrail: harm and complaints":
+    "Ek guardrail: nuksaan aur shikaayatein",
+  "Adoption: who uses it, and how":
+    "Apnaana: kaun use karta hai, aur kaise",
+  "When should you not use AI?":
+    "Aapko AI kab use nahin karna chahiye?",
+  "When fixed rules can do it, such as ID formats":
+    "Jab pakke rules kar sakein, jaise ID formats",
+  "When a mistake is unacceptable and nobody can check it":
+    "Jab galti manzoor na ho aur koi jaanch na sake",
+  "When there is no data and no way to test":
+    "Jab data na ho aur test karne ka tareeka na ho",
+  "When it costs more than the value it brings":
+    "Jab yeh apni value se zyaada kharcha kare",
+  "Interview practice":
+    "Interview practice",
+  "Twelve questions an AI project or product manager is asked, with what a strong answer covers. Draft your answer, tick what it covers, then say it out loud in two minutes.":
+    "Woh baarah sawaal jo AI project ya product manager se poochhe jaate hain, saath mein yeh ki achha jawaab kya batata hai. Apna jawaab likhiye, tick kijiye ki usmein kya hai, phir do minute mein bol kar kahiye.",
+  "A strong answer covers":
+    "Achha jawaab yeh batata hai",
+  "Your answer, in a few lines":
+    "Aapka jawaab, kuch lines mein",
+  "Learn it in":
+    "Yahan seekhiye",
+  "Start a 2-minute timer":
+    "2 minute ka timer shuru kijiye",
+  "Stop":
+    "Rokiye",
+  "Time is up. Say your last sentence and stop.":
+    "Samay khatam. Apna aakhri vaakya kahiye aur rukiye.",
+  "{n} of {of} questions drafted":
+    "{of} mein se {n} sawaal likhe gaye",
+  "{n} of {of} points covered":
+    "{of} mein se {n} baatein shaamil",
+  "Build your answers on your own case study first:":
+    "Pehle apni case study par apne jawaab banaiye:",
+  "Open the case study template":
+    "Case study template kholiye",
+  "Never use real names, ID numbers, case numbers or confidential figures. Round numbers or give ranges.":
+    "Kabhi asli naam, ID numbers, case numbers ya gopniya aankde mat likhiye. Numbers round kijiye ya range dijiye.",
+  "Interview practice: your drafts":
+    "Interview practice: aapke draft",
+  "Not drafted yet.":
+    "Abhi likha nahin.",
+  "GovTech case study (sanitised)":
+    "GovTech case study (saaf kiya hua)",
+  "Your strongest proof for an interview: one real project, told with numbers, with every name and confidential figure removed. Fill it once, then use it for every answer on the Interview practice page.":
+    "Interview ke liye aapka sabse mazboot saboot: ek asli project, numbers ke saath, har naam aur gopniya aankda hata kar. Ise ek baar bhariye, phir Interview practice page ke har jawaab mein use kijiye.",
+  "One-line summary":
+    "Ek line ka saar",
+  "A state department’s GST notice queue, in one sentence, with no names":
+    "Ek rajya vibhaag ki GST notice queue, ek vaakya mein, bina naamon ke",
+  "Your role and the team":
+    "Aapki bhoomika aur team",
+  "What you owned, and the roles around you (no names)":
+    "Aapki kya zimmedaari thi, aur aas-paas ke roles (bina naamon ke)",
+  "The problem, and who it hurt":
+    "Problem, aur kise nuksaan hua",
+  "With one number, rounded: time, backlog, error rate":
+    "Ek number ke saath, round kiya hua: samay, backlog, galti ki dar",
+  "What rules handled, and what needed a model":
+    "Rules ne kya sambhaala, aur kisko model chahiye tha",
+  "Data and privacy":
+    "Data aur privacy",
+  "Which data, what you masked, which DPDP duties applied":
+    "Kaunsa data, aapne kya mask kiya, kaunse DPDP kartavya laagu hue",
+  "How you measured it":
+    "Aapne ise kaise naapa",
+  "Golden set, pass mark, the score before and after":
+    "Golden set, pass mark, pehle aur baad ka score",
+  "Cost and speed":
+    "Kharcha aur speed",
+  "Cost per successful answer, and response time, as ranges":
+    "Har safal jawaab ka kharcha, aur response time, range mein",
+  "Rollout and adoption":
+    "Rollout aur apnaana",
+  "Shadow mode, canary, override rate, time to trust":
+    "Shadow mode, canary, override rate, bharose ka samay",
+  "What went wrong, and what you changed":
+    "Kya galat hua, aur aapne kya badla",
+  "A real failure, how you found it, the fix and its evidence":
+    "Asli galti, aapko kaise pata chala, sudhaar aur uska saboot",
+  "The result":
+    "Nateeja",
+  "In percentages or ranges, not confidential totals":
+    "Pratishat ya range mein, gopniya kul aankdon mein nahin",
+  "What you would do differently":
+    "Aap alag kya karenge",
+  "One or two honest lines":
+    "Ek ya do imaandaar lines",
+  "Sanitise check":
+    "Saaf karne ki jaanch",
+  "Removed: names, IDs, case numbers, exact figures. Employer’s permission, if needed":
+    "Hata diye: naam, IDs, case numbers, sahi aankde. Zaroorat ho to employer ki ijaazat",
 });
 
 /* Hinglish for "Start the course again", the guarded reset (Nov 2026). Keyed on the English. */
@@ -53319,15 +53609,20 @@ function practiceMenu(){
   w.appendChild(phead('Practice','Choose a session',
     'Every answer carries a confidence rating, because tracking whether you <em>knew</em> you knew is as useful as tracking whether you were right.'));
   const modes=[
-    ['diagnostic','Placement check','18 questions across all six domains. Sets your baseline.','~12 min'],
+    ['diagnostic','Placement check','18 questions across every skill group. Sets your baseline.','~12 min'],
     ['due','Review what is due',due?due+' items have decayed back into the queue.':'Nothing due right now.','~'+Math.max(3,Math.ceil(due*0.8))+' min'],
     ['weak','Weakest skills','Ten items drawn from your six lowest skills.','~8 min'],
     ['analysis','Analysis only','Judgment and multi-step items. No recall questions.','~10 min'],
     ['mixed','Mixed practice','Ten items, difficulty matched to your current level.','~8 min'],
     ['exam','Full assessment','One item per skill. Run it monthly and compare.','~25 min']
   ];
+  /* one session is marked "Start here": the placement check before anything is
+     measured, then what is due, then mixed practice */
+  const tested=window.SKILLS.filter(s=>eng.skillState(st,s.id).n>0).length;
+  const lead=!tested?'diagnostic':due?'due':'mixed';
   w.appendChild(h('div',{class:'grid2'},modes.map(([k,t,d,mins])=>
-    h('a',{class:'card act'+(k==='due'&&!due?' off':''),href:'#/practice/'+k},[
+    h('a',{class:'card act'+(k==='due'&&!due?' off':'')+(k===lead?' lead startpick':''),href:'#/practice/'+k},[
+      k===lead?h('span',{class:'pill ok starthere',text:TR('Start here')}):null,
       h('h3',{text:t}),h('p',{text:d}),
       h('span',{class:'go',text:mins+'  →'})]))));
 
@@ -53341,7 +53636,7 @@ function practiceMenu(){
 function skills(){
   const st=S(), eng=E();
   const w=h('div',{class:'wrap-wide'});
-  w.appendChild(phead('30 tracked skills','My skills',
+  w.appendChild(phead(window.SKILLS.length+' tracked skills','My skills',
     'Mastery is earned by measured evidence and decays without practice. A skill you have not exercised in six weeks is shown as it stands <em>today</em>, not at its peak.'));
   const legend=h('div',{class:'legend'},LN().map((n,i)=>
     h('span',{class:'lgi'},[h('span',{class:'spark l'+i}),h('span',{text:n})])));
@@ -55649,6 +55944,67 @@ function renderChapter(c){
   return w;
 }
 
+/* ---------------- the other long pages, one thing at a time ----------------
+   Same idea as the home and lesson mode (Dec 2026): what you need now comes
+   first and open; everything else folds into one line each. Nothing is
+   removed, and a link to anything inside a fold opens it. */
+function foldBox(cls,summary,nodes,open){
+  const d=h('details',{class:'pfold '+(cls||'')},[h('summary',{},summary)]);
+  const b=h('div',{class:'pfoldbody'}); nodes.forEach(n=>b.appendChild(n)); d.appendChild(b);
+  if(open) d.open=true;
+  return d;
+}
+function simplifyPage(key,node){
+  const root=node&&node.firstElementChild&&node.firstElementChild.tagName!=='HEADER'?node:node;
+  const box=node.querySelector('.phead')?node.querySelector('.phead').parentElement:node;
+  if(key==='start'){
+    if(S.routeAll){ box.insertBefore(h('p',{class:'lessonswitch'},[h('button',{class:'linkbtn routeone',onclick:()=>{delete S.routeAll;save();route();}},T('Show this month first'))]),box.querySelector('.phead').nextSibling); return node; }
+    const months=[...box.querySelectorAll(':scope > section.hubmonth')];
+    const here=months.find(m=>m.querySelector('.gday.today'))||months.find(m=>m.querySelector('.gday:not(.done)'))||months[0];
+    const rest=[...box.children].filter(n=>!n.classList.contains('phead')&&!n.classList.contains('gprog')&&!n.classList.contains('gstate')&&n!==here);
+    const wk=(window.ROUTE&&window.ROUTE.WEEKS||[]).length;
+    const fold=foldBox('routerest',[T('See all {n} weeks, the book and plan links, and calendar settings').replace('{n}',wk)],rest,false);
+    fold.addEventListener('toggle',()=>{ if(fold.open){ S.routeAll=true; save(); } });
+    if(here) here.after(fold); else box.appendChild(fold);
+    return node;
+  }
+  if(key==='project'){
+    const cur=window.ENG&&window.ENG.currentChapter?window.ENG.currentChapter(S):null;
+    const stg=cur&&window.stageOfChapter?window.stageOfChapter(cur.c.id):null;
+    const stages=[...box.querySelectorAll(':scope > section.stagebox')];
+    const about=[...box.querySelectorAll(':scope > section.part:not(.stagebox)')];
+    stages.forEach(sec=>{
+      const n=(sec.id||'').replace('stage-s',''), t=(sec.querySelector('h2,h3')||{}).textContent||'';
+      const open=stg?sec.id==='stage-'+stg.id:n==='1';
+      const d=foldBox('stagefold'+(open?' now':''),[h('span',{class:'sfn',text:n}),h('span',{class:'sft',text:t.replace(/^\d+/,'').trim()}),open?h('span',{class:'pill ok',text:T('You are here')}):null],[],open);
+      sec.replaceWith(d); d.querySelector('.pfoldbody').appendChild(sec);
+    });
+    if(about.length){
+      const first=about[0];
+      const holder=h('div',{class:'aboutfolds'});
+      first.before(holder);
+      about.forEach(sec=>{ const t=((sec.querySelector('h2,h3')||{}).textContent||'').replace(/^◈/,'').trim();
+        holder.appendChild(foldBox('aboutfold',[t],[sec],false)); });
+      holder.before(h('h2',{class:'sec',text:T('About the project')}));
+    }
+    return node;
+  }
+  if(key==='skills'){
+    const doms=[...box.querySelectorAll(':scope > section.part')];
+    let opened=false;
+    doms.forEach(sec=>{
+      const head=sec.querySelector('.parthead,.domhead')||sec.firstElementChild;
+      const name=(sec.querySelector('h2')||{}).textContent||sec.id, idx=(sec.querySelector('.idx')||{}).textContent||'';
+      const n=sec.querySelectorAll('.skrow,.skillrow,a[href^="#/skill/"]').length;
+      const d=foldBox('domfold',[h('span',{class:'dfn',text:name}),h('span',{class:'dfm',text:idx+(n?' · '+n+' '+T('skills'):'')})],[],!opened);
+      opened=true;
+      sec.replaceWith(d); d.querySelector('.pfoldbody').appendChild(sec);
+    });
+    return node;
+  }
+  return node;
+}
+
 /* ---------------- lesson mode: one part at a time ----------------
 
    The learner's own ask (Dec 2026): a chapter was one page of 13,000 to
@@ -57073,6 +57429,7 @@ function renderRail(){
 
   r.appendChild(sec('Practise and check',[
     ['#/practice','▶','Practice: questions'],
+    ['#/interview','◇','Interview practice'],
     ['#/setup','⚙','Connect a model'],
     ['#/skills','▦','My skills']]));
 
@@ -57362,16 +57719,81 @@ function portfolioFiles(){
   files.push({name:'decision-log.md',text:log('adr','Decision Log')});
   files.push({name:'failure-log.md',text:log('fail','Failure Log')});
   files.push({name:'track-c/delivery-plan.md',text:log('delivery','Track C delivery plan')});
+  files.push({name:'interview-practice.md',text:interviewMarkdown()});
   const sheets=(window.SHEETS&&window.SHEETS.files)?window.SHEETS.files():[];
   sheets.forEach(f=>files.push({name:'sheets/'+f.name,text:f.csv}));
   const readme='# AI From Zero: portfolio pack\n\n_Exported '+day+'_\n\n'+
     '- '+filled.length+' filled template copies, in `templates/`\n'+
     '- The Decision Log and the Failure Log\n'+
     '- The Track C delivery plan, in `track-c/`\n'+
+    '- Your interview practice drafts\n'+
     '- '+sheets.length+' sheets as CSV, in `sheets/`\n\n'+
     'Check every file for keys and real personal data before you publish any of it.\n';
   files.unshift({name:'README.md',text:readme});
   return files;
+}
+/* ---------------- interview practice (the audit's hiring proof) ----------------
+   Twelve questions an AI project or product manager is asked (src/data/interview.js),
+   each with the four points a strong answer covers and the chapter that teaches
+   it. One question open at a time; the draft and the ticks are saved in S.iv, a
+   two-minute timer helps you say it out loud, and the case study template is the
+   material every answer should draw on. Drafts go into the Portfolio Pack. */
+function interviewMarkdown(){
+  const IV=window.INTERVIEW||{questions:[],groups:[]}; S.iv=S.iv||{};
+  let md='# '+T('Interview practice: your drafts')+'\n\n';
+  IV.questions.forEach(q=>{ const r=S.iv[q.id]||{};
+    md+='## '+T(q.q)+'\n\n'+((r.a||'').trim()||'_'+T('Not drafted yet.')+'_')+'\n\n';
+    md+=q.covers.map((c,i)=>'- ['+((r.c||[])[i]?'x':' ')+'] '+T(c)).join('\n')+'\n\n'; });
+  return md;
+}
+function pageInterview(){
+  const IV=window.INTERVIEW||{questions:[],groups:[]}; S.iv=S.iv||{};
+  const w=h('div',{class:'wrap interview'});
+  w.appendChild(h('header',{class:'phead'},[h('h1',{text:T('Interview practice')}),
+    h('p',{text:T('Twelve questions an AI project or product manager is asked, with what a strong answer covers. Draft your answer, tick what it covers, then say it out loud in two minutes.')})]));
+  const sum=h('div',{class:'ivsum'}); w.appendChild(sum);
+  const drawSum=()=>{ const qs=IV.questions, drafted=qs.filter(q=>((S.iv[q.id]||{}).a||'').trim().length>20).length;
+    const pts=qs.reduce((a,q)=>a+((S.iv[q.id]||{}).c||[]).filter(Boolean).length,0), all=qs.length*4;
+    sum.innerHTML='';
+    sum.append(h('div',{class:'ivstat'},[h('b',{text:T('{n} of {of} questions drafted').replace('{n}',drafted).replace('{of}',qs.length)}),h('span',{class:'cpbar big'},h('i',{style:'width:'+Math.round(drafted*100/qs.length)+'%'}))]),
+      h('div',{class:'ivstat'},[h('b',{text:T('{n} of {of} points covered').replace('{n}',pts).replace('{of}',all)}),h('span',{class:'cpbar big'},h('i',{style:'width:'+Math.round(pts*100/all)+'%'}))])); };
+  drawSum();
+  w.appendChild(h('div',{class:'callout ivcase'},[h('span',{class:'lbl',text:T('Build your answers on your own case study first:')}),
+    h('p',{},[h('a',{href:'#/templates/casestudy',text:T('Open the case study template')+' →'}),' ',T('Never use real names, ID numbers, case numbers or confidential figures. Round numbers or give ranges.')])]));
+  let timer=null;
+  IV.groups.forEach(([g,title])=>{
+    w.appendChild(h('h2',{class:'sec',text:T(title)}));
+    IV.questions.filter(q=>q.g===g).forEach(q=>{
+      const r=S.iv[q.id]=S.iv[q.id]||{a:'',c:[]};
+      const det=h('details',{class:'ivq',id:'iv-'+q.id});
+      const cnt=h('span',{class:'ivcnt'});
+      const upd=()=>{ const n=(r.c||[]).filter(Boolean).length; cnt.textContent=n+' / 4'; cnt.classList.toggle('ok',n===4); det.classList.toggle('drafted',(r.a||'').trim().length>20); drawSum(); };
+      det.appendChild(h('summary',{},[h('span',{class:'ivqt',text:T(q.q)}),cnt]));
+      const ta=h('textarea',{rows:5,class:'ivans',placeholder:T('Your answer, in a few lines')}); ta.value=r.a||'';
+      ta.addEventListener('input',()=>{r.a=ta.value;save();upd();});
+      const ul=h('ul',{class:'ivcov'},q.covers.map((c,i)=>{
+        const cb=h('input',{type:'checkbox',id:'ivc-'+q.id+'-'+i}); cb.checked=!!(r.c||[])[i];
+        cb.addEventListener('change',()=>{r.c=r.c||[];r.c[i]=cb.checked;save();upd();});
+        return h('li',{},[cb,h('label',{for:'ivc-'+q.id+'-'+i,text:' '+T(c)})]); }));
+      const tm=h('span',{class:'ivtime'});
+      const tb=h('button',{class:'sm ivtimer',onclick:()=>{
+        if(timer){clearInterval(timer.id); const was=timer.b; timer.t.textContent=''; was.textContent=T('Start a 2-minute timer'); timer=null; if(was===tb)return;}
+        let left=120; tb.textContent=T('Stop'); tm.textContent='2:00';
+        timer={b:tb,t:tm,id:setInterval(()=>{ left--; tm.textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0');
+          if(left<=0){clearInterval(timer.id); tm.textContent=T('Time is up. Say your last sentence and stop.'); tb.textContent=T('Start a 2-minute timer'); timer=null;} },1000)}; }},T('Start a 2-minute timer'));
+      const ch=byId[q.ch];
+      det.appendChild(h('div',{class:'ivbody'},[
+        h('p',{class:'ivlbl',text:T('A strong answer covers')}), ul, ta,
+        h('div',{class:'ivrow'},[tb,tm, ch?h('a',{class:'ivlearn',href:'#/ch/'+ch.id,text:T('Learn it in')+' '+ch.num+'. '+T(ch.title)+' →'}):null])]));
+      det.addEventListener('toggle',()=>{ if(det.open) w.querySelectorAll('details.ivq[open]').forEach(o=>{ if(o!==det) o.open=false; }); });
+      upd();
+      w.appendChild(det);
+    });
+  });
+  const first=IV.questions.find(q=>((S.iv[q.id]||{}).a||'').trim().length<=20);
+  if(first){ const d=w.querySelector('#iv-'+first.id); if(d) d.open=true; }
+  w.appendChild(packButton());
+  return w;
 }
 function exportPortfolioPack(){
   const a=h('a',{href:URL.createObjectURL(zipBlob(portfolioFiles())),download:'ai-from-zero-portfolio-pack.zip'});
@@ -57718,12 +58140,12 @@ const ROUTES={'':()=>V().dashboard(),'library':pageHome,'start':pageStart,
   'workbench':()=>window.PY.page(),'playground':()=>window.PLAYGROUND.page(),
   'notebook':pageNotebook,'ledger':pageLedger,
   'project':pageProject,
-  'later':pageLater,'glossary':pageGlossary,'vendor':pageVendor,'map':pageMap,'card':pageCard,
+  'later':pageLater,'interview':pageInterview,'glossary':pageGlossary,'vendor':pageVendor,'map':pageMap,'card':pageCard,
   'appendix':pageAppendix,'evidence':pageEvidence,
   'decisions':pageDecisionLog,'failures':pageFailureLog,
   'progress':pageProgress,'labs':pageLabs,'data':()=>V().data(),
   'studio':()=>window.STUDIO.studio([])};
-const CRUMB={'':'Home','library':'The course map','start':'Your route','skills':'My skills','analytics':'How I am doing over time',
+const CRUMB={'':'Home','interview':'Interview practice','library':'The course map','start':'Your route','skills':'My skills','analytics':'How I am doing over time',
   'exercises':'Longer exercises','processes':'Repeatable work routines','practice':'Practice','skill':'Skill',
   'data':'My data and backups','studio':'Edit this course','install':'Install on iPad or phone',
   'language':'Language','setup':'Connect a model','workbench':'Workbench','playground':'Playground','sheets':'Sheets','appendix':'Worksheet, question bank, sources','project':'Your project',
@@ -57776,6 +58198,7 @@ function route(){
   }
   main.appendChild(node);
   pageVisual(parts[0]||'',parts[1]||'',node);
+  if(['start','project','skills'].includes(parts[0])&&!parts[1]) simplifyPage(parts[0],node);
   if(window.FIGS) window.FIGS.mount(main,{lang:S.lang==='hi'?'hi':'en'});
   /* Hinglish on and not one line of this page had a translation. That is a
      real fault — most likely this device is reading content the translations
@@ -57795,7 +58218,7 @@ function route(){
   /* a secondary hash (#/exercises#E01) targets an element on the rendered page */
   const anchor=location.hash.split('#')[2];
   if(anchor){const el=document.getElementById(anchor);
-    if(el){if(window.LESSON_REVEAL)window.LESSON_REVEAL(el);el.scrollIntoView({block:'start'});return;}}
+    if(el){if(window.LESSON_REVEAL)window.LESSON_REVEAL(el);for(let a=el;a;a=a.parentElement){if(a.tagName==='DETAILS')a.open=true;}el.scrollIntoView({block:'start'});return;}}
   window.scrollTo(0,0);
   $('#rail').classList.remove('open');
   try{renderNextBar();}catch(e){}
@@ -57865,7 +58288,7 @@ function buildIndex(){
     {k:'page',t:'The Labs',h:'#/labs'},{k:'page',t:'Red-Mark Map',h:'#/map'},
     {k:'page',t:'Prediction Ledger',h:'#/ledger'},{k:'page',t:'Notebook',h:'#/notebook'},
     {k:'page',t:'System Card',h:'#/card'},{k:'page',t:'Vendor Deck',h:'#/vendor'},
-    {k:'page',t:'Glossary',h:'#/glossary'},
+    {k:'page',t:'Glossary',h:'#/glossary'},{k:'page',t:'Interview practice',h:'#/interview'},
     {k:'page',t:'Where You Are',h:'#/progress'},
     {k:'page',t:'Appendices',h:'#/appendix'},
     {k:'page',t:'The Artifact Vault \u2014 29 artifacts and the study map',h:'#/evidence'},

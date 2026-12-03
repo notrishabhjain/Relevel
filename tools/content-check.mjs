@@ -328,6 +328,12 @@ const labsSrc = fs.readFileSync(path.join(ROOT, 'src/labs.js'), 'utf8');
 for (const m of labsSrc.matchAll(/\b(?:title|note):\s*'((?:[^'\\]|\\.)*)'/g))
   wantAdd(m[1].replace(/\\(['\\])/g, '$1'));
 (C.reference.GLOSSARY || []).forEach(x => wantAdd(x[1]));
+/* Interview practice (src/data/interview.js): its groups, questions and points render through T(). */
+{
+  const W = {}; new Function('window', fs.readFileSync(path.join(ROOT, 'src/data/interview.js'), 'utf8'))(W);
+  (W.INTERVIEW.groups || []).forEach(g => wantAdd(g[1]));
+  (W.INTERVIEW.questions || []).forEach(q => { wantAdd(q.q); (q.covers || []).forEach(wantAdd); });
+}
 /* The appendices and the parking-lot page render through the same translator
    the chapters do. They were rendering in English with Hinglish on, which
    looked exactly like the language switch being broken. */

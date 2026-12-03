@@ -212,6 +212,7 @@ function render(M, lang) {
      In a list of steps that reads like shouting, so show them in sentence case,
      keeping acronyms and anything with a digit as they are. */
   const sc = t => !hi ? t : String(t).split(' ').map((w, i) => i === 0 || /^[A-Z0-9]{2,}$/.test(w) || /\d/.test(w) ? w : w.toLowerCase()).join(' ');
+  const fill = (x, o) => String(x).replace(/\{(\w+)\}/g, (_, k) => o[k] != null ? o[k] : '');
   const fm = m => !m ? '' : m >= 90 ? (Math.round(m / 30) / 2) + ' ' + L.h : m + ' ' + L.min;
   const ext = u => `href="${esc(u)}" target="_blank" rel="noopener noreferrer"`;
   const status = `<span class="st" aria-hidden="true"></span>`;
@@ -248,8 +249,6 @@ function render(M, lang) {
     const tryBy = Object.fromEntries(t.tries.map(x => [x.id, x])), weekBy = Object.fromEntries(t.weeks.map(w => [w.n, w]));
     const parts = [];
     parts.push(`<p class="intro">${esc(pick(t.intro, t.introHi))}</p>`);
-    /* one picture of the topic, right under the intro so it is seen before the steps; the rest are in the extras */
-    if (t.figs.length) parts.push(`<div class="wsfigs"><div class="wsfig" data-fig="${t.figs[0]}"></div></div>`);
     /* 1. the steps, one list, in the order to do them */
     let lastWeek = null;
     const rows = t.path.map(e => {
@@ -259,6 +258,8 @@ function render(M, lang) {
       return head + row;
     }).join('');
     parts.push(`<h3>${L.pathTitle}</h3><ol class="items path">${rows}</ol>`);
+    /* one picture of the topic, after its steps; the rest are in the extras */
+    if (t.figs.length) parts.push(`<div class="wsfigs"><div class="wsfig" data-fig="${t.figs[0]}"></div></div>`);
     /* 2. finishing the topic: the project step, what you should be able to say, your own words */
     const fin = [];
     if (t.n === 0) fin.push(`<p class="sm">${L.readyLead}</p>` + before());
@@ -279,10 +280,14 @@ function render(M, lang) {
     if (t.words.length) extra.push(`<h3>${L.words} <span class="sm">(${t.words.length})</span></h3><dl class="words">` +
       t.words.map(w => `<dt>${esc(w.term)}</dt><dd>${esc(plain(pick(w.def, w.defHi)))}</dd>`).join('') + '</dl>');
     parts.push(`<details class="sub extras"><summary>${L.extrasTitle}</summary>${extra.join('')}</details>`);
-    return `<section class="topic" id="${t.id}" data-topic="${t.id}"><details class="tp"${t.n === 0 ? ' open' : ''}>` +
-      `<summary><span class="tn">${t.n}</span><span class="tt">${esc(pick(t.title, t.hi))}</span>` +
-      `<span class="tprog"><span class="pbar"><i></i></span><span class="tc"></span></span><span class="tcan" hidden>✓</span></summary>` +
-      `<div class="tbody">${parts.join('')}</div></details></section>`;
+    const last = M.topics.length - 1, prev = M.topics[t.n - 1], next = M.topics[t.n + 1];
+    const tnav = `<nav class="tnav">` + (prev ? `<a class="tprev" href="#${prev.id}">&lsaquo; ${esc(fill(L.prevTopic, { n: prev.n }))}</a>` : '<span></span>') +
+      (next ? `<a class="tnext" href="#${next.id}">${esc(fill(L.nextTopic, { n: next.n, t: pick(next.short, next.shortHi) }))} &rsaquo;</a>` : '') + `</nav>`;
+    return `<section class="topic" id="${t.id}" data-topic="${t.id}"><div class="thead">` +
+      `<span class="tn">${t.n}</span><span class="tof">${esc(fill(L.topicOf, { n: t.n, of: last }))}</span>` +
+      `<h2 class="tt">${esc(pick(t.title, t.hi))}</h2>` +
+      `<span class="tprog"><span class="pbar"><i></i></span><span class="tc"></span></span><span class="tcan" hidden>✓</span></div>` +
+      `<div class="tbody">${parts.join('')}</div>${tnav}</section>`;
   };
 
   const steps = M.steps.map(s => [s.id, s.k, s.ch || s.book || '', s.t, pick(s.title, s.k === 'read' ? sc(s.titleHi) : s.titleHi), s.href.replace(/^BOOK/, hi ? 'book/hi/' : 'book/'), s.mins, s.w]);
@@ -300,23 +305,26 @@ function render(M, lang) {
   <button id="theme" type="button" aria-label="Switch colour theme">&#9680;</button>
 </header>
 <main>
-<h1>${esc(L.title)}</h1>
-<p class="signpost" data-signpost data-noprog data-lang="${lang}" data-home="${base}app/#/"><span class="sp-what">${esc(L.signpost)}</span></p>
-<section id="overview" class="panel" aria-live="polite">
+<section id="overview" class="hero" aria-live="polite">
+  <h1>${esc(L.title)}</h1>
+  <p class="hello" id="ws-hello"></p>
   <div id="ov-next" class="nextcard">${esc(L.loading)}</div>
   <div class="ov"><span class="pbar big"><i></i></span><span id="ov-steps"></span><span id="ov-can"></span></div>
-  <details class="how"><summary>${esc(L.howTitle)}</summary><ol>${L.how.map(x => `<li>${esc(x)}</li>`).join('')}</ol></details>
 </section>
-<p class="lead">${esc(L.lead)}</p>
-<p class="lead hours">${esc(hoursLine(L))}</p>
-<p class="ws-toggle"><button type="button" class="linkish" id="ws-showall" aria-expanded="false" aria-controls="ws-all">${esc(L.showAll)} &rsaquo;</button></p>
+<nav id="ws-map" class="tmap" aria-label="${esc(L.mapTitle)}">
+  <div class="tmh"><h2>${esc(L.mapTitle)}</h2><span class="sm">${esc(L.mapHint)}</span></div>
+  <ol>${M.topics.map(t => `<li><a class="tile" href="#${t.id}" data-t="${t.id}"><span class="ring"><b>${t.n}</b></span><span class="tl">${esc(pick(t.short, t.shortHi))}</span><span class="ts"></span></a></li>`).join('')}</ol>
+</nav>
 <div class="ws-all" id="ws-all">
-<h2 class="pathh">${esc(L.yourPath)}</h2>
-<div id="ws-journey" aria-label="${esc(L.journey)}"></div>
 ${M.topics.map(topic).join('\n')}
 ${trackCSection(M, L, hi, base)}
 </div>
-<details class="tools"><summary>${esc(L.toolsTitle)}</summary>
+<div id="ws-cheer" class="cheer" role="status" hidden></div>
+<details class="tools about"><summary>${esc(L.aboutTitle)}</summary>
+  <p class="signpost" data-signpost data-noprog data-lang="${lang}" data-home="${base}app/#/"><span class="sp-what">${esc(L.signpost)}</span></p>
+  <p class="lead">${esc(L.lead)}</p>
+  <ol class="howl">${L.how.map(x => `<li>${esc(x)}</li>`).join('')}</ol>
+  <p class="lead hours">${esc(hoursLine(L))}</p>
   <div class="actions"><button type="button" id="ws-print">${L.print}</button><button type="button" id="ws-csv">${L.csv}</button><button type="button" class="quiet" id="ws-open">${L.expand}</button></div>
   <p id="ws-saved" class="small"></p>
   <p class="small rd-tip">${esc(L.rdHint)}</p>
@@ -367,14 +375,15 @@ h4{font:600 .9rem/1.3 var(--sans);margin:.9rem 0 .3rem}
 .pbar i{display:block;height:100%;width:0;background:var(--accent);transition:width .3s}
 .actions{display:flex;flex-wrap:wrap;gap:.5rem;margin:.7rem 0 .2rem}
 .topic{margin:0 0 .8rem}
-details.tp{background:var(--raised);border:1px solid var(--rule);border-radius:6px}
-details.tp>summary{list-style:none;cursor:pointer;display:flex;flex-wrap:wrap;align-items:center;gap:.3rem .8rem;padding:.85rem 1.1rem}
-details.tp>summary::-webkit-details-marker{display:none}
-details.tp>summary .tn{font:600 .85rem var(--mono);color:var(--accent);min-width:1.4rem}
-details.tp>summary .tt{font:600 1.08rem/1.3 var(--serif);flex:1 1 18rem}
-details.tp>summary .tprog{display:flex;align-items:center;gap:.5rem}
-details.tp>summary .tcan{color:var(--good);font-weight:600}
-details.tp[open]>summary{border-bottom:1px solid var(--rule-soft)}
+.topic{background:var(--raised);border:1px solid var(--rule-soft);border-radius:16px;box-shadow:0 1px 2px #1D21250A,0 10px 28px -16px #1D21252E}
+.thead{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:.15rem .8rem;padding:1rem 1.2rem .8rem;border-bottom:1px solid var(--rule-soft)}
+.thead .tn{grid-row:1/3;width:2.6rem;height:2.6rem;border-radius:50%;display:grid;place-items:center;font:600 1.05rem var(--sans);color:var(--raised);background:var(--accent)}
+.thead .tof{font-size:.82rem;color:var(--muted)}
+.thead .tt{grid-column:2;font:600 clamp(1.1rem,2.6vw,1.35rem)/1.3 var(--serif);margin:0}
+.thead .tprog{grid-column:3;grid-row:1/3;display:flex;align-items:center;gap:.5rem;font-size:.85rem;color:var(--ink-2)}
+.thead .tcan{position:absolute;opacity:0}
+.topic{position:relative}
+@media (max-width:560px){.thead{grid-template-columns:auto 1fr}.thead .tprog{grid-column:1/3;grid-row:auto}}
 .tbody{padding:.3rem 1.1rem 1.1rem}
 .intro{font:1rem/1.6 var(--serif);color:var(--ink-2);margin:.6rem 0 .2rem;max-width:46rem}
 @media (max-width:560px){header.bar{position:static}[id]{scroll-margin-top:.5rem}header.bar .brand{flex-basis:100%}}
@@ -419,9 +428,43 @@ button.nc-done{font:600 .95rem var(--sans);padding:.65rem 1.1rem;border-radius:6
 /* one step at a time: the topics wait behind one button until asked for */
 .ws-toggle{margin:.4rem 0 1.4rem}
 button.linkish{background:none;border:0;padding:0;font:inherit;color:var(--accent);text-decoration:underline;cursor:pointer}
-html.js body:not(.ws-showall) .ws-all{display:none}
+/* one topic at a time (Dec 2026): the map shows all fourteen, one tap opens one */
+html.js .topic{display:none}
+html.js .topic.cur,html.js body.ws-every .topic{display:block}
+body.ws-every .topic{margin-bottom:1rem}
+.hero{background:var(--raised);border:1px solid var(--rule-soft);border-radius:18px;padding:1.2rem 1.3rem 1rem;margin:0 0 1.2rem;box-shadow:0 1px 2px #1D21250A,0 14px 34px -18px #1D212540}
+.hero h1{font:600 .95rem/1.3 var(--sans);color:var(--muted);margin:0 0 .2rem}
+.hello{font:1.05rem/1.5 var(--serif);color:var(--ink);margin:0 0 .6rem}
+.hello:empty{display:none}
+.tmap{margin:0 0 1.2rem}
+.tmh{display:flex;flex-wrap:wrap;align-items:baseline;gap:.2rem .8rem;margin:0 0 .5rem}
+.tmh h2{margin:0}
+.tmap ol{position:relative;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:.5rem}
+a.tile{display:flex;flex-direction:column;align-items:center;gap:.3rem;text-align:center;text-decoration:none;color:var(--ink);background:var(--raised);border:1.5px solid var(--rule-soft);border-radius:14px;padding:.6rem .35rem .55rem;height:100%;transition:transform .15s,border-color .15s}
+a.tile:hover{border-color:var(--accent);transform:translateY(-1px)}
+a.tile .ring{--p:0;width:2.4rem;height:2.4rem;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--good) calc(var(--p)*1%),var(--sunk) 0)}
+a.tile .ring b{width:1.85rem;height:1.85rem;border-radius:50%;display:grid;place-items:center;background:var(--raised);font:600 .85rem var(--sans)}
+a.tile .tl{font-size:.8rem;line-height:1.25}
+a.tile .ts{font-size:.72rem;color:var(--muted);min-height:1em}
+a.tile.done .ring b{background:var(--good);color:var(--raised)}
+a.tile.here{border-color:var(--hot);background:var(--hot-wash)}
+a.tile.here .ts{color:var(--hot);font-weight:600}
+a.tile[aria-current="true"]{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-wash)}
+a.tile[aria-current="true"].here{border-color:var(--hot);box-shadow:0 0 0 3px var(--hot-wash)}
+@media (max-width:900px){.tmap ol{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media (max-width:560px){.tmap ol{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding:.2rem .1rem .5rem;margin:0 -16px;padding-left:16px;padding-right:16px}.tmap li{flex:0 0 6.6rem;scroll-snap-align:start}}
+.tnav{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.6rem;padding:.9rem 1.2rem 1.1rem;border-top:1px solid var(--rule-soft)}
+.tnav a{text-decoration:none;font-weight:600;padding:.55rem .9rem;border-radius:10px;border:1px solid var(--rule)}
+.tnav a.tnext{background:var(--accent);border-color:var(--accent);color:var(--raised)}
+.cheer{position:fixed;left:50%;bottom:1.4rem;transform:translateX(-50%);z-index:30;background:var(--good);color:var(--raised);font:600 1.05rem var(--sans);padding:.8rem 1.4rem;border-radius:999px;box-shadow:0 10px 30px -10px #0008;animation:cheer 2.8s ease forwards}
+@keyframes cheer{0%{opacity:0;transform:translate(-50%,20px) scale(.9)}12%{opacity:1;transform:translate(-50%,0) scale(1.04)}20%{transform:translate(-50%,0) scale(1)}85%{opacity:1}100%{opacity:0}}
+@media (max-width:560px){.hero .nc-job{display:none}.hero{padding:1rem 1rem .9rem}}
+@media (prefers-reduced-motion:reduce){.cheer{animation:none}a.tile{transition:none}}
+.about .lead{margin:.6rem 0}
+.about ol.howl{margin:.4rem 0 .6rem;padding-left:1.3rem;color:var(--ink-2)}
+.about .signpost{margin:.6rem 0 0}
 /* warmer look (Dec 2026): softer corners and shadows, sentence-case labels, a saffron "do this now" */
-.panel,details.tp,#ws-journey{border-radius:14px;border-color:var(--rule-soft);box-shadow:0 1px 2px #1D21250A,0 10px 28px -16px #1D21252E}
+.panel{border-radius:14px;border-color:var(--rule-soft);box-shadow:0 1px 2px #1D21250A,0 10px 28px -16px #1D21252E}
 button,textarea,input{border-radius:10px}
 a.nc-go{background:var(--hot);border-radius:12px}
 button.nc-done{border-radius:12px}
@@ -430,7 +473,6 @@ button.nc-done{border-radius:12px}
 .tag{text-transform:none;letter-spacing:.01em;border-radius:6px}
 .nc-lbl{color:var(--hot)!important;text-transform:none!important;letter-spacing:.01em!important}
 .pbar i{background:var(--hot)!important}
-details.tp>summary{border-radius:14px}
 a.nc-go:focus-visible{outline:3px solid var(--accent-wash);outline-offset:2px}
 .nc-alldone{font:600 1.2rem var(--serif)}
 details.how,details.tools{margin:.8rem 0 0;border-top:1px solid var(--rule-soft);padding-top:.6rem}
@@ -466,8 +508,6 @@ dl.words dd{margin:0;color:var(--ink-2)}
 textarea{width:100%;font:.92rem/1.5 var(--sans);color:var(--ink);background:var(--raised);border:1px solid var(--rule);border-radius:4px;padding:.5rem .6rem;resize:vertical}
 .pnote{white-space:pre-wrap;font-size:.9rem;border:1px solid var(--rule);border-radius:4px;padding:.4rem .6rem;min-height:2.5rem}
 .note{font-size:.82rem;color:var(--muted);margin-top:2.5rem;border-top:1px solid var(--rule);padding-top:1rem}
-#ws-journey{margin:.9rem 0 .2rem}
-#ws-journey.fx{margin:.9rem 0 .2rem;background:var(--paper)}
 .wsfigs .fx,.morefigs .fx{margin:1rem 0}
 .wsfig.fx{background:var(--paper)}
 .flash{outline:2px solid var(--accent);outline-offset:2px}
@@ -483,14 +523,14 @@ body.reading{padding-right:min(62vw,1100px)}
 body.reading header.bar{position:sticky}
 .it.reading{background:var(--accent-wash);border-radius:6px}
 @media (max-width:900px){.reader{width:100vw;border-left:0}body.reading{padding-right:0;overflow:hidden}.rd-close span{display:none}}
-@media print{.reader{display:none!important}body.reading{padding-right:0}html.js body .ws-all{display:block!important}.ws-toggle{display:none}}
+@media print{.reader{display:none!important}body.reading{padding-right:0}html.js body .topic{display:block!important}}
 @media print{
   :root{--paper:#fff;--raised:#fff;--sunk:#f3f4f1;--ink:#000;--ink-2:#222;--muted:#555;--rule:#bbb;--rule-soft:#ddd;--accent:#1F6F5C;--good:#2c7a4b}
   body{font-size:11pt;background:#fff}
-  header.bar,.actions,#ws-saved,.nextcard,.how,.tools,.pathh,#ws-journey{display:none!important}
+  header.bar,.actions,#ws-saved,.hero,.tmap,.tnav,.tools,.cheer{display:none!important}
+  .topic{display:block!important;box-shadow:none;border:0;border-top:2px solid #000;border-radius:0}
   main{padding:0;max-width:none}
-  details.tp{border:0;border-top:2px solid #000;border-radius:0;break-before:auto}
-  details.tp>summary{padding:.5rem 0}
+  .thead{padding:.5rem 0}
   .tbody{padding:0 0 .6rem}
   .topic{break-inside:auto}
   .it,.wk,ul.ticks li,.builds li,ul.rd li{break-inside:avoid}
@@ -530,7 +570,7 @@ function page(lang, body, steps, M, jobs) {
 </head>
 <body data-start="${START}" data-base="${base}" data-lang="${lang}">
 ${body}
-<script>window.WS_STEPS=${JSON.stringify(steps).replace(/</g, '\\u003c')};window.WS_JOBS=${JSON.stringify(jobs).replace(/</g, '\\u003c')};window.WS_UI=${JSON.stringify(L).replace(/</g, '\\u003c')};window.WS_TOPICS=${JSON.stringify(M.topics.map(t => [t.id, hi ? t.hi : t.title])).replace(/</g, '\\u003c')};</script>
+<script>window.WS_STEPS=${JSON.stringify(steps).replace(/</g, '\\u003c')};window.WS_JOBS=${JSON.stringify(jobs).replace(/</g, '\\u003c')};window.WS_UI=${JSON.stringify(L).replace(/</g, '\\u003c')};window.WS_TOPICS=${JSON.stringify(M.topics.map(t => [t.id, hi ? t.hi : t.title, hi ? t.shortHi : t.short])).replace(/</g, '\\u003c')};</script>
 <script src="${base}figs.js"></script>
 <script src="${base}progress.js"></script>
 <script src="/install.js" defer></script>

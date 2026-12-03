@@ -66,6 +66,12 @@ const boot = async (page, hash = '', opts = {}) => {
     await page.evaluate(() => { window.STORE.S.lessonAll = true; window.STORE.flush(); });
     await revisit(page);
   }
+  /* the route, project and skills pages fold everything but what you need now;
+     tests of their contents open the folds, as a learner would */
+  if (/^#\/(start|project|skills)/.test(hash) && !opts.focus) {
+    await page.evaluate(() => document.querySelectorAll('details.pfold').forEach(d => { d.open = true; }));
+    await page.waitForTimeout(100);
+  }
 };
 
 console.log('\n— the app loads from the database —');
@@ -1328,7 +1334,7 @@ console.log('\n— the worksheet: the whole course by topic, with notes that fol
     apps: new Set([...document.querySelectorAll('[data-ch]')].map(e => e.getAttribute('data-ch'))).size,
     books: document.querySelectorAll('[data-book]').length,
     before: document.querySelectorAll('[data-tick^="pre-"]').length,
-    t0: document.querySelector('#t0 summary .tc').textContent,
+    t0: document.querySelector('#t0 .thead .tc').textContent,
     a1: document.querySelector('[data-ch="a1"]').classList.contains('done'),
     a2: document.querySelector('[data-ch="a2"]').classList.contains('done'),
     next: document.getElementById('ov-next').textContent,
@@ -1345,10 +1351,9 @@ console.log('\n— the worksheet: the whole course by topic, with notes that fol
   ok(w.a1 && !w.a2 && w.t0 === '2/2' && /A1\.5/.test(w.next), 'its ticks come from the shared progress, and it names the next step', JSON.stringify(w));
   ok(w.a1g && w.a4s && w.chpy, 'the short skills chapters sit in the topic that needs them');
   ok(w.project > 0 && w.reading > 0 && w.words > 0 && w.weekLink, 'each topic carries its project step, reading, words and plan weeks', JSON.stringify(w));
-  /* your marks: saved here and to the account (the topics are shown on request) */
-  await ws.page.locator('#ws-showall').click();
+  /* your marks: saved here and to the account (one tap on the map opens topic 3) */
   const put = ws.page.waitForResponse(r => r.url().endsWith('/api/plan') && r.request().method() === 'PUT');
-  await ws.page.evaluate(() => { document.querySelector('#t3 details.tp').open = true; });
+  await ws.page.click('#ws-map a[data-t="t3"]');
   await ws.page.check('[data-can="t3"]');
   await ws.page.fill('[data-note="t3"]', 'An answer key before trusting it');
   await ws.page.click('h1');
@@ -1432,12 +1437,12 @@ console.log('\n— figures: every portal draws its diagrams, and they answer to 
   ok(await pg.locator('details.idea').count() === 28, 'every plan week has a picture of its idea, drawn when opened');
   /* the worksheet */
   await pg.goto(B + '/worksheet/');
-  await pg.locator('#ws-showall').click();
-  await pg.waitForSelector('#ws-journey .fx-jn');
-  ok(await pg.locator('#ws-journey .fx-jn').count() === 14, 'the worksheet shows its 14 topics as one path');
-  await pg.click('#ws-journey [data-t="t5"]');
-  await pg.waitForSelector('#t5 details.tp[open] .wsfig .fx-svg');
-  ok(true, 'tapping a topic on the path opens it, with its pictures');
+  await pg.waitForSelector('#ws-map a.tile');
+  ok(await pg.locator('#ws-map a.tile').count() === 14, 'the worksheet shows its 14 topics on one map');
+  await pg.click('#ws-map a[data-t="t5"]');
+  await pg.locator('#t5 .wsfig').first().scrollIntoViewIfNeeded();
+  await pg.waitForSelector('#t5.cur .wsfig .fx-svg');
+  ok(true, 'tapping a topic on the map opens it, with its pictures');
   /* the second round: pictures for the newer ideas, a caption on every figure, motion that stays out of the way */
   await boot(pg, '#/ch/ch9');
   await pg.locator('[data-fig="traj-eval"]').scrollIntoViewIfNeeded();
@@ -1474,7 +1479,7 @@ console.log('\n— the worksheet leads with one next step —');
   const n = await pg.evaluate(() => ({
     title: document.querySelector('#ov-next .nc-title').textContent,
     marked: document.querySelectorAll('.it.now').length,
-    open: [...document.querySelectorAll('details.tp[open]')].map(d => d.parentNode.id).join(),
+    open: [...document.querySelectorAll('section.topic')].filter(x => getComputedStyle(x).display !== 'none').map(x => x.id).join(),
     numbered: document.querySelectorAll('#t1 ol.path > li.it').length > 5 && document.querySelectorAll('#t1 .kind').length > 5,
     cols: document.querySelectorAll('.cols').length
   }));
@@ -2038,8 +2043,11 @@ console.log('\n— one step at a time: the home and the worksheet —');
   /* the worksheet: the next step, its own "I've done it", and the topics behind one button */
   await d.page.goto(B + '/worksheet/');
   await d.page.waitForFunction(() => document.querySelector('#ov-next .nc-title'));
-  const ws = await d.page.evaluate(() => ({ title: document.querySelector('#ov-next .nc-title').textContent, topics: getComputedStyle(document.getElementById('ws-all')).display }));
-  ok(/Start here/.test(ws.title) && ws.topics === 'none', 'the worksheet opens on the next step, with the topics put away', JSON.stringify(ws));
+  const ws = await d.page.evaluate(() => ({ title: document.querySelector('#ov-next .nc-title').textContent,
+    shown: [...document.querySelectorAll('section.topic')].filter(x => getComputedStyle(x).display !== 'none').map(x => x.id).join(),
+    here: (document.querySelector('#ws-map a.tile.here') || {}).dataset?.t, hello: document.getElementById('ws-hello').textContent }));
+  ok(/Start here/.test(ws.title) && ws.shown === 't0' && ws.here === 't0' && /Welcome/.test(ws.hello),
+     'the worksheet opens on a welcome, the next step, a map of all topics and only the topic you are in', JSON.stringify(ws));
   await d.page.locator('#ov-next button.nc-done').click();
   await d.page.waitForFunction(() => !/Start here/.test(document.querySelector('#ov-next .nc-title').textContent));
   ok(/Marked as done:/.test(await text(d.page, '#ov-next .nc-undo')), 'its I’ve done it moves on too, with an Undo');
@@ -2047,11 +2055,25 @@ console.log('\n— one step at a time: the home and the worksheet —');
   await d.page.locator('#ov-next .nc-undo button').click();
   await d.page.waitForFunction(() => /Start here/.test(document.querySelector('#ov-next .nc-title').textContent));
   ok(await d.page.evaluate(() => !(JSON.parse(localStorage.getItem('aifz2027')).done || {}).ch0), 'Undo works there as well');
-  await d.page.locator('#ws-showall').click();
-  ok(await d.page.evaluate(() => getComputedStyle(document.getElementById('ws-all')).display !== 'none'), 'one button shows every topic');
+  const shown = () => d.page.evaluate(() => [...document.querySelectorAll('section.topic')].filter(x => getComputedStyle(x).display !== 'none').map(x => x.id).join());
+  await d.page.click('#ws-map a[data-t="t6"]');
+  await d.page.waitForFunction(() => document.getElementById('t6').classList.contains('cur')).catch(() => {});
+  ok(await shown() === 't6' && await d.page.evaluate(() => document.querySelector('#ws-map a[data-t="t6"]').getAttribute('aria-current') === 'true'),
+     'one tap on the map moves to another topic', await shown());
+  await d.page.click('#t6 .tnav a.tnext');
+  await d.page.waitForFunction(() => document.getElementById('t7').classList.contains('cur')).catch(() => {});
+  ok(await shown() === 't7', 'and each topic ends with a button to the next one', await shown());
   await d.page.goto(B + '/worksheet/#t3'); await d.page.reload();
   await d.page.waitForTimeout(500);
-  ok(await d.page.evaluate(() => getComputedStyle(document.getElementById('ws-all')).display !== 'none'), 'and a link to a topic always shows it');
+  ok(await shown() === 't3', 'and a link to a topic always shows it', await shown());
+  /* finishing a topic is celebrated, and the open topic follows you to the next */
+  await d.page.goto(B + '/worksheet/'); await d.page.waitForSelector('#ov-next button.nc-done');
+  while (await d.page.evaluate(() => document.querySelector('#ws-map a.tile.here').dataset.t === 't0')) {
+    await d.page.locator('#ov-next button.nc-done').click(); await d.page.waitForTimeout(150);
+  }
+  await d.page.waitForFunction(() => !document.getElementById('ws-cheer').hidden);
+  ok(/Topic 0 complete/.test(await text(d.page, '#ws-cheer')) && await shown() === 't1' && /Topic 0 is done/.test(await text(d.page, '#ws-hello')),
+     'finishing topic 0 says so, and topic 1 opens by itself', await shown());
   await d.ctx.close();
 }
 
@@ -2183,6 +2205,70 @@ console.log('\n— lesson mode: a chapter one part at a time —');
   await mp.goto(B + '/app/#/'); await mp.waitForFunction(() => document.querySelector('.focus')); await mp.waitForTimeout(300);
   ok(await mp.locator('.focus .fstreak').count() === 1, 'the home card counts the days in a row');
   await m.close();
+}
+
+/* The audit's hiring proof (Dec 2026): a sanitised case study and interview practice. */
+console.log('\n— the hiring proof: case study template and interview practice —');
+{
+  const d = await newDevice(false);
+  await boot(d.page, '#/interview');
+  const iv = await d.page.evaluate(() => ({ q: document.querySelectorAll('details.ivq').length, open: document.querySelectorAll('details.ivq[open]').length,
+    groups: [...document.querySelectorAll('#main h2.sec')].map(h => h.textContent), rail: !!document.querySelector('#rail a[href="#/interview"]'),
+    cs: !!document.querySelector('a[href="#/templates/casestudy"]') }));
+  ok(iv.q === 12 && iv.open === 1, 'twelve questions, one open at a time', JSON.stringify(iv));
+  ok(iv.groups.length === 4 && iv.rail && iv.cs, 'in four groups, in the sidebar, pointing to the case study template');
+  await d.page.fill('details.ivq[open] textarea.ivans', 'Our state GST notice queue took 21 days; rules caught GSTIN formats, a model sorted the free text; the golden set went from 71% to 92%.');
+  await d.page.check('details.ivq[open] .ivcov input >> nth=0');
+  await d.page.check('details.ivq[open] .ivcov input >> nth=2');
+  ok(await text(d.page, 'details.ivq[open] .ivcnt') === '2 / 4', 'ticking what the answer covers counts it');
+  ok(/1 of 12 questions drafted/.test(await mainText(d.page)) && /2 of 48 points covered/.test(await mainText(d.page)), 'and the totals move');
+  await d.page.locator('details.ivq[open] button.ivtimer').click();
+  await d.page.waitForTimeout(1200);
+  ok(/^1:5\d$/.test(await text(d.page, 'details.ivq[open] .ivtime')), 'a two-minute timer counts down', await text(d.page, 'details.ivq[open] .ivtime'));
+  await d.page.locator('details.ivq[open] button.ivtimer').click();
+  await revisit(d.page);
+  ok(await d.page.evaluate(() => (window.STORE.S.iv.cs1 || {}).a.includes('golden set')), 'the draft is kept');
+  const [dl] = await Promise.all([d.page.waitForEvent('download'), d.page.locator('button.packbtn').click()]);
+  const { execFileSync } = await import('node:child_process');
+  const md = execFileSync('unzip', ['-p', await dl.path(), 'interview-practice.md']).toString();
+  ok(/golden set went from 71% to 92%/.test(md) && /- \[x\] The problem, with a number/.test(md), 'the Portfolio Pack carries the drafts and the ticks');
+  await boot(d.page, '#/templates/casestudy');
+  ok(/GovTech case study \(sanitised\)/.test(await mainText(d.page)) && /Sanitise check/.test(await mainText(d.page)), 'the case study template asks for numbers and a sanitise check');
+  await boot(d.page, '#/ch/b7');
+  ok(await d.page.locator('#main a[href="#/interview"]').count() >= 1, 'chapter B7 points to both');
+  await d.page.evaluate(() => { window.STORE.S.lang = 'hi'; window.STORE.flush(); });
+  await boot(d.page, '#/interview');
+  ok(/Interview practice/.test(await mainText(d.page)) && /Achha jawaab yeh batata hai/.test(await mainText(d.page)), 'in Hinglish too');
+  await d.ctx.close();
+}
+
+/* The other long pages, one thing at a time (Dec 2026). */
+console.log('\n— the route, project, skills and practice pages lead with what you need now —');
+{
+  const d = await newDevice(false);
+  await boot(d.page, '#/start', { focus: true });
+  const r = await d.page.evaluate(() => ({ months: [...document.querySelectorAll('section.hubmonth')].filter(m => m.checkVisibility()).length,
+    fold: (document.querySelector('details.routerest:not([open]) > summary') || {}).textContent || '', h: document.documentElement.scrollHeight }));
+  ok(r.months === 1 && /See all 28 weeks/.test(r.fold), 'the route shows this month, with the rest folded into one line', JSON.stringify(r));
+  await d.page.locator('details.routerest > summary').click();
+  /* the fold remembers itself on its toggle event, which comes just after the click */
+  await d.page.waitForFunction(() => window.STORE && window.STORE.S.routeAll === true).catch(() => {});
+  await revisit(d.page);
+  ok(await d.page.evaluate(() => !document.querySelector('details.routerest') && document.querySelectorAll('section.hubmonth').length === 6 && !!document.querySelector('button.routeone')), 'opening it once keeps the whole route open, with a way back');
+  await boot(d.page, '#/project', { focus: true });
+  const pj = await d.page.evaluate(() => ({ stages: document.querySelectorAll('details.stagefold').length, open: document.querySelectorAll('details.stagefold[open]').length,
+    now: !!document.querySelector('details.stagefold.now[open]'), about: document.querySelectorAll('details.aboutfold:not([open])').length }));
+  ok(pj.stages === 13 && pj.open === 1 && pj.now && pj.about >= 6, 'the project page opens your stage, and folds the other twelve and the background', JSON.stringify(pj));
+  await d.page.goto(B + '/app/#/project#samples'); await d.page.reload();
+  await d.page.waitForFunction(() => window.CONTENT && document.querySelector('#main')); await d.page.waitForTimeout(500);
+  ok(await d.page.evaluate(() => { const e = document.getElementById('samples'); return !!e && e.checkVisibility(); }), 'a link into a fold opens it');
+  await boot(d.page, '#/skills', { focus: true });
+  const sk = await d.page.evaluate(() => ({ n: document.querySelectorAll('details.domfold').length, open: document.querySelectorAll('details.domfold[open]').length, eb: document.querySelector('.phead .eyebrow').textContent, real: window.SKILLS.length }));
+  ok(sk.n === 8 && sk.open === 1, 'the skills page folds each group to one line, the first open', JSON.stringify(sk));
+  ok(sk.eb.trim() === sk.real + ' tracked skills' && sk.real >= 47, 'and counts the skills it really has', sk.eb);
+  await boot(d.page, '#/practice');
+  ok(await d.page.evaluate(() => document.querySelectorAll('.card.startpick').length === 1 && /Placement check/.test(document.querySelector('.card.startpick').textContent)), 'practice marks one session: Start here');
+  await d.ctx.close();
 }
 
 await browser.close();
