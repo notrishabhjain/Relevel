@@ -1006,7 +1006,7 @@ function routePicker(){
     box.appendChild(h('h2',{class:'sec',text:T('Which route fits you?')}));
     box.appendChild(h('p',{class:'dim',text:T('Both routes end with the same project and the same proof. The Experienced route is for people who have done product work before: the product chapters become short refresher quizzes.')}));
     box.appendChild(h('div',{class:'rpopts'},['full','experienced'].map(n=>h('div',{class:'rpopt'+(cur===n?' on':'')},[
-      h('p',{class:'rpline',text:routeLine(n)}),
+      h('p',{class:'rpline',text:routeLine(n)+' '+T("That is the course itself. Extra practice, reviews and the plan's parking lot are on top, and up to you.")}),
       cur===n?h('span',{class:'pill ok',text:T('Your route')})
         :h('button',{class:'sm rpuse rpuse-'+n,onclick:()=>setRoute(n)},T(n==='experienced'?'Use the Experienced route':'Use the Full route'))]))));
     box.appendChild(h('p',{class:'dim small',text:T('You can switch at any time. Your ticks, known chapters and notes stay as they are.')}));
@@ -1158,7 +1158,8 @@ function renderChapter(c){
       h('span',{class:'dot'}),h('span',{text:c.minutes>=120?'several sittings':'one sitting'})]),
     h('div',{class:'chnum',text:String(c.num).padStart(2,'0')}),
     h('h1',{text:T(c.title)}),
-    h('p',{class:'concept',text:T(c.concept)}),
+    /* on a phone the summary shows three lines; a tap shows the rest */
+    h('p',{class:'concept',text:T(c.concept),onclick:e=>e.currentTarget.classList.toggle('open')}),
     /* where you are in the machine: the hop, the pass, and why the idea exists */
     window.ATLASUI?window.ATLASUI.pill(c):null]));
   /* Play first, read second: the chapter's first picture opens it, before any
@@ -1708,7 +1709,7 @@ function lessonize(w,c){
   pre.filter(n=>keep.has(n)&&n!==head).forEach(n=>p1.appendChild(n));
   /* "Read it as a story" stays in sight: the book chapter is meant to come first */
   const story1=info.querySelector('a.story');
-  if(story1){ story1.textContent='\u275d '+T('Read it as a story first'); p1.insertBefore(h('nav',{class:'chtrail lstory'},[story1]),head?head.nextSibling:p1.firstChild); }
+  if(story1){ story1.textContent='\u275d '+T('Read it as a story first'); const op1=p1.querySelector(':scope > .opener'); p1.insertBefore(h('nav',{class:'chtrail lstory'},[story1]),op1?op1.nextSibling:head?head.nextSibling:p1.firstChild); }
   p1.appendChild(info);
   const parts=segs.map((sg,i)=>{
     const el=i===0?p1:h('div',{class:'lpart'});
@@ -2246,7 +2247,7 @@ function pageStart(){
       h('span',{text:T('the playbook, the book, the plan and the curriculum, week by week')})]),
     h('h1',{text:T('Your route')}),
     /* which route, and its hours a week (Phase 3c and 3.4); change it on the home page */
-    h('p',{class:'routewhich'},[h('b',{text:routeLine(R.name==='experienced'?'experienced':'full')+' '}),
+    h('p',{class:'routewhich'},[h('b',{text:routeLine(R.name==='experienced'?'experienced':'full')+' '}),h('span',{class:'dim',text:T("That is the course itself. Extra practice, reviews and the plan's parking lot are on top, and up to you.")+' '}),
       h('a',{href:'#/',text:T('Change route')+' \u2192'})]),
     R.name==='experienced'?h('p',{text:T('Each week does its chapters in order. The product chapters and the basics are short quizzes: pass one and the chapter counts as known, with the product ones on one page. Every AI chapter is kept whole. The book stays open beside you, but it is not on this route.')}):h('p',{text:T('Each week reads a chapter of the book, the story, and then does the chapter here that practises it, the same day or the next. Month 1 is the product half, with no code and nothing to install. On a day when ten minutes feels like too much, do one page and tick it anyway.')})]));
   /* The best picture of how a model works stays one tap away on either route (P0-2),

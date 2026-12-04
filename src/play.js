@@ -94,7 +94,7 @@ function play(sc, root, done) {
 function scenarios(sel) {
   const w = h('div', { class: 'wrap' });
   w.appendChild(h('header', { class: 'phead' }, [h('div', { class: 'eyebrow' }, [h('span', { text: T('Practise and check') })]),
-    h('h1', { text: T('Boss levels: four decision games') }),
+    h('h1', { text: T('Boss levels: eight decision games') }),
     h('p', { text: T('Five minutes each. Every choice moves accuracy, cost, latency and compliance. There is rarely a choice that helps all four; the post-mortem shows the strongest path and why.') })]));
   const one = SC().find(x => x.id === sel);
   if (one) { w.appendChild(play(one, w)); return w; }
