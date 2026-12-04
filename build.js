@@ -48,6 +48,7 @@ const js = [
   'src/data/exercises5.js',
   'src/data/reading.js',
   'src/data/interview.js',
+  'src/data/atlas.js',
   /* The Hinglish reading layer. Keyed on the English line, so these load after
      the content they translate and are merged into one lookup. */
   'src/data/hing-glossary.js',
@@ -108,6 +109,7 @@ const js = [
   'src/figs.js',
   'src/engine.js',
   'src/sync.js',
+  'src/atlas.js',
   'src/views.js',
   'src/app.js'
 ];

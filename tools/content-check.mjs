@@ -334,6 +334,24 @@ for (const m of labsSrc.matchAll(/\b(?:title|note):\s*'((?:[^'\\]|\\.)*)'/g))
   (W.INTERVIEW.groups || []).forEach(g => wantAdd(g[1]));
   (W.INTERVIEW.questions || []).forEach(q => { wantAdd(q.q); (q.covers || []).forEach(wantAdd); });
 }
+/* The course atlas (src/data/atlas.js): eras, passes, hops and the why-lines render through T(),
+   and every chapter needs a place on it. */
+{
+  const W = {}; new Function('window', fs.readFileSync(path.join(ROOT, 'src/data/atlas.js'), 'utf8'))(W);
+  const AT = W.ATLAS;
+  AT.eras.forEach(e => ['when', 'name', 'what', 'broke', 'led'].forEach(k => wantAdd(e[k])));
+  wantAdd(AT.wrap.name); wantAdd(AT.wrap.what);
+  AT.passes.forEach(p => { wantAdd(p.name); wantAdd(p.what); });
+  AT.hops.forEach(x => { wantAdd(x.name); wantAdd(x.what); });
+  Object.values(AT.why).forEach(wantAdd); Object.values(AT.labels).forEach(wantAdd);
+  const hops = new Set(AT.hops.map(x => x.id)), eras = new Set(AT.eras.map(e => e.id).concat('w'));
+  C.chapters.forEach(c => {
+    const pl = AT.chapters[c.id];
+    if (!pl) fail(`chapter ${c.id} has no place on the course atlas (src/data/atlas.js)`);
+    else if (!eras.has(pl[0]) || !hops.has(pl[1])) fail(`chapter ${c.id}: atlas place ${pl} names an unknown era or hop`);
+  });
+  Object.keys(AT.chapters).forEach(id => { if (!C.chapters.some(c => c.id === id)) fail(`atlas names chapter ${id}, which does not exist`); });
+}
 /* The appendices and the parking-lot page render through the same translator
    the chapters do. They were rendering in English with Hinglish on, which
    looked exactly like the language switch being broken. */
@@ -565,7 +583,7 @@ if (tumForm.length)
    Hinglish too. Thirty labels and help texts once showed English inside the
    Hinglish view because nothing checked this side. */
 {
-  const UI = ['src/app.js', 'src/views.js', 'src/sheets.js', 'src/labs.js', 'src/studio.js', 'src/engine.js', 'src/playground.js', 'src/install.js'];
+  const UI = ['src/app.js', 'src/atlas.js', 'src/views.js', 'src/sheets.js', 'src/labs.js', 'src/studio.js', 'src/engine.js', 'src/playground.js', 'src/install.js'];
   const missing = [];
   for (const f of UI) {
     if (!fs.existsSync(path.join(ROOT, f))) continue;
@@ -575,10 +593,12 @@ if (tumForm.length)
       if (hing[k.trim()] === undefined) missing.push(f.replace('src/', '') + ': ' + k);
     }
   }
+  if (missing.length && process.env.HING_MISSING_OUT) fs.appendFileSync(process.env.HING_MISSING_OUT, missing.map(m => m.replace(/^[^:]+: /, '')).join('\n') + '\n');
   if (missing.length) fail(`${missing.length} interface line(s) have no Hinglish — first: "${missing[0].slice(0, 80)}"`);
 }
 
 const untranslated = [...need].filter(k => hing[k] === undefined);
+if (untranslated.length && process.env.HING_MISSING_OUT) fs.appendFileSync(process.env.HING_MISSING_OUT, untranslated.join('\n') + '\n');
 if (untranslated.length) {
   fail(`${untranslated.length} line(s) of ${need.size} have no Hinglish translation` +
        ` — first: "${untranslated[0].slice(0, 70)}…"`);
@@ -609,7 +629,7 @@ const unescapeU = s => s.replace(/\\u([0-9a-fA-F]{4})/g,
   (_, h) => String.fromCharCode(parseInt(h, 16)));
 /* views.js wraps T() as TR() and studio.js carries chrome of its own; leaving
    either out reports live translations as dead. */
-const chrome = ['src/labs.js', 'src/app.js', 'src/views.js', 'src/studio.js', 'src/engine.js', 'src/pyrun.js', 'src/playground.js', 'src/llm.js', 'src/sheets.js', 'src/recorder.js', 'src/data/route.mjs', 'plan/data.mjs', 'plan/ship.md']
+const chrome = ['src/labs.js', 'src/app.js', 'src/atlas.js', 'src/views.js', 'src/studio.js', 'src/engine.js', 'src/pyrun.js', 'src/playground.js', 'src/llm.js', 'src/sheets.js', 'src/recorder.js', 'src/data/route.mjs', 'plan/data.mjs', 'plan/ship.md']
   /* the plan's Markdown writes the route length as {{weeks}}; the build fills it in */
   .map(f => unescapeU(fs.readFileSync(path.join(ROOT, f), 'utf8')).replace(/\{\{weeks\}\}/g, String(ROUTE_WEEKS))).join('');
 const stale = Object.keys(hing).filter(k => !need.has(k) && !chrome.includes(k));

@@ -1727,6 +1727,109 @@ details.domfold .parthead{justify-content:flex-end;border:0;margin:0 0 .4rem;pad
 .focus .fopen{background:var(--hot,#D25A10);border-color:var(--hot,#D25A10);color:#fff;border-radius:12px}
 .focus .fopen:hover{filter:brightness(1.08)}
 
+/* ---------- the course atlas: four eras, four passes, one request (Dec 2026) ---------- */
+:root{--p1:#0F7A6C;--p2:#3b6fd4;--p3:#c98a12;--p4:#8a5cc4}
+.atlas{margin:1.4rem 0;padding:1rem 1.1rem 1.1rem;background:var(--raised);border:1px solid var(--rule);border-radius:var(--r);box-shadow:var(--shadow)}
+.atlas.compact{margin:.6rem 0 0;padding:.8rem;box-shadow:none}
+.atlas .sec{margin-top:0}
+.attabs{display:flex;flex-wrap:wrap;gap:.4rem;margin:0 0 .8rem}
+.attabbtn{font:600 .88rem var(--sans);padding:.45rem .85rem;border-radius:999px;border:1px solid var(--rule);background:var(--paper);color:var(--ink-2);cursor:pointer}
+.attabbtn[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.eratrack{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem;position:relative}
+.eratrack li{position:relative}
+.eratrack li:not(:last-child)::after{content:'';position:absolute;top:1.3rem;right:-.6rem;width:.6rem;height:2px;background:linear-gradient(90deg,var(--red),transparent);animation:atflow 1.6s linear infinite}
+.era{width:100%;height:100%;text-align:left;display:flex;flex-direction:column;gap:.3rem;padding:.7rem .75rem;border:1.5px solid var(--rule);border-radius:calc(var(--r) - 2px);background:var(--paper);color:var(--ink);cursor:pointer;font:inherit;transition:transform .15s,border-color .15s}
+.era:hover{transform:translateY(-2px);border-color:var(--accent)}
+.era.on{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-wash)}
+.erawhen{font:600 .72rem var(--mono);color:var(--muted);letter-spacing:.03em}
+.eraname{font:600 1rem/1.25 var(--serif)}
+.erabroke{font-size:.8rem;color:var(--red);line-height:1.35}
+.erabroke b{font-weight:600}
+.eraled{font-size:.78rem;color:var(--ink-2);line-height:1.35;margin-top:auto}
+.erawrap{display:block;width:100%;margin:.6rem 0 0;text-align:left;padding:.6rem .75rem;border:1.5px dashed var(--rule);border-radius:calc(var(--r) - 2px);background:none;color:var(--ink);cursor:pointer;font:inherit;font-size:.88rem}
+.erawrap.on{border-style:solid;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-wash)}
+.atlegend{display:flex;flex-wrap:wrap;gap:.35rem .5rem;align-items:center;margin:.8rem 0 .2rem;font-size:.82rem}
+.atpass{font:inherit;font-size:.8rem;border-radius:999px;padding:.2rem .65rem;cursor:pointer;background:var(--paper);border:1.5px solid var(--pc);color:var(--ink)}
+.atpass b{color:var(--pc)}
+.atpass.on{background:var(--pc);color:#fff}.atpass.on b{color:#fff}
+.p1{--pc:var(--p1)}.p2{--pc:var(--p2)}.p3{--pc:var(--p3)}.p4{--pc:var(--p4)}
+.atdetail{margin-top:.8rem;padding-top:.7rem;border-top:1px solid var(--rule-soft);animation:atin .25s ease}
+.atdetail h3{margin:.1rem 0 .2rem;font:600 1.05rem var(--serif)}
+.atpasses{display:grid;gap:.45rem;margin-top:.5rem}
+.atprow{display:grid;grid-template-columns:9.5rem 1fr;gap:.6rem;align-items:start}
+.atprow.empty{opacity:.55}
+.atplbl{font-size:.78rem;color:var(--ink-2);padding-top:.2rem;border-left:3px solid var(--pc);padding-left:.45rem}
+.atplbl b{color:var(--pc)}
+.atchips{display:flex;flex-wrap:wrap;gap:.3rem}
+a.atch{font-size:.78rem;text-decoration:none;color:var(--ink);background:color-mix(in srgb,var(--pc) 10%,var(--paper));border:1px solid color-mix(in srgb,var(--pc) 45%,var(--rule));border-radius:999px;padding:.12rem .55rem;transition:background .15s}
+a.atch b{font-family:var(--mono);font-size:.72rem;color:var(--pc)}
+a.atch:hover{background:color-mix(in srgb,var(--pc) 22%,var(--paper))}
+a.atch.done::after{content:' \2713';color:var(--verified)}
+.atlabs{margin:.8rem 0 0;display:flex;flex-wrap:wrap;gap:.35rem;align-items:center;font-size:.85rem}
+.athint{font-size:.82rem;margin:0 0 .4rem}
+.atpipe{position:relative;overflow-x:auto;padding:.3rem 0 .6rem}
+.atlane{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(5.6rem,1fr));gap:.4rem;position:relative;min-width:42rem}
+.atlane::before{content:'';position:absolute;left:2%;right:2%;top:1.15rem;height:2px;background:repeating-linear-gradient(90deg,var(--rule) 0 8px,transparent 8px 14px)}
+.atpacket{position:absolute;top:1.08rem;left:2%;width:.75rem;height:.75rem;margin-top:.3rem;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--accent-wash);animation:atpacket 7s linear infinite;z-index:1;pointer-events:none}
+.hop{position:relative;z-index:2;width:100%;display:flex;flex-direction:column;align-items:center;gap:.3rem;padding:0 .2rem .4rem;background:none;border:0;cursor:pointer;font:inherit;color:var(--ink)}
+.hopn{width:2.3rem;height:2.3rem;border-radius:50%;display:grid;place-items:center;font:600 .9rem var(--sans);background:var(--paper);border:2px solid var(--rule);transition:transform .15s,background .15s}
+.hop:hover .hopn{transform:scale(1.08);border-color:var(--accent)}
+.hop.on .hopn{background:var(--accent);border-color:var(--accent);color:#fff}
+.hopname{font-size:.76rem;line-height:1.25;text-align:center}
+.hop.on .hopname{font-weight:600}
+@keyframes atpacket{0%{left:2%;opacity:0}5%{opacity:1}95%{opacity:1}100%{left:96%;opacity:0}}
+@keyframes atflow{0%{opacity:.3}50%{opacity:1}100%{opacity:.3}}
+@keyframes atin{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media (max-width:760px){.eratrack{grid-template-columns:1fr 1fr}.eratrack li:nth-child(2)::after{display:none}.atprow{grid-template-columns:1fr}}
+@media (max-width:420px){.eratrack{grid-template-columns:1fr}.eratrack li::after{display:none}}
+details.atfold{margin:.8rem 0;border:1px solid var(--rule);border-radius:var(--r);background:var(--raised);padding:.55rem .8rem}
+details.atfold>summary{cursor:pointer;font-weight:600}
+/* the strip under a chapter's title */
+.atstrip{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem .6rem;margin:.7rem 0 0}
+a.atpill{display:inline-flex;align-items:center;gap:.5rem;text-decoration:none;color:var(--ink);background:var(--raised);border:1px solid var(--rule);border-radius:999px;padding:.22rem .7rem .22rem .5rem;font-size:.8rem}
+a.atpill:hover{border-color:var(--accent)}
+.atdots{display:inline-flex;gap:3px;align-items:center}
+.atdots i{width:7px;height:7px;border-radius:50%;background:var(--rule)}
+.atdots i.past{background:color-mix(in srgb,var(--accent) 35%,var(--rule))}
+.atdots i.on{width:11px;height:11px;background:var(--accent);box-shadow:0 0 0 3px var(--accent-wash);animation:atpulse 2s ease-in-out infinite}
+@keyframes atpulse{50%{box-shadow:0 0 0 5px var(--accent-wash)}}
+.athop{font-weight:600}
+.atbadge{font:600 .72rem var(--sans);border-radius:999px;padding:.18rem .6rem;color:#fff;background:var(--pc)}
+a.atera{font-size:.78rem;color:var(--ink-2)}
+.atwhy{flex-basis:100%;margin:.1rem 0 0;font-size:.85rem;color:var(--ink-2);font-style:italic}
+/* play first */
+.opener{margin:1rem 0;padding:.8rem .9rem;border:1.5px solid color-mix(in srgb,var(--accent) 40%,var(--rule));border-radius:var(--r);background:color-mix(in srgb,var(--accent) 5%,var(--raised))}
+.ophead{display:flex;flex-wrap:wrap;gap:.2rem .7rem;align-items:baseline;margin-bottom:.3rem}
+.oplbl{font:600 .85rem var(--sans);color:var(--accent)}
+.opener .chfig{margin:.3rem 0}
+a.oplab{display:inline-block;margin-top:.4rem;font-weight:600;font-size:.88rem}
+/* the explainer card */
+.xcard{margin:1rem 0;padding:1rem 1.1rem;border-radius:var(--r);border:1.5px solid color-mix(in srgb,var(--accent) 40%,var(--rule));background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 8%,var(--raised)),var(--raised))}
+.xcard h2{margin:.2rem 0 .3rem;font:600 1.2rem/1.3 var(--serif)}
+.xcard p{margin:.2rem 0 .6rem;color:var(--ink-2)}
+.xact{display:flex;flex-wrap:wrap;gap:.5rem 1rem;align-items:center}
+.xcard .embed{margin-top:.8rem}
+/* PM view: a code cell as input, what happens, output */
+.trace{margin:.8rem 0;border:1px solid var(--rule);border-radius:var(--r);background:var(--raised);padding:.7rem .8rem .5rem}
+.trrow{display:grid;grid-template-columns:1fr auto 1.4fr auto 1fr;gap:.5rem;align-items:stretch}
+.trc{border-radius:calc(var(--r) - 4px);padding:.5rem .6rem;background:var(--paper);font-size:.84rem;line-height:1.4}
+.trc ul{margin:.25rem 0 0;padding:0}
+.trc li{margin:.15rem 0}
+.trc code{font-size:.78rem}
+.trl{font:600 .7rem var(--sans);letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.trc.in{border-left:3px solid var(--p2)}.trc.mid{border-left:3px solid var(--accent)}.trc.out{border-left:3px solid var(--verified)}
+.trarrow{align-self:center;color:var(--accent);font-weight:600}
+details.pmfold{margin-top:.5rem}
+details.pmfold>summary{cursor:pointer;font-size:.84rem;color:var(--accent);font-weight:600}
+@media (max-width:640px){.trrow{grid-template-columns:1fr}.trarrow{transform:rotate(90deg);justify-self:center}}
+button.viewtog .vgo{font-family:var(--sans);font-size:.7rem;padding:.1rem .45rem;border-radius:calc(var(--r) - 3px);color:var(--muted);transition:background .15s,color .15s}
+button.viewtog .vgo.on{background:var(--accent);color:#fff}
+@media (prefers-reduced-motion:reduce){.atpacket{animation:none;left:48%}.eratrack li::after,.atdots i.on{animation:none}.atdetail{animation:none}}
+button.era.on,button.erawrap.on{background:var(--paper);color:var(--ink)}
+button.erawrap.on{background:none}
+button.hop.on,button.hop{background:none;border-color:transparent;color:var(--ink)}
+@media (max-width:600px){.tbar{flex-wrap:wrap;row-gap:.35rem}}
+
 </style>
 <script>
 /* Track A — Product foundations.
@@ -16549,6 +16652,107 @@ window.INTERVIEW = {groups: [["case", "Your case study"], ["design", "AI system 
   {"id": "pm2", "g": "product", "q": "When should you not use AI?", "covers": ["When fixed rules can do it, such as ID formats", "When a mistake is unacceptable and nobody can check it", "When there is no data and no way to test", "When it costs more than the value it brings"], "ch": "c4"}
 ]};
 
+/* The course atlas: how the 75 chapters connect.
+
+   Three ways to see the same course, used by the course map (#/library), the
+   route page (#/start) and the small pill in every chapter's header:
+
+   1. Four eras. Each era was built because the one before it failed at
+      something. A chapter belongs to the era whose idea it teaches, or to the
+      wrapper (delivery, evaluation, cost and governance), which applies to
+      every era.
+   2. Four passes. The course comes back to the same ideas four times, each
+      time deeper. The pass comes from the chapter's part.
+   3. Seven hops. One AI request travels from the user to a trace. Each chapter
+      controls one hop.
+
+   Every line here renders through T(), so each has its Hinglish in
+   src/data/hing-rw-zz-p10-atlas.js. tools/content-check.mjs checks that every
+   chapter has a place, and that every line has its Hinglish. */
+window.ATLAS = {
+  eras: [
+    { id: 'e1', n: 1, when: 'Before 2022', name: 'Rules and classical ML',
+      what: 'Hand-written rules and small trained models that sort, score and predict.',
+      broke: 'Brittle on messy, unstructured text: every new phrasing needed a new rule.',
+      led: 'So people trained one huge model on most of the internet.' },
+    { id: 'e2', n: 2, when: '2022 to 2023', name: 'LLMs and prompting',
+      what: 'One large model that reads and writes any text, steered by the prompt.',
+      broke: 'Stale knowledge and confident made-up answers: it only knows what it was trained on.',
+      led: 'So people gave the model the right documents at the moment of asking.' },
+    { id: 'e3', n: 3, when: '2023 to 2024', name: 'RAG and context engineering',
+      what: 'Find the right text, put it in front of the model, answer from it.',
+      broke: 'Passive question and answer only: it can tell you, but it cannot do anything.',
+      led: 'So people let the model call tools and take steps on its own.' },
+    { id: 'e4', n: 4, when: '2025 to 2026', name: 'Agents, MCP and A2A',
+      what: 'A model in a loop that calls tools, other agents and standard connectors.',
+      broke: 'Unbounded cost, loops that never stop and real safety risk.',
+      led: 'So every era now needs the wrapper: tests, budgets, guardrails and people.' }
+  ],
+  wrap: { id: 'w', name: 'The wrapper: delivery, evaluation, cost and governance',
+    what: 'The work that keeps an AI system of any era tested, affordable, safe and used.' },
+  passes: [
+    { n: 1, name: 'Intuition', parts: [6, 1], what: 'See it work, on small examples.' },
+    { n: 2, name: 'Edge cases', parts: [2, 3], what: 'Break it, and learn where it fails.' },
+    { n: 3, name: 'Production', parts: [4, 5], what: 'Build it properly, for real users.' },
+    { n: 4, name: 'Delivery', parts: [7, 8], what: 'Sell it, ship it and run it in an organisation.' }
+  ],
+  hops: [
+    { id: 'query', name: 'User query', short: 'Query',
+      what: 'A person with a problem types a question. Product work decides which problem, for whom, and what good looks like.',
+      labs: [] },
+    { id: 'pii', name: 'PII scrubber', short: 'PII',
+      what: 'Personal data such as Aadhaar, PAN and phone numbers is found and masked before anything leaves.',
+      labs: [] },
+    { id: 'router', name: 'Model router', short: 'Router',
+      what: 'A gateway picks which model answers: a small cheap one or a large one, within the budget.',
+      labs: ['costmodel', 'reasoning'] },
+    { id: 'rag', name: 'Retrieval and tools (RAG, MCP)', short: 'RAG/tools',
+      what: 'The system finds the right documents, or calls a tool, and puts what it found in front of the model.',
+      labs: ['chunker', 'meaningmap', 'fusion', 'agentloop'] },
+    { id: 'llm', name: 'LLM inference', short: 'LLM',
+      what: 'The model reads the tokens in its window and writes an answer, one token at a time.',
+      labs: ['tokenizer', 'temperature', 'receipt', 'contextrot'] },
+    { id: 'guard', name: 'Guardrail', short: 'Guard',
+      what: 'Checks on the way out: the right shape, no leaked data, no obeyed attack, an honest refusal when unsure.',
+      labs: ['injection', 'trifecta', 'schema'] },
+    { id: 'trace', name: 'Eval and trace', short: 'Trace',
+      what: 'Every step is logged and scored, so you can see what it cost, how long it took and whether it was right.',
+      labs: ['judge', 'prdial'] }
+  ],
+  /* chapter id -> [era ('e1'..'e4' or 'w'), hop] */
+  chapters: {
+    ch0: ['w', 'query'], a1: ['w', 'query'], a1g: ['w', 'trace'], a2: ['w', 'query'], a3: ['w', 'query'],
+    a4s: ['w', 'trace'], a4: ['w', 'query'], a5: ['w', 'query'], a6: ['w', 'query'], a7: ['w', 'query'],
+    a8: ['e1', 'llm'],
+    ch05: ['e2', 'llm'], chpy: ['e2', 'llm'], ch1: ['e2', 'llm'], ch15b: ['e2', 'llm'], ch2: ['e2', 'llm'],
+    ch21: ['e2', 'llm'], ch22: ['e2', 'trace'], ch23: ['e2', 'llm'], ch24: ['e2', 'llm'], ch25: ['e2', 'llm'],
+    ch3: ['e3', 'rag'], ch4: ['e3', 'rag'], ch5: ['e3', 'rag'], ch6: ['e3', 'trace'], ch7: ['e3', 'rag'],
+    ch75: ['e3', 'rag'], ch8: ['e2', 'guard'], ch85: ['e2', 'guard'], ch9: ['e4', 'rag'], ch10: ['e3', 'llm'],
+    ch11: ['e2', 'router'], ch115: ['e2', 'llm'], ch12: ['e3', 'rag'], ch13: ['e3', 'guard'],
+    ch14: ['w', 'trace'], ch145: ['w', 'trace'], ch15: ['w', 'router'], ch16: ['e3', 'rag'], ch165: ['w', 'pii'],
+    ch17: ['w', 'guard'], ch18: ['w', 'query'],
+    ch185: ['w', 'router'], ch19: ['e2', 'llm'], ch20: ['w', 'guard'], ch205: ['w', 'trace'],
+    ch8f: ['e2', 'llm'], ch9m: ['e2', 'router'], ch10c: ['e3', 'rag'], ch11r: ['e3', 'rag'], ch12t: ['e4', 'rag'],
+    ch13a: ['e4', 'rag'], ch14p: ['e4', 'rag'], ch15mm: ['e2', 'llm'], ch16e: ['w', 'trace'], ch17o: ['w', 'trace'],
+    ch18s: ['w', 'guard'], ch19pm: ['w', 'query'], ch20d: ['w', 'router'], ch21cap: ['w', 'query'],
+    b1: ['w', 'router'], b2: ['w', 'query'], b3: ['w', 'trace'], b4: ['w', 'query'], b5: ['e4', 'guard'],
+    b6: ['w', 'trace'], b7: ['w', 'query'],
+    c1: ['w', 'query'], c2: ['w', 'query'], c3: ['w', 'trace'], c4: ['e1', 'router'], c5: ['w', 'query'],
+    c6: ['w', 'guard'], c7: ['w', 'pii'], c8: ['w', 'query']
+  },
+  /* the one line under each chapter's title: why its idea exists */
+  why: {
+    e1: 'Where it starts: how machines sorted and predicted before large language models.',
+    e2: 'Built because rules and classical ML broke on messy, unstructured text.',
+    e3: 'Built because LLMs alone answered from stale memory and made things up.',
+    e4: 'Built because RAG could only answer questions, not take action.',
+    w: 'The wrapper: what keeps an AI system of any era tested, affordable and safe.'
+  },
+  labels: {
+    pass: 'Pass {n} of 4', era: 'Era {n}', hop: 'Where you are in the machine'
+  }
+};
+
 /* Hinglish: glossary definitions.
 
    Generated alongside the English source: the key is the English line exactly
@@ -25929,6 +26133,108 @@ Object.assign(window.HING = window.HING || {}, {
     'Shuru hua',
   'Your {weeks} weeks':
     'Aapke {weeks} hafte',
+});
+
+/* Hinglish for the course atlas (src/data/atlas.js, src/atlas.js), the
+   Transformer Explainer card, the "Play first" opener and PM view. */
+Object.assign(window.HING = window.HING || {}, {
+  'Before 2022': '2022 se pehle',
+  '2022 to 2023': '2022 se 2023',
+  '2023 to 2024': '2023 se 2024',
+  '2025 to 2026': '2025 se 2026',
+  'Rules and classical ML': 'Rules aur classical ML',
+  'LLMs and prompting': 'LLMs aur prompting',
+  'RAG and context engineering': 'RAG aur context engineering',
+  'Agents, MCP and A2A': 'Agents, MCP aur A2A',
+  'Hand-written rules and small trained models that sort, score and predict.': 'Haath se likhe rules aur chhote trained models jo chhaantte, score karte aur andaaza lagaate hain.',
+  'One large model that reads and writes any text, steered by the prompt.': 'Ek bada model jo koi bhi text padhta aur likhta hai, prompt se chalaaya jaata hai.',
+  'Find the right text, put it in front of the model, answer from it.': 'Sahi text dhoondhiye, use model ke saamne rakhiye, usi se jawaab dijiye.',
+  'A model in a loop that calls tools, other agents and standard connectors.': 'Loop mein chalta ek model jo tools, doosre agents aur standard connectors ko bulaata hai.',
+  'Brittle on messy, unstructured text: every new phrasing needed a new rule.': 'Bikhre, bina dhaanche ke text par kamzor: har naye tareeke ke vaakya ke liye naya rule chahiye tha.',
+  'Stale knowledge and confident made-up answers: it only knows what it was trained on.': 'Puraani jaankari aur poore bharose se gadhe hue jawaab: use sirf utna pata hai jitne par woh train hua.',
+  'Passive question and answer only: it can tell you, but it cannot do anything.': 'Sirf sawaal-jawaab: woh bata sakta hai, par kuch kar nahi sakta.',
+  'Unbounded cost, loops that never stop and real safety risk.': 'Bina had ka kharcha, kabhi na rukne waale loops aur asli safety khatra.',
+  'So people trained one huge model on most of the internet.': 'Isliye logon ne internet ke zyaadatar hisse par ek bahut bada model train kiya.',
+  'So people gave the model the right documents at the moment of asking.': 'Isliye logon ne poochhte waqt hi model ko sahi documents diye.',
+  'So people let the model call tools and take steps on its own.': 'Isliye logon ne model ko tools bulaane aur khud steps lene diya.',
+  'So every era now needs the wrapper: tests, budgets, guardrails and people.': 'Isliye ab har era ko wrapper chahiye: tests, budget, guardrails aur log.',
+  'The wrapper: delivery, evaluation, cost and governance': 'Wrapper: delivery, evaluation, kharcha aur governance',
+  'The work that keeps an AI system of any era tested, affordable, safe and used.': 'Woh kaam jo kisi bhi era ke AI system ko parakha hua, kifaayati, surakshit aur istemaal mein rakhta hai.',
+  'Intuition': 'Samajh',
+  'Edge cases': 'Edge cases',
+  'Production': 'Production',
+  'See it work, on small examples.': 'Chhote examples par ise kaam karte dekhiye.',
+  'Break it, and learn where it fails.': 'Ise todiye, aur seekhiye ki yeh kahan fail hota hai.',
+  'Build it properly, for real users.': 'Ise asli users ke liye sahi tareeke se banaiye.',
+  'Sell it, ship it and run it in an organisation.': 'Ise bechiye, ship kijiye aur kisi sanstha mein chalaaiye.',
+  'User query': 'User ka sawaal',
+  'PII scrubber': 'PII scrubber',
+  'Model router': 'Model router',
+  'Retrieval and tools (RAG, MCP)': 'Retrieval aur tools (RAG, MCP)',
+  'LLM inference': 'LLM inference',
+  'Guardrail': 'Guardrail',
+  'Eval and trace': 'Eval aur trace',
+  'A person with a problem types a question. Product work decides which problem, for whom, and what good looks like.': 'Kisi problem waala ek insaan sawaal likhta hai. Product ka kaam tay karta hai ki kaunsi problem, kiske liye, aur achha kaisa dikhta hai.',
+  'Personal data such as Aadhaar, PAN and phone numbers is found and masked before anything leaves.': 'Kuch bhi bahar jaane se pehle Aadhaar, PAN aur phone number jaisa niji data dhoondhkar chhupa diya jaata hai.',
+  'A gateway picks which model answers: a small cheap one or a large one, within the budget.': 'Ek gateway chunta hai ki kaunsa model jawaab dega: chhota sasta ya bada, budget ke andar.',
+  'The system finds the right documents, or calls a tool, and puts what it found in front of the model.': 'System sahi documents dhoondhta hai, ya koi tool bulaata hai, aur jo mila use model ke saamne rakhta hai.',
+  'The model reads the tokens in its window and writes an answer, one token at a time.': 'Model apni window ke tokens padhta hai aur ek-ek token karke jawaab likhta hai.',
+  'Checks on the way out: the right shape, no leaked data, no obeyed attack, an honest refusal when unsure.': 'Bahar jaate waqt jaanch: sahi shape, koi data leak nahi, koi hamla maana nahi gaya, aur pakka na ho to imaandaar inkaar.',
+  'Every step is logged and scored, so you can see what it cost, how long it took and whether it was right.': 'Har step log aur score hota hai, taaki aap dekh sakein ki kitna kharcha hua, kitna samay laga aur jawaab sahi tha ya nahi.',
+  'Where it starts: how machines sorted and predicted before large language models.': 'Shuruaat yahan se: bade language models se pehle machines kaise chhaantti aur andaaza lagaati thi.',
+  'Built because rules and classical ML broke on messy, unstructured text.': 'Isliye bana kyunki rules aur classical ML bikhre, bina dhaanche ke text par toot gaye.',
+  'Built because LLMs alone answered from stale memory and made things up.': 'Isliye bana kyunki akele LLMs puraani yaad se jawaab dete the aur baatein gadh lete the.',
+  'Built because RAG could only answer questions, not take action.': 'Isliye bana kyunki RAG sirf sawaalon ke jawaab de sakta tha, kaam nahi kar sakta tha.',
+  'The wrapper: what keeps an AI system of any era tested, affordable and safe.': 'Wrapper: jo kisi bhi era ke AI system ko parakha hua, kifaayati aur surakshit rakhta hai.',
+  'Pass {n} of 4': '4 mein se pass {n}',
+  'Era {n}': 'Era {n}',
+  'Where you are in the machine': 'Machine mein aap kahan hain',
+  'The four passes': 'Chaar passes',
+  'The wrapper': 'Wrapper',
+  'Try it with your hands': 'Apne haathon se aazmaiye',
+  'Tap a hop to see what it does, the chapters that teach it, and its lab.': 'Kisi hop par tap kijiye: woh kya karta hai, kaunse chapters use sikhaate hain, aur uska lab.',
+  'Four eras: why each idea exists': 'Chaar era: har idea kyun bana',
+  'One request: where each chapter works': 'Ek request: har chapter kahan kaam karta hai',
+  'How it all connects': 'Sab kaise judta hai',
+  'The big picture: four eras, four passes and one request': 'Badi tasveer: chaar era, chaar passes aur ek request',
+  'Visual foundation: start here': 'Tasveer se neev: yahan se shuru kijiye',
+  'See inside a real model: the Transformer Explainer': 'Ek asli model ke andar dekhiye: Transformer Explainer',
+  'A live GPT-2 model you can poke: how words become numbers, how attention picks what matters, and how the next word is chosen. Twenty steps, no code, no key.': 'Ek live GPT-2 model jise aap chhed sakte hain: shabd numbers kaise bante hain, attention zaroori cheez kaise chunta hai, aur agla shabd kaise chuna jaata hai. Bees steps, koi code nahi, koi key nahi.',
+  'Open the Transformer Explainer': 'Transformer Explainer kholiye',
+  'With its chapter: A8': 'Uske chapter ke saath: A8',
+  'Play first': 'Pehle kheliye',
+  'Step through the picture, then read.': 'Tasveer ko step-by-step dekhiye, phir padhiye.',
+  'Then try the lab': 'Phir lab aazmaiye',
+  'PM view': 'PM view',
+  'Code view': 'Code view',
+  'PM view or Code view': 'PM view ya Code view',
+  'PM view is on: code is folded into pictures': 'PM view chalu hai: code tasveeron mein mod diya gaya hai',
+  'Code view is on: every Python cell is open': 'Code view chalu hai: har Python cell khula hai',
+  'Output': 'Output',
+  'Values you can change': 'Values jo aap badal sakte hain',
+  'What the cells above prepared': 'Jo upar ke cells ne taiyaar kiya',
+  'Sets up a helper called': 'Ek helper banata hai jiska naam hai',
+  'Shows': 'Dikhata hai',
+  'Prints what it found': 'Jo mila use print karta hai',
+  'Gets things ready for the next cell': 'Agle cell ke liye cheezein taiyaar karta hai',
+  'Runs a few lines of Python': 'Python ki kuch lines chalaata hai',
+  'View or run the Python code': 'Python code dekhiye ya chalaaiye',
+  'Sends a message to the model and gets its reply': 'Model ko message bhejta hai aur uska jawaab leta hai',
+  'Turns text into lists of numbers (embeddings)': 'Text ko numbers ki list (embeddings) mein badalta hai',
+  'Scores how alike two pieces of text are': 'Score karta hai ki text ke do tukde kitne milte-julte hain',
+  'Re-orders the results with a second, sharper check': 'Doosri, zyaada baareek jaanch se results ka kram badalta hai',
+  'Ranks the results, best first': 'Results ko kram mein lagaata hai, sabse achha pehle',
+  'Finds patterns in the text with a regular expression': 'Regular expression se text mein patterns dhoondhta hai',
+  'Reads the reply as structured data and checks its shape': 'Jawaab ko structured data ki tarah padhta hai aur uski shape jaanchta hai',
+  'Counts tokens, the pieces the model reads': 'Tokens ginta hai, woh tukde jo model padhta hai',
+  'Times how long each step takes': 'Har step ka samay naapta hai',
+  'Cuts long text into smaller pieces': 'Lambe text ko chhote tukdon mein kaatta hai',
+  'Lets the model ask for a tool, then runs it': 'Model ko tool maangne deta hai, phir use chalaata hai',
+  'Repeats in a loop until a stopping rule is met': 'Rukne ka rule poora hone tak loop mein dohraata hai',
+  'Stops with an error when a rule is broken': 'Rule tootne par error ke saath ruk jaata hai',
+  'Reads data from a file': 'File se data padhta hai',
+  'Works out a score or an average': 'Score ya average nikaalta hai',
+  'Does the same thing for each item in a list': 'List ki har cheez ke liye wahi kaam karta hai'
 });
 
 /* Hinglish for the Phase 2 updates (November 2026): latency numbers, pass^k, cost per
@@ -53114,6 +53420,160 @@ return {takeSessionBackup, backupInfo, restoreBackup,
             push:ghPush, pull:ghPull, remote:ghRemote, localChangedSinceSync}};
 })();
 
+/* The course atlas on screen (data in src/data/atlas.js).
+
+   hub(opts)  the two-tab picture: four eras on a timeline, each built because
+              the last one broke, and one AI request travelling hop by hop.
+              Clicking an era or a hop lights up its chapters, sorted by pass,
+              with a jump link to each, and to the hop's lab.
+   pill(c)    the strip under a chapter's title: which hop of the request it
+              controls, which pass of the four it is on, and one line on why
+              its idea exists. Clicking it opens the map on that hop.
+
+   Everything is drawn here, with no network and no key. The packet on the
+   request map moves with CSS, and stands still for reduced motion. */
+window.ATLASUI = (function () {
+'use strict';
+const h = (t, a, c) => { const e = document.createElement(t);
+  for (const k in (a || {})) { const v = a[k]; if (v == null || v === false) continue;
+    if (k === 'text') e.textContent = v; else if (k === 'html') e.innerHTML = v;
+    else if (k.slice(0, 2) === 'on') e.addEventListener(k.slice(2), v); else e.setAttribute(k, v); }
+  (Array.isArray(c) ? c : c == null ? [] : [c]).forEach(x => { if (x != null) e.appendChild(typeof x === 'string' ? document.createTextNode(x) : x); });
+  return e; };
+const T = s => window.T ? window.T(s) : s;
+const A = () => window.ATLAS || { eras: [], passes: [], hops: [], chapters: {}, why: {}, labels: {} };
+const chs = () => window.CHAPTERS || [];
+const done = id => { const S = window.STORE && window.STORE.S; return !!(S && S.done && S.done[id]); };
+
+function passOf(c) { const p = A().passes.find(x => x.parts.includes(c.part)); return p ? p.n : 1; }
+function placeOf(c) { const x = A().chapters[c.id]; return x ? { era: x[0], hop: x[1], pass: passOf(c) } : null; }
+function eraOf(id) { return A().eras.find(e => e.id === id) || null; }
+function hopOf(id) { return A().hops.find(x => x.id === id) || null; }
+
+/* a chapter as a chip, coloured by its pass */
+function chip(c) {
+  const pl = placeOf(c);
+  return h('a', { class: 'atch p' + (pl ? pl.pass : 1) + (done(c.id) ? ' done' : ''), href: '#/ch/' + c.id,
+    title: T(A().labels.pass).replace('{n}', pl ? pl.pass : 1) }, [
+    h('b', { text: String(c.num) }), ' ', T(c.title).replace(/:.*$/, '')]);
+}
+/* chapters grouped by pass, one row per pass */
+function byPass(list) {
+  return h('div', { class: 'atpasses' }, A().passes.map(p => {
+    const row = list.filter(c => passOf(c) === p.n);
+    return h('div', { class: 'atprow' + (row.length ? '' : ' empty') }, [
+      h('span', { class: 'atplbl p' + p.n }, [h('b', { text: T(A().labels.pass).replace('{n}', p.n) }), ' ', T(p.name)]),
+      h('div', { class: 'atchips' }, row.length ? row.map(chip) : [h('span', { class: 'dim', text: '—' })])]);
+  }));
+}
+function labLinks(keys) {
+  const L = window.LABS || {};
+  const ok = (keys || []).filter(k => L[k]);
+  if (!ok.length) return null;
+  return h('p', { class: 'atlabs' }, [h('b', { text: T('Try it with your hands') + ': ' })].concat(
+    ok.map(k => h('a', { class: 'chip', href: '#/labs#lab-' + k, text: '▶ ' + T(L[k].title) }))));
+}
+
+/* ---------- tab 1: four eras ---------- */
+function erasTab(sel) {
+  const box = h('div', { class: 'attab' });
+  const track = h('ol', { class: 'eratrack' });
+  const detail = h('div', { class: 'atdetail', 'aria-live': 'polite' });
+  let filter = null;
+  const show = id => {
+    sel = id;
+    [...track.querySelectorAll('.era')].forEach(b => b.classList.toggle('on', b.dataset.era === id));
+    wrapBtn.classList.toggle('on', id === 'w');
+    detail.innerHTML = '';
+    const list = chs().filter(c => { const pl = placeOf(c); return pl && pl.era === id && (!filter || pl.pass === filter); });
+    const e = eraOf(id);
+    detail.appendChild(h('h3', { text: e ? T(A().labels.era).replace('{n}', e.n) + ': ' + T(e.name) : T(A().wrap.name) }));
+    detail.appendChild(h('p', { class: 'dim', text: e ? T(e.what) : T(A().wrap.what) }));
+    detail.appendChild(byPass(list));
+  };
+  A().eras.forEach((e, i) => {
+    track.appendChild(h('li', {}, h('button', { type: 'button', class: 'era', 'data-era': e.id, onclick: () => show(e.id) }, [
+      h('span', { class: 'erawhen', text: T(A().labels.era).replace('{n}', e.n) + ' · ' + T(e.when) }),
+      h('strong', { class: 'eraname', text: T(e.name) }),
+      h('span', { class: 'erabroke' }, [h('b', { text: T('What broke') + ': ' }), T(e.broke)]),
+      i < A().eras.length - 1 ? h('span', { class: 'eraled', text: '→ ' + T(e.led) }) : null])));
+  });
+  const wrapBtn = h('button', { type: 'button', class: 'erawrap', onclick: () => show('w') }, [
+    h('strong', { text: T(A().wrap.name) }), h('span', { class: 'dim', text: ' · ' + T(A().wrap.what) })]);
+  const legend = h('div', { class: 'atlegend', role: 'group', 'aria-label': T('The four passes') },
+    [h('span', { class: 'dim', text: T('The four passes') + ':' })].concat(A().passes.map(p =>
+      h('button', { type: 'button', class: 'atpass p' + p.n, title: T(p.what), onclick: ev => {
+        filter = filter === p.n ? null : p.n;
+        [...legend.querySelectorAll('.atpass')].forEach(b => b.classList.toggle('on', b === ev.currentTarget && filter));
+        show(sel);
+      } }, [h('b', { text: String(p.n) }), ' ', T(p.name)]))));
+  box.appendChild(track); box.appendChild(wrapBtn); box.appendChild(legend); box.appendChild(detail);
+  show(sel || 'e2');
+  return box;
+}
+
+/* ---------- tab 2: one request, hop by hop ---------- */
+function hopsTab(sel) {
+  const box = h('div', { class: 'attab' });
+  const pipe = h('div', { class: 'atpipe' });
+  const lane = h('ol', { class: 'atlane' });
+  pipe.appendChild(h('span', { class: 'atpacket', 'aria-hidden': 'true' }));
+  pipe.appendChild(lane);
+  const detail = h('div', { class: 'atdetail', 'aria-live': 'polite' });
+  const show = id => {
+    [...lane.querySelectorAll('.hop')].forEach(b => b.classList.toggle('on', b.dataset.hop === id));
+    const x = hopOf(id); if (!x) return;
+    detail.innerHTML = '';
+    detail.appendChild(h('h3', { text: T(x.name) }));
+    detail.appendChild(h('p', { text: T(x.what) }));
+    detail.appendChild(byPass(chs().filter(c => { const pl = placeOf(c); return pl && pl.hop === id; })));
+    const ll = labLinks(x.labs); if (ll) detail.appendChild(ll);
+  };
+  A().hops.forEach((x, i) => lane.appendChild(h('li', {}, h('button', { type: 'button', class: 'hop', 'data-hop': x.id, onclick: () => show(x.id) }, [
+    h('span', { class: 'hopn', text: String(i + 1) }), h('span', { class: 'hopname', text: T(x.name) })]))));
+  box.appendChild(h('p', { class: 'dim athint', text: T('Tap a hop to see what it does, the chapters that teach it, and its lab.') }));
+  box.appendChild(pipe); box.appendChild(detail);
+  show(sel || 'query');
+  return box;
+}
+
+/* ---------- the hub ---------- */
+function hub(opts) {
+  opts = opts || {};
+  const wrap = h('section', { class: 'atlas' + (opts.compact ? ' compact' : ''), id: opts.id || 'atlas' });
+  const tabs = h('div', { class: 'attabs', role: 'tablist' });
+  const body = h('div', { class: 'atbody' });
+  const names = [['eras', T('Four eras: why each idea exists')], ['hops', T('One request: where each chapter works')]];
+  let cur = opts.tab || (opts.hop ? 'hops' : 'eras');
+  const draw = () => {
+    [...tabs.children].forEach(b => b.setAttribute('aria-selected', String(b.dataset.tab === cur)));
+    body.innerHTML = '';
+    body.appendChild(cur === 'hops' ? hopsTab(opts.hop) : erasTab(opts.era));
+  };
+  names.forEach(([k, label]) => tabs.appendChild(h('button', { type: 'button', role: 'tab', class: 'attabbtn', 'data-tab': k,
+    onclick: () => { cur = k; draw(); } }, label)));
+  if (!opts.compact) wrap.appendChild(h('h2', { class: 'sec', text: T('How it all connects') }));
+  wrap.appendChild(tabs); wrap.appendChild(body);
+  draw();
+  return wrap;
+}
+
+/* ---------- the pill under a chapter's title ---------- */
+function pill(c) {
+  const pl = placeOf(c); if (!pl) return null;
+  const hops = A().hops, at = hops.findIndex(x => x.id === pl.hop), e = eraOf(pl.era);
+  const dots = h('span', { class: 'atdots', 'aria-hidden': 'true' }, hops.map((x, i) => h('i', { class: i === at ? 'on' : i < at ? 'past' : '' })));
+  return h('div', { class: 'atstrip' }, [
+    h('a', { class: 'atpill', href: '#/library#hop-' + pl.hop, title: T(A().labels.hop) }, [
+      dots, h('span', { class: 'athop', text: T(hops[at].name) })]),
+    h('span', { class: 'atbadge p' + pl.pass, text: T(A().labels.pass).replace('{n}', pl.pass) }),
+    h('a', { class: 'atera', href: '#/library#era-' + (e ? e.n : 'w'), text: e ? T(A().labels.era).replace('{n}', e.n) + ': ' + T(e.name) : T('The wrapper') }),
+    h('p', { class: 'atwhy', text: T(A().why[pl.era] || '') })]);
+}
+
+return { hub, pill, placeOf, passOf };
+})();
+
 /* Tracker views: dashboard, practice runner, skill matrix, analytics,
    exercise tracker, process runner. Reads state via window.STORE. */
 
@@ -54794,13 +55254,18 @@ function blocks(list){
     /* Python runs here, in the page (src/pyrun.js); a template or a formula
        in the same monospace stays a plain block. */
     else if(k==='code'){
-      if(CTX && window.PY && r[1]!=='local' && r[1]!=='read' && window.PY.isPython(r[0])){
-        if(!CTX.bar){ CTX.bar=true; f.appendChild(window.PY.bar({files:CTX.files,noModel:CTX.noModel})); }
+      const pm=viewMode()==='pm', py=window.PY&&window.PY.isPython(r[0]);
+      /* PM view: the cell becomes Input -> What happens -> Output, with the
+         real, runnable code folded under it (the visual-learning brief, P0-3). */
+      const host=pm&&py?h('div',{class:'pmcode'}):f;
+      if(CTX && window.PY && r[1]!=='local' && r[1]!=='read' && py){
+        if(!CTX.bar){ CTX.bar=true; host.appendChild(window.PY.bar({files:CTX.files,noModel:CTX.noModel})); }
         const i=CTX.i++;
-        f.appendChild(window.PY.cell(r[0],{key:CTX.ch+':'+hashOf(r[0]),ch:CTX.ch,i}));
-      } else if(r[1]==='local'||r[1]==='read') f.appendChild(h('div',{class:'localcode'},[
+        host.appendChild(window.PY.cell(r[0],{key:CTX.ch+':'+hashOf(r[0]),ch:CTX.ch,i}));
+      } else if(r[1]==='local'||r[1]==='read') host.appendChild(h('div',{class:'localcode'},[
           h('span',{class:'pytag',text:T(r[1]==='read'?'To read, not to run yet':'On your own computer')}),h('pre',{},h('code',{text:r[0]}))]));
-      else f.appendChild(h('pre',{},h('code',{text:r[0]})));
+      else host.appendChild(h('pre',{},h('code',{text:r[0]})));
+      if(host!==f) f.appendChild(traceCard(r[0],host));
     }
     /* A free tool from elsewhere, shown inside the page rather than sent to in
        another window: ['embed', url, title, height]. The link under it is for
@@ -54808,7 +55273,7 @@ function blocks(list){
     else if(k==='embed'){
       const fr=h('iframe',{src:r[0],title:r[1]||'',loading:'lazy',referrerpolicy:'no-referrer',
         allow:'clipboard-write',style:'height:'+(r[2]||600)+'px'});
-      f.appendChild(h('figure',{class:'embed'},[fr,h('figcaption',{},[h('span',{text:r[1]||''}),
+      f.appendChild(h('figure',{class:'embed',id:/transformer-explainer/.test(r[0])?'explainer':null},[fr,h('figcaption',{},[h('span',{text:r[1]||''}),
         h('a',{href:r[0],target:'_blank',rel:'noopener',text:T('Open on its own')+' ↗'})])]));
     }
     /* A figure: an interactive diagram from src/figs.js, drawn once the page
@@ -55206,19 +55671,78 @@ function labBlock(key){
   const box=h('div',{class:'lab'},[
     h('div',{class:'labhead'},[h('span',{class:'k',text:L.k||'lab'}),h('h4',{text:T(L.title)})]),body]);
   box.dataset.lab=key;          /* so a duplicate on one page is detectable */
+  box.id='lab-'+key;
   try{L.render(body);}catch(e){body.appendChild(h('p',{class:'dim',text:'Lab unavailable.'}));}
   if(L.note)body.appendChild(h('p',{class:'labnote',html:T(L.note)}));
   return box;
 }
+
+/* ---------------- PM view and Code view ----------------
+   A non-coding PM reads a cell as what goes in, what happens and what comes
+   out. The steps are worked out from the code itself (which calls it makes,
+   what it prints), so every cell in the course gets one without hand-writing
+   75 chapters of summaries. The code stays one click away, still runnable.
+   PM view is the default on the Experienced route; Code view elsewhere. */
+function viewMode(){ return S.view==='pm'||S.view==='code'?S.view:(S.route==='experienced'?'pm':'code'); }
+window.VIEWMODE=viewMode;
+const TRACE_RULES=[
+  [/chat\.completions\.create|responses\.create|messages\.create|\bask\(|\bchat\(/, 'Sends a message to the model and gets its reply'],
+  [/embeddings\.create|\bembed\(/, 'Turns text into lists of numbers (embeddings)'],
+  [/cosine|np\.dot|similarity/, 'Scores how alike two pieces of text are'],
+  [/rerank/i, 'Re-orders the results with a second, sharper check'],
+  [/sorted\(|\.sort\(|argsort|heapq/, 'Ranks the results, best first'],
+  [/\bre\.(search|findall|sub|match|compile)/, 'Finds patterns in the text with a regular expression'],
+  [/json\.loads|model_validate|pydantic|BaseModel/, 'Reads the reply as structured data and checks its shape'],
+  [/tiktoken|\.encode\(|count_tokens|len\(.*token/, 'Counts tokens, the pieces the model reads'],
+  [/time\.(time|perf_counter)/, 'Times how long each step takes'],
+  [/def chunk|chunk_text|chunker|\.split\(\s*["']\\n/, 'Cuts long text into smaller pieces'],
+  [/tools\s*=|tool_calls|function_call/, 'Lets the model ask for a tool, then runs it'],
+  [/\bwhile\b|max_steps|max_turns/, 'Repeats in a loop until a stopping rule is met'],
+  [/\braise\b|\bassert\b/, 'Stops with an error when a rule is broken'],
+  [/csv|read_csv|open\(/, 'Reads data from a file'],
+  [/sum\(|mean\(|\/\s*len\(/, 'Works out a score or an average'],
+  [/\bfor\b.+\bin\b/, 'Does the same thing for each item in a list']];
+function traceOf(src){
+  const code=String(src||''), lines=code.split('\n');
+  const inputs=[], does=[], outs=[];
+  for(const ln of lines){
+    const m=ln.match(/^([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(\[|\{|"|'|\d|f"|f')/);
+    if(m&&!/^[A-Z_]+$/.test(m[1])&&inputs.length<3&&!inputs.includes(m[1])) inputs.push(m[1]);
+    const d=ln.match(/^def\s+([A-Za-z_][A-Za-z0-9_]*)/); if(d&&does.length<6) does.push(['def',d[1]]);
+  }
+  TRACE_RULES.forEach(([re,say])=>{ if(re.test(code)&&does.filter(x=>x[0]==='say').length<3) does.push(['say',say]); });
+  for(const m of code.matchAll(/print\(\s*f?["']([^"'{]{3,60})/g)){ const t=m[1].replace(/[:=\s]+$/,'').trim(); if(t&&outs.length<3&&!outs.includes(t)) outs.push(t); }
+  return {inputs,does,outs,prints:/print\(/.test(code)};
+}
+function traceCard(src,codeHost){
+  const t=traceOf(src);
+  const col=(cls,lbl,items)=>h('div',{class:'trc '+cls},[h('span',{class:'trl',text:lbl}),h('ul',{class:'plain'},items.map(x=>h('li',{},x)))]);
+  const say=t.does.filter(x=>x[0]==='say').map(x=>T(x[1]));
+  const defs=t.does.filter(x=>x[0]==='def').map(x=>h('span',{},[T('Sets up a helper called')+' ',h('code',{text:x[1]})]));
+  const ins=t.inputs.length?t.inputs.map(n=>h('span',{},[T('Values you can change')+': ',h('code',{text:n})])):[T('What the cells above prepared')];
+  const outs=t.outs.length?t.outs.map(o=>h('span',{},[T('Shows')+': \u201c'+o+'\u2026\u201d'])):[t.prints?T('Prints what it found'):T('Gets things ready for the next cell')];
+  const det=h('details',{class:'pmfold'},[h('summary',{text:T('View or run the Python code')}),codeHost]);
+  return h('div',{class:'trace'},[
+    h('div',{class:'trrow'},[col('in',T('Input'),ins),h('span',{class:'trarrow','aria-hidden':'true',text:'\u2192'}),
+      col('mid',T('What happens'),defs.concat(say.length?say:[T('Runs a few lines of Python')])),h('span',{class:'trarrow','aria-hidden':'true',text:'\u2192'}),
+      col('out',T('Output'),outs)]),det]);
+}
+function applyView(){
+  const m=viewMode(); document.body.classList.toggle('pmview',m==='pm');
+  const b=document.getElementById('viewbtn');
+  if(b){ b.querySelectorAll('.vgo').forEach((x,i)=>x.classList.toggle('on',(i===0)===(m==='pm'))); b.setAttribute('aria-label',T(m==='pm'?'PM view is on: code is folded into pictures':'Code view is on: every Python cell is open')); }
+}
+window.APPLY_VIEW=applyView;
 
 /* ---------------- figures in chapters ----------------
    Each chapter's diagrams are listed in FIGPLACE (src/data/figs-*.js) with a
    place: 'h:N' after the first paragraph under the Nth heading, 'key' after
    the key line, 'top' after the first paragraph. Keeping them out of the
    chapter text means a figure can be moved without touching the prose. */
-function withFigs(c){
-  const st=(c.story||[]).slice(), P=(window.FIGPLACE||{})[c.id];
-  if(!P||!window.FIGS) return st;
+function withFigs(c,skipFirst){
+  const st=(c.story||[]).slice(), P0=(window.FIGPLACE||{})[c.id];
+  if(!P0||!window.FIGS) return st;
+  const P=skipFirst?P0.filter(x=>x[0]!==skipFirst):P0;
   const isA=(b,k)=>Array.isArray(b)&&b[0]===k;
   const at=rule=>{
     let from=0;
@@ -55232,6 +55756,24 @@ function withFigs(c){
   return st;
 }
 window.withFigs=withFigs;
+/* The opener: the chapter's first figure, moved to the top, and its first lab
+   named with a link down to it. Every chapter has at least one figure. */
+function openerFig(c){
+  const P=(window.FIGPLACE||{})[c.id];
+  return P&&P.length&&window.FIGS&&window.FIGS.has(P[0][0])?P[0][0]:null;
+}
+function openerOf(c){
+  const fig=openerFig(c); if(!fig) return null;
+  const labs=[];
+  const scan=b=>{ if(!Array.isArray(b)) return; if(b[0]==='lab') labs.push(b[1]); else if(b[0]==='do') (b[2]||[]).forEach(scan); };
+  (c.story||[]).forEach(scan);
+  const lab=labs.find(k=>window.LABS&&window.LABS[k]);
+  return h('section',{class:'opener'},[
+    h('div',{class:'ophead'},[h('span',{class:'oplbl',text:'\u25b6 '+T('Play first')}),
+      h('span',{class:'dim',text:T('Step through the picture, then read.')})]),
+    h('div',{class:'chfig','data-fig':fig}),
+    lab?h('a',{class:'oplab',href:'#lab-'+lab,text:T('Then try the lab')+': '+T(window.LABS[lab].title)+' \u2193'}):null]);
+}
 
 /* ---------------- chapter page ---------------- */
 function sectionHead(idx,title,time){
@@ -55540,7 +56082,12 @@ function renderChapter(c){
       h('span',{class:'dot'}),h('span',{text:c.minutes>=120?'several sittings':'one sitting'})]),
     h('div',{class:'chnum',text:String(c.num).padStart(2,'0')}),
     h('h1',{text:T(c.title)}),
-    h('p',{class:'concept',text:T(c.concept)})]));
+    h('p',{class:'concept',text:T(c.concept)}),
+    /* where you are in the machine: the hop, the pass, and why the idea exists */
+    window.ATLASUI?window.ATLASUI.pill(c):null]));
+  /* Play first, read second: the chapter's first picture opens it, before any
+     long prose, with its lab one tap away (the visual-learning brief, Dec 2026). */
+  { const op=openerOf(c); if(op) w.appendChild(op); }
   if(SYNTH_FIRST.has(c.id)) w.appendChild(synthBanner());
   /* Where this chapter sits on the route, and what the route asks of it. */
   if(window.ROUTE){
@@ -55732,7 +56279,7 @@ function renderChapter(c){
     ||(c.check||[]).length);
   if(!plain) story.appendChild(sectionHead(c.num+'.'+n++,'Walkthrough'));
   const seenTerms=new Set();
-  story.appendChild(markTerms(h('div',{class:'prose'},[blocks(withFigs(c))]),seenTerms,c.num));
+  story.appendChild(markTerms(h('div',{class:'prose'},[blocks(withFigs(c,openerFig(c)))]),seenTerms,c.num));
   w.appendChild(story);
 
   /* Your own cells for this chapter: the "Build it" work, the homework's code,
@@ -55743,8 +56290,11 @@ function renderChapter(c){
     nb.appendChild(sectionHead(c.num+'.'+n++,'Your notebook for this chapter'));
     nb.appendChild(h('p',{class:'dim',style:'font-size:.87rem;margin:0 0 .8rem',
       html:T('Write and run your own code for this chapter here. It shares the session with the cells above, so <code>client</code> and everything you defined are ready. Bigger experiments have the <a href="#/workbench">Workbench</a>; prompts without code have the <a href="#/playground">Playground</a>.')}));
-    if(!CTX.bar){ CTX.bar=true; nb.appendChild(window.PY.bar({files:true})); }
-    nb.appendChild(window.PY.scratch(c.id));
+    /* in PM view the notebook waits behind one click, like every other cell */
+    const nbHost=viewMode()==='pm'?h('details',{class:'pmfold'},[h('summary',{text:T('View or run the Python code')})]):nb;
+    if(!CTX.bar){ CTX.bar=true; nbHost.appendChild(window.PY.bar({files:true})); }
+    nbHost.appendChild(window.PY.scratch(c.id));
+    if(nbHost!==nb) nb.appendChild(nbHost);
     w.appendChild(nb);
   }
 
@@ -55961,7 +56511,7 @@ function simplifyPage(key,node){
     if(S.routeAll){ box.insertBefore(h('p',{class:'lessonswitch'},[h('button',{class:'linkbtn routeone',onclick:()=>{delete S.routeAll;save();route();}},T('Show this month first'))]),box.querySelector('.phead').nextSibling); return node; }
     const months=[...box.querySelectorAll(':scope > section.hubmonth')];
     const here=months.find(m=>m.querySelector('.gday.today'))||months.find(m=>m.querySelector('.gday:not(.done)'))||months[0];
-    const rest=[...box.children].filter(n=>!n.classList.contains('phead')&&!n.classList.contains('gprog')&&!n.classList.contains('gstate')&&n!==here);
+    const rest=[...box.children].filter(n=>!n.classList.contains('phead')&&!n.classList.contains('gprog')&&!n.classList.contains('gstate')&&!n.classList.contains('startkeep')&&n!==here);
     const wk=(window.ROUTE&&window.ROUTE.WEEKS||[]).length;
     const fold=foldBox('routerest',[T('See all {n} weeks, the book and plan links, and calendar settings').replace('{n}',wk)],rest,false);
     fold.addEventListener('toggle',()=>{ if(fold.open){ S.routeAll=true; save(); } });
@@ -56035,7 +56585,7 @@ function lessonize(w,c){
   /* 1. what comes before the walkthrough */
   const pre=[]; for(const n of [...w.children]){ if(n===story) break; pre.push(n); }
   const head=pre.find(n=>n.classList&&n.classList.contains('chead'));
-  const keep=new Set([head, ...pre.filter(n=>n.classList&&(n.classList.contains('selfcheck')||n.classList.contains('learn')||n.classList.contains('synth')))]);
+  const keep=new Set([head, ...pre.filter(n=>n.classList&&(n.classList.contains('selfcheck')||n.classList.contains('learn')||n.classList.contains('synth')||n.classList.contains('opener')))]);
   const info=h('details',{class:'chinfo'},[h('summary',{text:T('About this chapter: where it sits, what it builds on, your checkpoints')})]);
   const infoBody=h('div',{class:'chinfobody'}); info.appendChild(infoBody);
   pre.forEach(n=>{ if(!keep.has(n)) infoBody.appendChild(n); });
@@ -56341,6 +56891,12 @@ function pageHome(){
     h('a',{class:'chip',href:'#/playground',text:T('Playground: try prompts')}),
     h('a',{class:'chip',href:'#/later',text:T('Not yet \u2014 what to ignore for now')})]));
 
+  /* How it all connects: four eras and one request (the visual-learning brief, P0-1). */
+  if(window.ATLASUI){
+    const sub=location.hash.split('#')[2]||'', hm=sub.match(/^hop-(\w+)$/), em=sub.match(/^era-(\w+)$/);
+    w.appendChild(window.ATLASUI.hub({hop:hm?hm[1]:null,era:em?(em[1]==='w'?'w':'e'+em[1]):null}));
+    if(hm||em) setTimeout(()=>{ const a=document.getElementById('atlas'); if(a) a.scrollIntoView({block:'start'}); },0);
+  }
   /* The parts, in reading order, one open at a time by default. */
   w.appendChild(h('h2',{class:'sec',text:T('The parts, in order')}));
   pp.forEach(g=>{
@@ -56612,6 +57168,12 @@ function pageStart(){
     h('p',{class:'routewhich'},[h('b',{text:routeLine(R.name==='experienced'?'experienced':'full')+' '}),
       h('a',{href:'#/',text:T('Change route')+' \u2192'})]),
     R.name==='experienced'?h('p',{text:T('Each week does its chapters in order. The product chapters and the basics are short quizzes: pass one and the chapter counts as known, with the product ones on one page. Every AI chapter is kept whole. The book stays open beside you, but it is not on this route.')}):h('p',{text:T('Each week reads a chapter of the book, the story, and then does the chapter here that practises it, the same day or the next. Month 1 is the product half, with no code and nothing to install. On a day when ten minutes feels like too much, do one page and tick it anyway.')})]));
+  /* The best picture of how a model works stays one tap away on either route (P0-2),
+     and the big picture of how the course connects sits folded under it (P0-1). */
+  w.appendChild(explainerCard('start'));
+  if(window.ATLASUI) w.appendChild(h('details',{class:'atfold startkeep'},[
+    h('summary',{text:T('The big picture: four eras, four passes and one request')}),
+    window.ATLASUI.hub({compact:true,id:'atlas-start'})]));
   /* the three other views, one tap away */
   w.appendChild(h('nav',{class:'hubviews','aria-label':T('The other views')},[
     h('a',{href:bookBaseHere},[h('b',{text:T('The book')}),h('span',{text:T('the same chapters as one story')})]),
@@ -57343,12 +57905,31 @@ window.RESET_PANEL=resetPanel;
 function tile(l,v,cls,s){return h('div',{class:'stat'},[h('span',{class:'l',text:l}),
   h('span',{class:'v '+(cls||''),text:v}),s?h('span',{class:'s',text:s}):h('span')]);}
 
+/* The 20-step GPT-2 Transformer Explainer from chapter A8: the clearest picture
+   of how a model works. On the Experienced route Track A is a quick quiz, which
+   used to hide it; this card keeps it one tap from the route and the labs. */
+function explainerCard(where){
+  const url='https://poloclub.github.io/transformer-explainer/';
+  const card=h('section',{class:'xcard startkeep',id:where==='labs'?'explainer':'explainer-card'},[
+    h('span',{class:'cplbl',text:T('Visual foundation: start here')}),
+    h('h2',{text:T('See inside a real model: the Transformer Explainer')}),
+    h('p',{text:T('A live GPT-2 model you can poke: how words become numbers, how attention picks what matters, and how the next word is chosen. Twenty steps, no code, no key.')}),
+    h('div',{class:'xact'},[
+      where==='labs'?null:h('a',{class:'btnlink',href:'#/labs#explainer',text:T('Open the Transformer Explainer')+' \u2192'}),
+      h('a',{class:where==='labs'?'btnlink':'sm',href:'#/ch/a8#explainer',text:T('With its chapter: A8')+' \u2192'})])]);
+  if(where==='labs') card.appendChild(h('figure',{class:'embed'},[
+    h('iframe',{src:url,title:'Transformer Explainer',loading:'lazy',referrerpolicy:'no-referrer',style:'height:640px'}),
+    h('figcaption',{},[h('span',{text:'Transformer Explainer \u00b7 Polo Club of Data Science, Georgia Tech'}),
+      h('a',{href:url,target:'_blank',rel:'noopener',text:T('Open on its own')+' \u2197'})])]));
+  return card;
+}
 function pageLabs(){
   const w=h('div',{class:'wrap-wide'});
   w.appendChild(h('header',{class:'phead'},[
     h('div',{class:'eyebrow'},[h('span',{text:'No API key required'})]),
     h('h1',{text:'Interactive tools'}),
     h('p',{html:'Every simulation here is shaped to reproduce the behaviour its chapter teaches, so you can meet each failure with your own hands before — or without — spending a single credit. They are not substitutes for the notebook work; they are rehearsals for it.'})]));
+  w.appendChild(explainerCard('labs'));
   const order=[['tokenizer',1],['receipt',1],['temperature',2],['chunker',3],['meaningmap',5],
     ['prdial',6],['schema',8],['agentloop',9],['contextrot',10],['cache',10],['reasoning',11],
     ['fusion',12],['injection',13],['trifecta',13],['judge',14],['costmodel',15]];
@@ -58155,7 +58736,7 @@ const CRUMB={'':'Home','interview':'Interview practice','library':'The course ma
   'notebook':'My notes','later':'Not yet \u2014 what to ignore for now','progress':'Where you are'};
 
 function route(){
-  applyRoute();
+  applyRoute(); if(document.getElementById("viewbtn")) applyView();
   const hash=location.hash.replace(/^#\/?/,'').split('#')[0];
   const parts=hash.split('/').filter(Boolean);
   const main=$('#main');main.innerHTML='';
@@ -58496,6 +59077,10 @@ function boot(){
         h('button',{class:'sm langtog',id:'langbtn',title:'Reading language',
           onclick:()=>{ S.lang=S.lang==='hi'?null:'hi';save();applyLang(); }},
           [h('span',{class:'lgo',text:'EN'}),h('span',{class:'lgo',text:'HI'})]),
+        /* PM view folds code into pictures; Code view opens every cell (P0-3) */
+        h('button',{class:'sm langtog viewtog',id:'viewbtn',title:T('PM view or Code view'),
+          onclick:()=>{ S.view=viewMode()==='pm'?'code':'pm'; save(); applyView(); if(/^#\/(ch|workbench)\b|^#\/ch\//.test(location.hash)) route(); }},
+          [h('span',{class:'vgo',text:T('PM view')}),h('span',{class:'vgo',text:T('Code view')})]),
         h('button',{class:'sm',id:'themebtn',onclick:()=>{
           S.theme=S.theme==='dark'?'light':S.theme==='light'?null:'dark';save();applyTheme();}},'Theme')]),
       h('main',{class:'main',id:'main'})])]));
@@ -58512,7 +59097,7 @@ function boot(){
     else if(e.key==='ArrowUp'){e.preventDefault();palMove(-1);}
     else if(e.key==='Enter'){const a=$('#palres a.cur');if(a){location.hash=a.getAttribute('href');closePal();}}
   });
-  applyTheme();
+  applyTheme(); applyView();
   applyLang(false);
   window.addEventListener('hashchange',route);
   route();

@@ -2271,6 +2271,69 @@ console.log('\n— the route, project, skills and practice pages lead with what 
   await d.ctx.close();
 }
 
+/* The visual-learning brief, PR 1 (Dec 2026): the course atlas, the Transformer
+   Explainer one tap away on either route, "Play first" openers and PM view. */
+console.log('\n— the course atlas, the explainer card, play-first openers and PM view —');
+{
+  const d = await newDevice(false);
+  /* every chapter has a place: an era (or the wrapper) and a hop */
+  await boot(d.page, '#/library');
+  const placed = await d.page.evaluate(() => window.CHAPTERS.filter(c => !window.ATLAS.chapters[c.id]).map(c => c.id));
+  ok(!placed.length, 'every one of the 75 chapters has a place on the atlas', placed.join());
+  const at = await d.page.evaluate(() => ({ tabs: document.querySelectorAll('#atlas .attabbtn').length, eras: document.querySelectorAll('#atlas .era').length,
+    broke: [...document.querySelectorAll('#atlas .erabroke')].every(e => e.textContent.length > 20) }));
+  ok(at.tabs === 2 && at.eras === 4 && at.broke, 'the course map shows four eras, each saying what broke', JSON.stringify(at));
+  await d.page.click('#atlas .era[data-era="e4"]');
+  ok(await d.page.evaluate(() => [...document.querySelectorAll('#atlas .atdetail a.atch')].some(a => a.getAttribute('href') === '#/ch/ch13a')),
+     'clicking an era lights up its chapters, with a jump link to each (era 4 lists chapter 26, Agents)');
+  await d.page.click('#atlas .attabbtn[data-tab="hops"]');
+  const hp = await d.page.evaluate(() => ({ hops: document.querySelectorAll('#atlas .hop').length }));
+  await d.page.click('#atlas .hop[data-hop="rag"]');
+  const rg = await d.page.evaluate(() => ({ ch12: !!document.querySelector('#atlas .atdetail a.atch[href="#/ch/ch12"]'),
+    passes: document.querySelectorAll('#atlas .atdetail .atprow:not(.empty)').length, lab: !!document.querySelector('#atlas .atdetail a[href="#/labs#lab-fusion"]') }));
+  ok(hp.hops === 7 && rg.ch12 && rg.passes >= 3 && rg.lab, 'the request map has seven hops; retrieval lists its chapters across the passes and links its lab', JSON.stringify({ ...hp, ...rg }));
+  /* the chapter header says where you are in the machine */
+  await boot(d.page, '#/ch/ch12');
+  const pl = await d.page.evaluate(() => ({ hop: (document.querySelector('.chead .atpill') || {}).textContent, pass: (document.querySelector('.chead .atbadge') || {}).textContent,
+    why: (document.querySelector('.chead .atwhy') || {}).textContent, href: (document.querySelector('.chead .atpill') || {}).getAttribute?.('href') }));
+  ok(/Retrieval/.test(pl.hop) && pl.pass === 'Pass 2 of 4' && /^Built because/.test(pl.why) && pl.href === '#/library#hop-rag',
+     'chapter 12 names its hop, its pass and why its idea exists', JSON.stringify(pl));
+  await d.page.click('.chead .atpill');
+  await d.page.waitForSelector('#atlas .hop.on');
+  ok(await d.page.evaluate(() => document.querySelector('#atlas .hop.on').dataset.hop === 'rag'), 'and the pill opens the request map on that hop');
+  /* play first: a picture in the first screen of every chapter, before the long prose */
+  await d.page.evaluate(() => { delete window.STORE.S.lessonAll; window.STORE.flush(); });
+  for (const id of ['ch10c', 'ch12', 'ch13a', 'c1', 'ch185']) {
+    await d.page.goto(B + '/app/#/ch/' + id); await d.page.waitForFunction(() => document.querySelector('#main .chead'));
+    await d.page.waitForTimeout(300);
+    const op = await d.page.evaluate(() => { const o = document.querySelector('.lpart.on .opener .chfig, .opener .chfig'); return o ? { top: Math.round(o.getBoundingClientRect().top + scrollY) } : null; });
+    ok(op && op.top < 1000, 'chapter ' + id + ' opens with its picture near the top (Play first)', JSON.stringify(op));
+  }
+  /* the explainer: one tap away on the Experienced route, from the route page and the labs */
+  await d.page.evaluate(() => { window.STORE.S.route = 'experienced'; delete window.STORE.S.view; window.STORE.flush(); });
+  await boot(d.page, '#/start', { focus: true });
+  const xc = await d.page.evaluate(() => { const c = document.getElementById('explainer-card'); return { vis: !!c && c.checkVisibility(), link: !!(c && c.querySelector('a[href="#/labs#explainer"]')) }; });
+  ok(xc.vis && xc.link, 'on the Experienced route the route page keeps the Transformer Explainer one tap away', JSON.stringify(xc));
+  await boot(d.page, '#/labs');
+  ok(await d.page.evaluate(() => { const x = document.getElementById('explainer'); return !!x && /transformer-explainer/.test(x.querySelector('iframe').src) && x.getBoundingClientRect().top < 400; }),
+     'and the labs page opens with it');
+  /* PM view: the default on the Experienced route; code folds into input, what happens, output */
+  await boot(d.page, '#/ch/ch12');
+  const pm = await d.page.evaluate(() => ({ mode: window.VIEWMODE(), traces: document.querySelectorAll('.trace').length,
+    openCode: [...document.querySelectorAll('.pycode')].filter(e => e.checkVisibility()).length, btn: document.querySelector('#viewbtn .vgo.on').textContent }));
+  ok(pm.mode === 'pm' && pm.traces >= 5 && pm.openCode === 0 && pm.btn === 'PM view', 'in PM view chapter 12 shows five trace cards and no open Python', JSON.stringify(pm));
+  await d.page.locator('.trace details.pmfold > summary').first().click();
+  ok(await d.page.evaluate(() => [...document.querySelectorAll('.pycode')].filter(e => e.checkVisibility()).length === 1), 'one click opens the real code under a card');
+  await d.page.click('#viewbtn');
+  await d.page.waitForFunction(() => !document.querySelector('.trace'));
+  const cv = await d.page.evaluate(() => ({ mode: window.VIEWMODE(), open: [...document.querySelectorAll('.pycode')].filter(e => e.checkVisibility()).length, kept: window.STORE.S.view }));
+  ok(cv.mode === 'code' && cv.open >= 5 && cv.kept === 'code', 'Code view brings every runnable cell back at once, and the choice is kept', JSON.stringify(cv));
+  await d.page.evaluate(() => { window.STORE.S.route = 'full'; delete window.STORE.S.view; window.STORE.flush(); });
+  await revisit(d.page);
+  ok(await d.page.evaluate(() => window.VIEWMODE() === 'code'), 'the full route starts in Code view');
+  await d.ctx.close();
+}
+
 await browser.close();
 console.log('\n' + pass + ' passed, ' + fail + ' failed\n');
 process.exit(fail ? 1 : 0);
