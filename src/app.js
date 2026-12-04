@@ -1567,6 +1567,11 @@ function renderChapter(c){
     CH[CH.indexOf(c)-1]?h('a',{href:'#/ch/'+CH[CH.indexOf(c)-1].id,
       text:'← '+CH[CH.indexOf(c)-1].num+'. '+T(CH[CH.indexOf(c)-1].title)}):h('span'),
     next?h('a',{href:'#/ch/'+next.id,text:next.num+'. '+T(next.title)+' →'}):h('span')]));
+  /* the part on one page and its boss level close the last chapter of a part (P1-8, P2-12) */
+  if(window.PLAYUI&&CH.filter(x=>x.part===c.part).slice(-1)[0]===c){
+    const end=h('section',{class:'part partend'},[window.PLAYUI.milestone(c.part),window.PLAYUI.cheat(c.part)].filter(Boolean));
+    if(end.children.length) w.insertBefore(end,w.lastChild);
+  }
   return w;
 }
 
@@ -2247,6 +2252,8 @@ function pageStart(){
   /* The best picture of how a model works stays one tap away on either route (P0-2),
      and the big picture of how the course connects sits folded under it (P0-1). */
   w.appendChild(explainerCard('start'));
+  /* every lab one tap from the route, ticked once played, with the boss-level badges (P2-12) */
+  if(window.PLAYUI) w.appendChild(window.PLAYUI.arcade());
   if(window.ATLASUI) w.appendChild(h('details',{class:'atfold startkeep'},[
     h('summary',{text:T('The big picture: four eras, four passes and one request')}),
     window.ATLASUI.hub({compact:true,id:'atlas-start'})]));
@@ -2695,9 +2702,13 @@ function pageGlossary(){
   const dg=h('button',{type:'button',class:'sm dgonly',onclick:()=>{onlyDG=!onlyDG;dg.classList.toggle('on',onlyDG);render();}},
     T('Delivery & Governance only')+' ('+window.GLOSSARY.filter(isDG).length+')');
   const body=h('div');
-  let mode='list';
+  let mode=(location.hash.split('#')[2]||'')==='clusters'?'clusters':'list';
+  /* families of terms side by side (P1-10) */
+  const cl=h('button',{type:'button',class:'sm'+(mode==='clusters'?' on':''),onclick:()=>{mode=mode==='clusters'?'list':'clusters';
+    cl.classList.toggle('on',mode==='clusters');cl.textContent=T(mode==='clusters'?'A to Z':'Visual clusters');render();}},T(mode==='clusters'?'A to Z':'Visual clusters'));
   function render(){
     const f=q.value.toLowerCase();
+    if(mode==='clusters'&&window.PLAYUI){ body.innerHTML=''; body.appendChild(window.PLAYUI.clusters()); return; }
     const items=window.GLOSSARY.filter(g=>(!onlyDG||isDG(g))&&(!f||g[0].toLowerCase().includes(f)||g[1].toLowerCase().includes(f)));
     body.innerHTML='';
     if(mode==='drill'){
@@ -2739,7 +2750,7 @@ function pageGlossary(){
   const pre=(location.hash.split('#')[2]||'').match(/^q=(.*)$/);
   if(pre){ try{ q.value=decodeURIComponent(pre[1]); }catch(e){ q.value=pre[1]; } }
   w.append(h('div',{class:'ctl'},[ctlL('filter',q),h('div',{style:'flex:0'},[h('label',{text:' '}),drill]),
-    h('div',{style:'flex:0'},[h('label',{text:' '}),dg])]),body);
+    h('div',{style:'flex:0'},[h('label',{text:' '}),dg]),h('div',{style:'flex:0'},[h('label',{text:' '}),cl])]),body);
   render();
   return w;
 }
@@ -2777,12 +2788,35 @@ function pageVendor(){
   return w;
 }
 
+/* Pick a failure: the hop where it breaks lights up, and one switch shows the
+   pipeline before and after the guardrail that stops it (P2-11). */
+function guardMap(){
+  const G=(window.PLAY||{}).guards||{}, P=window.PIPELINE||[], R=window.REDMARKS||[];
+  let pick=R[0]&&R[0].id, after=false;
+  const box=h('section',{class:'gmap'});
+  const draw=()=>{
+    box.innerHTML='';
+    const r=R.find(x=>x.id===pick)||R[0]; if(!r) return;
+    box.appendChild(h('div',{class:'gmhead'},[h('h2',{class:'sec',text:T('Before and after the guardrail')}),
+      h('div',{class:'l2seg'},[[false,'Before'],[true,'After']].map(([v,t])=>h('button',{type:'button',class:after===v?'on':'',onclick:()=>{after=v;draw();}},T(t))))]));
+    box.appendChild(h('ol',{class:'gmpipe'},P.map(nd=>h('li',{class:'gmn'+(nd.id===r.node?(after?' fixed':' broke'):'')},[
+      h('b',{text:nd.label}),h('span',{text:nd.sub}),nd.id===r.node?h('i',{class:'gmmark','aria-hidden':'true',text:after?'\u2713':'\u2715'}):null]))));
+    const nd=P.find(x=>x.id===r.node)||{};
+    box.appendChild(h('p',{class:'gmsay '+(after?'ok':'bad')},[h('b',{text:(after?T('After'):T('Before'))+' \u00b7 '+(nd.label||'')+': '}),
+      after?T(G[r.node]||''):r.t]));
+    box.appendChild(h('label',{class:'gmpick'},[h('span',{text:T('Pick a failure')}),
+      h('select',{onchange:e=>{pick=e.target.value;after=false;draw();}},R.map(x=>{ const o=h('option',{value:x.id,text:'Ch '+x.ch+' \u00b7 '+x.t}); if(x.id===pick) o.selected=true; return o; }))]));
+  };
+  draw();
+  return box;
+}
 function pageMap(){
   const w=h('div',{class:'wrap-wide'});
   w.appendChild(h('header',{class:'phead'},[
     h('div',{class:'eyebrow'},[h('span',{text:'Chapters 7 and 18'})]),
     h('h1',{text:'Where AI systems break'}),
     h('p',{html:'The complete 2027 pipeline and every place it is known to bleed. Draw it on paper from memory first — then come here and tick only what you have <em>personally watched fail</em>. The boxes are the easy half.'})]));
+  w.appendChild(guardMap());
   w.appendChild(redMapBlock());
   return w;
 }
@@ -3417,6 +3451,12 @@ function pageInterview(){
     sum.append(h('div',{class:'ivstat'},[h('b',{text:T('{n} of {of} questions drafted').replace('{n}',drafted).replace('{of}',qs.length)}),h('span',{class:'cpbar big'},h('i',{style:'width:'+Math.round(drafted*100/qs.length)+'%'}))]),
       h('div',{class:'ivstat'},[h('b',{text:T('{n} of {of} points covered').replace('{n}',pts).replace('{of}',all)}),h('span',{class:'cpbar big'},h('i',{style:'width:'+Math.round(pts*100/all)+'%'}))])); };
   drawSum();
+  if(window.PLAYUI){
+    const fc=window.PLAYUI.flash(IV.questions,id=>'#/ch/'+id);
+    const seg=h('div',{class:'l2seg ivmode'},[['write','Write your answers'],['flash','Flash cards']].map(([k,t])=>h('button',{type:'button',class:k==='write'?'on':'',
+      onclick:()=>{ w.classList.toggle('flashmode',k==='flash'); [...seg.children].forEach(b=>b.classList.toggle('on',b.textContent===T(t))); }},T(t))));
+    w.appendChild(seg); w.appendChild(fc);
+  }
   w.appendChild(h('div',{class:'callout ivcase'},[h('span',{class:'lbl',text:T('Build your answers on your own case study first:')}),
     h('p',{},[h('a',{href:'#/templates/casestudy',text:T('Open the case study template')+' →'}),' ',T('Never use real names, ID numbers, case numbers or confidential figures. Round numbers or give ranges.')])]));
   let timer=null;
@@ -3792,7 +3832,9 @@ function pageEvidence(){
 
 
 const V=()=>window.VIEWS;
-const ROUTES={'':()=>V().dashboard(),'library':pageHome,'start':pageStart,
+/* the boss levels (src/play.js): #/scenarios, or #/scenarios/<id> to play one */
+function pageScenarios(){ const sub=(location.hash.match(/^#\/scenarios\/([\w-]+)/)||[])[1]; return window.PLAYUI?window.PLAYUI.scenarios(sub):h('div'); }
+const ROUTES={'':()=>V().dashboard(),'library':pageHome,'start':pageStart,'scenarios':pageScenarios,
   'skills':()=>V().skills(),'analytics':()=>V().analytics(),
   'exercises':()=>V().exercises(),'processes':()=>V().processes(),
   'setup':pageSetup,'install':pageInstall,'language':pageLanguage,
@@ -3804,7 +3846,7 @@ const ROUTES={'':()=>V().dashboard(),'library':pageHome,'start':pageStart,
   'decisions':pageDecisionLog,'failures':pageFailureLog,
   'progress':pageProgress,'labs':pageLabs,'data':()=>V().data(),
   'studio':()=>window.STUDIO.studio([])};
-const CRUMB={'':'Home','interview':'Interview practice','library':'The course map','start':'Your route','skills':'My skills','analytics':'How I am doing over time',
+const CRUMB={'':'Home','scenarios':'Boss levels','interview':'Interview practice','library':'The course map','start':'Your route','skills':'My skills','analytics':'How I am doing over time',
   'exercises':'Longer exercises','processes':'Repeatable work routines','practice':'Practice','skill':'Skill',
   'data':'My data and backups','studio':'Edit this course','install':'Install on iPad or phone',
   'language':'Language','setup':'Connect a model','workbench':'Workbench','playground':'Playground','sheets':'Sheets','appendix':'Worksheet, question bank, sources','project':'Your project',

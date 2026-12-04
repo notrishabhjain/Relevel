@@ -1973,6 +1973,110 @@ label.l2r,label.l2r span{font-family:var(--sans);text-transform:none;letter-spac
 .upanel[hidden]{display:none}
 .upanel button.unext{grid-column:1/-1;justify-self:start;margin:.5rem 0 .4rem .9rem}
 
+/* ---------- boss levels, glossary families, cheat sheets, the arcade (Dec 2026) ---------- */
+.boss{margin:1rem 0;padding:1rem 1.1rem;border:1px solid var(--rule);border-radius:var(--r);background:var(--raised);box-shadow:var(--shadow)}
+.bosshead h2{margin:.2rem 0 .4rem;font:600 1.3rem/1.25 var(--serif)}
+.bossbrief{color:var(--ink-2);margin:.2rem 0 .8rem}
+.bmeters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.45rem 1rem;margin:.6rem 0 .9rem}
+.bm{display:grid;grid-template-columns:7rem 1fr 6.5rem;gap:.5rem;align-items:center;font-size:.82rem}
+.bml{color:var(--ink-2)}
+.bmbar{position:relative;height:12px;border-radius:6px;background:var(--sunk)}
+.bmbar i{position:absolute;inset:0 auto 0 0;border-radius:6px;background:var(--red);transition:width .6s cubic-bezier(.4,0,.2,1),background .4s}
+.bm.ok .bmbar i{background:var(--verified)}
+.bmt{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink);opacity:.6}
+.bmv{font:600 .82rem var(--mono);text-align:right}
+@media (max-width:640px){.bmeters{grid-template-columns:1fr}}
+.bossstep h3{margin:.2rem 0 .6rem;font:600 1.05rem/1.4 var(--serif)}
+.bossopts{display:grid;gap:.45rem}
+button.bossopt{text-align:left;font:inherit;font-size:.92rem;padding:.65rem .8rem;border-radius:10px;border:1.5px solid var(--rule);background:var(--paper);color:var(--ink);cursor:pointer;transition:border-color .15s,transform .15s}
+button.bossopt:hover:not(:disabled){border-color:var(--accent);transform:translateX(3px)}
+button.bossopt:disabled{cursor:default;opacity:.55}
+button.bossopt.best{opacity:1;border-color:var(--verified);background:var(--verified-wash)}
+button.bossopt.picked{opacity:1;box-shadow:0 0 0 3px var(--accent-wash);border-color:var(--accent)}
+button.bossopt.picked.best{border-color:var(--verified)}
+.bosswhy{margin:.7rem 0;padding:.6rem .75rem;border-radius:10px;font-size:.9rem;animation:atin .25s ease}
+.bosswhy.good{background:var(--verified-wash);border-left:3px solid var(--verified)}
+.bosswhy.meh{background:var(--red-wash);border-left:3px solid var(--red)}
+.bosspost{margin-top:.8rem;border-top:1px solid var(--rule-soft);padding-top:.8rem}
+.bossbadge{display:flex;gap:.7rem;align-items:center;padding:.7rem .8rem;border-radius:12px;background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 14%,var(--raised)),var(--raised));animation:bossin .6s cubic-bezier(.2,1.4,.4,1)}
+.bossbadge b{display:block}
+.bbic{font-size:1.6rem;color:var(--accent);line-height:1}
+@keyframes bossin{from{transform:scale(.85);opacity:0}to{transform:none;opacity:1}}
+ol.bosslog{padding-left:1.2rem;display:grid;gap:.5rem;font-size:.86rem}
+ol.bosslog li{display:flex;flex-direction:column;gap:.15rem}
+ol.bosslog li.good::marker{color:var(--verified)}ol.bosslog li.meh::marker{color:var(--red)}
+.bestline{color:var(--verified)}
+.bossgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:.7rem;margin-top:1rem}
+a.bosscard{display:flex;flex-direction:column;gap:.35rem;padding:.9rem;border:1.5px solid var(--rule);border-radius:var(--r);background:var(--raised);color:var(--ink);text-decoration:none;transition:transform .15s,border-color .15s}
+a.bosscard:hover{transform:translateY(-2px);border-color:var(--accent)}
+a.bosscard.won{border-color:var(--verified)}
+a.bosscard .pill{align-self:flex-start}
+a.bossmile{display:flex;align-items:center;gap:.7rem;margin:1rem 0;padding:.8rem .9rem;border-radius:var(--r);border:1.5px solid var(--accent);background:color-mix(in srgb,var(--accent) 6%,var(--raised));color:var(--ink);text-decoration:none}
+a.bossmile .go{margin-left:auto;font-weight:600;color:var(--accent)}
+a.bossmile.won{border-color:var(--verified)}
+.badgerow{display:flex;flex-wrap:wrap;gap:.35rem;align-items:center;margin-top:.6rem;font-size:.82rem}
+a.bdg{padding:.15rem .6rem;border-radius:999px;border:1px dashed var(--rule);color:var(--muted);text-decoration:none}
+a.bdg.won{border-style:solid;border-color:var(--accent);color:var(--accent);font-weight:600}
+.cheat{margin:1.2rem 0;padding:1rem 1.1rem;border:1.5px solid var(--rule);border-radius:var(--r);background:var(--raised)}
+.cheatgrid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.cheat h4{margin:.6rem 0 .3rem;font:600 .9rem var(--sans)}
+ol.cheatmodels{padding-left:1.2rem;display:grid;gap:.3rem;font-size:.9rem}
+ul.cheatask{padding-left:1.1rem;font-style:italic;color:var(--ink-2);font-size:.9rem}
+@media (max-width:760px){.cheatgrid{grid-template-columns:1fr}}
+@media print{.cheat{break-inside:avoid;border:0}}
+.clusters{display:grid;gap:.6rem}
+details.cluster{border:1px solid var(--rule);border-radius:var(--r);background:var(--raised);padding:.6rem .8rem}
+details.cluster>summary{cursor:pointer}
+.clcards{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:.6rem;margin:.7rem 0}
+.clcard{border:1.5px solid var(--rule);border-radius:10px;padding:.6rem .7rem;background:var(--paper);display:flex;flex-direction:column;gap:.25rem;animation:atin .25s ease}
+.clpic{align-self:flex-start;font:600 .7rem var(--sans);text-transform:uppercase;letter-spacing:.05em;color:var(--accent);background:var(--accent-wash);border-radius:999px;padding:.1rem .5rem}
+.clline{margin:0;font-weight:600;font-size:.9rem}
+.cldef{margin:0;font-size:.8rem}
+a.cllink{font-size:.8rem;margin-top:auto}
+@media (max-width:640px){.clcards{grid-template-columns:1fr}}
+.arcade{margin:1rem 0;padding:.8rem .9rem;border:1px solid var(--rule);border-radius:var(--r);background:var(--raised)}
+.arch{display:flex;justify-content:space-between;align-items:baseline;gap:.5rem}
+.arstrip{display:flex;gap:.5rem;overflow-x:auto;padding:.5rem 0 .3rem;scroll-snap-type:x proximity}
+a.artile{flex:0 0 9.5rem;scroll-snap-align:start;display:flex;flex-direction:column;gap:.2rem;padding:.55rem .6rem;border:1.5px solid var(--rule);border-radius:10px;background:var(--paper);color:var(--ink);text-decoration:none;font-size:.8rem;transition:transform .15s,border-color .15s}
+a.artile:hover{transform:translateY(-2px);border-color:var(--accent)}
+a.artile b{font-weight:600;line-height:1.3}
+.ark{font:600 .66rem var(--mono);color:var(--muted);text-transform:uppercase}
+.arst{margin-top:auto;color:var(--accent);font-weight:600}
+a.artile.won{border-color:var(--verified)}a.artile.won .arst{color:var(--verified)}
+.flash{display:none;margin:1rem 0}
+.interview.flashmode .flash{display:block}
+.interview.flashmode .ivq,.interview.flashmode h2.sec,.interview.flashmode .ivcase{display:none}
+button.flcard{position:relative;display:block;width:100%;min-height:13rem;padding:0;border:0;background:none;cursor:pointer;perspective:1200px;font:inherit;color:var(--ink)}
+.flface{position:absolute;inset:0;display:flex;flex-direction:column;gap:.5rem;justify-content:center;padding:1.2rem 1.4rem;border-radius:16px;border:1.5px solid var(--rule);background:var(--raised);box-shadow:var(--shadow);backface-visibility:hidden;transition:transform .5s cubic-bezier(.4,0,.2,1);text-align:left}
+.flface.front b{font:600 1.2rem/1.35 var(--serif)}
+.flface.back{transform:rotateY(180deg)}
+.flface.back ol{margin:0;padding-left:1.2rem;display:grid;gap:.3rem}
+button.flcard.flipped .front{transform:rotateY(-180deg)}
+button.flcard.flipped .back{transform:rotateY(0)}
+.flhint{font-size:.82rem;color:var(--muted)}
+details.flfig{margin:.6rem 0}
+.gmap{margin:1rem 0;padding:.9rem 1rem;border:1px solid var(--rule);border-radius:var(--r);background:var(--raised)}
+.gmhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.5rem}
+.gmhead .sec{margin:0}
+ol.gmpipe{list-style:none;margin:.7rem 0;padding:0;display:grid;grid-template-columns:repeat(10,minmax(5rem,1fr));gap:.35rem;overflow-x:auto}
+li.gmn{position:relative;display:flex;flex-direction:column;gap:.15rem;padding:.45rem .4rem;border:1.5px solid var(--rule);border-radius:9px;background:var(--paper);font-size:.72rem;min-width:5rem;transition:border-color .3s,background .3s}
+li.gmn b{font-size:.78rem}
+li.gmn span{color:var(--muted)}
+li.gmn.broke{border-color:var(--red);background:var(--red-wash);animation:gmshake .5s ease 2}
+li.gmn.fixed{border-color:var(--verified);background:var(--verified-wash)}
+.gmmark{position:absolute;top:-.55rem;right:-.4rem;width:1.3rem;height:1.3rem;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:.75rem;color:#fff;background:var(--red)}
+li.gmn.fixed .gmmark{background:var(--verified)}
+@keyframes gmshake{25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+.gmsay{padding:.55rem .7rem;border-radius:9px;font-size:.9rem}
+.gmsay.bad{background:var(--red-wash)}.gmsay.ok{background:var(--verified-wash)}
+label.gmpick{display:flex;flex-direction:column;gap:.25rem;font-size:.82rem;text-transform:none;letter-spacing:0;font-family:var(--sans)}
+label.gmpick select{max-width:100%}
+.partend{margin-top:1.5rem}
+@media (prefers-reduced-motion:reduce){.bmbar i,.flface{transition:none}.bossbadge,li.gmn.broke{animation:none}}
+.bmbar{display:block}
+.bmeters{grid-template-columns:1fr;max-width:34rem}
+.bm{grid-template-columns:7.5rem 1fr 6.5rem}
+
 </style>
 <script>
 /* Track A — Product foundations.
@@ -16896,6 +17000,230 @@ window.ATLAS = {
   }
 };
 
+/* Boss levels: four short PM decision games (the visual-learning brief, P1-8).
+
+   Each game is five to seven decisions. Every choice moves four meters:
+   accuracy (%), monthly cost (₹), latency (ms) and compliance (%). The
+   numbers are made up but shaped like real trade-offs: there is rarely a
+   choice that improves everything. At the end, a post-mortem shows each
+   decision, the best choice and why, and a badge on the route page.
+
+   Everything renders through T(), so each line has its Hinglish in
+   src/data/hing-rw-zz-p12-play.js. */
+window.SCENARIOS = [
+  { id: 'arch', part: 1, title: 'Architecture triage', badge: 'Architect',
+    brief: 'A state transport office wants to sort 40,000 citizen complaints a month into 12 departments. Today two clerks do it by hand and fall a week behind. You choose how to build it.',
+    start: { acc: 62, cost: 90000, lat: 4000, comp: 70 },
+    target: { acc: 85, cost: 60000, lat: 3000, comp: 85 },
+    steps: [
+      { q: 'First move: what do you look at before choosing any technology?',
+        opts: [
+          { t: 'Read 200 real complaints and count how they are phrased', fx: { acc: 8, comp: 4 }, best: true, why: 'The data decides the architecture. You find that most complaints are free text in English, Hindi and Hinglish.' },
+          { t: 'Ask a vendor which AI model is the best', fx: { cost: 15000 }, why: 'A vendor answers with their product. You still do not know what the complaints look like.' },
+          { t: 'Start building a chatbot straight away', fx: { acc: -6, cost: 20000 }, why: 'Building before looking is how teams solve the wrong problem fast.' }] },
+      { q: 'Complaints are messy free text in three languages. Which approach do you try first?',
+        opts: [
+          { t: 'Keyword rules written by the clerks', fx: { acc: -10, cost: -20000, lat: -3500 }, why: 'Cheap and fast, but rules break on every new phrasing. Accuracy drops on Hinglish.' },
+          { t: 'A small LLM that classifies into the 12 departments', fx: { acc: 16, cost: 8000, lat: -3000 }, best: true, why: 'An LLM handles messy, mixed-language text without training data. A small one keeps cost down.' },
+          { t: 'A full agent that reads, routes and replies to citizens', fx: { acc: 6, cost: 45000, comp: -15, lat: 2000 }, why: 'Far more than the job needs. Replying to citizens without review is a compliance risk.' }] },
+      { q: 'You have 9,000 past complaints already labelled by the clerks. Now what?',
+        opts: [
+          { t: 'Use 300 of them as an answer key to test the LLM', fx: { acc: 6, comp: 6 }, best: true, why: 'A golden test set turns "it seems good" into a number you can defend.' },
+          { t: 'Train a classical ML model on all 9,000 as well, and compare', fx: { acc: 4, cost: 5000 }, why: 'A fair idea: with this much labelled data, classical ML can be cheap and good. It costs a little time to compare.' },
+          { t: 'Ignore them: the LLM does not need training', fx: { acc: -4 }, why: 'The LLM does not need training data, but you still need a way to test it.' }] },
+      { q: 'Complaints include names, phone numbers and Aadhaar numbers. What do you do?',
+        opts: [
+          { t: 'Mask personal data before anything is sent to the model', fx: { comp: 18, lat: 150 }, best: true, why: 'Masking first means personal data never leaves your system. It adds a few milliseconds.' },
+          { t: 'Send everything: the vendor promises not to store it', fx: { comp: -20 }, why: 'A promise is not a control. Under the DPDP Act you remain responsible for the data.' },
+          { t: 'Drop any complaint that contains personal data', fx: { acc: -15, comp: 8 }, why: 'Safe, but most complaints contain some personal data, so most would never be sorted.' }] },
+      { q: 'Accuracy is 88% on the answer key. How do you go live?',
+        opts: [
+          { t: 'Shadow mode for two weeks, then 10% of complaints, with clerks checking', fx: { acc: 3, comp: 6, cost: 3000 }, best: true, why: 'Shadow mode and a small canary find the surprises before citizens do.' },
+          { t: 'Switch all complaints over on Monday', fx: { comp: -8, acc: -4 }, why: 'A big-bang launch turns every unknown case into a public mistake.' },
+          { t: 'Wait until accuracy reaches 99%', fx: { cost: 12000 }, why: 'The clerks are at about 90% themselves. Waiting for 99% means never shipping.' }] }] },
+
+  { id: 'ragfix', part: 2, title: 'RAG hallucination triage', badge: 'Debugger',
+    brief: 'Your GST helpdesk bot answers from 2,000 circulars. Users report that it quotes the wrong refund deadline about one time in five. You have ₹50,000 a month to fix it. Find the cause before you spend.',
+    start: { acc: 79, cost: 38000, lat: 1800, comp: 75 },
+    target: { acc: 92, cost: 50000, lat: 2500, comp: 85 },
+    steps: [
+      { q: 'Where do you start?',
+        opts: [
+          { t: 'Pull 30 wrong answers and read what was retrieved for each', fx: { acc: 5 }, best: true, why: 'Error analysis by hand. You find that 19 of 30 had the right circular missing from the retrieved chunks.' },
+          { t: 'Switch to the biggest, newest model', fx: { cost: 30000, acc: 2, lat: 900 }, why: 'Expensive, and a bigger model cannot answer from a document it was never shown.' },
+          { t: 'Add "do not make things up" to the prompt', fx: { acc: 1 }, why: 'Prompts help a little, but the problem is upstream: the right text is not in the window.' }] },
+      { q: 'The right circular is often missing. The chunks cut tables in half. What do you fix?',
+        opts: [
+          { t: 'Re-chunk by section and keep tables whole', fx: { acc: 7, cost: 2000 }, best: true, why: 'Chunks that respect the document structure keep a deadline next to the rule it belongs to.' },
+          { t: 'Send 40 chunks instead of 8', fx: { acc: -2, cost: 14000, lat: 700 }, why: 'More chunks crowd the window. The right one gets lost in the middle, and every call costs more.' },
+          { t: 'Make chunks tiny, one sentence each', fx: { acc: -4 }, why: 'Tiny chunks lose the context that says which rule a number belongs to.' }] },
+      { q: 'Users type form numbers like "RFD-01". Meaning search misses them. What next?',
+        opts: [
+          { t: 'Add keyword search and fuse both lists', fx: { acc: 5, lat: 80 }, best: true, why: 'Hybrid search: keywords catch exact codes, meaning search catches the question. Fusion keeps the best of both.' },
+          { t: 'Fine-tune the embedding model on form numbers', fx: { cost: 18000, acc: 2 }, why: 'It can help, but it is slow and costly for a problem keyword search solves today.' },
+          { t: 'Ask users to describe the form in words instead', fx: { acc: -3, comp: -2 }, why: 'Making users adapt to the system is a product failure.' }] },
+      { q: 'Old circulars that were replaced still get retrieved. What do you do?',
+        opts: [
+          { t: 'Tag each circular with its status and filter out superseded ones', fx: { acc: 5, comp: 6 }, best: true, why: 'A metadata filter is boring and powerful: a replaced rule can never be quoted again.' },
+          { t: 'Delete all circulars older than two years', fx: { acc: -5, comp: -4 }, why: 'Some old circulars are still in force. Age is not the same as status.' },
+          { t: 'Add a reranker and hope it prefers newer text', fx: { cost: 6000, lat: 300, acc: 1 }, why: 'A reranker judges relevance, not validity. The old circular is just as relevant.' }] },
+      { q: 'How do you know the fix worked, and keeps working?',
+        opts: [
+          { t: 'Build a 150-question answer key and run it on every change', fx: { acc: 3, comp: 8, cost: 1500 }, best: true, why: 'A regression test catches the next break before users do.' },
+          { t: 'Ask three colleagues to try it and say if it feels better', fx: { comp: -2 }, why: 'Vibes are not evidence. Feeling better is how the last bug shipped.' },
+          { t: 'Watch the complaints inbox for a month', fx: { comp: -4, acc: -1 }, why: 'Users become the test set, and some never complain; they just stop trusting it.' }] },
+      { q: 'One answer type still fails: "Will my refund come by Friday?" There is no source for that. What should the bot do?',
+        opts: [
+          { t: 'Say honestly it cannot promise a date, and show the official timeline', fx: { comp: 8, acc: 2 }, best: true, why: 'An honest refusal with the evidence beats a confident guess.' },
+          { t: 'Give the most likely date from past refunds', fx: { comp: -10, acc: -3 }, why: 'A made-up promise from a government bot is worse than no answer.' },
+          { t: 'Hide the question type from the bot entirely', fx: { acc: -2 }, why: 'Users still ask it. They just get a confusing non-answer.' }] }] },
+
+  { id: 'incident', part: 5, title: 'The 2 a.m. agent incident', badge: 'Firefighter',
+    brief: 'It is 2 a.m. Your refund agent’s token spend is up 12 times in an hour, and a user reports seeing someone else’s PAN and GSTIN in a reply. The 6-hour CERT-In clock has started. You are the incident lead.',
+    start: { acc: 70, cost: 240000, lat: 6000, comp: 30 },
+    target: { acc: 70, cost: 60000, lat: 3000, comp: 80 },
+    clock: 6,
+    steps: [
+      { q: 'First five minutes. What do you do?',
+        opts: [
+          { t: 'Pull the kill switch: route all traffic to the safe fallback', fx: { cost: -150000, comp: 15, acc: -10, lat: -3000 }, best: true, why: 'Contain first. The fallback is a plain form and a human queue: worse, but safe.' },
+          { t: 'Open the code and look for the bug', fx: { cost: 40000, comp: -10 }, why: 'While you read code, the agent keeps leaking data and burning money.' },
+          { t: 'Message the team and wait for the morning', fx: { cost: 120000, comp: -20 }, why: 'Six hours of leaks and spend, and the reporting clock runs out.' }] },
+      { q: 'Traffic is safe. Why did spend jump 12 times?',
+        opts: [
+          { t: 'Open the traces and sort spans by tokens', fx: { comp: 4 }, best: true, why: 'The traces show one tool returning an error, and the agent retrying it in a loop with a growing context.' },
+          { t: 'Blame the model provider’s price change', fx: { comp: -4 }, why: 'Guessing the cause without evidence wastes the hours you have.' },
+          { t: 'Raise the monthly budget so it stops alerting', fx: { cost: 60000, comp: -6 }, why: 'Silencing the alarm is not fixing the fire.' }] },
+      { q: 'How did another user’s PAN reach a reply?',
+        opts: [
+          { t: 'Check the cache: replies were cached by question, not by user', fx: { comp: 12 }, best: true, why: 'A shared cache served one person’s answer to another. Cache keys must include who is asking.' },
+          { t: 'Assume the model hallucinated a PAN', fx: { comp: -8 }, why: 'Real PANs matching real people are not hallucinations. This is a data leak.' },
+          { t: 'Add "never show PAN numbers" to the prompt', fx: { comp: 2 }, why: 'A prompt is a request, not a control. The leak came from the cache, not the model.' }] },
+      { q: 'Hour 4. What goes to CERT-In and the affected users?',
+        opts: [
+          { t: 'File the CERT-In report now with what you know, and tell affected users in plain words', fx: { comp: 20 }, best: true, why: 'Report on time with known facts and update later. Late perfect reports break the rule.' },
+          { t: 'Wait until the root cause is fully proven', fx: { comp: -18 }, why: 'The 6-hour window does not wait for certainty.' },
+          { t: 'Report only if a journalist asks', fx: { comp: -30 }, why: 'Hiding an incident turns a bad night into a legal and trust disaster.' }] },
+      { q: 'Before you switch the agent back on, what must be true?',
+        opts: [
+          { t: 'A step limit, a per-task token budget, user-scoped caching, and the leak case added to the test set', fx: { cost: -20000, comp: 15, acc: 8, lat: -500 }, best: true, why: 'Each fix is a control you can test. The leak becomes a regression test so it never returns.' },
+          { t: 'The bug in the tool is fixed', fx: { comp: 2, acc: 4 }, why: 'Necessary but not enough: the next tool error would loop again.' },
+          { t: 'Nothing: the fallback is fine forever', fx: { acc: -10, comp: 4 }, why: 'Safe, but users lose the product. Fix it properly and bring it back carefully.' }] }] },
+
+  { id: 'golive', part: 8, title: 'GovTech go-live gate', badge: 'Gatekeeper',
+    brief: 'The state grievance AI is due to launch in 10 days at a minister’s event. The system integrator (SI) is pushing to ship. STQC testing and a VAPT security audit have open findings, consent screens are half done, and officers override 1 in 4 AI suggestions in the pilot.',
+    start: { acc: 74, cost: 180000, lat: 2400, comp: 45 },
+    target: { acc: 85, cost: 200000, lat: 3000, comp: 85 },
+    steps: [
+      { q: 'The VAPT audit lists two high-severity findings. The SI says they can be fixed after launch.',
+        opts: [
+          { t: 'High findings are a launch blocker: fix and re-test before go-live', fx: { comp: 18, cost: 15000 }, best: true, why: 'High-severity security findings in a public system are not a phase-two item.' },
+          { t: 'Accept the SI’s promise in writing and launch', fx: { comp: -15 }, why: 'A written promise does not stop an attacker on launch day.' },
+          { t: 'Hide the findings from the steering committee', fx: { comp: -30 }, why: 'Concealing risk from the people who own it is a career-ending decision.' }] },
+      { q: 'Officers override 25% of AI suggestions. What do you do with that number?',
+        opts: [
+          { t: 'Read 100 overrides: find out when the officers are right and the AI is wrong', fx: { acc: 9, comp: 4 }, best: true, why: 'Overrides are free labelled data. Most were one category the AI kept confusing.' },
+          { t: 'Remove the override button so officers follow the AI', fx: { acc: -6, comp: -20 }, why: 'Removing human control from a government decision is the opposite of safe.' },
+          { t: 'Ignore it: officers are just resisting change', fx: { acc: -3, comp: -5 }, why: 'Sometimes that is true, but you will not know until you look.' }] },
+      { q: 'The DPDP consent screens are half done. The launch date is fixed.',
+        opts: [
+          { t: 'Launch only the parts that do not need new consent, and phase the rest', fx: { comp: 15, acc: -2 }, best: true, why: 'A smaller, lawful launch beats a full, unlawful one.' },
+          { t: 'Launch everything and add consent later', fx: { comp: -25 }, why: 'Processing personal data without valid consent is exactly what the DPDP Act forbids.' },
+          { t: 'Cancel the launch', fx: { comp: 5, acc: -5 }, why: 'Safe, but there was a lawful smaller launch available.' }] },
+      { q: 'The SI wants to swap to a cheaper model a week before launch to save cost.',
+        opts: [
+          { t: 'Only if it passes the same answer key and STQC re-test first', fx: { cost: -30000, comp: 5 }, best: true, why: 'Any model change is a release. It goes through the same gates.' },
+          { t: 'Agree: the models are basically the same', fx: { cost: -40000, acc: -10, comp: -8 }, why: 'Untested swaps are how accuracy falls quietly in week one.' },
+          { t: 'Refuse any change ever', fx: { cost: 10000 }, why: 'Too rigid. A tested change can be fine.' }] },
+      { q: 'Launch day. Who can switch the AI off at 2 a.m., and how fast?',
+        opts: [
+          { t: 'A named on-call officer and a backup, a one-click switch, a tested manual fallback', fx: { comp: 12, lat: -200 }, best: true, why: 'A kill switch nobody has tested, or nobody owns, does not exist.' },
+          { t: 'The SI’s support desk, by email ticket', fx: { comp: -10 }, why: 'An email ticket at 2 a.m. is a slow way to stop a leak.' },
+          { t: 'Nobody: the system is tested, it will not fail', fx: { comp: -18 }, why: 'Every system fails eventually. The question is how quickly you notice and stop it.' }] }] }
+];
+window.SCENARIO_UI = {
+  meters: { acc: 'Accuracy', cost: 'Monthly cost', lat: 'Latency', comp: 'Compliance' }
+};
+
+/* Concept clusters for the glossary, and a one-page cheat sheet for each part
+   (the visual-learning brief, P1-10 and P2-12).
+
+   A cluster puts two to four related terms side by side, so the difference
+   shows at a glance: each has a one-line contrast, a picture word, and a lab
+   to try. A cheat sheet closes each part with its five mental models, its
+   core diagram and the questions a PM asks engineers.
+
+   Terms must match the glossary (src/data/reference.js GLOSSARY) exactly;
+   tools/content-check.mjs checks that, and that every line has its Hinglish
+   (src/data/hing-rw-zz-p12-play.js). */
+window.PLAY = {
+  clusters: [
+    { id: 'latency', name: 'The latency trio', lab: 'ttftrace',
+      terms: [['TTFT (time to first token)', 'How long the screen stays empty', 'first drop'],
+        ['TPOT (time per output token)', 'How fast words arrive after that', 'pour speed'],
+        ['Throughput', 'How many requests the system serves at once', 'cups an hour']] },
+    { id: 'evals', name: 'The eval trio', lab: 'judge',
+      terms: [['Offline vs online eval', 'Mock test before release, marks from real use after', 'mock and real'],
+        ['pass@k', 'Did any one of k tries succeed?', 'any try'],
+        ['pass^k', 'Did all k tries succeed? The bar for agents', 'every try']] },
+    { id: 'search', name: 'Three ways to find text', lab: 'fusion',
+      terms: [['Keyword search', 'Matches the exact words typed', 'Ctrl+F'],
+        ['Embedding', 'Matches meaning, even with different words', 'meaning map'],
+        ['Hybrid search', 'Runs both and fuses the lists', 'two helpers']] },
+    { id: 'net', name: 'Precision and recall', lab: 'prdial',
+      terms: [['Precision', 'Of what you found, how much was right', 'clean net'],
+        ['Recall', 'Of what was there, how much you found', 'full net']] },
+    { id: 'protocols', name: 'Protocols: tools and agents', lab: 'mcpa2a',
+      terms: [['A2A (Agent2Agent)', 'One agent hands a task to another agent', 'office to office'],
+        ['Agent loop', 'Ask, act, look, repeat until a stop rule', 'errand runs'],
+        ['Bounded agent', 'An agent with fixed tools, steps and budget', 'errand list']] },
+    { id: 'india', name: 'India compliance', lab: 'incidentclock',
+      terms: [['DPDP Act', 'The law on using personal data, and consent', 'the diary rule'],
+        ['CERT-In 6-hour rule', 'Report many cyber incidents within six hours', 'fire alarm'],
+        ['STQC', 'Government testing lab that certifies systems', 'checked stamp']] },
+    { id: 'adapt', name: 'Changing what the model does', lab: 'escalator',
+      terms: [['System prompt', 'Standing instructions sent with every call', 'job brief'],
+        ['RAG', 'Give it the right documents when it is asked', 'open book'],
+        ['Fine-tuning', 'Train it on many examples to change its habits', 'coaching']] },
+    { id: 'rollout', name: 'Safe rollout', lab: 'spikegates',
+      terms: [['Shadow mode', 'Runs on real traffic, nobody sees its answers', 'trainee watching'],
+        ['Canary release', 'A small share of real users first', 'first few'],
+        ['Kill switch', 'One switch that turns the AI off, owned by a named person', 'emergency stop']] }
+  ],
+  cheats: {
+    6: { fig: 'four-risks', models: ['Fall in love with the problem, not the solution.', 'Every product faces four risks: value, usability, feasibility and viability.', 'Ask what people did, not what they would do.', 'A metric without a target is a wish.', 'A model predicts or generates; know which one you need.'],
+      ask: ['What problem does this solve, and for whom?', 'How will we know it worked, in a number?', 'What happens when the model is wrong?'] },
+    1: { fig: 'tokens-lang', models: ['A model reads tokens, and you pay per token.', 'The model forgets: send it what it needs every time.', 'Temperature trades consistency for variety.', 'Search first, then answer: retrieval decides what the model can know.', 'An answer key turns a feeling into a number.'],
+      ask: ['How many tokens does one answer use, and what does it cost?', 'Which documents did it read before it answered?', 'What is our pass rate on the answer key?'] },
+    2: { fig: 'hybrid-search', models: ['Structured output makes answers a program can use.', 'Agents loop: every loop needs a stop rule and a budget.', 'More context is not better: the middle gets lost.', 'Hybrid search plus a reranker beats either alone.', 'Your documents can carry attacks: treat them as untrusted.'],
+      ask: ['What stops the agent from looping forever?', 'How do we know the right chunk was retrieved?', 'What could a malicious document make it do?'] },
+    3: { fig: 'cost-per-correct', models: ['Grade cheap things with code, fuzzy things with a judge you have tested.', 'Read failures by hand before you fix anything.', 'Count cost per correct answer, not cost per call.', 'Know what data you may send, and to whom.', 'Write the kill switch and its owner into the spec.'],
+      ask: ['What does one correct answer really cost?', 'Who owns the kill switch at 2 a.m.?', 'Which risk tier is this, and what does that require?'] },
+    4: { fig: 'build-buy', models: ['Build or buy is a three-year cost question, not a pride question.', 'Climb the escalator only as high as needed: prompt, then RAG, then fine-tune.', 'Design for wrong answers: show evidence, hedge, refuse honestly.', 'Impact is measured against a control group, not a feeling.', 'The decisions that stay yours are trade-offs, not technology.'],
+      ask: ['Where do build and buy cross over in cost?', 'Why not just prompt it better?', 'What does the user see when it is unsure?'] },
+    5: { fig: 'latency-budget', models: ['Benchmark models on your own answer key, not leaderboards.', 'Context is a budget: give every part a cap.', 'Filter by permission before retrieval, not after.', 'Every hop is a span: trace cost, time and failures.', 'Security and governance are controls you can test.'],
+      ask: ['Which span is slowest, and which is most expensive?', 'Can a user ever see a document they are not allowed to?', 'What changed in the last release, and did the eval catch it?'] },
+    7: { fig: 'unit-econ', models: ['Price so that each customer covers what they cost you.', 'Activation beats acquisition: first value, fast.', 'Experiments need a sample size before they start.', 'The harness around the model is the product.', 'Ship small, learn, then widen.'],
+      ask: ['What is the gross margin per customer after AI costs?', 'What is the first moment of value, and how fast do users reach it?', 'How big must the test be to trust the result?'] },
+    8: { fig: 'ai-lifecycle', models: ['An AI project is a loop, not a line: data can stop it.', 'One person is accountable for each AI job, including the 2 a.m. switch.', 'Spike with a threshold and a kill criterion written first.', 'Roll out through shadow mode and a canary, with a fallback.', 'In government, procurement, STQC and consent decide the timeline.'],
+      ask: ['Who signs off the evaluation, and is it not the builder?', 'What result would make us stop?', 'What is the fallback if the AI is switched off?'] }
+  },
+  /* the guardrail that stops a failure at each stage of the #/map pipeline */
+  guards: {
+    ingest: 'Check every extracted page against the source: tables kept whole, scans read or flagged, nothing silently dropped.',
+    chunk: 'Cut at section boundaries and add a line of context to each chunk, so a number never loses the rule it belongs to.',
+    index: 'Store status, date, owner and permissions with every chunk, and re-index when a document changes.',
+    query: 'Rewrite unclear questions, and ask the user when the question is ambiguous instead of guessing.',
+    retrieve: 'Hybrid search, permission and freshness filters before ranking, and a reranker, tested on the answer key.',
+    context: 'A token budget for each part, the best evidence first and last, and room left for the answer.',
+    model: 'A fixed output schema, a validator, and an honest refusal when the evidence is not there.',
+    tools: 'Least privilege, a step and spend limit, and a person to approve anything that writes or pays.',
+    check: 'Code checks for format and facts, a tested judge for tone, and a regression set run on every change.',
+    human: 'A named reviewer for high-risk answers, an override that is logged, and a kill switch someone owns.'
+  },
+  ui: { cheatTitle: 'This part on one page', models: 'Five mental models', diagram: 'The core picture', ask: 'Questions to ask engineers' }
+};
+
 /* Hinglish: glossary definitions.
 
    Generated alongside the English source: the key is the English line exactly
@@ -26414,6 +26742,348 @@ Object.assign(window.HING = window.HING || {}, {
   'Keep': 'Rakhiye',
   'Check': 'Jaanchiye',
   'move the controls, then read.': 'controls ko hilaaiye, phir padhiye.'
+});
+
+/* Hinglish for the boss levels (src/data/scenarios.js), the glossary families and part cheat sheets
+   (src/data/play.js), and the play interface (src/play.js). Keyed on the English. */
+Object.assign(window.HING = window.HING || {}, {
+  /* ---- architecture triage ---- */
+  'Architecture triage': 'Architecture ka triage',
+  'Architect': 'Architect',
+  'A state transport office wants to sort 40,000 citizen complaints a month into 12 departments. Today two clerks do it by hand and fall a week behind. You choose how to build it.': 'Ek rajya transport office har mahine 40,000 naagrik shikaayaton ko 12 vibhaagon mein chhaantna chahta hai. Aaj do clerk yeh haath se karte hain aur ek hafta peechhe chal rahe hain. Ise kaise banana hai, yeh aap chunte hain.',
+  'First move: what do you look at before choosing any technology?': 'Pehla kadam: koi bhi technology chunne se pehle aap kya dekhte hain?',
+  'Read 200 real complaints and count how they are phrased': '200 asli shikaayatein padhiye aur giniye ki woh kis tarah likhi gayi hain',
+  'The data decides the architecture. You find that most complaints are free text in English, Hindi and Hinglish.': 'Data architecture tay karta hai. Aapko pata chalta hai ki zyaadatar shikaayatein English, Hindi aur Hinglish mein khula text hain.',
+  'Ask a vendor which AI model is the best': 'Kisi vendor se poochhiye ki sabse achha AI model kaunsa hai',
+  'A vendor answers with their product. You still do not know what the complaints look like.': 'Vendor apne product se jawaab deta hai. Aapko ab bhi nahi pata ki shikaayatein kaisi dikhti hain.',
+  'Start building a chatbot straight away': 'Seedhe chatbot banana shuru kar dijiye',
+  'Building before looking is how teams solve the wrong problem fast.': 'Dekhne se pehle banaana hi woh tareeka hai jisse teams galat problem tezi se hal karti hain.',
+  'Complaints are messy free text in three languages. Which approach do you try first?': 'Shikaayatein teen bhaashaon mein bikhra khula text hain. Aap pehle kaunsa tareeka aazmaate hain?',
+  'Keyword rules written by the clerks': 'Clerks ke likhe keyword rules',
+  'Cheap and fast, but rules break on every new phrasing. Accuracy drops on Hinglish.': 'Sasta aur tez, par har naye tareeke ke vaakya par rules toot jaate hain. Hinglish par accuracy gir jaati hai.',
+  'A small LLM that classifies into the 12 departments': 'Ek chhota LLM jo 12 vibhaagon mein classify kare',
+  'An LLM handles messy, mixed-language text without training data. A small one keeps cost down.': 'LLM bina training data ke bikhre, mili-juli bhaasha ke text ko sambhaal leta hai. Chhota model kharcha kam rakhta hai.',
+  'A full agent that reads, routes and replies to citizens': 'Ek poora agent jo padhe, bheje aur naagrikon ko jawaab de',
+  'Far more than the job needs. Replying to citizens without review is a compliance risk.': 'Kaam ki zaroorat se kahin zyaada. Bina jaanch ke naagrikon ko jawaab dena compliance ka khatra hai.',
+  'You have 9,000 past complaints already labelled by the clerks. Now what?': 'Aapke paas clerks ki label ki hui 9,000 puraani shikaayatein hain. Ab kya?',
+  'Use 300 of them as an answer key to test the LLM': 'Unmein se 300 ko LLM jaanchne ke liye answer key ki tarah istemaal kijiye',
+  'A golden test set turns "it seems good" into a number you can defend.': 'Golden test set "achha lagta hai" ko ek aise number mein badalta hai jiska aap bachaav kar sakein.',
+  'Train a classical ML model on all 9,000 as well, and compare': 'Saath mein saari 9,000 par ek classical ML model bhi train kijiye, aur tulna kijiye',
+  'A fair idea: with this much labelled data, classical ML can be cheap and good. It costs a little time to compare.': 'Theek idea hai: itne label kiye data ke saath classical ML sasta aur achha ho sakta hai. Tulna mein thoda samay lagta hai.',
+  'Ignore them: the LLM does not need training': 'Unhe chhod dijiye: LLM ko training ki zaroorat nahi',
+  'The LLM does not need training data, but you still need a way to test it.': 'LLM ko training data nahi chahiye, par use jaanchne ka tareeka phir bhi chahiye.',
+  'Complaints include names, phone numbers and Aadhaar numbers. What do you do?': 'Shikaayaton mein naam, phone number aur Aadhaar number hain. Aap kya karte hain?',
+  'Mask personal data before anything is sent to the model': 'Model ko kuch bhi bhejne se pehle niji data chhupa dijiye',
+  'Masking first means personal data never leaves your system. It adds a few milliseconds.': 'Pehle chhupaane ka matlab hai ki niji data kabhi aapke system se bahar nahi jaata. Isme kuch milliseconds lagte hain.',
+  'Send everything: the vendor promises not to store it': 'Sab bhej dijiye: vendor vaada karta hai ki use store nahi karega',
+  'A promise is not a control. Under the DPDP Act you remain responsible for the data.': 'Vaada koi control nahi hai. DPDP Act ke tahat data ki zimmedaari aapki hi rehti hai.',
+  'Drop any complaint that contains personal data': 'Jis shikaayat mein niji data ho use chhod dijiye',
+  'Safe, but most complaints contain some personal data, so most would never be sorted.': 'Surakshit, par zyaadatar shikaayaton mein kuch niji data hota hai, isliye zyaadatar kabhi chhaanti hi nahi jaayengi.',
+  'Accuracy is 88% on the answer key. How do you go live?': 'Answer key par accuracy 88% hai. Aap live kaise jaate hain?',
+  'Shadow mode for two weeks, then 10% of complaints, with clerks checking': 'Do hafte shadow mode, phir 10% shikaayatein, clerks ki jaanch ke saath',
+  'Shadow mode and a small canary find the surprises before citizens do.': 'Shadow mode aur chhota canary naagrikon se pehle hairaaniyaan pakad lete hain.',
+  'Switch all complaints over on Monday': 'Somvaar ko saari shikaayatein badal dijiye',
+  'A big-bang launch turns every unknown case into a public mistake.': 'Ek saath poora launch har anjaane case ko public galti bana deta hai.',
+  'Wait until accuracy reaches 99%': 'Accuracy 99% hone tak intezaar kijiye',
+  'The clerks are at about 90% themselves. Waiting for 99% means never shipping.': 'Clerks khud lagbhag 90% par hain. 99% ka intezaar matlab kabhi ship na karna.',
+  /* ---- RAG hallucination triage ---- */
+  'RAG hallucination triage': 'RAG hallucination ka triage',
+  'Debugger': 'Debugger',
+  'Your GST helpdesk bot answers from 2,000 circulars. Users report that it quotes the wrong refund deadline about one time in five. You have ₹50,000 a month to fix it. Find the cause before you spend.': 'Aapka GST helpdesk bot 2,000 circulars se jawaab deta hai. Users bataate hain ki paanch mein se lagbhag ek baar woh refund ki galat aakhri taareekh bataata hai. Ise theek karne ke liye aapke paas ₹50,000 mahina hai. Kharch karne se pehle kaaran dhoondhiye.',
+  'Where do you start?': 'Aap kahan se shuru karte hain?',
+  'Pull 30 wrong answers and read what was retrieved for each': '30 galat jawaab nikaaliye aur har ek ke liye padhiye ki kya retrieve hua tha',
+  'Error analysis by hand. You find that 19 of 30 had the right circular missing from the retrieved chunks.': 'Haath se error analysis. Aapko milta hai ki 30 mein se 19 mein sahi circular retrieve hue chunks mein tha hi nahi.',
+  'Switch to the biggest, newest model': 'Sabse bade, naye model par chale jaaiye',
+  'Expensive, and a bigger model cannot answer from a document it was never shown.': 'Mehenga, aur bada model us document se jawaab nahi de sakta jo use kabhi dikhaaya hi nahi gaya.',
+  'Add "do not make things up" to the prompt': 'Prompt mein "baatein mat gadho" jod dijiye',
+  'Prompts help a little, but the problem is upstream: the right text is not in the window.': 'Prompt thodi madad karte hain, par problem pehle ki hai: sahi text window mein hai hi nahi.',
+  'The right circular is often missing. The chunks cut tables in half. What do you fix?': 'Sahi circular aksar gaayab hota hai. Chunks tables ko beech se kaat dete hain. Aap kya theek karte hain?',
+  'Re-chunk by section and keep tables whole': 'Section ke hisaab se dobaara chunk kijiye aur tables poori rakhiye',
+  'Chunks that respect the document structure keep a deadline next to the rule it belongs to.': 'Document ke dhaanche ka dhyaan rakhne waale chunks taareekh ko uske rule ke paas hi rakhte hain.',
+  'Send 40 chunks instead of 8': '8 ki jagah 40 chunks bhejiye',
+  'More chunks crowd the window. The right one gets lost in the middle, and every call costs more.': 'Zyaada chunks window mein bheed karte hain. Sahi wala beech mein kho jaata hai, aur har call mehenga hota hai.',
+  'Make chunks tiny, one sentence each': 'Chunks ko bahut chhota kijiye, ek-ek vaakya',
+  'Tiny chunks lose the context that says which rule a number belongs to.': 'Bahut chhote chunks woh context kho dete hain jo batata hai ki number kis rule ka hai.',
+  'Users type form numbers like "RFD-01". Meaning search misses them. What next?': 'Users "RFD-01" jaise form number likhte hain. Meaning search unhe chook jaata hai. Aage kya?',
+  'Add keyword search and fuse both lists': 'Keyword search jodiye aur dono lists ko milaaiye',
+  'Hybrid search: keywords catch exact codes, meaning search catches the question. Fusion keeps the best of both.': 'Hybrid search: keywords theek codes pakadte hain, meaning search sawaal pakadta hai. Fusion dono ka behtar hissa rakhta hai.',
+  'Fine-tune the embedding model on form numbers': 'Embedding model ko form numbers par fine-tune kijiye',
+  'It can help, but it is slow and costly for a problem keyword search solves today.': 'Madad kar sakta hai, par yeh us problem ke liye dheema aur mehenga hai jise keyword search aaj hi hal kar deta hai.',
+  'Ask users to describe the form in words instead': 'Users se kahiye ki form ko shabdon mein bataayein',
+  'Making users adapt to the system is a product failure.': 'Users ko system ke hisaab se dhaalna product ki naakaami hai.',
+  'Old circulars that were replaced still get retrieved. What do you do?': 'Badle ja chuke puraane circulars ab bhi retrieve hote hain. Aap kya karte hain?',
+  'Tag each circular with its status and filter out superseded ones': 'Har circular par uska status lagaaiye aur badle hue circulars ko filter kar dijiye',
+  'A metadata filter is boring and powerful: a replaced rule can never be quoted again.': 'Metadata filter boring aur taakatvar hai: badla hua rule phir kabhi quote nahi ho sakta.',
+  'Delete all circulars older than two years': 'Do saal se puraane saare circulars mita dijiye',
+  'Some old circulars are still in force. Age is not the same as status.': 'Kuch puraane circulars ab bhi laagu hain. Umar aur status ek cheez nahi.',
+  'Add a reranker and hope it prefers newer text': 'Reranker jodiye aur ummeed kijiye ki woh naya text pasand kare',
+  'A reranker judges relevance, not validity. The old circular is just as relevant.': 'Reranker relevance parakhta hai, validity nahi. Puraana circular utna hi relevant hai.',
+  'How do you know the fix worked, and keeps working?': 'Aapko kaise pata ki fix kaam kar gaya, aur karta rahega?',
+  'Build a 150-question answer key and run it on every change': '150 sawaalon ki answer key banaaiye aur har badlaav par chalaaiye',
+  'A regression test catches the next break before users do.': 'Regression test agli toot ko users se pehle pakad leta hai.',
+  'Ask three colleagues to try it and say if it feels better': 'Teen saathiyon se kahiye ki aazmaa kar bataayein ki behtar lagta hai ya nahi',
+  'Vibes are not evidence. Feeling better is how the last bug shipped.': 'Ehsaas saboot nahi hai. "Behtar lagta hai" se hi pichhla bug ship hua tha.',
+  'Watch the complaints inbox for a month': 'Ek mahine tak shikaayaton ka inbox dekhiye',
+  'Users become the test set, and some never complain; they just stop trusting it.': 'Users hi test set ban jaate hain, aur kuch kabhi shikaayat nahi karte; bas bharosa karna chhod dete hain.',
+  'One answer type still fails: "Will my refund come by Friday?" There is no source for that. What should the bot do?': 'Ek tarah ka jawaab ab bhi fail hota hai: "Kya mera refund Friday tak aayega?" Iska koi source nahi. Bot ko kya karna chahiye?',
+  'Say honestly it cannot promise a date, and show the official timeline': 'Imaandaari se kahe ki taareekh ka vaada nahi kar sakta, aur official timeline dikhaaye',
+  'An honest refusal with the evidence beats a confident guess.': 'Saboot ke saath imaandaar inkaar bharose ke andaaze se behtar hai.',
+  'Give the most likely date from past refunds': 'Puraane refunds se sabse sambhav taareekh bata de',
+  'A made-up promise from a government bot is worse than no answer.': 'Sarkaari bot ka gadha hua vaada koi jawaab na dene se bhi bura hai.',
+  'Hide the question type from the bot entirely': 'Is tarah ke sawaal bot se poori tarah chhupa dijiye',
+  'Users still ask it. They just get a confusing non-answer.': 'Users phir bhi poochhte hain. Unhe bas ek uljhaane waala be-jawaab milta hai.',
+  /* ---- the 2 a.m. incident ---- */
+  'The 2 a.m. agent incident': 'Raat 2 baje ka agent incident',
+  'Firefighter': 'Firefighter',
+  'It is 2 a.m. Your refund agent’s token spend is up 12 times in an hour, and a user reports seeing someone else’s PAN and GSTIN in a reply. The 6-hour CERT-In clock has started. You are the incident lead.': 'Raat ke 2 baje hain. Ek ghante mein aapke refund agent ka token kharcha 12 guna badh gaya hai, aur ek user bataata hai ki use jawaab mein kisi aur ka PAN aur GSTIN dikha. CERT-In ki 6 ghante ki ghadi shuru ho chuki hai. Incident lead aap hain.',
+  'First five minutes. What do you do?': 'Pehle paanch minute. Aap kya karte hain?',
+  'Pull the kill switch: route all traffic to the safe fallback': 'Kill switch kheenchiye: saara traffic surakshit fallback par bhejiye',
+  'Contain first. The fallback is a plain form and a human queue: worse, but safe.': 'Pehle rokiye. Fallback ek saada form aur insaanon ki queue hai: kamzor, par surakshit.',
+  'Open the code and look for the bug': 'Code kholiye aur bug dhoondhiye',
+  'While you read code, the agent keeps leaking data and burning money.': 'Jab tak aap code padhte hain, agent data leak karta rehta hai aur paisa jalaata rehta hai.',
+  'Message the team and wait for the morning': 'Team ko message kijiye aur subah ka intezaar kijiye',
+  'Six hours of leaks and spend, and the reporting clock runs out.': 'Chhe ghante ke leaks aur kharcha, aur reporting ki ghadi khatam.',
+  'Traffic is safe. Why did spend jump 12 times?': 'Traffic surakshit hai. Kharcha 12 guna kyun uchhla?',
+  'Open the traces and sort spans by tokens': 'Traces kholiye aur spans ko tokens ke hisaab se lagaaiye',
+  'The traces show one tool returning an error, and the agent retrying it in a loop with a growing context.': 'Traces dikhaate hain ki ek tool error de raha hai, aur agent badhte context ke saath use loop mein baar-baar aazma raha hai.',
+  'Blame the model provider’s price change': 'Model provider ke daam badalne ko dosh dijiye',
+  'Guessing the cause without evidence wastes the hours you have.': 'Bina saboot ke kaaran ka andaaza aapke paas ke ghante barbaad karta hai.',
+  'Raise the monthly budget so it stops alerting': 'Mahine ka budget badha dijiye taaki alert band ho jaaye',
+  'Silencing the alarm is not fixing the fire.': 'Alarm chup karaana aag bujhaana nahi hai.',
+  'How did another user’s PAN reach a reply?': 'Kisi doosre user ka PAN jawaab tak kaise pahuncha?',
+  'Check the cache: replies were cached by question, not by user': 'Cache jaanchiye: jawaab sawaal ke hisaab se cache hue the, user ke hisaab se nahi',
+  'A shared cache served one person’s answer to another. Cache keys must include who is asking.': 'Saajhe cache ne ek insaan ka jawaab doosre ko de diya. Cache keys mein yeh hona chahiye ki kaun poochh raha hai.',
+  'Assume the model hallucinated a PAN': 'Maan lijiye ki model ne PAN gadh liya',
+  'Real PANs matching real people are not hallucinations. This is a data leak.': 'Asli logon se milte asli PAN hallucination nahi hote. Yeh data leak hai.',
+  'Add "never show PAN numbers" to the prompt': 'Prompt mein "PAN number kabhi mat dikhaao" jod dijiye',
+  'A prompt is a request, not a control. The leak came from the cache, not the model.': 'Prompt ek guzaarish hai, control nahi. Leak cache se aaya, model se nahi.',
+  'Hour 4. What goes to CERT-In and the affected users?': 'Chautha ghanta. CERT-In aur prabhaavit users ko kya jaata hai?',
+  'File the CERT-In report now with what you know, and tell affected users in plain words': 'Jo pata hai uske saath abhi CERT-In report daaliye, aur prabhaavit users ko saade shabdon mein bataaiye',
+  'Report on time with known facts and update later. Late perfect reports break the rule.': 'Jaane hue tathyon ke saath samay par report kijiye aur baad mein update kijiye. Der se aayi perfect report niyam todti hai.',
+  'Wait until the root cause is fully proven': 'Root cause poori tarah saabit hone tak intezaar kijiye',
+  'The 6-hour window does not wait for certainty.': '6 ghante ki khidki pakki jaankari ka intezaar nahi karti.',
+  'Report only if a journalist asks': 'Sirf tab report kijiye jab koi patrakaar poochhe',
+  'Hiding an incident turns a bad night into a legal and trust disaster.': 'Incident chhupaana ek buri raat ko kaanooni aur bharose ki tabaahi bana deta hai.',
+  'Before you switch the agent back on, what must be true?': 'Agent ko dobaara chaalu karne se pehle kya sach hona chahiye?',
+  'A step limit, a per-task token budget, user-scoped caching, and the leak case added to the test set': 'Steps ki seema, har kaam ka token budget, user ke hisaab se caching, aur leak waala case test set mein joda hua',
+  'Each fix is a control you can test. The leak becomes a regression test so it never returns.': 'Har fix ek control hai jise aap jaanch sakte hain. Leak ek regression test ban jaata hai taaki woh kabhi laute nahi.',
+  'The bug in the tool is fixed': 'Tool ka bug theek ho gaya hai',
+  'Necessary but not enough: the next tool error would loop again.': 'Zaroori par kaafi nahi: agla tool error phir loop karega.',
+  'Nothing: the fallback is fine forever': 'Kuch nahi: fallback hamesha ke liye theek hai',
+  'Safe, but users lose the product. Fix it properly and bring it back carefully.': 'Surakshit, par users product kho dete hain. Ise sahi se theek kijiye aur saavdhaani se wapas laaiye.',
+  /* ---- the go-live gate ---- */
+  'GovTech go-live gate': 'GovTech go-live gate',
+  'Gatekeeper': 'Gatekeeper',
+  'The state grievance AI is due to launch in 10 days at a minister’s event. The system integrator (SI) is pushing to ship. STQC testing and a VAPT security audit have open findings, consent screens are half done, and officers override 1 in 4 AI suggestions in the pilot.': 'Rajya ka grievance AI 10 din mein ek mantri ke kaaryakram mein launch hona hai. System integrator (SI) ship karne par zor de raha hai. STQC testing aur VAPT security audit mein khule findings hain, consent screens aadhe bane hain, aur pilot mein officers har 4 mein se 1 AI suggestion palat dete hain.',
+  'The VAPT audit lists two high-severity findings. The SI says they can be fixed after launch.': 'VAPT audit do high-severity findings batata hai. SI kehta hai ki unhe launch ke baad theek kiya ja sakta hai.',
+  'High findings are a launch blocker: fix and re-test before go-live': 'High findings launch rokte hain: go-live se pehle theek kijiye aur dobaara test kijiye',
+  'High-severity security findings in a public system are not a phase-two item.': 'Public system mein high-severity security findings doosre phase ka kaam nahi hain.',
+  'Accept the SI’s promise in writing and launch': 'SI ka likhit vaada maaniye aur launch kijiye',
+  'A written promise does not stop an attacker on launch day.': 'Likhit vaada launch ke din hamlaavar ko nahi rokta.',
+  'Hide the findings from the steering committee': 'Steering committee se findings chhupa dijiye',
+  'Concealing risk from the people who own it is a career-ending decision.': 'Khatre ko unse chhupaana jinki woh zimmedaari hai, career khatam karne waala faisla hai.',
+  'Officers override 25% of AI suggestions. What do you do with that number?': 'Officers 25% AI suggestions palat dete hain. Is number ka aap kya karte hain?',
+  'Read 100 overrides: find out when the officers are right and the AI is wrong': '100 palte hue faisle padhiye: pata kijiye kab officers sahi hain aur AI galat',
+  'Overrides are free labelled data. Most were one category the AI kept confusing.': 'Palte hue faisle muft ka label kiya data hain. Zyaadatar ek hi category thi jise AI baar-baar uljha raha tha.',
+  'Remove the override button so officers follow the AI': 'Palatne ka button hata dijiye taaki officers AI ki maanein',
+  'Removing human control from a government decision is the opposite of safe.': 'Sarkaari faisle se insaani control hataana surakshit ka ulta hai.',
+  'Ignore it: officers are just resisting change': 'Ise chhodiye: officers bas badlaav ka virodh kar rahe hain',
+  'Sometimes that is true, but you will not know until you look.': 'Kabhi-kabhi yeh sach hota hai, par dekhe bina aapko pata nahi chalega.',
+  'The DPDP consent screens are half done. The launch date is fixed.': 'DPDP consent screens aadhe bane hain. Launch ki taareekh tay hai.',
+  'Launch only the parts that do not need new consent, and phase the rest': 'Sirf woh hisse launch kijiye jinhe naya consent nahi chahiye, baaki ko phases mein laaiye',
+  'A smaller, lawful launch beats a full, unlawful one.': 'Chhota, kaanooni launch poore, gair-kaanooni launch se behtar hai.',
+  'Launch everything and add consent later': 'Sab launch kijiye aur consent baad mein jodiye',
+  'Processing personal data without valid consent is exactly what the DPDP Act forbids.': 'Bina sahi consent ke niji data process karna theek wahi hai jo DPDP Act mana karta hai.',
+  'Cancel the launch': 'Launch radd kijiye',
+  'Safe, but there was a lawful smaller launch available.': 'Surakshit, par ek kaanooni chhota launch mumkin tha.',
+  'The SI wants to swap to a cheaper model a week before launch to save cost.': 'SI kharcha bachaane ke liye launch se ek hafta pehle sasta model lagaana chahta hai.',
+  'Only if it passes the same answer key and STQC re-test first': 'Sirf tab jab woh pehle wahi answer key aur STQC re-test paas kare',
+  'Any model change is a release. It goes through the same gates.': 'Model ka har badlaav ek release hai. Woh unhi gates se guzarta hai.',
+  'Agree: the models are basically the same': 'Maan lijiye: models lagbhag ek jaise hain',
+  'Untested swaps are how accuracy falls quietly in week one.': 'Bina jaanche badlaav se hi pehle hafte mein accuracy chupchaap girti hai.',
+  'Refuse any change ever': 'Kabhi bhi koi badlaav mat maaniye',
+  'Too rigid. A tested change can be fine.': 'Bahut sakht. Jaancha hua badlaav theek ho sakta hai.',
+  'Launch day. Who can switch the AI off at 2 a.m., and how fast?': 'Launch ka din. Raat 2 baje AI ko kaun band kar sakta hai, aur kitni jaldi?',
+  'A named on-call officer and a backup, a one-click switch, a tested manual fallback': 'Naam se tay on-call officer aur ek backup, ek click ka switch, ek jaancha hua manual fallback',
+  'A kill switch nobody has tested, or nobody owns, does not exist.': 'Jo kill switch kisi ne jaancha nahi, ya jiska koi maalik nahi, woh hai hi nahi.',
+  'The SI’s support desk, by email ticket': 'SI ka support desk, email ticket se',
+  'An email ticket at 2 a.m. is a slow way to stop a leak.': 'Raat 2 baje email ticket leak rokne ka dheema tareeka hai.',
+  'Nobody: the system is tested, it will not fail': 'Koi nahi: system jaancha hua hai, fail nahi hoga',
+  'Every system fails eventually. The question is how quickly you notice and stop it.': 'Har system kabhi na kabhi fail hota hai. Sawaal yeh hai ki aap kitni jaldi dhyaan dete hain aur rokte hain.',
+  /* ---- glossary families ---- */
+  'The latency trio': 'Latency ki tikdi',
+  'How long the screen stays empty': 'Screen kitni der khaali rehti hai',
+  'first drop': 'pehli boond',
+  'How fast words arrive after that': 'Uske baad shabd kitni tezi se aate hain',
+  'pour speed': 'daalne ki raftaar',
+  'How many requests the system serves at once': 'System ek saath kitni requests sambhaalta hai',
+  'cups an hour': 'ghante mein kitne cup',
+  'The eval trio': 'Eval ki tikdi',
+  'Mock test before release, marks from real use after': 'Release se pehle mock test, baad mein asli istemaal ke number',
+  'mock and real': 'mock aur asli',
+  'Did any one of k tries succeed?': 'Kya k koshishon mein se koi ek safal hui?',
+  'any try': 'koi bhi koshish',
+  'Did all k tries succeed? The bar for agents': 'Kya saari k koshishein safal huin? Agents ke liye yahi pass mark hai',
+  'every try': 'har koshish',
+  'Three ways to find text': 'Text dhoondhne ke teen tareeke',
+  'Matches the exact words typed': 'Likhe gaye theek shabd milaata hai',
+  'Ctrl+F': 'Ctrl+F',
+  'Matches meaning, even with different words': 'Matlab milaata hai, alag shabdon mein bhi',
+  'meaning map': 'matlab ka naksha',
+  'Runs both and fuses the lists': 'Dono chalaata hai aur lists ko milaata hai',
+  'two helpers': 'do madadgaar',
+  'Precision and recall': 'Precision aur recall',
+  'Of what you found, how much was right': 'Jo mila, usme se kitna sahi tha',
+  'clean net': 'saaf jaal',
+  'Of what was there, how much you found': 'Jo tha, usme se kitna mila',
+  'full net': 'bhara jaal',
+  'Protocols: tools and agents': 'Protocols: tools aur agents',
+  'One agent hands a task to another agent': 'Ek agent doosre agent ko kaam saunpta hai',
+  'office to office': 'daftar se daftar',
+  'Ask, act, look, repeat until a stop rule': 'Poochho, karo, dekho, rukne ke rule tak dohraao',
+  'errand runs': 'kaam ke chakkar',
+  'An agent with fixed tools, steps and budget': 'Tay tools, steps aur budget waala agent',
+  'errand list': 'kaamon ki list',
+  'India compliance': 'Bharat ka compliance',
+  'The law on using personal data, and consent': 'Niji data ke istemaal aur consent ka kaanoon',
+  'the diary rule': 'diary ka niyam',
+  'Report many cyber incidents within six hours': 'Kai cyber incidents chhe ghante ke andar report kijiye',
+  'fire alarm': 'fire alarm',
+  'Government testing lab that certifies systems': 'Sarkaari testing lab jo systems ko pramaanit karta hai',
+  'checked stamp': 'jaanch ki mohar',
+  'Changing what the model does': 'Model ka kaam badalna',
+  'Standing instructions sent with every call': 'Har call ke saath jaane waale sthaayi nirdesh',
+  'job brief': 'kaam ka brief',
+  'Give it the right documents when it is asked': 'Poochhe jaane par use sahi documents dijiye',
+  'open book': 'khuli kitaab',
+  'Train it on many examples to change its habits': 'Uski aadatein badalne ke liye bahut se examples par train kijiye',
+  'coaching': 'coaching',
+  'Safe rollout': 'Surakshit rollout',
+  'Runs on real traffic, nobody sees its answers': 'Asli traffic par chalta hai, uske jawaab koi nahi dekhta',
+  'trainee watching': 'dekhta hua trainee',
+  'A small share of real users first': 'Pehle asli users ka chhota hissa',
+  'first few': 'pehle kuch',
+  'One switch that turns the AI off, owned by a named person': 'Ek switch jo AI band karta hai, jiska maalik ek naam se tay insaan hai',
+  'emergency stop': 'emergency stop',
+  /* ---- part cheat sheets ---- */
+  'Fall in love with the problem, not the solution.': 'Problem se pyaar kijiye, solution se nahi.',
+  'Every product faces four risks: value, usability, feasibility and viability.': 'Har product chaar khatron ka saamna karta hai: value, usability, feasibility aur viability.',
+  'Ask what people did, not what they would do.': 'Poochhiye ki logon ne kya kiya, yeh nahi ki woh kya karenge.',
+  'A metric without a target is a wish.': 'Bina target ka metric bas ek khwaahish hai.',
+  'A model predicts or generates; know which one you need.': 'Model ya to andaaza lagaata hai ya banaata hai; jaaniye aapko kaunsa chahiye.',
+  'What problem does this solve, and for whom?': 'Yeh kaunsi problem hal karta hai, aur kiske liye?',
+  'How will we know it worked, in a number?': 'Hamein ek number mein kaise pata chalega ki yeh kaam kar gaya?',
+  'What happens when the model is wrong?': 'Jab model galat ho to kya hota hai?',
+  'A model reads tokens, and you pay per token.': 'Model tokens padhta hai, aur aap har token ka paisa dete hain.',
+  'The model forgets: send it what it needs every time.': 'Model bhool jaata hai: har baar use jo chahiye woh bhejiye.',
+  'Temperature trades consistency for variety.': 'Temperature ek-roopta ke badle vividhta deta hai.',
+  'Search first, then answer: retrieval decides what the model can know.': 'Pehle dhoondhiye, phir jawaab dijiye: retrieval tay karta hai ki model kya jaan sakta hai.',
+  'An answer key turns a feeling into a number.': 'Answer key ek ehsaas ko number mein badalti hai.',
+  'How many tokens does one answer use, and what does it cost?': 'Ek jawaab kitne tokens leta hai, aur uska kharcha kitna hai?',
+  'Which documents did it read before it answered?': 'Jawaab dene se pehle usne kaunse documents padhe?',
+  'What is our pass rate on the answer key?': 'Answer key par hamara pass rate kya hai?',
+  'Structured output makes answers a program can use.': 'Structured output aise jawaab banaata hai jinhe program istemaal kar sake.',
+  'Agents loop: every loop needs a stop rule and a budget.': 'Agents loop karte hain: har loop ko rukne ka rule aur budget chahiye.',
+  'More context is not better: the middle gets lost.': 'Zyaada context behtar nahi: beech ka hissa kho jaata hai.',
+  'Hybrid search plus a reranker beats either alone.': 'Hybrid search aur reranker milkar akele kisi se bhi behtar hain.',
+  'Your documents can carry attacks: treat them as untrusted.': 'Aapke documents mein hamle ho sakte hain: unhe bharose laayak mat maaniye.',
+  'What stops the agent from looping forever?': 'Agent ko hamesha loop karne se kya rokta hai?',
+  'How do we know the right chunk was retrieved?': 'Hamein kaise pata ki sahi chunk retrieve hua?',
+  'What could a malicious document make it do?': 'Ek bura document isse kya karwa sakta hai?',
+  'Grade cheap things with code, fuzzy things with a judge you have tested.': 'Saadi cheezein code se jaanchiye, dhundhli cheezein us judge se jise aapne parakha hai.',
+  'Read failures by hand before you fix anything.': 'Kuch bhi theek karne se pehle failures haath se padhiye.',
+  'Count cost per correct answer, not cost per call.': 'Har sahi jawaab ka kharcha giniye, har call ka nahi.',
+  'Know what data you may send, and to whom.': 'Jaaniye ki aap kaunsa data, kise bhej sakte hain.',
+  'Write the kill switch and its owner into the spec.': 'Kill switch aur uske maalik ko spec mein likhiye.',
+  'What does one correct answer really cost?': 'Ek sahi jawaab asal mein kitne ka padta hai?',
+  'Who owns the kill switch at 2 a.m.?': 'Raat 2 baje kill switch kiske haath mein hai?',
+  'Which risk tier is this, and what does that require?': 'Yeh kaunse risk tier mein hai, aur uske liye kya zaroori hai?',
+  'Build or buy is a three-year cost question, not a pride question.': 'Banaayein ya khareedein teen saal ke kharche ka sawaal hai, ghamand ka nahi.',
+  'Climb the escalator only as high as needed: prompt, then RAG, then fine-tune.': 'Seedhi utni hi chadhiye jitni zaroorat ho: prompt, phir RAG, phir fine-tune.',
+  'Design for wrong answers: show evidence, hedge, refuse honestly.': 'Galat jawaabon ke liye design kijiye: saboot dikhaaiye, saavdhaani se kahiye, imaandaari se mana kijiye.',
+  'Impact is measured against a control group, not a feeling.': 'Asar control group ke muqaable naapa jaata hai, ehsaas se nahi.',
+  'The decisions that stay yours are trade-offs, not technology.': 'Jo faisle aapke rehte hain woh trade-offs hain, technology nahi.',
+  'Where do build and buy cross over in cost?': 'Kharche mein banaana aur khareedna kahan milte hain?',
+  'Why not just prompt it better?': 'Bas behtar prompt kyun nahi?',
+  'What does the user see when it is unsure?': 'Jab woh pakka nahi hota to user kya dekhta hai?',
+  'Benchmark models on your own answer key, not leaderboards.': 'Models ko apni answer key par parakhiye, leaderboards par nahi.',
+  'Context is a budget: give every part a cap.': 'Context ek budget hai: har hisse ki seema tay kijiye.',
+  'Filter by permission before retrieval, not after.': 'Permission se filter retrieval se pehle kijiye, baad mein nahi.',
+  'Every hop is a span: trace cost, time and failures.': 'Har hop ek span hai: kharcha, samay aur failures trace kijiye.',
+  'Security and governance are controls you can test.': 'Security aur governance aise controls hain jinhe aap jaanch sakte hain.',
+  'Which span is slowest, and which is most expensive?': 'Kaunsa span sabse dheema hai, aur kaunsa sabse mehenga?',
+  'Can a user ever see a document they are not allowed to?': 'Kya koi user kabhi aisa document dekh sakta hai jiski use ijaazat nahi?',
+  'What changed in the last release, and did the eval catch it?': 'Pichhli release mein kya badla, aur kya eval ne use pakda?',
+  'Price so that each customer covers what they cost you.': 'Daam aise rakhiye ki har customer apna kharcha khud nikaale.',
+  'Activation beats acquisition: first value, fast.': 'Activation acquisition se behtar hai: pehli value, jaldi.',
+  'Experiments need a sample size before they start.': 'Experiments ko shuru hone se pehle sample size chahiye.',
+  'The harness around the model is the product.': 'Model ke chaaron taraf ka harness hi product hai.',
+  'Ship small, learn, then widen.': 'Chhota ship kijiye, seekhiye, phir badhaaiye.',
+  'What is the gross margin per customer after AI costs?': 'AI ke kharche ke baad har customer par gross margin kitna hai?',
+  'What is the first moment of value, and how fast do users reach it?': 'Value ka pehla pal kaunsa hai, aur users wahan kitni jaldi pahunchte hain?',
+  'How big must the test be to trust the result?': 'Nateeje par bharose ke liye test kitna bada hona chahiye?',
+  'An AI project is a loop, not a line: data can stop it.': 'AI project ek loop hai, seedhi line nahi: data use rok sakta hai.',
+  'One person is accountable for each AI job, including the 2 a.m. switch.': 'Har AI kaam ke liye ek insaan jawaabdeh hai, raat 2 baje ka switch bhi.',
+  'Spike with a threshold and a kill criterion written first.': 'Spike se pehle threshold aur kill criterion likhiye.',
+  'Roll out through shadow mode and a canary, with a fallback.': 'Shadow mode aur canary se rollout kijiye, fallback ke saath.',
+  'In government, procurement, STQC and consent decide the timeline.': 'Sarkaar mein procurement, STQC aur consent timeline tay karte hain.',
+  'Who signs off the evaluation, and is it not the builder?': 'Evaluation par sign kaun karta hai, aur kya woh banaane waala nahi hai?',
+  'What result would make us stop?': 'Kaunsa nateeja hamein rok dega?',
+  'What is the fallback if the AI is switched off?': 'Agar AI band ho jaaye to fallback kya hai?',
+  'This part on one page': 'Yeh part ek page par',
+  'Five mental models': 'Paanch mental models',
+  'The core picture': 'Mukhya tasveer',
+  'Questions to ask engineers': 'Engineers se poochhne waale sawaal',
+  /* ---- the play interface ---- */
+  'Check every extracted page against the source: tables kept whole, scans read or flagged, nothing silently dropped.': 'Har nikaale gaye page ko source se milaaiye: tables poori, scans padhe gaye ya flag kiye gaye, kuch bhi chupchaap gaayab nahi.',
+  'Cut at section boundaries and add a line of context to each chunk, so a number never loses the rule it belongs to.': 'Section ki seemaon par kaatiye aur har chunk mein ek line context jodiye, taaki koi number apna rule kabhi na khoye.',
+  'Store status, date, owner and permissions with every chunk, and re-index when a document changes.': 'Har chunk ke saath status, taareekh, maalik aur permissions rakhiye, aur document badalne par dobaara index kijiye.',
+  'Rewrite unclear questions, and ask the user when the question is ambiguous instead of guessing.': 'Asaaf sawaalon ko dobaara likhiye, aur sawaal do-arthi ho to andaaza lagaane ke bajaay user se poochhiye.',
+  'Hybrid search, permission and freshness filters before ranking, and a reranker, tested on the answer key.': 'Hybrid search, ranking se pehle permission aur freshness filters, aur ek reranker, answer key par jaancha hua.',
+  'A token budget for each part, the best evidence first and last, and room left for the answer.': 'Har hisse ke liye token budget, sabse achha saboot shuru aur ant mein, aur jawaab ke liye jagah.',
+  'A fixed output schema, a validator, and an honest refusal when the evidence is not there.': 'Tay output schema, ek validator, aur saboot na ho to imaandaar inkaar.',
+  'Least privilege, a step and spend limit, and a person to approve anything that writes or pays.': 'Kam se kam adhikaar, steps aur kharche ki seema, aur jo kuch likhe ya bhugtaan kare use manzoor karne ke liye ek insaan.',
+  'Code checks for format and facts, a tested judge for tone, and a regression set run on every change.': 'Format aur tathyon ke liye code checks, lehje ke liye ek jaancha hua judge, aur har badlaav par chalne waala regression set.',
+  'A named reviewer for high-risk answers, an override that is logged, and a kill switch someone owns.': 'High-risk jawaabon ke liye naam se tay reviewer, log hone waala override, aur ek kill switch jiska koi maalik ho.',
+  'Pick a failure': 'Ek failure chuniye',
+  'Accuracy': 'Accuracy',
+  'Monthly cost': 'Mahine ka kharcha',
+  'Latency': 'Latency',
+  'Compliance': 'Compliance',
+  'Target': 'Target',
+  'Boss level': 'Boss level',
+  'Decision {i} of {n}': '{n} mein se faisla {i}',
+  'Strong call.': 'Mazboot faisla.',
+  'A better call existed.': 'Isse behtar faisla mumkin tha.',
+  'Next decision': 'Agla faisla',
+  'See the post-mortem': 'Post-mortem dekhiye',
+  'Badge earned': 'Badge mila',
+  '{b} of {n} best calls · {m} of 4 meters on target': '{n} mein se {b} sabse achhe faisle · 4 mein se {m} meters target par',
+  'Post-mortem': 'Post-mortem',
+  'You chose': 'Aapne chuna',
+  'Best': 'Sabse achha',
+  'Play again': 'Phir kheliye',
+  'All boss levels': 'Saare boss levels',
+  'Boss levels: four decision games': 'Boss levels: faislon ke chaar khel',
+  'Five minutes each. Every choice moves accuracy, cost, latency and compliance. There is rarely a choice that helps all four; the post-mortem shows the strongest path and why.': 'Har ek paanch minute ka. Har chunaav accuracy, kharcha, latency aur compliance ko hilaata hai. Aisa chunaav kam hi hota hai jo chaaron ki madad kare; post-mortem sabse mazboot raasta aur uski wajah dikhaata hai.',
+  'Play': 'Kheliye',
+  'Boss levels': 'Boss levels',
+  'five minutes, four meters, one badge': 'paanch minute, chaar meters, ek badge',
+  'Print this page': 'Yeh page print kijiye',
+  'Interactive lab arcade': 'Interactive lab arcade',
+  'played': 'khela',
+  'play': 'kheliye',
+  'Say your answer out loud, then tap to flip.': 'Apna jawaab zor se boliye, phir palatne ke liye tap kijiye.',
+  'The worked picture': 'Samjhaayi hui tasveer',
+  'Next card': 'Agla card',
+  'Open the chapter': 'Chapter kholiye',
+  'Flash cards': 'Flash cards',
+  'Write your answers': 'Apne jawaab likhiye',
+  'Visual clusters': 'Tasveer waale samooh',
+  'A to Z': 'A se Z',
+  'Before and after the guardrail': 'Guardrail se pehle aur baad',
+  'Before': 'Pehle',
+  'After': 'Baad mein'
 });
 
 /* Hinglish for the Phase 2 updates (November 2026): latency numbers, pass^k, cost per
@@ -54317,6 +54987,203 @@ function pill(c) {
 return { hub, pill, placeOf, passOf };
 })();
 
+/* Play and recap (the visual-learning brief, PR 3).
+
+   scenarios(sel)   the four boss levels: decisions that move four meters,
+                    then a post-mortem and a badge (data: src/data/scenarios.js)
+   milestone(part)  the card at the end of a part that offers its boss level
+   cheat(part)      a part on one page: five mental models, the core picture,
+                    the questions to ask engineers (data: src/data/play.js)
+   clusters()       glossary terms side by side, in families
+   arcade()         every lab as a strip of tiles, ticked once you have played
+   flash(qs)        interview questions as flip cards with a worked picture
+
+   Progress lives in the one store: S.boss[id] = {at, best, of} and
+   S.played[lab] = time. Nothing here needs a network or a key. */
+window.PLAYUI = (function () {
+'use strict';
+const h = (t, a, c) => { const e = document.createElement(t);
+  for (const k in (a || {})) { const v = a[k]; if (v == null || v === false) continue;
+    if (k === 'text') e.textContent = v; else if (k === 'html') e.innerHTML = v;
+    else if (k.slice(0, 2) === 'on') e.addEventListener(k.slice(2), v); else e.setAttribute(k, v); }
+  (Array.isArray(c) ? c : c == null ? [] : [c]).forEach(x => { if (x != null) e.appendChild(typeof x === 'string' ? document.createTextNode(x) : x); });
+  return e; };
+const T = s => window.T ? window.T(s) : s;
+const S = () => (window.STORE && window.STORE.S) || {};
+const save = () => { if (window.STORE) window.STORE.save(); };
+const fmt = n => Number(n).toLocaleString('en-IN', { maximumFractionDigits: 0 });
+const SC = () => window.SCENARIOS || [];
+const P = () => window.PLAY || { clusters: [], cheats: {}, ui: {} };
+
+/* ---------- the meters ---------- */
+const METERS = [
+  ['acc', '%', v => Math.max(0, Math.min(100, v)), (v, t) => v >= t, 100],
+  ['cost', '₹', v => Math.max(0, v), (v, t) => v <= t, null],
+  ['lat', 'ms', v => Math.max(100, v), (v, t) => v <= t, null],
+  ['comp', '%', v => Math.max(0, Math.min(100, v)), (v, t) => v >= t, 100]];
+function meters(sc, m) {
+  const ui = (window.SCENARIO_UI || {}).meters || {};
+  return h('div', { class: 'bmeters' }, METERS.map(([k, unit, , good, max]) => {
+    const v = m[k], tg = sc.target[k], cap = max || Math.max(sc.start[k], tg, v) * 1.25;
+    const pct = Math.max(2, Math.min(100, v / cap * 100)), ok = good(v, tg);
+    return h('div', { class: 'bm ' + (ok ? 'ok' : 'bad') }, [
+      h('span', { class: 'bml', text: T(ui[k] || k) }),
+      h('span', { class: 'bmbar' }, [h('i', { style: 'width:' + pct + '%' }), h('b', { class: 'bmt', style: 'left:' + Math.min(100, tg / cap * 100) + '%', title: T('Target') })]),
+      h('span', { class: 'bmv', text: unit === '₹' ? '₹' + fmt(v) : fmt(v) + (unit === '%' ? '%' : ' ' + unit) })]);
+  }));
+}
+
+/* ---------- one boss level ---------- */
+function play(sc, root, done) {
+  let i = 0, m = Object.assign({}, sc.start), picks = [];
+  const box = h('section', { class: 'boss', id: 'boss-' + sc.id });
+  const draw = () => {
+    box.innerHTML = '';
+    box.appendChild(h('div', { class: 'bosshead' }, [h('span', { class: 'cplbl', text: T('Boss level') + ' · ' + T(sc.badge) }), h('h2', { text: T(sc.title) })]));
+    if (i === 0 && !picks.length) box.appendChild(h('p', { class: 'bossbrief', text: T(sc.brief) }));
+    box.appendChild(meters(sc, m));
+    if (i >= sc.steps.length) return post();
+    const st = sc.steps[i];
+    box.appendChild(h('div', { class: 'bossstep' }, [h('span', { class: 'dim', text: T('Decision {i} of {n}').replace('{i}', i + 1).replace('{n}', sc.steps.length) }),
+      h('h3', { text: T(st.q) })]));
+    const opts = h('div', { class: 'bossopts' });
+    st.opts.forEach((o, j) => opts.appendChild(h('button', { type: 'button', class: 'bossopt', onclick: () => choose(j) }, T(o.t))));
+    box.appendChild(opts);
+  };
+  const choose = j => {
+    const st = sc.steps[i], o = st.opts[j];
+    picks.push(j);
+    METERS.forEach(([k, , clamp]) => { m[k] = clamp(m[k] + ((o.fx || {})[k] || 0)); });
+    const opts = box.querySelector('.bossopts');
+    [...opts.children].forEach((b, k) => { b.disabled = true; b.classList.toggle('picked', k === j); b.classList.toggle('best', !!st.opts[k].best); });
+    box.querySelector('.bmeters').replaceWith(meters(sc, m));
+    box.appendChild(h('div', { class: 'bosswhy ' + (o.best ? 'good' : 'meh'), role: 'status' }, [
+      h('b', { text: o.best ? T('Strong call.') + ' ' : T('A better call existed.') + ' ' }), T(o.why)]));
+    box.appendChild(h('button', { type: 'button', class: 'primary sm', onclick: () => { i++; draw(); } }, i + 1 < sc.steps.length ? T('Next decision') + ' ›' : T('See the post-mortem') + ' ›'));
+  };
+  const post = () => {
+    const best = picks.filter((j, k) => sc.steps[k].opts[j].best).length;
+    const met = METERS.filter(([k, , , good]) => good(m[k], sc.target[k])).length;
+    const st = S(); st.boss = st.boss || {}; st.boss[sc.id] = { at: Date.now(), best, of: sc.steps.length, met }; save();
+    box.appendChild(h('div', { class: 'bosspost' }, [
+      h('div', { class: 'bossbadge' }, [h('span', { class: 'bbic', text: '★' }), h('div', {}, [h('b', { text: T('Badge earned') + ': ' + T(sc.badge) }),
+        h('span', { text: T('{b} of {n} best calls · {m} of 4 meters on target').replace('{b}', best).replace('{n}', sc.steps.length).replace('{m}', met) })])]),
+      h('h3', { text: T('Post-mortem') }),
+      h('ol', { class: 'bosslog' }, sc.steps.map((s2, k) => { const o = s2.opts[picks[k]], b = s2.opts.find(x => x.best);
+        return h('li', { class: o.best ? 'good' : 'meh' }, [h('b', { text: T(s2.q) }),
+          h('span', {}, [T('You chose') + ': ', T(o.t)]), o.best ? null : h('span', { class: 'bestline' }, [T('Best') + ': ', T(b.t)]), h('span', { class: 'dim', text: T((o.best ? o : b).why) })]); })),
+      h('div', { class: 'l2btns' }, [h('button', { type: 'button', class: 'sm', onclick: () => { i = 0; m = Object.assign({}, sc.start); picks = []; draw(); } }, T('Play again')),
+        h('a', { class: 'sm', href: '#/scenarios', text: T('All boss levels') })])]));
+    if (done) done();
+  };
+  draw();
+  return box;
+}
+
+function scenarios(sel) {
+  const w = h('div', { class: 'wrap' });
+  w.appendChild(h('header', { class: 'phead' }, [h('div', { class: 'eyebrow' }, [h('span', { text: T('Practise and check') })]),
+    h('h1', { text: T('Boss levels: four decision games') }),
+    h('p', { text: T('Five minutes each. Every choice moves accuracy, cost, latency and compliance. There is rarely a choice that helps all four; the post-mortem shows the strongest path and why.') })]));
+  const one = SC().find(x => x.id === sel);
+  if (one) { w.appendChild(play(one, w)); return w; }
+  const grid = h('div', { class: 'bossgrid' });
+  SC().forEach(sc => { const b = (S().boss || {})[sc.id];
+    grid.appendChild(h('a', { class: 'bosscard' + (b ? ' won' : ''), href: '#/scenarios/' + sc.id }, [
+      h('span', { class: 'bbic', text: b ? '★' : '☆' }), h('b', { text: T(sc.title) }), h('span', { class: 'dim', text: T(sc.brief).slice(0, 120) + '…' }),
+      h('span', { class: 'pill' + (b ? ' ok' : ''), text: b ? T('Badge earned') + ': ' + T(sc.badge) : T('Play') + ' →' })])); });
+  w.appendChild(grid);
+  return w;
+}
+function badges() {
+  const won = SC().filter(sc => (S().boss || {})[sc.id]);
+  return h('div', { class: 'badgerow' }, [h('span', { class: 'dim', text: T('Boss levels') + ': ' })].concat(SC().map(sc => {
+    const b = (S().boss || {})[sc.id];
+    return h('a', { class: 'bdg' + (b ? ' won' : ''), href: '#/scenarios/' + sc.id, title: T(sc.title) }, [h('span', { text: b ? '★' : '☆' }), ' ', T(sc.badge)]);
+  })).concat([h('span', { class: 'dim', text: won.length + '/' + SC().length })]));
+}
+function milestone(part) {
+  const sc = SC().find(x => x.part === part); if (!sc) return null;
+  const b = (S().boss || {})[sc.id];
+  return h('a', { class: 'bossmile' + (b ? ' won' : ''), href: '#/scenarios/' + sc.id }, [h('span', { class: 'bbic', text: b ? '★' : '☆' }),
+    h('span', {}, [h('b', { text: T('Boss level') + ': ' + T(sc.title) }), h('span', { class: 'dim', text: ' · ' + T('five minutes, four meters, one badge') })]), h('span', { class: 'go', text: '→' })]);
+}
+
+/* ---------- a part on one page ---------- */
+function cheat(part) {
+  const c = P().cheats[part]; if (!c) return null;
+  const ui = P().ui;
+  return h('section', { class: 'cheat', id: 'cheat' }, [
+    h('span', { class: 'cplbl', text: T(ui.cheatTitle) }),
+    h('div', { class: 'cheatgrid' }, [
+      h('div', {}, [h('h4', { text: T(ui.models) }), h('ol', { class: 'cheatmodels' }, c.models.map(x => h('li', { text: T(x) })))]),
+      h('div', {}, [h('h4', { text: T(ui.diagram) }), window.FIGS && window.FIGS.has(c.fig) ? h('div', { class: 'chfig', 'data-fig': c.fig }) : null])]),
+    h('h4', { text: T(ui.ask) }), h('ul', { class: 'cheatask' }, c.ask.map(x => h('li', { text: '“' + T(x) + '”' }))),
+    h('button', { type: 'button', class: 'sm', onclick: () => window.print() }, T('Print this page'))]);
+}
+
+/* ---------- glossary families ---------- */
+function clusters() {
+  const G = (window.GLOSSARY || []);
+  const def = n => { const g = G.find(x => x[0] === n); return g ? g[1] : ''; };
+  const ch = n => { const g = G.find(x => x[0] === n); return g ? g[2] : null; };
+  const L = window.LABS || {};
+  return h('div', { class: 'clusters' }, P().clusters.map(c => h('details', { class: 'cluster', id: 'cluster-' + c.id }, [
+    h('summary', {}, [h('b', { text: T(c.name) }), h('span', { class: 'dim', text: ' · ' + c.terms.map(t => t[0].replace(/ \(.*\)$/, '')).join(' / ') })]),
+    h('div', { class: 'clcards', style: '--n:' + c.terms.length }, c.terms.map(([t, line, pic]) => h('div', { class: 'clcard' }, [
+      h('span', { class: 'clpic', text: T(pic) }), h('b', { text: t }), h('p', { class: 'clline', text: T(line) }),
+      h('p', { class: 'dim cldef', text: T(def(t)) }),
+      ch(t) != null && window.CHHREF && window.CHHREF(ch(t)) ? h('a', { class: 'cllink', href: window.CHHREF(ch(t)), text: T('Chapter') + ' ' + ch(t) + ' →' }) : null]))),
+    L[c.lab] ? h('a', { class: 'chip', href: '#/labs#lab-' + c.lab, text: '▶ ' + T('Try it') + ': ' + T(L[c.lab].title) }) : null])));
+}
+
+/* ---------- the lab arcade ---------- */
+function arcade() {
+  const L = window.LABS || {}, played = S().played || {};
+  const keys = Object.keys(L);
+  const n = keys.filter(k => played[k]).length;
+  return h('section', { class: 'arcade startkeep' }, [
+    h('div', { class: 'arch' }, [h('span', { class: 'cplbl', text: T('Interactive lab arcade') }), h('span', { class: 'dim', text: n + ' / ' + keys.length + ' ' + T('played') })]),
+    h('div', { class: 'arstrip' }, keys.map(k => h('a', { class: 'artile' + (played[k] ? ' won' : ''), href: '#/labs#lab-' + k }, [
+      h('span', { class: 'ark', text: L[k].k || 'lab' }), h('b', { text: T(L[k].title) }), h('span', { class: 'arst', text: played[k] ? '✓ ' + T('played') : '▶ ' + T('play') })]))),
+    badges()]);
+}
+/* a lab counts as played the first time you touch one of its controls */
+document.addEventListener('input', e => mark(e.target), true);
+document.addEventListener('click', e => mark(e.target), true);
+function mark(t) {
+  const lab = t && t.closest && t.closest('.lab[data-lab]'); if (!lab) return;
+  if (!t.closest('button,input,select,textarea,[tabindex]')) return;
+  const st = S(); st.played = st.played || {};
+  if (!st.played[lab.dataset.lab]) { st.played[lab.dataset.lab] = Date.now(); save(); }
+}
+
+/* ---------- interview flash cards ---------- */
+function flash(qs, chHrefOf) {
+  let i = 0, flipped = false;
+  const box = h('section', { class: 'flash' });
+  const draw = () => {
+    box.innerHTML = '';
+    const q = qs[i];
+    const card = h('button', { type: 'button', class: 'flcard' + (flipped ? ' flipped' : ''), 'aria-pressed': String(flipped), onclick: () => { flipped = !flipped; draw(); } }, [
+      h('span', { class: 'flface front' }, [h('span', { class: 'dim', text: T('Question') + ' ' + (i + 1) + ' / ' + qs.length }), h('b', { text: T(q.q) }), h('span', { class: 'flhint', text: T('Say your answer out loud, then tap to flip.') })]),
+      h('span', { class: 'flface back' }, [h('span', { class: 'dim', text: T('A strong answer covers') }), h('ol', {}, q.covers.map(c => h('li', { text: T(c) })))])]);
+    box.appendChild(card);
+    const fig = (((window.FIGPLACE || {})[q.ch]) || [])[0];
+    if (flipped && fig && window.FIGS && window.FIGS.has(fig[0])) box.appendChild(h('details', { class: 'flfig' }, [h('summary', { text: T('The worked picture') }), h('div', { class: 'chfig', 'data-fig': fig[0] })]));
+    box.appendChild(h('div', { class: 'l2btns' }, [
+      h('button', { type: 'button', class: 'sm', disabled: i === 0 ? 'disabled' : null, onclick: () => { i--; flipped = false; draw(); } }, '‹ ' + T('Back')),
+      h('button', { type: 'button', class: 'primary sm', onclick: () => { i = (i + 1) % qs.length; flipped = false; draw(); } }, T('Next card') + ' ›'),
+      chHrefOf && chHrefOf(q.ch) ? h('a', { class: 'sm', href: chHrefOf(q.ch), text: T('Open the chapter') + ' →' }) : null]));
+    if (window.FIGS && window.FIGS.mount) setTimeout(() => window.FIGS.mount(box), 0);
+  };
+  draw();
+  return box;
+}
+
+return { scenarios, milestone, badges, cheat, clusters, arcade, flash };
+})();
+
 /* Tracker views: dashboard, practice runner, skill matrix, analytics,
    exercise tracker, process runner. Reads state via window.STORE. */
 
@@ -54829,6 +55696,11 @@ function practiceMenu(){
       h('h3',{text:t}),h('p',{text:d}),
       h('span',{class:'go',text:mins+'  →'})]))));
 
+  /* four short decision games, each ending in a badge (P1-8) */
+  w.appendChild(h('a',{class:'card act bossentry',href:'#/scenarios'},[h('span',{class:'pill',text:TR('New')}),
+    h('h3',{text:TR('Boss levels: four decision games')}),
+    h('p',{text:TR('Five minutes each. Every choice moves accuracy, cost, latency and compliance. There is rarely a choice that helps all four; the post-mortem shows the strongest path and why.')}),
+    h('span',{class:'go',text:TR('Play')+'  →'})]));
   w.appendChild(h('h2',{class:'sec',text:'Drill one domain'}));
   w.appendChild(h('div',{class:'chips'},window.DOMAINS.map(d=>
     h('a',{class:'chip',href:'#/practice/domain/'+d.id,text:d.name}))));
@@ -57257,6 +58129,11 @@ function renderChapter(c){
     CH[CH.indexOf(c)-1]?h('a',{href:'#/ch/'+CH[CH.indexOf(c)-1].id,
       text:'← '+CH[CH.indexOf(c)-1].num+'. '+T(CH[CH.indexOf(c)-1].title)}):h('span'),
     next?h('a',{href:'#/ch/'+next.id,text:next.num+'. '+T(next.title)+' →'}):h('span')]));
+  /* the part on one page and its boss level close the last chapter of a part (P1-8, P2-12) */
+  if(window.PLAYUI&&CH.filter(x=>x.part===c.part).slice(-1)[0]===c){
+    const end=h('section',{class:'part partend'},[window.PLAYUI.milestone(c.part),window.PLAYUI.cheat(c.part)].filter(Boolean));
+    if(end.children.length) w.insertBefore(end,w.lastChild);
+  }
   return w;
 }
 
@@ -57937,6 +58814,8 @@ function pageStart(){
   /* The best picture of how a model works stays one tap away on either route (P0-2),
      and the big picture of how the course connects sits folded under it (P0-1). */
   w.appendChild(explainerCard('start'));
+  /* every lab one tap from the route, ticked once played, with the boss-level badges (P2-12) */
+  if(window.PLAYUI) w.appendChild(window.PLAYUI.arcade());
   if(window.ATLASUI) w.appendChild(h('details',{class:'atfold startkeep'},[
     h('summary',{text:T('The big picture: four eras, four passes and one request')}),
     window.ATLASUI.hub({compact:true,id:'atlas-start'})]));
@@ -58385,9 +59264,13 @@ function pageGlossary(){
   const dg=h('button',{type:'button',class:'sm dgonly',onclick:()=>{onlyDG=!onlyDG;dg.classList.toggle('on',onlyDG);render();}},
     T('Delivery & Governance only')+' ('+window.GLOSSARY.filter(isDG).length+')');
   const body=h('div');
-  let mode='list';
+  let mode=(location.hash.split('#')[2]||'')==='clusters'?'clusters':'list';
+  /* families of terms side by side (P1-10) */
+  const cl=h('button',{type:'button',class:'sm'+(mode==='clusters'?' on':''),onclick:()=>{mode=mode==='clusters'?'list':'clusters';
+    cl.classList.toggle('on',mode==='clusters');cl.textContent=T(mode==='clusters'?'A to Z':'Visual clusters');render();}},T(mode==='clusters'?'A to Z':'Visual clusters'));
   function render(){
     const f=q.value.toLowerCase();
+    if(mode==='clusters'&&window.PLAYUI){ body.innerHTML=''; body.appendChild(window.PLAYUI.clusters()); return; }
     const items=window.GLOSSARY.filter(g=>(!onlyDG||isDG(g))&&(!f||g[0].toLowerCase().includes(f)||g[1].toLowerCase().includes(f)));
     body.innerHTML='';
     if(mode==='drill'){
@@ -58429,7 +59312,7 @@ function pageGlossary(){
   const pre=(location.hash.split('#')[2]||'').match(/^q=(.*)$/);
   if(pre){ try{ q.value=decodeURIComponent(pre[1]); }catch(e){ q.value=pre[1]; } }
   w.append(h('div',{class:'ctl'},[ctlL('filter',q),h('div',{style:'flex:0'},[h('label',{text:' '}),drill]),
-    h('div',{style:'flex:0'},[h('label',{text:' '}),dg])]),body);
+    h('div',{style:'flex:0'},[h('label',{text:' '}),dg]),h('div',{style:'flex:0'},[h('label',{text:' '}),cl])]),body);
   render();
   return w;
 }
@@ -58467,12 +59350,35 @@ function pageVendor(){
   return w;
 }
 
+/* Pick a failure: the hop where it breaks lights up, and one switch shows the
+   pipeline before and after the guardrail that stops it (P2-11). */
+function guardMap(){
+  const G=(window.PLAY||{}).guards||{}, P=window.PIPELINE||[], R=window.REDMARKS||[];
+  let pick=R[0]&&R[0].id, after=false;
+  const box=h('section',{class:'gmap'});
+  const draw=()=>{
+    box.innerHTML='';
+    const r=R.find(x=>x.id===pick)||R[0]; if(!r) return;
+    box.appendChild(h('div',{class:'gmhead'},[h('h2',{class:'sec',text:T('Before and after the guardrail')}),
+      h('div',{class:'l2seg'},[[false,'Before'],[true,'After']].map(([v,t])=>h('button',{type:'button',class:after===v?'on':'',onclick:()=>{after=v;draw();}},T(t))))]));
+    box.appendChild(h('ol',{class:'gmpipe'},P.map(nd=>h('li',{class:'gmn'+(nd.id===r.node?(after?' fixed':' broke'):'')},[
+      h('b',{text:nd.label}),h('span',{text:nd.sub}),nd.id===r.node?h('i',{class:'gmmark','aria-hidden':'true',text:after?'\u2713':'\u2715'}):null]))));
+    const nd=P.find(x=>x.id===r.node)||{};
+    box.appendChild(h('p',{class:'gmsay '+(after?'ok':'bad')},[h('b',{text:(after?T('After'):T('Before'))+' \u00b7 '+(nd.label||'')+': '}),
+      after?T(G[r.node]||''):r.t]));
+    box.appendChild(h('label',{class:'gmpick'},[h('span',{text:T('Pick a failure')}),
+      h('select',{onchange:e=>{pick=e.target.value;after=false;draw();}},R.map(x=>{ const o=h('option',{value:x.id,text:'Ch '+x.ch+' \u00b7 '+x.t}); if(x.id===pick) o.selected=true; return o; }))]));
+  };
+  draw();
+  return box;
+}
 function pageMap(){
   const w=h('div',{class:'wrap-wide'});
   w.appendChild(h('header',{class:'phead'},[
     h('div',{class:'eyebrow'},[h('span',{text:'Chapters 7 and 18'})]),
     h('h1',{text:'Where AI systems break'}),
     h('p',{html:'The complete 2027 pipeline and every place it is known to bleed. Draw it on paper from memory first — then come here and tick only what you have <em>personally watched fail</em>. The boxes are the easy half.'})]));
+  w.appendChild(guardMap());
   w.appendChild(redMapBlock());
   return w;
 }
@@ -59107,6 +60013,12 @@ function pageInterview(){
     sum.append(h('div',{class:'ivstat'},[h('b',{text:T('{n} of {of} questions drafted').replace('{n}',drafted).replace('{of}',qs.length)}),h('span',{class:'cpbar big'},h('i',{style:'width:'+Math.round(drafted*100/qs.length)+'%'}))]),
       h('div',{class:'ivstat'},[h('b',{text:T('{n} of {of} points covered').replace('{n}',pts).replace('{of}',all)}),h('span',{class:'cpbar big'},h('i',{style:'width:'+Math.round(pts*100/all)+'%'}))])); };
   drawSum();
+  if(window.PLAYUI){
+    const fc=window.PLAYUI.flash(IV.questions,id=>'#/ch/'+id);
+    const seg=h('div',{class:'l2seg ivmode'},[['write','Write your answers'],['flash','Flash cards']].map(([k,t])=>h('button',{type:'button',class:k==='write'?'on':'',
+      onclick:()=>{ w.classList.toggle('flashmode',k==='flash'); [...seg.children].forEach(b=>b.classList.toggle('on',b.textContent===T(t))); }},T(t))));
+    w.appendChild(seg); w.appendChild(fc);
+  }
   w.appendChild(h('div',{class:'callout ivcase'},[h('span',{class:'lbl',text:T('Build your answers on your own case study first:')}),
     h('p',{},[h('a',{href:'#/templates/casestudy',text:T('Open the case study template')+' →'}),' ',T('Never use real names, ID numbers, case numbers or confidential figures. Round numbers or give ranges.')])]));
   let timer=null;
@@ -59482,7 +60394,9 @@ function pageEvidence(){
 
 
 const V=()=>window.VIEWS;
-const ROUTES={'':()=>V().dashboard(),'library':pageHome,'start':pageStart,
+/* the boss levels (src/play.js): #/scenarios, or #/scenarios/<id> to play one */
+function pageScenarios(){ const sub=(location.hash.match(/^#\/scenarios\/([\w-]+)/)||[])[1]; return window.PLAYUI?window.PLAYUI.scenarios(sub):h('div'); }
+const ROUTES={'':()=>V().dashboard(),'library':pageHome,'start':pageStart,'scenarios':pageScenarios,
   'skills':()=>V().skills(),'analytics':()=>V().analytics(),
   'exercises':()=>V().exercises(),'processes':()=>V().processes(),
   'setup':pageSetup,'install':pageInstall,'language':pageLanguage,
@@ -59494,7 +60408,7 @@ const ROUTES={'':()=>V().dashboard(),'library':pageHome,'start':pageStart,
   'decisions':pageDecisionLog,'failures':pageFailureLog,
   'progress':pageProgress,'labs':pageLabs,'data':()=>V().data(),
   'studio':()=>window.STUDIO.studio([])};
-const CRUMB={'':'Home','interview':'Interview practice','library':'The course map','start':'Your route','skills':'My skills','analytics':'How I am doing over time',
+const CRUMB={'':'Home','scenarios':'Boss levels','interview':'Interview practice','library':'The course map','start':'Your route','skills':'My skills','analytics':'How I am doing over time',
   'exercises':'Longer exercises','processes':'Repeatable work routines','practice':'Practice','skill':'Skill',
   'data':'My data and backups','studio':'Edit this course','install':'Install on iPad or phone',
   'language':'Language','setup':'Connect a model','workbench':'Workbench','playground':'Playground','sheets':'Sheets','appendix':'Worksheet, question bank, sources','project':'Your project',

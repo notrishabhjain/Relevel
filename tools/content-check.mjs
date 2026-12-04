@@ -352,6 +352,20 @@ for (const m of labsSrc.matchAll(/\b(?:title|note):\s*'((?:[^'\\]|\\.)*)'/g))
   });
   Object.keys(AT.chapters).forEach(id => { if (!C.chapters.some(c => c.id === id)) fail(`atlas names chapter ${id}, which does not exist`); });
 }
+/* The boss levels and the glossary families and cheat sheets (src/data/scenarios.js, src/data/play.js). */
+{
+  const W = {}; new Function('window', fs.readFileSync(path.join(ROOT, 'src/data/scenarios.js'), 'utf8'))(W);
+  new Function('window', fs.readFileSync(path.join(ROOT, 'src/data/play.js'), 'utf8'))(W);
+  W.SCENARIOS.forEach(sc => { wantAdd(sc.title); wantAdd(sc.badge); wantAdd(sc.brief);
+    sc.steps.forEach(st => { wantAdd(st.q); st.opts.forEach(o => { wantAdd(o.t); wantAdd(o.why); }); });
+    if (sc.steps.filter(st => st.opts.filter(o => o.best).length !== 1).length) fail(`boss level ${sc.id}: every decision needs exactly one best choice`);
+    if (sc.steps.length < 5 || sc.steps.length > 7) fail(`boss level ${sc.id}: five to seven decisions, not ${sc.steps.length}`); });
+  Object.values(W.SCENARIO_UI.meters).forEach(wantAdd);
+  const terms = new Set((C.reference.GLOSSARY || []).map(g => g[0]));
+  W.PLAY.clusters.forEach(c => { wantAdd(c.name); c.terms.forEach(([t, line, pic]) => { if (!terms.has(t)) fail(`glossary family ${c.id}: "${t}" is not a glossary term`); wantAdd(line); wantAdd(pic); }); });
+  Object.values(W.PLAY.cheats).forEach(c => { c.models.forEach(wantAdd); c.ask.forEach(wantAdd); });
+  Object.values(W.PLAY.ui).forEach(wantAdd); Object.values(W.PLAY.guards || {}).forEach(wantAdd);
+}
 /* The appendices and the parking-lot page render through the same translator
    the chapters do. They were rendering in English with Hinglish on, which
    looked exactly like the language switch being broken. */
@@ -583,7 +597,7 @@ if (tumForm.length)
    Hinglish too. Thirty labels and help texts once showed English inside the
    Hinglish view because nothing checked this side. */
 {
-  const UI = ['src/app.js', 'src/atlas.js', 'src/views.js', 'src/sheets.js', 'src/labs.js', 'src/studio.js', 'src/engine.js', 'src/playground.js', 'src/install.js'];
+  const UI = ['src/app.js', 'src/atlas.js', 'src/play.js', 'src/views.js', 'src/sheets.js', 'src/labs.js', 'src/studio.js', 'src/engine.js', 'src/playground.js', 'src/install.js'];
   const missing = [];
   for (const f of UI) {
     if (!fs.existsSync(path.join(ROOT, f))) continue;
@@ -629,7 +643,7 @@ const unescapeU = s => s.replace(/\\u([0-9a-fA-F]{4})/g,
   (_, h) => String.fromCharCode(parseInt(h, 16)));
 /* views.js wraps T() as TR() and studio.js carries chrome of its own; leaving
    either out reports live translations as dead. */
-const chrome = ['src/labs.js', 'src/labs2.js', 'src/app.js', 'src/atlas.js', 'src/views.js', 'src/studio.js', 'src/engine.js', 'src/pyrun.js', 'src/playground.js', 'src/llm.js', 'src/sheets.js', 'src/recorder.js', 'src/data/route.mjs', 'plan/data.mjs', 'plan/ship.md']
+const chrome = ['src/labs.js', 'src/labs2.js', 'src/app.js', 'src/atlas.js', 'src/play.js', 'src/views.js', 'src/studio.js', 'src/engine.js', 'src/pyrun.js', 'src/playground.js', 'src/llm.js', 'src/sheets.js', 'src/recorder.js', 'src/data/route.mjs', 'plan/data.mjs', 'plan/ship.md']
   /* the plan's Markdown writes the route length as {{weeks}}; the build fills it in */
   .map(f => unescapeU(fs.readFileSync(path.join(ROOT, f), 'utf8')).replace(/\{\{weeks\}\}/g, String(ROUTE_WEEKS))).join('');
 const stale = Object.keys(hing).filter(k => !need.has(k) && !chrome.includes(k));

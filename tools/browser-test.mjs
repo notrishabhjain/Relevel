@@ -2384,6 +2384,64 @@ console.log('\n— simulators and decision tools, and no chapter without a visua
   await d.ctx.close();
 }
 
+/* The visual-learning brief, PR 3: boss levels, glossary families, the map
+   before and after the guardrail, flash cards, the arcade and part recaps. */
+console.log('\n— boss levels, glossary families, the guardrail map, flash cards, the arcade and part recaps —');
+{
+  const d = await newDevice(false);
+  /* a boss level plays through, moves its meters, and awards a badge */
+  await boot(d.page, '#/practice');
+  ok(await d.page.locator('a.bossentry[href="#/scenarios"]').count() === 1, 'practice offers the boss levels');
+  await boot(d.page, '#/scenarios');
+  ok(await d.page.locator('a.bosscard').count() === 4, 'there are four boss levels');
+  await boot(d.page, '#/scenarios/incident');
+  const m0 = await d.page.evaluate(() => [...document.querySelectorAll('.boss .bmv')].map(e => e.textContent).join('|'));
+  let steps = 0;
+  while (await d.page.locator('.boss button.bossopt:not(:disabled)').count()) {
+    await d.page.locator('.boss button.bossopt:not(:disabled)').first().click();
+    steps++;
+    await d.page.locator('.boss > button.primary').click();
+  }
+  const pm = await d.page.evaluate(() => ({ meters: [...document.querySelectorAll('.boss .bmv')].map(e => e.textContent).join('|'), log: document.querySelectorAll('.bosslog li').length,
+    badge: (document.querySelector('.bossbadge') || {}).textContent || '', saved: (window.STORE.S.boss || {}).incident }));
+  ok(steps >= 5 && steps <= 7 && pm.meters !== m0 && pm.log === steps && /Firefighter/.test(pm.badge) && pm.saved && pm.saved.best === steps,
+     'the 2 a.m. incident plays five to seven decisions, moves all four meters, ends in a post-mortem and a badge', JSON.stringify({ steps, ...pm, m0 }));
+  await boot(d.page, '#/start', { focus: true });
+  ok(await d.page.evaluate(() => !!document.querySelector('.arcade a.bdg.won[href="#/scenarios/incident"]')), 'the badge shows on the route page');
+  /* the arcade: every lab one tap from the route, ticked once played */
+  const ar = await d.page.evaluate(() => ({ tiles: document.querySelectorAll('.arcade a.artile').length, labs: Object.keys(window.LABS).length }));
+  ok(ar.tiles === ar.labs && ar.labs >= 30, 'the route page shows every lab as a tile', JSON.stringify(ar));
+  await boot(d.page, '#/labs');
+  await d.page.locator('#lab-escalator input[type=range]').first().fill('0');
+  await boot(d.page, '#/start', { focus: true });
+  ok(await d.page.evaluate(() => !!document.querySelector('.arcade a.artile.won[href="#/labs#lab-escalator"]')), 'and a lab you touched is ticked as played');
+  /* glossary families */
+  await boot(d.page, '#/glossary#clusters');
+  const cl = await d.page.evaluate(() => ({ n: document.querySelectorAll('details.cluster').length, lat: !!document.querySelector('#cluster-latency') }));
+  ok(cl.n === 8 && cl.lat, 'the glossary groups terms into eight families', JSON.stringify(cl));
+  await d.page.locator('#cluster-latency > summary').click();
+  ok(await d.page.evaluate(() => document.querySelectorAll('#cluster-latency .clcard').length === 3 && !!document.querySelector('#cluster-latency a[href="#/labs#lab-ttftrace"]')),
+     'opening the latency trio shows TTFT, TPOT and throughput side by side, with the streaming race');
+  /* the failure map: before and after the guardrail */
+  await boot(d.page, '#/map');
+  const before = await d.page.evaluate(() => ({ broke: document.querySelectorAll('.gmap li.gmn.broke').length, say: document.querySelector('.gmap .gmsay').className }));
+  await d.page.locator('.gmap .gmhead .l2seg button').nth(1).click();
+  const after = await d.page.evaluate(() => ({ fixed: document.querySelectorAll('.gmap li.gmn.fixed').length, say: document.querySelector('.gmap .gmsay').textContent }));
+  ok(before.broke === 1 && /bad/.test(before.say) && after.fixed === 1 && after.say.length > 40, 'a failure lights its stage red, and After shows the guardrail that stops it', JSON.stringify({ before, after }));
+  /* flash cards in interview practice */
+  await boot(d.page, '#/interview');
+  await d.page.locator('.ivmode button').nth(1).click();
+  await d.page.locator('button.flcard').click();
+  ok(await d.page.evaluate(() => document.querySelector('.interview').classList.contains('flashmode') && document.querySelector('button.flcard').classList.contains('flipped') && document.querySelectorAll('button.flcard .back li').length === 4),
+     'interview practice has flash cards that flip to the four points a strong answer covers');
+  /* the end of a part: its page on one sheet, and its boss level */
+  await boot(d.page, '#/ch/ch21cap');
+  await d.page.waitForTimeout(300);
+  ok(await d.page.evaluate(() => !!document.querySelector('.partend a.bossmile[href="#/scenarios/incident"]') && document.querySelectorAll('.partend .cheatmodels li').length === 5 && !!document.querySelector('.partend .cheat [data-fig]')),
+     'the last chapter of Part V ends with its five mental models, its core picture and its boss level');
+  await d.ctx.close();
+}
+
 await browser.close();
 console.log('\n' + pass + ' passed, ' + fail + ' failed\n');
 process.exit(fail ? 1 : 0);
