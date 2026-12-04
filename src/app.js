@@ -384,16 +384,24 @@ function blocks(list){
         h('div',{class:'uhead'},[
           h('span',{class:'unum',text:r[0]}),
           h('h4',{html:T(r[1])})])]);
-      const body=h('div',{class:'ubody'},[
-        row('To be able to',u.goal,'ugoal'),
-        row('Idea',u.idea),
-        row('Prove it',u.prove,'udo'),
-        row('Build',u.build,'udo'),
-        row('Break it',u.brk,'udo'),
-        row('Keep',u.artifact,'ukeep'),
-        row('Check yourself',u.check,'ucheck'),
-        row('As a PM',u.lens,'ulens')
-      ].filter(Boolean));
+      /* Four steps, one at a time (the visual-learning brief, P0-5): what it
+         is, what to do, what to keep, how to check. Every row stays in the
+         page; only one step shows, and the step strip shows how far you are. */
+      const groups=[
+        ['Understand','\u25ce',[row('To be able to',u.goal,'ugoal'),row('Idea',u.idea)]],
+        ['Do it','\u25b6',[row('Prove it',u.prove,'udo'),row('Build',u.build,'udo'),row('Break it',u.brk,'udo')]],
+        ['Keep','\u25a3',[row('Keep',u.artifact,'ukeep'),row('As a PM',u.lens,'ulens')]],
+        ['Check','\u2713',[row('Check yourself',u.check,'ucheck')]]].map(g=>[g[0],g[1],g[2].filter(Boolean)]).filter(g=>g[2].length);
+      const tabs=h('div',{class:'utabs',role:'tablist'});
+      const body=h('div',{class:'ubody'});
+      const panels=groups.map(([,,rows],i)=>h('div',{class:'upanel',role:'tabpanel',hidden:i?'hidden':null},rows));
+      const pick=i=>{ [...tabs.children].forEach((b,j)=>{ b.setAttribute('aria-selected',String(j===i)); b.classList.toggle('past',j<i); });
+        panels.forEach((p,j)=>{ if(j===i) p.removeAttribute('hidden'); else p.setAttribute('hidden','hidden'); }); };
+      groups.forEach(([name,icon],i)=>tabs.appendChild(h('button',{type:'button',role:'tab',class:'utab',onclick:()=>pick(i)},[
+        h('span',{class:'uti',text:icon}),h('span',{text:T(name)})])));
+      panels.forEach((p,i)=>{ if(i<panels.length-1) p.appendChild(h('button',{type:'button',class:'sm unext',onclick:()=>pick(i+1)},T('Next')+': '+T(groups[i+1][0])+' \u203a')); body.appendChild(p); });
+      pick(0);
+      sec.appendChild(tabs);
       sec.appendChild(body);
       sec.appendChild(masteryControl(r[0],'Read it (1) → built or checked it (2) → could defend it cold (3)'));
       f.appendChild(sec);
@@ -806,16 +814,31 @@ function withFigs(c,skipFirst){
     return st.length;
   };
   P.map(([id,rule],j)=>[id,at(rule),j]).sort((a,b)=>b[1]-a[1]||b[2]-a[2]).forEach(([id,i])=>st.splice(i,0,['fig',id]));
+  (INLINE[c.id]||[]).filter(([k])=>window.LABS&&window.LABS[k]).map(([k,rule])=>[k,at(rule)]).sort((a,b)=>b[1]-a[1]).forEach(([k,i])=>st.splice(i,0,['lab',k]));
   return st;
 }
 window.withFigs=withFigs;
 /* The opener: the chapter's first figure, moved to the top, and its first lab
    named with a link down to it. Every chapter has at least one figure. */
+/* The simulators and decision tools from the visual-learning brief (src/labs2.js):
+   FEATURED opens the chapter (above the fold, in place of its first figure,
+   which then stays in the text); INLINE adds one more inside the text, placed
+   like a figure. */
+const FEATURED={ch115:'ttftrace',ch15:'routesim',ch10c:'ctxbudget',ch11r:'aclpipe',ch13a:'packetflow',ch14p:'mcpa2a',ch17o:'oteltree',
+  c1:'raci',c2:'spikegates',c4:'archtree',c6:'incidentclock',ch185:'tco',ch19:'escalator',ch20:'confui'};
+const INLINE={ch11r:[['packetflow','h:2']]};
+function featuredLab(c){ const k=FEATURED[c.id]; return k&&window.LABS&&window.LABS[k]?k:null; }
 function openerFig(c){
+  if(featuredLab(c)) return null;
   const P=(window.FIGPLACE||{})[c.id];
   return P&&P.length&&window.FIGS&&window.FIGS.has(P[0][0])?P[0][0]:null;
 }
 function openerOf(c){
+  const feat=featuredLab(c);
+  if(feat){ const b=labBlock(feat); if(!b) return null;
+    return h('section',{class:'opener oplabbed'},[
+      h('div',{class:'ophead'},[h('span',{class:'oplbl',text:'\u25b6 '+T('Play first')}),
+        h('span',{class:'dim',text:T('Try it here')+': '+T('move the controls, then read.')})]),b]); }
   const fig=openerFig(c); if(!fig) return null;
   const labs=[];
   const scan=b=>{ if(!Array.isArray(b)) return; if(b[0]==='lab') labs.push(b[1]); else if(b[0]==='do') (b[2]||[]).forEach(scan); };
@@ -2985,7 +3008,9 @@ function pageLabs(){
   w.appendChild(explainerCard('labs'));
   const order=[['tokenizer',1],['receipt',1],['temperature',2],['chunker',3],['meaningmap',5],
     ['prdial',6],['schema',8],['agentloop',9],['contextrot',10],['cache',10],['reasoning',11],
-    ['fusion',12],['injection',13],['trifecta',13],['judge',14],['costmodel',15]];
+    ['fusion',12],['injection',13],['trifecta',13],['judge',14],['costmodel',15],
+    ['ttftrace',11.5],['routesim',15],['tco',18.5],['escalator',19],['confui',20],['ctxbudget',23],['aclpipe',24],['packetflow',24],
+    ['mcpa2a',27],['oteltree',30],['raci','C1'],['spikegates','C2'],['archtree','C4'],['incidentclock','C6']];
   order.forEach(([k,ch])=>{
     const L=window.LABS[k];if(!L)return;
     const b=labBlock(k);

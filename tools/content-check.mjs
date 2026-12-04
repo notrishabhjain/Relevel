@@ -324,7 +324,7 @@ C.skills.forEach(x => { wantAdd(x.core); wantWalk(x.L); });
   }
 }
 
-const labsSrc = fs.readFileSync(path.join(ROOT, 'src/labs.js'), 'utf8');
+const labsSrc = fs.readFileSync(path.join(ROOT, 'src/labs.js'), 'utf8') + fs.readFileSync(path.join(ROOT, 'src/labs2.js'), 'utf8');
 for (const m of labsSrc.matchAll(/\b(?:title|note):\s*'((?:[^'\\]|\\.)*)'/g))
   wantAdd(m[1].replace(/\\(['\\])/g, '$1'));
 (C.reference.GLOSSARY || []).forEach(x => wantAdd(x[1]));
@@ -629,7 +629,7 @@ const unescapeU = s => s.replace(/\\u([0-9a-fA-F]{4})/g,
   (_, h) => String.fromCharCode(parseInt(h, 16)));
 /* views.js wraps T() as TR() and studio.js carries chrome of its own; leaving
    either out reports live translations as dead. */
-const chrome = ['src/labs.js', 'src/app.js', 'src/atlas.js', 'src/views.js', 'src/studio.js', 'src/engine.js', 'src/pyrun.js', 'src/playground.js', 'src/llm.js', 'src/sheets.js', 'src/recorder.js', 'src/data/route.mjs', 'plan/data.mjs', 'plan/ship.md']
+const chrome = ['src/labs.js', 'src/labs2.js', 'src/app.js', 'src/atlas.js', 'src/views.js', 'src/studio.js', 'src/engine.js', 'src/pyrun.js', 'src/playground.js', 'src/llm.js', 'src/sheets.js', 'src/recorder.js', 'src/data/route.mjs', 'plan/data.mjs', 'plan/ship.md']
   /* the plan's Markdown writes the route length as {{weeks}}; the build fills it in */
   .map(f => unescapeU(fs.readFileSync(path.join(ROOT, f), 'utf8')).replace(/\{\{weeks\}\}/g, String(ROUTE_WEEKS))).join('');
 const stale = Object.keys(hing).filter(k => !need.has(k) && !chrome.includes(k));

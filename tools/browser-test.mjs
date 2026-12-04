@@ -2306,8 +2306,8 @@ console.log('\n— the course atlas, the explainer card, play-first openers and 
   for (const id of ['ch10c', 'ch12', 'ch13a', 'c1', 'ch185']) {
     await d.page.goto(B + '/app/#/ch/' + id); await d.page.waitForFunction(() => document.querySelector('#main .chead'));
     await d.page.waitForTimeout(300);
-    const op = await d.page.evaluate(() => { const o = document.querySelector('.lpart.on .opener .chfig, .opener .chfig'); return o ? { top: Math.round(o.getBoundingClientRect().top + scrollY) } : null; });
-    ok(op && op.top < 1000, 'chapter ' + id + ' opens with its picture near the top (Play first)', JSON.stringify(op));
+    const op = await d.page.evaluate(() => { const o = document.querySelector('.lpart.on .opener .chfig, .opener .chfig, .opener .lab'); return o ? { top: Math.round(o.getBoundingClientRect().top + scrollY) } : null; });
+    ok(op && op.top < 1000, 'chapter ' + id + ' opens with its picture or tool near the top (Play first)', JSON.stringify(op));
   }
   /* the explainer: one tap away on the Experienced route, from the route page and the labs */
   await d.page.evaluate(() => { window.STORE.S.route = 'experienced'; delete window.STORE.S.view; window.STORE.flush(); });
@@ -2331,6 +2331,56 @@ console.log('\n— the course atlas, the explainer card, play-first openers and 
   await d.page.evaluate(() => { window.STORE.S.route = 'full'; delete window.STORE.S.view; window.STORE.flush(); });
   await revisit(d.page);
   ok(await d.page.evaluate(() => window.VIEWMODE() === 'code'), 'the full route starts in Code view');
+  await d.ctx.close();
+}
+
+/* The visual-learning brief, PR 2: simulators and decision tools, offline, and
+   Part V's units as four steps. */
+console.log('\n— simulators and decision tools, and no chapter without a visual —');
+{
+  const d = await newDevice(false);
+  const NEW = ['ttftrace', 'routesim', 'packetflow', 'ctxbudget', 'aclpipe', 'mcpa2a', 'oteltree', 'raci', 'spikegates', 'archtree', 'incidentclock', 'tco', 'escalator', 'confui'];
+  const errs = []; d.page.on('pageerror', e => errs.push(e.message));
+  await boot(d.page, '#/labs');
+  const labs = await d.page.evaluate(k => k.filter(x => { const b = document.getElementById('lab-' + x); return !b || !b.querySelector('.labbody').children.length; }), NEW);
+  ok(!labs.length && !errs.length, 'the labs page shows all fourteen new tools, each working, with no key and no network', JSON.stringify({ labs, errs }));
+  /* the costly ones in Part V open with their tool, above the fold */
+  await d.page.evaluate(() => { delete window.STORE.S.lessonAll; window.STORE.flush(); });
+  for (const [id, k] of [['ch10c', 'ctxbudget'], ['ch11r', 'aclpipe'], ['ch14p', 'mcpa2a'], ['ch17o', 'oteltree'], ['ch115', 'ttftrace'], ['c6', 'incidentclock'], ['ch185', 'tco']]) {
+    await d.page.goto(B + '/app/#/ch/' + id); await d.page.waitForFunction(() => document.querySelector('#main .chead')); await d.page.waitForTimeout(300);
+    const top = await d.page.evaluate(k => { const b = document.querySelector('.opener .lab[data-lab="' + k + '"]'); return b && b.checkVisibility() ? Math.round(b.getBoundingClientRect().top + scrollY) : null; }, k);
+    ok(top !== null && top < 1000, id + ' opens with its tool (' + k + ') in the first screen', String(top));
+  }
+  /* no chapter in Parts IV, V or Track C without a picture or a tool */
+  await d.page.evaluate(() => { window.STORE.S.lessonAll = true; window.STORE.flush(); });
+  const bare = [];
+  for (const id of await d.page.evaluate(() => window.CHAPTERS.filter(c => [4, 5, 8].includes(c.part)).map(c => c.id))) {
+    await d.page.goto(B + '/app/#/ch/' + id); await d.page.waitForFunction(() => document.querySelector('#main .chead'));
+    if (!await d.page.evaluate(() => document.querySelectorAll('#main [data-fig], #main .lab').length)) bare.push(id);
+  }
+  ok(!bare.length, 'every chapter in Parts IV, V and Track C has at least one visual', bare.join());
+  /* the routing simulator moves the bill */
+  await boot(d.page, '#/ch/ch15');
+  const before = await text(d.page, '.lab[data-lab="routesim"] .stat .v');
+  await d.page.locator('.lab[data-lab="routesim"] input[type=range]').first().fill('90');
+  const after = await text(d.page, '.lab[data-lab="routesim"] .stat .v');
+  ok(before !== after && /\$/.test(after), 'more traffic to the small model lowers the monthly bill at once', before + ' -> ' + after);
+  /* the packet travels all seven hops */
+  await boot(d.page, '#/ch/ch13a');
+  for (let i = 0; i < 7; i++) await d.page.click('.lab[data-lab="packetflow"] .l2btns button:nth-child(2)');
+  const pf = await d.page.evaluate(() => ({ head: document.querySelector('.lab[data-lab="packetflow"] .l2payh').textContent, meters: document.querySelector('.lab[data-lab="packetflow"] .l2meters').textContent }));
+  ok(/OTel trace/.test(pf.head) && /2,610/.test(pf.meters) && /902 ms/.test(pf.meters), 'the packet reaches the trace with its tokens, time and cost added up', JSON.stringify(pf));
+  /* the streaming race finishes and explains */
+  await boot(d.page, '#/ch/ch115');
+  await d.page.click('.lab[data-lab="ttftrace"] .l2btns button.primary');
+  await d.page.waitForFunction(() => document.querySelector('.lab[data-lab="ttftrace"] .l2verdict').textContent.length > 20, null, { timeout: 15000 });
+  ok(/first token|words after/.test(await text(d.page, '.lab[data-lab="ttftrace"] .l2verdict')), 'the streaming race runs to the end and says what it showed');
+  /* Part V's units: four steps, one at a time */
+  await boot(d.page, '#/ch/ch10c');
+  const u = await d.page.evaluate(() => { const s = document.querySelector('section.unit'); return { tabs: s.querySelectorAll('.utab').length, shown: [...s.querySelectorAll('.upanel')].filter(p => !p.hidden).length, idea: s.querySelector('.upanel:not([hidden])').textContent.includes('contract') }; });
+  ok(u.tabs === 4 && u.shown === 1 && u.idea, 'a Part V unit shows four steps, one at a time, starting with the idea', JSON.stringify(u));
+  await d.page.locator('section.unit').first().locator('.utab').nth(3).click();
+  ok(await d.page.evaluate(() => /Which requirement/.test(document.querySelector('section.unit .upanel:not([hidden])').textContent)), 'and the last step is the check');
   await d.ctx.close();
 }
 

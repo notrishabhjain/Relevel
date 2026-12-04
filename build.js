@@ -103,6 +103,7 @@ const js = [
   'src/content.js',
   'src/studio.js',
   'src/labs.js',
+  'src/labs2.js',
   'src/data/figs-a.js',
   'src/data/figs-core.js',
   'src/data/figs-b.js',

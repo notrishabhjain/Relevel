@@ -45,25 +45,25 @@ window.ATLAS = {
   hops: [
     { id: 'query', name: 'User query', short: 'Query',
       what: 'A person with a problem types a question. Product work decides which problem, for whom, and what good looks like.',
-      labs: [] },
+      labs: ['archtree', 'raci'] },
     { id: 'pii', name: 'PII scrubber', short: 'PII',
       what: 'Personal data such as Aadhaar, PAN and phone numbers is found and masked before anything leaves.',
-      labs: [] },
+      labs: ['packetflow', 'aclpipe'] },
     { id: 'router', name: 'Model router', short: 'Router',
       what: 'A gateway picks which model answers: a small cheap one or a large one, within the budget.',
-      labs: ['costmodel', 'reasoning'] },
+      labs: ['routesim', 'costmodel', 'tco', 'reasoning'] },
     { id: 'rag', name: 'Retrieval and tools (RAG, MCP)', short: 'RAG/tools',
       what: 'The system finds the right documents, or calls a tool, and puts what it found in front of the model.',
-      labs: ['chunker', 'meaningmap', 'fusion', 'agentloop'] },
+      labs: ['packetflow', 'chunker', 'meaningmap', 'fusion', 'agentloop', 'mcpa2a'] },
     { id: 'llm', name: 'LLM inference', short: 'LLM',
       what: 'The model reads the tokens in its window and writes an answer, one token at a time.',
-      labs: ['tokenizer', 'temperature', 'receipt', 'contextrot'] },
+      labs: ['tokenizer', 'temperature', 'ttftrace', 'ctxbudget', 'contextrot'] },
     { id: 'guard', name: 'Guardrail', short: 'Guard',
       what: 'Checks on the way out: the right shape, no leaked data, no obeyed attack, an honest refusal when unsure.',
-      labs: ['injection', 'trifecta', 'schema'] },
+      labs: ['injection', 'trifecta', 'confui', 'incidentclock'] },
     { id: 'trace', name: 'Eval and trace', short: 'Trace',
       what: 'Every step is logged and scored, so you can see what it cost, how long it took and whether it was right.',
-      labs: ['judge', 'prdial'] }
+      labs: ['oteltree', 'judge', 'prdial'] }
   ],
   /* chapter id -> [era ('e1'..'e4' or 'w'), hop] */
   chapters: {
