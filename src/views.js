@@ -510,6 +510,11 @@ function practiceMenu(){
       h('h3',{text:t}),h('p',{text:d}),
       h('span',{class:'go',text:mins+'  →'})]))));
 
+  /* four short decision games, each ending in a badge (P1-8) */
+  w.appendChild(h('a',{class:'card act bossentry',href:'#/scenarios'},[h('span',{class:'pill',text:TR('New')}),
+    h('h3',{text:TR('Boss levels: four decision games')}),
+    h('p',{text:TR('Five minutes each. Every choice moves accuracy, cost, latency and compliance. There is rarely a choice that helps all four; the post-mortem shows the strongest path and why.')}),
+    h('span',{class:'go',text:TR('Play')+'  →'})]));
   w.appendChild(h('h2',{class:'sec',text:'Drill one domain'}));
   w.appendChild(h('div',{class:'chips'},window.DOMAINS.map(d=>
     h('a',{class:'chip',href:'#/practice/domain/'+d.id,text:d.name}))));

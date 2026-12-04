@@ -307,13 +307,18 @@ function blocks(list){
     /* Python runs here, in the page (src/pyrun.js); a template or a formula
        in the same monospace stays a plain block. */
     else if(k==='code'){
-      if(CTX && window.PY && r[1]!=='local' && r[1]!=='read' && window.PY.isPython(r[0])){
-        if(!CTX.bar){ CTX.bar=true; f.appendChild(window.PY.bar({files:CTX.files,noModel:CTX.noModel})); }
+      const pm=viewMode()==='pm', py=window.PY&&window.PY.isPython(r[0]);
+      /* PM view: the cell becomes Input -> What happens -> Output, with the
+         real, runnable code folded under it (the visual-learning brief, P0-3). */
+      const host=pm&&py?h('div',{class:'pmcode'}):f;
+      if(CTX && window.PY && r[1]!=='local' && r[1]!=='read' && py){
+        if(!CTX.bar){ CTX.bar=true; host.appendChild(window.PY.bar({files:CTX.files,noModel:CTX.noModel})); }
         const i=CTX.i++;
-        f.appendChild(window.PY.cell(r[0],{key:CTX.ch+':'+hashOf(r[0]),ch:CTX.ch,i}));
-      } else if(r[1]==='local'||r[1]==='read') f.appendChild(h('div',{class:'localcode'},[
+        host.appendChild(window.PY.cell(r[0],{key:CTX.ch+':'+hashOf(r[0]),ch:CTX.ch,i}));
+      } else if(r[1]==='local'||r[1]==='read') host.appendChild(h('div',{class:'localcode'},[
           h('span',{class:'pytag',text:T(r[1]==='read'?'To read, not to run yet':'On your own computer')}),h('pre',{},h('code',{text:r[0]}))]));
-      else f.appendChild(h('pre',{},h('code',{text:r[0]})));
+      else host.appendChild(h('pre',{},h('code',{text:r[0]})));
+      if(host!==f) f.appendChild(traceCard(r[0],host));
     }
     /* A free tool from elsewhere, shown inside the page rather than sent to in
        another window: ['embed', url, title, height]. The link under it is for
@@ -321,7 +326,7 @@ function blocks(list){
     else if(k==='embed'){
       const fr=h('iframe',{src:r[0],title:r[1]||'',loading:'lazy',referrerpolicy:'no-referrer',
         allow:'clipboard-write',style:'height:'+(r[2]||600)+'px'});
-      f.appendChild(h('figure',{class:'embed'},[fr,h('figcaption',{},[h('span',{text:r[1]||''}),
+      f.appendChild(h('figure',{class:'embed',id:/transformer-explainer/.test(r[0])?'explainer':null},[fr,h('figcaption',{},[h('span',{text:r[1]||''}),
         h('a',{href:r[0],target:'_blank',rel:'noopener',text:T('Open on its own')+' ↗'})])]));
     }
     /* A figure: an interactive diagram from src/figs.js, drawn once the page
@@ -379,16 +384,24 @@ function blocks(list){
         h('div',{class:'uhead'},[
           h('span',{class:'unum',text:r[0]}),
           h('h4',{html:T(r[1])})])]);
-      const body=h('div',{class:'ubody'},[
-        row('To be able to',u.goal,'ugoal'),
-        row('Idea',u.idea),
-        row('Prove it',u.prove,'udo'),
-        row('Build',u.build,'udo'),
-        row('Break it',u.brk,'udo'),
-        row('Keep',u.artifact,'ukeep'),
-        row('Check yourself',u.check,'ucheck'),
-        row('As a PM',u.lens,'ulens')
-      ].filter(Boolean));
+      /* Four steps, one at a time (the visual-learning brief, P0-5): what it
+         is, what to do, what to keep, how to check. Every row stays in the
+         page; only one step shows, and the step strip shows how far you are. */
+      const groups=[
+        ['Understand','\u25ce',[row('To be able to',u.goal,'ugoal'),row('Idea',u.idea)]],
+        ['Do it','\u25b6',[row('Prove it',u.prove,'udo'),row('Build',u.build,'udo'),row('Break it',u.brk,'udo')]],
+        ['Keep','\u25a3',[row('Keep',u.artifact,'ukeep'),row('As a PM',u.lens,'ulens')]],
+        ['Check','\u2713',[row('Check yourself',u.check,'ucheck')]]].map(g=>[g[0],g[1],g[2].filter(Boolean)]).filter(g=>g[2].length);
+      const tabs=h('div',{class:'utabs',role:'tablist'});
+      const body=h('div',{class:'ubody'});
+      const panels=groups.map(([,,rows],i)=>h('div',{class:'upanel',role:'tabpanel',hidden:i?'hidden':null},rows));
+      const pick=i=>{ [...tabs.children].forEach((b,j)=>{ b.setAttribute('aria-selected',String(j===i)); b.classList.toggle('past',j<i); });
+        panels.forEach((p,j)=>{ if(j===i) p.removeAttribute('hidden'); else p.setAttribute('hidden','hidden'); }); };
+      groups.forEach(([name,icon],i)=>tabs.appendChild(h('button',{type:'button',role:'tab',class:'utab',onclick:()=>pick(i)},[
+        h('span',{class:'uti',text:icon}),h('span',{text:T(name)})])));
+      panels.forEach((p,i)=>{ if(i<panels.length-1) p.appendChild(h('button',{type:'button',class:'sm unext',onclick:()=>pick(i+1)},T('Next')+': '+T(groups[i+1][0])+' \u203a')); body.appendChild(p); });
+      pick(0);
+      sec.appendChild(tabs);
       sec.appendChild(body);
       sec.appendChild(masteryControl(r[0],'Read it (1) → built or checked it (2) → could defend it cold (3)'));
       f.appendChild(sec);
@@ -719,19 +732,78 @@ function labBlock(key){
   const box=h('div',{class:'lab'},[
     h('div',{class:'labhead'},[h('span',{class:'k',text:L.k||'lab'}),h('h4',{text:T(L.title)})]),body]);
   box.dataset.lab=key;          /* so a duplicate on one page is detectable */
+  box.id='lab-'+key;
   try{L.render(body);}catch(e){body.appendChild(h('p',{class:'dim',text:'Lab unavailable.'}));}
   if(L.note)body.appendChild(h('p',{class:'labnote',html:T(L.note)}));
   return box;
 }
+
+/* ---------------- PM view and Code view ----------------
+   A non-coding PM reads a cell as what goes in, what happens and what comes
+   out. The steps are worked out from the code itself (which calls it makes,
+   what it prints), so every cell in the course gets one without hand-writing
+   75 chapters of summaries. The code stays one click away, still runnable.
+   PM view is the default on the Experienced route; Code view elsewhere. */
+function viewMode(){ return S.view==='pm'||S.view==='code'?S.view:(S.route==='experienced'?'pm':'code'); }
+window.VIEWMODE=viewMode;
+const TRACE_RULES=[
+  [/chat\.completions\.create|responses\.create|messages\.create|\bask\(|\bchat\(/, 'Sends a message to the model and gets its reply'],
+  [/embeddings\.create|\bembed\(/, 'Turns text into lists of numbers (embeddings)'],
+  [/cosine|np\.dot|similarity/, 'Scores how alike two pieces of text are'],
+  [/rerank/i, 'Re-orders the results with a second, sharper check'],
+  [/sorted\(|\.sort\(|argsort|heapq/, 'Ranks the results, best first'],
+  [/\bre\.(search|findall|sub|match|compile)/, 'Finds patterns in the text with a regular expression'],
+  [/json\.loads|model_validate|pydantic|BaseModel/, 'Reads the reply as structured data and checks its shape'],
+  [/tiktoken|\.encode\(|count_tokens|len\(.*token/, 'Counts tokens, the pieces the model reads'],
+  [/time\.(time|perf_counter)/, 'Times how long each step takes'],
+  [/def chunk|chunk_text|chunker|\.split\(\s*["']\\n/, 'Cuts long text into smaller pieces'],
+  [/tools\s*=|tool_calls|function_call/, 'Lets the model ask for a tool, then runs it'],
+  [/\bwhile\b|max_steps|max_turns/, 'Repeats in a loop until a stopping rule is met'],
+  [/\braise\b|\bassert\b/, 'Stops with an error when a rule is broken'],
+  [/csv|read_csv|open\(/, 'Reads data from a file'],
+  [/sum\(|mean\(|\/\s*len\(/, 'Works out a score or an average'],
+  [/\bfor\b.+\bin\b/, 'Does the same thing for each item in a list']];
+function traceOf(src){
+  const code=String(src||''), lines=code.split('\n');
+  const inputs=[], does=[], outs=[];
+  for(const ln of lines){
+    const m=ln.match(/^([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(\[|\{|"|'|\d|f"|f')/);
+    if(m&&!/^[A-Z_]+$/.test(m[1])&&inputs.length<3&&!inputs.includes(m[1])) inputs.push(m[1]);
+    const d=ln.match(/^def\s+([A-Za-z_][A-Za-z0-9_]*)/); if(d&&does.length<6) does.push(['def',d[1]]);
+  }
+  TRACE_RULES.forEach(([re,say])=>{ if(re.test(code)&&does.filter(x=>x[0]==='say').length<3) does.push(['say',say]); });
+  for(const m of code.matchAll(/print\(\s*f?["']([^"'{]{3,60})/g)){ const t=m[1].replace(/[:=\s]+$/,'').trim(); if(t&&outs.length<3&&!outs.includes(t)) outs.push(t); }
+  return {inputs,does,outs,prints:/print\(/.test(code)};
+}
+function traceCard(src,codeHost){
+  const t=traceOf(src);
+  const col=(cls,lbl,items)=>h('div',{class:'trc '+cls},[h('span',{class:'trl',text:lbl}),h('ul',{class:'plain'},items.map(x=>h('li',{},x)))]);
+  const say=t.does.filter(x=>x[0]==='say').map(x=>T(x[1]));
+  const defs=t.does.filter(x=>x[0]==='def').map(x=>h('span',{},[T('Sets up a helper called')+' ',h('code',{text:x[1]})]));
+  const ins=t.inputs.length?t.inputs.map(n=>h('span',{},[T('Values you can change')+': ',h('code',{text:n})])):[T('What the cells above prepared')];
+  const outs=t.outs.length?t.outs.map(o=>h('span',{},[T('Shows')+': \u201c'+o+'\u2026\u201d'])):[t.prints?T('Prints what it found'):T('Gets things ready for the next cell')];
+  const det=h('details',{class:'pmfold'},[h('summary',{text:T('View or run the Python code')}),codeHost]);
+  return h('div',{class:'trace'},[
+    h('div',{class:'trrow'},[col('in',T('Input'),ins),h('span',{class:'trarrow','aria-hidden':'true',text:'\u2192'}),
+      col('mid',T('What happens'),defs.concat(say.length?say:[T('Runs a few lines of Python')])),h('span',{class:'trarrow','aria-hidden':'true',text:'\u2192'}),
+      col('out',T('Output'),outs)]),det]);
+}
+function applyView(){
+  const m=viewMode(); document.body.classList.toggle('pmview',m==='pm');
+  const b=document.getElementById('viewbtn');
+  if(b){ b.querySelectorAll('.vgo').forEach((x,i)=>x.classList.toggle('on',(i===0)===(m==='pm'))); b.setAttribute('aria-label',T(m==='pm'?'PM view is on: code is folded into pictures':'Code view is on: every Python cell is open')); }
+}
+window.APPLY_VIEW=applyView;
 
 /* ---------------- figures in chapters ----------------
    Each chapter's diagrams are listed in FIGPLACE (src/data/figs-*.js) with a
    place: 'h:N' after the first paragraph under the Nth heading, 'key' after
    the key line, 'top' after the first paragraph. Keeping them out of the
    chapter text means a figure can be moved without touching the prose. */
-function withFigs(c){
-  const st=(c.story||[]).slice(), P=(window.FIGPLACE||{})[c.id];
-  if(!P||!window.FIGS) return st;
+function withFigs(c,skipFirst){
+  const st=(c.story||[]).slice(), P0=(window.FIGPLACE||{})[c.id];
+  if(!P0||!window.FIGS) return st;
+  const P=skipFirst?P0.filter(x=>x[0]!==skipFirst):P0;
   const isA=(b,k)=>Array.isArray(b)&&b[0]===k;
   const at=rule=>{
     let from=0;
@@ -742,9 +814,42 @@ function withFigs(c){
     return st.length;
   };
   P.map(([id,rule],j)=>[id,at(rule),j]).sort((a,b)=>b[1]-a[1]||b[2]-a[2]).forEach(([id,i])=>st.splice(i,0,['fig',id]));
+  (INLINE[c.id]||[]).filter(([k])=>window.LABS&&window.LABS[k]).map(([k,rule])=>[k,at(rule)]).sort((a,b)=>b[1]-a[1]).forEach(([k,i])=>st.splice(i,0,['lab',k]));
   return st;
 }
 window.withFigs=withFigs;
+/* The opener: the chapter's first figure, moved to the top, and its first lab
+   named with a link down to it. Every chapter has at least one figure. */
+/* The simulators and decision tools from the visual-learning brief (src/labs2.js):
+   FEATURED opens the chapter (above the fold, in place of its first figure,
+   which then stays in the text); INLINE adds one more inside the text, placed
+   like a figure. */
+const FEATURED={ch115:'ttftrace',ch15:'routesim',ch10c:'ctxbudget',ch11r:'aclpipe',ch13a:'packetflow',ch14p:'mcpa2a',ch17o:'oteltree',
+  c1:'raci',c2:'spikegates',c4:'archtree',c6:'incidentclock',ch185:'tco',ch19:'escalator',ch20:'confui'};
+const INLINE={ch11r:[['packetflow','h:2']]};
+function featuredLab(c){ const k=FEATURED[c.id]; return k&&window.LABS&&window.LABS[k]?k:null; }
+function openerFig(c){
+  if(featuredLab(c)) return null;
+  const P=(window.FIGPLACE||{})[c.id];
+  return P&&P.length&&window.FIGS&&window.FIGS.has(P[0][0])?P[0][0]:null;
+}
+function openerOf(c){
+  const feat=featuredLab(c);
+  if(feat){ const b=labBlock(feat); if(!b) return null;
+    return h('section',{class:'opener oplabbed'},[
+      h('div',{class:'ophead'},[h('span',{class:'oplbl',text:'\u25b6 '+T('Play first')}),
+        h('span',{class:'dim',text:T('Try it here')+': '+T('move the controls, then read.')})]),b]); }
+  const fig=openerFig(c); if(!fig) return null;
+  const labs=[];
+  const scan=b=>{ if(!Array.isArray(b)) return; if(b[0]==='lab') labs.push(b[1]); else if(b[0]==='do') (b[2]||[]).forEach(scan); };
+  (c.story||[]).forEach(scan);
+  const lab=labs.find(k=>window.LABS&&window.LABS[k]);
+  return h('section',{class:'opener'},[
+    h('div',{class:'ophead'},[h('span',{class:'oplbl',text:'\u25b6 '+T('Play first')}),
+      h('span',{class:'dim',text:T('Step through the picture, then read.')})]),
+    h('div',{class:'chfig','data-fig':fig}),
+    lab?h('a',{class:'oplab',href:'#lab-'+lab,text:T('Then try the lab')+': '+T(window.LABS[lab].title)+' \u2193'}):null]);
+}
 
 /* ---------------- chapter page ---------------- */
 function sectionHead(idx,title,time){
@@ -1053,7 +1158,12 @@ function renderChapter(c){
       h('span',{class:'dot'}),h('span',{text:c.minutes>=120?'several sittings':'one sitting'})]),
     h('div',{class:'chnum',text:String(c.num).padStart(2,'0')}),
     h('h1',{text:T(c.title)}),
-    h('p',{class:'concept',text:T(c.concept)})]));
+    h('p',{class:'concept',text:T(c.concept)}),
+    /* where you are in the machine: the hop, the pass, and why the idea exists */
+    window.ATLASUI?window.ATLASUI.pill(c):null]));
+  /* Play first, read second: the chapter's first picture opens it, before any
+     long prose, with its lab one tap away (the visual-learning brief, Dec 2026). */
+  { const op=openerOf(c); if(op) w.appendChild(op); }
   if(SYNTH_FIRST.has(c.id)) w.appendChild(synthBanner());
   /* Where this chapter sits on the route, and what the route asks of it. */
   if(window.ROUTE){
@@ -1245,7 +1355,7 @@ function renderChapter(c){
     ||(c.check||[]).length);
   if(!plain) story.appendChild(sectionHead(c.num+'.'+n++,'Walkthrough'));
   const seenTerms=new Set();
-  story.appendChild(markTerms(h('div',{class:'prose'},[blocks(withFigs(c))]),seenTerms,c.num));
+  story.appendChild(markTerms(h('div',{class:'prose'},[blocks(withFigs(c,openerFig(c)))]),seenTerms,c.num));
   w.appendChild(story);
 
   /* Your own cells for this chapter: the "Build it" work, the homework's code,
@@ -1256,8 +1366,11 @@ function renderChapter(c){
     nb.appendChild(sectionHead(c.num+'.'+n++,'Your notebook for this chapter'));
     nb.appendChild(h('p',{class:'dim',style:'font-size:.87rem;margin:0 0 .8rem',
       html:T('Write and run your own code for this chapter here. It shares the session with the cells above, so <code>client</code> and everything you defined are ready. Bigger experiments have the <a href="#/workbench">Workbench</a>; prompts without code have the <a href="#/playground">Playground</a>.')}));
-    if(!CTX.bar){ CTX.bar=true; nb.appendChild(window.PY.bar({files:true})); }
-    nb.appendChild(window.PY.scratch(c.id));
+    /* in PM view the notebook waits behind one click, like every other cell */
+    const nbHost=viewMode()==='pm'?h('details',{class:'pmfold'},[h('summary',{text:T('View or run the Python code')})]):nb;
+    if(!CTX.bar){ CTX.bar=true; nbHost.appendChild(window.PY.bar({files:true})); }
+    nbHost.appendChild(window.PY.scratch(c.id));
+    if(nbHost!==nb) nb.appendChild(nbHost);
     w.appendChild(nb);
   }
 
@@ -1454,6 +1567,11 @@ function renderChapter(c){
     CH[CH.indexOf(c)-1]?h('a',{href:'#/ch/'+CH[CH.indexOf(c)-1].id,
       text:'← '+CH[CH.indexOf(c)-1].num+'. '+T(CH[CH.indexOf(c)-1].title)}):h('span'),
     next?h('a',{href:'#/ch/'+next.id,text:next.num+'. '+T(next.title)+' →'}):h('span')]));
+  /* the part on one page and its boss level close the last chapter of a part (P1-8, P2-12) */
+  if(window.PLAYUI&&CH.filter(x=>x.part===c.part).slice(-1)[0]===c){
+    const end=h('section',{class:'part partend'},[window.PLAYUI.milestone(c.part),window.PLAYUI.cheat(c.part)].filter(Boolean));
+    if(end.children.length) w.insertBefore(end,w.lastChild);
+  }
   return w;
 }
 
@@ -1474,7 +1592,7 @@ function simplifyPage(key,node){
     if(S.routeAll){ box.insertBefore(h('p',{class:'lessonswitch'},[h('button',{class:'linkbtn routeone',onclick:()=>{delete S.routeAll;save();route();}},T('Show this month first'))]),box.querySelector('.phead').nextSibling); return node; }
     const months=[...box.querySelectorAll(':scope > section.hubmonth')];
     const here=months.find(m=>m.querySelector('.gday.today'))||months.find(m=>m.querySelector('.gday:not(.done)'))||months[0];
-    const rest=[...box.children].filter(n=>!n.classList.contains('phead')&&!n.classList.contains('gprog')&&!n.classList.contains('gstate')&&n!==here);
+    const rest=[...box.children].filter(n=>!n.classList.contains('phead')&&!n.classList.contains('gprog')&&!n.classList.contains('gstate')&&!n.classList.contains('startkeep')&&n!==here);
     const wk=(window.ROUTE&&window.ROUTE.WEEKS||[]).length;
     const fold=foldBox('routerest',[T('See all {n} weeks, the book and plan links, and calendar settings').replace('{n}',wk)],rest,false);
     fold.addEventListener('toggle',()=>{ if(fold.open){ S.routeAll=true; save(); } });
@@ -1548,7 +1666,7 @@ function lessonize(w,c){
   /* 1. what comes before the walkthrough */
   const pre=[]; for(const n of [...w.children]){ if(n===story) break; pre.push(n); }
   const head=pre.find(n=>n.classList&&n.classList.contains('chead'));
-  const keep=new Set([head, ...pre.filter(n=>n.classList&&(n.classList.contains('selfcheck')||n.classList.contains('learn')||n.classList.contains('synth')))]);
+  const keep=new Set([head, ...pre.filter(n=>n.classList&&(n.classList.contains('selfcheck')||n.classList.contains('learn')||n.classList.contains('synth')||n.classList.contains('opener')))]);
   const info=h('details',{class:'chinfo'},[h('summary',{text:T('About this chapter: where it sits, what it builds on, your checkpoints')})]);
   const infoBody=h('div',{class:'chinfobody'}); info.appendChild(infoBody);
   pre.forEach(n=>{ if(!keep.has(n)) infoBody.appendChild(n); });
@@ -1854,6 +1972,12 @@ function pageHome(){
     h('a',{class:'chip',href:'#/playground',text:T('Playground: try prompts')}),
     h('a',{class:'chip',href:'#/later',text:T('Not yet \u2014 what to ignore for now')})]));
 
+  /* How it all connects: four eras and one request (the visual-learning brief, P0-1). */
+  if(window.ATLASUI){
+    const sub=location.hash.split('#')[2]||'', hm=sub.match(/^hop-(\w+)$/), em=sub.match(/^era-(\w+)$/);
+    w.appendChild(window.ATLASUI.hub({hop:hm?hm[1]:null,era:em?(em[1]==='w'?'w':'e'+em[1]):null}));
+    if(hm||em) setTimeout(()=>{ const a=document.getElementById('atlas'); if(a) a.scrollIntoView({block:'start'}); },0);
+  }
   /* The parts, in reading order, one open at a time by default. */
   w.appendChild(h('h2',{class:'sec',text:T('The parts, in order')}));
   pp.forEach(g=>{
@@ -2125,6 +2249,14 @@ function pageStart(){
     h('p',{class:'routewhich'},[h('b',{text:routeLine(R.name==='experienced'?'experienced':'full')+' '}),
       h('a',{href:'#/',text:T('Change route')+' \u2192'})]),
     R.name==='experienced'?h('p',{text:T('Each week does its chapters in order. The product chapters and the basics are short quizzes: pass one and the chapter counts as known, with the product ones on one page. Every AI chapter is kept whole. The book stays open beside you, but it is not on this route.')}):h('p',{text:T('Each week reads a chapter of the book, the story, and then does the chapter here that practises it, the same day or the next. Month 1 is the product half, with no code and nothing to install. On a day when ten minutes feels like too much, do one page and tick it anyway.')})]));
+  /* The best picture of how a model works stays one tap away on either route (P0-2),
+     and the big picture of how the course connects sits folded under it (P0-1). */
+  w.appendChild(explainerCard('start'));
+  /* every lab one tap from the route, ticked once played, with the boss-level badges (P2-12) */
+  if(window.PLAYUI) w.appendChild(window.PLAYUI.arcade());
+  if(window.ATLASUI) w.appendChild(h('details',{class:'atfold startkeep'},[
+    h('summary',{text:T('The big picture: four eras, four passes and one request')}),
+    window.ATLASUI.hub({compact:true,id:'atlas-start'})]));
   /* the three other views, one tap away */
   w.appendChild(h('nav',{class:'hubviews','aria-label':T('The other views')},[
     h('a',{href:bookBaseHere},[h('b',{text:T('The book')}),h('span',{text:T('the same chapters as one story')})]),
@@ -2570,9 +2702,13 @@ function pageGlossary(){
   const dg=h('button',{type:'button',class:'sm dgonly',onclick:()=>{onlyDG=!onlyDG;dg.classList.toggle('on',onlyDG);render();}},
     T('Delivery & Governance only')+' ('+window.GLOSSARY.filter(isDG).length+')');
   const body=h('div');
-  let mode='list';
+  let mode=(location.hash.split('#')[2]||'')==='clusters'?'clusters':'list';
+  /* families of terms side by side (P1-10) */
+  const cl=h('button',{type:'button',class:'sm'+(mode==='clusters'?' on':''),onclick:()=>{mode=mode==='clusters'?'list':'clusters';
+    cl.classList.toggle('on',mode==='clusters');cl.textContent=T(mode==='clusters'?'A to Z':'Visual clusters');render();}},T(mode==='clusters'?'A to Z':'Visual clusters'));
   function render(){
     const f=q.value.toLowerCase();
+    if(mode==='clusters'&&window.PLAYUI){ body.innerHTML=''; body.appendChild(window.PLAYUI.clusters()); return; }
     const items=window.GLOSSARY.filter(g=>(!onlyDG||isDG(g))&&(!f||g[0].toLowerCase().includes(f)||g[1].toLowerCase().includes(f)));
     body.innerHTML='';
     if(mode==='drill'){
@@ -2614,7 +2750,7 @@ function pageGlossary(){
   const pre=(location.hash.split('#')[2]||'').match(/^q=(.*)$/);
   if(pre){ try{ q.value=decodeURIComponent(pre[1]); }catch(e){ q.value=pre[1]; } }
   w.append(h('div',{class:'ctl'},[ctlL('filter',q),h('div',{style:'flex:0'},[h('label',{text:' '}),drill]),
-    h('div',{style:'flex:0'},[h('label',{text:' '}),dg])]),body);
+    h('div',{style:'flex:0'},[h('label',{text:' '}),dg]),h('div',{style:'flex:0'},[h('label',{text:' '}),cl])]),body);
   render();
   return w;
 }
@@ -2652,12 +2788,35 @@ function pageVendor(){
   return w;
 }
 
+/* Pick a failure: the hop where it breaks lights up, and one switch shows the
+   pipeline before and after the guardrail that stops it (P2-11). */
+function guardMap(){
+  const G=(window.PLAY||{}).guards||{}, P=window.PIPELINE||[], R=window.REDMARKS||[];
+  let pick=R[0]&&R[0].id, after=false;
+  const box=h('section',{class:'gmap'});
+  const draw=()=>{
+    box.innerHTML='';
+    const r=R.find(x=>x.id===pick)||R[0]; if(!r) return;
+    box.appendChild(h('div',{class:'gmhead'},[h('h2',{class:'sec',text:T('Before and after the guardrail')}),
+      h('div',{class:'l2seg'},[[false,'Before'],[true,'After']].map(([v,t])=>h('button',{type:'button',class:after===v?'on':'',onclick:()=>{after=v;draw();}},T(t))))]));
+    box.appendChild(h('ol',{class:'gmpipe'},P.map(nd=>h('li',{class:'gmn'+(nd.id===r.node?(after?' fixed':' broke'):'')},[
+      h('b',{text:nd.label}),h('span',{text:nd.sub}),nd.id===r.node?h('i',{class:'gmmark','aria-hidden':'true',text:after?'\u2713':'\u2715'}):null]))));
+    const nd=P.find(x=>x.id===r.node)||{};
+    box.appendChild(h('p',{class:'gmsay '+(after?'ok':'bad')},[h('b',{text:(after?T('After'):T('Before'))+' \u00b7 '+(nd.label||'')+': '}),
+      after?T(G[r.node]||''):r.t]));
+    box.appendChild(h('label',{class:'gmpick'},[h('span',{text:T('Pick a failure')}),
+      h('select',{onchange:e=>{pick=e.target.value;after=false;draw();}},R.map(x=>{ const o=h('option',{value:x.id,text:'Ch '+x.ch+' \u00b7 '+x.t}); if(x.id===pick) o.selected=true; return o; }))]));
+  };
+  draw();
+  return box;
+}
 function pageMap(){
   const w=h('div',{class:'wrap-wide'});
   w.appendChild(h('header',{class:'phead'},[
     h('div',{class:'eyebrow'},[h('span',{text:'Chapters 7 and 18'})]),
     h('h1',{text:'Where AI systems break'}),
     h('p',{html:'The complete 2027 pipeline and every place it is known to bleed. Draw it on paper from memory first — then come here and tick only what you have <em>personally watched fail</em>. The boxes are the easy half.'})]));
+  w.appendChild(guardMap());
   w.appendChild(redMapBlock());
   return w;
 }
@@ -2856,15 +3015,36 @@ window.RESET_PANEL=resetPanel;
 function tile(l,v,cls,s){return h('div',{class:'stat'},[h('span',{class:'l',text:l}),
   h('span',{class:'v '+(cls||''),text:v}),s?h('span',{class:'s',text:s}):h('span')]);}
 
+/* The 20-step GPT-2 Transformer Explainer from chapter A8: the clearest picture
+   of how a model works. On the Experienced route Track A is a quick quiz, which
+   used to hide it; this card keeps it one tap from the route and the labs. */
+function explainerCard(where){
+  const url='https://poloclub.github.io/transformer-explainer/';
+  const card=h('section',{class:'xcard startkeep',id:where==='labs'?'explainer':'explainer-card'},[
+    h('span',{class:'cplbl',text:T('Visual foundation: start here')}),
+    h('h2',{text:T('See inside a real model: the Transformer Explainer')}),
+    h('p',{text:T('A live GPT-2 model you can poke: how words become numbers, how attention picks what matters, and how the next word is chosen. Twenty steps, no code, no key.')}),
+    h('div',{class:'xact'},[
+      where==='labs'?null:h('a',{class:'btnlink',href:'#/labs#explainer',text:T('Open the Transformer Explainer')+' \u2192'}),
+      h('a',{class:where==='labs'?'btnlink':'sm',href:'#/ch/a8#explainer',text:T('With its chapter: A8')+' \u2192'})])]);
+  if(where==='labs') card.appendChild(h('figure',{class:'embed'},[
+    h('iframe',{src:url,title:'Transformer Explainer',loading:'lazy',referrerpolicy:'no-referrer',style:'height:640px'}),
+    h('figcaption',{},[h('span',{text:'Transformer Explainer \u00b7 Polo Club of Data Science, Georgia Tech'}),
+      h('a',{href:url,target:'_blank',rel:'noopener',text:T('Open on its own')+' \u2197'})])]));
+  return card;
+}
 function pageLabs(){
   const w=h('div',{class:'wrap-wide'});
   w.appendChild(h('header',{class:'phead'},[
     h('div',{class:'eyebrow'},[h('span',{text:'No API key required'})]),
     h('h1',{text:'Interactive tools'}),
     h('p',{html:'Every simulation here is shaped to reproduce the behaviour its chapter teaches, so you can meet each failure with your own hands before — or without — spending a single credit. They are not substitutes for the notebook work; they are rehearsals for it.'})]));
+  w.appendChild(explainerCard('labs'));
   const order=[['tokenizer',1],['receipt',1],['temperature',2],['chunker',3],['meaningmap',5],
     ['prdial',6],['schema',8],['agentloop',9],['contextrot',10],['cache',10],['reasoning',11],
-    ['fusion',12],['injection',13],['trifecta',13],['judge',14],['costmodel',15]];
+    ['fusion',12],['injection',13],['trifecta',13],['judge',14],['costmodel',15],
+    ['ttftrace',11.5],['routesim',15],['tco',18.5],['escalator',19],['confui',20],['ctxbudget',23],['aclpipe',24],['packetflow',24],
+    ['mcpa2a',27],['oteltree',30],['raci','C1'],['spikegates','C2'],['archtree','C4'],['incidentclock','C6']];
   order.forEach(([k,ch])=>{
     const L=window.LABS[k];if(!L)return;
     const b=labBlock(k);
@@ -3271,6 +3451,12 @@ function pageInterview(){
     sum.append(h('div',{class:'ivstat'},[h('b',{text:T('{n} of {of} questions drafted').replace('{n}',drafted).replace('{of}',qs.length)}),h('span',{class:'cpbar big'},h('i',{style:'width:'+Math.round(drafted*100/qs.length)+'%'}))]),
       h('div',{class:'ivstat'},[h('b',{text:T('{n} of {of} points covered').replace('{n}',pts).replace('{of}',all)}),h('span',{class:'cpbar big'},h('i',{style:'width:'+Math.round(pts*100/all)+'%'}))])); };
   drawSum();
+  if(window.PLAYUI){
+    const fc=window.PLAYUI.flash(IV.questions,id=>'#/ch/'+id);
+    const seg=h('div',{class:'l2seg ivmode'},[['write','Write your answers'],['flash','Flash cards']].map(([k,t])=>h('button',{type:'button',class:k==='write'?'on':'',
+      onclick:()=>{ w.classList.toggle('flashmode',k==='flash'); [...seg.children].forEach(b=>b.classList.toggle('on',b.textContent===T(t))); }},T(t))));
+    w.appendChild(seg); w.appendChild(fc);
+  }
   w.appendChild(h('div',{class:'callout ivcase'},[h('span',{class:'lbl',text:T('Build your answers on your own case study first:')}),
     h('p',{},[h('a',{href:'#/templates/casestudy',text:T('Open the case study template')+' →'}),' ',T('Never use real names, ID numbers, case numbers or confidential figures. Round numbers or give ranges.')])]));
   let timer=null;
@@ -3646,7 +3832,9 @@ function pageEvidence(){
 
 
 const V=()=>window.VIEWS;
-const ROUTES={'':()=>V().dashboard(),'library':pageHome,'start':pageStart,
+/* the boss levels (src/play.js): #/scenarios, or #/scenarios/<id> to play one */
+function pageScenarios(){ const sub=(location.hash.match(/^#\/scenarios\/([\w-]+)/)||[])[1]; return window.PLAYUI?window.PLAYUI.scenarios(sub):h('div'); }
+const ROUTES={'':()=>V().dashboard(),'library':pageHome,'start':pageStart,'scenarios':pageScenarios,
   'skills':()=>V().skills(),'analytics':()=>V().analytics(),
   'exercises':()=>V().exercises(),'processes':()=>V().processes(),
   'setup':pageSetup,'install':pageInstall,'language':pageLanguage,
@@ -3658,7 +3846,7 @@ const ROUTES={'':()=>V().dashboard(),'library':pageHome,'start':pageStart,
   'decisions':pageDecisionLog,'failures':pageFailureLog,
   'progress':pageProgress,'labs':pageLabs,'data':()=>V().data(),
   'studio':()=>window.STUDIO.studio([])};
-const CRUMB={'':'Home','interview':'Interview practice','library':'The course map','start':'Your route','skills':'My skills','analytics':'How I am doing over time',
+const CRUMB={'':'Home','scenarios':'Boss levels','interview':'Interview practice','library':'The course map','start':'Your route','skills':'My skills','analytics':'How I am doing over time',
   'exercises':'Longer exercises','processes':'Repeatable work routines','practice':'Practice','skill':'Skill',
   'data':'My data and backups','studio':'Edit this course','install':'Install on iPad or phone',
   'language':'Language','setup':'Connect a model','workbench':'Workbench','playground':'Playground','sheets':'Sheets','appendix':'Worksheet, question bank, sources','project':'Your project',
@@ -3668,7 +3856,7 @@ const CRUMB={'':'Home','interview':'Interview practice','library':'The course ma
   'notebook':'My notes','later':'Not yet \u2014 what to ignore for now','progress':'Where you are'};
 
 function route(){
-  applyRoute();
+  applyRoute(); if(document.getElementById("viewbtn")) applyView();
   const hash=location.hash.replace(/^#\/?/,'').split('#')[0];
   const parts=hash.split('/').filter(Boolean);
   const main=$('#main');main.innerHTML='';
@@ -4009,6 +4197,10 @@ function boot(){
         h('button',{class:'sm langtog',id:'langbtn',title:'Reading language',
           onclick:()=>{ S.lang=S.lang==='hi'?null:'hi';save();applyLang(); }},
           [h('span',{class:'lgo',text:'EN'}),h('span',{class:'lgo',text:'HI'})]),
+        /* PM view folds code into pictures; Code view opens every cell (P0-3) */
+        h('button',{class:'sm langtog viewtog',id:'viewbtn',title:T('PM view or Code view'),
+          onclick:()=>{ S.view=viewMode()==='pm'?'code':'pm'; save(); applyView(); if(/^#\/(ch|workbench)\b|^#\/ch\//.test(location.hash)) route(); }},
+          [h('span',{class:'vgo',text:T('PM view')}),h('span',{class:'vgo',text:T('Code view')})]),
         h('button',{class:'sm',id:'themebtn',onclick:()=>{
           S.theme=S.theme==='dark'?'light':S.theme==='light'?null:'dark';save();applyTheme();}},'Theme')]),
       h('main',{class:'main',id:'main'})])]));
@@ -4025,7 +4217,7 @@ function boot(){
     else if(e.key==='ArrowUp'){e.preventDefault();palMove(-1);}
     else if(e.key==='Enter'){const a=$('#palres a.cur');if(a){location.hash=a.getAttribute('href');closePal();}}
   });
-  applyTheme();
+  applyTheme(); applyView();
   applyLang(false);
   window.addEventListener('hashchange',route);
   route();
