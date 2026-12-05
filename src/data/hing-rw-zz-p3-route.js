@@ -8,6 +8,8 @@ Object.assign(window.HING = window.HING || {}, {
     "Experienced route: {n} hafte, hafte mein lagbhag {avg} ghante (sabse vyast hafta lagbhag {max}).",
   "Full route: {n} weeks, about {avg} hours a week (the busiest week is about {max}).":
     "Full route: {n} hafte, hafte mein lagbhag {avg} ghante (sabse vyast hafta lagbhag {max}).",
+  "That is the course itself. Extra practice, reviews and the plan's parking lot are on top, and up to you.":
+    "Yeh khud course ka samay hai. Alag se practice, reviews aur plan ka parking lot iske upar hain, aur aapki marzi par.",
   "Use the Experienced route":
     "Experienced route use kijiye",
   "Use the Full route":

@@ -2071,3 +2071,13 @@ label.gmpick select{max-width:100%}
 .bmbar{display:block}
 .bmeters{grid-template-columns:1fr;max-width:34rem}
 .bm{grid-template-columns:7.5rem 1fr 6.5rem}
+/* audit fixes (Dec 2026): tabs keep their colours on hover; a phone sees the picture sooner */
+.atlas .attabbtn:hover{background:var(--sunk);color:var(--ink)}
+.atlas .attabbtn[aria-selected="true"],.atlas .attabbtn[aria-selected="true"]:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+@media (max-width:600px){
+  .lesson .chead .concept{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;cursor:pointer;font-size:1rem}
+  .lesson .chead .concept.open{display:block;-webkit-line-clamp:unset}
+  .lesson .chead .atwhy{font-size:.8rem}
+  .opener{margin-top:.6rem}
+}
+@media (max-width:700px){.atpipe,.l2track{-webkit-mask:linear-gradient(90deg,#000 85%,transparent);mask:linear-gradient(90deg,#000 85%,transparent)}}

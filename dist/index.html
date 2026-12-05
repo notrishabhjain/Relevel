@@ -2091,6 +2091,16 @@ label.gmpick select{max-width:100%}
 .bmbar{display:block}
 .bmeters{grid-template-columns:1fr;max-width:34rem}
 .bm{grid-template-columns:7.5rem 1fr 6.5rem}
+/* audit fixes (Dec 2026): tabs keep their colours on hover; a phone sees the picture sooner */
+.atlas .attabbtn:hover{background:var(--sunk);color:var(--ink)}
+.atlas .attabbtn[aria-selected="true"],.atlas .attabbtn[aria-selected="true"]:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+@media (max-width:600px){
+  .lesson .chead .concept{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;cursor:pointer;font-size:1rem}
+  .lesson .chead .concept.open{display:block;-webkit-line-clamp:unset}
+  .lesson .chead .atwhy{font-size:.8rem}
+  .opener{margin-top:.6rem}
+}
+@media (max-width:700px){.atpipe,.l2track{-webkit-mask:linear-gradient(90deg,#000 85%,transparent);mask:linear-gradient(90deg,#000 85%,transparent)}}
 
 </style>
 <script>
@@ -17015,7 +17025,7 @@ window.ATLAS = {
   }
 };
 
-/* Boss levels: four short PM decision games (the visual-learning brief, P1-8).
+/* Boss levels: eight short PM decision games, one for each part of the course (the visual-learning brief, P1-8).
 
    Each game is five to seven decisions. Every choice moves four meters:
    accuracy (%), monthly cost (₹), latency (ms) and compliance (%). The
@@ -17026,6 +17036,36 @@ window.ATLAS = {
    Everything renders through T(), so each line has its Hinglish in
    src/data/hing-rw-zz-p12-play.js. */
 window.SCENARIOS = [
+  { id: 'discovery', part: 6, title: 'The first interview week', badge: 'Listener',
+    brief: 'You are the PM for a new feature in a lending app: an AI assistant that explains why a loan was rejected. You have one week and five customer calls before the roadmap review.',
+    start: { acc: 45, cost: 60000, lat: 3000, comp: 70 },
+    target: { acc: 75, cost: 60000, lat: 3000, comp: 85 },
+    steps: [
+      { q: 'Who do you call first?',
+        opts: [
+          { t: 'People whose loan was rejected in the last month', fx: { acc: 10, comp: 3 }, best: true, why: 'They have the problem, and the memory is fresh. Their words become your evidence.' },
+          { t: 'Friends who might use the app one day', fx: { acc: -6 }, why: 'Friendly guesses about the future are not evidence about a real problem.' },
+          { t: 'The sales team, who hear complaints every day', fx: { acc: 2 }, why: 'Useful background, but second-hand. You still need the people themselves.' }] },
+      { q: 'The call starts. What do you ask first?',
+        opts: [
+          { t: '"Tell me about the last time you were rejected. What did you do next?"', fx: { acc: 9 }, best: true, why: 'Asking about what people did gives facts. You learn that most simply tried another lender.' },
+          { t: '"Would you use an AI that explains rejections?"', fx: { acc: -5 }, why: 'People say yes to be polite. Questions about the future predict little.' },
+          { t: 'Show the prototype and ask what they think', fx: { acc: -2, cost: 5000 }, why: 'Too early: they react to your solution before you understand their problem.' }] },
+      { q: 'Three of five say they only wanted to know what to fix. What do you write down?',
+        opts: [
+          { t: 'A problem statement: who, what they struggle with, and the evidence', fx: { acc: 7, comp: 3 }, best: true, why: 'A clear problem statement keeps the team from building the wrong thing well.' },
+          { t: 'A list of ten features to build', fx: { acc: -4, cost: 15000 }, why: 'Features before the problem is clear is how roadmaps fill up with guesses.' },
+          { t: '"Users love the idea of AI"', fx: { acc: -6 }, why: 'Nobody said that, and it tells the team nothing they can act on.' }] },
+      { q: 'How big is the opportunity?',
+        opts: [
+          { t: 'Count rejected applicants a month, times the share who would reapply', fx: { acc: 6 }, best: true, why: 'A bottom-up estimate from your own numbers is small, honest and easy to check.' },
+          { t: '"If we get 1% of India’s 140 crore people…"', fx: { acc: -7 }, why: 'Top-down percentages of the whole country are not a market size.' },
+          { t: 'Skip sizing: the feature is obviously good', fx: { acc: -4 }, why: 'Without a size, nobody can compare this with the other ten ideas on the roadmap.' }] },
+      { q: 'At the roadmap review the CFO asks: why this, and why now?',
+        opts: [
+          { t: 'Show one metric with a target: reapproval within 60 days, from 8% to 15%', fx: { acc: 5, comp: 6 }, best: true, why: 'A metric with a target turns a wish into a bet the room can judge.' },
+          { t: '"AI is strategic for us"', fx: { acc: -3 }, why: 'Every team says that. It does not answer the question.' },
+          { t: 'Promise the whole assistant by next quarter', fx: { cost: 25000, comp: -5 }, why: 'A big promise with no evidence is the fastest way to lose the room’s trust.' }] }] },
   { id: 'arch', part: 1, title: 'Architecture triage', badge: 'Architect',
     brief: 'A state transport office wants to sort 40,000 citizen complaints a month into 12 departments. Today two clerks do it by hand and fall a week behind. You choose how to build it.',
     start: { acc: 62, cost: 90000, lat: 4000, comp: 70 },
@@ -17093,6 +17133,66 @@ window.SCENARIOS = [
           { t: 'Give the most likely date from past refunds', fx: { comp: -10, acc: -3 }, why: 'A made-up promise from a government bot is worse than no answer.' },
           { t: 'Hide the question type from the bot entirely', fx: { acc: -2 }, why: 'Users still ask it. They just get a confusing non-answer.' }] }] },
 
+  { id: 'evalcost', part: 3, title: 'The eval and cost review', badge: 'Measurer',
+    brief: 'Your summariser for call-centre notes is ready to grow from 500 to 50,000 calls a day. Finance wants a cost per call, legal wants to know what data leaves the building, and your test set is 12 hand-picked examples.',
+    start: { acc: 80, cost: 150000, lat: 2500, comp: 55 },
+    target: { acc: 88, cost: 120000, lat: 3000, comp: 85 },
+    steps: [
+      { q: 'First, the test set. What do you do with the 12 examples?',
+        opts: [
+          { t: 'Grow it to 150 real calls, with the right summary written first, hard cases included', fx: { acc: 4, comp: 6, cost: 3000 }, best: true, why: 'A test set that looks like real traffic is the only number worth defending.' },
+          { t: 'Keep the 12: they all pass', fx: { acc: -5 }, why: 'Twelve easy cases that pass tell you nothing about the other 49,988 calls.' },
+          { t: 'Ask the model to invent 500 test calls', fx: { acc: -2, cost: 2000 }, why: 'Invented calls miss the mess of real ones. Use them only next to real cases.' }] },
+      { q: 'How do you grade 150 summaries, again and again?',
+        opts: [
+          { t: 'Code checks for must-have facts, plus an LLM judge you checked against two people', fx: { acc: 4, comp: 4, cost: 2000 }, best: true, why: 'Cheap checks in code, fuzzy ones with a judge you have tested. Both run on every change.' },
+          { t: 'An LLM judge, without checking it', fx: { acc: -4 }, why: 'An untested judge can be confidently wrong, and you would never know.' },
+          { t: 'Read all of them by hand, every time', fx: { cost: 15000, lat: 0 }, why: 'Accurate once, impossible weekly. Hand reading is for finding failures, not for every run.' }] },
+      { q: 'The pass rate is 82%. What next?',
+        opts: [
+          { t: 'Read 40 failures by hand and group them by cause', fx: { acc: 6 }, best: true, why: 'Error analysis shows that half the failures are one thing: refund amounts dropped from long calls.' },
+          { t: 'Switch to the largest model', fx: { acc: 3, cost: 60000, lat: 900 }, why: 'Some gain, at four times the cost, without knowing what you fixed.' },
+          { t: 'Change the prompt until the number goes up', fx: { acc: 1, comp: -3 }, why: 'Random tweaks overfit the test set and break other cases.' }] },
+      { q: 'Finance asks for the cost per call. How do you work it out?',
+        opts: [
+          { t: 'Cost per correct summary, with retries, and send easy calls to a small model', fx: { cost: -60000, acc: -1 }, best: true, why: 'Cost per correct answer is the real number, and routing easy calls halves it.' },
+          { t: 'Copy the price per token from the provider’s page', fx: { cost: 10000, comp: -2 }, why: 'The price page forgets retries, long calls and failed answers.' },
+          { t: 'Ignore it until the first bill arrives', fx: { cost: 40000, comp: -5 }, why: 'A surprise bill at 50,000 calls a day ends projects.' }] },
+      { q: 'Transcripts include card numbers and addresses. What do you tell legal?',
+        opts: [
+          { t: 'Mask them before sending, check the vendor’s retention and region, and record it in the data register', fx: { comp: 25, lat: 100 }, best: true, why: 'Masking, a checked vendor and a written record are what a review can sign off.' },
+          { t: 'Send everything: summaries need the details', fx: { comp: -15 }, why: 'Card numbers are never needed for a summary, and sending them is a risk with no gain.' },
+          { t: 'Stop the project until the law is clearer', fx: { comp: 5, acc: -8 }, why: 'The rules are clear enough to follow today. Stopping loses the value for no reason.' }] }] },
+  { id: 'buildbuy', part: 4, title: 'The build-or-buy call', badge: 'Decider',
+    brief: 'Your insurer wants AI to read claim documents: 2 lakh pages a month. A vendor offers it at ₹4 a page. Your team says they can build it in four months. The COO wants an answer on Friday.',
+    start: { acc: 70, cost: 800000, lat: 5000, comp: 70 },
+    target: { acc: 90, cost: 600000, lat: 5000, comp: 85 },
+    steps: [
+      { q: 'Where do you start?',
+        opts: [
+          { t: 'Run the vendor and a quick prototype on the same 100 real claims, with an answer key', fx: { acc: 6, cost: 10000 }, best: true, why: 'The same test for both turns a sales pitch and a hunch into two numbers.' },
+          { t: 'Trust the vendor’s 98% accuracy claim', fx: { acc: -6 }, why: 'A vendor’s number is measured on their data, not your claims.' },
+          { t: 'Ask the engineers what they feel', fx: { acc: -2 }, why: 'Engineers are honest, but a feeling is not a comparison.' }] },
+      { q: 'The vendor gets 91%. Your two-week prototype gets 86%. How do you compare cost?',
+        opts: [
+          { t: 'Three-year cost: engineers, upkeep and hosting against per-page fees, seats and lock-in', fx: { cost: -150000, comp: 4 }, best: true, why: 'At this volume building wins from about month 18, if you can keep the team. Now the COO can choose.' },
+          { t: 'Compare only the price per page', fx: { cost: 50000 }, why: 'Per-page prices hide the engineers, the upkeep and the cost of leaving a vendor.' },
+          { t: 'Pick whichever is cheaper this quarter', fx: { cost: 100000, acc: -2 }, why: 'This quarter is the wrong horizon for a system you will run for years.' }] },
+      { q: 'Your prototype keeps misreading one field: the policy number format. What do you try first?',
+        opts: [
+          { t: 'A better prompt with examples, and a validator for the format', fx: { acc: 7, cost: 5000 }, best: true, why: 'The cheapest fix first: examples and a format check fix most field errors.' },
+          { t: 'Fine-tune a model straight away', fx: { acc: 5, cost: 120000 }, why: 'It can work, but it costs weeks for a problem a validator solves today.' },
+          { t: 'Give up and buy the vendor', fx: { cost: 150000 }, why: 'One fixable field is not a reason to change the whole decision.' }] },
+      { q: 'What does an adjuster see when the AI is unsure about a field?',
+        opts: [
+          { t: 'The value with its source highlighted and a confidence; low confidence goes to a person', fx: { acc: 5, comp: 12 }, best: true, why: 'Showing the evidence and routing doubt to people keeps errors out of payouts.' },
+          { t: 'Always fill it in automatically', fx: { acc: -4, comp: -12 }, why: 'Silent guesses become wrong payouts, and nobody knows which ones.' },
+          { t: 'Never fill anything in: show it as a suggestion only', fx: { acc: 0, lat: 2000 }, why: 'Safe, but adjusters retype everything and the time saving disappears.' }] },
+      { q: 'How do you prove it helped?',
+        opts: [
+          { t: 'Half the adjusters with it, half without, for four weeks: handling time and error rate', fx: { comp: 8, acc: 3 }, best: true, why: 'A control group shows what the AI changed, not what the season changed.' },
+          { t: 'A survey: do adjusters like it?', fx: { comp: -2 }, why: 'Liking it is good to know, but it does not measure time or errors.' },
+          { t: 'Compare this month with last month', fx: { comp: -3 }, why: 'Claims rise and fall with the season. Before and after cannot separate that from the AI.' }] }] },
   { id: 'incident', part: 5, title: 'The 2 a.m. agent incident', badge: 'Firefighter',
     brief: 'It is 2 a.m. Your refund agent’s token spend is up 12 times in an hour, and a user reports seeing someone else’s PAN and GSTIN in a reply. The 6-hour CERT-In clock has started. You are the incident lead.',
     start: { acc: 70, cost: 240000, lat: 6000, comp: 30 },
@@ -17125,6 +17225,36 @@ window.SCENARIOS = [
           { t: 'The bug in the tool is fixed', fx: { comp: 2, acc: 4 }, why: 'Necessary but not enough: the next tool error would loop again.' },
           { t: 'Nothing: the fallback is fine forever', fx: { acc: -10, comp: 4 }, why: 'Safe, but users lose the product. Fix it properly and bring it back carefully.' }] }] },
 
+  { id: 'launch', part: 7, title: 'Launch week', badge: 'Grower',
+    brief: 'Your AI tax-filing helper launches to 20,000 people on the waiting list. Each AI session costs you ₹6. The free plan has unlimited sessions. The target is 2,000 paying users in a month.',
+    start: { acc: 82, cost: 900000, lat: 2500, comp: 75 },
+    target: { acc: 88, cost: 300000, lat: 2500, comp: 85 },
+    steps: [
+      { q: 'Pricing, before the launch email goes out.',
+        opts: [
+          { t: 'Free plan with three sessions a month; ₹299 for unlimited, with fair use', fx: { cost: -400000 }, best: true, why: 'Free users see the value; heavy users pay; the cost of each free user has a ceiling.' },
+          { t: 'Keep unlimited free: growth first', fx: { cost: 300000 }, why: 'Every free session costs real money. Unlimited free can bankrupt a launch.' },
+          { t: 'One plan only, ₹999', fx: { cost: -500000, acc: -3 }, why: 'Few people pay ₹999 for a tool they have not tried. Growth stalls.' }] },
+      { q: 'A new user signs up. What happens first?',
+        opts: [
+          { t: 'They get one useful answer about their own Form 16 within two minutes', fx: { acc: 4 }, best: true, why: 'The first moment of value, fast, is what turns a sign-up into a user.' },
+          { t: 'A six-screen tour of every feature', fx: { acc: -2 }, why: 'Tours get skipped. People learn by getting something done.' },
+          { t: 'A 15-field profile form', fx: { acc: -4 }, why: 'Every field before value loses people. Ask later, when they trust you.' }] },
+      { q: 'You want to test a new onboarding. How?',
+        opts: [
+          { t: 'Pick the metric and the sample size first, and run until the sample is reached', fx: { acc: 3, comp: 4 }, best: true, why: 'Decided in advance, the result means something. Peeking and stopping early does not.' },
+          { t: 'Stop on day two because it looks good', fx: { comp: -4 }, why: 'Early winners often vanish. Stopping on a good day is how false wins ship.' },
+          { t: 'Change five things at once', fx: { comp: -2 }, why: 'If it works, you will not know which change did it.' }] },
+      { q: 'A rule changed and the bot now quotes an old deduction limit. What do you do?',
+        opts: [
+          { t: 'Update the source documents, add the change to the test set, show the rule’s date in answers', fx: { acc: 6, comp: 10 }, best: true, why: 'The harness around the model fixes it: fresh sources, a regression case and a visible date.' },
+          { t: 'Tell users to double-check everything', fx: { comp: -4, acc: -2 }, why: 'Pushing the work back to users destroys trust in a tax tool.' },
+          { t: 'Turn off all deduction answers for good', fx: { acc: -8 }, why: 'Safe, but it removes the reason people came.' }] },
+      { q: 'Week two: a paying user costs ₹180 a month and pays ₹299. What now?',
+        opts: [
+          { t: 'Cache common answers, send simple questions to a small model, track margin per user', fx: { cost: -150000, acc: -1 }, best: true, why: 'The margin grows without touching the price, and you can see it every week.' },
+          { t: 'Raise the price to ₹999', fx: { cost: -100000, acc: -2, comp: -2 }, why: 'Early users feel cheated, and growth stops before you learn anything.' },
+          { t: 'Ignore it: growth first, margins later', fx: { cost: 200000 }, why: 'At 2,000 users that gap is ₹2.4 lakh a month and growing.' }] }] },
   { id: 'golive', part: 8, title: 'GovTech go-live gate', badge: 'Gatekeeper',
     brief: 'The state grievance AI is due to launch in 10 days at a minister’s event. The system integrator (SI) is pushing to ship. STQC testing and a VAPT security audit have open findings, consent screens are half done, and officers override 1 in 4 AI suggestions in the pilot.',
     start: { acc: 74, cost: 180000, lat: 2400, comp: 45 },
@@ -26925,6 +27055,162 @@ Object.assign(window.HING = window.HING || {}, {
   'An email ticket at 2 a.m. is a slow way to stop a leak.': 'Raat 2 baje email ticket leak rokne ka dheema tareeka hai.',
   'Nobody: the system is tested, it will not fail': 'Koi nahi: system jaancha hua hai, fail nahi hoga',
   'Every system fails eventually. The question is how quickly you notice and stop it.': 'Har system kabhi na kabhi fail hota hai. Sawaal yeh hai ki aap kitni jaldi dhyaan dete hain aur rokte hain.',
+  /* ---- the first interview week ---- */
+  'The first interview week': 'Interviews ka pehla hafta',
+  'Listener': 'Listener',
+  'You are the PM for a new feature in a lending app: an AI assistant that explains why a loan was rejected. You have one week and five customer calls before the roadmap review.': 'Aap ek lending app ke naye feature ke PM hain: ek AI assistant jo samjhaata hai ki loan kyun reject hua. Roadmap review se pehle aapke paas ek hafta aur paanch customer calls hain.',
+  'Who do you call first?': 'Aap pehle kise call karte hain?',
+  'People whose loan was rejected in the last month': 'Woh log jinka loan pichhle mahine reject hua',
+  'They have the problem, and the memory is fresh. Their words become your evidence.': 'Problem unke paas hai, aur yaad taaza hai. Unke shabd aapka saboot bante hain.',
+  'Friends who might use the app one day': 'Dost jo shaayad kabhi app istemaal karein',
+  'Friendly guesses about the future are not evidence about a real problem.': 'Bhavishya ke baare mein dostana andaaze asli problem ka saboot nahi hain.',
+  'The sales team, who hear complaints every day': 'Sales team, jo roz shikaayatein sunti hai',
+  'Useful background, but second-hand. You still need the people themselves.': 'Kaam ki jaankari, par doosre haath ki. Aapko phir bhi khud un logon ki zaroorat hai.',
+  'The call starts. What do you ask first?': 'Call shuru hoti hai. Aap pehle kya poochhte hain?',
+  '"Tell me about the last time you were rejected. What did you do next?"': '"Mujhe pichhli baar ke baare mein bataaiye jab aap reject hue. Aapne aage kya kiya?"',
+  'Asking about what people did gives facts. You learn that most simply tried another lender.': 'Logon ne kya kiya, yeh poochhne se tathya milte hain. Aapko pata chalta hai ki zyaadatar ne bas doosre lender ko aazmaaya.',
+  '"Would you use an AI that explains rejections?"': '"Kya aap aisa AI istemaal karenge jo rejection samjhaaye?"',
+  'People say yes to be polite. Questions about the future predict little.': 'Log tameez mein haan keh dete hain. Bhavishya ke sawaal kam hi kuch bataate hain.',
+  'Show the prototype and ask what they think': 'Prototype dikhaaiye aur poochhiye unhe kaisa laga',
+  'Too early: they react to your solution before you understand their problem.': 'Bahut jaldi: aapke unki problem samajhne se pehle hi woh aapke solution par pratikriya dete hain.',
+  'Three of five say they only wanted to know what to fix. What do you write down?': 'Paanch mein se teen kehte hain ki woh bas jaanna chahte the ki kya theek karein. Aap kya likhte hain?',
+  'A problem statement: who, what they struggle with, and the evidence': 'Ek problem statement: kaun, kis cheez se pareshaan, aur saboot',
+  'A clear problem statement keeps the team from building the wrong thing well.': 'Saaf problem statement team ko galat cheez achhe se banaane se bachaata hai.',
+  'A list of ten features to build': 'Banaane ke liye das features ki list',
+  'Features before the problem is clear is how roadmaps fill up with guesses.': 'Problem saaf hone se pehle features, isi tarah roadmaps andaazon se bhar jaate hain.',
+  '"Users love the idea of AI"': '"Users ko AI ka idea bahut pasand hai"',
+  'Nobody said that, and it tells the team nothing they can act on.': 'Kisi ne yeh nahi kaha, aur isse team ko karne laayak kuch pata nahi chalta.',
+  'How big is the opportunity?': 'Mauka kitna bada hai?',
+  'Count rejected applicants a month, times the share who would reapply': 'Har mahine ke reject hue applicants giniye, guna dobaara apply karne waalon ka hissa',
+  'A bottom-up estimate from your own numbers is small, honest and easy to check.': 'Apne numbers se neeche se upar ka andaaza chhota, imaandaar aur jaanchne mein aasaan hota hai.',
+  '"If we get 1% of India’s 140 crore people…"': '"Agar hamein Bharat ke 140 crore logon ka 1% mil jaaye…"',
+  'Top-down percentages of the whole country are not a market size.': 'Poore desh ke upar se neeche percentages market size nahi hote.',
+  'Skip sizing: the feature is obviously good': 'Sizing chhodiye: feature saaf taur par achha hai',
+  'Without a size, nobody can compare this with the other ten ideas on the roadmap.': 'Size ke bina koi ise roadmap ke baaki das ideas se tol nahi sakta.',
+  'At the roadmap review the CFO asks: why this, and why now?': 'Roadmap review mein CFO poochhte hain: yeh kyun, aur abhi kyun?',
+  'Show one metric with a target: reapproval within 60 days, from 8% to 15%': 'Target ke saath ek metric dikhaaiye: 60 din mein dobaara approval, 8% se 15%',
+  'A metric with a target turns a wish into a bet the room can judge.': 'Target waala metric ek khwaahish ko aisi shart bana deta hai jise kamra parakh sake.',
+  '"AI is strategic for us"': '"AI hamaare liye strategic hai"',
+  'Every team says that. It does not answer the question.': 'Har team yeh kehti hai. Isse sawaal ka jawaab nahi milta.',
+  'Promise the whole assistant by next quarter': 'Agle quarter tak poore assistant ka vaada kijiye',
+  'A big promise with no evidence is the fastest way to lose the room’s trust.': 'Bina saboot ka bada vaada kamre ka bharosa khone ka sabse tez tareeka hai.',
+  /* ---- the eval and cost review ---- */
+  'The eval and cost review': 'Eval aur kharche ka review',
+  'Measurer': 'Measurer',
+  'Your summariser for call-centre notes is ready to grow from 500 to 50,000 calls a day. Finance wants a cost per call, legal wants to know what data leaves the building, and your test set is 12 hand-picked examples.': 'Call-centre notes ka aapka summariser roz 500 se 50,000 calls tak badhne ko taiyaar hai. Finance ko har call ka kharcha chahiye, legal jaanna chahta hai ki kaunsa data bahar jaata hai, aur aapka test set 12 chune hue examples hain.',
+  'First, the test set. What do you do with the 12 examples?': 'Pehle test set. 12 examples ka aap kya karte hain?',
+  'Grow it to 150 real calls, with the right summary written first, hard cases included': 'Ise 150 asli calls tak badhaaiye, sahi summary pehle likhi hui, mushkil cases samet',
+  'A test set that looks like real traffic is the only number worth defending.': 'Asli traffic jaisa dikhne waala test set hi bachaav ke laayak number deta hai.',
+  'Keep the 12: they all pass': '12 hi rakhiye: sab paas hote hain',
+  'Twelve easy cases that pass tell you nothing about the other 49,988 calls.': 'Paas hone waale baarah aasaan cases baaki 49,988 calls ke baare mein kuch nahi bataate.',
+  'Ask the model to invent 500 test calls': 'Model se 500 test calls gadhne ko kahiye',
+  'Invented calls miss the mess of real ones. Use them only next to real cases.': 'Gadhi hui calls mein asli calls ki uljhan nahi hoti. Unhe sirf asli cases ke saath istemaal kijiye.',
+  'How do you grade 150 summaries, again and again?': 'Aap 150 summaries ko baar-baar kaise grade karte hain?',
+  'Code checks for must-have facts, plus an LLM judge you checked against two people': 'Zaroori tathyon ke liye code checks, aur ek LLM judge jise aapne do logon se milaakar jaancha',
+  'Cheap checks in code, fuzzy ones with a judge you have tested. Both run on every change.': 'Saste checks code mein, dhundhle checks jaanche hue judge se. Dono har badlaav par chalte hain.',
+  'An LLM judge, without checking it': 'Ek LLM judge, bina jaanche',
+  'An untested judge can be confidently wrong, and you would never know.': 'Bina jaancha judge bharose ke saath galat ho sakta hai, aur aapko kabhi pata nahi chalega.',
+  'Read all of them by hand, every time': 'Har baar sab haath se padhiye',
+  'Accurate once, impossible weekly. Hand reading is for finding failures, not for every run.': 'Ek baar sahi, har hafte naamumkin. Haath se padhna failures dhoondhne ke liye hai, har run ke liye nahi.',
+  'The pass rate is 82%. What next?': 'Pass rate 82% hai. Aage kya?',
+  'Read 40 failures by hand and group them by cause': '40 failures haath se padhiye aur unhe kaaran ke hisaab se samoohon mein baantiye',
+  'Error analysis shows that half the failures are one thing: refund amounts dropped from long calls.': 'Error analysis dikhaata hai ki aadhe failures ek hi cheez hain: lambi calls se refund ki rakam chhoot jaati hai.',
+  'Switch to the largest model': 'Sabse bade model par jaaiye',
+  'Some gain, at four times the cost, without knowing what you fixed.': 'Thoda faayda, chaar guna kharche par, bina jaane ki aapne kya theek kiya.',
+  'Change the prompt until the number goes up': 'Number badhne tak prompt badaliye',
+  'Random tweaks overfit the test set and break other cases.': 'Andaaze ke badlaav test set par fit ho jaate hain aur doosre cases tod dete hain.',
+  'Finance asks for the cost per call. How do you work it out?': 'Finance har call ka kharcha maangta hai. Aap ise kaise nikaalte hain?',
+  'Cost per correct summary, with retries, and send easy calls to a small model': 'Har sahi summary ka kharcha, retries samet, aur aasaan calls chhote model ko bhejiye',
+  'Cost per correct answer is the real number, and routing easy calls halves it.': 'Har sahi jawaab ka kharcha hi asli number hai, aur aasaan calls route karne se yeh aadha ho jaata hai.',
+  'Copy the price per token from the provider’s page': 'Provider ke page se har token ka daam copy kijiye',
+  'The price page forgets retries, long calls and failed answers.': 'Daam waala page retries, lambi calls aur fail jawaab bhool jaata hai.',
+  'Ignore it until the first bill arrives': 'Pehla bill aane tak ise chhod dijiye',
+  'A surprise bill at 50,000 calls a day ends projects.': 'Roz 50,000 calls par achaanak aaya bill projects khatam kar deta hai.',
+  'Transcripts include card numbers and addresses. What do you tell legal?': 'Transcripts mein card numbers aur pate hain. Aap legal ko kya bataate hain?',
+  'Mask them before sending, check the vendor’s retention and region, and record it in the data register': 'Bhejne se pehle unhe chhupaaiye, vendor ki retention aur region jaanchiye, aur data register mein likhiye',
+  'Masking, a checked vendor and a written record are what a review can sign off.': 'Masking, jaancha hua vendor aur likhit record hi woh hain jin par review sign kar sake.',
+  'Send everything: summaries need the details': 'Sab bhejiye: summaries ko details chahiye',
+  'Card numbers are never needed for a summary, and sending them is a risk with no gain.': 'Summary ke liye card numbers kabhi nahi chahiye, aur unhe bhejna bina faayde ka khatra hai.',
+  'Stop the project until the law is clearer': 'Kaanoon saaf hone tak project rokiye',
+  'The rules are clear enough to follow today. Stopping loses the value for no reason.': 'Niyam aaj maanne ke liye kaafi saaf hain. Rokna bina wajah value kho deta hai.',
+  /* ---- the build-or-buy call ---- */
+  'The build-or-buy call': 'Banaayein ya khareedein ka faisla',
+  'Decider': 'Decider',
+  'Your insurer wants AI to read claim documents: 2 lakh pages a month. A vendor offers it at ₹4 a page. Your team says they can build it in four months. The COO wants an answer on Friday.': 'Aapki insurance company chahti hai ki AI claim documents padhe: mahine mein 2 lakh pages. Ek vendor ₹4 per page par deta hai. Aapki team kehti hai ki woh chaar mahine mein bana sakti hai. COO ko Friday tak jawaab chahiye.',
+  'Where do you start?': 'Aap kahan se shuru karte hain?',
+  'Run the vendor and a quick prototype on the same 100 real claims, with an answer key': 'Vendor aur ek jaldi bane prototype ko unhi 100 asli claims par chalaaiye, answer key ke saath',
+  'The same test for both turns a sales pitch and a hunch into two numbers.': 'Dono ke liye ek hi test, sales pitch aur andaaze ko do numbers mein badal deta hai.',
+  'Trust the vendor’s 98% accuracy claim': 'Vendor ke 98% accuracy ke daave par bharosa kijiye',
+  'A vendor’s number is measured on their data, not your claims.': 'Vendor ka number unke data par naapa gaya hai, aapke claims par nahi.',
+  'Ask the engineers what they feel': 'Engineers se poochhiye unhe kya lagta hai',
+  'Engineers are honest, but a feeling is not a comparison.': 'Engineers imaandaar hain, par ehsaas tulna nahi hai.',
+  'The vendor gets 91%. Your two-week prototype gets 86%. How do you compare cost?': 'Vendor ko 91% milta hai. Aapke do hafte ke prototype ko 86%. Aap kharche ki tulna kaise karte hain?',
+  'Three-year cost: engineers, upkeep and hosting against per-page fees, seats and lock-in': 'Teen saal ka kharcha: engineers, dekhbhaal aur hosting banaam per-page fees, seats aur lock-in',
+  'At this volume building wins from about month 18, if you can keep the team. Now the COO can choose.': 'Is volume par banaana lagbhag 18ve mahine se jeet-ta hai, agar aap team rakh sakein. Ab COO chun sakte hain.',
+  'Compare only the price per page': 'Sirf per page daam ki tulna kijiye',
+  'Per-page prices hide the engineers, the upkeep and the cost of leaving a vendor.': 'Per-page daam engineers, dekhbhaal aur vendor chhodne ka kharcha chhupa dete hain.',
+  'Pick whichever is cheaper this quarter': 'Jo is quarter mein sasta ho, woh chuniye',
+  'This quarter is the wrong horizon for a system you will run for years.': 'Saalon chalne waale system ke liye yeh quarter galat paimaana hai.',
+  'Your prototype keeps misreading one field: the policy number format. What do you try first?': 'Aapka prototype ek field baar-baar galat padhta hai: policy number ka format. Aap pehle kya aazmaate hain?',
+  'A better prompt with examples, and a validator for the format': 'Examples ke saath behtar prompt, aur format ke liye ek validator',
+  'The cheapest fix first: examples and a format check fix most field errors.': 'Sabse sasta fix pehle: examples aur format check zyaadatar field errors theek kar dete hain.',
+  'Fine-tune a model straight away': 'Seedhe model fine-tune kijiye',
+  'It can work, but it costs weeks for a problem a validator solves today.': 'Kaam kar sakta hai, par yeh us problem ke liye hafton leta hai jise validator aaj hal kar deta hai.',
+  'Give up and buy the vendor': 'Haar maaniye aur vendor khareediye',
+  'One fixable field is not a reason to change the whole decision.': 'Ek theek ho sakne waala field poora faisla badalne ki wajah nahi hai.',
+  'What does an adjuster see when the AI is unsure about a field?': 'Jab AI kisi field ke baare mein pakka nahi hota to adjuster kya dekhta hai?',
+  'The value with its source highlighted and a confidence; low confidence goes to a person': 'Value, uska source highlight karke aur ek confidence; kam confidence waala insaan ke paas jaata hai',
+  'Showing the evidence and routing doubt to people keeps errors out of payouts.': 'Saboot dikhaana aur shak ko insaanon tak bhejna payouts mein galtiyaan aane se rokta hai.',
+  'Always fill it in automatically': 'Hamesha apne aap bhar dijiye',
+  'Silent guesses become wrong payouts, and nobody knows which ones.': 'Chupchaap andaaze galat payouts ban jaate hain, aur kisi ko pata nahi chalta ki kaunse.',
+  'Never fill anything in: show it as a suggestion only': 'Kabhi kuch mat bhariye: sirf sujhaav ki tarah dikhaaiye',
+  'Safe, but adjusters retype everything and the time saving disappears.': 'Surakshit, par adjusters sab dobaara type karte hain aur samay ki bachat gaayab ho jaati hai.',
+  'How do you prove it helped?': 'Aap kaise saabit karte hain ki isne madad ki?',
+  'Half the adjusters with it, half without, for four weeks: handling time and error rate': 'Aadhe adjusters iske saath, aadhe bina, chaar hafte: handling time aur error rate',
+  'A control group shows what the AI changed, not what the season changed.': 'Control group dikhaata hai ki AI ne kya badla, mausam ne nahi.',
+  'A survey: do adjusters like it?': 'Ek survey: kya adjusters ko yeh pasand hai?',
+  'Liking it is good to know, but it does not measure time or errors.': 'Pasand jaanna achha hai, par isse samay ya galtiyaan nahi naapi jaatin.',
+  'Compare this month with last month': 'Is mahine ki pichhle mahine se tulna kijiye',
+  'Claims rise and fall with the season. Before and after cannot separate that from the AI.': 'Claims mausam ke saath ghat-te badhte hain. Pehle aur baad ki tulna ise AI se alag nahi kar sakti.',
+  /* ---- launch week ---- */
+  'Launch week': 'Launch ka hafta',
+  'Grower': 'Grower',
+  'Your AI tax-filing helper launches to 20,000 people on the waiting list. Each AI session costs you ₹6. The free plan has unlimited sessions. The target is 2,000 paying users in a month.': 'Aapka AI tax-filing helper waiting list ke 20,000 logon ke liye launch hota hai. Har AI session aapko ₹6 ka padta hai. Free plan mein unlimited sessions hain. Target ek mahine mein 2,000 paying users ka hai.',
+  'Pricing, before the launch email goes out.': 'Launch email jaane se pehle pricing.',
+  'Free plan with three sessions a month; ₹299 for unlimited, with fair use': 'Free plan mein mahine ke teen sessions; ₹299 mein unlimited, fair use ke saath',
+  'Free users see the value; heavy users pay; the cost of each free user has a ceiling.': 'Free users value dekhte hain; zyaada istemaal karne waale paisa dete hain; har free user ke kharche ki ek chhat hai.',
+  'Keep unlimited free: growth first': 'Unlimited free rakhiye: pehle growth',
+  'Every free session costs real money. Unlimited free can bankrupt a launch.': 'Har free session asli paisa leta hai. Unlimited free ek launch ko diwaaliya kar sakta hai.',
+  'One plan only, ₹999': 'Sirf ek plan, ₹999',
+  'Few people pay ₹999 for a tool they have not tried. Growth stalls.': 'Bina aazmaaye tool ke liye kam log ₹999 dete hain. Growth ruk jaati hai.',
+  'A new user signs up. What happens first?': 'Ek naya user sign up karta hai. Pehle kya hota hai?',
+  'They get one useful answer about their own Form 16 within two minutes': 'Do minute ke andar unhe apne Form 16 par ek kaam ka jawaab milta hai',
+  'The first moment of value, fast, is what turns a sign-up into a user.': 'Value ka pehla pal, jaldi, hi sign-up ko user banaata hai.',
+  'A six-screen tour of every feature': 'Har feature ka chhe screen ka tour',
+  'Tours get skipped. People learn by getting something done.': 'Tours chhod diye jaate hain. Log kuch karke seekhte hain.',
+  'A 15-field profile form': '15 fields ka profile form',
+  'Every field before value loses people. Ask later, when they trust you.': 'Value se pehle har field log ganvaata hai. Baad mein poochhiye, jab woh bharosa karein.',
+  'You want to test a new onboarding. How?': 'Aap naya onboarding test karna chahte hain. Kaise?',
+  'Pick the metric and the sample size first, and run until the sample is reached': 'Pehle metric aur sample size chuniye, aur sample poora hone tak chalaaiye',
+  'Decided in advance, the result means something. Peeking and stopping early does not.': 'Pehle se tay ho to nateeje ka matlab hai. Beech mein jhaankna aur jaldi rokna bekaar hai.',
+  'Stop on day two because it looks good': 'Doosre din rok dijiye kyunki achha lag raha hai',
+  'Early winners often vanish. Stopping on a good day is how false wins ship.': 'Shuru ke vijeta aksar gaayab ho jaate hain. Achhe din rokne se hi jhoothi jeet ship hoti hai.',
+  'Change five things at once': 'Ek saath paanch cheezein badaliye',
+  'If it works, you will not know which change did it.': 'Agar kaam kare, to aapko pata nahi chalega ki kis badlaav ne kiya.',
+  'A rule changed and the bot now quotes an old deduction limit. What do you do?': 'Ek niyam badla aur bot ab puraani deduction seema bataata hai. Aap kya karte hain?',
+  'Update the source documents, add the change to the test set, show the rule’s date in answers': 'Source documents update kijiye, badlaav ko test set mein jodiye, jawaabon mein niyam ki taareekh dikhaaiye',
+  'The harness around the model fixes it: fresh sources, a regression case and a visible date.': 'Model ke chaaron taraf ka harness ise theek karta hai: taaza sources, ek regression case aur dikhti taareekh.',
+  'Tell users to double-check everything': 'Users se kahiye ki sab dobaara jaanchein',
+  'Pushing the work back to users destroys trust in a tax tool.': 'Kaam wapas users par daalna tax tool par bharosa khatam kar deta hai.',
+  'Turn off all deduction answers for good': 'Saare deduction jawaab hamesha ke liye band kijiye',
+  'Safe, but it removes the reason people came.': 'Surakshit, par isse woh wajah hi hat jaati hai jiske liye log aaye the.',
+  'Week two: a paying user costs ₹180 a month and pays ₹299. What now?': 'Doosra hafta: ek paying user mahine mein ₹180 ka padta hai aur ₹299 deta hai. Ab kya?',
+  'Cache common answers, send simple questions to a small model, track margin per user': 'Aam jawaab cache kijiye, saral sawaal chhote model ko bhejiye, har user ka margin track kijiye',
+  'The margin grows without touching the price, and you can see it every week.': 'Daam chhuye bina margin badhta hai, aur aap ise har hafte dekh sakte hain.',
+  'Raise the price to ₹999': 'Daam ₹999 kar dijiye',
+  'Early users feel cheated, and growth stops before you learn anything.': 'Shuru ke users thage hue mehsoos karte hain, aur aapke kuch seekhne se pehle growth ruk jaati hai.',
+  'Ignore it: growth first, margins later': 'Ise chhodiye: pehle growth, margin baad mein',
+  'At 2,000 users that gap is ₹2.4 lakh a month and growing.': '2,000 users par yeh fark mahine ka ₹2.4 lakh hai aur badh raha hai.',
   /* ---- glossary families ---- */
   'The latency trio': 'Latency ki tikdi',
   'How long the screen stays empty': 'Screen kitni der khaali rehti hai',
@@ -27079,7 +27365,7 @@ Object.assign(window.HING = window.HING || {}, {
   'Best': 'Sabse achha',
   'Play again': 'Phir kheliye',
   'All boss levels': 'Saare boss levels',
-  'Boss levels: four decision games': 'Boss levels: faislon ke chaar khel',
+  'Boss levels: eight decision games': 'Boss levels: faislon ke aath khel',
   'Five minutes each. Every choice moves accuracy, cost, latency and compliance. There is rarely a choice that helps all four; the post-mortem shows the strongest path and why.': 'Har ek paanch minute ka. Har chunaav accuracy, kharcha, latency aur compliance ko hilaata hai. Aisa chunaav kam hi hota hai jo chaaron ki madad kare; post-mortem sabse mazboot raasta aur uski wajah dikhaata hai.',
   'Play': 'Kheliye',
   'Boss levels': 'Boss levels',
@@ -29049,6 +29335,8 @@ Object.assign(window.HING = window.HING || {}, {
     "Experienced route: {n} hafte, hafte mein lagbhag {avg} ghante (sabse vyast hafta lagbhag {max}).",
   "Full route: {n} weeks, about {avg} hours a week (the busiest week is about {max}).":
     "Full route: {n} hafte, hafte mein lagbhag {avg} ghante (sabse vyast hafta lagbhag {max}).",
+  "That is the course itself. Extra practice, reviews and the plan's parking lot are on top, and up to you.":
+    "Yeh khud course ka samay hai. Alag se practice, reviews aur plan ka parking lot iske upar hain, aur aapki marzi par.",
   "Use the Experienced route":
     "Experienced route use kijiye",
   "Use the Full route":
@@ -55098,7 +55386,7 @@ function play(sc, root, done) {
 function scenarios(sel) {
   const w = h('div', { class: 'wrap' });
   w.appendChild(h('header', { class: 'phead' }, [h('div', { class: 'eyebrow' }, [h('span', { text: T('Practise and check') })]),
-    h('h1', { text: T('Boss levels: four decision games') }),
+    h('h1', { text: T('Boss levels: eight decision games') }),
     h('p', { text: T('Five minutes each. Every choice moves accuracy, cost, latency and compliance. There is rarely a choice that helps all four; the post-mortem shows the strongest path and why.') })]));
   const one = SC().find(x => x.id === sel);
   if (one) { w.appendChild(play(one, w)); return w; }
@@ -55713,7 +56001,7 @@ function practiceMenu(){
 
   /* four short decision games, each ending in a badge (P1-8) */
   w.appendChild(h('a',{class:'card act bossentry',href:'#/scenarios'},[h('span',{class:'pill',text:TR('New')}),
-    h('h3',{text:TR('Boss levels: four decision games')}),
+    h('h3',{text:TR('Boss levels: eight decision games')}),
     h('p',{text:TR('Five minutes each. Every choice moves accuracy, cost, latency and compliance. There is rarely a choice that helps all four; the post-mortem shows the strongest path and why.')}),
     h('span',{class:'go',text:TR('Play')+'  →'})]));
   w.appendChild(h('h2',{class:'sec',text:'Drill one domain'}));
@@ -57583,7 +57871,7 @@ function routePicker(){
     box.appendChild(h('h2',{class:'sec',text:T('Which route fits you?')}));
     box.appendChild(h('p',{class:'dim',text:T('Both routes end with the same project and the same proof. The Experienced route is for people who have done product work before: the product chapters become short refresher quizzes.')}));
     box.appendChild(h('div',{class:'rpopts'},['full','experienced'].map(n=>h('div',{class:'rpopt'+(cur===n?' on':'')},[
-      h('p',{class:'rpline',text:routeLine(n)}),
+      h('p',{class:'rpline',text:routeLine(n)+' '+T("That is the course itself. Extra practice, reviews and the plan's parking lot are on top, and up to you.")}),
       cur===n?h('span',{class:'pill ok',text:T('Your route')})
         :h('button',{class:'sm rpuse rpuse-'+n,onclick:()=>setRoute(n)},T(n==='experienced'?'Use the Experienced route':'Use the Full route'))]))));
     box.appendChild(h('p',{class:'dim small',text:T('You can switch at any time. Your ticks, known chapters and notes stay as they are.')}));
@@ -57735,7 +58023,8 @@ function renderChapter(c){
       h('span',{class:'dot'}),h('span',{text:c.minutes>=120?'several sittings':'one sitting'})]),
     h('div',{class:'chnum',text:String(c.num).padStart(2,'0')}),
     h('h1',{text:T(c.title)}),
-    h('p',{class:'concept',text:T(c.concept)}),
+    /* on a phone the summary shows three lines; a tap shows the rest */
+    h('p',{class:'concept',text:T(c.concept),onclick:e=>e.currentTarget.classList.toggle('open')}),
     /* where you are in the machine: the hop, the pass, and why the idea exists */
     window.ATLASUI?window.ATLASUI.pill(c):null]));
   /* Play first, read second: the chapter's first picture opens it, before any
@@ -58285,7 +58574,7 @@ function lessonize(w,c){
   pre.filter(n=>keep.has(n)&&n!==head).forEach(n=>p1.appendChild(n));
   /* "Read it as a story" stays in sight: the book chapter is meant to come first */
   const story1=info.querySelector('a.story');
-  if(story1){ story1.textContent='\u275d '+T('Read it as a story first'); p1.insertBefore(h('nav',{class:'chtrail lstory'},[story1]),head?head.nextSibling:p1.firstChild); }
+  if(story1){ story1.textContent='\u275d '+T('Read it as a story first'); const op1=p1.querySelector(':scope > .opener'); p1.insertBefore(h('nav',{class:'chtrail lstory'},[story1]),op1?op1.nextSibling:head?head.nextSibling:p1.firstChild); }
   p1.appendChild(info);
   const parts=segs.map((sg,i)=>{
     const el=i===0?p1:h('div',{class:'lpart'});
@@ -58823,7 +59112,7 @@ function pageStart(){
       h('span',{text:T('the playbook, the book, the plan and the curriculum, week by week')})]),
     h('h1',{text:T('Your route')}),
     /* which route, and its hours a week (Phase 3c and 3.4); change it on the home page */
-    h('p',{class:'routewhich'},[h('b',{text:routeLine(R.name==='experienced'?'experienced':'full')+' '}),
+    h('p',{class:'routewhich'},[h('b',{text:routeLine(R.name==='experienced'?'experienced':'full')+' '}),h('span',{class:'dim',text:T("That is the course itself. Extra practice, reviews and the plan's parking lot are on top, and up to you.")+' '}),
       h('a',{href:'#/',text:T('Change route')+' \u2192'})]),
     R.name==='experienced'?h('p',{text:T('Each week does its chapters in order. The product chapters and the basics are short quizzes: pass one and the chapter counts as known, with the product ones on one page. Every AI chapter is kept whole. The book stays open beside you, but it is not on this route.')}):h('p',{text:T('Each week reads a chapter of the book, the story, and then does the chapter here that practises it, the same day or the next. Month 1 is the product half, with no code and nothing to install. On a day when ten minutes feels like too much, do one page and tick it anyway.')})]));
   /* The best picture of how a model works stays one tap away on either route (P0-2),

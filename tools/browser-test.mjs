@@ -37,6 +37,11 @@ const text = (page, sel) => page.evaluate(s => {
 const mainText = page => text(page, '#main');
 /* Going to the hash the page is already on fires no hashchange, so nothing
    re-renders. A revisit has to be a real load. */
+/* The worksheet's reading panel: its frame can take a moment to attach on a slow machine. */
+const appFrame = async page => {
+  for (let i = 0; i < 75; i++) { const f = page.frames().find(x => /\/app\//.test(x.url())); if (f) return f; await page.waitForTimeout(200); }
+  throw new Error('the reading panel never loaded the app');
+};
 const revisit = async page => {
   await page.reload();
   await page.waitForFunction(() => window.CONTENT && window.STUDIO && document.querySelector('#main'));
@@ -1502,7 +1507,7 @@ console.log('\n— the worksheet opens the app, the book and the plan beside its
   await pg.waitForFunction(() => !document.getElementById('ws-reader').hidden && /\/app\/#\/ch\/a3$/.test(document.querySelector('#ws-reader .rd-frame').src));
   ok(pg.url() === url0 && await pg.evaluate(() => /\/app\/#\/ch\/a3$/.test(document.querySelector('#ws-reader .rd-new').href)),
      'a chapter link opens beside the worksheet, which stays where it was, with a way to a new tab');
-  const fr = pg.frame({ url: /\/app\// });
+  const fr = await appFrame(pg);
   await fr.waitForFunction(() => window.STORE && document.querySelector('#main'));
   await fr.evaluate(() => { window.STORE.S.done.a3 = Date.now(); window.STORE.flush(); });
   await pg.waitForFunction(() => document.querySelector('#t1 [data-ch="a3"]').classList.contains('done'));
@@ -1528,7 +1533,7 @@ console.log('\n— the worksheet and the app agree about who you are —');
   await pg.waitForSelector('#t1 [data-ch="a3"] a');
   await pg.click('#t1 [data-ch="a3"] a');
   await pg.waitForFunction(() => !document.getElementById('ws-reader').hidden && /\/app\//.test(document.querySelector('#ws-reader .rd-frame').src));
-  const fr = pg.frame({ url: /\/app\// });
+  const fr = await appFrame(pg);
   await fr.waitForFunction(() => window.REMOTE && window.CONTENT && document.querySelector('#main'));
   await pg.waitForTimeout(1500);
   ok(await fr.evaluate(async () => { const u = await window.REMOTE.me(); return !!u && u.login === 'wssignin'; }),
@@ -2393,7 +2398,7 @@ console.log('\n— boss levels, glossary families, the guardrail map, flash card
   await boot(d.page, '#/practice');
   ok(await d.page.locator('a.bossentry[href="#/scenarios"]').count() === 1, 'practice offers the boss levels');
   await boot(d.page, '#/scenarios');
-  ok(await d.page.locator('a.bosscard').count() === 4, 'there are four boss levels');
+  ok(await d.page.locator('a.bosscard').count() === 8, 'there are eight boss levels, one for each part of the course');
   await boot(d.page, '#/scenarios/incident');
   const m0 = await d.page.evaluate(() => [...document.querySelectorAll('.boss .bmv')].map(e => e.textContent).join('|'));
   let steps = 0;
@@ -2439,6 +2444,28 @@ console.log('\n— boss levels, glossary families, the guardrail map, flash card
   await d.page.waitForTimeout(300);
   ok(await d.page.evaluate(() => !!document.querySelector('.partend a.bossmile[href="#/scenarios/incident"]') && document.querySelectorAll('.partend .cheatmodels li').length === 5 && !!document.querySelector('.partend .cheat [data-fig]')),
      'the last chapter of Part V ends with its five mental models, its core picture and its boss level');
+  await d.ctx.close();
+}
+
+/* Every part ends with a boss level; the route says its hours are the course itself. */
+console.log('\n— a boss level for every part, and honest hours —');
+{
+  const d = await newDevice(false);
+  await boot(d.page, '#/library');
+  const parts = await d.page.evaluate(() => { const by = {}; window.CHAPTERS.forEach(c => { by[c.part] = c.id; }); return by; });
+  const want = { 6: 'discovery', 1: 'arch', 2: 'ragfix', 3: 'evalcost', 4: 'buildbuy', 5: 'incident', 7: 'launch', 8: 'golive' };
+  const missing = [];
+  for (const [part, id] of Object.entries(want)) {
+    await d.page.goto(B + '/app/#/ch/' + parts[part]); await d.page.waitForFunction(() => document.querySelector('#main .chead'));
+    if (!await d.page.evaluate(id => !!document.querySelector('a.bossmile[href="#/scenarios/' + id + '"]') && document.querySelectorAll('.cheat .cheatmodels li').length === 5, id)) missing.push(part + ':' + id);
+  }
+  ok(!missing.length, 'the last chapter of every part offers its boss level and its one-page recap', missing.join());
+  await boot(d.page, '#/scenarios/buildbuy');
+  let n = 0;
+  while (await d.page.locator('.boss button.bossopt:not(:disabled)').count()) { await d.page.locator('.boss button.bossopt:not(:disabled)').nth(1).click(); n++; await d.page.locator('.boss > button.primary').click(); }
+  ok(n === 5 && /Decider/.test(await text(d.page, '.bossbadge')) && /Best:/.test(await text(d.page, '.bosslog')), 'a weaker path still earns the badge, and the post-mortem shows the best calls', String(n));
+  await boot(d.page, '#/start', { focus: true });
+  ok(/about 3 hours a week/.test(await text(d.page, '.routewhich')) && /That is the course itself/.test(await text(d.page, '.routewhich')), 'the route gives the honest hours, and says practice is on top', await text(d.page, '.routewhich'));
   await d.ctx.close();
 }
 
