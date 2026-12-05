@@ -249,6 +249,8 @@ function render(M, lang) {
     const tryBy = Object.fromEntries(t.tries.map(x => [x.id, x])), weekBy = Object.fromEntries(t.weeks.map(w => [w.n, w]));
     const parts = [];
     parts.push(`<p class="intro">${esc(pick(t.intro, t.introHi))}</p>`);
+    /* the topic's picture first, before the list (Dec 2026: every section opens with a picture) */
+    if (t.figs.length) parts.push(`<div class="wsfigs"><div class="wsfig" data-fig="${t.figs[0]}"></div></div>`);
     /* 1. the steps, one list, in the order to do them */
     let lastWeek = null;
     const rows = t.path.map(e => {
@@ -258,8 +260,6 @@ function render(M, lang) {
       return head + row;
     }).join('');
     parts.push(`<h3>${L.pathTitle}</h3><ol class="items path">${rows}</ol>`);
-    /* one picture of the topic, after its steps; the rest are in the extras */
-    if (t.figs.length) parts.push(`<div class="wsfigs"><div class="wsfig" data-fig="${t.figs[0]}"></div></div>`);
     /* 2. finishing the topic: the project step, what you should be able to say, your own words */
     const fin = [];
     if (t.n === 0) fin.push(`<p class="sm">${L.readyLead}</p>` + before());
@@ -268,7 +268,8 @@ function render(M, lang) {
       t.stage.endWith.map((e, i) => `<li><label class="chk"><input type="checkbox" data-tick="${t.id}-e${i + 1}"><span>${esc(plain(pick(e, M.H[e] || e)))}</span></label></li>`).join('') + '</ul></div>');
     fin.push(`<div class="mine"><label class="chk can"><input type="checkbox" data-can="${t.id}"><span>${t.n === 0 ? L.ready : L.can}</span></label>` +
       `<label class="nt"><span>${L.notes}</span><textarea data-note="${t.id}" rows="3" placeholder="${esc(L.notesPh)}"></textarea></label></div>`);
-    parts.push(`<div class="finish"><h3>${t.n === 0 ? L.readyTitle : L.finishTitle}</h3>${fin.join('')}</div>`);
+    /* folded, so the steps lead; it opens itself when every step is done */
+    parts.push(`<details class="finish"><summary><h3>${t.n === 0 ? L.readyTitle : L.finishTitle}</h3><span class="sm">${esc(L.finishHint)}</span></summary>${fin.join('')}</details>`);
     /* 3. everything else, folded away */
     const extra = [];
     if (t.figs.length > 1) extra.push(`<div class="wsfigs">${t.figs.slice(1).map(id => `<div class="wsfig" data-fig="${id}"></div>`).join('')}</div>`);
@@ -284,7 +285,7 @@ function render(M, lang) {
     const tnav = `<nav class="tnav">` + (prev ? `<a class="tprev" href="#${prev.id}">&lsaquo; ${esc(fill(L.prevTopic, { n: prev.n }))}</a>` : '<span></span>') +
       (next ? `<a class="tnext" href="#${next.id}">${esc(fill(L.nextTopic, { n: next.n, t: pick(next.short, next.shortHi) }))} &rsaquo;</a>` : '') + `</nav>`;
     return `<section class="topic" id="${t.id}" data-topic="${t.id}"><div class="thead">` +
-      `<span class="tn">${t.n}</span><span class="tof">${esc(fill(L.topicOf, { n: t.n, of: last }))}</span>` +
+      `<span class="tn">${t.n}</span><span class="tic" data-ic-for="${esc(pick(t.title, t.hi))}" aria-hidden="true"></span><span class="tof">${esc(fill(L.topicOf, { n: t.n, of: last }))}</span>` +
       `<h2 class="tt">${esc(pick(t.title, t.hi))}</h2>` +
       `<span class="tprog"><span class="pbar"><i></i></span><span class="tc"></span></span><span class="tcan" hidden>✓</span></div>` +
       `<div class="tbody">${parts.join('')}</div>${tnav}</section>`;
@@ -523,6 +524,26 @@ body.reading{padding-right:min(62vw,1100px)}
 body.reading header.bar{position:sticky}
 .it.reading{background:var(--accent-wash);border-radius:6px}
 @media (max-width:900px){.reader{width:100vw;border-left:0}body.reading{padding-right:0;overflow:hidden}.rd-close span{display:none}}
+/* Dec 2026: simpler topics. The topic's drawing beside its number, step details on a tap, the finish block folded */
+.thead{grid-template-columns:auto auto 1fr auto}
+.thead .tn{grid-column:1}.thead .tic{grid-column:2;grid-row:1/3;width:2.6rem;height:2.6rem;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--hot) 12%,var(--raised));border:1.5px solid color-mix(in srgb,var(--hot) 40%,transparent)}
+.thead .tic svg{width:1.45rem;height:1.45rem}.thead .tic path{fill:none;stroke:var(--hot);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.thead .tof,.thead .tt{grid-column:3}.thead .tprog{grid-column:4}
+@media (max-width:560px){.thead{grid-template-columns:auto auto 1fr}.thead .tprog{grid-column:1/4}}
+.path .it{cursor:pointer}
+.path .it .sw{display:none}
+.path .it.open .sw{display:block;animation:atin .2s ease}
+.path .it .ib::after{content:'\\203A';margin-left:.35rem;color:var(--muted);display:inline-block;transition:transform .2s}
+.path .it.open .ib::after{transform:rotate(90deg)}
+.path .it.now .ib::after{content:attr(data-next)}
+@keyframes atin{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:none}}
+details.finish{margin-top:1.2rem;border-top:2px solid var(--rule);padding-top:.4rem}
+details.finish>summary{cursor:pointer;list-style:none;display:flex;flex-wrap:wrap;align-items:baseline;gap:.2rem .8rem}
+details.finish>summary::-webkit-details-marker{display:none}
+details.finish>summary h3{margin:.6rem 0 .2rem}
+details.finish>summary::before{content:'\\25B8';color:var(--hot);font-size:.9rem}
+details.finish[open]>summary::before{content:'\\25BE'}
+.wsfigs .fx{margin:.8rem 0}
 @media print{.reader{display:none!important}body.reading{padding-right:0}html.js body .topic{display:block!important}}
 @media print{
   :root{--paper:#fff;--raised:#fff;--sunk:#f3f4f1;--ink:#000;--ink-2:#222;--muted:#555;--rule:#bbb;--rule-soft:#ddd;--accent:#1F6F5C;--good:#2c7a4b}

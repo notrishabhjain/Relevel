@@ -154,6 +154,9 @@ export function termRegex(t) {
   return new RegExp(`(?<![\\p{L}\\p{N}-])(?:${forms.join('|')})(?:s|es)?(?![\\p{L}\\p{N}-])`, 'iu');
 }
 
+/* Every section opens with a picture, and lists become steps and cards: figs.js reads this
+   and draws them in the reader's browser (FIGS.enhance), from the page's own words. */
+const SECVIS = JSON.stringify({ heads: '.prose > h2[id]', term: 'a.term[title]', lists: '.prose > ol, .prose > ul, .carry > ul, .carry > ol, .box ol, .box ul' }).replace(/'/g, '&#39;');
 const SUMMARY_HEADS = /^(chapter summary|summary|saaransh|chapter ka saaransh)$/i;
 
 /* ---------- the narration script ----------
@@ -350,7 +353,7 @@ ${hasOther && file !== 'voices.html' ? `<link rel="alternate" hreflang="${lang =
 <link rel="stylesheet" href="${assetBase}style.css">
 <script>try{var t=localStorage.getItem('aifz-book-theme');if(t)document.documentElement.setAttribute('data-theme',t);var s=localStorage.getItem('aifz-book-size');if(s)document.documentElement.style.setProperty('--fs',s+'rem')}catch(e){}</script>
 </head>
-<body class="${bodyClass}" data-lang="${lang}" data-base="${pageBase}" style="${hue ? `--hue:${hue}` : ''}">
+<body class="${bodyClass}" data-lang="${lang}" data-base="${pageBase}" style="${hue ? `--hue:${hue}` : ''}"${bodyClass === 'is-chapter' ? ` data-secvis='${SECVIS}'` : ''}>
 <a class="skip" href="#text">${ui.skip}</a>
 <div class="progress" id="progress" aria-hidden="true"><i></i></div>
 <header class="bar">

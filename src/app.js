@@ -499,7 +499,8 @@ function markTerms(root, seen, here){
   while(walker.nextNode()) targets.push(walker.currentNode);
   const esc=t=>t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
   const button=(entry,word)=>{
-    const btn=h('button',{class:'term',type:'button',title:'What does this mean?',
+    /* data-pic carries the term's everyday comparison, for the section picture (figs.js enhance) */
+    const btn=h('button',{class:'term',type:'button',title:'What does this mean?','data-pic':String(T(entry.def)||'').replace(/<[^>]+>/g,''),
       onclick:e=>{e.stopPropagation();
         if(btn.querySelector('.termpop')) closeTerm(); else openTerm(btn,entry,here);}},word);
     return btn;
@@ -3902,6 +3903,8 @@ function route(){
   pageVisual(parts[0]||'',parts[1]||'',node);
   if(['start','project','skills'].includes(parts[0])&&!parts[1]) simplifyPage(parts[0],node);
   if(window.FIGS) window.FIGS.mount(main,{lang:S.lang==='hi'?'hi':'en'});
+  /* every section opens with a picture, and lists become steps and cards (Dec 2026) */
+  if(window.FIGS&&window.FIGS.enhance) window.FIGS.enhance(main,{heads:'#story h3.sh',term:'.term[data-pic]',lists:'#story ol.num, #story ul.bul, .partend ol, .ubody ol, .ubody ul',lang:S.lang==='hi'?'hi':'en'});
   /* Hinglish on and not one line of this page had a translation. That is a
      real fault — most likely this device is reading content the translations
      were not written against — and it used to look exactly like the switch

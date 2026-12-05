@@ -442,8 +442,30 @@
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && readerOpen()) { e.preventDefault(); hideReader(false); } });
   }
 
+  /* ---------- simpler topics (Dec 2026) ----------
+     Each topic shows its drawing beside its number; a step's one-line
+     description opens with a tap on the row; the finish block opens itself
+     once every step of the topic is done. */
+  function topicIcons() {
+    if (!window.FIGS || !window.FIGS.iconSvg) return;
+    $$('.thead .tic[data-ic-for]').forEach(function (el) { if (!el.firstChild) el.innerHTML = window.FIGS.iconSvg(window.FIGS.pick(el.getAttribute('data-ic-for')), 'tic-svg'); });
+  }
+  document.addEventListener('click', function (e) {
+    var row = e.target.closest && e.target.closest('.path .it');
+    if (!row || e.target.closest('a,button,input,label')) return;
+    row.classList.toggle('open');
+  });
+  var finOpened = {};
+  function openFinished() {
+    Object.keys(lastPer).forEach(function (t) {
+      var x = lastPer[t], d = document.querySelector('#' + t + ' details.finish');
+      if (d && x.n && x.d === x.n && !finOpened[t]) { finOpened[t] = 1; d.open = true; }
+    });
+  }
+
   /* ---------- start ---------- */
-  loadMine(); show(); paint(); openHash();
+  loadMine(); show(); paint(); openHash(); topicIcons(); openFinished();
+  if (P) P.onChange(function () { setTimeout(openFinished, 0); });
   if (P) {
     P.onChange(function (s) { S = s; paint(); });
     P.pull().then(function (s) { S = s || S; paint(); }, function () { });

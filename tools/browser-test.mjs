@@ -1359,6 +1359,7 @@ console.log('\n— the worksheet: the whole course by topic, with notes that fol
   /* your marks: saved here and to the account (one tap on the map opens topic 3) */
   const put = ws.page.waitForResponse(r => r.url().endsWith('/api/plan') && r.request().method() === 'PUT');
   await ws.page.click('#ws-map a[data-t="t3"]');
+  await ws.page.evaluate(() => { document.querySelector('#t3 details.finish').open = true; });
   await ws.page.check('[data-can="t3"]');
   await ws.page.fill('[data-note="t3"]', 'An answer key before trusting it');
   await ws.page.click('h1');
@@ -2466,6 +2467,35 @@ console.log('\n— a boss level for every part, and honest hours —');
   ok(n === 5 && /Decider/.test(await text(d.page, '.bossbadge')) && /Best:/.test(await text(d.page, '.bosslog')), 'a weaker path still earns the badge, and the post-mortem shows the best calls', String(n));
   await boot(d.page, '#/start', { focus: true });
   ok(/about 3 hours a week/.test(await text(d.page, '.routewhich')) && /That is the course itself/.test(await text(d.page, '.routewhich')), 'the route gives the honest hours, and says practice is on top', await text(d.page, '.routewhich'));
+  await d.ctx.close();
+}
+
+/* Every section opens with a picture, in the app, the book and the worksheet (Dec 2026). */
+console.log('\n— every section opens with a picture —');
+{
+  const d = await newDevice(false);
+  const bare = [];
+  await boot(d.page, '#/library');
+  await d.page.evaluate(() => { window.STORE.S.lessonAll = true; window.STORE.flush(); });
+  for (const id of await d.page.evaluate(() => window.CHAPTERS.map(c => c.id))) {
+    await d.page.goto(B + '/app/#/ch/' + id); await d.page.waitForFunction(() => document.querySelector('#main .chead'));
+    const r = await d.page.evaluate(() => ({ s: document.querySelectorAll('#story h3.sh').length, c: [...document.querySelectorAll('#story h3.sh')].filter(h => h.nextElementSibling && h.nextElementSibling.classList.contains('sc-card') && h.nextElementSibling.querySelector('svg path')).length }));
+    if (r.c < r.s) bare.push(id + ' ' + r.c + '/' + r.s);
+  }
+  ok(!bare.length, 'every section of all 75 app chapters opens with a drawing and its picture-word or key line', bare.join(', '));
+  await boot(d.page, '#/ch/ch5');
+  const pic = await d.page.evaluate(() => [...document.querySelectorAll('.sc-card.pic .sc-line')].map(e => e.textContent).find(t => /^Think of/.test(t)) || '');
+  ok(pic.length > 20, 'a section that teaches a word shows its everyday comparison', pic);
+  for (const f of ['03-asking-about-yesterday.html', 'hi/03-asking-about-yesterday.html']) {
+    await d.page.goto(B + '/book/' + f); await d.page.waitForSelector('.sc-card');
+    const r = await d.page.evaluate(() => ({ s: document.querySelectorAll('.prose > h2[id]').length, c: document.querySelectorAll('.prose > .sc-card').length, lists: document.querySelectorAll('ol.sc-steps, ul.sc-cards').length }));
+    ok(r.s >= 5 && r.c === r.s && r.lists >= 2, 'the book chapter ' + f + ' opens every section with a picture, and its lists are steps and cards', JSON.stringify(r));
+  }
+  await d.page.goto(B + '/worksheet/#t4'); await d.page.waitForSelector('#t4 .tic svg');
+  const w = await d.page.evaluate(() => ({ figFirst: !!document.querySelector('#t4 .tbody > .wsfigs + h3'), hidden: [...document.querySelectorAll('#t4 .path .it .sw')].filter(e => e.checkVisibility()).length, fin: document.querySelector('#t4 details.finish').open }));
+  await d.page.locator('#t4 .path .it').nth(1).click();
+  const w2 = await d.page.evaluate(() => [...document.querySelectorAll('#t4 .path .it .sw')].filter(e => e.checkVisibility()).length);
+  ok(w.figFirst && w.hidden === 0 && !w.fin && w2 === 1, 'a worksheet topic shows its drawing and picture first, one line per step, details on a tap, the finish block folded', JSON.stringify({ ...w, w2 }));
   await d.ctx.close();
 }
 
