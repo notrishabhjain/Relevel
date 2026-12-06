@@ -777,6 +777,117 @@
   }
   style();
 
-  window.FIGS = { render: render, mount: mount, weeks: weeks, journey: journey, has: function (id) { return !!DATA[id]; }, data: DATA, icons: Object.keys(ICONS), fmt: fmt, tx: tx };
-  if (document.readyState !== 'loading') mount(document); else document.addEventListener('DOMContentLoaded', function () { mount(document); });
+
+  /* ---------- section pictures (Dec 2026) ----------
+     Every section of the app, the book and the worksheet opens with a small
+     illustration: a line drawing chosen for what the section is about, drawn
+     in as it scrolls into view, beside the section's picture-word (the
+     everyday comparison its key term is taught with) or its one key line.
+     Lists become pictures too: numbered lists turn into a flow of steps that
+     appear one after another, bullet lists into small cards with their own
+     drawings. Everything is built from the page's own text, so it is always
+     in the reader's language and never disagrees with the words below it. */
+  var PICK = [
+    [/inject|attack|jailbreak|malicious|trifecta|hamla/i, 'shield'], [/secur|guardrail|safe|surakshit/i, 'shield'],
+    [/privacy|aadhaar|\bpan\b|pii|personal data|niji|consent|dpdp|mask|redact/i, 'lock'],
+    [/token|tokeni|lego/i, 'chip'], [/embed|meaning|vector|matlab/i, 'map'],
+    [/chunk|split|cut|kaat/i, 'scissors'], [/rerank|rank|fusion|hybrid/i, 'filter'],
+    [/search|retriev|find|dhoondh|keyword|bm25/i, 'search'], [/rag\b|open-book|documents?\b|pdf|scan|extract/i, 'doc'],
+    [/agent|loop|step|repeat|baar-baar/i, 'loop'], [/tool|function call|mcp|a2a|connector/i, 'tool'],
+    [/cost|price|bill|budget|₹|\$|rupee|kharch|daam|margin|pricing/i, 'money'],
+    [/latenc|wait|speed|fast|slow|second|ttft|stream|intezaar/i, 'clock'],
+    [/eval|test|answer key|score|grade|judge|pass rate|jaanch|parakh/i, 'check'],
+    [/metric|measur|chart|analytics|experiment|a\/b|data shows|naap/i, 'chart'],
+    [/trace|observ|monitor|log\b|logs|span/i, 'eye'], [/risk|warn|fail|mistake|wrong|break|galat|toot/i, 'warn'],
+    [/law|rule|govern|regulat|policy|compliance|cert-in|stqc|niyam|kaanoon/i, 'scale'],
+    [/interview|user|customer|people|team|stakeholder|raci|log\b|insaan/i, 'people'],
+    [/goal|target|okr|kpi|objective/i, 'target'], [/roadmap|plan|route|timeline|week|phase/i, 'map'],
+    [/launch|ship|release|go-live|rollout|deploy|canary/i, 'rocket'], [/prompt|instruction|system prompt|message|chat/i, 'chat'],
+    [/model|llm|gpt|reasoning|fine-tun/i, 'bolt'], [/context|window|memory|history|yaad/i, 'layers'],
+    [/image|photo|vision|multimodal/i, 'image'], [/voice|audio|speech/i, 'mic'], [/python|code|api|json|schema/i, 'code'],
+    [/database|sql|table|spreadsheet|sheet/i, 'grid'], [/idea|why|think|soch/i, 'idea'], [/book|story|read|padh/i, 'book']];
+  function pick(text) { for (var i = 0; i < PICK.length; i++) if (PICK[i][0].test(text)) return PICK[i][1]; return 'idea'; }
+  /* the heading says what a section is about; its text only breaks a tie */
+  function pickFor(head, text) { for (var i = 0; i < PICK.length; i++) if (PICK[i][0].test(head)) return PICK[i][1]; return pick(String(text || '').slice(0, 400)); }
+  function iconSvg(name, cls) { return '<svg class="' + (cls || 'sc-svg') + '" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="100" d="' + iconPath(ICONS[name] ? name : 'idea') + '"/></svg>'; }
+  var SL = { pic: ['Picture it', 'Aise sochiye'], key: ['In one line', 'Ek line mein'] };
+  var first = function (s) { s = String(s || '').replace(/\s+/g, ' ').trim(); var m = s.match(/^(.{20,220}?[.!?])(\s|$)/); s = m ? m[1] : s; return s.length > 230 ? s.slice(0, 227).replace(/\s+\S*$/, '') + '…' : s; };
+  var revealIO = null;
+  function reveal(el) {
+    if (!('IntersectionObserver' in window) || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) { el.classList.add('in'); return; }
+    if (!revealIO) revealIO = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { revealIO.unobserve(e.target); e.target.classList.add('in'); } }); }, { rootMargin: '0px 0px -8% 0px' });
+    el.classList.add('fx-rv'); revealIO.observe(el);
+  }
+  /* opts: heads (selector of section headings), term (selector of a marked
+     term whose meaning is the picture-word; data-pic or title), lists
+     (selector of lists to turn into pictures), lang ('en' or 'hi') */
+  function enhance(root, opts) {
+    root = root || document; opts = opts || {};
+    var hi = (opts.lang || document.documentElement.lang || '').indexOf('hi') === 0 ? 1 : 0;
+    if (opts.heads) Array.prototype.forEach.call(root.querySelectorAll(opts.heads), function (hd) {
+      if (hd.nextElementSibling && hd.nextElementSibling.classList.contains('sc-card')) return;
+      var nodes = [], n = hd.nextElementSibling;
+      while (n && !(n.matches && n.matches(opts.heads))) { nodes.push(n); n = n.nextElementSibling; }
+      var text = nodes.map(function (x) { return x.textContent || ''; }).join(' ');
+      var picEl = null, keyEl = null;
+      nodes.some(function (x) { picEl = (x.matches && opts.term && x.matches(opts.term)) ? x : (opts.term ? x.querySelector(opts.term) : null); return !!picEl; });
+      nodes.some(function (x) { keyEl = x.classList && (x.classList.contains('keyline') || x.classList.contains('box-key')) ? x : null; return !!keyEl; });
+      var pic = picEl ? (picEl.getAttribute('data-pic') || picEl.getAttribute('title') || '') : '';
+      var line = pic ? first(pic) : keyEl ? first(keyEl.textContent) : first((nodes.map(function (x) { return x.tagName === 'P' ? x : (x.querySelector ? x.querySelector('p') : null); }).filter(Boolean)[0] || {}).textContent);
+      if (!line) return;
+      if (pic && !/^(think of|like|imagine|sochiye|jaise)/i.test(line)) line = (picEl.textContent.trim() + ': ' + line);
+      var card = document.createElement('div');
+      card.className = 'sc-card' + (pic ? ' pic' : '');
+      card.setAttribute('aria-hidden', 'true');
+      card.innerHTML = '<div class="sc-art"><span class="sc-ring"></span>' + iconSvg(pickFor(hd.textContent, text)) + '</div>' +
+        '<div class="sc-txt"><span class="sc-k">' + SL[pic ? 'pic' : 'key'][hi] + '</span><span class="sc-line"></span></div>';
+      card.querySelector('.sc-line').textContent = line;
+      hd.parentNode.insertBefore(card, hd.nextSibling);
+      reveal(card);
+    });
+    if (opts.lists) Array.prototype.forEach.call(root.querySelectorAll(opts.lists), function (l) {
+      if (l.classList.contains('sc-steps') || l.classList.contains('sc-cards') || l.children.length < 2) return;
+      var long = Array.prototype.some.call(l.children, function (li) { return (li.textContent || '').length > 320; });
+      if (l.tagName === 'OL') { l.classList.add('sc-steps'); }
+      else if (!long && l.children.length <= 8) {
+        l.classList.add('sc-cards');
+        Array.prototype.forEach.call(l.children, function (li) {
+          var s = document.createElement('span'); s.className = 'sc-li'; s.setAttribute('aria-hidden', 'true');
+          s.innerHTML = iconSvg(pick(li.textContent), 'sc-svg sm'); li.insertBefore(s, li.firstChild);
+        });
+      } else return;
+      reveal(l);
+    });
+  }
+  /* a page can ask for this in its body tag: data-secvis='{"heads":"…"}' */
+  function autoEnhance() {
+    var c = document.body && document.body.getAttribute('data-secvis'); if (!c) return;
+    try { enhance(document, JSON.parse(c)); } catch (e) { }
+  }
+  var SC_CSS =
+    '.sc-card{display:flex;gap:.85rem;align-items:center;margin:.7rem 0 1rem;padding:.65rem .85rem;border-radius:12px;background:color-mix(in srgb,var(--accent,#1F6F5C) 7%,var(--raised,var(--card,#f6f7f4)));border:1px solid color-mix(in srgb,var(--accent,#1F6F5C) 22%,var(--rule,#cfd3cb));font-family:var(--sans,system-ui,sans-serif)}' +
+    '.sc-art{position:relative;flex:none;width:3.4rem;height:3.4rem;border-radius:50%;display:grid;place-items:center;background:var(--paper,var(--bg,#fff));border:1.5px solid color-mix(in srgb,var(--accent,#1F6F5C) 45%,transparent)}' +
+    '.sc-svg{width:1.9rem;height:1.9rem;overflow:visible}.sc-svg path{fill:none;stroke:var(--accent,#1F6F5C);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}' +
+    '.sc-ring{position:absolute;inset:-5px;border-radius:50%;border:2px solid color-mix(in srgb,var(--accent,#1F6F5C) 30%,transparent);opacity:0}' +
+    '.sc-txt{display:flex;flex-direction:column;gap:.1rem;min-width:0}.sc-k{font:600 .7rem/1.2 var(--sans,system-ui);letter-spacing:.04em;text-transform:uppercase;color:var(--accent,#1F6F5C)}' +
+    '.sc-line{font-size:.93rem;line-height:1.45;color:var(--ink-2,var(--ink,#1d2125))}.sc-card.pic .sc-line{font-style:italic}' +
+    '.fx-rv.sc-card{opacity:0;transform:translateY(10px);transition:opacity .5s ease,transform .5s ease}.fx-rv.sc-card .sc-svg path{stroke-dasharray:100;stroke-dashoffset:100;transition:stroke-dashoffset 1.1s ease .15s}' +
+    '.fx-rv.sc-card.in{opacity:1;transform:none}.fx-rv.sc-card.in .sc-svg path{stroke-dashoffset:0}.fx-rv.sc-card.in .sc-ring{animation:scping 1.4s ease .4s 1}' +
+    '@keyframes scping{0%{opacity:.9;transform:scale(.9)}100%{opacity:0;transform:scale(1.25)}}' +
+    'ol.sc-steps{list-style:none;counter-reset:scs;padding:0;margin:1rem 0;position:relative}ol.sc-steps>li{counter-increment:scs;position:relative;padding:.15rem 0 .9rem 2.9rem;margin:0}' +
+    'ol.sc-steps>li::before{content:counter(scs);position:absolute;left:0;top:0;width:2rem;height:2rem;border-radius:50%;display:grid;place-items:center;font:600 .85rem var(--sans,system-ui);color:#fff;background:var(--accent,#1F6F5C);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent,#1F6F5C) 14%,transparent)}' +
+    'ol.sc-steps>li:not(:last-child)::after{content:"";position:absolute;left:.95rem;top:2.15rem;bottom:.15rem;width:2px;background:color-mix(in srgb,var(--accent,#1F6F5C) 35%,transparent)}' +
+    'ol.sc-steps.fx-rv>li{opacity:0;transform:translateX(-8px);transition:opacity .45s ease,transform .45s ease}ol.sc-steps.fx-rv.in>li{opacity:1;transform:none}' +
+    'ol.sc-steps.fx-rv.in>li:nth-child(2){transition-delay:.12s}ol.sc-steps.fx-rv.in>li:nth-child(3){transition-delay:.24s}ol.sc-steps.fx-rv.in>li:nth-child(4){transition-delay:.36s}ol.sc-steps.fx-rv.in>li:nth-child(5){transition-delay:.48s}ol.sc-steps.fx-rv.in>li:nth-child(n+6){transition-delay:.6s}' +
+    'ul.sc-cards{list-style:none;padding:0;margin:1rem 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:.55rem}' +
+    'ul.sc-cards>li{display:flex;gap:.6rem;align-items:flex-start;margin:0;padding:.6rem .7rem;border-radius:10px;border:1px solid var(--rule,#cfd3cb);background:var(--raised,var(--card,#f6f7f4));line-height:1.45}' +
+    'ul.sc-cards>li::before{content:none!important;display:none!important}.sc-li{flex:none;width:1.7rem;height:1.7rem;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--accent,#1F6F5C) 12%,transparent)}.sc-svg.sm{width:1.05rem;height:1.05rem}' +
+    'ul.sc-cards.fx-rv>li{opacity:0;transform:translateY(8px);transition:opacity .45s ease,transform .45s ease}ul.sc-cards.fx-rv.in>li{opacity:1;transform:none}ul.sc-cards.fx-rv.in>li:nth-child(2){transition-delay:.1s}ul.sc-cards.fx-rv.in>li:nth-child(3){transition-delay:.2s}ul.sc-cards.fx-rv.in>li:nth-child(n+4){transition-delay:.3s}' +
+    '@media (prefers-reduced-motion:reduce){.fx-rv,.fx-rv>li,.fx-rv .sc-svg path{opacity:1!important;transform:none!important;transition:none!important;stroke-dashoffset:0!important}.sc-ring{animation:none!important}}' +
+    '@media print{.fx-rv,.fx-rv>li{opacity:1!important;transform:none!important}.fx-rv .sc-svg path{stroke-dashoffset:0!important}}';
+  (function () { var s = document.createElement('style'); s.textContent = SC_CSS; (document.head || document.documentElement).appendChild(s); })();
+
+  window.FIGS = { render: render, mount: mount, weeks: weeks, journey: journey, has: function (id) { return !!DATA[id]; }, data: DATA, icons: Object.keys(ICONS), fmt: fmt, tx: tx, enhance: enhance, pick: pick, iconSvg: iconSvg };
+  var boot = function () { mount(document); autoEnhance(); };
+  if (document.readyState !== 'loading') boot(); else document.addEventListener('DOMContentLoaded', boot);
 })();
