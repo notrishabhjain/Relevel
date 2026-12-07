@@ -111,7 +111,7 @@ function dashboard(){
      home is the step they are on, and a way to see the rest. */
   if(window.FOCUS_CARD && !window.HOME_ALL()){
     const f=h('div',{class:'wrap'});
-    f.appendChild(h('p',{class:'signpost home',text:TR('This is your home. It shows one step at a time: do it, mark it done, and the next one appears.')}));
+    f.appendChild(h('p',{class:'signpost home',text:TR('This is your home. It shows only this week, as a trail of stops. Tap a stop to work on it here, then mark it done.')}));
     const fc=window.FOCUS_CARD(); if(fc) f.appendChild(fc);
     f.appendChild(h('p',{class:'fall'},[h('button',{class:'linkbtn showall',onclick:()=>window.HOME_ALL(true)},TR('See the whole course')+' \u203a')]));
     return f;

@@ -182,7 +182,48 @@ export function model(root, C) {
     chapters: C.chapters.filter(c => c.part === 8).map(c => ({ id: c.id, num: String(c.num), title: c.title, titleHi: H[c.title] || c.title, mins: c.minutes })),
     books: trackCBooks.map(b => ({ file: b.file, n: b.n, title: b.title, titleHi: (hiOf[b.file] || {}).title || b.title }))
   };
-  return { topics, steps, order, books, chapters, H, trackC };
+  const items = Object.fromEntries((C.items || []).map(i => [i[0], i]));
+  return { topics, steps, order, books, chapters, H, trackC, items };
+}
+
+/* ---------- the week trail's data (Dec 2026) ----------
+   What each stop of a week shows in place on the worksheet's home (src/trail.js):
+   a chapter's "you will be able to" lines, its first figure, one warm-up
+   question from its own boxes (or its self-check), and its guess-first prompt;
+   a book chapter's summary. Taken from the course, never typed here. */
+export function trailData(M, lang) {
+  const hi = lang === 'hi', H = M.H, tx = s => s == null ? s : hi ? (H[s] || s) : s;
+  const byId = Object.fromEntries(M.chapters.map(c => [c.id, c]));
+  const bookBy = Object.fromEntries(M.books.map(b => [b.file, b]));
+  const hiBook = Object.fromEntries(M.topics.flatMap(t => t.reads).map(b => [b.file, b]));
+  const quizOf = c => {
+    const ids = (c.story || []).filter(b => Array.isArray(b) && b[0] === 'q').flatMap(b => b.slice(1).flat());
+    const mcq = ids.map(id => M.items[id]).filter(i => i && i[3] === 'mcq' && typeof i[6] === 'number' && Array.isArray(i[5]));
+    mcq.sort((a, b) => a[2] - b[2]);
+    if (mcq.length) { const i = mcq[0]; return { q: tx(i[4]), opts: i[5].map(tx), a: i[6], why: tx(i[7]) }; }
+    const sc = c.selfcheck && (c.selfcheck.items || [])[0];
+    if (sc && Array.isArray(sc.opts) && typeof sc.a === 'number') return { q: tx(sc.q), opts: sc.opts.map(tx), a: sc.a, why: tx(sc.why) };
+    return null;
+  };
+  const info = {};
+  for (const s of STEPS) {
+    const o = {};
+    if (s.what) o.w = tx(s.what);
+    if (s.kind === 'chapter' && byId[s.ch]) {
+      const c = byId[s.ch];
+      if ((c.takeaway || []).length) o.g = c.takeaway.slice(0, 4).map(tx);
+      const f = (FIG.place[c.id] || [])[0]; if (f) o.f = f[0];
+      const q = quizOf(c); if (q) o.q = q;
+      else { const pb = (c.story || []).find(b => Array.isArray(b) && b[0] === 'pred'); if (pb && pb[1] && pb[1].ask) o.p = { ask: tx(pb[1].ask), reveal: tx(pb[1].reveal) }; }
+    } else if (s.kind === 'read' && bookBy[s.book]) {
+      const b = hiBook[s.book];
+      const sum = b ? (hi ? b.summaryHi : b.summary) : bookBy[s.book].summary;
+      if (sum) o.s = sum;
+    }
+    info[s.id] = o;
+  }
+  const weeks = WEEKS.map(w => ({ n: w.n, title: tx(w.title), why: tx(w.why || w.job || ''), ship: tx(w.ship || '') }));
+  return { info, weeks };
 }
 
 /* ---------- consistency ---------- */
@@ -306,9 +347,15 @@ function render(M, lang) {
   <button id="theme" type="button" aria-label="Switch colour theme">&#9680;</button>
 </header>
 <main>
+<section id="ws-now" class="wsnow" aria-label="${esc(L.nowLabel)}">
+  <p class="hello" id="ws-hello"></p>
+  <div id="ws-week"></div>
+  <p class="nowfoot"><button type="button" id="ws-full-on" class="seeall">${esc(L.seeAll)} &rsaquo;</button></p>
+</section>
+<div id="ws-full">
+<p class="backnow"><button type="button" id="ws-full-off" class="seeall">&lsaquo; ${esc(L.backWeek)}</button></p>
 <section id="overview" class="hero" aria-live="polite">
   <h1>${esc(L.title)}</h1>
-  <p class="hello" id="ws-hello"></p>
   <div id="ov-next" class="nextcard">${esc(L.loading)}</div>
   <div class="ov"><span class="pbar big"><i></i></span><span id="ov-steps"></span><span id="ov-can"></span></div>
 </section>
@@ -319,6 +366,7 @@ function render(M, lang) {
 <div class="ws-all" id="ws-all">
 ${M.topics.map(topic).join('\n')}
 ${trackCSection(M, L, hi, base)}
+</div>
 </div>
 <div id="ws-cheer" class="cheer" role="status" hidden></div>
 <details class="tools about"><summary>${esc(L.aboutTitle)}</summary>
@@ -345,6 +393,16 @@ ${trackCSection(M, L, hi, base)}
 const TOKENS = PLAN_CSS.split('*{box-sizing:border-box}')[0];
 if (!/--accent:/.test(TOKENS) || !/prefers-color-scheme:dark/.test(TOKENS)) throw new Error('worksheet: the plan\'s colour tokens moved');
 export const CSS = TOKENS + `*{box-sizing:border-box}
+/* the home is this week only; the whole course is one button away (Dec 2026) */
+html.js #ws-full{display:none}
+html.js body.ws-full #ws-full{display:block}
+html.js body.ws-full #ws-now{display:none}
+html:not(.js) #ws-now{display:none}
+.wsnow .hello{margin:0 0 .7rem;font:1.02rem/1.5 var(--serif);color:var(--ink-2)}
+.wsnow .hello:empty{display:none}
+.nowfoot,.backnow{margin:.4rem 0 1.2rem}
+button.seeall{background:none;border:0;padding:.3rem 0;color:var(--ink-2);font-size:.95rem;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+button.seeall:hover{color:var(--accent)}
 html{scroll-behavior:smooth}
 [id]{scroll-margin-top:4.5rem}
 body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 var(--sans);-webkit-text-size-adjust:100%}
@@ -544,7 +602,7 @@ details.finish>summary h3{margin:.6rem 0 .2rem}
 details.finish>summary::before{content:'\\25B8';color:var(--hot);font-size:.9rem}
 details.finish[open]>summary::before{content:'\\25BE'}
 .wsfigs .fx{margin:.8rem 0}
-@media print{.reader{display:none!important}body.reading{padding-right:0}html.js body .topic{display:block!important}}
+@media print{#ws-now,.backnow{display:none!important}html.js #ws-full{display:block!important}.reader{display:none!important}body.reading{padding-right:0}html.js body .topic{display:block!important}}
 @media print{
   :root{--paper:#fff;--raised:#fff;--sunk:#f3f4f1;--ink:#000;--ink-2:#222;--muted:#555;--rule:#bbb;--rule-soft:#ddd;--accent:#1F6F5C;--good:#2c7a4b}
   body{font-size:11pt;background:#fff}
@@ -592,7 +650,9 @@ function page(lang, body, steps, M, jobs) {
 <body data-start="${START}" data-base="${base}" data-lang="${lang}">
 ${body}
 <script>window.WS_STEPS=${JSON.stringify(steps).replace(/</g, '\\u003c')};window.WS_JOBS=${JSON.stringify(jobs).replace(/</g, '\\u003c')};window.WS_UI=${JSON.stringify(L).replace(/</g, '\\u003c')};window.WS_TOPICS=${JSON.stringify(M.topics.map(t => [t.id, hi ? t.hi : t.title, hi ? t.shortHi : t.short])).replace(/</g, '\\u003c')};</script>
+<script>window.WS_TRAIL=${JSON.stringify(trailData(M, lang)).replace(/</g, '\\u003c')};</script>
 <script src="${base}figs.js"></script>
+<script src="${base}trail.js"></script>
 <script src="${base}progress.js"></script>
 <script src="/install.js" defer></script>
 <script>

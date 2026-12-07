@@ -110,6 +110,7 @@ const js = [
   'src/data/figs-core.js',
   'src/data/figs-b.js',
   'src/figs.js',
+  'src/trail.js',
   'src/engine.js',
   'src/sync.js',
   'src/atlas.js',
@@ -375,6 +376,8 @@ out('dist/site/reminder.js', fs.readFileSync(p.join(R, 'src/reminder.js'), 'utf8
 /* The figures, for the pages that are not the app: the book, the plan and
    the worksheet load this one file. */
 out('dist/site/figs.js', ['src/data/figs-a.js', 'src/data/figs-core.js', 'src/data/figs-b.js', 'src/figs.js'].map(read).join('\n'));
+/* the week trail (src/trail.js): the worksheet's home, standalone like the figures */
+out('dist/site/trail.js', read('src/trail.js'));
 out('dist/site/.nojekyll', '');
 outBin('dist/site/icon-180.png', APPLE_180);
 outBin('dist/site/icon-192.png', png(192, false));
@@ -445,7 +448,7 @@ self.addEventListener('notificationclick', e => {
    of the app does not wipe, so a chapter read once stays readable offline. */
 const PAGES = 'aifz-pages-v1';
 const pageCache = u => u.pathname.startsWith('/book/') || u.pathname.startsWith('/plan/') || u.pathname.startsWith('/worksheet/') ||
-  ['/progress.js', '/install.js', '/reminder.js', '/figs.js'].includes(u.pathname);
+  ['/progress.js', '/install.js', '/reminder.js', '/figs.js', '/trail.js'].includes(u.pathname);
 const fallback = u => u.pathname.startsWith('/book/hi/') ? '/book/hi/' : u.pathname.startsWith('/book/') ? '/book/'
   : u.pathname.startsWith('/plan/') ? '/plan/' : u.pathname.startsWith('/worksheet/hi/') ? '/worksheet/hi/'
   : u.pathname.startsWith('/worksheet/') ? '/worksheet/' : './${APP_DIR}/';
@@ -469,7 +472,7 @@ self.addEventListener('message', e => {
   const d = e.data || {};
   if (d.type !== 'cache-pages' || !Array.isArray(d.urls)) return;
   const urls = d.urls.filter(x => typeof x === 'string' && (x.startsWith('/book/') || x.startsWith('/plan/') ||
-    ['/progress.js', '/install.js', '/reminder.js', '/figs.js'].includes(x))).slice(0, 400);
+    ['/progress.js', '/install.js', '/reminder.js', '/figs.js', '/trail.js'].includes(x))).slice(0, 400);
   e.waitUntil(caches.open(PAGES).then(c => Promise.all(urls.map(x => c.add(x).catch(() => null))))
     .then(done => { if (e.source) e.source.postMessage({ type: 'cached-pages', ok: done.filter(x => x !== null).length, of: urls.length }); }));
 });
@@ -477,7 +480,7 @@ self.addEventListener('message', e => {
 
 /* A service worker that does not parse never installs, and then neither the
    12:00 reminder nor offline reading works, silently. Fail the build instead. */
-for (const f of ['dist/site/sw.js', 'dist/site/progress.js', 'dist/site/reminder.js', 'dist/site/figs.js']) {
+for (const f of ['dist/site/sw.js', 'dist/site/progress.js', 'dist/site/reminder.js', 'dist/site/figs.js', 'dist/site/trail.js']) {
   try { new Function(read(f)); } catch (e) { throw new Error(f + ' does not parse: ' + e.message); }
 }
 

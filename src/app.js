@@ -1094,45 +1094,50 @@ window.PROGRESS_CARD=progressCard;
 let focusUndo=null;
 function stepKey(x){ return x.kind==='chapter'?['done',x.ch]:x.kind==='read'?['read',x.book]:['steps',x.id]; }
 function stepTitle(x){ const hi=S.lang==='hi'; return x.kind==='chapter'?x.num+'. '+T(x.title):(hi&&x.titleHi?x.titleHi:T(x.title)); }
+/* The home is this week as a trail (Dec 2026, src/trail.js): one stop per step
+   of the week your next step is in, each worked in place (what you will be
+   able to do, the chapter's picture, a warm-up question or your guess first),
+   with one button to open it and one to say it is done. Future weeks and the
+   chapter outline stay behind "See the whole course". */
+function trailInfo(st){
+  if(st.kind!=='chapter'||!byId[st.ch]) return {};
+  const c=byId[st.ch], o={};
+  if((c.takeaway||[]).length) o.goals=c.takeaway.slice(0,4).map(t=>T(t));
+  const f=((window.FIGPLACE||{})[c.id]||[])[0]; if(f) o.fig=f[0];
+  const all=(window.ENG&&window.ENG.ITEMS)||[], ids=(c.story||[]).filter(b=>Array.isArray(b)&&b[0]==='q').flatMap(b=>b.slice(1).flat());
+  const mcq=ids.map(id=>all.find(i=>i.id===id)).filter(i=>i&&i.type==='mcq'&&typeof i.ans==='number'&&Array.isArray(i.opts)).sort((x,y)=>x.diff-y.diff);
+  const sc=c.selfcheck&&(c.selfcheck.items||[])[0];
+  if(mcq.length) o.quiz={q:T(mcq[0].stem),opts:mcq[0].opts.map(x=>T(x)),a:mcq[0].ans,why:T(mcq[0].why)};
+  else if(sc&&Array.isArray(sc.opts)&&typeof sc.a==='number') o.quiz={q:T(sc.q),opts:sc.opts.map(x=>T(x)),a:sc.a,why:T(sc.why)};
+  else { const pb=(c.story||[]).find(b=>Array.isArray(b)&&b[0]==='pred'); if(pb&&pb[1]&&pb[1].ask) o.pred={ask:T(pb[1].ask),reveal:T(pb[1].reveal)}; }
+  return o;
+}
 function focusCard(){
   const R=window.ROUTE; if(!R||!R.nextStep) return null;
   S.steps=S.steps||{}; S.read=S.read||{};
-  const hi=S.lang==='hi', box=h('section',{class:'focus','aria-label':T('Your next step')});
+  const hi=S.lang==='hi', box=h('section',{class:'focus','aria-label':T('What to study now')});
+  const tbox=h('div',{class:'ftrail',id:'home-trail'});
   const draw=()=>{
     box.innerHTML='';
-    const nx=R.nextStep(S), all=R.STEPS, pr=R.progressOf(S,all);
-    if(focusUndo) box.appendChild(h('p',{class:'fundo',role:'status'},[
-      T('Marked as done:')+' '+focusUndo.title+' ',
-      h('button',{class:'sm fundobtn',onclick:()=>{
-        const [k,id]=focusUndo.key; S[k]=S[k]||{};
-        if(focusUndo.prev===undefined) delete S[k][id]; else S[k][id]=focusUndo.prev;
-        focusUndo=null; save(); updateProgress(); draw(); }},T('Undo'))]));
-    if(!nx){
-      box.appendChild(h('h2',{class:'ftitle',text:T('You have finished every step on your route.')}));
-    } else {
-      const at=all.findIndex(x=>x.id===nx.id)+1;
-      const kind={chapter:T('Chapter'),read:T('Book'),try:T('Try'),look:T('Look back')}[nx.kind]||'';
-      box.appendChild(h('span',{class:'cplbl flbl',text:T('Step {i} of {n}').replace('{i}',at).replace('{n}',all.length)+' · '+T('Week')+' '+nx.week}));
-      box.appendChild(h('h2',{class:'ftitle',text:stepTitle(nx)}));
-      box.appendChild(h('p',{class:'fmeta',text:kind+(nx.mins?' · '+T('about')+' '+fmtMins(nx.mins):'')}));
-      if(nx.what) box.appendChild(h('p',{class:'fwhat',text:T(nx.what)}));
-      box.appendChild(h('div',{class:'fact'},[
-        h('a',{class:'btnlink fopen',href:R.stepHref(nx,hi).replace(/^\/app\/(#\/)/,'$1'),
-          text:T(nx.kind==='read'?'Read it':nx.kind==='chapter'?'Do it':'Open it')+' →'}),
-        h('button',{class:'sm fdone',onclick:()=>{
-          const key=stepKey(nx); S[key[0]]=S[key[0]]||{};
-          focusUndo={key,prev:S[key[0]][key[1]],title:stepTitle(nx)};
-          S[key[0]][key[1]]=key[0]==='done'?true:Date.now();
-          if(key[0]==='done') S.sittings.push({ch:nx.ch,at:Date.now()});
-          save(); updateProgress(); draw(); }},T('I’ve done it, show me the next'))]));
+    const nx=R.nextStep(S);
+    if(!nx){ box.appendChild(h('h2',{class:'ftitle',text:T('You have finished every step on your route.')})); }
+    else {
+      const wk=(R.WEEKS||[]).find(w=>w.n===nx.week)||{n:nx.week,steps:[nx]};
+      const stops=wk.steps.map(st=>({id:st.id,kind:['chapter','read','try'].includes(st.kind)?st.kind:'look',title:stepTitle(st),mins:st.mins,
+        what:st.what?T(st.what):'',done:R.progressOf(S,[st]).done===1,href:R.stepHref(st,hi).replace(/^\/app\/(#\/)/,'$1'),st}));
+      box.appendChild(tbox);
+      window.TRAIL.mount(tbox,{lang:hi?'hi':'en',week:{n:wk.n,title:T(wk.title||''),why:T(wk.why||wk.job||''),ship:T(wk.ship||'')},stops,
+        info:x=>trailInfo(x.st),goClass:'fopen',doneClass:'fdone',
+        onDone:(x,on)=>{
+          const key=stepKey(x.st); S[key[0]]=S[key[0]]||{};
+          if(on){ S[key[0]][key[1]]=key[0]==='done'?true:Date.now(); if(key[0]==='done') S.sittings.push({ch:x.st.ch,at:Date.now()}); }
+          else if(key[0]==='done') S.done[key[1]]=false; else delete S[key[0]][key[1]];
+          save(); updateProgress(); draw(); }});
     }
     /* which route this is, and the way to change it (the picker is on the whole-course view) */
     box.appendChild(h('p',{class:'dim small froute'},[routeLine(S.route==='experienced'?'experienced':'full')+' ',
-      h('a',{href:'#/#routepick',onclick:()=>{S.homeAll=true;save();}},T('Change route')+' \u2192')]));
-    box.appendChild(h('div',{class:'fprog'},[
-      h('span',{class:'cpbar big'},h('i',{style:'width:'+pr.pct+'%'})),
-      h('span',{class:'dim',text:T('{n} of {of} steps done').replace('{n}',pr.done).replace('{of}',pr.total)})]));
-    /* a reason to come back tomorrow: days in a row, and a word for the week so far */
+      h('a',{href:'#/#routepick',onclick:()=>{S.homeAll=true;save();}},T('Change route')+' →')]));
+    /* a reason to come back tomorrow: days in a row */
     const sd=window.ENG&&window.ENG.streakDetail?window.ENG.streakDetail(S):{days:0};
     box.appendChild(h('p',{class:'fstreak'},[
       h('span',{class:'fsdays',text:String(sd.days||0)}),
@@ -3075,6 +3080,11 @@ function railOutline(){
   if(focus!==railFocus){ railFocus=focus; railOpen={}; }
   const box=h('div',{class:'railsec railcourse'},[
     h('h2',{text:T('The course')})]);
+  /* Folded by default (Dec 2026): the home shows this week, so the list of
+     every chapter waits until asked for. */
+  box.appendChild(h('button',{class:'railtog railall','aria-expanded':String(!!S.railAll),
+    onclick:()=>{S.railAll=!S.railAll;save();renderRail();}},(S.railAll?'\u25be ':'\u25b8 ')+T(S.railAll?'Hide the chapter list':'Browse all chapters')));
+  if(!S.railAll) return box;
   pp.forEach(g=>{
     const open=railOpen[g.n]!==undefined?railOpen[g.n]:g.n===focus;
     box.appendChild(h('button',{class:'railpart'+(g.n===focus?' cur':'')+(g.complete?' done':''),
@@ -3904,7 +3914,7 @@ function route(){
   if(['start','project','skills'].includes(parts[0])&&!parts[1]) simplifyPage(parts[0],node);
   if(window.FIGS) window.FIGS.mount(main,{lang:S.lang==='hi'?'hi':'en'});
   /* every section opens with a picture, and lists become steps and cards (Dec 2026) */
-  if(window.FIGS&&window.FIGS.enhance) window.FIGS.enhance(main,{heads:'#story h3.sh',term:'.term[data-pic]',lists:'#story ol.num, #story ul.bul, .partend ol, .ubody ol, .ubody ul',lang:S.lang==='hi'?'hi':'en'});
+  if(window.FIGS&&window.FIGS.enhance) window.FIGS.enhance(main,{heads:'#story h3.sh',term:'.term[data-pic]',lists:'.learn ul.plain, #story ol.num, #story ul.bul, .partend ol, .ubody ol, .ubody ul',lang:S.lang==='hi'?'hi':'en'});
   /* Hinglish on and not one line of this page had a translation. That is a
      real fault — most likely this device is reading content the translations
      were not written against — and it used to look exactly like the switch

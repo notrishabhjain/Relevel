@@ -55,6 +55,7 @@
     var nx = null;
     for (var i = 0; i < STEPS.length; i++) if (!done(STEPS[i][0])) { nx = byId[STEPS[i][0]]; break; }
     nextCard(nx);
+    weekTrail(nx);
     drawMap(per, nx);
     hello(nx, got);
     redate();
@@ -155,6 +156,42 @@
     $$('[data-steps]').forEach(function (r) { if (!row && (' ' + r.getAttribute('data-steps') + ' ').indexOf(' ' + nx.id + ' ') >= 0) row = r; });
     if (row) { row.classList.add('now'); var ib2 = $('.ib', row); if (ib2) ib2.setAttribute('data-next', L.nextTag); }
   }
+
+  /* ---------- this week, as a trail (Dec 2026) ----------
+     The home of the worksheet is the week your next step is in, drawn as a
+     trail of stops (/trail.js), each worked in place. The topics, the map and
+     the whole course sit behind one button. */
+  var TR = window.WS_TRAIL || { info: {}, weeks: [] };
+  function weekTrail(nx) {
+    var box = document.getElementById('ws-week');
+    if (!box || !window.TRAIL) return;
+    var wn = nx ? nx.w : (STEPS.length ? STEPS[STEPS.length - 1][7] : 1);
+    var wk = TR.weeks.filter(function (w) { return w.n === wn; })[0] || { n: wn };
+    var stops = STEPS.filter(function (s) { return s[7] === wn; }).map(function (s) {
+      var st = byId[s[0]], inf = TR.info[s[0]] || {};
+      return { id: st.id, kind: st.kind === 'chapter' || st.kind === 'read' || st.kind === 'try' ? st.kind : 'look', title: st.title, mins: st.mins,
+        what: inf.w || '', done: done(st.id), href: base + st.href, step: st };
+    });
+    window.TRAIL.mount(box, {
+      lang: document.body.getAttribute('data-lang') === 'hi' ? 'hi' : 'en', week: wk, stops: stops,
+      info: function (s) { var o = TR.info[s.id] || {}; return { goals: o.g, fig: o.f, quiz: o.q, pred: o.p, summary: o.s }; },
+      onDone: P ? function (s, on) { doStep(s.step, on); } : null
+    });
+  }
+  var FULLKEY = 'aifz-ws-full';
+  function setFull(on, keepScroll) {
+    document.body.classList.toggle('ws-full', !!on);
+    try { if (on) localStorage.setItem(FULLKEY, '1'); else localStorage.removeItem(FULLKEY); } catch (e) { }
+    if (!keepScroll) window.scrollTo(0, 0);
+    if (on && window.FIGS) window.FIGS.mount(document);
+  }
+  (function () {
+    var on = false; try { on = localStorage.getItem(FULLKEY) === '1'; } catch (e) { }
+    if (on) document.body.classList.add('ws-full');
+    var a = document.getElementById('ws-full-on'), b = document.getElementById('ws-full-off');
+    if (a) a.addEventListener('click', function () { setFull(true); });
+    if (b) b.addEventListener('click', function () { if (location.hash) history.replaceState(null, '', location.pathname + location.search); setFull(false); });
+  })();
 
   /* plan weeks follow a restarted calendar */
   function startDate() {
@@ -271,6 +308,8 @@
     var id = location.hash.slice(1), el = id && document.getElementById(id);
     if (!el) return;
     var sec = el.closest && el.closest('section.topic');
+    /* a link into the whole course opens the whole course */
+    if (el.closest && el.closest('#ws-full') && !document.body.classList.contains('ws-full')) setFull(true, true);
     if (sec) { picked = true; select(sec.id); }
     var d = el.closest && el.closest('details'); if (d) d.open = true;
     /* a whole topic: keep the map in view above it, so the next tap is right there */
@@ -427,7 +466,7 @@
     document.addEventListener('click', function (e) {
       if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       var a = e.target.closest && e.target.closest('a[href]');
-      if (!a || reader.contains(a) || a.target === '_blank' || a.hasAttribute('download')) return;
+      if (!a || reader.contains(a) || a.target === '_blank' || a.hasAttribute('download') || a.classList.contains('tr-go')) return;
       var u; try { u = new URL(a.getAttribute('href'), location.href); } catch (er) { return; }
       if (u.origin !== location.origin || !PORTAL.test(u.pathname) || /\/api\//.test(u.pathname)) return;
       e.preventDefault();
