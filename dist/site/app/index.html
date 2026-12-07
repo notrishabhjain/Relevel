@@ -1562,13 +1562,11 @@ p.identity{margin:.4rem 0 1rem;font-size:.95rem;color:var(--muted)}
 .homeprog .hpart span{font-size:.85rem;color:var(--ink-2)}
 .homeprog p{margin:.7rem 0 0}
 /* One step at a time: the home as the step you are on */
-.focus{margin:1rem 0;padding:1.4rem 1.4rem 1.1rem;border:1px solid var(--rule);border-left:4px solid var(--verified);border-radius:var(--r);background:var(--raised)}
+.focus{margin:.6rem 0 1rem}
 .focus .ftitle{font-family:var(--serif);font-weight:500;font-size:1.7rem;line-height:1.25;margin:.35rem 0 .3rem}
 .focus .fmeta{margin:0 0 .6rem;color:var(--ink-2);font-size:.92rem}
 .focus .fwhat{margin:0 0 1rem;line-height:1.6;max-width:62ch}
 .focus .fact{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
-.focus .fopen{font-size:1rem;padding:.6rem 1.1rem}
-.focus .fdone{padding:.55rem .9rem}
 .focus .fprog{display:flex;flex-direction:column;gap:.35rem;margin-top:1.2rem}
 .focus .fundo{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin:0 0 .8rem;padding:.45rem .7rem;border-radius:var(--r);background:var(--paper);font-size:.9rem}
 .fall{margin:.6rem 0 1rem}
@@ -2106,6 +2104,8 @@ label.gmpick select{max-width:100%}
   .opener{margin-top:.6rem}
 }
 @media (max-width:700px){.atpipe,.l2track{-webkit-mask:linear-gradient(90deg,#000 85%,transparent);mask:linear-gradient(90deg,#000 85%,transparent)}}
+.railtog.railall{font:500 .88rem/1.4 var(--sans);text-transform:none;letter-spacing:0;color:var(--ink-2);padding:.3rem 0 .2rem}
+.railtog.railall:hover{color:var(--ink)}
 
 </style>
 <script>
@@ -31352,20 +31352,12 @@ Object.assign(window.HING = window.HING || {}, {
     "Yahin karke dekhiye",
   "Build documents":
     "Documents banaiye",
-  "Marked as done:":
-    "Ho gaya mark kiya:",
   "Undo":
     "Wapas lijiye",
   "You have finished every step on your route.":
     "Aapne apne raaste ka har step poora kar liya hai.",
-  "Step {i} of {n}":
-    "{n} mein se step {i}",
   "about":
     "lagbhag",
-  "I\u2019ve done it, show me the next":
-    "Ho gaya, agla step dikhaiye",
-  "This is your home. It shows one step at a time: do it, mark it done, and the next one appears.":
-    "Yeh aapka home hai. Yahan ek samay par ek step dikhta hai: use kijiye, ho gaya mark kijiye, aur agla step aa jaata hai.",
   "See the whole course":
     "Poora course dekhiye",
   "Back to one step at a time":
@@ -48139,6 +48131,18 @@ Object.assign(window.HING = window.HING || {}, {
     "Sirf Delivery & Governance",
 });
 
+/* Hinglish: the week trail on the home (Dec 2026). */
+Object.assign(window.HING = window.HING || {}, {
+  "This is your home. It shows only this week, as a trail of stops. Tap a stop to work on it here, then mark it done.":
+    "Yeh aapka home hai. Yahan sirf is hafte ka kaam dikhta hai, stops ki ek trail ki tarah. Kisi stop par tap kijiye, yahin kaam kijiye, phir ho gaya mark kijiye.",
+  "What to study now":
+    "Abhi kya padhna hai",
+  "Browse all chapters":
+    "Saare chapter dekhiye",
+  "Hide the chapter list":
+    "Chapter list chhupaiye"
+});
+
 /* Account-backed storage.
 
    When the app is served with its API and you are signed in, the database holds
@@ -54403,6 +54407,423 @@ window.FIGPLACE = Object.assign(window.FIGPLACE || {}, {
   if (document.readyState !== 'loading') boot(); else document.addEventListener('DOMContentLoaded', boot);
 })();
 
+/* The week trail: what to study now, and nothing else (Dec 2026).
+
+   The learner's ask: "focus on what is there to study at this point of time,
+   depicted in an illustrative manner, not as a list, interactive at every
+   step". So the home of the app and the worksheet both open on this one
+   picture of the current week:
+
+     - a winding trail with one stop per step of the week, each stop a drawing
+       (lesson, story, try, look back), ticked when done, with a pin on the
+       stop you are at;
+     - under it, the stop you picked, worked in place: the things you will be
+       able to do (tap the ones you can already do), the stop's own figure to
+       step through, a warm-up question that answers back, or your guess
+       before you read, or three short look-back answers;
+     - one button to open the lesson, one to say it is done and walk on.
+
+   Future weeks, the topic map and the chapter outline stay out of sight
+   until asked for. Both pages give it the same shape of data:
+
+     TRAIL.mount(box, {
+       lang: 'en' | 'hi',
+       week: { n, title, why, ship },
+       stops: [{ id, kind: chapter|read|try|look, title, mins, what, done, href }],
+       info: stop -> { goals: [html], fig: id, quiz: { q, opts, a, why }, pred: { ask, reveal }, summary },
+       onDone: (stop, on) -> void      // the page marks it, then mounts again
+       goClass, doneClass              // extra classes for the two buttons
+     })
+
+   Goal ticks, warm-up answers and notes are this browser's own: they help
+   you, they are not progress, so they never move a count. */
+(function () {
+  'use strict';
+  if (window.TRAIL) return;
+  var KEY = 'aifz-trail-v1';
+  var UI = {
+    en: {
+      thisWeek: 'This week', week: 'Week', stopOf: 'Stop {i} of {n}', here: 'You are here',
+      kinds: { chapter: 'Lesson', read: 'Story', try: 'Try it', look: 'Look back' },
+      open: { chapter: 'Open the lesson', read: 'Read the story', try: 'Open it', look: 'Open this week' },
+      doneNext: 'I’ve done it: next stop', notDone: 'Mark as not done', doneTag: 'Done',
+      goals: 'After this stop you can', goalsTip: 'Tap each one you can already do.', goalsGot: 'You can already do {n} of {of}.',
+      warm: 'Warm-up: one question', warmTip: 'Pick an answer. A wrong guess is fine: it shows what to watch for.',
+      right: 'Right.', wrong: 'Not quite.', why: 'Why', again: 'Try again',
+      pred: 'Before you start: your guess', predPh: 'Your guess, in a line or two', reveal: 'Show what most people find',
+      pic: 'The idea in one picture', story: 'What happens in this story',
+      look: ['What made sense this week?', 'What did not, yet?', 'One question to carry into next week'], lookTip: 'Three short answers. They stay on this device.',
+      ship: 'By the end of this week you will have', progress: '{d} of {n} stops done',
+      weekDone: 'Week {n} is done. Well done.', weekDoneTip: 'Your next week opens as soon as you start its first stop.',
+      marked: 'Marked as done:', undo: 'Undo', prev: 'Previous stop', next: 'Next stop', min: 'min', h: 'h', trail: 'The stops of this week'
+    },
+    hi: {
+      thisWeek: 'Is hafte', week: 'Hafta', stopOf: 'Stop {i} / {n}', here: 'Aap yahan hain',
+      kinds: { chapter: 'Lesson', read: 'Kahani', try: 'Karke dekhiye', look: 'Peechhe dekhiye' },
+      open: { chapter: 'Lesson kholiye', read: 'Kahani padhiye', try: 'Kholiye', look: 'Yeh hafta kholiye' },
+      doneNext: 'Ho gaya: agla stop', notDone: 'Abhi nahi hua', doneTag: 'Ho gaya',
+      goals: 'Is stop ke baad aap kar payenge', goalsTip: 'Jo aap pehle se kar sakte hain, us par tap kijiye.', goalsGot: '{of} mein se {n} aap pehle se kar sakte hain.',
+      warm: 'Warm-up: ek sawaal', warmTip: 'Ek jawab chuniye. Galat guess bhi theek hai: usse pata chalta hai kis cheez par dhyan dena hai.',
+      right: 'Sahi.', wrong: 'Poora sahi nahi.', why: 'Kyon', again: 'Phir se try kijiye',
+      pred: 'Shuru karne se pehle: aapka guess', predPh: 'Aapka guess, ek-do line mein', reveal: 'Dekhiye zyada log kya paate hain',
+      pic: 'Idea ek picture mein', story: 'Is kahani mein kya hota hai',
+      look: ['Is hafte kya samajh aaya?', 'Kya abhi tak samajh nahi aaya?', 'Agle hafte ke liye ek sawaal'], lookTip: 'Teen chhote jawab. Yeh isi device par rehte hain.',
+      ship: 'Is hafte ke end tak aapke paas hoga', progress: '{n} mein se {d} stop ho gaye',
+      weekDone: 'Hafta {n} poora hua. Shabaash.', weekDoneTip: 'Agla hafta uska pehla stop shuru karte hi khul jaata hai.',
+      marked: 'Ho gaya mark kiya:', undo: 'Undo', prev: 'Pichhla stop', next: 'Agla stop', min: 'min', h: 'ghante', trail: 'Is hafte ke stop'
+    }
+  };
+  var KIND_IC = { read: 'book', look: 'loop' };
+
+  function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  /* course text keeps a little inline markup (<strong>, <em>, <code>) and nothing else */
+  function rich(s) { return String(s == null ? '' : s).replace(/<(?!\/?(strong|em|code|b|i)>)[^>]*>/g, ''); }
+  function fill(s, o) { return String(s).replace(/\{(\w+)\}/g, function (_, k) { return o[k] != null ? o[k] : ''; }); }
+  function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
+  function store() { try { var s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s && typeof s === 'object') return { g: s.g || {}, q: s.q || {}, n: s.n || {} }; } catch (e) { } return { g: {}, q: {}, n: {} }; }
+  function keep(s) { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) { } }
+  function icon(name, cls) { return window.FIGS && window.FIGS.iconSvg ? window.FIGS.iconSvg(name, cls) : ''; }
+  function pickIcon(st) { return KIND_IC[st.kind] || (window.FIGS && window.FIGS.pick ? window.FIGS.pick(st.title) : 'idea'); }
+  function mins(m, L) { return !m ? '' : m >= 90 ? (Math.round(m / 30) / 2) + ' ' + L.h : m + ' ' + L.min; }
+  function r1(x) { return Math.round(x * 10) / 10; }
+
+  /* a smooth line through the stops (Catmull-Rom as cubic curves) */
+  function curve(pts) {
+    if (!pts.length) return '';
+    var d = 'M' + r1(pts[0].x) + ' ' + r1(pts[0].y);
+    for (var i = 1; i < pts.length; i++) {
+      var p0 = pts[i - 2] || pts[i - 1], p1 = pts[i - 1], p2 = pts[i], p3 = pts[i + 1] || p2;
+      d += 'C' + r1(p1.x + (p2.x - p0.x) / 6) + ' ' + r1(p1.y + (p2.y - p0.y) / 6) + ' ' + r1(p2.x - (p3.x - p1.x) / 6) + ' ' + r1(p2.y - (p3.y - p1.y) / 6) + ' ' + r1(p2.x) + ' ' + r1(p2.y);
+    }
+    return d;
+  }
+
+  function mount(box, cfg) {
+    if (!box || !cfg) return;
+    injectCss();
+    var L = UI[cfg.lang === 'hi' ? 'hi' : 'en'], stops = cfg.stops || [], n = stops.length;
+    var st = box._tr || (box._tr = { sel: null, mem: store() });
+    st.cfg = cfg;
+    var firstOpen = -1;
+    for (var i = 0; i < n; i++) if (!stops[i].done) { firstOpen = i; break; }
+    var sel = st.sel != null && stops[st.sel] ? st.sel : (firstOpen >= 0 ? firstOpen : n - 1);
+    st.sel = sel;
+    var doneN = stops.filter(function (s) { return s.done; }).length;
+
+    box.innerHTML = '';
+    box.classList.add('tr-week');
+    box.setAttribute('data-week', cfg.week ? cfg.week.n : '');
+
+    /* the head: the week as a drawing, its name, why it matters, and a ring for how far */
+    var wk = cfg.week || {}, pct = n ? doneN / n : 0, R = 22, C = 2 * Math.PI * R;
+    var head = el('div', 'tr-head');
+    head.appendChild(el('div', 'tr-art', icon(window.FIGS && window.FIGS.pick ? window.FIGS.pick(wk.title || '') : 'flag', 'tr-art-svg')));
+    var hm = el('div', 'tr-hm');
+    hm.appendChild(el('span', 'tr-kick', esc(L.thisWeek + ' · ' + L.week + ' ' + (wk.n || ''))));
+    hm.appendChild(el('h2', 'tr-title', esc(wk.title || '')));
+    if (wk.why) hm.appendChild(el('p', 'tr-why', esc(wk.why)));
+    head.appendChild(hm);
+    head.appendChild(el('div', 'tr-ring', '<svg viewBox="0 0 56 56" aria-hidden="true"><circle class="bg" cx="28" cy="28" r="' + R + '"/>' +
+      '<circle class="fg" cx="28" cy="28" r="' + R + '" stroke-dasharray="' + r1(C * pct) + ' ' + r1(C) + '" transform="rotate(-90 28 28)"/></svg>' +
+      '<b>' + doneN + '/' + n + '</b><span class="tr-rl">' + esc(fill(L.progress, { d: doneN, n: n })) + '</span>'));
+    box.appendChild(head);
+
+    if (st.flash) {
+      var u = el('p', 'tr-undo'); u.setAttribute('role', 'status');
+      u.appendChild(document.createTextNode(L.marked + ' ' + st.flash.title + ' '));
+      var ub = el('button', 'tr-undob', esc(L.undo)); ub.type = 'button';
+      var was = st.flash.stop;
+      ub.addEventListener('click', function () { st.flash = null; st.sel = null; cfg.onDone && cfg.onDone(was, false); });
+      u.appendChild(ub); box.appendChild(u);
+    }
+
+    /* the trail */
+    var map = el('div', 'tr-map'); map.setAttribute('role', 'tablist'); map.setAttribute('aria-label', L.trail);
+    box.appendChild(map);
+    var card = el('div', 'tr-card'); card.setAttribute('role', 'tabpanel'); card.id = (box.id || 'tr') + '-card';
+    box.appendChild(card);
+
+    function layout() {
+      var W = Math.max(260, map.clientWidth || box.clientWidth || 600), vert = W / Math.max(n, 1) < 96, pts = [], H;
+      map.classList.toggle('vert', vert);
+      if (vert) {
+        var rowH = 74; H = n * rowH + 10;
+        for (var j = 0; j < n; j++) pts.push({ x: j % 2 ? 66 : 34, y: 38 + j * rowH });
+      } else {
+        H = 150; var pad = Math.min(70, W / n / 2);
+        for (var k = 0; k < n; k++) pts.push({ x: n === 1 ? W / 2 : pad + k * (W - 2 * pad) / (n - 1), y: k % 2 ? 78 : 46 });
+      }
+      var reach = firstOpen < 0 ? 1 : n > 1 ? firstOpen / (n - 1) : 0, d = curve(pts);
+      map.style.height = H + 'px';
+      var svg = '<svg class="tr-line" viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" aria-hidden="true">' +
+        '<path class="tr-road" d="' + d + '"/><path class="tr-walked" pathLength="100" stroke-dasharray="' + r1(reach * 100) + ' 100" d="' + d + '"/></svg>';
+      map.innerHTML = svg;
+      var span = vert ? 0 : (n > 1 ? (W - 2 * Math.min(70, W / n / 2)) / (n - 1) : W);
+      stops.forEach(function (s, idx) {
+        var b = el('button', 'tr-stop k-' + s.kind + (s.done ? ' done' : '') + (idx === firstOpen ? ' now' : '') + (idx === sel ? ' sel' : ''));
+        b.type = 'button'; b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', String(idx === sel));
+        b.setAttribute('aria-controls', card.id); b.setAttribute('data-stop', s.id); b.tabIndex = idx === sel ? 0 : -1;
+        b.setAttribute('aria-label', fill(L.stopOf, { i: idx + 1, n: n }) + ': ' + s.title + (s.done ? ' (' + L.doneTag + ')' : ''));
+        b.style.left = r1(pts[idx].x) + 'px'; b.style.top = r1(pts[idx].y) + 'px';
+        if (!vert) b.style.setProperty('--lw', Math.max(70, Math.min(150, span - 8)) + 'px');
+        b.innerHTML = '<span class="tr-dot">' + icon(pickIcon(s), 'tr-ic') + (s.done ? '<i class="tr-ok">✓</i>' : '') + '</span>' +
+          (idx === firstOpen ? '<span class="tr-pin">' + esc(L.here) + '</span>' : '') +
+          '<span class="tr-lb"><em>' + esc(L.kinds[s.kind] || '') + '</em>' + esc(s.title) + '</span>';
+        b.addEventListener('click', function () { choose(idx, true); });
+        b.addEventListener('keydown', function (e) {
+          var to = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? idx + 1 : e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? idx - 1 : e.key === 'Home' ? 0 : e.key === 'End' ? n - 1 : null;
+          if (to == null || to < 0 || to >= n) return;
+          e.preventDefault(); choose(to, true); var nb = map.querySelectorAll('.tr-stop')[to]; if (nb) nb.focus();
+        });
+        map.appendChild(b);
+      });
+    }
+    function choose(idx, user) {
+      st.sel = idx; sel = idx;
+      Array.prototype.forEach.call(map.querySelectorAll('.tr-stop'), function (b, j) {
+        b.classList.toggle('sel', j === idx); b.setAttribute('aria-selected', String(j === idx)); b.tabIndex = j === idx ? 0 : -1;
+      });
+      drawCard(card, cfg, stops, idx, firstOpen, st, L, choose);
+      if (user && card.getBoundingClientRect().top > window.innerHeight - 120) card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+    layout();
+    choose(sel, false);
+    if (window.ResizeObserver && !box._ro) {
+      var last = map.clientWidth;
+      box._ro = new ResizeObserver(function () { var w = map.clientWidth; if (w && Math.abs(w - last) > 30) { last = w; if (box._tr && box._tr.cfg) mount(box, box._tr.cfg); } });
+      box._ro.observe(box);
+    }
+
+    /* the week's one deliverable, and the week finished */
+    if (firstOpen < 0 && n) {
+      var fin = el('div', 'tr-fin', '<span class="tr-fin-ic">' + icon('star', 'tr-fin-svg') + '</span><span><b>' + esc(fill(L.weekDone, { n: wk.n })) + '</b><br>' + esc(L.weekDoneTip) + '</span>');
+      box.insertBefore(fin, map);
+    }
+    if (wk.ship) box.appendChild(el('p', 'tr-ship', icon('flag', 'tr-ship-svg') + '<span><b>' + esc(L.ship) + ':</b> ' + esc(wk.ship) + '</span>'));
+  }
+
+  function drawCard(card, cfg, stops, idx, firstOpen, st, L, choose) {
+    var s = stops[idx], n = stops.length, inf = (cfg.info && cfg.info(s)) || {}, mem = st.mem;
+    card.innerHTML = '';
+    card.className = 'tr-card k-' + s.kind + (s.done ? ' done' : '');
+    card.setAttribute('aria-label', s.title);
+    var top = el('div', 'tr-ch');
+    top.appendChild(el('div', 'tr-blob', icon(pickIcon(s), 'tr-blob-svg')));
+    var cm = el('div', 'tr-cm');
+    cm.appendChild(el('div', 'tr-meta', '<span class="tr-kind">' + esc(L.kinds[s.kind] || '') + '</span>' +
+      (s.mins ? ' <span>~' + esc(mins(s.mins, L)) + '</span>' : '') + ' <span>' + esc(fill(L.stopOf, { i: idx + 1, n: n })) + '</span>' +
+      (s.done ? ' <span class="tr-donetag">✓ ' + esc(L.doneTag) + '</span>' : '')));
+    cm.appendChild(el('h3', 'tr-ct', esc(s.title)));
+    if (s.what) cm.appendChild(el('p', 'tr-what', esc(s.what)));
+    top.appendChild(cm);
+    card.appendChild(top);
+
+    /* what you will be able to do: cards you tick when you already can */
+    var goals = (inf.goals || []).slice(0, 4);
+    if (goals.length) {
+      var got = (mem.g[s.id] || []).filter(function (x) { return x < goals.length; });
+      var gb = el('div', 'tr-goals');
+      var gh = el('div', 'tr-sh', '<b>' + esc(L.goals) + '</b> <span class="tr-tip"></span>');
+      var tip = gh.querySelector('.tr-tip');
+      var setTip = function () { tip.textContent = got.length ? fill(L.goalsGot, { n: got.length, of: goals.length }) : L.goalsTip; };
+      setTip(); gb.appendChild(gh);
+      var ul = el('ul', 'tr-gl');
+      goals.forEach(function (g, gi) {
+        var li = el('li'), b = el('button', 'tr-goal' + (got.indexOf(gi) >= 0 ? ' on' : ''));
+        b.type = 'button'; b.setAttribute('aria-pressed', String(got.indexOf(gi) >= 0));
+        var txt = String(g).replace(/<[^>]+>/g, '');
+        b.innerHTML = '<span class="tr-gi">' + icon(window.FIGS && window.FIGS.pick ? window.FIGS.pick(txt) : 'check', 'tr-gsvg') + '</span><span class="tr-gt">' + rich(g) + '</span><i class="tr-gk" aria-hidden="true">✓</i>';
+        b.addEventListener('click', function () {
+          var at = got.indexOf(gi); if (at >= 0) got.splice(at, 1); else got.push(gi);
+          mem.g[s.id] = got.slice(); keep(mem);
+          b.classList.toggle('on', at < 0); b.setAttribute('aria-pressed', String(at < 0)); setTip();
+        });
+        li.appendChild(b); ul.appendChild(li);
+      });
+      gb.appendChild(ul); card.appendChild(gb);
+    }
+
+    /* the stop's picture, and one thing to do with your hands: side by side when there is room */
+    var duo = el('div', 'tr-duo');
+    if (inf.fig && window.FIGS && window.FIGS.has && window.FIGS.has(inf.fig)) {
+      var fb = el('div', 'tr-figbox');
+      fb.appendChild(el('div', 'tr-sh', '<b>' + esc(L.pic) + '</b>'));
+      var fx = el('div', 'tr-fig'); fb.appendChild(fx); duo.appendChild(fb);
+      setTimeout(function () { window.FIGS.render(fx, inf.fig, { lang: cfg.lang }); }, 0);
+    }
+    if (inf.summary) duo.appendChild(el('div', 'tr-story', '<div class="tr-sh"><b>' + esc(L.story) + '</b></div><blockquote>' + rich(inf.summary) + '</blockquote>'));
+    if (inf.quiz && inf.quiz.opts && inf.quiz.opts.length) duo.appendChild(quiz(s, inf.quiz, mem, L));
+    else if (inf.pred && inf.pred.ask) duo.appendChild(pred(s, inf.pred, mem, L));
+    if (s.kind === 'look') duo.appendChild(look(s, mem, L));
+    if (duo.childNodes.length) { if (duo.childNodes.length > 1) duo.classList.add('two'); card.appendChild(duo); }
+
+    /* one button to go, one to say done */
+    var act = el('div', 'tr-act');
+    if (s.href) {
+      var go = el('a', 'tr-go' + (cfg.goClass ? ' ' + cfg.goClass : ''), esc((L.open[s.kind] || L.open.chapter) + ' →'));
+      go.href = s.href; go.setAttribute('data-title', s.title); act.appendChild(go);
+    }
+    if (cfg.onDone) {
+      var db = el('button', 'tr-done' + (s.done ? ' undo' : '') + (cfg.doneClass ? ' ' + cfg.doneClass : ''), esc(s.done ? L.notDone : L.doneNext));
+      db.type = 'button';
+      db.addEventListener('click', function () {
+        if (s.done) { st.flash = null; st.sel = idx; cfg.onDone(s, false); return; }
+        st.flash = { stop: s, title: s.title }; st.sel = null; cfg.onDone(s, true);
+      });
+      act.appendChild(db);
+    }
+    var nav = el('span', 'tr-nav');
+    var pv = el('button', 'tr-pv', '‹'), nx = el('button', 'tr-nx', '›');
+    pv.type = nx.type = 'button'; pv.setAttribute('aria-label', L.prev); nx.setAttribute('aria-label', L.next);
+    pv.disabled = idx === 0; nx.disabled = idx === n - 1;
+    pv.addEventListener('click', function () { choose(idx - 1, false); });
+    nx.addEventListener('click', function () { choose(idx + 1, false); });
+    nav.appendChild(pv); nav.appendChild(nx); act.appendChild(nav);
+    card.appendChild(act);
+  }
+
+  /* a warm-up question that answers back at once */
+  function quiz(s, q, mem, L) {
+    var box = el('div', 'tr-quiz');
+    box.appendChild(el('div', 'tr-sh', '<b>' + esc(L.warm) + '</b>'));
+    box.appendChild(el('p', 'tr-q', rich(q.q)));
+    var ol = el('div', 'tr-opts'), fb = el('p', 'tr-fb'); fb.setAttribute('role', 'status');
+    var tip = el('p', 'tr-tip', esc(L.warmTip));
+    function show(pick) {
+      Array.prototype.forEach.call(ol.children, function (b, j) {
+        b.classList.toggle('right', pick != null && j === q.a); b.classList.toggle('wrong', pick != null && j === pick && j !== q.a);
+        b.disabled = pick != null; b.setAttribute('aria-pressed', String(j === pick));
+      });
+      tip.hidden = pick != null;
+      if (pick == null) { fb.innerHTML = ''; return; }
+      fb.className = 'tr-fb ' + (pick === q.a ? 'ok' : 'no');
+      fb.innerHTML = '<b>' + esc(pick === q.a ? L.right : L.wrong) + '</b> ' + (q.why ? '<span>' + rich(q.why) + '</span>' : '');
+      if (pick !== q.a) {
+        var again = el('button', 'tr-again', esc(L.again)); again.type = 'button';
+        again.addEventListener('click', function () { delete mem.q[s.id]; keep(mem); show(null); });
+        fb.appendChild(document.createTextNode(' ')); fb.appendChild(again);
+      }
+    }
+    q.opts.forEach(function (o, j) {
+      var b = el('button', 'tr-opt', '<span class="tr-ol">' + String.fromCharCode(65 + j) + '</span><span>' + rich(o) + '</span>'); b.type = 'button';
+      b.addEventListener('click', function () { mem.q[s.id] = j; keep(mem); show(j); });
+      ol.appendChild(b);
+    });
+    box.appendChild(ol); box.appendChild(tip); box.appendChild(fb);
+    show(mem.q[s.id] != null ? mem.q[s.id] : null);
+    return box;
+  }
+
+  /* guess first, then see what most people find */
+  function pred(s, p, mem, L) {
+    var box = el('div', 'tr-pred');
+    box.appendChild(el('div', 'tr-sh', '<b>' + esc(L.pred) + '</b>'));
+    box.appendChild(el('p', 'tr-q', rich(p.ask)));
+    var ta = el('textarea'); ta.rows = 2; ta.placeholder = L.predPh; ta.value = mem.n['p:' + s.id] || '';
+    ta.setAttribute('aria-label', L.pred);
+    ta.addEventListener('input', function () { mem.n['p:' + s.id] = ta.value.slice(0, 1000); keep(mem); });
+    box.appendChild(ta);
+    var rv = el('button', 'tr-reveal', esc(L.reveal)); rv.type = 'button';
+    var out = el('p', 'tr-fb ok'); out.hidden = true; out.innerHTML = rich(p.reveal);
+    rv.addEventListener('click', function () { out.hidden = false; rv.hidden = true; });
+    box.appendChild(rv); box.appendChild(out);
+    return box;
+  }
+
+  /* three short look-back answers */
+  function look(s, mem, L) {
+    var box = el('div', 'tr-look');
+    box.appendChild(el('div', 'tr-sh', '<b>' + esc(L.kinds.look) + '</b> <span class="tr-tip">' + esc(L.lookTip) + '</span>'));
+    L.look.forEach(function (q, i) {
+      var lab = el('label', 'tr-lq'), k = 'l:' + s.id + ':' + i;
+      lab.appendChild(el('span', null, esc(q)));
+      var ta = el('textarea'); ta.rows = 2; ta.value = mem.n[k] || '';
+      ta.addEventListener('input', function () { mem.n[k] = ta.value.slice(0, 1000); keep(mem); });
+      lab.appendChild(ta); box.appendChild(lab);
+    });
+    return box;
+  }
+
+  var cssDone = false;
+  function injectCss() {
+    if (cssDone) return; cssDone = true;
+    var s = document.createElement('style'); s.id = 'trail-css'; s.textContent = CSS; document.head.appendChild(s);
+  }
+  var CSS = '.tr-week{--ta:var(--accent,#1F6F5C);--tw:var(--accent-wash,color-mix(in srgb,var(--ta) 12%,transparent));--tb:var(--raised,#fff);--ts:var(--sunk,#eef0ec);--tl:var(--rule,#d6d9d2);--tl2:var(--rule-soft,#e6e8e3);--ti:var(--ink,#1d2125);--ti2:var(--ink-2,#3b4146);--tm:var(--muted,#6b7268);--tg:var(--good,var(--verified,#2c7a4b));' +
+    'position:relative;background:var(--tb);border:1px solid var(--tl2);border-radius:18px;padding:1.1rem 1.2rem 1rem;margin:0 0 1rem;box-shadow:0 1px 2px #1D21250A,0 14px 34px -20px #1D212540;color:var(--ti)}' +
+    '.tr-head{display:grid;grid-template-columns:auto 1fr auto;gap:.9rem;align-items:center}' +
+    '.tr-art{width:3.4rem;height:3.4rem;border-radius:16px;display:grid;place-items:center;background:var(--tw);color:var(--ta)}' +
+    '.tr-art-svg,.tr-blob-svg{width:62%;height:62%;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}' +
+    '.tr-kick{display:block;font:600 .74rem/1.3 var(--sans,system-ui);text-transform:uppercase;letter-spacing:.07em;color:var(--ta)}' +
+    '.tr-week .tr-title{color:var(--ti);text-transform:none;letter-spacing:0;font:600 clamp(1.2rem,3vw,1.55rem)/1.2 var(--serif,Georgia,serif);margin:.15rem 0 .2rem}' +
+    '.tr-why{margin:0;font-size:.92rem;line-height:1.5;color:var(--ti2);max-width:44rem}' +
+    '.tr-ring{position:relative;width:4.4rem;text-align:center}.tr-ring svg{width:3.6rem;height:3.6rem;display:block;margin:0 auto}' +
+    '.tr-ring circle{fill:none;stroke-width:6}.tr-ring .bg{stroke:var(--ts)}.tr-ring .fg{stroke:var(--tg);stroke-linecap:round;transition:stroke-dasharray .6s}' +
+    '.tr-ring b{position:absolute;top:1.15rem;left:0;right:0;font:600 .95rem var(--sans,system-ui)}.tr-ring .tr-rl{display:block;font-size:.66rem;line-height:1.2;color:var(--tm);margin-top:.15rem}' +
+    '@media (max-width:560px){.tr-week{padding:.9rem .85rem .85rem;border-radius:14px}.tr-head{grid-template-columns:auto 1fr;gap:.6rem}.tr-ring{grid-column:1/3;display:flex;align-items:center;gap:.5rem;width:auto;text-align:left}.tr-ring svg{width:2.4rem;height:2.4rem;margin:0}.tr-ring b{position:static;font-size:.85rem}.tr-ring .tr-rl{margin:0;font-size:.8rem}.tr-art{width:2.8rem;height:2.8rem;border-radius:12px}}' +
+    '.tr-undo{margin:.7rem 0 0;font-size:.88rem;color:var(--ti2)}.tr-undo button{font:inherit;font-size:.82rem;margin-left:.3rem;background:none;border:1px solid var(--tl);border-radius:999px;padding:.1rem .6rem;cursor:pointer;color:var(--ti)}' +
+    '.tr-fin{display:flex;gap:.7rem;align-items:center;margin:.9rem 0 0;padding:.7rem .9rem;border-radius:12px;background:color-mix(in srgb,var(--tg) 12%,var(--tb));font-size:.92rem}.tr-fin-ic{color:var(--tg)}.tr-fin-svg{width:2rem;height:2rem;fill:none;stroke:currentColor;stroke-width:1.7}' +
+    '.tr-map{position:relative;margin:.9rem 0 .2rem}' +
+    '.tr-line{position:absolute;inset:0;overflow:visible}.tr-road{fill:none;stroke:var(--tl);stroke-width:4;stroke-dasharray:2 9;stroke-linecap:round}.tr-walked{fill:none;stroke:var(--tg);stroke-width:4;stroke-linecap:round;transition:stroke-dasharray .7s}' +
+    '.tr-stop{position:absolute;transform:translate(-50%,-26px);display:flex;flex-direction:column;align-items:center;gap:.3rem;background:none;border:0;padding:0;cursor:pointer;color:var(--ti);font:inherit;width:var(--lw,110px)}' +
+    '.tr-dot{position:relative;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:var(--tb);border:2.5px solid var(--tl);color:var(--tm);transition:transform .2s,border-color .2s,background .2s;box-shadow:0 2px 8px -4px #0004}' +
+    '.tr-ic{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}' +
+    '.tr-stop:hover .tr-dot{transform:scale(1.06)}.tr-stop:focus-visible{outline:none}.tr-stop:focus-visible .tr-dot{outline:3px solid var(--ta);outline-offset:3px}' +
+    '.tr-stop.done .tr-dot{background:color-mix(in srgb,var(--tg) 14%,var(--tb));border-color:var(--tg);color:var(--tg)}' +
+    '.tr-ok{position:absolute;right:-5px;bottom:-3px;width:20px;height:20px;border-radius:50%;background:var(--tg);color:#fff;font:700 12px/20px var(--sans,system-ui);font-style:normal;text-align:center;border:2px solid var(--tb)}' +
+    '.tr-stop.now .tr-dot{border-color:var(--ta);color:var(--ta);background:var(--tw);animation:trpulse 2.2s ease-out infinite}' +
+    '@keyframes trpulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--ta) 45%,transparent)}70%{box-shadow:0 0 0 12px transparent}100%{box-shadow:0 0 0 0 transparent}}' +
+    '@media (prefers-reduced-motion:reduce){.tr-stop.now .tr-dot{animation:none}}' +
+    '.tr-stop.sel .tr-dot{transform:scale(1.14);border-width:3px;border-color:var(--ta)}' +
+    '.tr-pin{position:absolute;top:-1.55rem;white-space:nowrap;font:600 .66rem/1 var(--sans,system-ui);text-transform:uppercase;letter-spacing:.06em;color:#fff;background:var(--ta);border-radius:999px;padding:.28rem .5rem}' +
+    '.tr-pin::after{content:"";position:absolute;left:50%;bottom:-4px;margin-left:-4px;border:4px solid transparent;border-bottom:0;border-top-color:var(--ta)}' +
+    '.tr-lb{font-size:.76rem;line-height:1.25;text-align:center;color:var(--ti2);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}' +
+    '.tr-lb em{display:block;font:600 .62rem/1.3 var(--sans,system-ui);font-style:normal;text-transform:uppercase;letter-spacing:.06em;color:var(--tm)}' +
+    '.tr-stop.sel .tr-lb{color:var(--ti);font-weight:600}' +
+    '.tr-map.vert .tr-stop{flex-direction:row;transform:translate(-26px,-26px);width:auto;right:0;gap:.75rem;text-align:left}' +
+    '.tr-map.vert .tr-lb{text-align:left;font-size:.88rem;-webkit-line-clamp:2}.tr-map.vert .tr-pin{top:-.5rem;left:58px}' +
+    '.tr-map.vert .tr-stop.now .tr-lb{margin-top:.7rem}' +
+    '.tr-card{margin:.6rem 0 0;border:1px solid var(--tl2);border-radius:14px;background:color-mix(in srgb,var(--ts) 45%,var(--tb));padding:1rem 1.05rem;animation:trin .25s ease-out}' +
+    '@keyframes trin{from{opacity:.4;transform:translateY(6px)}to{opacity:1;transform:none}}' +
+    '.tr-ch{display:grid;grid-template-columns:auto 1fr;gap:.9rem;align-items:start}' +
+    '.tr-blob{width:4.2rem;height:4.2rem;border-radius:42% 58% 55% 45%/48% 42% 58% 52%;display:grid;place-items:center;background:var(--tw);color:var(--ta)}' +
+    '.tr-card.k-read .tr-blob{background:color-mix(in srgb,#3b6fd4 14%,var(--tb));color:#3b6fd4}.tr-card.k-try .tr-blob{background:color-mix(in srgb,#c98a12 16%,var(--tb));color:#a87310}.tr-card.k-look .tr-blob{background:color-mix(in srgb,#8a5cc4 14%,var(--tb));color:#8a5cc4}' +
+    '.tr-meta{display:flex;flex-wrap:wrap;gap:.3rem .6rem;font-size:.8rem;color:var(--tm);align-items:center}' +
+    '.tr-kind{font:600 .68rem/1.5 var(--sans,system-ui);text-transform:uppercase;letter-spacing:.06em;border-radius:4px;padding:0 .45rem;background:var(--tw);color:var(--ta)}' +
+    '.tr-donetag{color:var(--tg);font-weight:600}' +
+    '.tr-week .tr-ct{font:600 clamp(1.08rem,2.5vw,1.3rem)/1.3 var(--serif,Georgia,serif);margin:.25rem 0 .2rem;text-transform:none;letter-spacing:0;color:var(--ti)}' +
+    '.tr-what{margin:0;font-size:.92rem;line-height:1.55;color:var(--ti2)}' +
+    '.tr-sh{font-size:.8rem;color:var(--tm);margin:0 0 .45rem}.tr-sh b{font:600 .74rem/1.3 var(--sans,system-ui);text-transform:uppercase;letter-spacing:.06em;color:var(--ti2);margin-right:.35rem}' +
+    '.tr-goals{margin:1rem 0 0}.tr-gl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:.5rem}' +
+    '.tr-goal{position:relative;width:100%;height:100%;display:flex;gap:.55rem;align-items:flex-start;text-align:left;font:inherit;font-size:.86rem;line-height:1.4;color:var(--ti);background:var(--tb);border:1.5px solid var(--tl2);border-radius:12px;padding:.6rem .7rem;cursor:pointer;transition:border-color .2s,background .2s}' +
+    '.tr-goal:hover{border-color:var(--ta)}.tr-gi{flex:none;color:var(--ta)}.tr-gsvg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}' +
+    '.tr-gk{position:absolute;top:-7px;right:-7px;width:20px;height:20px;border-radius:50%;background:var(--tg);color:#fff;font:700 11px/20px var(--sans,system-ui);font-style:normal;text-align:center;opacity:0;transform:scale(.4);transition:all .2s}' +
+    '.tr-goal.on{border-color:var(--tg);background:color-mix(in srgb,var(--tg) 9%,var(--tb))}.tr-goal.on .tr-gk{opacity:1;transform:none}.tr-goal.on .tr-gi{color:var(--tg)}' +
+    '.tr-duo{display:grid;gap:.8rem;margin:1rem 0 0}.tr-duo.two{grid-template-columns:repeat(auto-fit,minmax(300px,1fr));align-items:start}' +
+    '.tr-figbox .fx{margin:0}.tr-quiz,.tr-pred,.tr-look,.tr-story{background:var(--tb);border:1px solid var(--tl2);border-radius:12px;padding:.8rem .9rem}' +
+    '.tr-story blockquote{margin:0;font:1rem/1.6 var(--serif,Georgia,serif);color:var(--ti2);border-left:3px solid #3b6fd4;padding-left:.8rem}' +
+    '.tr-q{margin:0 0 .6rem;font-size:.95rem;line-height:1.5}' +
+    '.tr-opts{display:grid;gap:.4rem}.tr-opt{display:flex;gap:.6rem;align-items:flex-start;text-align:left;font:inherit;font-size:.88rem;line-height:1.4;background:var(--tb);color:var(--ti);border:1.5px solid var(--tl);border-radius:10px;padding:.5rem .65rem;cursor:pointer}' +
+    '.tr-opt:hover:not(:disabled){border-color:var(--ta)}.tr-opt:disabled{cursor:default;opacity:.75}.tr-ol{flex:none;width:1.4rem;height:1.4rem;border-radius:50%;display:grid;place-items:center;background:var(--ts);font:600 .72rem var(--sans,system-ui)}' +
+    '.tr-opt.right{border-color:var(--tg);background:color-mix(in srgb,var(--tg) 12%,var(--tb));opacity:1}.tr-opt.right .tr-ol{background:var(--tg);color:#fff}' +
+    '.tr-opt.wrong{border-color:var(--red,#b33a2b);background:color-mix(in srgb,var(--red,#b33a2b) 9%,var(--tb));opacity:1}.tr-opt.wrong .tr-ol{background:var(--red,#b33a2b);color:#fff}' +
+    '.tr-tip{font-size:.8rem;color:var(--tm);margin:.45rem 0 0}.tr-sh .tr-tip{margin:0}' +
+    '.tr-fb{margin:.6rem 0 0;font-size:.88rem;line-height:1.5;padding:.55rem .7rem;border-radius:10px}.tr-fb:empty{display:none}.tr-fb.ok{background:color-mix(in srgb,var(--tg) 10%,var(--tb))}.tr-fb.no{background:color-mix(in srgb,var(--red,#b33a2b) 8%,var(--tb))}' +
+    '.tr-again,.tr-reveal{font:inherit;font-size:.82rem;background:none;border:1px solid var(--tl);border-radius:999px;padding:.2rem .7rem;cursor:pointer;color:var(--ti);margin-top:.45rem}' +
+    '.tr-pred textarea,.tr-look textarea{width:100%;font:inherit;font-size:.9rem;border:1px solid var(--tl);border-radius:8px;padding:.45rem .55rem;background:var(--tb);color:var(--ti);resize:vertical}' +
+    '.tr-lq{display:block;margin:.5rem 0 0;font-size:.88rem}.tr-lq span{display:block;margin-bottom:.2rem}' +
+    '.tr-act{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;margin:1rem 0 0}' +
+    '.tr-go{display:inline-block;font:600 1rem/1.2 var(--sans,system-ui);color:#fff;background:var(--hot,var(--ta));border-radius:10px;padding:.75rem 1.15rem;text-decoration:none}.tr-go:hover{filter:brightness(1.07);text-decoration:none;color:#fff}' +
+    '.tr-done{font:600 .92rem/1.2 var(--sans,system-ui);color:var(--ta);background:var(--tb);border:1.5px solid var(--ta);border-radius:10px;padding:.68rem 1rem;cursor:pointer}' +
+    '.tr-done.undo{color:var(--tm);border-color:var(--tl);font-weight:500}' +
+    '.tr-nav{margin-left:auto;display:flex;gap:.35rem}.tr-nav button{width:2.3rem;height:2.3rem;border-radius:50%;border:1px solid var(--tl);background:var(--tb);color:var(--ti);font-size:1.2rem;line-height:1;cursor:pointer;padding:0}.tr-nav button:disabled{opacity:.35;cursor:default}' +
+    '@media (max-width:560px){.tr-ch{grid-template-columns:1fr}.tr-blob{width:3.2rem;height:3.2rem}.tr-act{gap:.5rem}.tr-go,.tr-done{flex:1 1 100%;text-align:center}.tr-nav{margin:0 auto}}' +
+    '.tr-ship{display:flex;gap:.55rem;align-items:flex-start;margin:.9rem 0 0;font-size:.88rem;line-height:1.5;color:var(--ti2)}.tr-ship-svg{flex:none;width:20px;height:20px;fill:none;stroke:var(--ta);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;margin-top:.1rem}' +
+    '@media print{.tr-week{display:none}}';
+
+  window.TRAIL = { mount: mount, UI: UI };
+})();
+
 /* Tracking engine. Pure logic, no DOM.
    Mastery with decay, SM-2 spaced repetition, calibration scoring,
    session construction, and the analytics the dashboard reads. */
@@ -55716,7 +56137,7 @@ function dashboard(){
      home is the step they are on, and a way to see the rest. */
   if(window.FOCUS_CARD && !window.HOME_ALL()){
     const f=h('div',{class:'wrap'});
-    f.appendChild(h('p',{class:'signpost home',text:TR('This is your home. It shows one step at a time: do it, mark it done, and the next one appears.')}));
+    f.appendChild(h('p',{class:'signpost home',text:TR('This is your home. It shows only this week, as a trail of stops. Tap a stop to work on it here, then mark it done.')}));
     const fc=window.FOCUS_CARD(); if(fc) f.appendChild(fc);
     f.appendChild(h('p',{class:'fall'},[h('button',{class:'linkbtn showall',onclick:()=>window.HOME_ALL(true)},TR('See the whole course')+' \u203a')]));
     return f;
@@ -58075,45 +58496,50 @@ window.PROGRESS_CARD=progressCard;
 let focusUndo=null;
 function stepKey(x){ return x.kind==='chapter'?['done',x.ch]:x.kind==='read'?['read',x.book]:['steps',x.id]; }
 function stepTitle(x){ const hi=S.lang==='hi'; return x.kind==='chapter'?x.num+'. '+T(x.title):(hi&&x.titleHi?x.titleHi:T(x.title)); }
+/* The home is this week as a trail (Dec 2026, src/trail.js): one stop per step
+   of the week your next step is in, each worked in place (what you will be
+   able to do, the chapter's picture, a warm-up question or your guess first),
+   with one button to open it and one to say it is done. Future weeks and the
+   chapter outline stay behind "See the whole course". */
+function trailInfo(st){
+  if(st.kind!=='chapter'||!byId[st.ch]) return {};
+  const c=byId[st.ch], o={};
+  if((c.takeaway||[]).length) o.goals=c.takeaway.slice(0,4).map(t=>T(t));
+  const f=((window.FIGPLACE||{})[c.id]||[])[0]; if(f) o.fig=f[0];
+  const all=(window.ENG&&window.ENG.ITEMS)||[], ids=(c.story||[]).filter(b=>Array.isArray(b)&&b[0]==='q').flatMap(b=>b.slice(1).flat());
+  const mcq=ids.map(id=>all.find(i=>i.id===id)).filter(i=>i&&i.type==='mcq'&&typeof i.ans==='number'&&Array.isArray(i.opts)).sort((x,y)=>x.diff-y.diff);
+  const sc=c.selfcheck&&(c.selfcheck.items||[])[0];
+  if(mcq.length) o.quiz={q:T(mcq[0].stem),opts:mcq[0].opts.map(x=>T(x)),a:mcq[0].ans,why:T(mcq[0].why)};
+  else if(sc&&Array.isArray(sc.opts)&&typeof sc.a==='number') o.quiz={q:T(sc.q),opts:sc.opts.map(x=>T(x)),a:sc.a,why:T(sc.why)};
+  else { const pb=(c.story||[]).find(b=>Array.isArray(b)&&b[0]==='pred'); if(pb&&pb[1]&&pb[1].ask) o.pred={ask:T(pb[1].ask),reveal:T(pb[1].reveal)}; }
+  return o;
+}
 function focusCard(){
   const R=window.ROUTE; if(!R||!R.nextStep) return null;
   S.steps=S.steps||{}; S.read=S.read||{};
-  const hi=S.lang==='hi', box=h('section',{class:'focus','aria-label':T('Your next step')});
+  const hi=S.lang==='hi', box=h('section',{class:'focus','aria-label':T('What to study now')});
+  const tbox=h('div',{class:'ftrail',id:'home-trail'});
   const draw=()=>{
     box.innerHTML='';
-    const nx=R.nextStep(S), all=R.STEPS, pr=R.progressOf(S,all);
-    if(focusUndo) box.appendChild(h('p',{class:'fundo',role:'status'},[
-      T('Marked as done:')+' '+focusUndo.title+' ',
-      h('button',{class:'sm fundobtn',onclick:()=>{
-        const [k,id]=focusUndo.key; S[k]=S[k]||{};
-        if(focusUndo.prev===undefined) delete S[k][id]; else S[k][id]=focusUndo.prev;
-        focusUndo=null; save(); updateProgress(); draw(); }},T('Undo'))]));
-    if(!nx){
-      box.appendChild(h('h2',{class:'ftitle',text:T('You have finished every step on your route.')}));
-    } else {
-      const at=all.findIndex(x=>x.id===nx.id)+1;
-      const kind={chapter:T('Chapter'),read:T('Book'),try:T('Try'),look:T('Look back')}[nx.kind]||'';
-      box.appendChild(h('span',{class:'cplbl flbl',text:T('Step {i} of {n}').replace('{i}',at).replace('{n}',all.length)+' · '+T('Week')+' '+nx.week}));
-      box.appendChild(h('h2',{class:'ftitle',text:stepTitle(nx)}));
-      box.appendChild(h('p',{class:'fmeta',text:kind+(nx.mins?' · '+T('about')+' '+fmtMins(nx.mins):'')}));
-      if(nx.what) box.appendChild(h('p',{class:'fwhat',text:T(nx.what)}));
-      box.appendChild(h('div',{class:'fact'},[
-        h('a',{class:'btnlink fopen',href:R.stepHref(nx,hi).replace(/^\/app\/(#\/)/,'$1'),
-          text:T(nx.kind==='read'?'Read it':nx.kind==='chapter'?'Do it':'Open it')+' →'}),
-        h('button',{class:'sm fdone',onclick:()=>{
-          const key=stepKey(nx); S[key[0]]=S[key[0]]||{};
-          focusUndo={key,prev:S[key[0]][key[1]],title:stepTitle(nx)};
-          S[key[0]][key[1]]=key[0]==='done'?true:Date.now();
-          if(key[0]==='done') S.sittings.push({ch:nx.ch,at:Date.now()});
-          save(); updateProgress(); draw(); }},T('I’ve done it, show me the next'))]));
+    const nx=R.nextStep(S);
+    if(!nx){ box.appendChild(h('h2',{class:'ftitle',text:T('You have finished every step on your route.')})); }
+    else {
+      const wk=(R.WEEKS||[]).find(w=>w.n===nx.week)||{n:nx.week,steps:[nx]};
+      const stops=wk.steps.map(st=>({id:st.id,kind:['chapter','read','try'].includes(st.kind)?st.kind:'look',title:stepTitle(st),mins:st.mins,
+        what:st.what?T(st.what):'',done:R.progressOf(S,[st]).done===1,href:R.stepHref(st,hi).replace(/^\/app\/(#\/)/,'$1'),st}));
+      box.appendChild(tbox);
+      window.TRAIL.mount(tbox,{lang:hi?'hi':'en',week:{n:wk.n,title:T(wk.title||''),why:T(wk.why||wk.job||''),ship:T(wk.ship||'')},stops,
+        info:x=>trailInfo(x.st),goClass:'fopen',doneClass:'fdone',
+        onDone:(x,on)=>{
+          const key=stepKey(x.st); S[key[0]]=S[key[0]]||{};
+          if(on){ S[key[0]][key[1]]=key[0]==='done'?true:Date.now(); if(key[0]==='done') S.sittings.push({ch:x.st.ch,at:Date.now()}); }
+          else if(key[0]==='done') S.done[key[1]]=false; else delete S[key[0]][key[1]];
+          save(); updateProgress(); draw(); }});
     }
     /* which route this is, and the way to change it (the picker is on the whole-course view) */
     box.appendChild(h('p',{class:'dim small froute'},[routeLine(S.route==='experienced'?'experienced':'full')+' ',
-      h('a',{href:'#/#routepick',onclick:()=>{S.homeAll=true;save();}},T('Change route')+' \u2192')]));
-    box.appendChild(h('div',{class:'fprog'},[
-      h('span',{class:'cpbar big'},h('i',{style:'width:'+pr.pct+'%'})),
-      h('span',{class:'dim',text:T('{n} of {of} steps done').replace('{n}',pr.done).replace('{of}',pr.total)})]));
-    /* a reason to come back tomorrow: days in a row, and a word for the week so far */
+      h('a',{href:'#/#routepick',onclick:()=>{S.homeAll=true;save();}},T('Change route')+' →')]));
+    /* a reason to come back tomorrow: days in a row */
     const sd=window.ENG&&window.ENG.streakDetail?window.ENG.streakDetail(S):{days:0};
     box.appendChild(h('p',{class:'fstreak'},[
       h('span',{class:'fsdays',text:String(sd.days||0)}),
@@ -60056,6 +60482,11 @@ function railOutline(){
   if(focus!==railFocus){ railFocus=focus; railOpen={}; }
   const box=h('div',{class:'railsec railcourse'},[
     h('h2',{text:T('The course')})]);
+  /* Folded by default (Dec 2026): the home shows this week, so the list of
+     every chapter waits until asked for. */
+  box.appendChild(h('button',{class:'railtog railall','aria-expanded':String(!!S.railAll),
+    onclick:()=>{S.railAll=!S.railAll;save();renderRail();}},(S.railAll?'\u25be ':'\u25b8 ')+T(S.railAll?'Hide the chapter list':'Browse all chapters')));
+  if(!S.railAll) return box;
   pp.forEach(g=>{
     const open=railOpen[g.n]!==undefined?railOpen[g.n]:g.n===focus;
     box.appendChild(h('button',{class:'railpart'+(g.n===focus?' cur':'')+(g.complete?' done':''),
@@ -60885,7 +61316,7 @@ function route(){
   if(['start','project','skills'].includes(parts[0])&&!parts[1]) simplifyPage(parts[0],node);
   if(window.FIGS) window.FIGS.mount(main,{lang:S.lang==='hi'?'hi':'en'});
   /* every section opens with a picture, and lists become steps and cards (Dec 2026) */
-  if(window.FIGS&&window.FIGS.enhance) window.FIGS.enhance(main,{heads:'#story h3.sh',term:'.term[data-pic]',lists:'#story ol.num, #story ul.bul, .partend ol, .ubody ol, .ubody ul',lang:S.lang==='hi'?'hi':'en'});
+  if(window.FIGS&&window.FIGS.enhance) window.FIGS.enhance(main,{heads:'#story h3.sh',term:'.term[data-pic]',lists:'.learn ul.plain, #story ol.num, #story ul.bul, .partend ol, .ubody ol, .ubody ul',lang:S.lang==='hi'?'hi':'en'});
   /* Hinglish on and not one line of this page had a translation. That is a
      real fault — most likely this device is reading content the translations
      were not written against — and it used to look exactly like the switch
