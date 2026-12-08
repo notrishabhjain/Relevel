@@ -139,6 +139,8 @@ Anaya ne poochha ki kya agent ke paas permission thi. Wahi toh sawaal hai, usne 
 Connector ke zariye jo bhi wapas aata hai, woh bhi aisa text hai jo koi ajnabi likh sakta tha. Anaya ne ise garmiyon ki list mein joda. Usne ise us rule ke neeche rakha jo kehta hai ki har document ko untrusted maano. Agents ke aapas mein baat karne ka bhi ek protocol hai, jise A2A kehte hain. Uski bhi isi tarah ki samasya hai, tools ki jagah identity aur delegation ke saath. Woh yeh suljhata hai ki woh kaise baat karein. Woh yeh nahi suljhata ki unki baat par bharosa karein ya nahi.
 :::
 
+Imran ko ek aur cheez check karni thi: connector MCP ka kaun sa version bolta hai. July 2026 waale version mein shuru ka handshake nahi hota. Har request apna version aur kshamtayein saath laati hai, aur server har ek ko alag se check karta hai. Use yeh achha laga. Permission ek call se doosri mein leak nahi ho sakti thi. Usne vendor se yeh bhi poochha ki agar kisi tool ka description badla to woh use kaise batayenge. Badla hua description ek naya tool hai, usne kaha, aur use naya review chahiye.
+
 Hafte ke ant tak console ka apna koi assistant nahi tha. Uske paas ek night queue thi jisme bounded agent tha. Agent propose karta tha, action nahi leta tha. Uske paas ek connector bhi tha jisme refund tool band tha. Anaya ne kaha ki yeh Farah ki maang se kam hai. Imran ne kaha ki yahi use chahiye tha. Yeh banana bhi aasaan tha.
 
 ## Saaraansh

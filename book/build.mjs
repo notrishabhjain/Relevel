@@ -252,6 +252,7 @@ const UI = {
     lang: 'en', edition: 'The reading edition', skip: 'Skip to the text', contents: 'Contents', smaller: 'Smaller text', larger: 'Larger text',
     colours: 'Change colours', app: 'Course app', appTitle: 'Open the course app', chapter: 'Chapter', minRead: 'min read',
     begin: 'Begin reading', resume: 'Continue', words: 'Key terms', wordsSub: 'Plain meanings, in the order you meet them.',
+    askTitle: 'Three questions to ask your team', askSub: 'From app chapter {n}. Take them to work on Monday.', byGoal: 'Read by goal', byGoalSub: 'Short on time? Each path is a shorter way through the same chapters. The app has a placement quiz to help you choose.', byGoalApp: 'Paths and the placement quiz in the app',
     inapp: 'The same ideas, with the work to do, in the course app', retells: 'Retells app chapter', retellsMany: 'Retells app chapters', and: 'and', before: 'Before', next: 'Next', search: 'Find a chapter or a word',
     searchNone: 'Nothing matches that.', read: 'read', ofN: 'of', chaptersRead: 'chapters read', preface: 'Preface', afterword: 'Afterword',
     glossary: 'Words, in plain language', glossaryDek: n => `Every word the book teaches, in alphabetical order, with the chapter that first explains it. ${n} words.`,
@@ -266,6 +267,7 @@ const UI = {
     lang: 'hi', edition: 'Padhne wala edition (Hinglish)', skip: 'Seedhe text par jaaiye', contents: 'Vishay-soochi', smaller: 'Chhota text', larger: 'Bada text',
     colours: 'Rang badliye', app: 'Course app', appTitle: 'Course app kholiye', chapter: 'Chapter', minRead: 'min padhai',
     begin: 'Padhna shuru kariye', resume: 'Wahin se jaari rakhiye', words: 'Mukhya shabd', wordsSub: 'Saral matlab, usi kram mein jis kram mein aap inse milenge.',
+    askTitle: 'Apni team se poochhne ke teen sawaal', askSub: 'App ke chapter {n} se. Somvaar ko inhe kaam par le jaaiye.', byGoal: 'Lakshya ke hisaab se padhiye', byGoalSub: 'Samay kam hai? Har path unhi chapters se guzarne ka chhota raasta hai. App mein chunne mein madad ke liye ek placement quiz hai.', byGoalApp: 'App mein paths aur placement quiz',
     inapp: 'Yahi ideas, kaam ke saath, course app mein', retells: 'App ka yeh chapter is kahani mein hai:', retellsMany: 'App ke yeh chapters is kahani mein hain:', and: 'aur', before: 'Pichhla', next: 'Agla', search: 'Chapter ya shabd dhoondhiye',
     searchNone: 'Kuch nahi mila.', read: 'padha', ofN: 'mein se', chaptersRead: 'chapter padhe gaye', preface: 'Shuruaat se pehle', afterword: 'Aakhri baat',
     glossary: 'Shabd, saral bhasha mein', glossaryDek: n => `Kitaab mein sikhaaye gaye har shabd ka matlab, alphabet ke kram mein, us chapter ke saath jahan woh pehli baar samjhaya gaya. Kul ${n} shabd.`,
@@ -422,6 +424,14 @@ ${parts.join('\n')}
   const wordsBox = terms => terms.length ? `<aside class="wordsbox" aria-label="${ui.words}"><h2>${ui.words}</h2><p class="sub">${ui.wordsSub}</p><dl>${
     terms.map(t => `<div><dt id="w-${slugify(t.term)}">${esc(t.term)}</dt><dd>${inline(t.plain)}</dd></div>`).join('')}</dl></aside>` : '';
 
+  /* Three questions to ask your team (src/data/ask.js), from the first app
+     chapter this one retells: the story, taken to work. */
+  const askBox = ids => {
+    if (!opts.ask) return '';
+    const id = (ids || []).find(x => (opts.ask(x) || []).length);
+    if (!id) return '';
+    return `<aside class="askbox"><h2>${ui.askTitle}</h2><p class="sub">${esc(ui.askSub.replace('{n}', String(opts.courseNum ? opts.courseNum(id) : id)))}</p><ol>${opts.ask(id).map(q => `<li>${esc(q)}</li>`).join('')}</ol></aside>`;
+  };
   const goalsBox = g => g && g.length ? `<aside class="goals"><h2>${ui.goals}</h2><ul>${g.map(x => `<li>${inline(x)}</li>`).join('')}</ul></aside>` : '';
 
   /* ----- where each chapter sits on the route (src/data/route.mjs) ----- */
@@ -493,6 +503,7 @@ ${goalsBox(c.goals)}
 ${prose}
 </div>
 ${wordsBox(c.terms)}
+${askBox(c.course)}
 ${readingBox(c.course)}
 ${routeBox(c.file)}
 ${courseLine(c.course)}
@@ -590,6 +601,19 @@ ${letters.map(l => `<h2 id="a-${l}">${l}</h2><dl>${all.filter(t => t.term[0].toU
   const groups = sections.length
     ? sections.map(s => `<section class="group" style="--hue:${s.hue}" data-sec><header><span class="rn">${s.i + 1}</span><div><h3>${esc(s.title)}</h3><p>${esc(s.blurb || '')}</p></div></header><ol class="cards">${B.chapters.filter(c => c.n >= s.from && c.n <= s.to).map(card).join('\n')}</ol></section>`).join('\n')
     : `<ol class="cards">${B.chapters.map(card).join('\n')}</ol>`;
+  /* Read by goal (src/data/paths.js): each path, with the book chapters that
+     retell its app chapters, in reading order. */
+  const byGoal = () => {
+    const P = (opts.paths || []).filter(x => (x.chapters || []).length);
+    if (!P.length) return '';
+    const rows = P.map(x => {
+      const set = new Set(x.chapters);
+      const cs = B.chapters.filter(c => (c.course || []).some(id => set.has(id)));
+      if (!cs.length) return '';
+      return `<li><h3>${esc(x.title)}</h3><p>${esc(x.who)}</p><p class="chips">${cs.map(c => `<a href="${href(c.file)}" data-file="${c.file}"><b>${c.n}</b> ${esc(c.title)}</a>`).join('')}</p></li>`;
+    }).join('');
+    return `<section class="bygoal" aria-label="${ui.byGoal}"><h2 class="toch">${ui.byGoal}</h2><p class="sub">${ui.byGoalSub} <a href="${appUrl}#/paths">${ui.byGoalApp} →</a></p><ul>${rows}</ul></section>`;
+  };
   const idx = `<article class="cover" data-file="index.html" data-title="${esc(ui.contents)}">
 <header class="hero">
 <div class="herotext">
@@ -611,6 +635,7 @@ ${letters.map(l => `<h2 id="a-${l}">${l}</h2><dl>${all.filter(t => t.term[0].toU
 </div>
 <div class="heroart">${cover(book, ui)}</div>
 </header>
+${byGoal()}
 <section aria-label="${ui.contents}" class="contents-wrap">
 <div class="tochd"><h2 class="toch">${ui.contents}</h2>
 <label class="find big"><span class="sr">${ui.search}</span><input id="q2" type="search" placeholder="${ui.search}" autocomplete="off"></label></div>

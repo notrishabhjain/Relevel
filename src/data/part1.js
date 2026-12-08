@@ -436,6 +436,7 @@ window.PART1 = [
     ['A notebook and a key','You will send real messages to a model in this chapter.','setup']
   ],
   takeaway:[
+    "Say what top-p does, and why you change temperature or top-p but not both.",
     'Say what a system prompt is, and why it is sent with every message.',
     'Say why a sure-sounding voice does not tell you the answer is right.',
     'Tell apart two things: making a problem happen less often, and taking away what causes it.'
@@ -472,6 +473,9 @@ window.PART1 = [
     ['p','The second dial is <strong>temperature</strong>. At each step, the model has a few likely next tokens (small pieces of words) to pick from. Temperature decides how often it picks a less likely one. Low: it plays safe. High: it takes chances.'],
     ['p','With a low temperature, you get nearly the same answer each time you ask. With a high temperature, you get more variety. You tried this in Chapter 0.5. You can try it again here:'],
     ['lab','temperature'],
+    ["p", "There is a second dial next to temperature, called <strong>top-p</strong>. Temperature changes how bold each pick is. Top-p changes how many tokens are allowed into the draw at all."],
+    ["p", "Top-p keeps only the most likely next tokens, until their chances add up to the share you set. At 0.9, the model picks only from the tokens that together hold 90% of the chance. The rare, odd ones are left out."],
+    ["c", "In practice", "Change one dial, not both. Most teams set temperature and leave top-p at its default. Some reasoning models fix both dials, so read the model’s page before you promise a setting."],
     ['p','Now think about which setting suits which product. Here is a case to work through.'],
     [
       'pred',

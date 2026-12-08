@@ -564,7 +564,7 @@ window.APPENDIX = {
     ['Microsoft Azure Architecture Center','RAG design and evaluation','https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/rag/rag-solution-design-and-evaluation-guide'],
     ['Microsoft Azure Architecture Center','Agentic RAG','https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/rag/rag-agentic'],
     ['Microsoft Azure Architecture Center','Agent orchestration patterns','https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/ai-agent-design-patterns'],
-    ['Model Context Protocol','Specification and architecture','https://modelcontextprotocol.io/specification/2025-06-18'],
+    ['Model Context Protocol','Specification and architecture','https://modelcontextprotocol.io/specification/2026-07-28'],
     ['Agent2Agent Protocol','Version 1.0, and how it sits alongside MCP','https://a2a-protocol.org/v1.0.0/'],
     ['NIST','AI Risk Management Framework and the generative AI profile','https://airc.nist.gov/'],
     ['OWASP','GenAI Security Project','https://genai.owasp.org/'],

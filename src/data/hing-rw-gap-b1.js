@@ -44,8 +44,6 @@ Object.assign(window.HING = window.HING || {}, {
     'Ek asli exchange padhiye',
   'Mark where consent sits':
     'Nishaan lagaiye ki consent kahan baithta hai',
-  'Mark the message where the client first learns what the server can do.':
-    'Woh message mark kijiye jahan client ko pehli baar pata chalta hai ki server kya kar sakta hai.',
   'Test how spoken numbers are heard':
     'Test kijiye ki bole gaye numbers kaise sune jaate hain',
   'Count the digits that were heard':

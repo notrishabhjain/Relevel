@@ -2567,6 +2567,69 @@ console.log('\n— what to study now: this week as a trail —');
   await d.ctx.close();
 }
 
+console.log('\n— the outside audit, Dec 2026: current MCP, three labs, questions for your team, paths and placement —');
+{
+  const d = await newDevice(false);
+  await boot(d.page, '#/');
+  await d.page.evaluate(() => { window.STORE.S.lessonAll = true; window.STORE.flush(); });
+  /* MCP chapter speaks the July 2026 version */
+  await boot(d.page, '#/ch/ch14p');
+  const mcp = await d.page.evaluate(() => ({ code: [...document.querySelectorAll('#story pre, #story textarea, #story .cm-content')].map(e => e.textContent || e.value).join(' '),
+    heads: [...document.querySelectorAll('#story h3.sh')].map(h => h.textContent).join(' | ') }));
+  ok(/server\/discover/.test(mcp.code) && /2026-07-28/.test(mcp.code) && !/"initialize"/.test(mcp.code), 'the MCP chapter shows the stateless July 2026 version, not the old handshake');
+  ok(/July 2026/.test(mcp.heads) && /Four attacks/.test(mcp.heads) && /Agent Skills/.test(mcp.heads), 'and teaches what changed, four attacks to ask about, and Agent Skills', mcp.heads);
+  /* what you keep, and three questions to ask your team */
+  const keep = await d.page.evaluate(() => (document.querySelector('.keepline') || {}).textContent || '');
+  ok(/You keep/.test(keep), 'a chapter says what you keep from it', keep);
+  const asks = await d.page.locator('.askteam .askq').count();
+  ok(asks === 3, 'and ends with three questions to ask your team', String(asks));
+  await d.page.locator('.askteam .askq').first().click();
+  ok(await d.page.evaluate(() => (window.STORE.S.asked || {}).ch14p && window.STORE.S.asked.ch14p.includes(0)), 'a question ticks when you have asked it');
+  const all = await d.page.evaluate(() => window.CHAPTERS.filter(c => !(c.ask && c.ask.length === 3)).map(c => c.id));
+  ok(!all.length, 'every chapter has its three questions', all.join(','));
+  /* the release check */
+  await boot(d.page, '#/ch/ch16e');
+  await d.page.waitForSelector('.l3rows');
+  ok(await d.page.evaluate(() => /Release blocked/.test(document.querySelector('.l3sum').textContent)), 'the release check blocks a release when a must-pass question drops, though the average rose');
+  await d.page.evaluate(() => { const r = [...document.querySelectorAll('.l3row')].find(x => x.classList.contains('fail')); r.querySelector('input').click(); });
+  ok(await d.page.evaluate(() => /Release passes/.test(document.querySelector('.l3sum').textContent)), 'and passes once that question is no longer must-pass');
+  /* approve, edit or reject */
+  await boot(d.page, '#/ch/ch13a');
+  await d.page.waitForSelector('.l3plan');
+  const steps = d.page.locator('.l3step');
+  for (const i of [2, 3]) await steps.nth(i).locator('button', { hasText: 'Edit' }).click();
+  await d.page.locator('.l3plan ~ .l2btns button', { hasText: 'Run the plan' }).click();
+  ok(await d.page.evaluate(() => /Both mistakes caught/.test(document.querySelector('.l3plan ~ .l2verdict').textContent)), 'the review lab rewards editing the wrong refund and the wrong name');
+  /* ten briefs */
+  await boot(d.page, '#/ch/c4');
+  await d.page.waitForSelector('.l3brief');
+  await d.page.locator('.l3opts button', { hasText: 'Rules' }).click();
+  ok(await d.page.evaluate(() => /^Right/.test(document.querySelector('.l3brief ~ .l2verdict').textContent)), 'the ten-brief game answers back with the reason');
+  /* paths and placement */
+  await boot(d.page, '#/paths');
+  const paths = await d.page.evaluate(() => ({ n: document.querySelectorAll('.pathcard').length, stops: document.querySelectorAll('#path-agents .pathtrail li').length }));
+  ok(paths.n === 7 && paths.stops >= 8, 'Paths by goal lists seven paths, each drawn as its chapters', JSON.stringify(paths));
+  await boot(d.page, '#/placement');
+  for (let i = 0; i < 10; i++) await d.page.locator('.placeopt').nth(i < 3 ? 2 : 1).click();
+  const pl = await d.page.evaluate(() => ({ t: document.querySelector('.placebox').textContent, s: window.STORE.S.placement }));
+  ok(pl.s && pl.s.route === 'experienced' && /Suggested path/.test(pl.t), 'the placement quiz suggests a route and a path', JSON.stringify(pl.s));
+  await d.page.locator('.placebox button.primary').click();
+  await d.page.waitForTimeout(300);
+  ok(await d.page.evaluate(() => window.STORE.S.route === 'experienced' && !!window.STORE.S.path), 'and one button takes them');
+  await boot(d.page, '#/');
+  ok(await d.page.evaluate(() => /Your path/.test((document.querySelector('.focus .fpath') || {}).textContent || '')), 'the home names your path in one line');
+  /* the book and the worksheet */
+  await d.page.goto(B + '/book/36-workflows-agents-and-the-standard-plug.html');
+  ok(await d.page.locator('.askbox li').count() === 3, 'a book chapter ends with the three questions of the app chapter it retells');
+  await d.page.goto(B + '/book/hi/');
+  ok(await d.page.locator('.bygoal li').count() >= 5, 'the Hinglish book cover offers reading by goal');
+  await d.page.goto(B + '/worksheet/'); await d.page.waitForSelector('#ws-week .tr-stop');
+  await d.page.evaluate(() => { const b = [...document.querySelectorAll('#ws-week .tr-stop')].find(x => x.classList.contains('k-chapter') && !x.classList.contains('sel')) || document.querySelector('#ws-week .tr-stop.k-chapter'); b.click(); });
+  const ws = await d.page.evaluate(() => ({ keep: !!document.querySelector('#ws-week .tr-keep'), ask: document.querySelectorAll('#ws-week .tr-ask li').length }));
+  ok(ws.keep && ws.ask === 3, 'a lesson stop on the worksheet trail shows what you keep and the three questions', JSON.stringify(ws));
+  await d.ctx.close();
+}
+
 await browser.close();
 console.log('\n' + pass + ' passed, ' + fail + ' failed\n');
 process.exit(fail ? 1 : 0);

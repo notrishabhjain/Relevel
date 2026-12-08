@@ -46,7 +46,8 @@
       look: ['What made sense this week?', 'What did not, yet?', 'One question to carry into next week'], lookTip: 'Three short answers. They stay on this device.',
       ship: 'By the end of this week you will have', progress: '{d} of {n} stops done',
       weekDone: 'Week {n} is done. Well done.', weekDoneTip: 'Your next week opens as soon as you start its first stop.',
-      marked: 'Marked as done:', undo: 'Undo', prev: 'Previous stop', next: 'Next stop', min: 'min', h: 'h', trail: 'The stops of this week'
+      marked: 'Marked as done:', undo: 'Undo', prev: 'Previous stop', next: 'Next stop', min: 'min', h: 'h', trail: 'The stops of this week',
+      keep: 'You keep', ask: 'Take it to work: three questions for your team'
     },
     hi: {
       thisWeek: 'Is hafte', week: 'Hafta', stopOf: 'Stop {i} / {n}', here: 'Aap yahan hain',
@@ -61,7 +62,8 @@
       look: ['Is hafte kya samajh aaya?', 'Kya abhi tak samajh nahi aaya?', 'Agle hafte ke liye ek sawaal'], lookTip: 'Teen chhote jawab. Yeh isi device par rehte hain.',
       ship: 'Is hafte ke end tak aapke paas hoga', progress: '{n} mein se {d} stop ho gaye',
       weekDone: 'Hafta {n} poora hua. Shabaash.', weekDoneTip: 'Agla hafta uska pehla stop shuru karte hi khul jaata hai.',
-      marked: 'Ho gaya mark kiya:', undo: 'Undo', prev: 'Pichhla stop', next: 'Agla stop', min: 'min', h: 'ghante', trail: 'Is hafte ke stop'
+      marked: 'Ho gaya mark kiya:', undo: 'Undo', prev: 'Pichhla stop', next: 'Agla stop', min: 'min', h: 'ghante', trail: 'Is hafte ke stop',
+      keep: 'Aapke paas rahega', ask: 'Kaam par le jaaiye: team ke liye teen sawaal'
     }
   };
   var KIND_IC = { read: 'book', look: 'loop' };
@@ -248,6 +250,10 @@
     if (s.kind === 'look') duo.appendChild(look(s, mem, L));
     if (duo.childNodes.length) { if (duo.childNodes.length > 1) duo.classList.add('two'); card.appendChild(duo); }
 
+    /* what you keep, and three questions to take to work (Dec 2026) */
+    if (inf.keep) card.appendChild(el('p', 'tr-keep', icon('doc', 'tr-ksvg') + '<span><b>' + esc(L.keep) + ':</b> ' + rich(inf.keep) + '</span>'));
+    if (inf.ask && inf.ask.length) card.appendChild(el('details', 'tr-ask', '<summary>' + icon('chat', 'tr-ksvg') + '<span>' + esc(L.ask) + '</span></summary><ol>' + inf.ask.map(function (q) { return '<li>' + esc(q) + '</li>'; }).join('') + '</ol>'));
+
     /* one button to go, one to say done */
     var act = el('div', 'tr-act');
     if (s.href) {
@@ -410,6 +416,10 @@
     '.tr-nav{margin-left:auto;display:flex;gap:.35rem}.tr-nav button{width:2.3rem;height:2.3rem;border-radius:50%;border:1px solid var(--tl);background:var(--tb);color:var(--ti);font-size:1.2rem;line-height:1;cursor:pointer;padding:0}.tr-nav button:disabled{opacity:.35;cursor:default}' +
     '@media (max-width:560px){.tr-ch{grid-template-columns:1fr}.tr-blob{width:3.2rem;height:3.2rem}.tr-act{gap:.5rem}.tr-go,.tr-done{flex:1 1 100%;text-align:center}.tr-nav{margin:0 auto}}' +
     '.tr-ship{display:flex;gap:.55rem;align-items:flex-start;margin:.9rem 0 0;font-size:.88rem;line-height:1.5;color:var(--ti2)}.tr-ship-svg{flex:none;width:20px;height:20px;fill:none;stroke:var(--ta);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;margin-top:.1rem}' +
+    '.tr-keep{display:flex;gap:.5rem;align-items:flex-start;margin:.9rem 0 0;font-size:.88rem;color:var(--ti2)}' +
+    '.tr-ksvg{flex:none;width:18px;height:18px;fill:none;stroke:var(--ta);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;margin-top:.1rem}' +
+    '.tr-ask{margin:.6rem 0 0;font-size:.88rem}.tr-ask summary{display:flex;gap:.5rem;align-items:center;cursor:pointer;color:var(--ti2);list-style:none}.tr-ask summary::-webkit-details-marker{display:none}' +
+    '.tr-ask summary span{text-decoration:underline;text-underline-offset:3px}.tr-ask ol{margin:.5rem 0 0;padding-left:1.6rem;color:var(--ti)}.tr-ask li{margin:.25rem 0}' +
     '@media print{.tr-week{display:none}}';
 
   window.TRAIL = { mount: mount, UI: UI };

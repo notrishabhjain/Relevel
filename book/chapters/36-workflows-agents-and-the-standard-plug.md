@@ -139,6 +139,8 @@ Anaya asked whether the agent had permission. That, he said, is the question. Ca
 Whatever comes back through a connector is also text that a stranger could have written. Anaya added this to the list from the summer. She put it under the rule about treating every document as untrusted. There is also a protocol for agents talking to agents, called A2A. It has the same kind of problem, with identity and delegation in place of tools. It solves how they talk. It does not solve whether to trust what they say.
 :::
 
+Imran had one more thing to check: which version of MCP the connector spoke. The version from July 2026 has no opening handshake. Every request carries its own version and abilities, and the server checks each one alone. He liked that. Permission could not leak from one call to the next. He also asked the vendor how they would warn him if a tool's description changed. A changed description is a new tool, he said, and it needs a new review.
+
 By the end of the week, the console had no assistant of its own. It had a night queue with a bounded agent. The agent proposed and did not act. It also had a connector with the refund tool switched off. Anaya said this was less than Farah had asked for. Imran said it was what she had needed. It was also easier to build.
 
 ## Summary

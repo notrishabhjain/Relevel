@@ -33,6 +33,8 @@ const js = [
   'src/data/part5.js',
   'src/data/partB.js',
   'src/data/partC.js',
+  'src/data/ask.js',
+  'src/data/paths.js',
   'src/data/reference.js',
   'src/data/project.js',
   'src/data/skills.js',
@@ -511,7 +513,9 @@ const defaults = {
     /* The appendices were left out of this bundle when they were added, which
        meant the content-check's translation rules for them walked an empty
        object and passed silently, and the Studio could not see them at all. */
-    APPENDIX: W.APPENDIX, PROJECT: W.PROJECT
+    APPENDIX: W.APPENDIX, PROJECT: W.PROJECT,
+    /* learning paths by goal and the placement quiz (src/data/paths.js) */
+    PATHS: W.PATHS, PLACEMENT: W.PLACEMENT
   }
 };
 for (const [k, v] of Object.entries(defaults))
@@ -541,11 +545,16 @@ const bookFigs = (() => {
   }
   return map;
 })();
+/* the three questions per chapter and the paths by goal, for the book (Dec 2026) */
+const askOf = Object.fromEntries(defaults.chapters.map(c => [c.id, c.ask || []]));
+const pathsFor = tx => (W.PATHS || []).map(x => ({ ...x, title: tx(x.title), who: tx(x.who) }));
 const builtBook = buildBook(p.join(R, 'book'), p.join(R, 'dist/site/book'),
-  { siteBase: '/book/', appUrl: '/' + APP_DIR + '/', hasOther: hasHi, courseTitle: id => courseTitles[id], courseNum: id => courseNums[id], figs: bookFigs });
+  { siteBase: '/book/', appUrl: '/' + APP_DIR + '/', hasOther: hasHi, courseTitle: id => courseTitles[id], courseNum: id => courseNums[id], figs: bookFigs,
+    ask: id => askOf[id], paths: pathsFor(x => x) });
 const hingTitles = defaults.hinglish || {};
 const builtHi = hasHi ? buildBook(HI_ROOT, p.join(R, 'dist/site/book/hi'),
-  { siteBase: '/book/', appUrl: '/' + APP_DIR + '/', hasOther: true, noAssets: true, courseTitle: id => hingTitles[courseTitles[id]] || courseTitles[id], courseNum: id => courseNums[id], figs: bookFigs }) : null;
+  { siteBase: '/book/', appUrl: '/' + APP_DIR + '/', hasOther: true, noAssets: true, courseTitle: id => hingTitles[courseTitles[id]] || courseTitles[id], courseNum: id => courseNums[id], figs: bookFigs,
+    ask: id => (askOf[id] || []).map(q => hingTitles[q] || q), paths: pathsFor(x => hingTitles[x] || x) }) : null;
 
 /* ---- the Applied AI PM plan (static pages at /plan/) ---- */
 const builtPlan = buildPlan(R, p.join(R, 'dist/site/plan'));

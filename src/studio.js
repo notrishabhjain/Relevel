@@ -919,7 +919,8 @@ const REFNOTE={DOMAINS:'The five skill domains and their blurbs.',PARTS:'Part ti
   GLOSSARY:'Every term, defined once.',VENDOR:'Vendor claims and what to ask instead.',
   LATER:'The LATER page — parked questions.',PIPELINE:'Stages of the red-mark map.',
   REDMARKS:'Known failure modes, by stage.',LEVEL_NAMES:'What the four mastery levels are called.',
-  LEVEL_BANDS:'The mastery cutoffs between levels.'};
+  LEVEL_BANDS:'The mastery cutoffs between levels.',
+  PATHS:'Learning paths by goal: which chapters each path takes.',PLACEMENT:'The ten placement questions and the area each one scores.'};
 
 function referenceKeyPage(key){
   const w=h('div',{class:'wrap-wide'});

@@ -402,6 +402,7 @@ window.PART7 = [
       after:'Here p = 0.30 and the MDE is 0.10. The sum is 16 × 0.30 × 0.70 ÷ 0.01 = 336 accounts per group, or 672 in total. At 150 new accounts a month, that takes about four and a half months. That is probably too slow for a product that changes every week. You have two options. Aim only for a larger effect, which needs fewer users. Or decide from watching sessions and a careful before-and-after comparison, and say clearly that this is weaker evidence.'}],
     ['q','I609'],
 
+    ["p", "One more habit from experiment design. For every metric you hope will rise, name a <strong>counter-metric</strong>: the number that would also rise if the win were fake. Sign-ups pair with the share who stay a week. Fewer support tickets pair with the share of users who gave up. Chapter 20.5 turns this into a written metric contract."],
     ['h','Idea 5: Data quality, QA and causal humility'],
     ['p','Here is an uncomfortable fact. Bad data looks exactly like good data on a chart. So check your tracking before you trust a single number:'],
     ['n',[
@@ -509,6 +510,7 @@ window.PART7 = [
       ph:'GitHub: … Vercel: … Supabase: … PostHog: … Model provider: …',
       after:'Here is a complete answer for the Theme Finder stack. <strong>GitHub</strong> stores code only, with no secrets, which you check by searching the history. <strong>Vercel</strong> stores the model and Supabase keys as environment variables (settings kept outside the code), and keeps request logs. <strong>Supabase</strong> stores accounts, theme results and ticket IDs, with row-level access rules. <strong>PostHog</strong> stores events with account IDs, and no ticket text. <strong>The model provider</strong> receives ticket text in each request, so check its retention and training policy (how long it keeps your text, and whether it learns from it). <strong>n8n</strong> stores helpdesk and Slack credentials in its credential store. Writing this list is the start of the data-flow diagram (a map of where data travels) your security lead will ask for.'}],
 
+    ["p", "One new kind of tool to know: <strong>Agent Skills</strong>. Each is a folder of instructions that teaches a coding or work agent your team’s way of doing a task. Chapter 27 explains them. Treat each one like code, with an owner, a review and a test."],
     ['h','What you have learned'],
     ['p','You now have a calm way to handle the tool noise. Name the job first. Pick one tool for it. Then check what that tool stores, where its keys live, and what its AI claims are really based on.'],
     ['p','Next, you will look at the system that wraps around the model inside your product, which is called the harness.']
@@ -786,6 +788,10 @@ window.PART7 = [
       ['x','One entry and one log. Counterexample: a change that should not be announced, and why.']
     ]],
 
+    ["h", "Idea 6: The feedback ratchet"],
+    ["p", "A ratchet turns one way only. A <strong>feedback ratchet</strong> does the same for quality. Every real failure you find becomes a test case that runs before every release. The system can still fail in new ways, but never the same way twice."],
+    ["n", ["Log the failure with the real input, and remove personal data.", "Write down the right answer, or the rule the answer must follow.", "Add it to the evaluation set. Mark it must-pass if it hurt a user.", "Fix the cause, and check the new case passes along with the old ones."]],
+    ["key", "Every failure a user finds should become a test the system must keep passing."],
     ['h','What you have learned'],
     ['p','You have now been through the whole learning loop. You get the product ready, find honest users, and watch what they do. Then you fix the problem that matters most, tell users, and keep listening through support.'],
     ['p','Next, you turn the work you have done into a story for the AI PM job market.']

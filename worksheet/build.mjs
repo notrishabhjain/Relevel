@@ -212,6 +212,8 @@ export function trailData(M, lang) {
     if (s.kind === 'chapter' && byId[s.ch]) {
       const c = byId[s.ch];
       if ((c.takeaway || []).length) o.g = c.takeaway.slice(0, 4).map(tx);
+      const keep = (c.plan && c.plan.artifact) || (c.capstone && c.capstone.title); if (keep) o.k = tx(keep);
+      if ((c.ask || []).length) o.a = c.ask.map(tx);
       const f = (FIG.place[c.id] || [])[0]; if (f) o.f = f[0];
       const q = quizOf(c); if (q) o.q = q;
       else { const pb = (c.story || []).find(b => Array.isArray(b) && b[0] === 'pred'); if (pb && pb[1] && pb[1].ask) o.p = { ask: tx(pb[1].ask), reveal: tx(pb[1].reveal) }; }
@@ -350,7 +352,8 @@ function render(M, lang) {
 <section id="ws-now" class="wsnow" aria-label="${esc(L.nowLabel)}">
   <p class="hello" id="ws-hello"></p>
   <div id="ws-week"></div>
-  <p class="nowfoot"><button type="button" id="ws-full-on" class="seeall">${esc(L.seeAll)} &rsaquo;</button></p>
+  <p class="nowfoot"><button type="button" id="ws-full-on" class="seeall">${esc(L.seeAll)} &rsaquo;</button>
+  <a class="seeall" href="${base}app/#/paths">${esc(L.pathsLink)} &rsaquo;</a></p>
 </section>
 <div id="ws-full">
 <p class="backnow"><button type="button" id="ws-full-off" class="seeall">&lsaquo; ${esc(L.backWeek)}</button></p>
@@ -401,6 +404,8 @@ html:not(.js) #ws-now{display:none}
 .wsnow .hello{margin:0 0 .7rem;font:1.02rem/1.5 var(--serif);color:var(--ink-2)}
 .wsnow .hello:empty{display:none}
 .nowfoot,.backnow{margin:.4rem 0 1.2rem}
+.nowfoot{display:flex;flex-wrap:wrap;gap:.3rem 1.4rem}
+a.seeall{color:var(--ink-2);font-size:.95rem;text-underline-offset:3px;padding:.3rem 0}
 button.seeall{background:none;border:0;padding:.3rem 0;color:var(--ink-2);font-size:.95rem;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 button.seeall:hover{color:var(--accent)}
 html{scroll-behavior:smooth}

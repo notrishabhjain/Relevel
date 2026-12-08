@@ -1183,6 +1183,7 @@ window.PART6 = [
     ]],
     ['q','I518'],
 
+    ["c", "If an agent will build it", "More teams now hand the PRD to a coding agent to build. Chapter 18 shows how to write it as a spec the agent can follow and a test can check."],
     ['h','Idea 2: Break the work into stories, including the odd cases'],
     ['p','A PRD describes the whole feature. To build it, the team needs smaller pieces, like cutting a big roti into bites. The usual piece is a <strong>user story</strong>. It describes one bit of value from the user’s point of view.'],
     ['code','As a [role], I want [action], so that [benefit].\n\nAs a support lead, I want to see the five biggest themes from last week,\nso that I can tell the product team what to fix first.'],

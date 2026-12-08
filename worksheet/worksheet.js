@@ -174,7 +174,7 @@
     });
     window.TRAIL.mount(box, {
       lang: document.body.getAttribute('data-lang') === 'hi' ? 'hi' : 'en', week: wk, stops: stops,
-      info: function (s) { var o = TR.info[s.id] || {}; return { goals: o.g, fig: o.f, quiz: o.q, pred: o.p, summary: o.s }; },
+      info: function (s) { var o = TR.info[s.id] || {}; return { goals: o.g, fig: o.f, quiz: o.q, pred: o.p, summary: o.s, keep: o.k, ask: o.a }; },
       onDone: P ? function (s, on) { doStep(s.step, on); } : null
     });
   }
