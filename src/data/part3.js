@@ -307,6 +307,12 @@ window.PART3 = [
       ['<strong>Choose the model.</strong> Prices across one provider\'s range differ by ten to a hundred times. Like choosing a cycle or a car, this matters more than anything else on the list.','<strong>Use a cheap model first.</strong> Send everything to a small model. Pass on only what fails a check. Chapter 11 showed that most real requests are simple look-ups, which a small model handles well.','<strong>Fetch less.</strong> A token you never send costs nothing. The reranking from Chapter 12 (putting the best cards on top) lets you fetch fewer chunks <em>and</em> get better answers.','<strong>Use caching.</strong> This comes from Chapter 10. Caching means the model remembers a part it has already read. Put the parts that never change at the start of the request.','<strong>Send waiting work in a batch.</strong> Batch processing (many jobs sent together) is often much cheaper. Jobs that run overnight do not need the fast, costly price.']
     ],
     ['q','I099','I004'],
+    ["h", "Reuse a whole answer: semantic caching"],
+    ["p", "Prompt caching saves money when the start of a request repeats. A <strong>semantic cache</strong> goes one step further. It stores whole answers. When a new question means the same as an old one, it sends back the old answer and calls no model at all."],
+    ["p", "It works where many people ask the same thing in different words, like a help desk. “How do I reset my password?” and “forgot password, what now” can share one answer."],
+    ["p", "It has two risks. Two questions can look close but need different answers, like “Can I cancel today?” asked on two different plans. And a stored answer can go stale after a policy changes."],
+    ["l", ["<strong>Set a strict match.</strong> Reuse an answer only when the two questions are very close in meaning. Test the cut-off on pairs from your own logs.", "<strong>Never share across users.</strong> An answer built from one person’s data must not reach another person.", "<strong>Give answers a shelf life.</strong> Clear the cache when the policy or the documents change.", "<strong>Count the hit rate.</strong> Cost falls only by the share of questions that hit the cache. A 10% hit rate saves about 10%."]],
+    ["key", "A semantic cache trades a little accuracy for a lot of cost. Use it only where a close answer is still a right answer."],
     ['h','Build a cascade'],
     ['p','The second idea on that list is worth trying yourself. It has a name, and you build it now.'],
     ['do','Build a cascade',[
@@ -666,6 +672,11 @@ window.PART3 = [
     ["p", "India has chosen guidance first. In November 2025, MeitY published the <strong>India AI Governance Guidelines</strong>. They set out seven principles, starting with “Trust is the Foundation” and “People First”. They are not a law, and they favour voluntary steps such as standards and audits. Binding duties still come from laws such as the DPDP Act and the IT Act, and from sector regulators."],
     ["c", "In banking and finance", "The Reserve Bank of India’s FREE-AI report (August 2025) uses the same seven principles, with 26 recommendations for banks and lenders. If you build for a bank, read it before the first meeting."],
     ["pred", {"id": "ch17-binding", "short": true, "ph": "Your two sentences", "ask": "A client in Pune says: “India has no AI law, so we have no AI duties.” What would you say back, in two sentences?", "reveal": "India has no single AI law yet, but your tool still handles personal data, so the DPDP Act and its Rules apply, and a bank or insurer also answers to its regulator. The MeitY guidelines are voluntary, but buyers and auditors already ask about them, and about standards such as ISO/IEC 42001.", "then": "Keep what is binding apart from what is expected. Both shape the project plan."}],
+    ["h", "AI laws outside India"],
+    ["p", "If people outside India use your product, other rules apply too. They differ a lot in how strict they are. Here are the four you will meet most."],
+    ["l", ["<strong>European Union.</strong> The EU AI Act sorts uses into risk tiers. Banned uses stopped in February 2025. Duties for general-purpose models began in August 2025. Most high-risk duties follow, though the EU has proposed pushing some of them back.", "<strong>United States.</strong> There is no single federal AI law. Rules come from sector regulators and from states, such as Colorado and California, and federal policy shifts with each government.", "<strong>United Kingdom.</strong> There is no AI Act. Existing regulators, such as those for data, finance and competition, apply five shared principles in their own areas.", "<strong>South Korea.</strong> The AI Basic Act took effect in January 2026. It asks for labels on generated content and extra care for high-impact uses."]],
+    ["key", "Rules follow your users, not your office. List every country where people will use the product, and check each one before launch."],
+    ["c", "Last verified: December 2026", "The EU AI Act timeline on the European Commission’s site, the UK government’s AI regulation white paper, and Korea’s AI Basic Act. These change often, so check before you quote a date."],
     ['h','Write a system card'],
     ['p','Once you know the tier, you need a way to show your work, like a student showing steps in a maths answer. That is what a <strong>system card</strong> is for. It is a one-page description of an AI system: what it is for, what data it uses, how it was tested, and what it gets wrong. For anything above minimal risk, you need one.'],
     ['c','You already know this','A system card is the security-audit and sign-off file for one system. The difference is that you write the limits section yourself, with proof, instead of leaving it for the auditor to find.'],
@@ -761,6 +772,7 @@ window.PART3 = [
     ['A risk tier (how risky the feature is) and a human check','The things that ship alongside the code, like a warranty card in the box.',17]
   ],
   takeaway:[
+    "Write a spec a coding agent can build from and a test can check.",
     'Say what takes the place of pass-or-fail acceptance criteria in an AI spec, and why.',
     'List what you test again when your provider retires the model you built on.',
     'Say why a kill switch (an off button for the AI) is different from a rollback (going back to the old version).'
@@ -889,6 +901,11 @@ window.PART3 = [
     ['c','You already know this','The kill switch is the paper process in a continuity plan, the one you can go back to the same day. Model retirement is the vendor ending support, and you plan for it the same way.'],
     ['q','I108'],
     ["c", "Adding this to an existing product?", "A PRD for an existing product must also say how the AI part joins the old system and how it is switched off. Add the rollout steps, the fallback and the model-migration plan to the spec; <a href=\"#/ch/c3\">C3</a> has the checklist."],
+    ["h", "Spec-driven development: when an agent builds from your spec"],
+    ["p", "More and more code is written by coding agents. In <strong>spec-driven development</strong>, the team writes the spec first, in a file the agent reads. The agent builds from it, and tests check the result against it."],
+    ["p", "This changes what a good spec looks like. A person fills gaps with common sense. An agent fills them with a guess, and the guess looks finished. So the spec must say what a person would have assumed."],
+    ["l", ["<strong>Say what must not change.</strong> Name the files, screens and behaviours the agent must leave alone.", "<strong>Give examples, with the edge cases.</strong> Show one normal input and two odd ones, with the right output for each.", "<strong>Write the check, not just the wish.</strong> “Answers cite a source in 95% of the 200 test questions” can be run. “Answers are reliable” cannot.", "<strong>Keep the judgement calls for people.</strong> Mark the decisions that need a human, such as wording shown to citizens, so the agent stops and asks."]],
+    ["key", "A spec written for an agent must be complete enough to build from and precise enough to test against. Whatever it leaves out, the agent will decide for you."],
     ['h','Summary'],
     ['p','You are nearly done with this part of the course. The last job is to look back at everything you built and say honestly what you know and what you do not.'],
     ['do','Write your findings page',[

@@ -215,6 +215,7 @@ window.PART4 = [
     ['A kill switch (an off button) is not a rollback (going back to the old version)','Rolling back code does not undo behaviour that both versions share. It is like going back to the old recipe card when both cards have the same mistake.',18]
   ],
   takeaway:[
+    "Test for sycophancy: questions with a wrong claim, and push-back on a right answer.",
     'Say how a feature that is wrong 1 time in 10 can still be trusted.',
     'Say what to do with a confidence score (a number for how sure the model is), and why showing it as a number is usually wrong.',
     'Say what must sit underneath a kill switch (the big OFF button for the AI), so that it can really be used.'
@@ -301,6 +302,11 @@ window.PART4 = [
     ['key','A system that says “I cannot answer this” and shows a way to a person earns more trust than one that always gives something. People judge a system partly by its refusals, like a shopkeeper who says “not in stock” and tells you who has it. A feature that never refuses teaches users that its sureness means nothing.'],
     ['q','I148'],
     ["c", "Adding this to an existing product?", "In an existing product, the safest wrong-answer design is often the old behaviour. Keep it as the fallback, and show the AI answer only where it has proved itself in a canary; <a href=\"#/ch/c3\">C3</a> covers this."],
+    ["h", "Sycophancy: when the model agrees too easily"],
+    ["p", "Models learn partly from what people rate highly, and people rate agreement highly. So a model tends to agree with the user. This is called <strong>sycophancy</strong>. Ask “Isn’t the deadline 30 days?” and it may say yes, even when the policy says 15."],
+    ["p", "It is most dangerous when the user is confident and wrong, or when they push back. A model that gave the right answer can drop it after one “Are you sure?”."],
+    ["l", ["<strong>Test it.</strong> Add test questions that contain a wrong claim, and questions where the user pushes back on a right answer. Count how often the model gives in.", "<strong>Ground it.</strong> Tell the model to answer from the source, and to say politely when the user’s claim does not match it.", "<strong>Do not ask it to grade itself.</strong> “Is this answer correct?” invites a yes. Check against the source or a fixed answer key instead."]],
+    ["key", "A model that agrees with every user will agree with the wrong ones. Test with confident, wrong questions before your users find them."],
     ['h','What happens when the AI is off'],
     ['p','Last, decide what the feature does when the AI is switched off. In Chapter 18 you saw that a rollback (going back to the old version) and a kill switch are different things.'],
     ['p','A kill switch can only be used if something works underneath it. That could be search without written answers, a form without the AI filling it in, or a queue without the AI sorting it. It is like the plain stairs under a lift: if the lift stops, people can still climb. If turning the AI off leaves a blank screen, the switch only swaps one failure for another.'],
@@ -317,6 +323,7 @@ window.PART4 = [
     ['The screen has four states','What the user sees decides if the quality reaches them. A good answer on a bad screen is like hot food dropped on the floor.',20]
   ],
   takeaway:[
+    "Write a metric contract, with a counter-metric, before the pilot starts.",
     'Design a pilot that could really show the feature did not help.',
     'Name the one number the business cares about, and say how the feature would move it.',
     'Explain why a system that scores well in tests can still bring no business gain.'
@@ -360,6 +367,14 @@ window.PART4 = [
        after:'This order usually works best. First: are people using it? Low use is the most common cause, and the easiest to check. Second: does the output reach the place where the decision is made, or is it in a tool someone must remember to open? Third: was the step you sped up really on the critical path? Only then doubt the quality. Teams check quality first, because they know how to measure it.'}
     ],
     ['q','I102'],
+    ["h", "Write the metric contract before you see a result"],
+    ["p", "A pilot number helps only if you decided what it means before it arrived. Otherwise any result can be read as a win. So write a <strong>metric contract</strong> for each number before the pilot starts."],
+    ["l", ["<strong>Name and direction.</strong> “Median minutes to resolve a ticket: lower is better.”", "<strong>Threshold.</strong> The value that counts as success, such as under 12 minutes.", "<strong>Window and population.</strong> Which weeks and which users, such as all tickets at two branches for four weeks.", "<strong>Source.</strong> Where the number comes from, such as the ticket system’s log rather than a survey.", "<strong>Kind.</strong> Is it the outcome you want, or a guardrail that must not get worse?"]],
+    ["p", "Pair every outcome with a <strong>counter-metric</strong>: the number that would rise if the win were fake. Faster tickets come with the reopen rate. More answers come with complaints."],
+    ["key", "Decide the number, the threshold and the counter-metric before the pilot starts. A target chosen after the result proves nothing."],
+    ["h", "Prototype, pilot or production?"],
+    ["p", "Each stage answers a different question, so each needs different evidence. Say which stage you are in before you show any number."],
+    ["l", ["<strong>Prototype.</strong> Can it work at all? A few people try it on real cases for a week or two.", "<strong>Pilot.</strong> Does it help real users, with real data, at a small scale? It runs for a few weeks against the metric contract, with a person watching.", "<strong>Production.</strong> Can it run for everyone, safely, without you? It needs owners, monitoring, a kill switch and a support plan."]],
     ['h','Summary'],
     ['p','The whole course repeats one idea, in bigger and bigger sizes. First decide what counts as failure. Then measure exactly that. Do not look at outputs and form a feeling. You have done this for a prompt, a retriever, a judge, a cost model and now a business case (the reasons a project is worth its money).'],
     ['key','The tricks will change as models change. The habit of deciding what failure is first, and then measuring it, is what stays with you.'],

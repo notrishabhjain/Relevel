@@ -1094,45 +1094,58 @@ window.PROGRESS_CARD=progressCard;
 let focusUndo=null;
 function stepKey(x){ return x.kind==='chapter'?['done',x.ch]:x.kind==='read'?['read',x.book]:['steps',x.id]; }
 function stepTitle(x){ const hi=S.lang==='hi'; return x.kind==='chapter'?x.num+'. '+T(x.title):(hi&&x.titleHi?x.titleHi:T(x.title)); }
+/* The home is this week as a trail (Dec 2026, src/trail.js): one stop per step
+   of the week your next step is in, each worked in place (what you will be
+   able to do, the chapter's picture, a warm-up question or your guess first),
+   with one button to open it and one to say it is done. Future weeks and the
+   chapter outline stay behind "See the whole course". */
+function trailInfo(st){
+  if(st.kind!=='chapter'||!byId[st.ch]) return {};
+  const c=byId[st.ch], o={};
+  const keep=(c.plan&&c.plan.artifact)||(c.capstone&&c.capstone.title); if(keep) o.keep=T(keep);
+  const ask=c.ask||(window.ASK||{})[c.id]; if(ask) o.ask=ask.map(q=>T(q));
+  if((c.takeaway||[]).length) o.goals=c.takeaway.slice(0,4).map(t=>T(t));
+  const f=((window.FIGPLACE||{})[c.id]||[])[0]; if(f) o.fig=f[0];
+  const all=(window.ENG&&window.ENG.ITEMS)||[], ids=(c.story||[]).filter(b=>Array.isArray(b)&&b[0]==='q').flatMap(b=>b.slice(1).flat());
+  const mcq=ids.map(id=>all.find(i=>i.id===id)).filter(i=>i&&i.type==='mcq'&&typeof i.ans==='number'&&Array.isArray(i.opts)).sort((x,y)=>x.diff-y.diff);
+  const sc=c.selfcheck&&(c.selfcheck.items||[])[0];
+  if(mcq.length) o.quiz={q:T(mcq[0].stem),opts:mcq[0].opts.map(x=>T(x)),a:mcq[0].ans,why:T(mcq[0].why)};
+  else if(sc&&Array.isArray(sc.opts)&&typeof sc.a==='number') o.quiz={q:T(sc.q),opts:sc.opts.map(x=>T(x)),a:sc.a,why:T(sc.why)};
+  else { const pb=(c.story||[]).find(b=>Array.isArray(b)&&b[0]==='pred'); if(pb&&pb[1]&&pb[1].ask) o.pred={ask:T(pb[1].ask),reveal:T(pb[1].reveal)}; }
+  return o;
+}
 function focusCard(){
   const R=window.ROUTE; if(!R||!R.nextStep) return null;
   S.steps=S.steps||{}; S.read=S.read||{};
-  const hi=S.lang==='hi', box=h('section',{class:'focus','aria-label':T('Your next step')});
+  const hi=S.lang==='hi', box=h('section',{class:'focus','aria-label':T('What to study now')});
+  const tbox=h('div',{class:'ftrail',id:'home-trail'});
   const draw=()=>{
     box.innerHTML='';
-    const nx=R.nextStep(S), all=R.STEPS, pr=R.progressOf(S,all);
-    if(focusUndo) box.appendChild(h('p',{class:'fundo',role:'status'},[
-      T('Marked as done:')+' '+focusUndo.title+' ',
-      h('button',{class:'sm fundobtn',onclick:()=>{
-        const [k,id]=focusUndo.key; S[k]=S[k]||{};
-        if(focusUndo.prev===undefined) delete S[k][id]; else S[k][id]=focusUndo.prev;
-        focusUndo=null; save(); updateProgress(); draw(); }},T('Undo'))]));
-    if(!nx){
-      box.appendChild(h('h2',{class:'ftitle',text:T('You have finished every step on your route.')}));
-    } else {
-      const at=all.findIndex(x=>x.id===nx.id)+1;
-      const kind={chapter:T('Chapter'),read:T('Book'),try:T('Try'),look:T('Look back')}[nx.kind]||'';
-      box.appendChild(h('span',{class:'cplbl flbl',text:T('Step {i} of {n}').replace('{i}',at).replace('{n}',all.length)+' · '+T('Week')+' '+nx.week}));
-      box.appendChild(h('h2',{class:'ftitle',text:stepTitle(nx)}));
-      box.appendChild(h('p',{class:'fmeta',text:kind+(nx.mins?' · '+T('about')+' '+fmtMins(nx.mins):'')}));
-      if(nx.what) box.appendChild(h('p',{class:'fwhat',text:T(nx.what)}));
-      box.appendChild(h('div',{class:'fact'},[
-        h('a',{class:'btnlink fopen',href:R.stepHref(nx,hi).replace(/^\/app\/(#\/)/,'$1'),
-          text:T(nx.kind==='read'?'Read it':nx.kind==='chapter'?'Do it':'Open it')+' →'}),
-        h('button',{class:'sm fdone',onclick:()=>{
-          const key=stepKey(nx); S[key[0]]=S[key[0]]||{};
-          focusUndo={key,prev:S[key[0]][key[1]],title:stepTitle(nx)};
-          S[key[0]][key[1]]=key[0]==='done'?true:Date.now();
-          if(key[0]==='done') S.sittings.push({ch:nx.ch,at:Date.now()});
-          save(); updateProgress(); draw(); }},T('I’ve done it, show me the next'))]));
+    const nx=R.nextStep(S);
+    if(!nx){ box.appendChild(h('h2',{class:'ftitle',text:T('You have finished every step on your route.')})); }
+    else {
+      const wk=(R.WEEKS||[]).find(w=>w.n===nx.week)||{n:nx.week,steps:[nx]};
+      const stops=wk.steps.map(st=>({id:st.id,kind:['chapter','read','try'].includes(st.kind)?st.kind:'look',title:stepTitle(st),mins:st.mins,
+        what:st.what?T(st.what):'',done:R.progressOf(S,[st]).done===1,href:R.stepHref(st,hi).replace(/^\/app\/(#\/)/,'$1'),st}));
+      box.appendChild(tbox);
+      window.TRAIL.mount(tbox,{lang:hi?'hi':'en',week:{n:wk.n,title:T(wk.title||''),why:T(wk.why||wk.job||''),ship:T(wk.ship||'')},stops,
+        info:x=>trailInfo(x.st),goClass:'fopen',doneClass:'fdone',
+        onDone:(x,on)=>{
+          const key=stepKey(x.st); S[key[0]]=S[key[0]]||{};
+          if(on){ S[key[0]][key[1]]=key[0]==='done'?true:Date.now(); if(key[0]==='done') S.sittings.push({ch:x.st.ch,at:Date.now()}); }
+          else if(key[0]==='done') S.done[key[1]]=false; else delete S[key[0]][key[1]];
+          save(); updateProgress(); draw(); }});
     }
+    /* a path chosen on #/paths: one line, with its next chapter */
+    const P=S.path&&window.PATHS&&pathOf(S.path);
+    if(P){ const st=pathStats(P);
+      box.appendChild(h('p',{class:'fpath'},[h('b',{text:T('Your path')+': '}),T(P.title)+' \u00b7 '+st.done+'/'+st.cs.length+' ',
+        st.next?h('a',{href:'#/ch/'+st.next.id,text:T('Next')+': '+st.next.num+'. '+shortTitle(T(st.next.title))+' \u2192'}):h('span',{text:T('Path complete')})])); }
     /* which route this is, and the way to change it (the picker is on the whole-course view) */
     box.appendChild(h('p',{class:'dim small froute'},[routeLine(S.route==='experienced'?'experienced':'full')+' ',
-      h('a',{href:'#/#routepick',onclick:()=>{S.homeAll=true;save();}},T('Change route')+' \u2192')]));
-    box.appendChild(h('div',{class:'fprog'},[
-      h('span',{class:'cpbar big'},h('i',{style:'width:'+pr.pct+'%'})),
-      h('span',{class:'dim',text:T('{n} of {of} steps done').replace('{n}',pr.done).replace('{of}',pr.total)})]));
-    /* a reason to come back tomorrow: days in a row, and a word for the week so far */
+      h('a',{href:'#/#routepick',onclick:()=>{S.homeAll=true;save();}},T('Change route')+' →'),' \u00b7 ',
+      h('a',{href:'#/paths'},T('Paths by goal')+' →')]));
+    /* a reason to come back tomorrow: days in a row */
     const sd=window.ENG&&window.ENG.streakDetail?window.ENG.streakDetail(S):{days:0};
     box.appendChild(h('p',{class:'fstreak'},[
       h('span',{class:'fsdays',text:String(sd.days||0)}),
@@ -1232,6 +1245,14 @@ function renderChapter(c){
     w.appendChild(h('section',{class:'learn'},[
       h('span',{class:'cplbl',text:T('In this chapter')}),
       h('ul',{class:'plain'},c.takeaway.map(t=>h('li',{html:T(t)})))]));
+  }
+  /* What you keep (Dec 2026, from the outside audit: every lesson ends in an
+     artifact you keep). The chapter's own artifact, or its project task. */
+  {
+    const keep=(c.plan&&c.plan.artifact)||(c.capstone&&c.capstone.title);
+    if(keep) w.appendChild(h('p',{class:'keepline'},[
+      h('span',{class:'keepic',html:window.FIGS&&window.FIGS.iconSvg?window.FIGS.iconSvg('doc','keepsvg'):''}),
+      h('span',{},[h('b',{text:T('You keep')+': '}),h('span',{html:T(keep)})])]));
   }
 
   /* The lab-first plan, from v4.1 of the workbook.
@@ -1534,6 +1555,32 @@ function renderChapter(c){
     cs.appendChild(h('div',{class:'takeaway'},[
       h('span',{class:'cplbl',text:'You can now'}),
       h('ul',{class:'plain'},c.takeaway.map(t=>h('li',{html:T(t)})))]));
+  }
+  /* Three questions to ask your team (Dec 2026, src/data/ask.js): the
+     chapter, taken to work. Tick one when you have asked it; the ticks are
+     yours and count towards nothing. */
+  const askQs=c.ask||(window.ASK||{})[c.id];
+  if(askQs&&askQs.length){
+    S.asked=S.asked||{};
+    const got=()=>S.asked[c.id]||[];
+    const card=h('section',{class:'askteam'},[
+      h('div',{class:'askhead'},[h('span',{class:'askic',html:window.FIGS&&window.FIGS.iconSvg?window.FIGS.iconSvg('chat','askicsvg'):''}),
+        h('div',{},[h('span',{class:'cplbl',text:T('Three questions to ask your team')}),
+          h('p',{class:'dim small',text:T('Take the chapter to work. Ask these on Monday, and tick each one you asked.')})])])]);
+    const ol=h('ol',{class:'asklist'});
+    askQs.forEach((q,i)=>{
+      const b=h('button',{type:'button',class:'askq'+(got().includes(i)?' on':''),'aria-pressed':String(got().includes(i))},[
+        h('span',{class:'askn',text:String(i+1)}),h('span',{class:'askt',text:T(q)}),h('i',{class:'askk','aria-hidden':'true',text:'\u2713'})]);
+      b.addEventListener('click',()=>{const a=got().slice(),k=a.indexOf(i);if(k>=0)a.splice(k,1);else a.push(i);S.asked[c.id]=a;save();
+        b.classList.toggle('on',k<0);b.setAttribute('aria-pressed',String(k<0));});
+      ol.appendChild(h('li',{},b));
+    });
+    card.appendChild(ol);
+    const cp=h('button',{type:'button',class:'sm askcopy',text:T('Copy the three questions')});
+    cp.addEventListener('click',()=>{const t=askQs.map((q,i)=>(i+1)+'. '+T(q)).join('\n');
+      try{navigator.clipboard.writeText(t).then(()=>{cp.textContent=T('Copied');},()=>{});}catch(e){} });
+    card.appendChild(cp);
+    cs.appendChild(card);
   }
   /* Chapters built from numbered units carry their own per-unit mastery
      control inline (see the 'unit' block renderer above); everything else
@@ -3035,6 +3082,93 @@ function explainerCard(where){
       h('a',{href:url,target:'_blank',rel:'noopener',text:T('Open on its own')+' \u2197'})])]));
   return card;
 }
+/* ---------------- paths by goal, and the placement quiz (Dec 2026) ----------------
+   From the outside audit: one goal at a time instead of the whole map. A path
+   is a shorter way through chapters that already exist (src/data/paths.js);
+   the placement quiz says which route and which path to start with. */
+function pathOf(id){ return (window.PATHS||[]).find(p=>p.id===id); }
+function pathChapters(p){ return p.route?CH.filter(c=>c.part!==8):(p.chapters||[]).map(id=>byId[id]).filter(Boolean); }
+function pathStats(p){ const cs=pathChapters(p); return {cs,done:cs.filter(c=>S.done[c.id]).length,mins:cs.reduce((a,c)=>a+(c.minutes||0),0),
+  next:cs.find(c=>!S.done[c.id])}; }
+function pathCard(p,open){
+  const st=pathStats(p), mine=(S.path||'full')===p.id, pct=st.cs.length?st.done/st.cs.length:0, R=20, C=2*Math.PI*R;
+  const card=h('section',{class:'pathcard'+(mine?' mine':''),id:'path-'+p.id});
+  card.appendChild(h('div',{class:'pathhead'},[
+    h('span',{class:'pathic',html:window.FIGS&&window.FIGS.iconSvg?window.FIGS.iconSvg(p.icon||'map','pathsvg'):''}),
+    h('div',{class:'pathm'},[h('h3',{text:T(p.title)}),h('p',{class:'dim',text:WK(T(p.who))}),
+      h('p',{class:'pathmeta',text:(p.route?WK(T('The {weeks}-week plan')):st.cs.length+' '+T('chapters'))+' · '+T('about')+' '+fmtMins(st.mins)+' · '+st.done+'/'+st.cs.length+' '+T('done')})]),
+    h('span',{class:'pathring',html:'<svg viewBox="0 0 48 48" aria-hidden="true"><circle class="bg" cx="24" cy="24" r="'+R+'"/><circle class="fg" cx="24" cy="24" r="'+R+'" stroke-dasharray="'+(C*pct).toFixed(1)+' '+C.toFixed(1)+'" transform="rotate(-90 24 24)"/></svg>'})]));
+  if(!p.route){
+    /* the path as a row of stops: one per chapter, ticked when done */
+    const trail=h('ol',{class:'pathtrail'});
+    st.cs.forEach(c=>trail.appendChild(h('li',{class:S.done[c.id]?'done':st.next===c?'now':''},[
+      h('a',{href:'#/ch/'+c.id,title:c.num+'. '+T(c.title)},[h('b',{text:String(c.num)}),h('span',{text:shortTitle(T(c.title))})])])));
+    card.appendChild(trail);
+  }
+  const act=h('div',{class:'pathact'});
+  if(p.route) act.appendChild(h('a',{class:'btnlink',href:'#/start',text:WK(T('See the {weeks}-week route'))+' →'}));
+  else if(st.next) act.appendChild(h('a',{class:'btnlink',href:'#/ch/'+st.next.id,text:T(st.done?'Continue':'Start')+': '+st.next.num+'. '+shortTitle(T(st.next.title))+' →'}));
+  else act.appendChild(h('span',{class:'pill ok',text:T('Path complete')}));
+  if(mine) act.appendChild(h('span',{class:'pill',text:T('Your path')}));
+  else act.appendChild(h('button',{class:'sm',onclick:()=>{ if(p.id==='full') delete S.path; else S.path=p.id; save(); route(); }},T('Make this my path')));
+  card.appendChild(act);
+  return card;
+}
+function pagePaths(){
+  const w=h('div',{class:'wrap'});
+  w.appendChild(h('header',{class:'phead'},[h('h1',{text:T('Paths by goal')}),
+    h('p',{class:'lead',text:T('You do not need to read all {n} chapters. Pick the one goal you have now. Each path is a shorter way through the same chapters, and you can change it any time.').replace('{n}',CH.length)})]));
+  const pl=S.placement;
+  w.appendChild(h('section',{class:'pathquiz'},[
+    h('span',{class:'pathic',html:window.FIGS&&window.FIGS.iconSvg?window.FIGS.iconSvg('target','pathsvg'):''}),
+    h('div',{},[h('b',{text:T(pl?'Your placement result is below each path.':'Not sure which path? Take the 10-question placement quiz.')}),
+      h('p',{class:'dim small',text:T('About three minutes. It suggests a route and a path, and changes nothing until you choose.')})]),
+    h('a',{class:'btnlink',href:'#/placement',text:T(pl?'Take it again':'Find my starting point')+' →'})]));
+  (window.PATHS||[]).forEach(p=>w.appendChild(pathCard(p)));
+  return w;
+}
+function placementResult(sc){
+  const route=sc.pm>=4?'experienced':'full';
+  const path=sc.pm<4&&sc.ai<4?'full':sc.pm>=4&&sc.ai<6?'aiess':sc.ship<4?'evals':'agents';
+  return {route,path};
+}
+function pagePlacement(){
+  const w=h('div',{class:'wrap'}), Q=window.PLACEMENT||[];
+  w.appendChild(h('header',{class:'phead'},[h('h1',{text:T('Find your starting point')}),
+    h('p',{class:'lead',text:T('Ten quick questions about what you have done and what you know. Answer honestly: “Not sure” is a useful answer.')})]));
+  const box=h('section',{class:'placebox'}); w.appendChild(box);
+  let i=0; const ans=[];
+  function draw(){
+    box.innerHTML='';
+    const dots=h('div',{class:'placedots','aria-hidden':'true'});
+    Q.forEach((_,j)=>dots.appendChild(h('i',{class:j<i?'done':j===i?'now':''})));
+    box.appendChild(dots);
+    if(i<Q.length){
+      const q=Q[i];
+      box.appendChild(h('p',{class:'dim small',text:T('Question')+' '+(i+1)+' / '+Q.length}));
+      box.appendChild(h('h2',{class:'placeq',text:T(q.q)}));
+      const opts=h('div',{class:'placeopts'});
+      q.o.forEach((o,j)=>opts.appendChild(h('button',{type:'button',class:'placeopt',onclick:()=>{ans[i]=j;i++;draw();}},[h('span',{class:'placel',text:String.fromCharCode(65+j)}),h('span',{text:T(o)})])));
+      box.appendChild(opts);
+      if(i>0) box.appendChild(h('button',{type:'button',class:'sm quiet',onclick:()=>{i--;draw();}},'← '+T('Back')));
+      return;
+    }
+    const sc={pm:0,ai:0,ship:0};
+    Q.forEach((q,j)=>{ const a=ans[j]; sc[q.a]+=q.k==null?a:(a===q.k?2:0); });
+    const r=placementResult(sc); S.placement={at:Date.now(),...sc,...r}; save();
+    const P=pathOf(r.path);
+    box.appendChild(h('h2',{class:'placeq',text:T('Your starting point')}));
+    const bar=(k,label,max)=>h('div',{class:'placebar'},[h('span',{text:T(label)}),h('span',{class:'cpbar'},h('i',{style:'width:'+Math.round(sc[k]*100/max)+'%'})),h('b',{text:sc[k]+'/'+max})]);
+    box.appendChild(bar('pm','Product work',6)); box.appendChild(bar('ai','AI basics',8)); box.appendChild(bar('ship','Shipping AI safely',6));
+    box.appendChild(h('p',{text:T(r.route==='experienced'?'You have done product work before, so the Experienced route fits: the product chapters become short refresher quizzes.':'Start with the Full route: it builds the product habits the AI chapters lean on.')}));
+    box.appendChild(h('p',{text:T('Suggested path')+': ',},[h('b',{text:T(P.title)})]));
+    box.appendChild(h('div',{class:'pathact'},[
+      h('button',{class:'primary',onclick:()=>{ if(r.route==='experienced') S.route='experienced'; else delete S.route; if(r.path==='full') delete S.path; else S.path=r.path; save(); applyRoute(); updateProgress(); location.hash='#/paths'; }},T('Use this route and path')),
+      h('a',{class:'chip',href:'#/paths',text:T('See every path')+' →'})]));
+  }
+  draw();
+  return w;
+}
 function pageLabs(){
   const w=h('div',{class:'wrap-wide'});
   w.appendChild(h('header',{class:'phead'},[
@@ -3046,7 +3180,7 @@ function pageLabs(){
     ['prdial',6],['schema',8],['agentloop',9],['contextrot',10],['cache',10],['reasoning',11],
     ['fusion',12],['injection',13],['trifecta',13],['judge',14],['costmodel',15],
     ['ttftrace',11.5],['routesim',15],['tco',18.5],['escalator',19],['confui',20],['ctxbudget',23],['aclpipe',24],['packetflow',24],
-    ['mcpa2a',27],['oteltree',30],['raci','C1'],['spikegates','C2'],['archtree','C4'],['incidentclock','C6']];
+    ['approve',26],['mcpa2a',27],['regress',29],['oteltree',30],['raci','C1'],['spikegates','C2'],['archtree','C4'],['brief10','C4'],['incidentclock','C6']];
   order.forEach(([k,ch])=>{
     const L=window.LABS[k];if(!L)return;
     const b=labBlock(k);
@@ -3075,6 +3209,11 @@ function railOutline(){
   if(focus!==railFocus){ railFocus=focus; railOpen={}; }
   const box=h('div',{class:'railsec railcourse'},[
     h('h2',{text:T('The course')})]);
+  /* Folded by default (Dec 2026): the home shows this week, so the list of
+     every chapter waits until asked for. */
+  box.appendChild(h('button',{class:'railtog railall','aria-expanded':String(!!S.railAll),
+    onclick:()=>{S.railAll=!S.railAll;save();renderRail();}},(S.railAll?'\u25be ':'\u25b8 ')+T(S.railAll?'Hide the chapter list':'Browse all chapters')));
+  if(!S.railAll) return box;
   pp.forEach(g=>{
     const open=railOpen[g.n]!==undefined?railOpen[g.n]:g.n===focus;
     box.appendChild(h('button',{class:'railpart'+(g.n===focus?' cur':'')+(g.complete?' done':''),
@@ -3846,13 +3985,14 @@ const ROUTES={'':()=>V().dashboard(),'library':pageHome,'start':pageStart,'scena
   'later':pageLater,'interview':pageInterview,'glossary':pageGlossary,'vendor':pageVendor,'map':pageMap,'card':pageCard,
   'appendix':pageAppendix,'evidence':pageEvidence,
   'decisions':pageDecisionLog,'failures':pageFailureLog,
-  'progress':pageProgress,'labs':pageLabs,'data':()=>V().data(),
+  'progress':pageProgress,'labs':pageLabs,'paths':pagePaths,'placement':pagePlacement,'data':()=>V().data(),
   'studio':()=>window.STUDIO.studio([])};
 const CRUMB={'':'Home','scenarios':'Boss levels','interview':'Interview practice','library':'The course map','start':'Your route','skills':'My skills','analytics':'How I am doing over time',
   'exercises':'Longer exercises','processes':'Repeatable work routines','practice':'Practice','skill':'Skill',
   'data':'My data and backups','studio':'Edit this course','install':'Install on iPad or phone',
   'language':'Language','setup':'Connect a model','workbench':'Workbench','playground':'Playground','sheets':'Sheets','appendix':'Worksheet, question bank, sources','project':'Your project',
   'evidence':'Artifact vault','templates':'Fill-in templates','decisions':'Decision log','failures':'Failure log',
+  'paths':'Paths by goal','placement':'Find your starting point',
   'labs':'Interactive tools','glossary':'Glossary of every term','map':'Where AI systems break',
   'ledger':'My predictions vs reality','card':'Governance doc builder','vendor':'Questions to ask vendors',
   'notebook':'My notes','later':'Not yet \u2014 what to ignore for now','progress':'Where you are'};
@@ -3904,7 +4044,7 @@ function route(){
   if(['start','project','skills'].includes(parts[0])&&!parts[1]) simplifyPage(parts[0],node);
   if(window.FIGS) window.FIGS.mount(main,{lang:S.lang==='hi'?'hi':'en'});
   /* every section opens with a picture, and lists become steps and cards (Dec 2026) */
-  if(window.FIGS&&window.FIGS.enhance) window.FIGS.enhance(main,{heads:'#story h3.sh',term:'.term[data-pic]',lists:'#story ol.num, #story ul.bul, .partend ol, .ubody ol, .ubody ul',lang:S.lang==='hi'?'hi':'en'});
+  if(window.FIGS&&window.FIGS.enhance) window.FIGS.enhance(main,{heads:'#story h3.sh',term:'.term[data-pic]',lists:'.learn ul.plain, #story ol.num, #story ul.bul, .partend ol, .ubody ol, .ubody ul',lang:S.lang==='hi'?'hi':'en'});
   /* Hinglish on and not one line of this page had a translation. That is a
      real fault — most likely this device is reading content the translations
      were not written against — and it used to look exactly like the switch

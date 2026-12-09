@@ -25,8 +25,6 @@ Object.assign(window.HING = window.HING || {}, {
     'Tool ko sirf utni permissions dijiye jitni task ko chahiye, ek bhi zyada nahi. Phir jis tool ki zaroorat hi nahi, uska galat use ho hi nahi sakta, jaise woh chaabi jo kabhi banayi hi nahi gayi.',
   'Capability negotiation':
     'Capability negotiation',
-  'Before any work starts, the two sides say what each can do, like two people agreeing who brings the tea and who brings the snacks.':
-    'Kaam shuru hone se pehle dono sides bata dete hain ki woh kya kar sakte hain, jaise do log tay karein ki chai kaun layega aur nashta kaun.',
   'MCP is a standard way to connect AI apps to tools and data. Think of a plug socket: any plug fits. You will see how it works. You will see what a standard does not make safe. You will sort tools by what they may change.':
     'MCP AI apps ko tools aur data se jodne ka ek standard tareeka hai. Plug socket sochiye: koi bhi plug lag jaata hai. Aap dekhenge ki yeh kaise kaam karta hai. Aap dekhenge ki standard kis cheez ko safe nahi banata. Aap tools ko is hisaab se sort karenge ki woh kya badal sakte hain.',
   'Draw the flow of host, client, server and resource, and mark where consent (asking the person first) and authorisation (checking who is allowed) happen.':
@@ -175,18 +173,8 @@ Object.assign(window.HING = window.HING || {}, {
     'Apni nazar design aur governance par rakhiye (kaun faisla leta hai, uske rules), protocol ki chhoti-chhoti baaton par nahi.',
   'Read one real exchange':
     'Ek asli exchange padhiye',
-  'You do not need a real MCP server to understand this. The code cell (a box of code) below is a toy. A few lines of Python answer in the same message shapes. The pattern checker is offered as a tool. Press Run and read the six lines it prints. Real messages carry a few more fields. To run a real server, use the free Introduction to MCP course in the plan.':
-    'Ise samajhne ke liye asli MCP server nahi chahiye. Neeche wala code cell (code ka ek dabba) ek khilauna hai. Python ki kuch lines wahi message shapes mein jawaab deti hain. Pattern checker ek tool ki tarah offer hota hai. Run dabaiye aur jo chhah lines print hoti hain unhe padhiye. Asli messages mein kuch fields aur hoti hain. Asli server chalane ke liye plan mein diya free Introduction to MCP course use kijiye.',
   'Mark where consent sits':
     'Nishaan lagaiye ki consent kahan baithta hai',
-  'Mark the message where the client first learns what the server can do.':
-    'Woh message mark kijiye jahan client ko pehli baar pata chalta hai ki server kya kar sakta hai.',
-  'Mark the message where the user\'s text leaves their screen and something is done with it.':
-    'Woh message mark kijiye jahan user ka text unki screen se nikalta hai aur uske saath kuch kiya jaata hai.',
-  'Write one line. Who must say yes before that message is sent? What happens if nobody does?':
-    'Ek line likhiye. Woh message bhejne se pehle kise haan kehna hai? Agar koi nahi kehta toh kya hota hai?',
-  'The tools/list reply is where the client learns what exists. The tools/call message is the one to mark: the user\'s own PAN is sent out. Consent belongs just before it, in the client. The server cannot give it to itself. The protocol carried all six messages and asked nobody.':
-    'tools/list ka reply woh jagah hai jahan client ko pata chalta hai ki kya-kya maujood hai. tools/call wala message mark karne layak hai: user ka apna PAN bahar bheja ja raha hai. Consent uske theek pehle chahiye, client mein. Server khud ko consent nahi de sakta. Protocol ne chhahon messages aage badha diye aur kisi se poochha nahi.',
   'A standard does not make a tool safe':
     'Standard se tool safe nahi ban jaata',
   'The units lead to one big lesson. It is easy to forget when a standard looks neat and official.':
@@ -205,8 +193,6 @@ Object.assign(window.HING = window.HING || {}, {
     'Tool — class — kyun',
   'The line between reversible and irreversible is where a person should confirm. If a tool was hard to place, give it a smaller scope (a smaller area of power).':
     'Reversible aur irreversible ke beech ki line wahi hai jahan insaan ko confirm karna chahiye. Agar kisi tool ko rakhna mushkil tha, toh use chhota scope dijiye (taaqat ka chhota daayra).',
-  'To sum up. MCP is a standard way to connect tools, just as a plug socket is a standard. It makes tools easy to plug in. It does not make an unsafe tool safe. Consent, authorisation and trust boundaries are still your job.':
-    'Chaliye samet lete hain. MCP tools jodne ka ek standard tareeka hai, bilkul jaise plug socket ek standard hai. Isse tools plug karna aasaan ho jaata hai. Lekin unsafe tool safe nahi ban jaata. Consent, authorisation aur trust boundaries ab bhi aapka kaam hain.',
   'Next, Chapter 28 changes the kind of input: from text to documents, images and audio. The same context and evaluation design stay.':
     'Aage Chapter 28 input ki kism badalta hai: text se documents, images aur audio. Wahi context aur evaluation design rehta hai.',
 });

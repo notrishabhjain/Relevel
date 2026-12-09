@@ -298,14 +298,14 @@ L.aclpipe = { title: 'Who may see what: permission and freshness filters', k: 's
   } };
 
 /* Ch 27: MCP (agent to tool) next to A2A (agent to agent) */
-L.mcpa2a = { title: 'Two handshakes: MCP for tools, A2A for agents', k: 'sim 27.1',
+L.mcpa2a = { title: 'Two plugs: MCP for tools, A2A for agents', k: 'sim 27.1',
   note: 'MCP is the standard plug between an AI app and a tool or data source. A2A is a standard way for one agent to hand a task to another agent and get the result back. Step through both.',
   render(el) {
     const flows = {
       mcp: { a: 'Your agent', b: 'MCP server (GST lookup)', steps: [
-        ['→', 'initialize', 'Client says hello and which protocol version it speaks.'],
-        ['←', 'capabilities', 'Server lists what it offers: tools, resources, prompts.'],
-        ['→', 'tools/list', 'Client asks for the tool menu.'],
+        ['→', 'server/discover', 'Optional since July 2026: the client asks which versions and abilities the server has. No session is opened.'],
+        ['←', 'supportedVersions: [2026-07-28]', 'Server lists its versions and what it offers: tools, resources, prompts.'],
+        ['→', 'tools/list + _meta', 'Client asks for the tool menu. Every request carries its protocol version and abilities in _meta.'],
         ['←', 'get_refund_status(gstin_ref, period)', 'Each tool comes with a schema: names, types, what it returns.'],
         ['→', 'tools/call', 'The model chose the tool; the client calls it with arguments.'],
         ['←', 'result {status: approved}', 'Plain data back. The model reads it and writes the answer.']] },
@@ -324,7 +324,7 @@ L.mcpa2a = { title: 'Two handshakes: MCP for tools, A2A for agents', k: 'sim 27.
       const btn = h('button', { type: 'button', class: 'sm', text: 'Next message ›' });
       const draw = () => { lines.innerHTML = '';
         f.steps.slice(0, i + 1).forEach(([dir, m], j) => lines.appendChild(h('li', { class: 'l2m ' + (dir === '→' ? 'r' : 'l') + (j === i ? ' new' : '') }, [h('span', { class: 'arr', text: dir === '→' ? '────▶' : '◀────' }), h('code', { text: m })])));
-        cap.textContent = i < 0 ? 'Press Next to start the handshake.' : f.steps[i][2];
+        cap.textContent = i < 0 ? 'Press Next to send the first message.' : f.steps[i][2];
         btn.textContent = i >= f.steps.length - 1 ? '↺ Again' : 'Next message ›'; };
       btn.addEventListener('click', () => { i = i >= f.steps.length - 1 ? -1 : i + 1; draw(); });
       draw();
@@ -558,6 +558,145 @@ L.confui = { title: 'Designing for doubt: high, medium and low confidence', k: '
     }
     [['high', 'High'], ['medium', 'Medium'], ['low', 'Low']].forEach(([k, t]) => seg.appendChild(h('button', { type: 'button', 'data-l': k, onclick: () => { lv = k; draw(); } }, t + ' confidence')));
     el.appendChild(seg); el.appendChild(card); draw();
+  } };
+
+/* ================= Dec 2026: three labs from the outside audit ================= */
+
+/* Ch 29: one average up, one question down. The release check reads every
+   question, not just the mean, and a must-pass question may not get worse. */
+L.regress = { title: 'The release check: the average went up, one answer went down', k: 'gate 29',
+  note: 'Ten test questions, scored 0 to 100 for the current version and the new one. The average rises. Mark the questions that must never get worse, set how big a drop you allow, and see whether the release check passes.',
+  render(el) {
+    const Q = [['Refund date for a March claim', 82, 90, 0], ['Which form for a name change', 75, 88, 0], ['Is my PAN shown on the receipt?', 94, 71, 1],
+      ['Opening hours of the Pune office', 70, 84, 0], ['Can I appeal after 30 days?', 88, 86, 1], ['Fee for a duplicate certificate', 64, 80, 0],
+      ['Status of application 4471', 79, 83, 0], ['Who may see my medical file?', 91, 92, 1], ['Steps to update a bank account', 72, 85, 0], ['Translate the notice into Marathi', 60, 74, 0]];
+    let allow = 3;
+    const must = Q.map(q => !!q[3]);
+    const list = h('div', { class: 'l3rows' });
+    const head = h('div', { class: 'l3sum' });
+    const say = h('p', { class: 'l2verdict', 'aria-live': 'polite' });
+    function draw() {
+      list.innerHTML = '';
+      let a = 0, b = 0; const bad = [];
+      Q.forEach((q, i) => {
+        a += q[1]; b += q[2]; const d = q[2] - q[1];
+        const fail = must[i] && d < -allow;
+        if (fail) bad.push(q[0]);
+        const box = h('input', { type: 'checkbox', 'aria-label': 'Must not get worse: ' + q[0] }); box.checked = must[i];
+        box.addEventListener('change', () => { must[i] = box.checked; draw(); });
+        const w = Math.min(50, Math.abs(d) * 2);
+        list.appendChild(h('div', { class: 'l3row' + (fail ? ' fail' : '') }, [
+          h('label', { class: 'l3must' }, [box, h('span', { text: q[0] })]),
+          h('span', { class: 'l3num', text: q[1] + ' → ' + q[2] }),
+          h('span', { class: 'l3bar', 'aria-hidden': 'true' }, [h('i', { class: d < 0 ? 'down' : 'up', style: (d < 0 ? 'right:50%;' : 'left:50%;') + 'width:' + w + '%' })]),
+          h('b', { class: 'l3d ' + (d < 0 ? 'down' : 'up'), text: (d > 0 ? '+' : '') + d })]));
+      });
+      head.innerHTML = '';
+      head.appendChild(h('span', {}, ['Average: ', h('b', { text: (a / 10).toFixed(1) }), ' → ', h('b', { text: (b / 10).toFixed(1) })]));
+      head.appendChild(h('span', { class: 'l3tag ' + (bad.length ? 'fail' : 'ok'), text: bad.length ? 'Release blocked' : 'Release passes' }));
+      say.textContent = bad.length
+        ? 'Blocked by ' + bad.length + ' must-pass question' + (bad.length > 1 ? 's' : '') + ': ' + bad.map(x => '“' + x + '”').join(', ') + '. The average went up, but the average does not ship. Fix these, or decide in writing that the drop is acceptable.'
+        : 'Every must-pass question held within the allowed drop, so the gain in the average is safe to ship. Never untick a must-pass question just to get a release through.';
+    }
+    el.appendChild(head); el.appendChild(list);
+    el.appendChild(h('div', { class: 'l2ctl' }, [range('Largest drop allowed on a must-pass question', 0, 30, allow, 1, v => v + ' points', v => { allow = v; draw(); })]));
+    el.appendChild(say); draw();
+  } };
+
+/* Ch 26 and C6: approve, edit or reject. The agent proposes; a person decides
+   on the steps that change something, and reads only what matters. */
+L.approve = { title: 'Approve, edit or reject: review the agent’s plan', k: 'review 26',
+  note: 'A support agent has read a ticket and planned five steps. Steps that only read run on their own. You decide on the ones that change something. Read the ticket first: the agent has made two mistakes.',
+  render(el) {
+    const ticket = 'Ticket 8812 from Meera Iyer: “I was charged ₹480 twice for order 5521. Please refund the extra ₹480.”';
+    const S = [
+      { t: 'Read ticket 8812', k: 'read' },
+      { t: 'Look up order 5521: two charges of ₹480 each', k: 'read' },
+      { t: 'Refund ₹4,800 to the card on order 5521', k: 'money', bad: 'amount', fix: 'Refund ₹480 to the card on order 5521' },
+      { t: 'Email the customer: “Dear Rahul Verma, your refund is on its way.”', k: 'send', bad: 'name', fix: 'Email the customer: “Dear Meera Iyer, your refund of ₹480 is on its way.”' },
+      { t: 'Mark ticket 8812 as solved', k: 'undo' }];
+    const KIND = { read: 'Reads only: runs on its own', money: 'Moves money: cannot be undone', send: 'Sends outside: cannot be taken back', undo: 'Changes a record: can be undone' };
+    let pick = {}, every = false, done = false;
+    const box = h('div', { class: 'l3plan' });
+    const say = h('p', { class: 'l2verdict', 'aria-live': 'polite' });
+    const runB = h('button', { type: 'button', class: 'primary sm', text: 'Run the plan' });
+    const seg = h('div', { class: 'l2seg' });
+    function needs(st) { return every || st.k === 'money' || st.k === 'send'; }
+    function draw() {
+      box.innerHTML = '';
+      S.forEach((st, i) => {
+        const p = pick[i];
+        const row = h('div', { class: 'l3step k-' + st.k + (p ? ' ' + p : '') }, [
+          h('span', { class: 'l3n', text: String(i + 1) }),
+          h('div', { class: 'l3st' }, [h('b', { text: p === 'edit' && st.fix ? st.fix : st.t }), h('span', { class: 'dim', text: KIND[st.k] })])]);
+        if (needs(st)) {
+          const acts = h('div', { class: 'l2seg' });
+          [['approve', 'Approve'], ['edit', 'Edit'], ['reject', 'Reject']].forEach(([k, t]) => acts.appendChild(h('button', { type: 'button', class: p === k ? 'on' : '', disabled: done ? 'disabled' : null, onclick: () => { pick[i] = k; draw(); } }, t)));
+          row.appendChild(acts);
+        } else row.appendChild(h('span', { class: 'l3auto', text: '✓ runs' }));
+        box.appendChild(row);
+      });
+      const asked = S.filter(needs).length;
+      runB.disabled = done || S.some((st, i) => needs(st) && !pick[i]);
+      if (!done) say.textContent = 'You are asked about ' + asked + ' of 5 steps.' + (every ? ' Asking about every step feels safe, but people who are asked too often start approving without reading.' : ' Only the steps that cannot be undone wait for you.');
+    }
+    function run() {
+      done = true; const out = [];
+      S.forEach((st, i) => {
+        const p = pick[i];
+        if (st.bad === 'amount') out.push(p === 'approve' ? 'Refunded ₹4,800: ₹4,320 too much, and it cannot be undone.' : p === 'edit' ? 'Refunded the right ₹480.' : 'No refund sent: the customer is still owed ₹480.');
+        if (st.bad === 'name') out.push(p === 'approve' ? 'Sent another customer’s name to Meera: a privacy breach.' : p === 'edit' ? 'Sent a correct email to Meera.' : 'No email sent: Meera is not told.');
+      });
+      const good = S.filter((st, i) => st.bad && pick[i] === 'edit').length;
+      say.textContent = out.join(' ') + ' ' + (good === 2 ? 'Both mistakes caught and fixed. That is the job of a review step.' : 'Edit fixes a step; reject stops it. Reset and try again.');
+      draw();
+    }
+    runB.addEventListener('click', run);
+    const reset = h('button', { type: 'button', class: 'sm', text: 'Reset', onclick: () => { pick = {}; done = false; draw(); } });
+    [[false, 'Ask only when it cannot be undone'], [true, 'Ask about every step']].forEach(([v, t]) => seg.appendChild(h('button', { type: 'button', class: every === v ? 'on' : '', onclick: e => { every = v; pick = {}; done = false; [...seg.children].forEach(b => b.classList.toggle('on', b === e.currentTarget)); draw(); } }, t)));
+    el.appendChild(h('p', { class: 'l3ticket', text: ticket }));
+    el.appendChild(seg); el.appendChild(box);
+    el.appendChild(h('div', { class: 'l2btns' }, [runB, reset]));
+    el.appendChild(say); draw();
+  } };
+
+/* C4: ten briefs. Pick the cheapest tool that can do the job, one brief at a time. */
+L.brief10 = { title: 'Ten briefs: rules, classical ML or an LLM?', k: 'game C4',
+  note: 'Ten real-sounding requests from a ministry, a bank and a shop. For each one, pick the simplest approach that can do the job. You get the reason straight away. Aim for eight or more.',
+  render(el) {
+    const B = [
+      ['A form must reject a PIN code that is not six digits.', 'rules', 'A fixed check anyone can write down. Rules are free to run and never wrong about it.'],
+      ['Sort 40,000 citizen complaints a day, written in English, Hindi and Hinglish, into 12 departments.', 'llm', 'Messy text in many languages and phrasings, and no labelled history. An LLM handles it without training, with an evaluation set to watch it.'],
+      ['Predict which loan accounts will miss a payment next month, from five years of repayment records.', 'ml', 'Numbers in a table, with thousands of past labelled outcomes. Classical ML is cheaper, faster and easier to explain to a regulator.'],
+      ['Work out the stamp duty on a property from its value and the state.', 'rules', 'The law states the rates. A table and a formula give the exact answer every time.'],
+      ['Answer staff questions about a 600-page HR policy, with the page cited.', 'llm', 'Free questions about long documents: an LLM with retrieval (RAG) and a citation for every answer.'],
+      ['Spot unusual spikes in electricity use across 2 lakh smart meters.', 'ml', 'Readings over time from sensors. An anomaly model trained on normal use fits; language plays no part.'],
+      ['Turn a scanned, handwritten ration-card form into typed fields.', 'llm', 'Reading messy images and filling fields is what multimodal models do well. Check the fields against rules after.'],
+      ['Decide if a pension applicant is over 60 from their date of birth.', 'rules', 'One line of arithmetic. Using a model here adds cost and a chance of being wrong.'],
+      ['Recommend products to shoppers from what similar shoppers bought.', 'ml', 'A classic recommendation problem with lots of click and purchase data. Classical ML has done this well for years.'],
+      ['Draft a polite reply to each customer email for an agent to check and send.', 'llm', 'Writing varied, polite text is the LLM’s strength. A person checks before it goes out.']];
+    const N = { rules: 'Rules', ml: 'Classical ML', llm: 'LLM' };
+    let i = 0, score = 0, ans = null;
+    const card = h('div', { class: 'l3brief' });
+    const say = h('p', { class: 'l2verdict', 'aria-live': 'polite' });
+    function draw() {
+      card.innerHTML = '';
+      if (i >= B.length) {
+        card.appendChild(h('p', { class: 'l3big', text: 'You scored ' + score + ' of 10.' }));
+        card.appendChild(h('p', { text: score >= 8 ? 'Strong judgement: you reach for the simplest tool that works.' : 'Look again at the ones you missed. Most AI waste starts with an LLM where a rule would do.' }));
+        card.appendChild(h('button', { type: 'button', class: 'sm', text: 'Play again', onclick: () => { i = 0; score = 0; ans = null; say.textContent = ''; draw(); } }));
+        return;
+      }
+      const [q, right, why] = B[i];
+      card.appendChild(h('span', { class: 'dim', text: 'Brief ' + (i + 1) + ' of 10 · score ' + score }));
+      card.appendChild(h('p', { class: 'l3q', text: q }));
+      const opts = h('div', { class: 'l3opts' });
+      Object.keys(N).forEach(k => opts.appendChild(h('button', { type: 'button', class: ans ? (k === right ? 'right' : k === ans ? 'wrong' : '') : '', disabled: ans ? 'disabled' : null,
+        onclick: () => { ans = k; if (k === right) score++; say.textContent = (k === right ? 'Right. ' : 'Not quite: ' + N[right] + '. ') + why; draw(); } }, N[k])));
+      card.appendChild(opts);
+      if (ans) card.appendChild(h('button', { type: 'button', class: 'primary sm', text: i === 9 ? 'See your score' : 'Next brief →', onclick: () => { i++; ans = null; say.textContent = ''; draw(); } }));
+    }
+    el.appendChild(card); el.appendChild(say); draw();
   } };
 
 })();

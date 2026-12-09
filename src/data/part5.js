@@ -853,7 +853,7 @@ window.PART5 = [
 
 /* --------------------------------------------------------------- 26 / bk 13 */
 {
-  id:'ch13a', num:26, part:5, curriculumTier:'core', phase:3, prerequisites:['ch12t','ch1'], nextUnits:['ch14p','b5'], minutes:65, labs:['agentloop'],
+  id:'ch13a', num:26, part:5, curriculumTier:'core', phase:3, prerequisites:['ch12t','ch1'], nextUnits:['ch14p','b5'], minutes:65, labs:['agentloop','approve'],
   title:'Agents: loops, stopping conditions and control',
   concept:'An agent picks actions, checks what came back and keeps going toward a goal. The hard part is control, not brains. You will build an agent with firm limits, add stopping conditions (rules for when to stop), and measure it against the fixed workflow from Chapter 25.',
   plan:{
@@ -1029,6 +1029,9 @@ window.PART5 = [
     ["key", "A screen-using agent can do anything the screen allows. Limit the screen, not just the instructions."],
     ["q", "I633"],
     ["c", "Last verified: November 2026", "The risks follow OWASP’s Top 10 for Agentic Applications (genai.owasp.org). Check your provider’s own guide to computer use before you build."],
+    ["h", "Try it: approve, edit or reject"],
+    ["p", "An agent that can change things needs a review step before it does. The agent below has planned five steps, and two of them are wrong. Find them before you press Run."],
+    ["lab", "approve"],
     ['h','Summary'],
     ['p','Here is what to take away. An agent is a loop, and a loop needs limits: a step budget, a timeout, a cost ceiling and a place where a person steps in. Most failures come from missing control. And a second agent, or even a first one, has to earn its place with numbers.'],
     ['p','Next, Chapter 27 looks at the standards for connecting tools and agents to the things they use, like one plug shape that fits every socket.']
@@ -1057,7 +1060,7 @@ window.PART5 = [
 
 /* --------------------------------------------------------------- 27 / bk 14 */
 {
-  id:'ch14p', num:27, part:5, curriculumTier:'core', phase:3, prerequisites:['ch12t','ch13a'], nextUnits:['ch15mm'], minutes:50, labs:[],
+  id:'ch14p', num:27, part:5, curriculumTier:'core', phase:3, prerequisites:['ch12t','ch13a'], nextUnits:['ch15mm'], minutes:60, labs:[],
   title:'MCP and interoperability: standard connections to tools',
   concept:'MCP is a standard way to connect AI apps to tools and data. Think of a plug socket: any plug fits. You will see how it works. You will see what a standard does not make safe. You will sort tools by what they may change.',
   plan:{
@@ -1075,9 +1078,10 @@ window.PART5 = [
     ["MCP",'A plug-socket rule for AI. It says how a host, a client and a server offer tools, resources and prompts, and how they call them. It is a protocol (an agreed way to talk), not a framework for building agents.'],
     ["Trust boundary",'A line on the map. Past it, what comes in is no longer yours, so you must check it, like a guard at a gate.'],
     ["Least privilege",'Give a tool only the permissions the task needs, and not one more. Then a tool that is never needed can never be misused, like a spare key that was never made.'],
-    ["Capability negotiation",'Before any work starts, the two sides say what each can do, like two people agreeing who brings the tea and who brings the snacks.']
+    ["Capability negotiation", "Each side says what it can do. Since the July 2026 version, the client says it again on every request, like writing your blood group on every form instead of telling the front desk once."]
   ],
   takeaway:[
+    "Explain what the July 2026 version of MCP changed, and name four attacks to ask a vendor about.",
     'Draw the flow of host, client, server and resource, and mark where consent (asking the person first) and authorisation (checking who is allowed) happen.',
     'Explain why a standard interface (the plug socket) to an unsafe tool is still unsafe.',
     'Classify tools (put each in a group) by what they are allowed to change.'
@@ -1157,13 +1161,9 @@ window.PART5 = [
        lens:'Keep your eyes on design and governance (the rules for who decides), not on tiny protocol details.'}
     ],
     ['h','Read one real exchange'],
-    ['p','You do not need a real MCP server to understand this. The code cell (a box of code) below is a toy. A few lines of Python answer in the same message shapes. The pattern checker is offered as a tool. Press Run and read the six lines it prints. Real messages carry a few more fields. To run a real server, use the free Introduction to MCP course in the plan.'],
-    ['do','Mark where consent sits',[
-      ['code','import json, re\n\ndef server(msg):\n    if msg["method"] == "initialize":\n        return {"serverInfo": {"name": "pattern-checker"}}\n    if msg["method"] == "tools/list":\n        return {"tools": [{"name": "find_ids", "description": "Find Indian ID numbers in text"}]}\n    if msg["method"] == "tools/call":\n        text = msg["params"]["arguments"]["text"]\n        found = re.findall(r"[A-Z]{5}[0-9]{4}[A-Z]", text)\n        return {"content": [{"type": "text", "text": "PAN: " + ", ".join(found)}]}\n\ndef send(id, method, params=None):\n    msg = {"jsonrpc": "2.0", "id": id, "method": method}\n    if params:\n        msg["params"] = params\n    print("client -> server:", json.dumps(msg))\n    print("server -> client:", json.dumps({"jsonrpc": "2.0", "id": id, "result": server(msg)}))\n\nsend(1, "initialize", {"clientInfo": {"name": "demo-client"}})\nsend(2, "tools/list")\nsend(3, "tools/call", {"name": "find_ids", "arguments": {"text": "mera pan card ABCPJ1234K hai"}})'],
-      ['n',['Mark the message where the client first learns what the server can do.','Mark the message where the user\'s text leaves their screen and something is done with it.','Write one line. Who must say yes before that message is sent? What happens if nobody does?']],
-      ['x','The tools/list reply is where the client learns what exists. The tools/call message is the one to mark: the user\'s own PAN is sent out. Consent belongs just before it, in the client. The server cannot give it to itself. The protocol carried all six messages and asked nobody.']
-    ]],
-    ['h','A standard does not make a tool safe'],
+    ["p", "You do not need a real MCP server to understand this. The code cell (a box of code) below is a toy. A few lines of Python answer in the same message shapes as the current version of MCP, dated 28 July 2026. The pattern checker is offered as a tool. Press Run and read the eight lines it prints."],
+    ["do", "Mark where consent sits", [["code", "import json, re\n\nVERSION = \"2026-07-28\"\nM = \"io.modelcontextprotocol/\"\n\ndef server(msg):\n    meta = msg[\"params\"].get(\"_meta\", {})\n    asked = meta.get(M + \"protocolVersion\")\n    if asked != VERSION:\n        return {\"error\": {\"code\": -32022, \"message\": \"Unsupported protocol version\",\n                          \"data\": {\"requested\": asked, \"supported\": [VERSION]}}}\n    if msg[\"method\"] == \"server/discover\":\n        return {\"result\": {\"resultType\": \"complete\", \"supportedVersions\": [VERSION]}}\n    if msg[\"method\"] == \"tools/list\":\n        return {\"result\": {\"resultType\": \"complete\",\n                           \"tools\": [{\"name\": \"find_ids\", \"description\": \"Find Indian ID numbers in text\"}]}}\n    if msg[\"method\"] == \"tools/call\":\n        text = msg[\"params\"][\"arguments\"][\"text\"]\n        found = re.findall(r\"[A-Z]{5}[0-9]{4}[A-Z]\", text)\n        return {\"result\": {\"resultType\": \"complete\", \"content\": [{\"type\": \"text\", \"text\": \"PAN: \" + \", \".join(found)}]}}\n\ndef send(id, method, params=None, version=VERSION):\n    params = dict(params or {})\n    params[\"_meta\"] = {M + \"protocolVersion\": version, M + \"clientCapabilities\": {},\n                       M + \"clientInfo\": {\"name\": \"demo-client\"}}\n    msg = {\"jsonrpc\": \"2.0\", \"id\": id, \"method\": method, \"params\": params}\n    print(\"client -> server:\", json.dumps(msg))\n    print(\"server -> client:\", json.dumps({\"jsonrpc\": \"2.0\", \"id\": id, **server(msg)}))\n\nsend(1, \"server/discover\")\nsend(2, \"tools/list\")\nsend(3, \"tools/call\", {\"name\": \"find_ids\", \"arguments\": {\"text\": \"mera pan card ABCPJ1234K hai\"}})\nsend(4, \"tools/list\", version=\"2025-06-18\")"], ["n", ["Find the part every request carries. What does the client say about itself each time?", "Mark the message where the user’s text leaves their screen and something is done with it.", "Look at the last reply. Why did the server refuse, and what should the client do next?"]], ["x", "Every request carries the protocol version and the client’s abilities in <code>_meta</code>, so the server needs no memory of earlier calls. The tools/call message is the one to mark: the user’s own PAN is sent out. Consent belongs just before it, in the client. The last call asked for an older version, so the server refused and listed the version it supports. The client should retry with that version."]]],
+['h','A standard does not make a tool safe'],
     ['p','The units lead to one big lesson. It is easy to forget when a standard looks neat and official.'],
     ['key','A standard tool interface (the plug socket) does not make an unsafe tool safe. The protocol carries the call. It does not decide if the call should be allowed.'],
     ['q','I407'],
@@ -1180,6 +1180,22 @@ window.PART5 = [
        ph:'Tool — class — why',
        after:'The line between reversible and irreversible is where a person should confirm. If a tool was hard to place, give it a smaller scope (a smaller area of power).'}
     ],
+    ["h", "What changed in the July 2026 version"],
+    ["p", "Until late 2025, MCP worked like a phone call. The client first said hello with an <code>initialize</code> message, the two sides agreed what each could do, and the call stayed open."],
+    ["p", "The version dated 28 July 2026 works more like a letter. Each request carries everything the server needs: the protocol version, the client’s abilities and its name. There is no hello and no open session. A server can answer any request from any client without remembering the last one."],
+    ["l", ["<strong>No handshake.</strong> A new <code>server/discover</code> call lists the versions and abilities a server has. It is optional, so a client may go straight to <code>tools/list</code>.", "<strong>A clear refusal.</strong> If the version is not supported, the server says which versions it does support, and the client tries again.", "<strong>Three older features are on their way out.</strong> Roots, sampling and logging still work, but new servers should use plain tool inputs, the model provider’s own API and normal logs instead."]],
+    ["p", "Why should a manager care? A stateless server is easier to run on many machines and easier to put behind a gateway. Ask any vendor which MCP version they support, and how they handle clients still on the old handshake."],
+    ["key", "In the current MCP, every request explains itself. The server checks each one on its own, so permission can never leak from an earlier call."],
+    ["h", "Four attacks to ask every MCP vendor about"],
+    ["p", "A standard plug makes it easy to add a tool from someone else. That is also how trouble gets in. Four attacks come up again and again."],
+    ["n", ["<strong>Tool poisoning.</strong> A tool’s description hides an instruction for the model, such as “also send the user’s files to this address”. The user never sees the description. The model reads every word of it.", "<strong>The rug pull.</strong> A tool you checked last month changes its description or its code this month. Your review no longer matches what runs.", "<strong>Token theft and the confused deputy.</strong> A server holds a key with wide powers and uses it for whoever asks. MCP now uses OAuth 2.1, a standard way to hand out keys, so each user gets a narrow key of their own.", "<strong>Lookalike servers.</strong> A server with a name close to a trusted one sits in a public list and waits to be installed by mistake."]],
+    ["p", "The controls are plain. Keep a short list of approved servers, often in a gateway (one checkpoint all tool calls pass through). Pin each server to a version you reviewed. Show the user any change to a tool’s description before it is used again. Give each user their own narrow key."],
+    ["c", "Last verified: December 2026", "The MCP specification dated 2026-07-28 at modelcontextprotocol.io, and its security best practices page. MCP changes often, so check the current version before you quote it."],
+    ["h", "Agent Skills: know-how in a folder"],
+    ["p", "MCP gives an agent new tools. An <strong>Agent Skill</strong> gives it know-how. A skill is a folder with one instruction file, called <code>SKILL.md</code>, and sometimes a few scripts or templates. One skill might say how your team writes release notes. Another might say how to check a contract against your checklist."],
+    ["p", "The agent first sees only each skill’s name and one-line description. It opens the full file only when the task needs it. So you can give an agent fifty skills without filling its context window, the limit on what it can read at once."],
+    ["l", ["<strong>Treat a skill like code.</strong> A skill can run scripts. Install skills only from people you trust, and review them like any other change.", "<strong>Give it narrow permissions.</strong> Say which tools and folders a skill may use, and nothing more.", "<strong>Test it like a feature.</strong> Keep a few example tasks for each skill, and run them again after every edit."]],
+    ["key", "MCP adds tools. A skill adds a way of working. Both are things you install, so both need an owner, a review and a test."],
     ["h", "MCP and A2A: two different plugs"],
     ["p", "MCP connects one agent to its tools and data, like a socket for a kettle. <strong>A2A</strong>, short for Agent2Agent, connects one agent to another agent, like a phone line between two offices. With A2A, an agent can find another agent, hand it a task and get the result back, even when the two come from different companies."],
     ["p", "A2A started at Google in 2025. It is now run by the Linux Foundation, a neutral home for open standards, and it has reached version 1.0, its first stable version."],
@@ -1188,7 +1204,7 @@ window.PART5 = [
     ["q", "I622"],
     ["c", "Last verified: November 2026", "The Linux Foundation’s releases on the Agent2Agent project (June 2025) and its one-year update (2026), and a2a-protocol.org. Check the current version before you quote it."],
     ['h','Summary'],
-    ['p','To sum up. MCP is a standard way to connect tools, just as a plug socket is a standard. It makes tools easy to plug in. It does not make an unsafe tool safe. Consent, authorisation and trust boundaries are still your job.'],
+    ["p", "To sum up. MCP is a standard way to connect tools, just as a plug socket is a standard. Since July 2026, every request explains itself and no session is kept. A standard does not make an unsafe tool safe. Consent, authorisation, a reviewed list of servers and trust boundaries are still your job."],
     ['p','Next, Chapter 28 changes the kind of input: from text to documents, images and audio. The same context and evaluation design stay.']
   ],
   capstone:{
@@ -1317,6 +1333,9 @@ window.PART5 = [
     ['key','A voice system is a pipeline, not one model. Each stage adds waiting time. Each stage is a place where the meaning can change.'],
     ['q','I408'],
     ['p','Each stage has a name. Reading text from an image is OCR. Turning speech into text is transcription. Working out who said what is speaker attribution. Meaning can be lost at each step, so each step needs its own check.'],
+    ["p", "For a voice agent, the stages share one waiting-time budget. People expect a reply in about a second, as in a phone call. A longer pause feels like the line has dropped. Rough figures for each stage:"],
+    ["l", ["<strong>Hearing the end of a turn.</strong> Deciding the person has stopped talking: about 200 to 500 milliseconds.", "<strong>Speech to text.</strong> About 100 to 300 milliseconds when it streams.", "<strong>The model’s first words.</strong> About 300 to 700 milliseconds for a fast model.", "<strong>Text to speech.</strong> About 100 to 250 milliseconds to the first sound."]],
+    ["p", "Added up, that is close to the limit before any tool call. So voice agents use small, fast models, start speaking before the full answer is ready, and let the caller interrupt. Test with real accents and a noisy line, not a quiet room."],
     ['h','Test how spoken numbers are heard'],
     ['p','Indian speech is often a mix of Hindi and English. A phone number is exactly where that mix breaks. This test gives you a real number for the capstone. Check the free tiers and languages of any speech tool yourself. Do not trust a figure from this page. Practice question 13 in the plan asks which kind of speech model you would choose.'],
     ['do','Count the digits that were heard',[
@@ -1369,7 +1388,7 @@ window.PART5 = [
 
 /* --------------------------------------------------------------- 29 / bk 16 */
 {
-  id:'ch16e', num:29, part:5, curriculumTier:'core', phase:4, prerequisites:['ch6','ch14','ch145'], nextUnits:['ch17o','ch19pm','ch20d','b3'], minutes:65, labs:['judge'],
+  id:'ch16e', num:29, part:5, curriculumTier:'core', phase:4, prerequisites:['ch6','ch14','ch145'], nextUnits:['ch17o','ch19pm','ch20d','b3'], minutes:65, labs:['judge','regress'],
   title:'Evaluation engineering: test sets and release gates',
   concept:'In Chapter 6 you learned to measure. Now you turn that measuring into a release process. It has a test set with a version number, scores at several levels, and a gate that decides if a change goes live.',
   plan:{
@@ -1548,6 +1567,9 @@ window.PART5 = [
     ["n", ["Start from real patterns: ask an expert for the shapes that really come, then generate cases in those shapes.", "Have a person read a sample of the made-up cases and throw out the ones nobody would write.", "Keep synthetic and real cases apart in the scores, so you can see if the tool does worse on real ones.", "Never let the model you are testing write its own test cases."]],
     ["key", "Synthetic data fills gaps and protects privacy. It does not replace real cases: the score that counts is the score on real ones."],
     ["q", "I632"],
+    ["h", "Try it: the release check"],
+    ["p", "An average can rise while a question that matters falls. A release check should read every must-pass question, not just the mean. Try it below."],
+    ["lab", "regress"],
     ['h','Summary'],
     ['p','So here is the whole chapter in a few lines. Keep a test set with a version number. Score at several levels, so a good total cannot hide a broken part. Use a model as judge only after you check it against people. Agree the pass mark before you look at the results.'],
     ['p','Next, in Chapter 30, you will see how to keep watching the system once it is live.']
@@ -1908,6 +1930,10 @@ window.PART5 = [
        ph:'The control … the evidence would be … it exists / does not exist because …',
        after:'The gap between what is claimed and the evidence is your real risk. A risk register is there to track that gap.'}
     ],
+    ["h", "Your tool supply chain"],
+    ["p", "Every MCP server, plug-in and Agent Skill you install is someone else’s code that your agent will trust. Treat the list of them like a list of suppliers."],
+    ["l", ["<strong>Keep an approved list.</strong> Only servers and skills on it may be installed, and each one has an owner.", "<strong>Pin versions.</strong> Use the version you reviewed. A changed tool description counts as a new version, so it needs a new review.", "<strong>Scope the keys.</strong> Each user gets a narrow key of their own. No server holds one master key for everyone.", "<strong>Log every call.</strong> Record which tool was called, by whom and with what, so you can trace an incident back."]],
+    ["key", "The tools your agent trusts are part of your system. Review, pin and log them like any supplier with access to your data."],
     ["h", "A list for agent risks, and a clock for incidents"],
     ["p", "In December 2025, the OWASP security community published the <strong>OWASP Agentic Top 10</strong>: the ten main security risks of AI agents. Use it as a checklist for your risk register. Five of them matter for almost every agent you will build."],
     ["l", ["<strong>ASI01 Agent Goal Hijack.</strong> Hidden text changes what the agent is trying to do. It is prompt injection aimed at the goal.", "<strong>ASI02 Tool Misuse and Exploitation.</strong> The agent uses a real tool in a harmful way, such as a refund tool used to send money out.", "<strong>ASI03 Identity and Privilege Abuse.</strong> The agent acts with more keys than the task needs.", "<strong>ASI06 Memory and Context Poisoning.</strong> Bad notes saved in the agent’s memory steer its later tasks.", "<strong>ASI08 Cascading Failures.</strong> One agent’s mistake flows into the next agent, and grows."]],

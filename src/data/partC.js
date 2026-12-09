@@ -876,7 +876,7 @@ window.PART8 = [
   ],
   "nextUnits": [],
   "minutes": 30,
-  "labs": [],
+  "labs": ["brief10"],
   "title": "Is an LLM the right tool? Rules, classical ML or a language model",
   "concept": "A language model is not always the best tool. Sometimes plain rules or a small classical model are cheaper, faster and easier to audit. You will compare the three on cost, speed, auditability and the data they need, choose between fine-tuning and RAG, and record the choice so it can be checked later.",
   "needs": [
@@ -942,6 +942,8 @@ window.PART8 = [
     "p",
     "If you do use a model and it falls short, ask what is missing. If it lacks facts, such as your department’s rules, give them with each question: that is RAG. If it has the facts but the wrong habits, such as the wrong format or tone every time, fine-tuning may help. Fine-tuning teaches habits, not facts."
    ],
+   ["p", "Now practise on ten briefs. For each, pick the simplest approach that can do the job."],
+   ["lab", "brief10"],
    [
     "h",
     "Write the decision down"
@@ -1373,7 +1375,7 @@ window.PART8 = [
    "c7"
   ],
   "minutes": 40,
-  "labs": [],
+  "labs": ["approve"],
   "title": "People in the loop, and incident operations",
   "concept": "Many AI systems keep a person in the loop: someone who reviews what the model is unsure about. That only works if the queue is designed, the reviewers are trained and the staff actually adopt the tool. You will design a review queue, plan the change for the people who use it, and write an incident runbook timed to India’s reporting clocks.",
   "needs": [
@@ -1433,6 +1435,8 @@ window.PART8 = [
    ["p", "Plan the change like a delivery, with owners and dates. Name a champion in each office. Train officers on their own real cases. Keep the old way of working ready as a fallback for the first weeks. And say clearly which public chat tools are not allowed for office files, with an approved tool to use instead, or shadow AI fills the gap."],
    ["key", "If officers do not use the tool, or use it without checking, the project has not delivered, whatever the accuracy."],
    ["q", "I625"],
+   ["p", "Practise the review step itself. Read the ticket, then decide on each step the agent wants to take."],
+   ["lab", "approve"],
    [
     "h",
     "The incident runbook, with a clock"

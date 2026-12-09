@@ -351,3 +351,15 @@ body.listening #aifz-rem{bottom:calc(4.9rem + env(safe-area-inset-bottom,0px))}
 .retells{margin:.5rem 0 0;font-size:.9rem;color:var(--muted)}
 .retells a{font-weight:600;color:var(--accent)}
 .signpost{font-family:Inter,system-ui,sans-serif;max-width:36rem}
+/* three questions to ask your team, and read by goal (Dec 2026) */
+.askbox{margin:1.6rem 0;padding:1.1rem 1.4rem 1rem;border:1px solid var(--rule);border-radius:14px;background:var(--card);font-family:var(--sans)}
+.askbox h2{margin:0 0 .2rem;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:600}
+.askbox .sub{margin:0 0 .6rem;font-size:.85rem;color:var(--ink2)}
+.askbox ol{margin:0;padding-left:1.3rem}.askbox li{margin:.35rem 0;font-size:.97rem;line-height:1.5}
+.bygoal{margin:2rem 0 1rem}.bygoal .sub{font-family:var(--sans);font-size:.9rem;color:var(--ink2);margin:.2rem 0 .8rem}
+.bygoal ul{list-style:none;margin:0;padding:0;display:grid;gap:.8rem}
+.bygoal li{padding:.9rem 1.1rem;border:1px solid var(--rule);border-radius:14px;background:var(--card)}
+.bygoal h3{margin:0;font-size:1.05rem}.bygoal li>p{margin:.25rem 0 .5rem;font-family:var(--sans);font-size:.86rem;color:var(--ink2)}
+.bygoal .chips{display:flex;flex-wrap:wrap;gap:.35rem;margin:0}
+.bygoal .chips a{font-family:var(--sans);font-size:.78rem;text-decoration:none;color:var(--ink);padding:.25rem .55rem;border-radius:999px;border:1px solid var(--rule);background:var(--paper)}
+.bygoal .chips a b{color:var(--accent);margin-right:.2rem}

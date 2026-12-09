@@ -33,6 +33,8 @@ const js = [
   'src/data/part5.js',
   'src/data/partB.js',
   'src/data/partC.js',
+  'src/data/ask.js',
+  'src/data/paths.js',
   'src/data/reference.js',
   'src/data/project.js',
   'src/data/skills.js',
@@ -110,6 +112,7 @@ const js = [
   'src/data/figs-core.js',
   'src/data/figs-b.js',
   'src/figs.js',
+  'src/trail.js',
   'src/engine.js',
   'src/sync.js',
   'src/atlas.js',
@@ -375,6 +378,8 @@ out('dist/site/reminder.js', fs.readFileSync(p.join(R, 'src/reminder.js'), 'utf8
 /* The figures, for the pages that are not the app: the book, the plan and
    the worksheet load this one file. */
 out('dist/site/figs.js', ['src/data/figs-a.js', 'src/data/figs-core.js', 'src/data/figs-b.js', 'src/figs.js'].map(read).join('\n'));
+/* the week trail (src/trail.js): the worksheet's home, standalone like the figures */
+out('dist/site/trail.js', read('src/trail.js'));
 out('dist/site/.nojekyll', '');
 outBin('dist/site/icon-180.png', APPLE_180);
 outBin('dist/site/icon-192.png', png(192, false));
@@ -445,7 +450,7 @@ self.addEventListener('notificationclick', e => {
    of the app does not wipe, so a chapter read once stays readable offline. */
 const PAGES = 'aifz-pages-v1';
 const pageCache = u => u.pathname.startsWith('/book/') || u.pathname.startsWith('/plan/') || u.pathname.startsWith('/worksheet/') ||
-  ['/progress.js', '/install.js', '/reminder.js', '/figs.js'].includes(u.pathname);
+  ['/progress.js', '/install.js', '/reminder.js', '/figs.js', '/trail.js'].includes(u.pathname);
 const fallback = u => u.pathname.startsWith('/book/hi/') ? '/book/hi/' : u.pathname.startsWith('/book/') ? '/book/'
   : u.pathname.startsWith('/plan/') ? '/plan/' : u.pathname.startsWith('/worksheet/hi/') ? '/worksheet/hi/'
   : u.pathname.startsWith('/worksheet/') ? '/worksheet/' : './${APP_DIR}/';
@@ -469,7 +474,7 @@ self.addEventListener('message', e => {
   const d = e.data || {};
   if (d.type !== 'cache-pages' || !Array.isArray(d.urls)) return;
   const urls = d.urls.filter(x => typeof x === 'string' && (x.startsWith('/book/') || x.startsWith('/plan/') ||
-    ['/progress.js', '/install.js', '/reminder.js', '/figs.js'].includes(x))).slice(0, 400);
+    ['/progress.js', '/install.js', '/reminder.js', '/figs.js', '/trail.js'].includes(x))).slice(0, 400);
   e.waitUntil(caches.open(PAGES).then(c => Promise.all(urls.map(x => c.add(x).catch(() => null))))
     .then(done => { if (e.source) e.source.postMessage({ type: 'cached-pages', ok: done.filter(x => x !== null).length, of: urls.length }); }));
 });
@@ -477,7 +482,7 @@ self.addEventListener('message', e => {
 
 /* A service worker that does not parse never installs, and then neither the
    12:00 reminder nor offline reading works, silently. Fail the build instead. */
-for (const f of ['dist/site/sw.js', 'dist/site/progress.js', 'dist/site/reminder.js', 'dist/site/figs.js']) {
+for (const f of ['dist/site/sw.js', 'dist/site/progress.js', 'dist/site/reminder.js', 'dist/site/figs.js', 'dist/site/trail.js']) {
   try { new Function(read(f)); } catch (e) { throw new Error(f + ' does not parse: ' + e.message); }
 }
 
@@ -508,7 +513,9 @@ const defaults = {
     /* The appendices were left out of this bundle when they were added, which
        meant the content-check's translation rules for them walked an empty
        object and passed silently, and the Studio could not see them at all. */
-    APPENDIX: W.APPENDIX, PROJECT: W.PROJECT
+    APPENDIX: W.APPENDIX, PROJECT: W.PROJECT,
+    /* learning paths by goal and the placement quiz (src/data/paths.js) */
+    PATHS: W.PATHS, PLACEMENT: W.PLACEMENT
   }
 };
 for (const [k, v] of Object.entries(defaults))
@@ -538,11 +545,16 @@ const bookFigs = (() => {
   }
   return map;
 })();
+/* the three questions per chapter and the paths by goal, for the book (Dec 2026) */
+const askOf = Object.fromEntries(defaults.chapters.map(c => [c.id, c.ask || []]));
+const pathsFor = tx => (W.PATHS || []).map(x => ({ ...x, title: tx(x.title), who: tx(x.who) }));
 const builtBook = buildBook(p.join(R, 'book'), p.join(R, 'dist/site/book'),
-  { siteBase: '/book/', appUrl: '/' + APP_DIR + '/', hasOther: hasHi, courseTitle: id => courseTitles[id], courseNum: id => courseNums[id], figs: bookFigs });
+  { siteBase: '/book/', appUrl: '/' + APP_DIR + '/', hasOther: hasHi, courseTitle: id => courseTitles[id], courseNum: id => courseNums[id], figs: bookFigs,
+    ask: id => askOf[id], paths: pathsFor(x => x) });
 const hingTitles = defaults.hinglish || {};
 const builtHi = hasHi ? buildBook(HI_ROOT, p.join(R, 'dist/site/book/hi'),
-  { siteBase: '/book/', appUrl: '/' + APP_DIR + '/', hasOther: true, noAssets: true, courseTitle: id => hingTitles[courseTitles[id]] || courseTitles[id], courseNum: id => courseNums[id], figs: bookFigs }) : null;
+  { siteBase: '/book/', appUrl: '/' + APP_DIR + '/', hasOther: true, noAssets: true, courseTitle: id => hingTitles[courseTitles[id]] || courseTitles[id], courseNum: id => courseNums[id], figs: bookFigs,
+    ask: id => (askOf[id] || []).map(q => hingTitles[q] || q), paths: pathsFor(x => hingTitles[x] || x) }) : null;
 
 /* ---- the Applied AI PM plan (static pages at /plan/) ---- */
 const builtPlan = buildPlan(R, p.join(R, 'dist/site/plan'));

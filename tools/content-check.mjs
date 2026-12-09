@@ -27,7 +27,7 @@ const labIds = new Set(Object.keys(C.reference.LABKEYS || {}).length
   ? Object.keys(C.reference.LABKEYS)
   : ['tokenizer','receipt','temperature','chunker','meaningmap','prdial','schema','agentloop',
      'contextrot','cache','reasoning','fusion','injection','trifecta','judge','costmodel',
-     'systemcard','prd','redmap']);
+     'systemcard','prd','redmap','regress','approve','brief10']);
 
 const blocksOf = c => [
   ...(c.story || []),
@@ -262,6 +262,8 @@ C.chapters.forEach(c => {
   if (englishOnlyChapter(c)) { walkAwaiting({ ...c, plan: undefined }); return; }
   (c.words || []).forEach(([t, d]) => { wantAdd(t); wantAdd(d); });
   wantAdd(c.title); wantAdd(c.concept); wantWalk(c.takeaway);
+  /* three questions to ask your team (src/data/ask.js) */
+  wantWalk(c.ask);
   /* the capstone renders through the same translator the story does */
   if (c.capstone) { wantAdd(c.capstone.title); wantAdd(c.capstone.brief); wantAdd(c.capstone.where);
     wantWalk(c.capstone.steps); wantWalk(c.capstone.done); }
@@ -287,6 +289,9 @@ wantWalk(SU.trouble);
 (C.reference.DOMAINS || []).forEach(d => wantAdd(d.blurb));
 C.skills.forEach(x => { wantAdd(x.core); wantWalk(x.L); });
 (C.reference.LEVEL_NAMES || []).forEach(wantAdd);
+/* learning paths and the placement quiz (src/data/paths.js) */
+(C.reference.PATHS || []).forEach(p => { wantAdd(p.title); wantAdd(p.who); });
+(C.reference.PLACEMENT || []).forEach(x => { wantAdd(x.q); wantWalk(x.o); });
 /* Labs live in code rather than in the content rows. */
 /* One reset path, and only one.
 

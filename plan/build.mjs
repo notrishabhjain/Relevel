@@ -346,6 +346,7 @@ function page({ title, desc, panels }) {
 </header>
 <main>
 <p class="signpost" data-signpost data-lang="en" data-home="../app/#/"><span class="sp-what">The plan is the same route as a week-by-week schedule, with reviews and a parking lot. What you tick here counts on your home.</span></p>
+<p class="pathnote" style="margin:.2rem 0 1.2rem;padding:.6rem .8rem;border-left:3px solid var(--accent);background:var(--raised);font-size:.92rem">Short on time, or already a PM? <a href="../app/#/placement">Take the 10-question placement quiz</a> or <a href="../app/#/paths">pick a path by goal</a>: a shorter way through the same chapters, for agents and MCP, evaluation, cost, government delivery or the job hunt.</p>
 ${panels}
 <p class="note">Planning document, not advice. The route was set on 21 October 2026; job-market, price and regulatory details were checked on 7 October 2026 and will change. Confirm anything that matters at the source.</p>
 </main>
