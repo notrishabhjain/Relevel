@@ -353,7 +353,8 @@ function render(M, lang) {
   <p class="hello" id="ws-hello"></p>
   <div id="ws-week"></div>
   <p class="nowfoot"><button type="button" id="ws-full-on" class="seeall">${esc(L.seeAll)} &rsaquo;</button>
-  <a class="seeall" href="${base}app/#/paths">${esc(L.pathsLink)} &rsaquo;</a></p>
+  <a class="seeall" href="${base}app/#/paths">${esc(L.pathsLink)} &rsaquo;</a>
+  <a class="seeall" href="${base}app/#/offline">${esc(L.offlineLink)} &rsaquo;</a></p>
 </section>
 <div id="ws-full">
 <p class="backnow"><button type="button" id="ws-full-off" class="seeall">&lsaquo; ${esc(L.backWeek)}</button></p>
@@ -408,6 +409,7 @@ html:not(.js) #ws-now{display:none}
 a.seeall{color:var(--ink-2);font-size:.95rem;text-underline-offset:3px;padding:.3rem 0}
 button.seeall{background:none;border:0;padding:.3rem 0;color:var(--ink-2);font-size:.95rem;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 button.seeall:hover{color:var(--accent)}
+@media (pointer:coarse){header.bar a.nav,header.bar button,header.bar .brand{min-height:40px;display:inline-flex;align-items:center}input[type=checkbox],.chk input{width:22px;height:22px}.builds a,.sm a{display:inline-block;padding:.35rem 0}.ib a{display:inline-block;padding:.35rem 0}}
 html{scroll-behavior:smooth}
 [id]{scroll-margin-top:4.5rem}
 body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 var(--sans);-webkit-text-size-adjust:100%}

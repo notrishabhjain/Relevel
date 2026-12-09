@@ -452,7 +452,17 @@ function source(){
 }
 function ensure(){
   if(worker) return worker;
-  worker=new Worker(URL.createObjectURL(new Blob([source()],{type:'text/javascript'})));
+  /* Started from a same-origin file when there is one (Dec 2026, offline):
+     every browser lets the site's service worker answer a worker loaded
+     from the site, so Python and numpy come from the offline copy in
+     airplane mode. A worker made from a blob is not always covered, so it
+     is the fallback, for the single-file copy of the app. */
+  const src=source();
+  const blob=()=>new Worker(URL.createObjectURL(new Blob([src],{type:'text/javascript'})));
+  let viaFile=false;
+  try{ if(/^https?:$/.test(location.protocol)&&!window.PY_BLOB){ worker=new Worker(new URL('pyworker.js',location.href).href); viaFile=true; } }catch(e){ viaFile=false; }
+  if(viaFile){ worker.postMessage({__boot:src}); }
+  else worker=blob();
   worker.onmessage=e=>{
     const m=e.data;
     if(m.kind==='status'){ setStatus(/ready/i.test(m.text)?'ready':'starting', m.text); return; }
