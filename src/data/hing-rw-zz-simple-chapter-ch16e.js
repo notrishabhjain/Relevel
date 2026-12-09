@@ -71,8 +71,8 @@ Object.assign(window.HING = window.HING || {}, {
     'Yeh aapne Chapter 14.5 mein seekha tha. Automation iski jagah nahi leta.',
   'Keep your answer key from Chapter 6, your judge from Chapter 14 and your experiment harness (the code that runs your tests) ready.':
     'Chapter 6 ka apna answer key, Chapter 14 ka judge aur apna experiment harness (jo code aapke tests chalata hai) taiyaar rakhiye.',
-  'Do units 16.1 and 16.6. Then run the gate cell (the box of code) below. This time, only read the other units.':
-    'Units 16.1 aur 16.6 kijiye. Phir neeche ka gate cell (code ka dabba) chalaiye. Is baar baaki units sirf padh lijiye.',
+  'Do units 29.1 and 29.6. Then run the gate cell (the box of code) below. This time, only read the other units.':
+    'Units 29.1 aur 29.6 kijiye. Phir neeche ka gate cell (code ka dabba) chalaiye. Is baar baaki units sirf padh lijiye.',
   'In Chapter 6 you made an answer key and learned to score against it. That was measuring. Now the whole team makes it a habit. You also add a rule that decides if a change goes live.':
     'Chapter 6 mein aapne ek answer key banaya aur uske against score karna seekha. Woh measuring thi. Ab poori team use aadat bana leti hai. Aap ek rule bhi jodte hain jo tay karta hai ki change live jayega ya nahi.',
   'You will build three things. One is a fixed set of test questions. One is a single steady way to mark them. One is a pass mark agreed in advance. After that, "the demo looked better" is no longer an argument.':

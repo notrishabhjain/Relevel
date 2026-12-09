@@ -71,8 +71,8 @@ Object.assign(window.HING = window.HING || {}, {
     'Chapter 7.5 mein aapne apne hi system mein ek chhupi parchi daali thi.',
   'Bring your injection audit (your list of trick-note tests) from Chapter 13, and the tool classification (which tools are risky) from Chapter 27.':
     'Chapter 13 ka apna injection audit (chhupi parchi ke tests ki list) aur Chapter 27 ki tool classification (kaun se tool risky hain) saath rakhiye.',
-  'Do units 18.7 and 18.8, then the capstone (the chapter’s project). Only read the other units this time.':
-    'Units 18.7 aur 18.8 kijiye, phir capstone (is chapter ka project). Baaki units is baar sirf padh lijiye.',
+  'Do units 31.7 and 31.8, then the capstone (the chapter’s project). Only read the other units this time.':
+    'Units 31.7 aur 31.8 kijiye, phir capstone (is chapter ka project). Baaki units is baar sirf padh lijiye.',
   'In the last chapter you learned to watch a live system, like a guard watching a shop. Now ask: what if someone tries to misuse it? The answer starts with a plain fact. The model trusts everything it reads, the same amount.':
     'Pichhle chapter mein aapne seekha ki live system ko kaise dekhte hain, jaise dukaan par chowkidaar. Ab poochhiye: agar koi use galat tareeke se use kare toh? Jawaab ek saade fact se shuru hota hai. Model jo bhi padhta hai, us sab par barabar bharosa karta hai.',
   'Whether that is dangerous depends on the system around the model: what it is given, and what it is allowed to do next. So most of AI security is about the system, not the model. Think of a good clerk in a badly run office.':

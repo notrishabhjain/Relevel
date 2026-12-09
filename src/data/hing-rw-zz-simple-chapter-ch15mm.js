@@ -71,8 +71,8 @@ Object.assign(window.HING = window.HING || {}, {
     'Chapter 6 se. Table ya tasveer ke liye, woh kisi insaan se aati hai.',
   'Find one real PDF with a table in it. Find one short audio recording that you are allowed to use.':
     'Ek asli PDF dhoondhiye jisme table ho. Ek chhoti audio recording dhoondhiye jo aap use kar sakte hain.',
-  'Do units 15.3 and 15.4. Then try the spoken-numbers cell (the box of code) below. This time, only read the other units.':
-    'Units 15.3 aur 15.4 kijiye. Phir neeche ka spoken-numbers cell (code ka dabba) try kijiye. Is baar baaki units sirf padh lijiye.',
+  'Do units 28.3 and 28.4. Then try the spoken-numbers cell (the box of code) below. This time, only read the other units.':
+    'Units 28.3 aur 28.4 kijiye. Phir neeche ka spoken-numbers cell (code ka dabba) try kijiye. Is baar baaki units sirf padh lijiye.',
   'Until now, almost everything in this part was text. Now the input changes. Real work comes as PDFs, photos of forms and voice messages. See what happens to the same ideas when the input is not plain text. See where things quietly go missing.':
     'Ab tak is part mein lagbhag sab text tha. Ab input badalta hai. Asli kaam PDFs, forms ki photos aur voice messages ki shakal mein aata hai. Dekhiye ki jab input plain text nahi hota, tab wahi ideas kaise chalte hain. Dekhiye ki cheezein chupchaap kahan kho jaati hain.',
   'Start with a PDF. It holds text, layout, tables, pictures and hidden metadata (extra facts about the file). If you pull out only the words, most of that is squashed flat. Nothing tells you. No error appears.':

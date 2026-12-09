@@ -77,8 +77,8 @@ Object.assign(window.HING = window.HING || {}, {
     'Chapter 20 mein aapne failure wali screens design ki thi.',
   'Bring your release gate from Chapter 29 and your four interface states (the screens a user can land on) from Chapter 20.':
     'Chapter 29 ka apna release gate aur Chapter 20 ke chaaron interface states (woh screens jin par user pahunch sakta hai) saath laiye.',
-  'Do units 19.2 and 19.7, then the capstone (the project at the end). Read the other units this time.':
-    'Units 19.2 aur 19.7 kijiye, phir capstone (ant ka project). Baaki units is baar sirf padh lijiye.',
+  'Do units 32.2 and 32.7, then the capstone (the project at the end). Read the other units this time.':
+    'Units 32.2 aur 32.7 kijiye, phir capstone (ant ka project). Baaki units is baar sirf padh lijiye.',
   'So far you have built, measured, watched and protected an AI system. Now you write the spec (the recipe card) that holds it all together. The first lesson is hard. “It returns the right document” is a promise no probabilistic system (one that guesses, so it can differ each time) can keep.':
     'Ab tak aapne AI system banaya, naapa, dekha aur surakshit kiya. Ab aap woh spec (recipe card) likhte hain jo sab ko jodta hai. Pehla sabak kadva hai. “Yeh sahi document deta hai” aisa vaada koi probabilistic system (jo andaaza lagata hai, isliye har baar alag ho sakta hai) nahi nibha sakta.',
   'So write a promise you can keep. How often does it return the right document? On which cases? And what does it do the rest of the time? That rest is never zero.':

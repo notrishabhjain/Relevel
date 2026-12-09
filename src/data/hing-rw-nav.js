@@ -3,10 +3,7 @@
 Object.assign(window.HING = window.HING || {}, {
 
   'The course map': 'Course ka naqsha',
-  'Read it as a book': 'Ise kitaab ki tarah padhiye',
   'Read it as a story': 'Ise kahani ki tarah padhiye',
-  'The same ideas as a story, in book chapter': 'Yahi ideas kahani ke roop mein, kitaab ke chapter',
-  'The book: the course as a story': 'Kitaab: course ek kahani ke roop mein',
   'The course': 'Course',
   'Home': 'Home',
   'Practice': 'Practice',
@@ -46,11 +43,8 @@ Object.assign(window.HING = window.HING || {}, {
 
   'One path through the whole course, in order. Every chapter ends with a capstone question that builds one piece of your project.':
     'Poore course ka ek hi raasta, kram se. Har chapter ek capstone sawaal par khatam hota hai jo aapke project ka ek tukda banata hai.',
-  'Pick up where you stopped': 'Jahan ruke the wahin se shuru kijiye',
-  'Next up': 'Agla',
   'Start here': 'Yahan se shuru kijiye',
   'Finished': 'Poora hua',
-  'You have finished every chapter.': 'Aapne har chapter poora kar liya hai.',
   'The parts, in order': 'Hisse, kram se',
   'Your path through the course': 'Course mein aapka raasta',
   'Open the course map': 'Course ka naqsha kholiye',

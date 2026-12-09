@@ -73,8 +73,8 @@ Object.assign(window.HING = window.HING || {}, {
     'Chapter 8 ne form ko bharosemand banaya. Yeh chapter use ek bade design ke andar rakhta hai.',
   'Pick one assistant you know well, your own or one you use. You will list everything that goes into its context.':
     'Ek assistant chuniye jise aap achhe se jaante hain, apna ya jo aap use karte hain. Aap uske context mein jaane wali har cheez ki list banayenge.',
-  'Do units 10.3 and 10.6, then the capstone. Read the other units this pass.':
-    'Units 10.3 aur 10.6 kijiye, phir capstone. Baaki units is baar sirf padh lijiye.',
+  'Do units 23.3 and 23.6, then the capstone. Read the other units this pass.':
+    'Units 23.3 aur 23.6 kijiye, phir capstone. Baaki units is baar sirf padh lijiye.',
   'Last chapter you chose a model. Now the question is what you send to it. You may think the prompt is the message you type. But it is only one part of what the model sees. Every request can also carry instructions, examples, documents, earlier messages and tool results.':
     'Pichhle chapter mein aapne model chuna. Ab sawaal hai ki use kya bhejna hai. Aap soch sakte hain ki prompt woh message hai jo aap type karte hain. Par woh model ko dikhne wali cheezon ka sirf ek hissa hai. Har request mein nirdesh, examples, documents, pichhle messages aur tool results bhi ja sakte hain.',
   'Choosing what goes into the request, and what stays out, is called <strong>context engineering</strong>. It matters for two reasons. The context window (the model\'s desk) has a limit, so not everything fits. And you pay for every token you send.':

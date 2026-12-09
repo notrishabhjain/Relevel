@@ -27,7 +27,7 @@ export const COUNTS = {
    "withTrackCWeeks": 34,
    "hours": {
     "avg": 3,
-    "max": 5
+    "max": 5.5
    }
   },
   "experienced": {
@@ -72,7 +72,7 @@ export const WEEKS = [
     "title": "Before You Begin",
     "titleHi": "Shuru karne se pehle",
     "mins": 6,
-    "what": "Read the chapter. The page ticks itself when you reach the end."
+    "what": "Read the story. The page ticks itself when you reach the end."
    },
    {
     "id": "b:01-the-number-in-the-chat.html",
@@ -82,7 +82,7 @@ export const WEEKS = [
     "title": "The Number in the Chat",
     "titleHi": "Chat Mein Woh Number",
     "mins": 13,
-    "what": "Read the chapter. The page ticks itself when you reach the end."
+    "what": "Read the story. The page ticks itself when you reach the end."
    },
    {
     "id": "c:a1",
@@ -134,7 +134,7 @@ export const WEEKS = [
     "title": "Four Questions Before Building",
     "titleHi": "Banane Se Pehle Chaar Sawaal",
     "mins": 10,
-    "what": "Read the chapter. The page ticks itself when you reach the end."
+    "what": "Read the story. The page ticks itself when you reach the end."
    },
    {
     "id": "c:a2",
@@ -154,7 +154,7 @@ export const WEEKS = [
     "title": "Asking About Yesterday",
     "titleHi": "Kal Ke Baare Mein Poochhna",
     "mins": 11,
-    "what": "Read the chapter. The page ticks itself when you reach the end."
+    "what": "Read the story. The page ticks itself when you reach the end."
    },
    {
     "id": "c:a3",
@@ -205,7 +205,7 @@ export const WEEKS = [
     "title": "Who Else Is Standing Here",
     "titleHi": "Yahan Aur Kaun Khada Hai",
     "mins": 11,
-    "what": "Read the chapter. The page ticks itself when you reach the end."
+    "what": "Read the story. The page ticks itself when you reach the end."
    },
    {
     "id": "c:a4s",
@@ -234,7 +234,7 @@ export const WEEKS = [
     "title": "Choosing What Not to Do",
     "titleHi": "Kya Nahi Karna Hai, Yeh Chunna",
     "mins": 9,
-    "what": "Read the chapter. The page ticks itself when you reach the end."
+    "what": "Read the story. The page ticks itself when you reach the end."
    },
    {
     "id": "c:a5",
@@ -285,7 +285,7 @@ export const WEEKS = [
     "title": "A Plan Others Can Believe",
     "titleHi": "Aisa Plan Jis Par Doosre Bharosa Karein",
     "mins": 12,
-    "what": "Read the chapter. The page ticks itself when you reach the end."
+    "what": "Read the story. The page ticks itself when you reach the end."
    },
    {
     "id": "c:a6",
@@ -305,7 +305,7 @@ export const WEEKS = [
     "title": "Writing It Down So Others Can Build It",
     "titleHi": "Likh Kar Rakhna Taaki Doosre Bana Sakein",
     "mins": 12,
-    "what": "Read the chapter. The page ticks itself when you reach the end."
+    "what": "Read the story. The page ticks itself when you reach the end."
    },
    {
     "id": "c:a7",
@@ -431,7 +431,7 @@ export const WEEKS = [
     "title": "The First Conversation",
     "titleHi": "Pehli Baatcheet",
     "mins": 8,
-    "what": "Read the chapter. The page ticks itself when you reach the end."
+    "what": "Read the story. The page ticks itself when you reach the end."
    },
    {
     "id": "c:chpy",
@@ -482,7 +482,7 @@ export const WEEKS = [
     "title": "A Mind With No Memory",
     "titleHi": "Ek Dimaag Jise Kuch Yaad Nahi Rehta",
     "mins": 7,
-    "what": "Read the chapter. The page ticks itself when you reach the end."
+    "what": "Read the story. The page ticks itself when you reach the end."
    },
    {
     "id": "c:ch15b",
@@ -501,7 +501,7 @@ export const WEEKS = [
     "title": "Giving Instructions",
     "titleHi": "Instructions Dena",
     "mins": 9,
-    "what": "Read the chapter. The page ticks itself when you reach the end."
+    "what": "Read the story. The page ticks itself when you reach the end."
    },
    {
     "id": "c:ch2",
@@ -553,7 +553,7 @@ export const WEEKS = [
     "title": "Knowing Whether It Works",
     "titleHi": "Kaise Pata Chale Ki Yeh Kaam Karta Hai",
     "mins": 9,
-    "what": "Read the chapter. The page ticks itself when you reach the end."
+    "what": "Read the story. The page ticks itself when you reach the end."
    },
    {
     "id": "c:ch22",
@@ -581,7 +581,7 @@ export const WEEKS = [
     "title": "Sorting and Summarising",
     "titleHi": "Chhaantna Aur Summary Likhna",
     "mins": 8,
-    "what": "Read the chapter. The page ticks itself when you reach the end."
+    "what": "Read the story. The page ticks itself when you reach the end."
    },
    {
     "id": "c:ch24",
@@ -639,7 +639,7 @@ export const WEEKS = [
     "title": "Too Long to Read at Once",
     "titleHi": "Ek Baar Mein Padhne Ke Liye Bahut Lamba",
     "mins": 7,
-    "what": "Read the chapter. The page ticks itself when you reach the end."
+    "what": "Read the story. The page ticks itself when you reach the end."
    },
    {
     "id": "c:ch3",
@@ -658,7 +658,7 @@ export const WEEKS = [
     "title": "Finding by Words",
     "titleHi": "Words Se Dhoondhna",
     "mins": 6,
-    "what": "Read the chapter. The page ticks itself when you reach the end."
+    "what": "Read the story. The page ticks itself when you reach the end."
    },
    {
     "id": "c:ch4",
@@ -707,7 +707,7 @@ export const WEEKS = [
     "title": "Finding by Meaning",
     "titleHi": "Matlab Se Dhoondhna",
     "mins": 8,
-    "what": "Read the chapter. The page ticks itself when you reach the end."
+    "what": "Read the story. The page ticks itself when you reach the end."
    },
    {
     "id": "c:ch5",
@@ -749,7 +749,7 @@ export const WEEKS = [
     "title": "How Good Is Good",
     "titleHi": "Kitna Achha Hai Achha",
     "mins": 8,
-    "what": "Read the chapter. The page ticks itself when you reach the end."
+    "what": "Read the story. The page ticks itself when you reach the end."
    },
    {
     "id": "c:ch6",
@@ -792,7 +792,7 @@ export const WEEKS = [
     "title": "The Whole Machine",
     "titleHi": "Poori Machine",
     "mins": 8,
-    "what": "Read the chapter. The page ticks itself when you reach the end."
+    "what": "Read the story. The page ticks itself when you reach the end."
    },
    {
     "id": "c:ch7",
@@ -820,7 +820,7 @@ export const WEEKS = [
     "title": "Answers a Program Can Use",
     "titleHi": "Aise Jawaab Jo Program Istemaal Kar Sake",
     "mins": 9,
-    "what": "Read the chapter. The page ticks itself when you reach the end."
+    "what": "Read the story. The page ticks itself when you reach the end."
    },
    {
     "id": "c:ch8",
@@ -879,7 +879,7 @@ export const WEEKS = [
     "title": "Giving the Machine Hands",
     "titleHi": "Machine Ko Haath Dena",
     "mins": 9,
-    "what": "Read the chapter. The page ticks itself when you reach the end."
+    "what": "Read the story. The page ticks itself when you reach the end."
    },
    {
     "id": "c:ch9",
@@ -898,7 +898,7 @@ export const WEEKS = [
     "title": "Long Windows, Careful Rooms",
     "titleHi": "Lambi Windows, Sambhal Kar Bhare Kamre",
     "mins": 7,
-    "what": "Read the chapter. The page ticks itself when you reach the end."
+    "what": "Read the story. The page ticks itself when you reach the end."
    },
    {
     "id": "c:ch10",
@@ -948,7 +948,7 @@ export const WEEKS = [
     "title": "Machines That Think First",
     "titleHi": "Pehle Sochne Wali Machines",
     "mins": 9,
-    "what": "Read the chapter. The page ticks itself when you reach the end."
+    "what": "Read the story. The page ticks itself when you reach the end."
    },
    {
     "id": "c:ch11",
@@ -976,7 +976,7 @@ export const WEEKS = [
     "title": "Searching Better",
     "titleHi": "Search Ko Behtar Banana",
     "mins": 8,
-    "what": "Read the chapter. The page ticks itself when you reach the end."
+    "what": "Read the story. The page ticks itself when you reach the end."
    },
    {
     "id": "c:ch12",
@@ -1019,7 +1019,7 @@ export const WEEKS = [
     "title": "When the Page Gives Orders",
     "titleHi": "Jab Page Hukm Dene Lage",
     "mins": 8,
-    "what": "Read the chapter. The page ticks itself when you reach the end."
+    "what": "Read the story. The page ticks itself when you reach the end."
    },
    {
     "id": "c:ch13",
@@ -1038,7 +1038,7 @@ export const WEEKS = [
     "title": "Grading a Thousand Answers",
     "titleHi": "Hazaar Jawaabon Ko Marks Dena",
     "mins": 9,
-    "what": "Read the chapter. The page ticks itself when you reach the end."
+    "what": "Read the story. The page ticks itself when you reach the end."
    },
    {
     "id": "c:ch14",
@@ -1096,7 +1096,7 @@ export const WEEKS = [
     "title": "What It Really Costs",
     "titleHi": "Asal Mein Kitna Kharch Hota Hai",
     "mins": 10,
-    "what": "Read the chapter. The page ticks itself when you reach the end."
+    "what": "Read the story. The page ticks itself when you reach the end."
    },
    {
     "id": "c:ch15",
@@ -1115,7 +1115,7 @@ export const WEEKS = [
     "title": "Paper, Photos and Scans",
     "titleHi": "Paper, Photos Aur Scans",
     "mins": 8,
-    "what": "Read the chapter. The page ticks itself when you reach the end."
+    "what": "Read the story. The page ticks itself when you reach the end."
    },
    {
     "id": "c:ch16",
@@ -1134,7 +1134,7 @@ export const WEEKS = [
     "title": "What You May Send",
     "titleHi": "Aap Kya Bhej Sakte Hain",
     "mins": 10,
-    "what": "Read the chapter. The page ticks itself when you reach the end."
+    "what": "Read the story. The page ticks itself when you reach the end."
    },
    {
     "id": "c:ch165",
@@ -1184,7 +1184,7 @@ export const WEEKS = [
     "title": "Rules, Risk and Responsibility",
     "titleHi": "Rules, Risk Aur Zimmedaari",
     "mins": 12,
-    "what": "Read the chapter. The page ticks itself when you reach the end."
+    "what": "Read the story. The page ticks itself when you reach the end."
    },
    {
     "id": "c:ch17",
@@ -1203,7 +1203,7 @@ export const WEEKS = [
     "title": "The Spec for a Thing That Varies",
     "titleHi": "The Spec for a Thing That Varies",
     "mins": 9,
-    "what": "Read the chapter. The page ticks itself when you reach the end."
+    "what": "Read the story. The page ticks itself when you reach the end."
    },
    {
     "id": "c:ch18",
@@ -1245,7 +1245,7 @@ export const WEEKS = [
     "title": "Build, Buy or Teach It",
     "titleHi": "Build, Buy or Teach It",
     "mins": 10,
-    "what": "Read the chapter. The page ticks itself when you reach the end."
+    "what": "Read the story. The page ticks itself when you reach the end."
    },
    {
     "id": "c:ch185",
@@ -1273,7 +1273,7 @@ export const WEEKS = [
     "title": "Designing for the Wrong Answer",
     "titleHi": "Galat Jawaab Ke Liye Design",
     "mins": 10,
-    "what": "Read the chapter. The page ticks itself when you reach the end."
+    "what": "Read the story. The page ticks itself when you reach the end."
    },
    {
     "id": "c:ch20",
@@ -1332,7 +1332,7 @@ export const WEEKS = [
     "title": "The Plumbing Under the Magic",
     "titleHi": "Jaadu Ke Neeche Ki Plumbing",
     "mins": 9,
-    "what": "Read the chapter. The page ticks itself when you reach the end."
+    "what": "Read the story. The page ticks itself when you reach the end."
    },
    {
     "id": "c:ch8f",
@@ -1351,7 +1351,7 @@ export const WEEKS = [
     "title": "Choosing a Model on Your Own Cases",
     "titleHi": "Apne Cases Par Model Chunna",
     "mins": 9,
-    "what": "Read the chapter. The page ticks itself when you reach the end."
+    "what": "Read the story. The page ticks itself when you reach the end."
    },
    {
     "id": "c:ch9m",
@@ -1402,7 +1402,7 @@ export const WEEKS = [
     "title": "Retrieval That Survives a Review",
     "titleHi": "Review Mein Tikne Wala Retrieval",
     "mins": 10,
-    "what": "Read the chapter. The page ticks itself when you reach the end."
+    "what": "Read the story. The page ticks itself when you reach the end."
    },
    {
     "id": "c:ch11r",
@@ -1445,7 +1445,7 @@ export const WEEKS = [
     "title": "Workflows, Agents and the Standard Plug",
     "titleHi": "Workflows, Agents Aur Standard Plug",
     "mins": 12,
-    "what": "Read the chapter. The page ticks itself when you reach the end."
+    "what": "Read the story. The page ticks itself when you reach the end."
    },
    {
     "id": "c:ch12t",
@@ -1493,7 +1493,7 @@ export const WEEKS = [
   "light": false,
   "why": "Last week’s agents need a standard way to reach tools. So this week starts with that plug. More kinds of input mean more ways to fail. So you also turn your answer keys into a release gate, and decide what to watch after launch.",
   "job": "Release gates and standard tool connections show you can run AI, not only specify it. Both are in this week.",
-  "mins": 309,
+  "mins": 319,
   "steps": [
    {
     "id": "c:ch14p",
@@ -1501,7 +1501,7 @@ export const WEEKS = [
     "ch": "ch14p",
     "num": "27",
     "title": "MCP and interoperability: standard connections to tools",
-    "mins": 65,
+    "mins": 75,
     "what": "Read the chapter and answer the boxes. Run its hands-on steps. Then do the short version of its project task: a few lines, not the whole build. At the end, press “Mark chapter complete”."
    },
    {
@@ -1512,7 +1512,7 @@ export const WEEKS = [
     "title": "Pages, Pictures and Voices",
     "titleHi": "Pages, Tasveerein Aur Awaazein",
     "mins": 8,
-    "what": "Read the chapter. The page ticks itself when you reach the end."
+    "what": "Read the story. The page ticks itself when you reach the end."
    },
    {
     "id": "c:ch15mm",
@@ -1531,7 +1531,7 @@ export const WEEKS = [
     "title": "Gates, Traces and Rollbacks",
     "titleHi": "Gates, Traces Aur Rollbacks",
     "mins": 11,
-    "what": "Read the chapter. The page ticks itself when you reach the end."
+    "what": "Read the story. The page ticks itself when you reach the end."
    },
    {
     "id": "c:ch16e",
@@ -1583,7 +1583,7 @@ export const WEEKS = [
     "title": "Assuming the Worst",
     "titleHi": "Sabse Bure Ko Maan Kar Chalna",
     "mins": 11,
-    "what": "Read the chapter. The page ticks itself when you reach the end."
+    "what": "Read the story. The page ticks itself when you reach the end."
    },
    {
     "id": "c:ch18s",
@@ -1602,7 +1602,7 @@ export const WEEKS = [
     "title": "A Product, Not a Demo",
     "titleHi": "Ek Product, Demo Nahi",
     "mins": 11,
-    "what": "Read the chapter. The page ticks itself when you reach the end."
+    "what": "Read the story. The page ticks itself when you reach the end."
    },
    {
     "id": "c:ch19pm",
@@ -1669,7 +1669,7 @@ export const WEEKS = [
     "title": "Shipping the Whole Thing",
     "titleHi": "Poori Cheez Ship Karna",
     "mins": 12,
-    "what": "Read the chapter. The page ticks itself when you reach the end."
+    "what": "Read the story. The page ticks itself when you reach the end."
    },
    {
     "id": "t:capstone-plan",
@@ -1752,7 +1752,7 @@ export const WEEKS = [
     "title": "Who Pays, and How Much",
     "titleHi": "Kaun Paisa Deta Hai, Aur Kitna",
     "mins": 12,
-    "what": "Read the chapter. The page ticks itself when you reach the end."
+    "what": "Read the story. The page ticks itself when you reach the end."
    },
    {
     "id": "c:b1",
@@ -1772,7 +1772,7 @@ export const WEEKS = [
     "title": "How People Find It and Stay",
     "titleHi": "Log Product Kaise Dhoondhte Hain Aur Kyun Tikte Hain",
     "mins": 10,
-    "what": "Read the chapter. The page ticks itself when you reach the end."
+    "what": "Read the story. The page ticks itself when you reach the end."
    },
    {
     "id": "c:b2",
@@ -1792,7 +1792,7 @@ export const WEEKS = [
     "title": "Counting What Matters",
     "titleHi": "Jo Maayne Rakhta Hai Use Ginna",
     "mins": 9,
-    "what": "Read the chapter. The page ticks itself when you reach the end."
+    "what": "Read the story. The page ticks itself when you reach the end."
    },
    {
     "id": "c:b3",
@@ -1812,7 +1812,7 @@ export const WEEKS = [
     "title": "The Tools and the Harness",
     "titleHi": "Tools Aur Harness",
     "mins": 15,
-    "what": "Read the chapter. The page ticks itself when you reach the end."
+    "what": "Read the story. The page ticks itself when you reach the end."
    },
    {
     "id": "c:b4",
@@ -1842,7 +1842,7 @@ export const WEEKS = [
     "title": "Real People, Real Use",
     "titleHi": "Asli Log, Asli Use",
     "mins": 11,
-    "what": "Read the chapter. The page ticks itself when you reach the end."
+    "what": "Read the story. The page ticks itself when you reach the end."
    },
    {
     "id": "c:b6",
@@ -1893,7 +1893,7 @@ export const WEEKS = [
     "title": "The Work, and the Job",
     "titleHi": "Kaam Aur Naukri",
     "mins": 15,
-    "what": "Read the chapter. The page ticks itself when you reach the end."
+    "what": "Read the story. The page ticks itself when you reach the end."
    },
    {
     "id": "c:b7",
@@ -1983,7 +1983,7 @@ export const MONTHS = [
   "name": "Month 1: The problem and the plan",
   "from": 1,
   "to": 4,
-  "goal": "One hour to one and a half hours a week. The book’s first seven chapters, each followed straight away by its app chapter on a first pass. No code and nothing to install.",
+  "goal": "One hour to one and a half hours a week. The book’s first seven stories, each followed straight away by its lesson in the app on a first pass. No code and nothing to install.",
   "dates": "19 Oct – 15 Nov 2026"
  },
  {
@@ -2783,7 +2783,7 @@ export const EXP_WEEKS = [
   "light": false,
   "why": "You chain tools into workflows and agents with limits, connect them the standard way, and add more kinds of input.",
   "job": "Built agents are the proof the hardest door asks for. You publish the numbers.",
-  "mins": 350,
+  "mins": 360,
   "steps": [
    {
     "id": "c:ch12t",
@@ -2809,7 +2809,7 @@ export const EXP_WEEKS = [
     "ch": "ch14p",
     "num": "27",
     "title": "MCP and interoperability: standard connections to tools",
-    "mins": 65,
+    "mins": 75,
     "what": "Read the chapter and answer the boxes. Run its hands-on steps. Then do the short version of its project task: a few lines, not the whole build. At the end, press “Mark chapter complete”."
    },
    {
@@ -3154,7 +3154,7 @@ export const TRACKC_WEEKS = [
     "title": "The Department Wants It Too",
     "titleHi": "Vibhaag Ko Bhi Chahiye",
     "mins": 7,
-    "what": "Read the chapter. The page ticks itself when you reach the end."
+    "what": "Read the story. The page ticks itself when you reach the end."
    },
    {
     "id": "c:c1",
@@ -3239,7 +3239,7 @@ export const TRACKC_WEEKS = [
     "title": "The Night It Leaked",
     "titleHi": "Woh Raat Jab Leak Hua",
     "mins": 7,
-    "what": "Read the chapter. The page ticks itself when you reach the end."
+    "what": "Read the story. The page ticks itself when you reach the end."
    },
    {
     "id": "c:c6",
@@ -3268,7 +3268,7 @@ export const TRACKC_WEEKS = [
     "title": "The File That Moves",
     "titleHi": "Woh File Jo Aage Badhti Hai",
     "mins": 6,
-    "what": "Read the chapter. The page ticks itself when you reach the end."
+    "what": "Read the story. The page ticks itself when you reach the end."
    },
    {
     "id": "c:c7",

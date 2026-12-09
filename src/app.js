@@ -136,6 +136,14 @@ function migrateTicks(T0){
     delete T0.gentle; moved=true;
   }
   if('path' in T0){ delete T0.path; moved=true; }
+  /* Part V's units took their chapter's number (Dec 2026): unit 14.1 is now
+     27.1, the chapter it sits in. A rating kept under the old number moves. */
+  if(T0.mastery&&typeof T0.mastery==='object'&&!T0.unitsRenumbered){
+    const U={8:21,9:22,10:23,11:24,12:25,13:26,14:27,15:28,16:29,17:30,18:31,19:32,20:33};
+    Object.keys(T0.mastery).forEach(k=>{ const m=/^(\d+)\.(\d+)$/.exec(k); if(!m||!U[m[1]]) return;
+      const nk=U[m[1]]+'.'+m[2]; if(T0.mastery[nk]==null) T0.mastery[nk]=T0.mastery[k]; delete T0.mastery[k]; });
+    T0.unitsRenumbered=1; moved=true;
+  }
   try{
     const old=JSON.parse(localStorage.getItem('aifz-book-read')||'null');
     if(Array.isArray(old)&&old.length){T0.read=T0.read||{};
@@ -838,16 +846,16 @@ function openerOf(c){
   const feat=featuredLab(c);
   if(feat){ const b=labBlock(feat); if(!b) return null;
     return h('section',{class:'opener oplabbed'},[
-      h('div',{class:'ophead'},[h('span',{class:'oplbl',text:'\u25b6 '+T('Play first')}),
-        h('span',{class:'dim',text:T('Try it here')+': '+T('move the controls, then read.')})]),b]); }
+      h('div',{class:'ophead'},[h('span',{class:'oplbl',text:'\u25b6 '+T('Try it')}),
+        h('span',{class:'dim',text:T('Move the controls and watch what changes.')})]),b]); }
   const fig=openerFig(c); if(!fig) return null;
   const labs=[];
   const scan=b=>{ if(!Array.isArray(b)) return; if(b[0]==='lab') labs.push(b[1]); else if(b[0]==='do') (b[2]||[]).forEach(scan); };
   (c.story||[]).forEach(scan);
   const lab=labs.find(k=>window.LABS&&window.LABS[k]);
   return h('section',{class:'opener'},[
-    h('div',{class:'ophead'},[h('span',{class:'oplbl',text:'\u25b6 '+T('Play first')}),
-      h('span',{class:'dim',text:T('Step through the picture, then read.')})]),
+    h('div',{class:'ophead'},[h('span',{class:'oplbl',text:'\u25b6 '+T('Try it')}),
+      h('span',{class:'dim',text:T('Step through the picture.')})]),
     h('div',{class:'chfig','data-fig':fig}),
     lab?h('a',{class:'oplab',href:'#lab-'+lab,text:T('Then try the lab')+': '+T(window.LABS[lab].title)+' \u2193'}):null]);
 }
@@ -886,7 +894,7 @@ function chapterTrail(c){
     h('span',{class:'sep',text:'/'}),
     h('span',{class:'here',text:T('chapter')+' '+(inPart.indexOf(c)+1)+' '+T('of')+' '+inPart.length}),
     h('span',{class:'sp'}),
-    story?h('a',{class:'tnav story',href:bookBase()+story.file,title:story.n?T('The same ideas as a story, in book chapter')+' '+story.n+': '+story.title:story.title,text:'\u275d '+T('Read it as a story')}):null,
+    story?h('a',{class:'tnav story',href:bookBase()+story.file,title:story.n?T('The same ideas, told as Story')+' '+story.n+': '+story.title:story.title,text:'\u275d '+T('Read it as a story')}):null,
     prev?h('a',{class:'tnav',href:'#/ch/'+prev.id,title:prev.num+'. '+T(prev.title),text:'\u2190 '+T('Previous')}):null,
     next?h('a',{class:'tnav',href:'#/ch/'+next.id,title:next.num+'. '+T(next.title),text:T('Next')+' \u2192'}):null]);
 }
@@ -1174,9 +1182,10 @@ function renderChapter(c){
     h('div',{class:'chnum',text:String(c.num).padStart(2,'0')}),
     h('h1',{text:T(c.title)}),
     /* on a phone the summary shows three lines; a tap shows the rest */
-    h('p',{class:'concept',text:T(c.concept),onclick:e=>e.currentTarget.classList.toggle('open')}),
-    /* where you are in the machine: the hop, the pass, and why the idea exists */
-    window.ATLASUI?window.ATLASUI.pill(c):null]));
+    h('p',{class:'concept',text:T(c.concept),onclick:e=>e.currentTarget.classList.toggle('open')})]));
+  /* where you are in the machine: the hop, the pass, and why the idea exists.
+     Useful context, so it waits in "More about this chapter" (Dec 2026 UX audit). */
+  if(window.ATLASUI){ const ap=window.ATLASUI.pill(c); if(ap) w.appendChild(h('div',{class:'atlasline'},[ap])); }
   /* Play first, read second: the chapter's first picture opens it, before any
      long prose, with its lab one tap away (the visual-learning brief, Dec 2026). */
   { const op=openerOf(c); if(op) w.appendChild(op); }
@@ -1191,7 +1200,7 @@ function renderChapter(c){
         h('span',{class:'pt',text:T('Week')+' '+rs.week+(rs.firstPass&&rs.mins<=30?' \u00b7 '+T('first pass, about 20 minutes: read it and answer the boxes. The Build it section is optional.'):' \u00b7 ~'+fmtMins(rs.mins))}),
         h('span',{class:'go'},[
           h('a',{href:'#/start#week-'+rs.week,text:T('See the week')+' \u2192'}),
-          bk?h('a',{href:(S.lang==='hi'?'/book/hi/':'/book/')+bk.file,text:T('The story')+(bk.n?': '+T('Book')+' '+bk.n:'')+' \u2192'}):null,
+          bk?h('a',{href:(S.lang==='hi'?'/book/hi/':'/book/')+bk.file,text:T('The story')+(bk.n?': '+T('Story')+' '+bk.n:'')+' \u2192'}):null,
           h('a',{href:'/plan/#w'+rs.week,text:T('In the plan')+' \u2192'})]),
         /* why this chapter comes now: what the week builds on, and what it adds */
         ((window.ROUTE.WEEKS[rs.week-1]||{}).why||(window.ROUTE.WEEKS[rs.week-1]||{}).job)?h('details',{class:'rwhyd'},[
@@ -1560,6 +1569,10 @@ function renderChapter(c){
   /* Three questions to ask your team (Dec 2026, src/data/ask.js): the
      chapter, taken to work. Tick one when you have asked it; the ticks are
      yours and count towards nothing. */
+  /* (Dec 2026 UX audit) the end of a chapter: what you can now do, then one
+     row to finish it. The extras (questions for your team, rating yourself,
+     the note about sittings) fold into one line under it. */
+  const further=h('details',{class:'further'},[h('summary',{text:T('Take it further: questions for your team, and rate yourself')})]);
   const askQs=c.ask||(window.ASK||{})[c.id];
   if(askQs&&askQs.length){
     S.asked=S.asked||{};
@@ -1581,14 +1594,14 @@ function renderChapter(c){
     cp.addEventListener('click',()=>{const t=askQs.map((q,i)=>(i+1)+'. '+T(q)).join('\n');
       try{navigator.clipboard.writeText(t).then(()=>{cp.textContent=T('Copied');},()=>{});}catch(e){} });
     card.appendChild(cp);
-    cs.appendChild(card);
+    further.appendChild(card);
   }
   /* Chapters built from numbered units carry their own per-unit mastery
      control inline (see the 'unit' block renderer above); everything else
      gets one chapter-level rating here instead of none at all. */
   const hasUnits=(c.story||[]).some(b=>Array.isArray(b)&&b[0]==='unit');
-  if(!hasUnits) cs.appendChild(masteryControl(c.id,'Read it (1) → tried the exercises (2) → could defend it cold (3)'));
-  const doneRow=h('div',{style:'display:flex;gap:.6rem;align-items:center;margin-top:1.2rem;flex-wrap:wrap'});
+  if(!hasUnits) further.appendChild(masteryControl(c.id,'Read it (1) → tried the exercises (2) → could defend it cold (3)'));
+  const doneRow=h('div',{class:'chdonerow',style:'display:flex;gap:.6rem;align-items:center;margin-top:1.2rem;flex-wrap:wrap'});
   const db=h('button',{class:'primary',id:'chdone',onclick:()=>{
     S.done[c.id]=!S.done[c.id];
     if(S.done[c.id])S.sittings.push({ch:c.id,at:Date.now()});
@@ -1609,7 +1622,8 @@ function renderChapter(c){
     text:T('Next')+': '+next.num+'. '+T(next.title)+' →'}));
   cs.appendChild(doneRow);
   const guard=h('div',{style:'margin-top:.8rem',html:sittingGuard()});
-  cs.appendChild(guard);
+  further.appendChild(guard);
+  cs.appendChild(further);
   w.appendChild(cs);
 
   CTX=null;
@@ -1642,7 +1656,7 @@ function simplifyPage(key,node){
     if(S.routeAll){ box.insertBefore(h('p',{class:'lessonswitch'},[h('button',{class:'linkbtn routeone',onclick:()=>{delete S.routeAll;save();route();}},T('Show this month first'))]),box.querySelector('.phead').nextSibling); return node; }
     const months=[...box.querySelectorAll(':scope > section.hubmonth')];
     const here=months.find(m=>m.querySelector('.gday.today'))||months.find(m=>m.querySelector('.gday:not(.done)'))||months[0];
-    const rest=[...box.children].filter(n=>!n.classList.contains('phead')&&!n.classList.contains('gprog')&&!n.classList.contains('gstate')&&!n.classList.contains('startkeep')&&n!==here);
+    const rest=[...box.children].filter(n=>!n.classList.contains('coursetabs')&&!n.classList.contains('phead')&&!n.classList.contains('gprog')&&!n.classList.contains('gstate')&&!n.classList.contains('startkeep')&&n!==here);
     const wk=(window.ROUTE&&window.ROUTE.WEEKS||[]).length;
     const fold=foldBox('routerest',[T('See all {n} weeks, the book and plan links, and calendar settings').replace('{n}',wk)],rest,false);
     fold.addEventListener('toggle',()=>{ if(fold.open){ S.routeAll=true; save(); } });
@@ -1703,8 +1717,35 @@ function simplifyPage(key,node){
    S.lessonAll shows the whole chapter on one page instead; S.lpos keeps your
    place in each chapter. Links into a part (#/ch/x#id) open that part. */
 let LESSON=null;
+/* One lesson template (Dec 2026 UX audit). Above the lesson: the title, what
+   it is about, what you will be able to do and what you keep. Nothing else.
+   Everything that used to stand in front of the first paragraph (the era and
+   pass, the refresher quiz, the story link, the route, project and plan
+   lines, the chapter graph, the route note) folds into one closed line,
+   "More about this chapter". The opening picture moves into the lesson,
+   after the first paragraph, so you know what you are looking at. */
+function leanTop(w,c){
+  const story=w.querySelector('#story');
+  if(!story) return null;
+  const pre=[]; for(const n of [...w.children]){ if(n===story) break; pre.push(n); }
+  const has=(n,k)=>n.classList&&n.classList.contains(k);
+  /* the head, the goals, what you keep, and the one-line "Already know this?" test-out stay in view */
+  const keep=new Set(pre.filter(n=>['chead','learn','keepline','synth','lessonswitch','selfcheck'].some(k=>has(n,k))));
+  const opener=pre.find(n=>has(n,'opener'));
+  const info=h('details',{class:'chinfo'},[h('summary',{text:T('More about this chapter: the story, a quick refresher, where it fits')})]);
+  const body=h('div',{class:'chinfobody'}); info.appendChild(body);
+  pre.forEach(n=>{ if(!keep.has(n)&&n!==opener) body.appendChild(n); });
+  [...story.querySelectorAll('.callout')].forEach(cl=>{ const l=cl.querySelector('.lbl'); if(l&&l.textContent.trim()===T('On your route')) body.appendChild(cl); });
+  /* every lesson reads the same way: title and goals, then Try it, then the story */
+  if(opener) story.insertBefore(opener,story.firstChild);
+  /* the test-out follows the goals: read what the chapter teaches, then decide whether to skip it */
+  const sc=pre.find(n=>has(n,'selfcheck')); if(sc) w.insertBefore(sc,story);
+  if(body.childNodes.length) w.insertBefore(info,story);
+  return {info};
+}
 function lessonize(w,c){
   window.LESSON_REVEAL=null; LESSON=null;
+  const lean=leanTop(w,c);
   if(S.lessonAll){
     w.insertBefore(h('p',{class:'lessonswitch'},[h('button',{class:'linkbtn lsone',onclick:()=>{delete S.lessonAll;save();route();}},T('Show one part at a time'))]),w.firstChild);
     return w;
@@ -1716,10 +1757,9 @@ function lessonize(w,c){
   /* 1. what comes before the walkthrough */
   const pre=[]; for(const n of [...w.children]){ if(n===story) break; pre.push(n); }
   const head=pre.find(n=>n.classList&&n.classList.contains('chead'));
-  const keep=new Set([head, ...pre.filter(n=>n.classList&&(n.classList.contains('selfcheck')||n.classList.contains('learn')||n.classList.contains('synth')||n.classList.contains('opener')))]);
-  const info=h('details',{class:'chinfo'},[h('summary',{text:T('About this chapter: where it sits, what it builds on, your checkpoints')})]);
-  const infoBody=h('div',{class:'chinfobody'}); info.appendChild(infoBody);
-  pre.forEach(n=>{ if(!keep.has(n)) infoBody.appendChild(n); });
+  /* leanTop has already folded everything but the head, the goals and the fold itself */
+  const keep=new Set(pre);
+  const info=lean&&lean.info;
   /* 2. the walkthrough, split at its headings */
   const heads=[...story.querySelectorAll('h3.sh')];
   const segs=[];
@@ -1756,10 +1796,7 @@ function lessonize(w,c){
   const p1=h('div',{class:'lpart lfirst'});
   if(head) p1.appendChild(head);
   pre.filter(n=>keep.has(n)&&n!==head).forEach(n=>p1.appendChild(n));
-  /* "Read it as a story" stays in sight: the book chapter is meant to come first */
-  const story1=info.querySelector('a.story');
-  if(story1){ story1.textContent='\u275d '+T('Read it as a story first'); const op1=p1.querySelector(':scope > .opener'); p1.insertBefore(h('nav',{class:'chtrail lstory'},[story1]),op1?op1.nextSibling:head?head.nextSibling:p1.firstChild); }
-  p1.appendChild(info);
+  /* (the story link now waits in "More about this chapter" with the rest) */
   const parts=segs.map((sg,i)=>{
     const el=i===0?p1:h('div',{class:'lpart'});
     const body=h('div',{class:sg.last||sg.title===T('Your project task')?'lbody':'lbody prose'});
@@ -1777,7 +1814,7 @@ function lessonize(w,c){
     const row=h('div',{class:'lnav'});
     row.appendChild(i>0?h('button',{class:'lback',onclick:()=>show(i-1,true)},'‹ '+T('Back')):h('span'));
     if(i<parts.length-1) row.appendChild(h('button',{class:'primary lnext',onclick:()=>show(i+1,true)},[h('span',{class:'lnk',text:T('Continue')}),h('span',{class:'lnt',text:': '+segs[i+1].title+' →'})]));
-    else row.appendChild(h('button',{class:'primary lfinish',onclick:finish},S.done[c.id]?T('See your progress')+' →':T('Finish the chapter')+' ✓'));
+    else row.appendChild(h('button',{class:'primary lfinish',onclick:finish},S.done[c.id]?T('See your progress')+' →':'Mark chapter complete ✓'));
     return row;
   }
   parts.forEach((p,i)=>{ p.appendChild(nav(i)); });
@@ -1833,7 +1870,7 @@ function routeAfter(chId){
   const i=R.STEPS.findIndex(x=>x.ch===chId); if(i<0) return null;
   const x=R.STEPS[i+1]; if(!x) return null;
   const hi=S.lang==='hi';
-  const kind={chapter:T('Chapter'),read:T('Book'),try:T('Try'),look:T('Look back')}[x.kind];
+  const kind={chapter:T('Lesson'),read:T('Story'),try:T('Try'),look:T('Look back')}[x.kind];
   const title=x.kind==='chapter'?x.num+'. '+T(x.title):x.kind==='look'?T('three lines in your notepad'):(hi&&x.titleHi?x.titleHi:T(x.title));
   const href=x.kind==='look'?'#/start#week-'+x.week:R.stepHref(x,hi).replace(/^\/app\/(#\/)/,'$1');
   return {href, label:kind+' \u00b7 '+title};
@@ -1989,44 +2026,21 @@ function pageHome(){
   const wanted=(location.hash.split('#')[2]||'').match(/^part-(\d+)$/);
   const openN=wanted?+wanted[1]:(target?target.part:null);
 
+  w.appendChild(courseTabs('library'));
   w.appendChild(h('header',{class:'hero'},[
-    h('div',{class:'kicker',text:T('The course')+' \u00b7 '+CH.length+' '+T('chapters')+' \u00b7 '+pp.length+' '+T('parts')}),
+    h('div',{class:'kicker',text:CH.length+' '+T('chapters')+' \u00b7 '+pp.length+' '+T('parts')}),
     h('h1',{text:T('The course map')}),
     h('p',{class:'sub',text:T('One path through the whole course, in order. Every chapter ends with a capstone question that builds one piece of your project.')})]));
 
-  /* Where you are, before anything else. */
-  const pctDone=CH.length?Math.round(doneN*100/CH.length):0;
-  /* "Next" here is the route's next step, the same one the dashboard, the plan
-     and the reminder name. */
-  const rn=eng.routeNext(S);
-  w.appendChild(h('div',{class:'herecard'},[
-    rn?h('div',{class:'hl'},[
-      h('span',{class:'cplbl',text:T('Your route')+' \u00b7 '+T('Week')+' '+rn.week.n}),
-      h('a',{class:'ht',href:rn.href,text:(rn.s.kind==='chapter'?rn.s.num+'. ':'')+(S.lang==='hi'&&rn.s.titleHi?rn.s.titleHi:T(rn.s.title))}),
-      h('span',{class:'dim',text:T({chapter:'Chapter',read:'Book',try:'Try',look:'Look back'}[rn.s.kind])+' \u00b7 ~'+fmtMins(rn.s.mins)+' \u00b7 '}),
-      h('a',{class:'dim',href:'#/start',text:T('See the whole route')})])
-    :h('div',{class:'hl'},[
-      h('span',{class:'cplbl',text:T(!target?'Finished':cur.started?'Pick up where you stopped':doneN?'Next up':'Start here')}),
-      target?h('a',{class:'ht',href:'#/ch/'+target.id,text:target.num+'. '+T(target.title)})
-        :h('span',{class:'ht',text:T('You have finished every chapter.')}),
-      target?h('span',{class:'dim',text:partLabel(partOf(target.part))+' \u00b7 '+fmtMin(target)}):null]),
-    h('div',{class:'hp'},[
-      h('span',{class:'cpbar big'},h('i',{style:'width:'+pctDone+'%'})),
-      h('span',{class:'dim',text:doneN+' / '+CH.length+' '+T('chapters finished')})])]));
-  w.appendChild(h('div',{class:'chiprow cmaplinks'},[
-    h('a',{class:'chip',href:'#/start',text:WK(T('Your route: {weeks} weeks, one order'))}),
-    h('a',{class:'chip',href:'#/project',text:T('Your project: Bharat Privacy Guard')}),
-    bookHere()?h('a',{class:'chip',href:bookBase(),text:T('Read it as a book')}):null,
-    h('a',{class:'chip',href:'#/setup',text:T('Connect a model')}),
-    h('a',{class:'chip',href:'#/workbench',text:T('Workbench: run code here')}),
-    h('a',{class:'chip',href:'#/playground',text:T('Playground: try prompts')}),
-    h('a',{class:'chip',href:'#/later',text:T('Not yet \u2014 what to ignore for now')})]));
-
   /* How it all connects: four eras and one request (the visual-learning brief, P0-1). */
+  /* (Dec 2026 UX audit) the eras and passes are a second way of slicing the
+     course; they fold away under the parts, and open when linked to. */
+  let atlasFold=null;
   if(window.ATLASUI){
     const sub=location.hash.split('#')[2]||'', hm=sub.match(/^hop-(\w+)$/), em=sub.match(/^era-(\w+)$/);
-    w.appendChild(window.ATLASUI.hub({hop:hm?hm[1]:null,era:em?(em[1]==='w'?'w':'e'+em[1]):null}));
-    if(hm||em) setTimeout(()=>{ const a=document.getElementById('atlas'); if(a) a.scrollIntoView({block:'start'}); },0);
+    atlasFold=h('details',{class:'atfold'},[h('summary',{text:T('The big picture: four eras, four passes and one request')}),
+      window.ATLASUI.hub({hop:hm?hm[1]:null,era:em?(em[1]==='w'?'w':'e'+em[1]):null})]);
+    if(hm||em){ atlasFold.open=true; setTimeout(()=>{ const a=document.getElementById('atlas'); if(a) a.scrollIntoView({block:'start'}); },0); }
   }
   /* The parts, in reading order, one open at a time by default. */
   w.appendChild(h('h2',{class:'sec',text:T('The parts, in order')}));
@@ -2053,6 +2067,7 @@ function pageHome(){
     w.appendChild(det);
   });
 
+  if(atlasFold) w.appendChild(atlasFold);
   const about=h('details',{class:'cabout'},[
     h('summary',{text:T('About this course')}),
     h('div',{class:'meta'},[
@@ -2291,28 +2306,13 @@ function pageStart(){
   const bookBaseHere=hi?'/book/hi/':'/book/';
   const href=x=>R.stepHref(x,hi).replace(/^\/app\/(#\/)/,'$1');
 
+  w.appendChild(courseTabs('start'));
   w.appendChild(h('header',{class:'phead'},[
-    h('div',{class:'eyebrow'},[h('span',{text:T('One view of everything')}),h('span',{class:'dot'}),
-      h('span',{text:T('the playbook, the book, the plan and the curriculum, week by week')})]),
     h('h1',{text:T('Your route')}),
     /* which route, and its hours a week (Phase 3c and 3.4); change it on the home page */
     h('p',{class:'routewhich'},[h('b',{text:routeLine(R.name==='experienced'?'experienced':'full')+' '}),h('span',{class:'dim',text:T("That is the course itself. Extra practice, reviews and the plan's parking lot are on top, and up to you.")+' '}),
       h('a',{href:'#/',text:T('Change route')+' \u2192'})]),
-    R.name==='experienced'?h('p',{text:T('Each week does its chapters in order. The product chapters and the basics are short quizzes: pass one and the chapter counts as known, with the product ones on one page. Every AI chapter is kept whole. The book stays open beside you, but it is not on this route.')}):h('p',{text:T('Each week reads a chapter of the book, the story, and then does the chapter here that practises it, the same day or the next. Month 1 is the product half, with no code and nothing to install. On a day when ten minutes feels like too much, do one page and tick it anyway.')})]));
-  /* The best picture of how a model works stays one tap away on either route (P0-2),
-     and the big picture of how the course connects sits folded under it (P0-1). */
-  w.appendChild(explainerCard('start'));
-  /* every lab one tap from the route, ticked once played, with the boss-level badges (P2-12) */
-  if(window.PLAYUI) w.appendChild(window.PLAYUI.arcade());
-  if(window.ATLASUI) w.appendChild(h('details',{class:'atfold startkeep'},[
-    h('summary',{text:T('The big picture: four eras, four passes and one request')}),
-    window.ATLASUI.hub({compact:true,id:'atlas-start'})]));
-  /* the three other views, one tap away */
-  w.appendChild(h('nav',{class:'hubviews','aria-label':T('The other views')},[
-    h('a',{href:bookBaseHere},[h('b',{text:T('The book')}),h('span',{text:T('the same chapters as one story')})]),
-    h('a',{href:'/plan/'},[h('b',{text:T('The plan')}),h('span',{text:T('these weeks, with reviews and a parking lot')})]),
-    h('a',{href:'/plan/#curriculum'},[h('b',{text:T('The curriculum')}),h('span',{text:T('why the route is in this order')})]),
-    h('a',{href:hi?'/worksheet/hi/':'/worksheet/'},[h('b',{text:T('The worksheet')}),h('span',{text:T('everything by topic, with your notes')})])]));
+    R.name==='experienced'?h('p',{text:T('Each week does its chapters in order. The product chapters and the basics are short quizzes: pass one and the chapter counts as known, with the product ones on one page. Every AI chapter is kept whole. The book stays open beside you, but it is not on this route.')}):h('p',{text:T('Each week reads a story from the book, then does the lesson here that practises it, the same day or the next. Month 1 is the product half, with no code and nothing to install. On a day when ten minutes feels like too much, do one page and tick it anyway.')})]));
   w.appendChild(h('div',{class:'gprog'},[
     h('span',{class:'cpbar big'},h('i',{style:'width:'+Math.round(doneN*100/all.length)+'%'})),
     h('span',{class:'dim',text:doneN+' / '+all.length+' '+T('steps done')})]));
@@ -2326,7 +2326,7 @@ function pageStart(){
   /* one step: what it is, what to do, and its twin in the other view */
   const stepRow=x=>{
     const ok=R.stepDone(x,S), isNext=nx&&nx.id===x.id;
-    const kindLbl={chapter:T('Chapter'),read:T('Book'),try:T('Try'),look:T('Look back')}[x.kind];
+    const kindLbl={chapter:T('Lesson'),read:T('Story'),try:T('Try'),look:T('Look back')}[x.kind];
     const title=x.kind==='chapter'?x.num+'. '+T(x.title):(hi&&x.titleHi?x.titleHi:T(x.title));
     let tick;
     if(x.kind!=='chapter'){
@@ -2348,10 +2348,10 @@ function pageStart(){
       const c=byId[x.ch];
       if(c) about=T(c.concept);
       const b=B.chapters[x.ch];
-      if(b) twin=[h('a',{class:'chip',href:bookBaseHere+b.file,text:T('The story')+': '+(b.n?T('Book')+' '+b.n+'. ':'')+(hi&&(bookOf(b.file)||{}).titleHi||b.title)})];
+      if(b) twin=[h('a',{class:'chip',href:bookBaseHere+b.file,text:T('The story')+': '+(b.n?T('Story')+' '+b.n+'. ':'')+(hi&&(bookOf(b.file)||{}).titleHi||b.title)})];
     }
     const go=x.kind==='look'?null:h('a',{class:isNext?'btnlink':'chip',href:href(x),
-      text:(x.kind==='read'?T('Read in the book'):x.kind==='chapter'?T('Open the chapter'):T('Open'))+' →'});
+      text:(x.kind==='read'?T('Read the story'):x.kind==='chapter'?T('Open the chapter'):T('Open'))+' →'});
     return h('li',{class:'gday'+(ok?' done':'')+(isNext?' today':''),id:'step-'+x.id.replace(/[^\w-]/g,'_')},[
       h('label',{class:'gtick'},[tick,h('span',{class:'gn',text:kindLbl})]),
       h('div',{class:'gbody'},[
@@ -3225,6 +3225,19 @@ function offlineBanner(){
 }
 addEventListener('online',()=>{ try{offlineBanner();}catch(e){} });
 addEventListener('offline',()=>{ try{offlineBanner();}catch(e){} });
+/* ---------------- one course, three views (Dec 2026 UX audit) ----------------
+   The route (by week), the course map (by part) and the paths (by goal) were
+   three separate pages that each looked like "the course". They are one
+   place now: the same header, three tabs. */
+function courseTabs(active){
+  const tabs=[['start','By week','#/start'],['library','By part','#/library'],['paths','By goal','#/paths']];
+  return h('div',{class:'coursetabs'},[
+    h('span',{class:'ctlbl',text:T('The course')}),
+    h('nav',{class:'ctnav','aria-label':T('The course')},tabs.map(([k,l,href])=>{
+      const a=h('a',{href,class:'ctab'+(k===active?' on':'')},T(l));
+      if(k===active) a.setAttribute('aria-current','page');
+      return a; }))]);
+}
 /* ---------------- paths by goal, and the placement quiz (Dec 2026) ----------------
    From the outside audit: one goal at a time instead of the whole map. A path
    is a shorter way through chapters that already exist (src/data/paths.js);
@@ -3259,6 +3272,7 @@ function pathCard(p,open){
 }
 function pagePaths(){
   const w=h('div',{class:'wrap'});
+  w.appendChild(courseTabs('paths'));
   w.appendChild(h('header',{class:'phead'},[h('h1',{text:T('Paths by goal')}),
     h('p',{class:'lead',text:T('You do not need to read all {n} chapters. Pick the one goal you have now. Each path is a shorter way through the same chapters, and you can change it any time.').replace('{n}',CH.length)})]));
   const pl=S.placement;
@@ -3319,6 +3333,8 @@ function pageLabs(){
     h('h1',{text:'Interactive tools'}),
     h('p',{html:'Every simulation here is shaped to reproduce the behaviour its chapter teaches, so you can meet each failure with your own hands before — or without — spending a single credit. They are not substitutes for the notebook work; they are rehearsals for it.'})]));
   w.appendChild(explainerCard('labs'));
+  /* every lab, ticked once played, with the boss-level badges (moved here from the route, Dec 2026) */
+  if(window.PLAYUI) w.appendChild(window.PLAYUI.arcade());
   const order=[['tokenizer',1],['receipt',1],['temperature',2],['chunker',3],['meaningmap',5],
     ['prdial',6],['schema',8],['agentloop',9],['contextrot',10],['cache',10],['reasoning',11],
     ['fusion',12],['injection',13],['trifecta',13],['judge',14],['costmodel',15],
@@ -3380,12 +3396,13 @@ function renderRail(){
   const pr=routeProgress();
   r.appendChild(h('div',{class:'brand'},[
     h('a',{href:'#/',style:'text-decoration:none;color:inherit'},[h('h1',{text:'AI From Zero'})]),
-    h('span',{class:'ed',text:T('Skill tracker')+' \u00b7 2027'}),
     h('a',{class:'prog',href:'#/',style:'display:block;text-decoration:none;color:inherit'},[h('div',{class:'bar'},[h('i',{style:'width:'+(pr?pr.pct:0)+'%'})]),
       h('span',{class:'pct',text:pr?progressText(pr):''})])]));
-  const here='#'+(location.hash.split('#')[1]||'/');
-  const sec=(title,items)=>{
-    const s=h('div',{class:'railsec'},[h('h2',{text:T(title)})]);
+  const here0='#'+(location.hash.split('#')[1]||'/');
+  /* the course's three views (by week, by part, by goal) are one place in the menu */
+  const here=['#/library','#/paths','#/placement'].includes(here0)?'#/start':here0;
+  const sec=(title,items,cls)=>{
+    const s=h('div',{class:'railsec'+(cls?' '+cls:'')},[h('h2',{text:T(title)})]);
     s.appendChild(h('ul',{class:'navlist'},items.map(([href,num,label])=>
       h('li',{},[h('a',{href,class:here===href?'on':''},[
         h('span',{class:'nnum',text:num}),h('span',{style:'flex:1',text:T(label)})])]))));
@@ -3397,22 +3414,24 @@ function renderRail(){
      The chapter outline sits below them as a reference, and everything else
      is under "More", grouped by what it is for. Every old address still
      opens the same page. */
-  r.appendChild(sec('Follow the course',[
-    ['#/','◉','Home: your next step and progress'],
-    ['#/start','▸','Your route: {weeks} weeks'],
-    [S.lang==='hi'?'/worksheet/hi/':'/worksheet/','▤','Worksheet: the course by topic'],
-    ...(bookHere()?[[bookBase(),'❝','The book: the course as a story']]:[]),
+  /* One course, one map (Dec 2026 UX audit): today's week, the course in
+     its three views, and the project. The book, the worksheet and the plan
+     are other formats of the same course, so they sit together, quietly. */
+  r.appendChild(sec('Learn',[
+    ['#/','◉','Today'],
+    ['#/start','▸','The course'],
     ['#/project','◈','Your project']]));
 
-  r.appendChild(sec('Practise and check',[
-    ['#/practice','▶','Practice: questions'],
+  r.appendChild(sec('Practise',[
+    ['#/practice','▶','Practice questions'],
     ['#/interview','◇','Interview practice'],
-    ['#/setup','⚙','Connect a model'],
-    ['#/skills','▦','My skills']]));
+    ['#/skills','▦','My skills'],
+    ['#/setup','⚙','Connect a model']]));
 
-  /* The course, as an outline: every chapter one click away, with a tick on
-     the ones you have finished. */
-  r.appendChild(railOutline());
+  r.appendChild(sec('Other formats',[
+    ...(bookHere()?[[bookBase(),'❝','Read it as a story']]:[]),
+    [S.lang==='hi'?'/worksheet/hi/':'/worksheet/','▤','Worksheet to print and tick'],
+    ['/plan/','▦','Plan with dates and reviews']],'railformats'));
 
   const openMore=!!S.railmore;
   const nDraft=window.STUDIO?window.STUDIO.dirtyKinds().length:0;
@@ -3460,6 +3479,10 @@ function renderRail(){
       ['#/studio','✦','Edit this course',nDraft?'  ('+nDraft+')':'']]);
   }
   r.appendChild(more);
+  /* colours live with the other settings, not in the top bar (Dec 2026 UX audit) */
+  r.appendChild(h('div',{class:'railfoot'},[h('button',{class:'railtheme',id:'themebtn','aria-label':T('Theme'),onclick:()=>{
+    S.theme=S.theme==='dark'?'light':S.theme==='light'?null:'dark';save();applyTheme();}},[h('span',{class:'thic','aria-hidden':'true',text:'◐ '}),h('span',{class:'thtx',text:T('Theme')})])]));
+  try{ applyTheme(); }catch(e){}
 }
 
 function updateProgress(){
@@ -4131,18 +4154,19 @@ const ROUTES={'':()=>V().dashboard(),'library':pageHome,'start':pageStart,'scena
   'decisions':pageDecisionLog,'failures':pageFailureLog,
   'progress':pageProgress,'labs':pageLabs,'paths':pagePaths,'placement':pagePlacement,'offline':pageOffline,'data':()=>V().data(),
   'studio':()=>window.STUDIO.studio([])};
-const CRUMB={'':'Home','scenarios':'Boss levels','interview':'Interview practice','library':'The course map','start':'Your route','skills':'My skills','analytics':'How I am doing over time',
+const CRUMB={'':'Today','scenarios':'Boss levels','interview':'Interview practice','library':'The course · by part','start':'The course · by week','skills':'My skills','analytics':'How I am doing over time',
   'exercises':'Longer exercises','processes':'Repeatable work routines','practice':'Practice','skill':'Skill',
   'data':'My data and backups','studio':'Edit this course','install':'Install on iPad or phone',
   'language':'Language','setup':'Connect a model','workbench':'Workbench','playground':'Playground','sheets':'Sheets','appendix':'Worksheet, question bank, sources','project':'Your project',
   'evidence':'Artifact vault','templates':'Fill-in templates','decisions':'Decision log','failures':'Failure log',
-  'paths':'Paths by goal','placement':'Find your starting point','offline':'Use the course offline',
+  'paths':'The course · by goal','placement':'Find your starting point','offline':'Use the course offline',
   'labs':'Interactive tools','glossary':'Glossary of every term','map':'Where AI systems break',
   'ledger':'My predictions vs reality','card':'Governance doc builder','vendor':'Questions to ask vendors',
   'notebook':'My notes','later':'Not yet \u2014 what to ignore for now','progress':'Where you are'};
 
 function route(){
   applyRoute(); if(document.getElementById("viewbtn")) applyView();
+  document.body.classList.toggle('oncode',/^#\/(ch|workbench)\b/.test(location.hash));
   const hash=location.hash.replace(/^#\/?/,'').split('#')[0];
   const parts=hash.split('/').filter(Boolean);
   const main=$('#main');main.innerHTML='';
@@ -4251,7 +4275,8 @@ function stagePath(){
 }
 function pageVisual(key,sub,node){
   if(!window.FIGS||!node||!node.querySelector) return;
-  const head=node.querySelector('.phead');
+  /* below the page's title, never above the course tabs */
+  const head=node.querySelector('.phead, header.hero')||node.querySelector('.coursetabs');
   const put=el=>{ if(!el) return; if(head&&head.parentNode) head.parentNode.insertBefore(el,head.nextSibling); else node.insertBefore(el,node.firstChild); if(el._draw) el._draw(); };
   /* the focused home is one step and nothing else; the strip is on the whole-course view */
   if((key===''&&S.homeAll)||key==='start') put(weekStrip());
@@ -4433,6 +4458,9 @@ function hingCoverage(){
    chapter complete"; anywhere else it opens the step. It follows progress, so
    the moment a step is ticked the bar moves on. */
 function renderNextBar(){
+  /* One next step, in one place: Today (the home). The bar that repeated it
+     at the foot of every page is retired (Dec 2026 UX audit). */
+  { const b0=$('#nextbar'); if(b0) b0.hidden=true; document.body.classList.remove('hasnext'); return; }
   const R=window.ROUTE; let bar=$('#nextbar');
   if(!R||!window.ENG){ if(bar) bar.hidden=true; return; }
   S.steps=S.steps||{}; S.read=S.read||{};
@@ -4450,7 +4478,7 @@ function renderNextBar(){
   if(!nx||homeNow||inLesson){ bar.hidden=true; document.body.classList.toggle('hasnext',false); return; }
   bar.hidden=false;
   const title=nx.kind==='chapter'?nx.num+'. '+T(nx.title):(hi&&nx.titleHi?nx.titleHi:T(nx.title));
-  const kind={chapter:T('Chapter'),read:T('Book'),try:T('Try'),look:T('Look back')}[nx.kind]||'';
+  const kind={chapter:T('Lesson'),read:T('Story'),try:T('Try'),look:T('Look back')}[nx.kind]||'';
   const here=location.hash.replace(/^#\/?/,'').split('#')[0];
   const onIt=nx.kind==='chapter'&&here==='ch/'+nx.ch;
   bar.appendChild(h('div',{class:'nbtext'},[
@@ -4490,8 +4518,7 @@ function boot(){
         h('button',{class:'sm langtog viewtog',id:'viewbtn',title:T('PM view or Code view'),
           onclick:()=>{ S.view=viewMode()==='pm'?'code':'pm'; save(); applyView(); if(/^#\/(ch|workbench)\b|^#\/ch\//.test(location.hash)) route(); }},
           [h('span',{class:'vgo'},[T('PM'),h('span',{class:'vlong',text:' '+T('view')})]),h('span',{class:'vgo'},[T('Code'),h('span',{class:'vlong',text:' '+T('view')})])]),
-        h('button',{class:'sm',id:'themebtn','aria-label':T('Theme'),onclick:()=>{
-          S.theme=S.theme==='dark'?'light':S.theme==='light'?null:'dark';save();applyTheme();}},[h('span',{class:'thic','aria-hidden':'true',text:'◐'}),h('span',{class:'thtx',text:T('Theme')})])]),
+]),
       h('main',{class:'main',id:'main'})])]));
   document.body.appendChild(h('div',{class:'pal',id:'pal',onclick:e=>{if(e.target.id==='pal')closePal();}},
     [h('div',{class:'palbox'},[
@@ -4541,8 +4568,8 @@ const ACCOUNT=(function(){
     const el=$('#syncpill'); if(!el)return;
     const map={
       /* no account service here (the GitHub Pages copy): say where work lives */
-      off:      ['Saved in this browser only','warn'],
-      signedout:['Sign in to keep your work on every device','warn'],
+      off:      ['Saved in this browser only','quiet'],
+      signedout:['Sign in to keep your work on every device','quiet'],
       syncing:  ['Saving to your account…','busy'],
       ok:       ['Saved to your account','ok'],
       pulled:   ['Saved to your account: your latest work is loaded','ok'],

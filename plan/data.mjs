@@ -125,7 +125,7 @@ export const MONTHS = ROUTE_MONTHS;
 export const WEEKS = ROUTE_WEEKS.map(w => ({ ...w, further: FURTHER[w.n] || [] }));
 
 export const GATES = [
-  { id: 'M1', month: 1, pass: 'The first four weeks ticked, or nearly. You read the book’s first seven chapters. After each one, you did A1 to A7 on a first pass.', cut: 'If you missed days, do not catch up all at once. Carry on from the first open step and let the dates slide.',
+  { id: 'M1', month: 1, pass: 'The first four weeks ticked, or nearly. You read the book’s first seven stories. After each one, you did A1 to A7 on a first pass.', cut: 'If you missed days, do not catch up all at once. Carry on from the first open step and let the dates slide.',
     ask: ['What could you show a recruiter today? Paste the link.', 'What does one of your three postings ask for that you cannot yet show?'] },
   { id: 'M2', month: 2, pass: 'A model connected. Your first model call, with its cost worked out. A system prompt (the standing instructions) that you tested. Your first answer key. A sorter with a score. Your first door chosen, with five employers written down by name.', cut: 'Never cut the first model call. If time is short, keep the answer key. Do the summary chapter on a first pass.',
     ask: ['What could you show a recruiter today? Paste the link.', 'Re-read one posting from your table. What changed in what you can prove?'] },

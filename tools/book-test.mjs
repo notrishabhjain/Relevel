@@ -183,13 +183,15 @@ if (base) {
   ok(/#\/ch\//.test(page.url()), 'the link to the course app opens a chapter there', page.url());
   const trailLink = await page.evaluate(() => { const a = document.querySelector('.chtrail a.story'); return a && a.getAttribute('href'); });
   ok(trailLink && trailLink.startsWith('/book/'), 'and that chapter offers the story version', String(trailLink));
+  /* the story link is in the chapter's "More about this chapter" fold (Dec 2026 UX audit) */
+  await page.evaluate(() => document.querySelectorAll('details.chinfo').forEach(d => { d.open = true; }));
   await page.click('.chtrail a.story');
   await page.waitForLoadState();
   ok(/\/book\/\d\d-/.test(page.url()), 'which opens the book chapter', page.url());
 
   await page.goto(base + '/app/#/library');
   await page.waitForFunction(() => window.CONTENT && document.querySelector('#main'));
-  ok(await page.locator('.cmaplinks a[href="/book/"]').count() === 1, 'the course map has a way into the book');
+  ok(await page.locator('#rail .railformats a[href="/book/"]').count() === 1, 'the course has one way into the book, under other formats');
 
   await page.goto(base + '/book/glossary.html');
   ok(await page.locator('dl dt').count() >= termList.length, 'the glossary page lists every word');

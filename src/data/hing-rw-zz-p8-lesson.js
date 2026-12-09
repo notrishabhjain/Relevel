@@ -1,7 +1,5 @@
 /* Hinglish for lesson mode, the "Chapter done" screen and the home streak (Dec 2026). Keyed on the English. */
 Object.assign(window.HING = window.HING || {}, {
-  "About this chapter: where it sits, what it builds on, your checkpoints":
-    "Is chapter ke baare mein: yeh kahan aata hai, kis par tika hai, aapke checkpoints",
   "Getting started":
     "Shuruaat",
   "The chapter":
@@ -20,8 +18,6 @@ Object.assign(window.HING = window.HING || {}, {
     "Aage badhiye",
   "See your progress":
     "Apni progress dekhiye",
-  "Finish the chapter":
-    "Chapter poora kijiye",
   "Part {i} of {n}":
     "{n} mein se hissa {i}",
   "left":
@@ -40,8 +36,6 @@ Object.assign(window.HING = window.HING || {}, {
     "din lagaatar: kal phir aaiye taaki yeh do ho jaayein",
   "You can now":
     "Ab aap yeh kar sakte hain",
-  "Read it as a story first":
-    "Pehle ise kahani ki tarah padhiye",
   "Back to your home":
     "Apne home par wapas",
   "Look back over the chapter":

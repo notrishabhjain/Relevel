@@ -71,8 +71,8 @@ Object.assign(window.HING = window.HING || {}, {
     'Aapne ise Chapter 29 mein banaya tha.',
   'Keep your cost measurements from Chapter 30 and your release gate from Chapter 29 open. You will use both.':
     'Chapter 30 ke apne cost measurements aur Chapter 29 ka release gate khule rakhiye. Aap dono use karenge.',
-  'Do units 20.7 and 20.8, then the capstone (the project at the end). Read the other units this time.':
-    'Units 20.7 aur 20.8 kijiye, phir capstone (ant ka project). Baaki units is baar sirf padh lijiye.',
+  'Do units 33.7 and 33.8, then the capstone (the project at the end). Read the other units this time.':
+    'Units 33.7 aur 33.8 kijiye, phir capstone (ant ka project). Baaki units is baar sirf padh lijiye.',
   'In the last chapter, the product manager wrote the spec (the recipe card) for a system whose answers can change. This chapter is the other side of the same table: what it takes to run that system for real users.':
     'Pichhle chapter mein product manager ne ek aise system ka spec (recipe card) likha jiske jawaab badal sakte hain. Yeh chapter usi mez ka doosra kinara hai: us system ko asli users ke liye chalane mein kya lagta hai.',
   'Everything you have built so far works because you are the only user, and you forgive it when it fails. Production takes away both. So here you list what that costs you.':

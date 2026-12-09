@@ -71,8 +71,8 @@ Object.assign(window.HING = window.HING || {}, {
     'Teacher ki key ki tarah, is chapter ka har daawa usi se jaancha jaata hai.',
   'Keep two things ready: your Chapter 12 retrieval pipeline and your Chapter 6 answer key.':
     'Do cheezein taiyaar rakhiye: Chapter 12 ka retrieval pipeline aur Chapter 6 ki answer key.',
-  'Do units 11.5 and 11.8, then the capstone. Read the other units this pass.':
-    'Units 11.5 aur 11.8 kijiye, phir capstone. Baaki units is baar sirf padh lijiye.',
+  'Do units 24.5 and 24.8, then the capstone. Read the other units this pass.':
+    'Units 24.5 aur 24.8 kijiye, phir capstone. Baaki units is baar sirf padh lijiye.',
   'Last chapter you decided what the model should see. Now we ask where that evidence comes from in a real system. Your Chapter 7 system works because you chose every document yourself. And you are its only user.':
     'Pichhle chapter mein aapne tay kiya ki model ko kya dikhna chahiye. Ab hum poochte hain ki asli system mein woh saboot kahan se aata hai. Aapka Chapter 7 ka system isliye chalta hai kyunki har document aapne khud chuna. Aur use sirf aap hi karte hain.',
   'Real use is different. Scans arrive crooked. Permissions change after a document is indexed (added to the library catalogue). The same contract is uploaded twice under two names. And your provider updates the model without telling you. This chapter is about a retrieval system that survives all of that.':

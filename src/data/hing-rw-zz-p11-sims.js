@@ -31,5 +31,4 @@ Object.assign(window.HING = window.HING || {}, {
   'Understand': 'Samjhiye',
   'Keep': 'Rakhiye',
   'Check': 'Jaanchiye',
-  'move the controls, then read.': 'controls ko hilaaiye, phir padhiye.'
 });

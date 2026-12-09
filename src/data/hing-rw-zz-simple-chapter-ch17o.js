@@ -69,8 +69,8 @@ Object.assign(window.HING = window.HING || {}, {
     'Yeh Chapter 29 se aata hai. Live hone ke baad traces woh evidence dete hain, jaise ho chuki baat ki raseedein.',
   'Open your experiment harness (your test rig). You will grow its records into full traces, like turning a short note into a full scan list.':
     'Apna experiment harness (test ka dhaancha) kholiye. Aap uske records ko full traces mein badlenge, jaise chhoti parchi ko poori scan list bana dena.',
-  'Do units 17.1 and 17.6, then the capstone (the chapter’s project). Only read the other units this time.':
-    'Units 17.1 aur 17.6 kijiye, phir capstone (is chapter ka project). Baaki units is baar sirf padh lijiye.',
+  'Do units 30.1 and 30.6, then the capstone (the chapter’s project). Only read the other units this time.':
+    'Units 30.1 aur 30.6 kijiye, phir capstone (is chapter ka project). Baaki units is baar sirf padh lijiye.',
   'In the last chapter you built a gate. It checks a change before it goes live, like a guard at a door. But the story does not end at release. One day your live system will give a wrong answer, and someone will ask why. This chapter makes sure your answer is not “we can’t tell”.':
     'Pichhle chapter mein aapne ek gate banaya tha. Woh kisi change ko live jaane se pehle check karta hai, jaise darwaze par chowkidaar. Lekin kahani release par khatam nahi hoti. Ek din aapka live system galat jawaab dega, aur koi poochega ki kyun. Yeh chapter pakka karta hai ki aapka jawaab “humein nahi pata” na ho.',
   'Think of a parcel that goes missing. The courier can tell you where it was last scanned, because every parcel is scanned at every step. Without those scans, nobody can ever trace a lost parcel.':
