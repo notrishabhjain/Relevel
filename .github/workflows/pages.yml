@@ -24,11 +24,17 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  deploy:
+  # Two jobs, as in GitHub's own Pages template. The job boundary gives the
+  # artifact time to register before deploy-pages looks for it: in one job
+  # the lookup can run seconds after the upload and find nothing (9 Dec 2026).
+  build:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+    outputs:
+      # One artifact name per attempt. A re-run of all jobs uploads a fresh
+      # artifact next to the earlier attempt's, and deploy-pages refuses when
+      # two share a name. Re-running only the deploy job reuses this output,
+      # so it finds the artifact the earlier build uploaded.
+      artifact: ${{ steps.art.outputs.artifact }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -44,12 +50,24 @@ jobs:
         run: |
           test -s dist/site/index.html
           test -s dist/site/plan/index.html
-          test -s dist/site/plan/index.html
           test -s dist/site/book/index.html
           test -s dist/site/app/index.html
           grep -q '"base":"/${{ github.event.repository.name }}/book/"' dist/site/app/index.html
+      - id: art
+        run: echo "artifact=github-pages-${{ github.run_attempt }}" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-pages-artifact@v3
         with:
+          name: ${{ steps.art.outputs.artifact }}
           path: dist/site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+        with:
+          artifact_name: ${{ needs.build.outputs.artifact }}
