@@ -2210,10 +2210,10 @@ label.gmpick select{max-width:100%}
    - fewer borders: callouts are a tint, cards inside cards lose their frame
    - nothing is hidden waiting for an animation
    ===================================================================== */
-:root{--lbl:600 .72rem/1.35 var(--sans)}
+:root{--lbl:600 .8rem/1.35 var(--sans)}
 .cplbl,.kicker,.eyebrow,.eyebrow span,.railsec h2,.railgrp,.mpk,.chainlbl,.flbl,.oplbl,.planhead .cplbl,
 .routeline .lbl,.projline .lbl,.callout .lbl,.labhead .k,.ctlbl,.ldcan h3,.railtog,.nc-lbl,.tr-kick,.lessonswitch,
-.chead .eyebrow span,.hero .kicker,.ophead .oplbl,.planlist dt{font:var(--lbl)!important;letter-spacing:.06em!important;text-transform:uppercase!important}
+.chead .eyebrow span,.hero .kicker,.ophead .oplbl,.planlist dt{font:var(--lbl)!important;letter-spacing:.01em!important;text-transform:none!important}
 .cplbl,.kicker,.eyebrow,.railsec h2,.railgrp,.mpk,.chainlbl,.callout .lbl,.labhead .k,.ctlbl,.railtog,.planlist dt{color:var(--muted)!important}
 .chead .eyebrow,.chead .eyebrow span{color:var(--muted)!important}
 .chead .eyebrow .dot{background:var(--rule)!important}
@@ -2279,6 +2279,168 @@ body.oncode .tbar #viewbtn{display:inline-flex!important}
 #story h4,.prose h4{font:600 1.0625rem/1.4 var(--serif)!important}
 #main b,#main strong{font-weight:600!important}
 .tr-gk,.lnum{font-weight:600!important}
+
+/* ===================== Welcome (Dec 2026, "make it welcoming") =====================
+   The learner found the app cluttered and not motivating. The Today page now
+   says hello, shows how far you have come in two chips, puts one "Up next"
+   card with one big button in front, and ends with where the course takes you.
+   The menu gets line icons instead of text symbols, and the surfaces get softer. */
+:root{--sun-1:#FFC069;--sun-2:#FF7A3D;--hill-1:#F4E6D3;--hill-2:#ECD9C0;--path:#C99E72;--warm-wash:#FFF3E6;--warm-wash-2:#FDF8F1;--hot:#D25A10}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--sun-1:#E8944F;--sun-2:#B5582C;--hill-1:#272C2F;--hill-2:#202528;--path:#7A6652;--warm-wash:#221E1A;--warm-wash-2:#1A1C1D}}
+:root[data-theme="dark"]{--sun-1:#E8944F;--sun-2:#B5582C;--hill-1:#272C2F;--hill-2:#202528;--path:#7A6652;--warm-wash:#221E1A;--warm-wash-2:#1A1C1D}
+
+/* the page: more air, one column */
+.focus{display:flex;flex-direction:column;gap:1.4rem;margin-top:.6rem}
+.fall{margin:1.6rem 0 0;text-align:center}
+.fall .showall{font-size:.92rem!important;color:var(--muted)}
+
+/* hello */
+.hello{display:grid;grid-template-columns:1fr auto;gap:1rem;align-items:center;
+  background:linear-gradient(135deg,var(--warm-wash),var(--warm-wash-2));border-radius:24px;padding:1.8rem 1.9rem 1.6rem}
+.hello .hdate{margin:0 0 .35rem;font:500 .86rem/1.3 var(--sans);color:var(--muted)}
+.hello h1{margin:0;font:600 clamp(1.9rem,4.6vw,2.6rem)/1.08 var(--serif);letter-spacing:-.01em;color:var(--ink)}
+.hello .hsub{margin:.7rem 0 0;max-width:34rem;font:400 1.06rem/1.55 var(--sans);color:var(--ink-2)}
+.hchips{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.1rem}
+.hchip{display:inline-flex;align-items:center;gap:.4rem;padding:.42rem .8rem .42rem .6rem;border-radius:999px;
+  background:var(--raised);font:500 .9rem/1 var(--sans);color:var(--ink-2);box-shadow:0 1px 2px #1D21250D}
+.hchip .hic{display:inline-grid;color:var(--muted)}
+.hicsvg,.navsvg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.hchip.fstreak.on{background:var(--hot);color:#fff}.hchip.fstreak.on .hic{color:#fff}
+.hchip .fsdays{font:700 1rem/1 var(--sans)}
+.helloart .hart{width:200px;height:auto;display:block}
+.ha-h1{fill:var(--hill-1)}.ha-h2{fill:var(--hill-2)}
+.ha-path{fill:none;stroke:var(--path);stroke-width:3;stroke-dasharray:1 7;stroke-linecap:round}
+.ha-you,.ha-flag{fill:var(--hot)}.ha-pole{stroke:var(--ink-2);stroke-width:2}
+@media (max-width:640px){
+  .hello{grid-template-columns:1fr;padding:1.35rem 1.25rem 1.25rem;border-radius:20px}
+  .helloart{display:none}
+  .hello .hsub{font-size:1rem}
+}
+
+/* this week: a slim strip and one card */
+.focus .tr-week.compact{background:var(--raised);border:0;border-radius:22px;padding:1.3rem 1.4rem 1.4rem;
+  box-shadow:0 1px 2px #1D21250A,0 18px 40px -26px #1D212559}
+.focus .tr-week.compact .tr-head{display:flex;align-items:flex-end;justify-content:space-between;gap:1rem}
+.focus .tr-week.compact .tr-kick{color:var(--muted);text-transform:none!important;letter-spacing:.01em;font-size:.82rem}
+.focus .tr-week.compact .tr-title{font:600 1.12rem/1.3 var(--sans);margin:.15rem 0 0}
+.focus .tr-week.compact .tr-prog{flex:none;font:500 .86rem/1 var(--sans);color:var(--muted);white-space:nowrap}
+.focus .tr-week.compact .tr-prog b{font-size:1.15rem;color:var(--ink)}
+.tr-map.tr-strip{display:flex;align-items:flex-start;gap:0;margin:1.1rem 0 0;height:auto!important}
+.tr-strip .tr-stop{position:relative;transform:none;flex:1 1 0;min-width:0;width:auto;display:flex;flex-direction:column;align-items:center;gap:.4rem;
+  background:none;border:0;padding:0 .2rem;cursor:pointer;font:inherit;color:var(--ink)}
+.tr-strip .tr-stop+.tr-stop::before{content:"";position:absolute;top:19px;right:calc(50% + 22px);left:calc(-50% + 22px);height:3px;border-radius:3px;background:var(--rule-soft)}
+.tr-strip .tr-stop.done+.tr-stop::before,.tr-strip .tr-stop.done+.tr-stop.done::before{background:var(--verified)}
+.tr-strip .tr-dot{width:40px;height:40px;border-width:2px;box-shadow:none}
+.tr-strip .tr-ic{width:19px;height:19px}
+.tr-strip .tr-ok{position:static;width:auto;height:auto;background:none;border:0;color:var(--verified);font:700 1.05rem/1 var(--sans)}
+.tr-strip .tr-stop.done .tr-dot{background:color-mix(in srgb,var(--verified) 14%,var(--raised));border-color:var(--verified)}
+.tr-strip .tr-stop.now .tr-dot{border-color:var(--hot);color:var(--hot);background:color-mix(in srgb,var(--hot) 10%,var(--raised))}
+.tr-strip .tr-stop.sel .tr-dot{transform:scale(1.12);border-width:2.5px}
+.tr-strip .tr-lb{font-size:.76rem;line-height:1.3;color:var(--muted);-webkit-line-clamp:2;max-width:9rem}
+.tr-strip .tr-lb em{display:none}
+.tr-strip .tr-stop.sel .tr-lb{color:var(--ink);font-weight:600}
+@media (max-width:640px){.tr-strip .tr-lb{display:none}.focus .tr-week.compact{padding:1.1rem 1rem 1.15rem;border-radius:18px}}
+
+.focus .tr-week.compact .tr-card{border:0;border-radius:18px;margin:1.1rem 0 0;padding:1.3rem 1.35rem 1.35rem;
+  background:linear-gradient(160deg,color-mix(in srgb,var(--hot) 7%,var(--raised)),var(--raised) 70%);animation:trin .3s ease-out}
+.focus .tr-week.compact .tr-ch{grid-template-columns:auto 1fr;gap:1.1rem}
+.focus .tr-week.compact .tr-blob{width:3.6rem;height:3.6rem}
+.tr-lead{display:inline-block;margin:0 0 .45rem;padding:.25rem .65rem;border-radius:999px;font:600 .78rem/1.2 var(--sans);
+  background:var(--sunk);color:var(--ink-2)}
+.tr-lead.next{background:var(--hot);color:#fff}
+.focus .tr-week.compact .tr-meta{font-size:.84rem}
+.focus .tr-week.compact .tr-kind{background:none;padding:0;color:var(--ink-2);text-transform:none!important;letter-spacing:0;font-size:.84rem}
+.focus .tr-week.compact .tr-ct{font:600 clamp(1.35rem,3.2vw,1.7rem)/1.22 var(--serif);margin:.3rem 0 .35rem}
+.focus .tr-week.compact .tr-what{font-size:1rem;line-height:1.6;color:var(--ink-2);max-width:38rem;
+  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.focus .tr-week.compact .tr-act{margin:1.1rem 0 0;gap:.4rem 1.1rem}
+.focus .tr-week.compact .tr-go{font-size:1.06rem!important;padding:.9rem 1.5rem;border-radius:14px;box-shadow:0 8px 20px -10px color-mix(in srgb,var(--hot) 70%,transparent)}
+.focus .tr-week.compact .tr-done{background:none;border:0;padding:.5rem 0;color:var(--muted);font-weight:500;font-size:.92rem;
+  text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--rule)}
+.focus .tr-week.compact .tr-done:hover{color:var(--ink)}
+@media (max-width:640px){
+  .focus .tr-week.compact .tr-ch{grid-template-columns:1fr}
+  .focus .tr-week.compact .tr-blob{display:none}
+  .focus .tr-week.compact .tr-go{flex:1 1 100%;text-align:center}
+  .focus .tr-week.compact .tr-done{flex:1 1 100%;text-align:center}
+}
+.tr-warm{margin:1rem 0 0;border-radius:14px;background:var(--raised);padding:.2rem .9rem}
+.tr-warm>summary{display:flex;align-items:center;gap:.5rem;padding:.6rem 0;cursor:pointer;list-style:none;font:500 .94rem/1.3 var(--sans);color:var(--ink-2)}
+.tr-warm>summary::-webkit-details-marker{display:none}
+.tr-warm>summary em{font-style:normal;font-size:.8rem;color:var(--muted);margin-left:auto}
+.tr-warm[open]>summary{border-bottom:1px solid var(--rule-soft);margin-bottom:.6rem}
+.tr-warm .tr-quiz,.tr-warm .tr-pred{border:0;padding:0 0 .8rem;background:none}
+.tr-warm .tr-quiz>.tr-sh,.tr-warm .tr-pred>.tr-sh{display:none}
+.focus .tr-week.compact .tr-look{margin-top:1rem;border:0;background:var(--raised)}
+.focus .tr-week.compact .tr-ship{margin-top:1rem;font-size:.9rem;color:var(--muted)}
+.focus .tr-week.compact .tr-undo{margin:.8rem 0 0;padding:.6rem .9rem;border-radius:12px;background:color-mix(in srgb,var(--verified) 10%,var(--raised))}
+
+/* where you're headed */
+.journey{padding:1.1rem 1.3rem 1.15rem;border-radius:20px;background:var(--raised);box-shadow:0 1px 2px #1D21250A}
+.jhead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.3rem 1rem;align-items:baseline}
+.jlbl{font:600 .95rem/1.3 var(--sans);color:var(--ink)}
+.jnow{font:500 .86rem/1.3 var(--sans);color:var(--muted)}
+.jbar{display:flex;gap:5px;margin:.75rem 0 .7rem}
+.jseg{flex:1;height:9px;border-radius:9px;background:var(--sunk)}
+.jseg.done{background:var(--verified)}
+.jseg.now{background:linear-gradient(90deg,var(--hot),color-mix(in srgb,var(--hot) 45%,var(--sunk)))}
+.jend{display:flex;gap:.5rem;align-items:center;margin:0;font:400 .92rem/1.45 var(--sans);color:var(--ink-2)}
+.jend .hic{color:var(--hot);display:inline-grid}
+.focus .fpath,.focus .froute{margin:0;text-align:center}
+.focus .froute{font-size:.84rem!important;color:var(--muted)}
+.focus .froute a{color:var(--muted)}
+
+/* the menu: line icons, calmer headings, a friendlier footer */
+.rail .nnum{display:inline-grid;place-items:center;min-width:20px;color:var(--muted);font-family:var(--sans)}
+.rail .navlist a{gap:.7rem;border-radius:10px;padding:.48rem .7rem;font-size:.95rem}
+.rail .navlist a.on{background:color-mix(in srgb,var(--hot) 12%,var(--raised));color:var(--ink);font-weight:600}
+.rail .navlist a.on .nnum{color:var(--hot);opacity:1}
+.rail .railsec h2{font:600 .78rem/1.3 var(--sans)!important;text-transform:none!important;letter-spacing:.01em!important;color:var(--muted)}
+.rail .railformats .navlist a{font-size:.88rem;color:var(--ink-2)}
+.railtheme{display:inline-flex;align-items:center;gap:.45rem}
+.railtheme .thic{display:inline-grid}
+.brand .bar{height:6px;border-radius:6px;background:var(--sunk);overflow:hidden}
+.brand .bar i{border-radius:6px;background:linear-gradient(90deg,var(--hot),#F0A040)}
+.brand .pct{font-family:var(--sans)!important;font-size:.8rem!important}
+/* the Today page is a dashboard, not a reading column */
+.wrap.today{max-width:54rem}
+.focus{box-shadow:none!important;background:none!important;border:0!important;padding:0!important;border-radius:0!important}
+.focus .hchip.fstreak{display:inline-flex;margin:0;font-size:.9rem;color:var(--ink-2)}
+.focus .hchip.fstreak.on{color:#fff}
+.focus .hchip .fsdays{display:inline;min-width:0;height:auto;padding:0;border-radius:0;background:none;color:inherit;font-weight:700}
+.focus .tr-week.compact .tr-look .tr-sh b{font:600 .95rem/1.3 var(--sans)!important;text-transform:none!important;letter-spacing:0!important;color:var(--ink)}
+.focus .tr-week.compact .tr-lq span{font:500 .95rem/1.4 var(--sans)!important;text-transform:none!important;letter-spacing:0!important;color:var(--ink-2)}
+.focus .tr-week.compact .tr-look textarea{border-radius:12px;border-color:var(--rule-soft);background:var(--paper)}
+
+/* labels speak in sentence case: friendlier than spaced capitals (Dec 2026, "make it welcoming") */
+.railtog{font:500 .88rem/1.4 var(--sans)!important;color:var(--ink-2)!important}
+.ldcan h3{color:var(--ink)!important}
+.ldtitle{font-size:clamp(1.9rem,4vw,2.4rem)!important}
+.ldsub{font-size:1.05rem!important}
+.ldcheer{margin:.4rem 0 0;text-align:center;font:600 1rem/1.3 var(--sans);color:var(--hot)}
+/* phones: the hello, this week and the button to start all fit on the first screen */
+@media (max-width:640px){
+  .focus{gap:1rem;margin-top:.2rem}
+  .hello{padding:1.1rem 1.1rem 1rem}
+  .hello .hdate{display:none}
+  .hello h1{font-size:1.7rem}
+  .hello .hsub{margin-top:.45rem;font-size:.95rem;line-height:1.5}
+  .hchips{margin-top:.75rem;gap:.4rem}
+  .hchip{font-size:.82rem;padding:.34rem .65rem .34rem .5rem}
+  .hicsvg{width:16px;height:16px}
+  .focus .tr-week.compact .tr-head{flex-direction:column;align-items:flex-start;gap:.2rem}
+  .focus .tr-week.compact .tr-title{font-size:1.02rem}
+  .tr-map.tr-strip{margin-top:.8rem}
+  .tr-strip .tr-dot{width:36px;height:36px}
+  .tr-strip .tr-stop+.tr-stop::before{top:17px;right:calc(50% + 20px);left:calc(-50% + 20px)}
+  .focus .tr-week.compact .tr-card{margin-top:.8rem;padding:1rem 1rem 1.05rem}
+  .focus .tr-week.compact .tr-ct{font-size:1.3rem}
+  .focus .tr-week.compact .tr-what{font-size:.95rem;-webkit-line-clamp:2}
+  .focus .tr-week.compact .tr-act{margin-top:.85rem}
+}
+/* lab badges were written for capitals ("lab 15.1"); in sentence case they start with one */
+.labhead .k{display:inline-block}
+.labhead .k::first-letter{text-transform:uppercase}
 
 </style>
 <script>
@@ -28444,6 +28606,56 @@ Object.assign(window.HING = window.HING || {}, {
     "Kahani"
 });
 
+/* Hinglish for the welcoming Today page and the gentler finish (Dec 2026). Keyed on the English. */
+Object.assign(window.HING = window.HING || {}, {
+  "Welcome to AI From Zero":
+    "AI From Zero mein aapka swagat hai",
+  "Good morning":
+    "Good morning",
+  "Good afternoon":
+    "Good afternoon",
+  "Good evening":
+    "Good evening",
+  "Learn to build and ship AI products, one small step at a time. No code to start, nothing to install. Your first step takes about {m} minutes.":
+    "AI products banana aur ship karna seekhiye, ek chhota step ek baar mein. Shuru mein na code, na kuch install karna. Aapka pehla step lagbhag {m} minute ka hai.",
+  "{n} days in a row. One step today keeps it going.":
+    "{n} din lagaatar. Aaj ek step, aur streak chalti rahegi.",
+  "Pick up where you left off. One step is enough for today.":
+    "Jahan chhoda tha, wahin se shuru kijiye. Aaj ke liye ek step kaafi hai.",
+  "Start your streak today":
+    "Aaj apni streak shuru kijiye",
+  "day in a row":
+    "din lagaatar",
+  "Week {w} of {n}":
+    "Hafta {w} / {n}",
+  "Today: about {m} min":
+    "Aaj: lagbhag {m} min",
+  "Where you're headed":
+    "Aap kahan pahunchenge",
+  "Month {m} of {n}":
+    "Mahina {m} / {n}",
+  "By week {n}":
+    "Hafte {n} tak",
+  "Standing rule one":
+    "Pehla niyam",
+  "That is {n} chapters in one sitting. The rule exists because the energy you spend tonight is the energy that brings you back next time. Stop here.":
+    "Ek baithak mein {n} chapters ho gaye. Yeh niyam isliye hai kyunki aaj raat ki energy hi aapko agli baar wapas laati hai. Yahin rukiye.",
+  "Good work today. This is a good place to stop: your place is saved for tomorrow.":
+    "Aaj achha kaam kiya. Rukne ke liye yeh achhi jagah hai: kal ke liye aapki jagah save hai.",
+  "Nice work.":
+    "Badhiya.",
+  "Well done.":
+    "Shabaash.",
+  "Good going.":
+    "Achha chal raha hai.",
+  "One more step behind you.":
+    "Ek aur step poora hua.",
+  "One sitting":
+    "Ek baithak",
+  "Several sittings":
+    "Kai baithak"
+});
+
 /* Hinglish for the course atlas (src/data/atlas.js, src/atlas.js), the
    Transformer Explainer card, the "Play first" opener and PM view. */
 Object.assign(window.HING = window.HING || {}, {
@@ -33589,12 +33801,6 @@ Object.assign(window.HING = window.HING || {}, {
     "Apne home par wapas",
   "Look back over the chapter":
     "Chapter par phir se nazar daaliye",
-  "days in a row. Keep it going: one step today is enough.":
-    "din lagaatar. Ise jaari rakhiye: aaj ek step kaafi hai.",
-  "day so far. Come back tomorrow to make it two.":
-    "din ab tak. Kal phir aaiye taaki yeh do ho jaayein.",
-  "Do one step today to start your streak.":
-    "Apni streak shuru karne ke liye aaj ek step kijiye."
 });
 
 /* Hinglish for interview practice and the GovTech case study template (Dec 2026). Keyed on the English. */
@@ -49797,8 +50003,6 @@ Object.assign(window.HING = window.HING || {}, {
 
 /* Hinglish: the week trail on the home (Dec 2026). */
 Object.assign(window.HING = window.HING || {}, {
-  "This is your home. It shows only this week, as a trail of stops. Tap a stop to work on it here, then mark it done.":
-    "Yeh aapka home hai. Yahan sirf is hafte ka kaam dikhta hai, stops ki ek trail ki tarah. Kisi stop par tap kijiye, yahin kaam kijiye, phir ho gaya mark kijiye.",
   "What to study now":
     "Abhi kya padhna hai",
   "Browse all chapters":
@@ -55432,6 +55636,9 @@ window.FIGPLACE = Object.assign(window.FIGPLACE || {}, {
   /* ---------- icons: 24-unit line drawings. "O x,y,r" is a circle. ---------- */
   var ICONS = {
     doc: 'M6 3h9l4 4v14H6z M15 3v4h4 M9 12h7 M9 16h7',
+    home: 'M4 11.5L12 4l8 7.5 M6.5 9.5V20h11V9.5 M10 20v-5.5h4V20',
+    sun: 'O12,12,4 M12 2.5v2.5 M12 19v2.5 M2.5 12H5 M19 12h2.5 M5.3 5.3l1.8 1.8 M16.9 16.9l1.8 1.8 M5.3 18.7l1.8-1.8 M16.9 7.1l1.8-1.8',
+    moon: 'M19 14.5A7.5 7.5 0 0 1 9.5 5a7.5 7.5 0 1 0 9.5 9.5z',
     chat: 'M4 5h16v11H9l-5 4z M8 9h8 M8 12h5',
     person: 'O12,8,3.5 M5 20c1-4 4-6 7-6s6 2 7 6',
     people: 'O8.5,9,3 M3 19c.8-3 3-4.5 5.5-4.5S13 16 14 19 O16,8,2.6 M16 13.6c2.4.2 4.2 1.8 5 5',
@@ -56251,6 +56458,8 @@ window.FIGPLACE = Object.assign(window.FIGPLACE || {}, {
        info: stop -> { goals: [html], fig: id, quiz: { q, opts, a, why }, pred: { ask, reveal }, summary },
        onDone: (stop, on) -> void      // the page marks it, then mounts again
        goClass, doneClass              // extra classes for the two buttons
+       compact                         // the app's Today page: a slim strip of stops and one
+                                       // "Up next" card; the worksheet keeps the full trail
      })
 
    Goal ticks, warm-up answers and notes are this browser's own: they help
@@ -56274,7 +56483,8 @@ window.FIGPLACE = Object.assign(window.FIGPLACE || {}, {
       ship: 'By the end of this week you will have', progress: '{d} of {n} stops done',
       weekDone: 'Week {n} is done. Well done.', weekDoneTip: 'Your next week opens as soon as you start its first stop.',
       marked: 'Marked as done:', undo: 'Undo', prev: 'Previous stop', next: 'Next stop', min: 'min', h: 'h', trail: 'The stops of this week',
-      keep: 'You keep', ask: 'Take it to work: three questions for your team'
+      keep: 'You keep', ask: 'Take it to work: three questions for your team',
+      upNext: 'Up next', later: 'Later this week', warmUp: 'Warm up with one question first', predUp: 'Before you start, make a guess', optional: 'optional'
     },
     hi: {
       thisWeek: 'Is hafte', week: 'Hafta', stopOf: 'Stop {i} / {n}', here: 'Aap yahan hain',
@@ -56290,7 +56500,8 @@ window.FIGPLACE = Object.assign(window.FIGPLACE || {}, {
       ship: 'Is hafte ke end tak aapke paas hoga', progress: '{n} mein se {d} stop ho gaye',
       weekDone: 'Hafta {n} poora hua. Shabaash.', weekDoneTip: 'Agla hafta uska pehla stop shuru karte hi khul jaata hai.',
       marked: 'Ho gaya mark kiya:', undo: 'Undo', prev: 'Pichhla stop', next: 'Agla stop', min: 'min', h: 'ghante', trail: 'Is hafte ke stop',
-      keep: 'Aapke paas rahega', ask: 'Kaam par le jaaiye: team ke liye teen sawaal'
+      keep: 'Aapke paas rahega', ask: 'Kaam par le jaaiye: team ke liye teen sawaal',
+      upNext: 'Aage yeh', later: 'Is hafte baad mein', warmUp: 'Pehle ek sawaal se warm-up kijiye', predUp: 'Shuru karne se pehle ek guess lagaiye', optional: 'optional'
     }
   };
   var KIND_IC = { read: 'book', look: 'loop' };
@@ -56330,13 +56541,23 @@ window.FIGPLACE = Object.assign(window.FIGPLACE || {}, {
     st.sel = sel;
     var doneN = stops.filter(function (s) { return s.done; }).length;
 
+    var compact = !!cfg.compact;
     box.innerHTML = '';
     box.classList.add('tr-week');
+    box.classList.toggle('compact', compact);
     box.setAttribute('data-week', cfg.week ? cfg.week.n : '');
 
     /* the head: the week as a drawing, its name, why it matters, and a ring for how far */
     var wk = cfg.week || {}, pct = n ? doneN / n : 0, R = 22, C = 2 * Math.PI * R;
     var head = el('div', 'tr-head');
+    if (compact) {
+      /* the page above already says hello and why; the strip only names the week and how far */
+      var hc = el('div', 'tr-hm');
+      hc.appendChild(el('span', 'tr-kick', esc(L.thisWeek + ' · ' + L.week + ' ' + (wk.n || ''))));
+      hc.appendChild(el('h2', 'tr-title', esc(wk.title || '')));
+      head.appendChild(hc);
+      head.appendChild(el('span', 'tr-prog', '<b>' + doneN + '</b>/' + n + ' <span>' + esc(fill(L.progress, { d: doneN, n: n }).replace(/^\d+\s*(of|mein se)?\s*\d+\s*/, '')) + '</span>'));
+    } else {
     head.appendChild(el('div', 'tr-art', icon(window.FIGS && window.FIGS.pick ? window.FIGS.pick(wk.title || '') : 'flag', 'tr-art-svg')));
     var hm = el('div', 'tr-hm');
     hm.appendChild(el('span', 'tr-kick', esc(L.thisWeek + ' · ' + L.week + ' ' + (wk.n || ''))));
@@ -56346,6 +56567,7 @@ window.FIGPLACE = Object.assign(window.FIGPLACE || {}, {
     head.appendChild(el('div', 'tr-ring', '<svg viewBox="0 0 56 56" aria-hidden="true"><circle class="bg" cx="28" cy="28" r="' + R + '"/>' +
       '<circle class="fg" cx="28" cy="28" r="' + R + '" stroke-dasharray="' + r1(C * pct) + ' ' + r1(C) + '" transform="rotate(-90 28 28)"/></svg>' +
       '<b>' + doneN + '/' + n + '</b><span class="tr-rl">' + esc(fill(L.progress, { d: doneN, n: n })) + '</span>'));
+    }
     box.appendChild(head);
 
     if (st.flash) {
@@ -56363,6 +56585,25 @@ window.FIGPLACE = Object.assign(window.FIGPLACE || {}, {
     var card = el('div', 'tr-card'); card.setAttribute('role', 'tabpanel'); card.id = (box.id || 'tr') + '-card';
     box.appendChild(card);
 
+    function strip() {
+      map.classList.add('tr-strip');
+      stops.forEach(function (s, idx) {
+        var b = el('button', 'tr-stop k-' + s.kind + (s.done ? ' done' : '') + (idx === firstOpen ? ' now' : '') + (idx === sel ? ' sel' : ''));
+        b.type = 'button'; b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', String(idx === sel));
+        b.setAttribute('aria-controls', card.id); b.setAttribute('data-stop', s.id); b.tabIndex = idx === sel ? 0 : -1;
+        b.setAttribute('aria-label', fill(L.stopOf, { i: idx + 1, n: n }) + ': ' + s.title + (s.done ? ' (' + L.doneTag + ')' : ''));
+        b.title = (L.kinds[s.kind] || '') + ': ' + s.title;
+        b.innerHTML = '<span class="tr-dot">' + (s.done ? '<i class="tr-ok">✓</i>' : icon(pickIcon(s), 'tr-ic')) + '</span>' +
+          '<span class="tr-lb"><em>' + esc(L.kinds[s.kind] || '') + '</em>' + esc(s.title) + '</span>';
+        b.addEventListener('click', function () { choose(idx, true); });
+        b.addEventListener('keydown', function (e) {
+          var to = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? idx + 1 : e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? idx - 1 : e.key === 'Home' ? 0 : e.key === 'End' ? n - 1 : null;
+          if (to == null || to < 0 || to >= n) return;
+          e.preventDefault(); choose(to, true); var nb = map.querySelectorAll('.tr-stop')[to]; if (nb) nb.focus();
+        });
+        map.appendChild(b);
+      });
+    }
     function layout() {
       var W = Math.max(260, map.clientWidth || box.clientWidth || 600), vert = W / Math.max(n, 1) < 96, pts = [], H;
       map.classList.toggle('vert', vert);
@@ -56406,9 +56647,9 @@ window.FIGPLACE = Object.assign(window.FIGPLACE || {}, {
       drawCard(card, cfg, stops, idx, firstOpen, st, L, choose);
       if (user && card.getBoundingClientRect().top > window.innerHeight - 120) card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
-    layout();
+    if (compact) strip(); else layout();
     choose(sel, false);
-    if (window.ResizeObserver && !box._ro) {
+    if (!compact && window.ResizeObserver && !box._ro) {
       var last = map.clientWidth;
       box._ro = new ResizeObserver(function () { var w = map.clientWidth; if (w && Math.abs(w - last) > 30) { last = w; if (box._tr && box._tr.cfg) mount(box, box._tr.cfg); } });
       box._ro.observe(box);
@@ -56437,6 +56678,7 @@ window.FIGPLACE = Object.assign(window.FIGPLACE || {}, {
     if (s.what) cm.appendChild(el('p', 'tr-what', esc(s.what)));
     top.appendChild(cm);
     card.appendChild(top);
+    if (cfg.compact) { slimCard(card, cfg, s, idx, firstOpen, st, L, inf, mem, cm); return; }
 
     /* what you will be able to do: cards you tick when you already can */
     var goals = (inf.goals || []).slice(0, 4);
@@ -56504,6 +56746,42 @@ window.FIGPLACE = Object.assign(window.FIGPLACE || {}, {
     nx.addEventListener('click', function () { choose(idx + 1, false); });
     nav.appendChild(pv); nav.appendChild(nx); act.appendChild(nav);
     card.appendChild(act);
+  }
+
+  /* The Today page's card: what this stop is, in a sentence that invites rather
+     than instructs, one big button, a quiet "done", and the warm-up folded
+     away for whoever wants it. Everything else is inside the lesson. */
+  function slimCard(card, cfg, s, idx, firstOpen, st, L, inf, mem, cm) {
+    var lead = el('span', 'tr-lead' + (idx === firstOpen ? ' next' : ''), esc(s.done ? '✓ ' + L.doneTag : idx === firstOpen ? L.upNext : L.later));
+    cm.insertBefore(lead, cm.firstChild);
+    /* the strip above already says which stop this is */
+    var meta = cm.querySelector('.tr-meta');
+    if (meta) meta.innerHTML = '<span class="tr-kind">' + esc(L.kinds[s.kind] || '') + '</span>' + (s.mins ? ' <span>· ~' + esc(mins(s.mins, L)) + '</span>' : '');
+    var w = cm.querySelector('.tr-what');
+    if (inf.blurb) { if (w) w.innerHTML = rich(inf.blurb); else cm.appendChild(el('p', 'tr-what', rich(inf.blurb))); }
+    var act = el('div', 'tr-act');
+    if (s.href) {
+      var go = el('a', 'tr-go' + (cfg.goClass ? ' ' + cfg.goClass : ''), esc((L.open[s.kind] || L.open.chapter) + ' →'));
+      go.href = s.href; go.setAttribute('data-title', s.title); act.appendChild(go);
+    }
+    if (cfg.onDone) {
+      var db = el('button', 'tr-done' + (s.done ? ' undo' : '') + (cfg.doneClass ? ' ' + cfg.doneClass : ''), esc(s.done ? L.notDone : L.doneNext));
+      db.type = 'button';
+      db.addEventListener('click', function () {
+        if (s.done) { st.flash = null; st.sel = idx; cfg.onDone(s, false); return; }
+        st.flash = { stop: s, title: s.title }; st.sel = null; cfg.onDone(s, true);
+      });
+      act.appendChild(db);
+    }
+    cm.appendChild(act);
+    if (s.kind === 'look') card.appendChild(look(s, mem, L));
+    var warm = inf.quiz && inf.quiz.opts && inf.quiz.opts.length ? quiz(s, inf.quiz, mem, L) : inf.pred && inf.pred.ask ? pred(s, inf.pred, mem, L) : null;
+    if (warm) {
+      var d = el('details', 'tr-warm');
+      if (mem.q[s.id] != null) d.open = true;
+      d.appendChild(el('summary', null, icon('bolt', 'tr-ksvg') + '<span>' + esc(inf.quiz ? L.warmUp : L.predUp) + '</span><em>' + esc(L.optional) + '</em>'));
+      d.appendChild(warm); card.appendChild(d);
+    }
   }
 
   /* a warm-up question that answers back at once */
@@ -57964,8 +58242,7 @@ function dashboard(){
   /* One step at a time: unless the learner asked to see everything, the
      home is the step they are on, and a way to see the rest. */
   if(window.FOCUS_CARD && !window.HOME_ALL()){
-    const f=h('div',{class:'wrap'});
-    f.appendChild(h('p',{class:'signpost home',text:TR('This is your home. It shows only this week, as a trail of stops. Tap a stop to work on it here, then mark it done.')}));
+    const f=h('div',{class:'wrap today'});
     const fc=window.FOCUS_CARD(); if(fc) f.appendChild(fc);
     f.appendChild(h('p',{class:'fall'},[h('button',{class:'linkbtn showall',onclick:()=>window.HOME_ALL(true)},TR('See the whole course')+' \u203a')]));
     return f;
@@ -60338,8 +60615,11 @@ function stepTitle(x){ const hi=S.lang==='hi'; return x.kind==='chapter'?x.num+'
    with one button to open it and one to say it is done. Future weeks and the
    chapter outline stay behind "See the whole course". */
 function trailInfo(st){
+  if(st.kind==='read'){ const b=((window.BOOK||{}).list||[]).find(x=>x.file===st.book);
+    return b?{blurb:S.lang==='hi'&&b.summaryHi?b.summaryHi:b.summary}:{}; }
   if(st.kind!=='chapter'||!byId[st.ch]) return {};
   const c=byId[st.ch], o={};
+  if(c.concept) o.blurb=T(c.concept);
   const keep=(c.plan&&c.plan.artifact)||(c.capstone&&c.capstone.title); if(keep) o.keep=T(keep);
   const ask=c.ask||(window.ASK||{})[c.id]; if(ask) o.ask=ask.map(q=>T(q));
   if((c.takeaway||[]).length) o.goals=c.takeaway.slice(0,4).map(t=>T(t));
@@ -60352,6 +60632,52 @@ function trailInfo(st){
   else { const pb=(c.story||[]).find(b=>Array.isArray(b)&&b[0]==='pred'); if(pb&&pb[1]&&pb[1].ask) o.pred={ask:T(pb[1].ask),reveal:T(pb[1].reveal)}; }
   return o;
 }
+/* The Today page (Dec 2026, "make it welcoming"): a hello, how far you have
+   come in two chips, this week as a slim strip with one "Up next" card and
+   one big button, and where the course is taking you. The full trail with
+   goals and pictures stays on the worksheet; the lesson has all of it too. */
+function greeting(){ const h=new Date().getHours(); return T(h<5?'Good evening':h<12?'Good morning':h<17?'Good afternoon':'Good evening'); }
+function helloHero(R,nx){
+  const pr=R.progressOf(S,R.STEPS), fresh=pr.done===0, sd=window.ENG&&window.ENG.streakDetail?window.ENG.streakDetail(S):{days:0};
+  const mins=nx&&nx.mins?nx.mins:10, total=(R.WEEKS||[]).length;
+  const sub=!nx?T('You have finished every step on your route.')
+    :fresh?T('Learn to build and ship AI products, one small step at a time. No code to start, nothing to install. Your first step takes about {m} minutes.').replace('{m}',mins)
+    :sd.days>1?T('{n} days in a row. One step today keeps it going.').replace('{n}',sd.days)
+    :T('Pick up where you left off. One step is enough for today.');
+  const icon=n=>h('span',{class:'hic',html:window.FIGS&&window.FIGS.iconSvg?window.FIGS.iconSvg(n,'hicsvg'):''});
+  return h('header',{class:'hello'+(fresh?' fresh':'')},[
+    h('div',{class:'hellotext'},[
+      h('p',{class:'hdate',text:new Date().toLocaleDateString(S.lang==='hi'?'en-IN':undefined,{weekday:'long',day:'numeric',month:'long'})}),
+      h('h1',{text:fresh?T('Welcome to AI From Zero'):greeting()+'.'}),
+      h('p',{class:'hsub',text:sub}),
+      h('div',{class:'hchips'},[
+        /* a reason to come back tomorrow: days in a row */
+        h('span',{class:'hchip fstreak'+(sd.days?' on':'')},[icon('bolt'),
+          sd.days?h('span',{class:'fsdays',text:String(sd.days)}):null,
+          h('span',{text:sd.days>1?T('days in a row'):sd.days===1?T('day in a row'):T('Start your streak today')})]),
+        nx?h('span',{class:'hchip'},[icon('map'),h('span',{text:T('Week {w} of {n}').replace('{w}',nx.week).replace('{n}',total)})]):null,
+        nx&&!fresh?h('span',{class:'hchip'},[icon('clock'),h('span',{text:T('Today: about {m} min').replace('{m}',mins)})]):null])]),
+    h('div',{class:'helloart','aria-hidden':'true',html:HELLO_ART})]);
+}
+/* a sunrise over a path with a flag at the end: the course as a walk you can finish */
+const HELLO_ART='<svg viewBox="0 0 220 150" class="hart"><defs><linearGradient id="hsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--sun-1)"/><stop offset="1" style="stop-color:var(--sun-2)"/></linearGradient></defs>'+
+  '<circle class="ha-sun" cx="150" cy="72" r="34" fill="url(#hsky)"/>'+
+  '<path class="ha-h1" d="M0 118 C40 96 70 104 104 92 S170 70 220 80 V150 H0Z"/>'+
+  '<path class="ha-h2" d="M0 132 C50 116 96 126 140 112 S200 104 220 108 V150 H0Z"/>'+
+  '<path class="ha-path" d="M20 146 C60 132 90 140 120 124 S168 104 186 92"/>'+
+  '<circle class="ha-you" cx="20" cy="146" r="5"/><path class="ha-pole" d="M186 92 V62"/><path class="ha-flag" d="M186 62 L204 68 L186 75Z"/></svg>';
+/* where the course is taking you: the months as one bar, this month lit */
+function journeyBar(R,nx){
+  const M=R.MONTHS||[]; if(!M.length||!nx) return null;
+  const cur=Math.max(0,M.findIndex(m=>nx.week>=m.from&&nx.week<=m.to)), last=M[M.length-1];
+  const strip=n=>T(n).replace(/^(Month|Mahina)\s*\d+:\s*/,'');
+  return h('section',{class:'journey','aria-label':T("Where you're headed")},[
+    h('div',{class:'jhead'},[h('span',{class:'jlbl',text:T("Where you're headed")}),
+      h('span',{class:'jnow',text:T('Month {m} of {n}').replace('{m}',cur+1).replace('{n}',M.length)+' · '+strip(M[cur].name)})]),
+    h('div',{class:'jbar'},M.map((m,i)=>h('span',{class:'jseg'+(i<cur?' done':i===cur?' now':''),title:T(m.name)}))),
+    h('p',{class:'jend'},[h('span',{class:'hic',html:window.FIGS&&window.FIGS.iconSvg?window.FIGS.iconSvg('flag','hicsvg'):''}),
+      h('span',{},[h('b',{text:T('By week {n}').replace('{n}',last.to)+': '}),strip(last.name)])])]);
+}
 function focusCard(){
   const R=window.ROUTE; if(!R||!R.nextStep) return null;
   S.steps=S.steps||{}; S.read=S.read||{};
@@ -60360,19 +60686,21 @@ function focusCard(){
   const draw=()=>{
     box.innerHTML='';
     const nx=R.nextStep(S);
+    box.appendChild(helloHero(R,nx));
     if(!nx){ box.appendChild(h('h2',{class:'ftitle',text:T('You have finished every step on your route.')})); }
     else {
       const wk=(R.WEEKS||[]).find(w=>w.n===nx.week)||{n:nx.week,steps:[nx]};
       const stops=wk.steps.map(st=>({id:st.id,kind:['chapter','read','try'].includes(st.kind)?st.kind:'look',title:stepTitle(st),mins:st.mins,
         what:st.what?T(st.what):'',done:R.progressOf(S,[st]).done===1,href:R.stepHref(st,hi).replace(/^\/app\/(#\/)/,'$1'),st}));
       box.appendChild(tbox);
-      window.TRAIL.mount(tbox,{lang:hi?'hi':'en',week:{n:wk.n,title:T(wk.title||''),why:T(wk.why||wk.job||''),ship:T(wk.ship||'')},stops,
+      window.TRAIL.mount(tbox,{lang:hi?'hi':'en',compact:true,week:{n:wk.n,title:T(wk.title||''),why:T(wk.why||wk.job||''),ship:T(wk.ship||'')},stops,
         info:x=>trailInfo(x.st),goClass:'fopen',doneClass:'fdone',
         onDone:(x,on)=>{
           const key=stepKey(x.st); S[key[0]]=S[key[0]]||{};
           if(on){ S[key[0]][key[1]]=key[0]==='done'?true:Date.now(); if(key[0]==='done') S.sittings.push({ch:x.st.ch,at:Date.now()}); }
           else if(key[0]==='done') S.done[key[1]]=false; else delete S[key[0]][key[1]];
           save(); updateProgress(); draw(); }});
+      const jb=journeyBar(R,nx); if(jb) box.appendChild(jb);
     }
     /* a path chosen on #/paths: one line, with its next chapter */
     const P=S.path&&window.PATHS&&pathOf(S.path);
@@ -60384,11 +60712,6 @@ function focusCard(){
       h('a',{href:'#/#routepick',onclick:()=>{S.homeAll=true;save();}},T('Change route')+' →'),' \u00b7 ',
       h('a',{href:'#/paths'},T('Paths by goal')+' →'),' \u00b7 ',
       h('a',{href:'#/offline'},T('Use it offline')+' →')]));
-    /* a reason to come back tomorrow: days in a row */
-    const sd=window.ENG&&window.ENG.streakDetail?window.ENG.streakDetail(S):{days:0};
-    box.appendChild(h('p',{class:'fstreak'},[
-      h('span',{class:'fsdays',text:String(sd.days||0)}),
-      h('span',{text:sd.days>1?T('days in a row. Keep it going: one step today is enough.'):sd.days===1?T('day so far. Come back tomorrow to make it two.'):T('Do one step today to start your streak.')})]));
   };
   draw();
   return box;
@@ -60408,7 +60731,7 @@ function renderChapter(c){
       /* The playbook's chapters are measured in hours of work, not minutes of
          reading, and saying "one sitting" of a 14-hour chapter is a lie. */
       h('span',{text:c.minutes>=120?'~'+Math.round(c.minutes/60)+' hours':'~'+c.minutes+' min'}),
-      h('span',{class:'dot'}),h('span',{text:c.minutes>=120?'several sittings':'one sitting'})]),
+      h('span',{class:'dot'}),h('span',{text:T(c.minutes>=120?'Several sittings':'One sitting')})]),
     h('div',{class:'chnum',text:String(c.num).padStart(2,'0')}),
     h('h1',{text:T(c.title)}),
     /* on a phone the summary shows three lines; a tap shows the rest */
@@ -61075,6 +61398,7 @@ function lessonize(w,c){
     const hi=S.lang==='hi';
     done.append(
       h('div',{class:'ldburst','aria-hidden':'true'},[h('span',{class:'ldcheck',text:'✓'})].concat(Array.from({length:12},(_,k)=>h('i',{style:'--a:'+(k*30)+'deg'})))),
+      h('p',{class:'ldcheer',text:T(['Nice work.','Well done.','Good going.','One more step behind you.'][(String(c.num).charCodeAt(0)+String(c.num).length)%4])}),
       h('h2',{class:'ldtitle',text:T('Chapter {n} done').replace('{n}',c.num)}),
       h('p',{class:'ldsub',text:T(c.title)}),
       (c.takeaway||[]).length?h('div',{class:'ldcan'},[h('h3',{text:T('You can now')}),h('ul',{class:'plain'},c.takeaway.map(t=>h('li',{html:T(t)})))]):null,
@@ -61180,9 +61504,13 @@ function evidenceBlock(c){
 }
 
 function sittingGuard(){
-  const today=S.sittings.filter(s=>Date.now()-s.at<10*3600*1000).length;
-  if(today>=2)return '<div class="callout" style="border-left-color:var(--red)"><span class="lbl">Standing rule one</span><p>That is '+today+' chapters in one sitting. The rule exists because the energy you spend tonight is the energy that brings you back next time. Stop here.</p></div>';
-  if(today===1)return '<p class="dim" style="font-size:.85rem">One chapter done this sitting. The rule says stop — come back tomorrow.</p>';
+  /* Standing rule one, kept but measured in time, not chapters: a ten-minute
+     chapter is no reason to stop, and the rule should never sit under a
+     "Next" button telling you to go away (Dec 2026, "make it motivating"). */
+  const recent=S.sittings.filter(s=>Date.now()-s.at<10*3600*1000);
+  const mins=recent.reduce((a,s)=>a+((byId[s.ch]||{}).minutes||30),0);
+  if(recent.length>=3||mins>=180)return '<div class="callout" style="border-left-color:var(--red)"><span class="lbl">'+T('Standing rule one')+'</span><p>'+T('That is {n} chapters in one sitting. The rule exists because the energy you spend tonight is the energy that brings you back next time. Stop here.').replace('{n}',recent.length)+'</p></div>';
+  if(mins>=75)return '<p class="dim" style="font-size:.9rem">'+T('Good work today. This is a good place to stop: your place is saved for tomorrow.')+'</p>';
   return '';
 }
 
@@ -62628,6 +62956,8 @@ function renderRail(){
     h('a',{href:'#/',style:'text-decoration:none;color:inherit'},[h('h1',{text:'AI From Zero'})]),
     h('a',{class:'prog',href:'#/',style:'display:block;text-decoration:none;color:inherit'},[h('div',{class:'bar'},[h('i',{style:'width:'+(pr?pr.pct:0)+'%'})]),
       h('span',{class:'pct',text:pr?progressText(pr):''})])]));
+  /* line icons in the menu, not text symbols (Dec 2026, "make it welcoming") */
+  const ico=n=>window.FIGS&&window.FIGS.iconSvg?window.FIGS.iconSvg(n,'navsvg'):'';
   const here0='#'+(location.hash.split('#')[1]||'/');
   /* the course's three views (by week, by part, by goal) are one place in the menu */
   const here=['#/library','#/paths','#/placement'].includes(here0)?'#/start':here0;
@@ -62635,7 +62965,7 @@ function renderRail(){
     const s=h('div',{class:'railsec'+(cls?' '+cls:'')},[h('h2',{text:T(title)})]);
     s.appendChild(h('ul',{class:'navlist'},items.map(([href,num,label])=>
       h('li',{},[h('a',{href,class:here===href?'on':''},[
-        h('span',{class:'nnum',text:num}),h('span',{style:'flex:1',text:T(label)})])]))));
+        h('span',{class:'nnum',html:ico(num)}),h('span',{style:'flex:1',text:T(label)})])]))));
     return s;};
   const dueN=window.ENG?window.ENG.dueList(S).length:0;
 
@@ -62648,20 +62978,20 @@ function renderRail(){
      its three views, and the project. The book, the worksheet and the plan
      are other formats of the same course, so they sit together, quietly. */
   r.appendChild(sec('Learn',[
-    ['#/','◉','Today'],
-    ['#/start','▸','The course'],
-    ['#/project','◈','Your project']]));
+    ['#/','home','Today'],
+    ['#/start','map','The course'],
+    ['#/project','rocket','Your project']]));
 
   r.appendChild(sec('Practise',[
-    ['#/practice','▶','Practice questions'],
-    ['#/interview','◇','Interview practice'],
-    ['#/skills','▦','My skills'],
-    ['#/setup','⚙','Connect a model']]));
+    ['#/practice','target','Practice questions'],
+    ['#/interview','chat','Interview practice'],
+    ['#/skills','chart','My skills'],
+    ['#/setup','key','Connect a model']]));
 
   r.appendChild(sec('Other formats',[
-    ...(bookHere()?[[bookBase(),'❝','Read it as a story']]:[]),
-    [S.lang==='hi'?'/worksheet/hi/':'/worksheet/','▤','Worksheet to print and tick'],
-    ['/plan/','▦','Plan with dates and reviews']],'railformats'));
+    ...(bookHere()?[[bookBase(),'book','Read it as a story']]:[]),
+    [S.lang==='hi'?'/worksheet/hi/':'/worksheet/','doc','Worksheet to print and tick'],
+    ['/plan/','clock','Plan with dates and reviews']],'railformats'));
 
   const openMore=!!S.railmore;
   const nDraft=window.STUDIO?window.STUDIO.dirtyKinds().length:0;
@@ -62711,7 +63041,7 @@ function renderRail(){
   r.appendChild(more);
   /* colours live with the other settings, not in the top bar (Dec 2026 UX audit) */
   r.appendChild(h('div',{class:'railfoot'},[h('button',{class:'railtheme',id:'themebtn','aria-label':T('Theme'),onclick:()=>{
-    S.theme=S.theme==='dark'?'light':S.theme==='light'?null:'dark';save();applyTheme();}},[h('span',{class:'thic','aria-hidden':'true',text:'◐ '}),h('span',{class:'thtx',text:T('Theme')})])]));
+    S.theme=S.theme==='dark'?'light':S.theme==='light'?null:'dark';save();applyTheme();}},[h('span',{class:'thic','aria-hidden':'true',html:ico(S.theme==='dark'?'sun':'moon')}),h('span',{class:'thtx',text:T('Theme')})])]));
   try{ applyTheme(); }catch(e){}
 }
 
@@ -63593,7 +63923,8 @@ function applyTheme(){
   else document.documentElement.removeAttribute('data-theme');
   const b=$('#themebtn');
   const lbl=S.theme==='dark'?'Light':S.theme==='light'?'Dark':'Theme';
-  if(b){ const t=b.querySelector('.thtx'); if(t) t.textContent=lbl; else b.textContent=lbl; b.title=lbl; }
+  if(b){ const t=b.querySelector('.thtx'); if(t) t.textContent=lbl; else b.textContent=lbl; b.title=lbl;
+    const ic=b.querySelector('.thic'); if(ic&&window.FIGS&&window.FIGS.iconSvg) ic.innerHTML=window.FIGS.iconSvg(S.theme==='dark'?'sun':'moon','navsvg'); }
 }
 
 /* The button says the language you would switch to, like the theme button. */

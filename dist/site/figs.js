@@ -1307,6 +1307,9 @@ window.FIGPLACE = Object.assign(window.FIGPLACE || {}, {
   /* ---------- icons: 24-unit line drawings. "O x,y,r" is a circle. ---------- */
   var ICONS = {
     doc: 'M6 3h9l4 4v14H6z M15 3v4h4 M9 12h7 M9 16h7',
+    home: 'M4 11.5L12 4l8 7.5 M6.5 9.5V20h11V9.5 M10 20v-5.5h4V20',
+    sun: 'O12,12,4 M12 2.5v2.5 M12 19v2.5 M2.5 12H5 M19 12h2.5 M5.3 5.3l1.8 1.8 M16.9 16.9l1.8 1.8 M5.3 18.7l1.8-1.8 M16.9 7.1l1.8-1.8',
+    moon: 'M19 14.5A7.5 7.5 0 0 1 9.5 5a7.5 7.5 0 1 0 9.5 9.5z',
     chat: 'M4 5h16v11H9l-5 4z M8 9h8 M8 12h5',
     person: 'O12,8,3.5 M5 20c1-4 4-6 7-6s6 2 7 6',
     people: 'O8.5,9,3 M3 19c.8-3 3-4.5 5.5-4.5S13 16 14 19 O16,8,2.6 M16 13.6c2.4.2 4.2 1.8 5 5',

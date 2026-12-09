@@ -40,10 +40,4 @@ Object.assign(window.HING = window.HING || {}, {
     "Apne home par wapas",
   "Look back over the chapter":
     "Chapter par phir se nazar daaliye",
-  "days in a row. Keep it going: one step today is enough.":
-    "din lagaatar. Ise jaari rakhiye: aaj ek step kaafi hai.",
-  "day so far. Come back tomorrow to make it two.":
-    "din ab tak. Kal phir aaiye taaki yeh do ho jaayein.",
-  "Do one step today to start your streak.":
-    "Apni streak shuru karne ke liye aaj ek step kijiye."
 });

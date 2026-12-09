@@ -2543,10 +2543,17 @@ console.log('\n— what to study now: this week as a trail —');
   await d.page.setViewportSize({ width: 390, height: 844 });
   await boot(d.page, '#/');
   await d.page.waitForSelector('.focus .tr-stop');
-  const ph = await d.page.evaluate(() => ({ vert: document.querySelector('.focus .tr-map').classList.contains('vert'), wide: document.documentElement.scrollWidth <= 392,
-    stops: document.querySelectorAll('.focus .tr-stop').length, steps: window.ROUTE.WEEKS[0].steps.length }));
-  ok(ph.vert && ph.wide && ph.stops === ph.steps, 'on a phone the week runs down the screen, one stop per step, with no sideways scroll', JSON.stringify(ph));
+  /* Dec 2026 ("make it welcoming"): on the Today page the week is one slim strip, and the
+     hello, the week and the button to start all fit on the first screen of a phone */
+  const ph = await d.page.evaluate(() => { const strip = document.querySelector('.focus .tr-map.tr-strip'), stops = [...document.querySelectorAll('.focus .tr-stop')];
+    return { strip: !!strip, oneRow: new Set(stops.map(b => Math.round(b.getBoundingClientRect().top))).size === 1, wide: document.documentElement.scrollWidth <= 392,
+      stops: stops.length, steps: window.ROUTE.WEEKS[0].steps.length, cta: Math.round(document.querySelector('.focus a.fopen').getBoundingClientRect().bottom), vh: innerHeight }; });
+  ok(ph.strip && ph.oneRow && ph.wide && ph.stops === ph.steps, 'on a phone the week is one row of stops, one per step, with no sideways scroll', JSON.stringify(ph));
+  ok(ph.cta <= ph.vh, 'and the button to start is on the first screen', JSON.stringify(ph));
   await d.page.locator('.focus .tr-stop').nth(3).click();
+  /* the warm-up is folded, one tap away */
+  ok(await d.page.evaluate(() => !!document.querySelector('.focus details.tr-warm:not([open])')), 'the warm-up question waits behind one tap');
+  await d.page.locator('.focus details.tr-warm > summary').click();
   await d.page.waitForSelector('.focus .tr-quiz .tr-opt');
   await d.page.locator('.focus .tr-opt').nth(1).click();
   ok(await d.page.evaluate(() => /Not quite|Right/.test(document.querySelector('.focus .tr-fb').textContent) && !!document.querySelector('.focus .tr-again')), 'the app\u2019s stops answer back too, with a way to try again');
@@ -2731,6 +2738,42 @@ console.log('\n— one course, one lesson template, one numbering scheme —');
   ok(/<title>[^<]*· Story 1 ·/.test(bk) && /<title>[^<]*· Kahani 1 ·/.test(bh) && /class="eyebrow"><span class="num">1<\/span><span>Story 1/.test(bk), 'the book calls its chapters Stories, in both languages');
   const wsh = await (await fetch(B + '/worksheet/')).text();
   ok(/Story book/.test(wsh) || /Story \d/.test(wsh), 'and so does the worksheet');
+}
+
+/* Dec 2026, "it still looks cluttered and not motivating": the Today page says
+   hello, shows progress as wins, puts one Up next card in front, and says where
+   the course leads. Finishing a short lesson never tells you to go away. */
+console.log('\n— a welcoming Today page, and a finish that cheers —');
+{
+  const d = await newDevice(false);
+  await boot(d.page, '#/');
+  const t = await d.page.evaluate(() => ({ h1: (document.querySelector('.focus .hello h1') || {}).textContent, sub: (document.querySelector('.focus .hello .hsub') || {}).textContent || '',
+    chips: [...document.querySelectorAll('.focus .hchip')].map(c => c.textContent.trim()), segs: document.querySelectorAll('.focus .journey .jseg').length,
+    now: [...document.querySelectorAll('.focus .journey .jseg')].findIndex(x => x.classList.contains('now')), end: (document.querySelector('.focus .journey .jend') || {}).textContent || '',
+    lead: (document.querySelector('.focus .tr-lead') || {}).textContent, meta: (document.querySelector('.focus .tr-card .tr-meta') || {}).textContent || '',
+    what: (document.querySelector('.focus .tr-card .tr-what') || {}).textContent || '', hint: !!document.querySelector('#main .signpost.home'),
+    icons: document.querySelectorAll('#rail .navlist .nnum svg').length, glyphs: [...document.querySelectorAll('#rail .navlist .nnum')].filter(n => /[◉▸◈▶◇▦⚙❝▤]/.test(n.textContent)).length }));
+  ok(t.h1 === 'Welcome to AI From Zero' && /one small step at a time/.test(t.sub), 'a first visit is welcomed, with what the course is and how small the first step is', JSON.stringify(t));
+  ok(t.chips.some(c => /Start your streak today/.test(c)) && t.chips.some(c => /^Week 1 of \d+$/.test(c)), 'progress shows as a streak and a week, not a wall of steps', JSON.stringify(t.chips));
+  ok(t.segs === 6 && t.now === 0 && /By week \d+: Ship it, and get the job/.test(t.end), 'and where the course leads: six months, this one lit, ending in the job', JSON.stringify(t));
+  ok(t.lead === 'Up next' && !/Stop \d/.test(t.meta) && /ten minutes/.test(t.what) && !/Read the chapter and answer the boxes/.test(t.what),
+     'one Up next card that invites, in the chapter’s own words, not instructions', JSON.stringify(t));
+  ok(!t.hint, 'no "This is your home" explainer in front of it');
+  ok(t.icons >= 10 && t.glyphs === 0, 'the menu uses line icons, not text symbols', JSON.stringify(t));
+  /* after a step, the hello becomes a greeting */
+  await d.page.locator('.focus button.fdone').click();
+  await d.page.waitForTimeout(300);
+  ok(await d.page.evaluate(() => /^Good (morning|afternoon|evening)\.$/.test(document.querySelector('.focus .hello h1').textContent) && /1/.test(document.querySelector('.focus .hchip.fstreak').textContent)),
+     'once you have started, it greets you and counts your streak');
+  /* a short lesson finished: a cheer, and no "the rule says stop" under the Next button */
+  await d.page.evaluate(() => { delete window.STORE.S.done.ch0; window.STORE.S.sittings = []; window.STORE.flush(); });
+  await boot(d.page, '#/ch/ch0', { lesson: true });
+  while (await d.page.locator('.lpart.on .lnext').count()) { await d.page.locator('.lpart.on .lnext').click(); await d.page.waitForTimeout(120); }
+  await d.page.locator('.lpart.on .lfinish').click();
+  await d.page.waitForTimeout(400);
+  const fin = await d.page.evaluate(() => ({ cheer: (document.querySelector('.ldcheer') || {}).textContent || '', guard: (document.querySelector('.ldguard') || {}).textContent || '', next: !!document.querySelector('.ldnext') }));
+  ok(/\w/.test(fin.cheer) && fin.next && !/stop/i.test(fin.guard), 'finishing a ten-minute lesson cheers and points to the next step, with no stop sign', JSON.stringify(fin));
+  await d.ctx.close();
 }
 
 await browser.close();
