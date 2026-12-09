@@ -1,11 +1,11 @@
 /* Hinglish: gap package B1 (Part V runnable beats, the project page, route callouts). Keyed on the exact English line. */
 Object.assign(window.HING = window.HING || {}, {
-  'Do units 9.3 and 9.6, then the capstone. Read the other units this pass.':
-    'Units 9.3 aur 9.6 kijiye, phir capstone. Baaki units is baar sirf padh lijiye.',
-  'Do units 10.3 and 10.6, then the capstone. Read the other units this pass.':
-    'Units 10.3 aur 10.6 kijiye, phir capstone. Baaki units is baar sirf padh lijiye.',
-  'Do units 11.5 and 11.8, then the capstone. Read the other units this pass.':
-    'Units 11.5 aur 11.8 kijiye, phir capstone. Baaki units is baar sirf padh lijiye.',
+  'Do units 22.3 and 22.6, then the capstone. Read the other units this pass.':
+    'Units 22.3 aur 22.6 kijiye, phir capstone. Baaki units is baar sirf padh lijiye.',
+  'Do units 23.3 and 23.6, then the capstone. Read the other units this pass.':
+    'Units 23.3 aur 23.6 kijiye, phir capstone. Baaki units is baar sirf padh lijiye.',
+  'Do units 24.5 and 24.8, then the capstone. Read the other units this pass.':
+    'Units 24.5 aur 24.8 kijiye, phir capstone. Baaki units is baar sirf padh lijiye.',
   'Run a workflow with an approval step':
     'Approval step ke saath ek workflow chalaiye',
   'Run the workflow with an approval flag':

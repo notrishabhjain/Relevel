@@ -65,8 +65,8 @@ Object.assign(window.HING = window.HING || {}, {
     'Chapter 1 se. Loop us kharch ko steps ki ginti se guna kar deta hai, jaise har chakkar ke paise dena.',
   'Keep the workflow from Chapter 25 and its twenty test tasks ready. You will run the same tasks through an agent and compare.':
     'Chapter 25 ka workflow aur uske bees test tasks taiyaar rakhiye. Aap wahi tasks agent se chalakar tulna karenge.',
-  'Do units 13.4 and 13.7. Then run the small agent cell (one box of code) below. Read the other units this time.':
-    'Units 13.4 aur 13.7 kijiye. Phir neeche ka chhota agent cell (code ka ek dibba) chalaiye. Baaki units is baar sirf padhiye.',
+  'Do units 26.4 and 26.7. Then run the small agent cell (one box of code) below. Read the other units this time.':
+    'Units 26.4 aur 26.7 kijiye. Phir neeche ka chhota agent cell (code ka ek dibba) chalaiye. Baaki units is baar sirf padhiye.',
   'In the last chapter you built a fixed workflow. You chose the steps in advance, like a train line. The model only did the parts that needed judgement. Now we give the model more freedom, and see what that costs.':
     'Pichhle chapter mein aapne fixed workflow banaya. Steps pehle se chune, jaise train ki patri. Model ne sirf woh hissa kiya jisme judgement chahiye tha. Ab hum model ko zyada azaadi dete hain, aur dekhte hain ki uski keemat kya hai.',
   'An <strong>agent</strong> is a helper that runs a loop on its own: decide, act, check the result, decide again. That sounds strong, but it brings a new problem. Every loop also needs a way to stop. Most agent problems come from the stopping, not from how clever the model is.':

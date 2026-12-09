@@ -2196,3 +2196,81 @@ label.gmpick select{max-width:100%}
 .warnline{color:var(--red);font-size:.9rem}
 .offbar{padding:.45rem 1rem;background:var(--amber,#8a6212);color:#fff;font-size:.86rem;line-height:1.4}
 .offbar a{color:#fff;font-weight:600}
+
+/* =====================================================================
+   Design system (Dec 2026 UX audit)
+   - one label style for every small heading and tag
+   - two accent colours with one meaning each: orange is "do this / you are
+     here", green is "done"; everything else is ink and grey
+   - fewer borders: callouts are a tint, cards inside cards lose their frame
+   - nothing is hidden waiting for an animation
+   ===================================================================== */
+:root{--lbl:600 .72rem/1.35 var(--sans)}
+.cplbl,.kicker,.eyebrow,.eyebrow span,.railsec h2,.railgrp,.mpk,.chainlbl,.flbl,.oplbl,.planhead .cplbl,
+.routeline .lbl,.projline .lbl,.callout .lbl,.labhead .k,.ctlbl,.ldcan h3,.railtog,.nc-lbl,.tr-kick,.lessonswitch,
+.chead .eyebrow span,.hero .kicker,.ophead .oplbl,.planlist dt{font:var(--lbl)!important;letter-spacing:.06em!important;text-transform:uppercase!important}
+.cplbl,.kicker,.eyebrow,.railsec h2,.railgrp,.mpk,.chainlbl,.callout .lbl,.labhead .k,.ctlbl,.railtog,.planlist dt{color:var(--muted)!important}
+.chead .eyebrow,.chead .eyebrow span{color:var(--muted)!important}
+.chead .eyebrow .dot{background:var(--rule)!important}
+/* sans for interface text; mono stays for code and numbers */
+.tnav,.chtrail a,.tbar .crumb,.syncpill,.lsall,.linkbtn,.crumbs,.cabout summary,.chinfo summary,.atfold summary{font-family:var(--sans)!important;letter-spacing:0!important;text-transform:none!important}
+/* actions: one colour */
+button.primary,.btnlink,a.btnlink,.lnext,.lfinish,.tr-go,.nbgo{background:var(--accent)!important;border-color:var(--accent)!important;color:#fff!important}
+button.primary:hover,.btnlink:hover{filter:brightness(1.06);opacity:1}
+/* tags that were teal or amber become neutral; green is kept for done */
+.pill:not(.ok),.atpass,.kind{background:var(--sunk)!important;color:var(--ink-2)!important;border-color:var(--rule)!important}
+.pill.ok{background:var(--verified-wash)!important;color:var(--verified)!important}
+.fx-head .fx-k{color:var(--muted)!important}
+/* callouts: a tint, not a frame */
+.callout{border:0!important;border-left:0!important;background:color-mix(in srgb,var(--sunk) 70%,var(--paper))!important;border-radius:12px!important;box-shadow:none!important}
+/* goals: one simple list, not cards inside a card */
+.learn{border:0!important;background:var(--raised)!important;border-radius:14px;padding:1rem 1.2rem!important;box-shadow:0 1px 2px #0000000d}
+.learn ul.sc-cards{display:grid;grid-template-columns:1fr!important;gap:.35rem!important;margin:.3rem 0 0!important}
+.learn ul.sc-cards>li{border:0!important;background:transparent!important;padding:.15rem 0!important;box-shadow:none!important}
+.keepline{border:0!important;padding:.2rem 0 .2rem 1.2rem!important;margin:-1rem 0 1.4rem!important;background:transparent!important}
+/* the week card: the open stop sits on the card, not in a second card */
+.tr-card{background:transparent!important;border:0!important;border-top:1px solid var(--rule-soft)!important;border-radius:0!important;padding:1rem 0 0!important;animation:none!important}
+/* content is never held back for an animation */
+.fx-rv,.fx-rv>li{opacity:1!important;transform:none!important}
+/* the top bar: sign-in is an invitation, not an alarm; the view switch only where there is code */
+.syncpill.quiet{color:var(--ink-2)!important;border-color:var(--rule)!important;background:transparent!important}
+.tbar #viewbtn{display:none!important}
+body.oncode .tbar #viewbtn{display:inline-flex!important}
+.nextbar{display:none!important}
+/* one course, three views */
+.coursetabs{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem 1rem;margin:0 0 1.4rem;padding:.9rem 0 .8rem;border-bottom:1px solid var(--rule-soft)}
+.ctnav{display:flex;gap:.3rem;flex-wrap:wrap}
+.ctab{font:500 .92rem/1 var(--sans);text-decoration:none;color:var(--ink-2);padding:.55rem .95rem;border-radius:999px;border:1px solid var(--rule)}
+.ctab:hover{border-color:var(--accent);color:var(--ink)}
+.ctab.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+/* the sidebar: quieter other formats, colours at the foot */
+.railformats a{font-size:.88rem;color:var(--ink-2)}
+.railfoot{padding:.6rem 1.2rem 1.2rem}
+.railtheme{font:inherit;font-size:.86rem;background:none;border:1px solid var(--rule);border-radius:999px;padding:.35rem .8rem;color:var(--ink-2);cursor:pointer}
+/* one fold above the lesson, one below it */
+.chinfo,.further,.atfold{margin:1rem 0;border:0!important;background:transparent!important}
+.chinfo>summary,.further>summary,.atfold>summary{cursor:pointer;font:500 .92rem/1.4 var(--sans);color:var(--ink-2);padding:.55rem 0;list-style:none}
+.chinfo>summary::before,.further>summary::before,.atfold>summary::before{content:"+ ";color:var(--accent);font-weight:600}
+.chinfo[open]>summary::before,.further[open]>summary::before,.atfold[open]>summary::before{content:"− "}
+.chinfo>summary::-webkit-details-marker,.further>summary::-webkit-details-marker,.atfold>summary::-webkit-details-marker{display:none}
+.chinfobody{padding:.4rem 0 .6rem;display:grid;gap:.8rem}
+.atlasline{margin:0}
+/* in one-part-at-a-time mode, Finish is the one way to complete a chapter */
+.lesson .chdonerow{display:none!important}
+/* the sticky part bar sits under the top bar, not over it */
+@media (max-width:620px){.lessonbar{top:60px!important}}
+/* ---- type scale (Dec 2026 UX audit): 12 / 14 / 16 px for interface text,
+   one uppercase label size, 17 px serif for reading, mono only for code ---- */
+.nnum,.tnav,.chtrail a,.chtrail .sep,.chtrail .here,.chip,.pill,.kbd,.lgo,.vgo,.vlong,.splong,.spshort,.pct,.tbar .crumb,.lpos,
+.atera,.athop,.atwhy,.atbadge,.cpcount,.fx-pos,.fx-cap,.tr-rl,.tr-tip,.tr-kind,.tr-pin,.scaitag,.dotag,.tag,.oplab,.tr-lb em,.linkbtn,
+.fx-b,.routeline .go a,.projline .go,.small,small,.mpk,.crm,.crs,.l3num,.l3d,.sp-n,.fsdays+span,.askcopy,.ctlbl{font-size:.75rem!important}
+.chtrail .sep,.chtrail .here,.chtrail a,.routeline .go a,.projline .go,.lgo,.cpcount,.fx-pos,.dotag,.tag,.kbd{font-family:var(--sans)!important;letter-spacing:0!important}
+.rail .navlist a,.rail .navlist a span,.thtx,.thic,.dim,.fx-detail,.tr-lb,.tr-gt,.tr-what,.tr-why,.signpost,.pt,.needwhy,#main dd,.learn li,.keepline,
+.chinfo>summary,.further>summary,.atfold>summary,.cabout summary,ul.sc-cards>li,ol.sc-steps>li,.askt,.pathmeta,.crt,.cpb,.tr-ship,.fpath,.froute,
+.callout .lbl+p,#main li,.planlist dd,.tr-opt,.tr-q,.offgroups li,.placeopt,.l3q,.pathhead p{font-size:.875rem!important}
+.lnk,.lnt,.tr-go,.tr-done,button.primary,.btnlink,.ctab{font-size:1rem!important}
+#story p,.prose p,.lbody p,.concept{font-size:1.0625rem!important;line-height:1.65}
+.callout p{font-size:1rem!important}
+#story h4,.prose h4{font:600 1.0625rem/1.4 var(--serif)!important}
+#main b,#main strong{font-weight:600!important}
+.tr-gk,.lnum{font-weight:600!important}

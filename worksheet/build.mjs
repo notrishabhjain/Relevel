@@ -271,7 +271,7 @@ function render(M, lang) {
       (sub.length ? `<span class="sw">${sub.join(' · ')}</span>` : '') + `</span></li>`;
   };
   const readRow = b => `<li class="it k-read" data-k="read" data-book="${esc(b.file)}" data-steps="${b.steps.join(' ')}">${status}<span class="ib">${chip('read')}` +
-    `<a href="${bookBase}${esc(b.file)}"><b>${b.n ? (hi ? 'Kitaab ' : 'Book ') + b.n : (b.file === 'preface.html' ? (hi ? 'Bhumika' : 'Preface') : (hi ? 'Upsanhaar' : 'Afterword'))}</b> ${esc(pick(b.title, sc(b.titleHi)))}</a>` +
+    `<a href="${bookBase}${esc(b.file)}"><b>${b.n ? (hi ? 'Kahani ' : 'Story ') + b.n : (b.file === 'preface.html' ? (hi ? 'Bhumika' : 'Preface') : (hi ? 'Upsanhaar' : 'Afterword'))}</b> ${esc(pick(b.title, sc(b.titleHi)))}</a>` +
     ` <span class="sm">~${fm(b.mins)}</span>` + (b.summary ? `<span class="sw">${esc(plain(pick(b.summary, b.summaryHi)))}</span>` : '') + `</span></li>`;
   const tryRow = s => `<li class="it k-try" data-k="try" data-steps="${esc(s.id)}">${status}<span class="ib">${chip('try')}` +
     `<a href="${s.app ? base + 'app/' + esc(s.app) : base + 'plan/'}"><b>Try</b> ${esc(pick(s.title, s.titleHi))}</a> <span class="sm">~${fm(s.mins)}</span>` +

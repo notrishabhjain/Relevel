@@ -75,8 +75,8 @@ Object.assign(window.HING = window.HING || {}, {
     'Aapne ise Chapter 21 mein banaya tha. Yeh chapter pehli baar ise use karta hai.',
   'Open the experiment harness you built in Chapter 21. You will run the same ten cases on two or three models.':
     'Chapter 21 mein banaya hua experiment harness kholiye. Aap wahi das cases do ya teen models par chalayenge.',
-  'Do units 9.3 and 9.6, then the capstone. Read the other units this pass.':
-    'Units 9.3 aur 9.6 kijiye, phir capstone. Baaki units is baar sirf padh lijiye.',
+  'Do units 22.3 and 22.6, then the capstone. Read the other units this pass.':
+    'Units 22.3 aur 22.6 kijiye, phir capstone. Baaki units is baar sirf padh lijiye.',
   'Last chapter you built a harness. It records every run in the same way, like a school register. Now you use it. A leaderboard shows how a model did on someone else\'s task. Today you get your own numbers, on your own questions, in one afternoon.':
     'Pichhle chapter mein aapne harness banaya. Yeh har run ko ek hi tareeke se likhta hai, school register ki tarah. Ab aap use karte hain. Leaderboard dikhata hai ki model ne kisi aur ke kaam par kaisa kiya. Aaj aap apne sawaalon par, apne numbers, ek dopahar mein paayenge.',
   'Think of buying a car. An award does not tell you if the car fits your family. It does not tell you if it suits your roads or what it costs to run. So you take a test drive. Few teams test-drive their models. This chapter closes that gap.':

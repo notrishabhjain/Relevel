@@ -339,7 +339,7 @@ function page({ title, desc, panels }) {
 <header class="bar">
   <a class="brand" href="#plan">Applied AI PM plan</a>
   ${nav}
-  <a class="nav" href="../app/#/start">Workbook &rarr;</a>
+  <a class="nav" href="../app/#/start">Course app &rarr;</a>
   <a class="nav" href="../book/">Book &rarr;</a>
   <a class="nav" href="../worksheet/">Worksheet &rarr;</a>
   <button type="button" class="nav inst" data-install hidden></button>

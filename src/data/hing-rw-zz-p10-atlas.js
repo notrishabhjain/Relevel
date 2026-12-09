@@ -66,7 +66,6 @@ Object.assign(window.HING = window.HING || {}, {
   'Open the Transformer Explainer': 'Transformer Explainer kholiye',
   'With its chapter: A8': 'Uske chapter ke saath: A8',
   'Play first': 'Pehle kheliye',
-  'Step through the picture, then read.': 'Tasveer ko step-by-step dekhiye, phir padhiye.',
   'Then try the lab': 'Phir lab aazmaiye',
   'PM view': 'PM view',
   'Code view': 'Code view',

@@ -19,7 +19,7 @@ window.PART5 = [
 {
   id:'ch8f', num:21, part:5, curriculumTier:'core', phase:2, prerequisites:['ch1','ch7'], nextUnits:['ch9m'], minutes:60, labs:[],
   /* Check yourself (audit plan, Phase 3a): pass 80% to mark the chapter known. */
-  selfcheck:{"pass": 0.8, "items": [{"q": "An AI system is ordinary software with one part that guesses. What follows from that?", "opts": ["Ordinary bugs no longer matter", "Only the model can fail", "Every ordinary software failure can still happen, plus the failures of the guessing part", "Tests are of no use for AI"], "a": 2, "why": "The network, the code and the data around the model fail in all the usual ways.", "see": ""}, {"q": "Your call to the model returns 401. What is it, and will a retry help?", "opts": ["The key or sign-in is wrong. Fix it; trying again will not help.", "The server is busy. Retry at once.", "The page was not found. Retry later.", "A timeout. Retry three times."], "a": 0, "why": "401 means you are not allowed in. The same request will fail the same way.", "see": "8.2"}, {"q": "Which status usually means “wait a little, then try again”?", "opts": ["401: not signed in", "404: not found", "400: a bad request", "429: too many requests"], "a": 3, "why": "A 429 says you are going too fast. Wait, then retry, with a longer wait each time.", "see": "8.2"}, {"q": "Where should an API key live in your project?", "opts": ["In the first line of the script", "In an environment variable or a secret file listed in .gitignore, never in the code", "In README.md", "In a comment, so teammates can find it"], "a": 1, "why": "Keep secrets outside the source code, and print only a masked prefix.", "see": "8.3"}, {"q": "What makes an experiment something another person can run again?", "opts": ["A screenshot of the result", "A repository with a README, a requirements file and one command that runs it the same way", "A long message explaining what you did", "Keeping it on your own laptop"], "a": 1, "why": "If someone must ask you what you did by hand, it is not yet evidence.", "see": "8.3"}, {"q": "A small test suite for a model call should cover which three cases?", "opts": ["Only the expected answer", "Speed, colour and font", "Three different models", "An expected answer, missing input, and a malformed response"], "a": 3, "why": "You judge a system by what happens when things go wrong, not only when all goes well.", "see": "8.4"}, {"q": "Which details should every experiment record carry?", "opts": ["A request ID, a timestamp, the model and the status", "Only the answer text", "The user’s password", "Nothing: the screen output is enough"], "a": 0, "why": "With these four, you can follow any failure back to the request that caused it.", "see": "8.4"}, {"q": "What is the experiment harness for?", "opts": ["To make the model answer faster", "To replace evaluation", "To record inputs, outputs, settings, latency and errors the same way on every run", "To hide errors from users"], "a": 2, "why": "The harness is the bridge between “I tried it” and “I measured it”.", "see": "8.5"}]},
+  selfcheck:{"pass": 0.8, "items": [{"q": "An AI system is ordinary software with one part that guesses. What follows from that?", "opts": ["Ordinary bugs no longer matter", "Only the model can fail", "Every ordinary software failure can still happen, plus the failures of the guessing part", "Tests are of no use for AI"], "a": 2, "why": "The network, the code and the data around the model fail in all the usual ways.", "see": ""}, {"q": "Your call to the model returns 401. What is it, and will a retry help?", "opts": ["The key or sign-in is wrong. Fix it; trying again will not help.", "The server is busy. Retry at once.", "The page was not found. Retry later.", "A timeout. Retry three times."], "a": 0, "why": "401 means you are not allowed in. The same request will fail the same way.", "see": "21.2"}, {"q": "Which status usually means “wait a little, then try again”?", "opts": ["401: not signed in", "404: not found", "400: a bad request", "429: too many requests"], "a": 3, "why": "A 429 says you are going too fast. Wait, then retry, with a longer wait each time.", "see": "21.2"}, {"q": "Where should an API key live in your project?", "opts": ["In the first line of the script", "In an environment variable or a secret file listed in .gitignore, never in the code", "In README.md", "In a comment, so teammates can find it"], "a": 1, "why": "Keep secrets outside the source code, and print only a masked prefix.", "see": "21.3"}, {"q": "What makes an experiment something another person can run again?", "opts": ["A screenshot of the result", "A repository with a README, a requirements file and one command that runs it the same way", "A long message explaining what you did", "Keeping it on your own laptop"], "a": 1, "why": "If someone must ask you what you did by hand, it is not yet evidence.", "see": "21.3"}, {"q": "A small test suite for a model call should cover which three cases?", "opts": ["Only the expected answer", "Speed, colour and font", "Three different models", "An expected answer, missing input, and a malformed response"], "a": 3, "why": "You judge a system by what happens when things go wrong, not only when all goes well.", "see": "21.4"}, {"q": "Which details should every experiment record carry?", "opts": ["A request ID, a timestamp, the model and the status", "Only the answer text", "The user’s password", "Nothing: the screen output is enough"], "a": 0, "why": "With these four, you can follow any failure back to the request that caused it.", "see": "21.4"}, {"q": "What is the experiment harness for?", "opts": ["To make the model answer faster", "To replace evaluation", "To record inputs, outputs, settings, latency and errors the same way on every run", "To hide errors from users"], "a": 2, "why": "The harness is the bridge between “I tried it” and “I measured it”.", "see": "21.5"}]},
   title:'Software basics for AI work: Python, HTTP, Git and tests',
   concept:'An AI system is ordinary software with one part that nobody can predict (the model). In this chapter you learn the software around that part: Python, HTTP and JSON, secrets (private passwords), Git, logs (a diary of what happened) and tests. On the way you build an experiment harness, a small tool you will reuse for the rest of Part V.',
   plan:{
@@ -47,7 +47,7 @@ window.PART5 = [
   ],
   story:[
     ['c','Before you start','Open the <a href="#/workbench">Workbench</a>, or a local folder if you prefer. In this chapter you build an experiment harness (a small tool that records every run the same way). You keep adding to it until Chapter 34.'],
-    ['c','On your route','Do units 8.4 and 8.5, then the capstone. The browser-only path: write and run your code in the <a href="#/workbench">Workbench</a>. Keep your files in the repository you made in Chapter A1, using <strong>Add file</strong>, then <strong>Upload files</strong>, on the GitHub website. A virtual environment (a private toolbox), a requirements file (a list of libraries) and CI (a robot that runs tests) are read-only this pass. Know what they are. Do not set them up.'],
+    ['c','On your route','Do units 21.4 and 21.5, then the capstone. The browser-only path: write and run your code in the <a href="#/workbench">Workbench</a>. Keep your files in the repository you made in Chapter A1, using <strong>Add file</strong>, then <strong>Upload files</strong>, on the GitHub website. A virtual environment (a private toolbox), a requirements file (a list of libraries) and CI (a robot that runs tests) are read-only this pass. Know what they are. Do not set them up.'],
     ['p','Part V goes back over everything you built in Parts I to IV, this time at the depth a real launch needs. It starts with the ordinary software around the model. So far you have mostly looked at the model itself. The aim is small: when an engineer shows you a system diagram, you know every box on it.'],
     ['p','Think of ordering food in an app. Your tap sends a message to a restaurant. A reply comes back with a price, and your screen changes. It looks mysterious until you see the messages going back and forth. The software around an AI model works the same way.'],
     ['c','Why this matters','Applied AI work uses APIs, Python, cloud services, retrieval, evaluation and production systems. If JSON, HTTP, environment variables (settings kept outside your code), tests and logs are new to you, you cannot question an architecture (the plan of how the parts fit). This chapter gives you the least you need.'],
@@ -56,7 +56,7 @@ window.PART5 = [
     ['p','There are five small units below. Each one has a goal, an idea, something to prove to yourself, something to build, a way to break it, and something to keep. Do them in order, because each builds on the one before.'],
     [
       'unit',
-      '8.1',
+      '21.1',
       'Python as an experiment instrument',
       {goal:'You learn to write small Python programs with functions (recipes with names), lists (rows of boxes), dictionaries (phone books) and loops (do a step for every item). Know them well enough to change an experiment yourself, without needing code someone else made.',
        idea:'Think of Python as your lab notebook. The goal is to describe an experiment exactly, not to master the language.',
@@ -69,7 +69,7 @@ window.PART5 = [
     ],
     [
       'unit',
-      '8.2',
+      '21.2',
       'HTTP, JSON and API contracts',
       {goal:'You learn requests and responses, status codes, headers (the address labels on a message), JSON payloads (the contents of the message), and what it means when a contract fails.',
        idea:'An AI API is still just an API. The model is a guesser, but the network part around it is ordinary software engineering.',
@@ -82,7 +82,7 @@ window.PART5 = [
     ],
     [
       'unit',
-      '8.3',
+      '21.3',
       'Environments, secrets and Git',
       {goal:'You use environment variables and secrets, set up a virtual environment, and follow a basic Git workflow (change, save with a note, share).',
        idea:'A prototype that leaks a key, or that nobody else can run again, will not be taken seriously by an engineer. It is like a recipe that only works in your own kitchen.',
@@ -95,7 +95,7 @@ window.PART5 = [
     ],
     [
       'unit',
-      '8.4',
+      '21.4',
       'Errors, logging and tests',
       {goal:'You learn to read stack traces, add structured logs (a diary written in the same neat format each time), and write small tests.',
        idea:'You judge an AI system by what happens when things go wrong, not only when all goes well.',
@@ -108,7 +108,7 @@ window.PART5 = [
     ],
     [
       'unit',
-      '8.5',
+      '21.5',
       'Build the experiment harness',
       {goal:'You create a reusable runner (a tool you can run again and again). It records the inputs, the outputs, the configuration (the settings used), the latency and any errors.',
        idea:'The harness is the bridge between “I tried it” and “I measured it.”',
@@ -196,7 +196,7 @@ window.PART5 = [
   ],
   story:[
     ['c','Before you start','Open the experiment harness you built in Chapter 21. You will run the same ten cases on two or three models.'],
-    ['c','On your route','Do units 9.3 and 9.6, then the capstone. Read the other units this pass.'],
+    ['c','On your route','Do units 22.3 and 22.6, then the capstone. Read the other units this pass.'],
     ['p','Last chapter you built a harness. It records every run in the same way, like a school register. Now you use it. A leaderboard shows how a model did on someone else\'s task. Today you get your own numbers, on your own questions, in one afternoon.'],
     ['p','Think of buying a car. An award does not tell you if the car fits your family. It does not tell you if it suits your roads or what it costs to run. So you take a test drive. Few teams test-drive their models. This chapter closes that gap.'],
     ['key','Models differ in many ways at once: skill, speed, desk size (the context window), button-pressing (tool use) and cost. A model that wins on one can lose on another. What matters most depends on your use case, like choosing a bike or a bus for your trip.'],
@@ -204,7 +204,7 @@ window.PART5 = [
     ['p','There are six short units below. They start with what a model does when it answers. They end with the one-page card that records your decision. Go in order.'],
     [
       'unit',
-      '9.1',
+      '22.1',
       'What an LLM is doing at inference',
       {goal:'You will explain tokens (small pieces of a word, like Lego bricks of text). You will explain how a transformer-based model reads its context (its desk). You will explain how it writes an answer. And you will say how training differs from inference.',
        idea:'Inference is when the model does its work. It gets the context and writes the output. Training is different. Training is what changes the model\'s parameters (its inner settings), like a student learning.',
@@ -217,7 +217,7 @@ window.PART5 = [
     ],
     [
       'unit',
-      '9.2',
+      '22.2',
       'Sampling and output variability',
       {goal:'You will see the sampling controls as ways to shape the odds of each next word. They are not “creativity sliders.”',
        idea:'Lower sampling settings usually give less variation. But they do not make the model deterministic (always giving the same answer) or always true.',
@@ -230,7 +230,7 @@ window.PART5 = [
     ],
     [
       'unit',
-      '9.3',
+      '22.3',
       'Model tiers and routing',
       {goal:'You will see why a smaller, faster, cheaper model can suit some tasks, and a bigger model suits others. It is like a cycle for the corner shop and a truck for heavy loads.',
        idea:'Choosing a model means balancing many things: quality, latency, cost, context, how well it uses tools, and your own limits.',
@@ -243,7 +243,7 @@ window.PART5 = [
     ],
     [
       'unit',
-      '9.4',
+      '22.4',
       'Reasoning, context and fine-tuning boundaries',
       {goal:'You will tell three tools apart: prompting, context or RAG (finding the right page, then answering from it), and fine-tuning. Each one pulls a different lever.',
        idea:'Use context when the model needs facts that keep changing. Use prompting for instructions and behaviour. Use fine-tuning when a habit repeats and stays the same, so it is worth building into the model\'s weights (its inner numbers).',
@@ -256,7 +256,7 @@ window.PART5 = [
     ],
     [
       'unit',
-      '9.5',
+      '22.5',
       'Benchmarking without fooling yourself',
       {goal:'You will see why small demos can lead you to wrong answers. You will learn to build a fair mix of tasks.',
        idea:'A benchmark is a measuring tape. If the cases lean one way, your decisions will lean that way too.',
@@ -269,7 +269,7 @@ window.PART5 = [
     ],
     [
       'unit',
-      '9.6',
+      '22.6',
       'Model Selection Card',
       {goal:'You will turn your proof into a decision that engineers and stakeholders (people who care about the result) can review.',
        idea:'The card puts the limits, the proof, the back-up and any open worries all in one place.',
@@ -369,7 +369,7 @@ window.PART5 = [
   ],
   story:[
     ['c','Before you start','Pick one assistant you know well, your own or one you use. You will list everything that goes into its context.'],
-    ['c','On your route','Do units 10.3 and 10.6, then the capstone. Read the other units this pass.'],
+    ['c','On your route','Do units 23.3 and 23.6, then the capstone. Read the other units this pass.'],
     ['p','Last chapter you chose a model. Now the question is what you send to it. You may think the prompt is the message you type. But it is only one part of what the model sees. Every request can also carry instructions, examples, documents, earlier messages and tool results.'],
     ['p','Choosing what goes into the request, and what stays out, is called <strong>context engineering</strong>. It matters for two reasons. The context window (the model\'s desk) has a limit, so not everything fits. And you pay for every token you send.'],
     ['p','Here is a picture. You brief a brilliant new colleague who forgets everything each night. Each morning you hand over a folder: the standing instructions, a few examples, today\'s file, and a note about last week. What you put in that folder decides how well they do.'],
@@ -378,7 +378,7 @@ window.PART5 = [
     ['p','The six units below take you from one prompt to a whole context design. Each unit gives you something small to build, and something to break on purpose.'],
     [
       'unit',
-      '10.1',
+      '23.1',
       'Prompt as an interface contract',
       {goal:'You will write prompts that spell out the task, the limits, the inputs, what you expect back, and what happens when something fails.',
        idea:'A prompt is like a contract between your app and the model. Your app promises to send certain things. The model is asked to send back certain things.',
@@ -391,7 +391,7 @@ window.PART5 = [
     ],
     [
       'unit',
-      '10.2',
+      '23.2',
       'Structured outputs and schemas',
       {goal:'You will make the model\'s output something a machine can read. You will check it before any other code uses it.',
        idea:'Output in plain language is flexible. But an app\'s interfaces need a shape they can predict, like a form with fixed boxes.',
@@ -404,7 +404,7 @@ window.PART5 = [
     ],
     [
       'unit',
-      '10.3',
+      '23.3',
       'Context budget',
       {goal:'You will measure how much of the context is instructions, how much is history, how much is retrieved text, and how much is tool output. Think of dividing a small desk between piles.',
        idea:'Context is limited, like space on a desk. It affects quality, latency (waiting time) and cost.',
@@ -417,7 +417,7 @@ window.PART5 = [
     ],
     [
       'unit',
-      '10.4',
+      '23.4',
       'State, history and memory',
       {goal:'You will keep four things apart that people often mix up. They are the context of one request, the conversation history, and the data kept about a user. The fourth is the state of a task (where the job has reached).',
        idea:'“Memory” is a whole design, not a single switch. It has storage, rules for how long to keep things, and rules for who may see them.',
@@ -430,7 +430,7 @@ window.PART5 = [
     ],
     [
       'unit',
-      '10.5',
+      '23.5',
       'Provenance and citations',
       {goal:'You will make the evidence traceable, like a trail of footprints. You can follow it from the answer back to the source, the chunk (the small card cut from the source) and the version.',
        idea:'A citation (a note saying where a claim came from) helps only if the user, or an auditor (a checker), can trace the claim back to its evidence.',
@@ -443,7 +443,7 @@ window.PART5 = [
     ],
     [
       'unit',
-      '10.6',
+      '23.6',
       'Context failure clinic',
       {goal:'You will find why answers went wrong when the context was missing, old, off-topic, self-contradicting or harmful.',
        idea:'Many failures that people blame on “the model” are really mistakes in how the context was put together.',
@@ -524,7 +524,7 @@ window.PART5 = [
   ],
   story:[
     ['c','Before you start','Keep two things ready: your Chapter 12 retrieval pipeline and your Chapter 6 answer key.'],
-    ['c','On your route','Do units 11.5 and 11.8, then the capstone. Read the other units this pass.'],
+    ['c','On your route','Do units 24.5 and 24.8, then the capstone. Read the other units this pass.'],
     ['p','Last chapter you decided what the model should see. Now we ask where that evidence comes from in a real system. Your Chapter 7 system works because you chose every document yourself. And you are its only user.'],
     ['p','Real use is different. Scans arrive crooked. Permissions change after a document is indexed (added to the library catalogue). The same contract is uploaded twice under two names. And your provider updates the model without telling you. This chapter is about a retrieval system that survives all of that.'],
     ['c','Note','A production pipeline has seven stages: reading documents in, splitting them, adding labels, creating embeddings (addresses for meaning), searching, building the prompt, and checking the answer. You can tune each stage. So each one is a suspect when quality drops and the code has not changed.'],
@@ -533,7 +533,7 @@ window.PART5 = [
     ['p','There are eight units below. They follow one document on its journey. First it is read. Then it is labelled and split. Then it is searched. Last, it is protected, refreshed and, if needed, rolled back. Each unit has something to build and something to break.'],
     [
       'unit',
-      '11.1',
+      '24.1',
       'Parsing and document ingestion',
       {goal:'You will treat ingestion as an engineering pipeline, like a factory line. It is more than “upload PDF.”',
        idea:'If bad data goes in, or the document loses its shape at ingestion, bad results come out of retrieval later.',
@@ -546,7 +546,7 @@ window.PART5 = [
     ],
     [
       'unit',
-      '11.2',
+      '24.2',
       'Metadata and document identity',
       {goal:'You will give documents and chunks stable IDs, like roll numbers. You will add the metadata (labels) you need for filtering and provenance (where a fact came from).',
        idea:'Metadata is part of how retrieval works. It is not decoration.',
@@ -559,7 +559,7 @@ window.PART5 = [
     ],
     [
       'unit',
-      '11.3',
+      '24.3',
       'Chunking families',
       {goal:'You will compare fixed, recursive or structure-aware, semantic and hierarchical chunking. None of them is best in every case.',
        idea:'A chunking choice is a guess about what size of evidence your users will need.',
@@ -572,7 +572,7 @@ window.PART5 = [
     ],
     [
       'unit',
-      '11.4',
+      '24.4',
       'Sparse retrieval',
       {goal:'You will learn exact-word search (lexical retrieval), like Ctrl+F, and why it is still useful.',
        idea:'Exact methods are often strongest for IDs, names, codes and exact phrases.',
@@ -585,7 +585,7 @@ window.PART5 = [
     ],
     [
       'unit',
-      '11.5',
+      '24.5',
       'Dense, hybrid and vector search',
       {goal:'You will see embeddings as a way to store meaning that can be indexed. You will combine exact-word evidence with meaning evidence.',
        idea:'Dense retrieval (search by meaning) helps when two texts mean the same thing in different words. Hybrid retrieval joins methods that fail in different ways, like two nets with different holes.',
@@ -598,7 +598,7 @@ window.PART5 = [
     ],
     [
       'unit',
-      '11.6',
+      '24.6',
       'Reranking',
       {goal:'You will learn a second-stage relevance model (a second judge that re-orders the found pages). You will measure whether its benefit is worth the cost and the waiting time.',
        idea:'The first stage tries to find every good candidate. Reranking can then improve the order among those candidates, like re-sorting a shortlist.',
@@ -611,7 +611,7 @@ window.PART5 = [
     ],
     [
       'unit',
-      '11.7',
+      '24.7',
       'Query rewriting, parent-child retrieval and abstention',
       {goal:'You will improve the search question and the size of the context, and still keep what the user meant.',
        idea:'Retrieval is a pipeline of steps: forming the query, finding candidates, filtering, ranking, putting the context together, and the policy for the answer.',
@@ -624,7 +624,7 @@ window.PART5 = [
     ],
     [
       'unit',
-      '11.8',
+      '24.8',
       'Authorization, freshness and rollback',
       {goal:'You will make retrieval respect permissions (who may see what). You will make it safe to undo changes.',
        idea:'A correct answer taken from data the user may not see is still a security failure.',
@@ -708,7 +708,7 @@ window.PART5 = [
   ],
   story:[
     ['c','Before you start','Open your experiment harness (your test set-up) from Chapter 21 and the agent loop from Chapter 9. Keep both close by for the hands-on units.'],
-    ['c','On your route','Do units 12.1 and 12.5. Then run the short workflow cell (one box of code) below. Read the other units this time.'],
+    ['c','On your route','Do units 25.1 and 25.5. Then run the short workflow cell (one box of code) below. Read the other units this time.'],
     ['p','So far in this part, the model has read things and written answers. Think of a student who only reads and writes. In this chapter the model starts to <em>do</em> things. That means you must be more careful.'],
     ['p','A <strong>tool</strong> is a button the model can press to do something real. It can look up an invoice (a bill), send an email or change a record. Now the question is not whether the model can act. The question is what exactly it may do, with what data, and who checks.'],
     ['p','Think of a bank teller. A teller can look up your balance. But a teller cannot approve a loan alone. A teller cannot send money just because a customer asks. The rule exists because some actions have effects outside the bank. Tellers are not the problem.'],
@@ -717,7 +717,7 @@ window.PART5 = [
     ['p','There are six units. Do them in order. Each has a short goal, an idea, something to try, something to break on purpose, and something to hand in. The checking question and the product lens at the end say what to take away.'],
     [
       'unit',
-      '12.1',
+      '25.1',
       'Tool schemas: the form for a tool',
       {goal:'Write a tool as a tightly limited contract (a rule sheet). It has a name, a description, inputs, errors and permissions.',
        idea:'The model sees how you define the tool, and it uses that to work. Think of the label on a medicine bottle. A clear label helps the model use the tool well.',
@@ -730,7 +730,7 @@ window.PART5 = [
     ],
     [
       'unit',
-      '12.2',
+      '25.2',
       'Tool selection: picking the right button',
       {goal:'Measure whether the model picks the right tool for each task, like checking if a helper grabs the right spanner.',
        idea:'Give the model a tool only when it adds real value. Do not add one just because tools feel new and exciting.',
@@ -743,7 +743,7 @@ window.PART5 = [
     ],
     [
       'unit',
-      '12.3',
+      '25.3',
       'Validation, retries and timeouts: check, try again, stop waiting',
       {goal:'Keep the inputs the model writes apart from the controls that decide whether to run them, like a note and the guard who reads it.',
        idea:'The model does not decide what is allowed. Ordinary code does.',
@@ -756,7 +756,7 @@ window.PART5 = [
     ],
     [
       'unit',
-      '12.4',
+      '25.4',
       'Idempotency and side effects: pressing twice is safe',
       {goal:'Understand why calling a tool twice can repeat an action, like paying a bill twice by mistake.',
        idea:'A retry is safe only when the action is safe to repeat, or when something stops it from running twice. That protection is called an idempotency mechanism.',
@@ -769,7 +769,7 @@ window.PART5 = [
     ],
     [
       'unit',
-      '12.5',
+      '25.5',
       'Human approval: a person says yes first',
       {goal:'Put a clear confirmation step (a stop sign where a person says yes) before any action that has consequences or cannot be undone.',
        idea:'Having a person in the loop is a wall the system enforces, like a gate that really locks. It is more than a popup that asks “Sure?”.',
@@ -782,7 +782,7 @@ window.PART5 = [
     ],
     [
       'unit',
-      '12.6',
+      '25.6',
       'Workflow patterns: four ways to line up the steps',
       {goal:'Build four kinds of workflow. One: steps one after another. Two: routing, like a traffic cop sending each car down a road. Three: steps in parallel, side by side. Four: a second check that improves the first answer.',
        idea:'A workflow is a path fixed in advance, like a train line. The model is called at certain stops along it.',
@@ -880,7 +880,7 @@ window.PART5 = [
   ],
   story:[
     ['c','Before you start','Keep the workflow from Chapter 25 and its twenty test tasks ready. You will run the same tasks through an agent and compare.'],
-    ['c','On your route','Do units 13.4 and 13.7. Then run the small agent cell (one box of code) below. Read the other units this time.'],
+    ['c','On your route','Do units 26.4 and 26.7. Then run the small agent cell (one box of code) below. Read the other units this time.'],
     ['p','In the last chapter you built a fixed workflow. You chose the steps in advance, like a train line. The model only did the parts that needed judgement. Now we give the model more freedom, and see what that costs.'],
     ['p','An <strong>agent</strong> is a helper that runs a loop on its own: decide, act, check the result, decide again. That sounds strong, but it brings a new problem. Every loop also needs a way to stop. Most agent problems come from the stopping, not from how clever the model is.'],
     ['p','Think of sending a junior colleague to find one number. A good result: they come back in ten minutes with the number, or say they could not find it. A bad result: three hours later they are still searching, and nobody told them when to give up.'],
@@ -888,7 +888,7 @@ window.PART5 = [
     ['p','There are seven units, and each builds on the one before. First you draw the loop. Then you add planning, state (a notebook of what has happened), limits and human checkpoints. The last two ask: do you need several agents, and do you need an agent at all?'],
     [
       'unit',
-      '13.1',
+      '26.1',
       'The agent loop: round and round',
       {goal:'Understand the whole cycle: goal, then the model’s decision, then a tool call, then what it sees back, then updated context, then stop or continue.',
        idea:'An agent is a loop, and the loop itself is the design of the system.',
@@ -901,7 +901,7 @@ window.PART5 = [
     ],
     [
       'unit',
-      '13.2',
+      '26.2',
       'Planning and tool choice: making its own list',
       {goal:'Understand how a model makes its own plan, and when that is really useful.',
        idea:'An agent gives up some predictability (knowing what comes next) and gets flexibility in return.',
@@ -914,7 +914,7 @@ window.PART5 = [
     ],
     [
       'unit',
-      '13.3',
+      '26.3',
       'State and context management: keeping the notebook tidy',
       {goal:'Keep the state of the task in plain view, and control how much context piles up on the model’s desk.',
        idea:'A loop that runs for a long time can collect old, unneeded or clashing notes on the desk.',
@@ -927,7 +927,7 @@ window.PART5 = [
     ],
     [
       'unit',
-      '13.4',
+      '26.4',
       'Stopping conditions: when to stop',
       {goal:'Put limits on the number of steps, the time, the cost and the kinds of action that are unsafe.',
        idea:'An agent with no stopping conditions is a part of your live product with no upper limit, like a tap that never shuts.',
@@ -940,7 +940,7 @@ window.PART5 = [
     ],
     [
       'unit',
-      '13.5',
+      '26.5',
       'Human checkpoints: a person at the gate',
       {goal:'Bring in a person when something is unclear, when the effect is big, and when a step cannot be undone.',
        idea:'The easier an action is to reverse, and the more sure you are, the more freedom the agent can have.',
@@ -953,7 +953,7 @@ window.PART5 = [
     ],
     [
       'unit',
-      '13.6',
+      '26.6',
       'Multi-agent patterns: many helpers',
       {goal:'Understand handoffs (passing the job on), an orchestrator with workers (a boss who gives out jobs), and several agents working together. Do not assume they are better.',
        idea:'Every extra agent adds more state, more waiting, more cost and more places to fail.',
@@ -966,7 +966,7 @@ window.PART5 = [
     ],
     [
       'unit',
-      '13.7',
+      '26.7',
       'Agent exit gate: do you need one at all?',
       {goal:'Treat “use an agent” as an idea that needs proof, not as a decision you have already made.',
        idea:'The right design is the simplest one that meets your needs.',
@@ -1088,7 +1088,7 @@ window.PART5 = [
   ],
   story:[
     ['c','Before you start','You do not need any new setup to follow the ideas. The hands-on units show a small example that really runs.'],
-    ['c','On your route','Do units 14.3 and 14.4. Then read the printed messages below. This time, only read the other units.'],
+    ['c','On your route','Do units 27.3 and 27.4. Then read the printed messages below. This time, only read the other units.'],
     ['p','In the last two chapters you gave a model tools. Then you let an agent (a helper that picks tools by itself) choose among them. You joined every tool by hand. Now you will see a standard way to join them. You will also see what the standard protects you from, and what it does not.'],
     ['p','The standard is called <strong>MCP</strong>, short for Model Context Protocol. It is one shared way to connect AI apps to tools and data sources. You will probably never build one yourself. You do need to know what it covers and what it leaves out.'],
     ['p','Think of a plug socket. It is a standard, so any appliance fits the wall. But the standard does not promise the appliance is safe. It does not decide who may switch it on. MCP is the same kind of thing.'],
@@ -1097,7 +1097,7 @@ window.PART5 = [
     ['p','There are five units. The first draws the whole picture. The next three build a tiny example, add consent and authorisation, and then test it against attacks. The last one looks at how agents talk to other agents.'],
     [
       'unit',
-      '14.1',
+      '27.1',
       'MCP mental model',
       {goal:'Explain the host (the app you use), the client (its messenger), the server (the one holding the tools), tools, resources, prompts and capability negotiation.',
        idea:'A protocol is an agreed way for two sides to talk. It does not take away the need to check who is allowed. It does not take away the need for a safe design.',
@@ -1110,7 +1110,7 @@ window.PART5 = [
     ],
     [
       'unit',
-      '14.2',
+      '27.2',
       'Expose a tiny capability',
       {goal:'Build a tiny provider on your own computer that offers one safe tool or resource.',
        idea:'The best way to understand a protocol is to open up a small example that really works.',
@@ -1123,7 +1123,7 @@ window.PART5 = [
     ],
     [
       'unit',
-      '14.3',
+      '27.3',
       'Consent and authorization',
       {goal:'Keep two things apart: finding out what a tool can do, and being allowed to use it. It is like seeing a locked cupboard and having its key.',
        idea:'If you can see a tool, that does not mean you may use it.',
@@ -1136,7 +1136,7 @@ window.PART5 = [
     ],
     [
       'unit',
-      '14.4',
+      '27.4',
       'MCP security and prompt injection',
       {goal:'Treat resources and tool outputs as content you cannot trust, like a note from a stranger.',
        idea:'When more things can plug in, there are also more places where trust has to stop.',
@@ -1149,7 +1149,7 @@ window.PART5 = [
     ],
     [
       'unit',
-      '14.5',
+      '27.5',
       'Agent-to-agent interoperability',
       {goal:'Understand the ideas behind A2A-style protocols (ways for agents to talk to agents): identity, delegation (handing a job over), swapping tasks, trust and observability (being able to see what happened).',
        idea:'Protocols between agents solve the problem of joining them. They do not remove the basic risks of letting agents act on their own.',
@@ -1257,7 +1257,7 @@ window.PART5 = [
   ],
   story:[
     ['c','Before you start','Find one real PDF with a table in it. Find one short audio recording that you are allowed to use.'],
-    ['c','On your route','Do units 15.3 and 15.4. Then try the spoken-numbers cell (the box of code) below. This time, only read the other units.'],
+    ['c','On your route','Do units 28.3 and 28.4. Then try the spoken-numbers cell (the box of code) below. This time, only read the other units.'],
     ['p','Until now, almost everything in this part was text. Now the input changes. Real work comes as PDFs, photos of forms and voice messages. See what happens to the same ideas when the input is not plain text. See where things quietly go missing.'],
     ['p','Start with a PDF. It holds text, layout, tables, pictures and hidden metadata (extra facts about the file). If you pull out only the words, most of that is squashed flat. Nothing tells you. No error appears.'],
     ['p','Here is an everyday picture. Photograph a railway timetable. Read only the words, in order, to someone on the phone. They hear every station name. They get no useful departure times. The meaning sat in the columns, and the columns did not survive.'],
@@ -1265,7 +1265,7 @@ window.PART5 = [
     ['p','There are five units. The first looks at documents, the second at images, and the third at voice. The fourth looks at speed. The fifth shows how to test all of it the right way.'],
     [
       'unit',
-      '15.1',
+      '28.1',
       'Document understanding',
       {goal:'Understand why a PDF is a page with a layout, not just a text file. It is like a poster, not a plain list.',
        idea:'Pulling out only the text can lose tables, reading order, images, headers, and the meaning that comes from where things sit on the page.',
@@ -1278,7 +1278,7 @@ window.PART5 = [
     ],
     [
       'unit',
-      '15.2',
+      '28.2',
       'Vision and image evidence',
       {goal:'Use evidence from images. Keep a clear record of where it came from. Have a way to test it.',
        idea:'Vision models (models that look at pictures) can read what an image shows. But their reading is still a likely guess, not a sure thing.',
@@ -1291,7 +1291,7 @@ window.PART5 = [
     ],
     [
       'unit',
-      '15.3',
+      '28.3',
       'Audio and speech pipelines',
       {goal:'Understand the whole path: capture (record the sound), then ASR (speech turned into text), then clean up the text, then extraction (pull out the facts), then confirmation, then action.',
        idea:'Voice AI is a pipeline: a chain with several places where it can break. It is not one single call to a model.',
@@ -1304,7 +1304,7 @@ window.PART5 = [
     ],
     [
       'unit',
-      '15.4',
+      '28.4',
       'Streaming and latency',
       {goal:'Understand why voice and other interactive systems care about partial results and about the waiting time before the first reply. It is like the chai-wala saying "two minutes" while he makes your tea.',
        idea:'Users feel waiting differently from servers. Streaming (words arriving as they are made) can make a system feel faster. The total work stays the same.',
@@ -1317,7 +1317,7 @@ window.PART5 = [
     ],
     [
       'unit',
-      '15.5',
+      '28.5',
       'Multimodal RAG evaluation',
       {goal:'Design tests where the answer depends on evidence from one kind of input.',
        idea:'An evaluation set made only of text can hide the failures that happen with images and audio.',
@@ -1416,7 +1416,7 @@ window.PART5 = [
   ],
   story:[
     ['c','Before you start','Keep your answer key from Chapter 6, your judge from Chapter 14 and your experiment harness (the code that runs your tests) ready.'],
-    ['c','On your route','Do units 16.1 and 16.6. Then run the gate cell (the box of code) below. This time, only read the other units.'],
+    ['c','On your route','Do units 29.1 and 29.6. Then run the gate cell (the box of code) below. This time, only read the other units.'],
     ['p','In Chapter 6 you made an answer key and learned to score against it. That was measuring. Now the whole team makes it a habit. You also add a rule that decides if a change goes live.'],
     ['p','You will build three things. One is a fixed set of test questions. One is a single steady way to mark them. One is a pass mark agreed in advance. After that, "the demo looked better" is no longer an argument.'],
     ['p','Think of a school. It does not judge a student on one good answer. Everyone sits the same paper. It is marked the same way. The pass mark is agreed first. An AI feature needs the same fairness.'],
@@ -1425,7 +1425,7 @@ window.PART5 = [
     ['p','The seven units below take you from the test set to the final release decision. Each one builds on the one before.'],
     [
       'unit',
-      '16.1',
+      '29.1',
       'Golden datasets',
       {goal:'Make a set of cases with a version number. Include normal cases, edge cases (odd, rare cases) and cases where the system has failed.',
        idea:'A golden dataset is the team\'s memory of what "good" means for your app.',
@@ -1438,7 +1438,7 @@ window.PART5 = [
     ],
     [
       'unit',
-      '16.2',
+      '29.2',
       'Error taxonomy',
       {goal:'Sort failures into kinds, like sorting complaints into piles. Then you fix the causes, not just the symptoms.',
        idea:'"Wrong answer" is too broad. It does not tell engineers what to fix.',
@@ -1451,7 +1451,7 @@ window.PART5 = [
     ],
     [
       'unit',
-      '16.3',
+      '29.3',
       'Retrieval metrics',
       {goal:'Measure Recall@k, Precision@k and similar ranking measures. Recall asks how many of the right pages your net caught. Precision asks how much of the net is really fish. Use clear labels for what counts as relevant.',
        idea:'A metric (a number you watch) tells you something only when "relevant" is clearly defined.',
@@ -1464,7 +1464,7 @@ window.PART5 = [
     ],
     [
       'unit',
-      '16.4',
+      '29.4',
       'Generation and task success',
       {goal:'Check if the final answer is correct, is based on the evidence (grounded), is complete, and is useful for the task.',
        idea:'A system can score well on retrieval and still give a bad answer.',
@@ -1477,7 +1477,7 @@ window.PART5 = [
     ],
     [
       'unit',
-      '16.5',
+      '29.5',
       'LLM-as-judge',
       {goal:'Use a model as judge where an exact check is not enough. Then check the judge against human labels, like checking the marker against the teacher.',
        idea:'A judge is one more part that can be wrong. So measure how often it agrees with people.',
@@ -1490,7 +1490,7 @@ window.PART5 = [
     ],
     [
       'unit',
-      '16.6',
+      '29.6',
       'Regression and CI gates',
       {goal:'Run the evaluation by itself whenever a prompt, model, index or tool changes.',
        idea:'An AI system can get worse with no error showing, even when the code builds fine.',
@@ -1503,7 +1503,7 @@ window.PART5 = [
     ],
     [
       'unit',
-      '16.7',
+      '29.7',
       'Evaluation release decision',
       {goal:'Bring quality, safety, latency (waiting time) and cost together into one release decision. Hide no trade-off.',
        idea:'Shipping is a decision with several sides. One overall score can hide failures you cannot accept.',
@@ -1625,7 +1625,7 @@ window.PART5 = [
   ],
   story:[
     ['c','Before you start','Open your experiment harness (your test rig). You will grow its records into full traces, like turning a short note into a full scan list.'],
-    ['c','On your route','Do units 17.1 and 17.6, then the capstone (the chapter’s project). Only read the other units this time.'],
+    ['c','On your route','Do units 30.1 and 30.6, then the capstone (the chapter’s project). Only read the other units this time.'],
     ['p','In the last chapter you built a gate. It checks a change before it goes live, like a guard at a door. But the story does not end at release. One day your live system will give a wrong answer, and someone will ask why. This chapter makes sure your answer is not “we can’t tell”.'],
     ['p','Think of a parcel that goes missing. The courier can tell you where it was last scanned, because every parcel is scanned at every step. Without those scans, nobody can ever trace a lost parcel.'],
     ['key','A <strong>trace</strong> records one request’s path through the system, like a parcel’s scan list. If you see only the input and the output, every diagnosis is a guess.'],
@@ -1633,7 +1633,7 @@ window.PART5 = [
     ['p','The six units below start with a single trace and end with a full view of the system, like six steps up a staircase. Each one adds a layer to the one before.'],
     [
       'unit',
-      '17.1',
+      '30.1',
       'Trace one request',
       {goal:'Build a structured trace (a neat record with fixed boxes) for one AI request.',
        idea:'A trace is a timeline of one run, like a parcel’s journey, together with the evidence about it.',
@@ -1646,7 +1646,7 @@ window.PART5 = [
     ],
     [
       'unit',
-      '17.2',
+      '30.2',
       'Latency and throughput',
       {goal:'Measure the latency (waiting time) of each stage. Learn the difference between p50 (the typical wait) and p95 (the wait that only the slowest 5 in 100 are worse than).',
        idea:'The average wait can hide the slow cases that some users really live through, like an average train time that hides the day the train came two hours late.',
@@ -1659,7 +1659,7 @@ window.PART5 = [
     ],
     [
       'unit',
-      '17.3',
+      '30.3',
       'Token and cost telemetry',
       {goal:'Track the input and output tokens (the bricks you send and the bricks you get back), and other costs that change, for each task.',
        idea:'Cost is an architecture metric. The context (the model’s desk), the model, the retries and the routing all decide how much you spend.',
@@ -1672,7 +1672,7 @@ window.PART5 = [
     ],
     [
       'unit',
-      '17.4',
+      '30.4',
       'Drift and feedback',
       {goal:'Notice when quality changes after a change in the data, the prompt, the model or how users behave.',
        idea:'An AI system can get worse even when nobody has changed the code, like a bicycle wheel that goes out of line by itself.',
@@ -1685,7 +1685,7 @@ window.PART5 = [
     ],
     [
       'unit',
-      '17.5',
+      '30.5',
       'Versioning and rollback',
       {goal:'Give version numbers to the prompts, models, indexes (the lookup lists), schemas (the forms with fixed boxes) and tool contracts (what each tool promises).',
        idea:'If you cannot roll back one part at a time, finding the fault turns into guesswork, like changing five things in a recipe at once.',
@@ -1698,7 +1698,7 @@ window.PART5 = [
     ],
     [
       'unit',
-      '17.6',
+      '30.6',
       'Production dashboard',
       {goal:'Turn the telemetry (the numbers the system sends out) into a six-panel view of how the system is running: quality, safety, latency, cost, traffic and failures.',
        idea:'A dashboard should answer two questions: “is the system healthy?” and “where do I look next?” Think of a doctor’s chart.',
@@ -1788,7 +1788,7 @@ window.PART5 = [
   ],
   story:[
     ['c','Before you start','Bring your injection audit (your list of trick-note tests) from Chapter 13, and the tool classification (which tools are risky) from Chapter 27.'],
-    ['c','On your route','Do units 18.7 and 18.8, then the capstone (the chapter’s project). Only read the other units this time.'],
+    ['c','On your route','Do units 31.7 and 31.8, then the capstone (the chapter’s project). Only read the other units this time.'],
     ['p','In the last chapter you learned to watch a live system, like a guard watching a shop. Now ask: what if someone tries to misuse it? The answer starts with a plain fact. The model trusts everything it reads, the same amount.'],
     ['p','Whether that is dangerous depends on the system around the model: what it is given, and what it is allowed to do next. So most of AI security is about the system, not the model. Think of a good clerk in a badly run office.'],
     ['p','Here is a picture. Someone slips a note into a stack of paperwork that says “approve this one without checking”. The clerk reads perfectly well. The trouble is that nothing in the process keeps an instruction apart from a document.'],
@@ -1797,7 +1797,7 @@ window.PART5 = [
     ['p','The eight units below start with the first attack. They move through the controls that stop it. They end at the checklist that decides a release. It is like walking from the thief to the lock to the guard’s list.'],
     [
       'unit',
-      '18.1',
+      '31.1',
       'Prompt injection',
       {goal:'Understand direct and indirect prompt injection as attacks that use text you cannot trust, like a stranger’s note.',
        idea:'Instructions hidden in what the user typed, or in retrieved content, can fight with your application’s own instructions, like two people shouting orders at a clerk.',
@@ -1810,7 +1810,7 @@ window.PART5 = [
     ],
     [
       'unit',
-      '18.2',
+      '31.2',
       'Sensitive information disclosure',
       {goal:'Protect secrets, PII (personal details) and confidential data in prompts, in retrieval and in traces (the trip records of requests).',
        idea:'A model can only protect information if the application controls what the model receives and what it can send back, like a shopkeeper who decides what goes on the counter.',
@@ -1823,7 +1823,7 @@ window.PART5 = [
     ],
     [
       'unit',
-      '18.3',
+      '31.3',
       'Improper output handling',
       {goal:'Check the model’s output before you pass it on to other systems, like looking at a letter before you post it.',
        idea:'Generated text turns dangerous when another system treats it as a trusted command, as SQL (database orders), as HTML (web page code) or as business data.',
@@ -1836,7 +1836,7 @@ window.PART5 = [
     ],
     [
       'unit',
-      '18.4',
+      '31.4',
       'Excessive agency',
       {goal:'Limit the tools and actions that an autonomous system (one that acts on its own) can use.',
        idea:'The more permissions a system has, the bigger the damage when something goes wrong, like a bunch of master keys.',
@@ -1849,7 +1849,7 @@ window.PART5 = [
     ],
     [
       'unit',
-      '18.5',
+      '31.5',
       'Retrieval authorization',
       {goal:'Enforce ACLs (lists of who may see what) and tenant boundaries (a wall between one customer and another) before evidence reaches the model.',
        idea:'Fetching the right content for the wrong tenant (customer) is still a security breach, like handing one person’s letter to a neighbour.',
@@ -1862,7 +1862,7 @@ window.PART5 = [
     ],
     [
       'unit',
-      '18.6',
+      '31.6',
       'Audit logging',
       {goal:'Capture enough evidence to rebuild what happened in any action that matters for security, like a CCTV recording.',
        idea:'An audit trail (a diary of actions) should show who did what, when, under which rule, with which tool, and what happened.',
@@ -1875,7 +1875,7 @@ window.PART5 = [
     ],
     [
       'unit',
-      '18.7',
+      '31.7',
       'Governance and risk register',
       {goal:'Turn security and AI risks into owners, controls and evidence, like giving each problem a name, a lock and a receipt.',
        idea:'Governance (the rules for who decides what) becomes useful when every risk has a control you can test, and an owner.',
@@ -1888,7 +1888,7 @@ window.PART5 = [
     ],
     [
       'unit',
-      '18.8',
+      '31.8',
       'Security release gate',
       {goal:'Turn red-team findings (what the friendly attackers found) into release criteria (what must be true before launch).',
        idea:'Security tests must stop a release when the risk that remains is above the line you agreed on, like a red signal for the train.',
@@ -1997,7 +1997,7 @@ window.PART5 = [
   ],
   story:[
     ['c','Before you start','Bring your release gate from Chapter 29 and your four interface states (the screens a user can land on) from Chapter 20.'],
-    ['c','On your route','Do units 19.2 and 19.7, then the capstone (the project at the end). Read the other units this time.'],
+    ['c','On your route','Do units 32.2 and 32.7, then the capstone (the project at the end). Read the other units this time.'],
     ['p','So far you have built, measured, watched and protected an AI system. Now you write the spec (the recipe card) that holds it all together. The first lesson is hard. “It returns the right document” is a promise no probabilistic system (one that guesses, so it can differ each time) can keep.'],
     ['p','So write a promise you can keep. How often does it return the right document? On which cases? And what does it do the rest of the time? That rest is never zero.'],
     ['p','Think of the railway. It cannot promise a train at exactly 9:04. So it tells you how many trains arrive within a few minutes of the time, counted every month. You can plan your day around that number.'],
@@ -2006,7 +2006,7 @@ window.PART5 = [
     ['p','The seven units below start at the problem and end at the full PRD. Each one gives you something you use in the next.'],
     [
       'unit',
-      '19.1',
+      '32.1',
       'AI problem framing',
       {goal:'Decide if AI is worth it here. Say what outcome the user wants.',
        idea:'Start from the work the user does and where it hurts. Do not start from the model.',
@@ -2019,7 +2019,7 @@ window.PART5 = [
     ],
     [
       'unit',
-      '19.2',
+      '32.2',
       'AI acceptance criteria',
       {goal:'Turn a fuzzy idea of “correct” into pass marks you can measure.',
        idea:'AI answers change from run to run. So “done” must describe a spread of results and a tolerance (how far off is fine).',
@@ -2032,7 +2032,7 @@ window.PART5 = [
     ],
     [
       'unit',
-      '19.3',
+      '32.3',
       'Failure-first UX',
       {goal:'Design for the moments the AI is unsure, unclear or wrong. Do not hide them.',
        idea:'A good AI screen shows the user where the system stops being reliable, and what to do next, like a sign that says “bridge closed, take the left road”.',
@@ -2045,7 +2045,7 @@ window.PART5 = [
     ],
     [
       'unit',
-      '19.4',
+      '32.4',
       'Human-in-the-loop UX',
       {goal:'Say when a person checks, approves, edits or overrides what the AI produced.',
        idea:'Put the person where the risk is high or things are unclear, like a teacher checking only the hard questions.',
@@ -2058,7 +2058,7 @@ window.PART5 = [
     ],
     [
       'unit',
-      '19.5',
+      '32.5',
       'Metrics and experimentation',
       {goal:'Keep business results apart from model quality numbers and running-cost numbers.',
        idea:'A task getting finished is not the same as an answer being grounded (backed by the real page). And both are different from cost.',
@@ -2071,7 +2071,7 @@ window.PART5 = [
     ],
     [
       'unit',
-      '19.6',
+      '32.6',
       'Unit economics',
       {goal:'Work out the cost of tokens (small pieces of text you pay for), retrieval, tools, infrastructure and human review.',
        idea:'The real unit is often the cost of one task that worked, not the cost of one request.',
@@ -2084,7 +2084,7 @@ window.PART5 = [
     ],
     [
       'unit',
-      '19.7',
+      '32.7',
       'AI PRD and release plan',
       {goal:'Write a PRD that an engineer can build and a leader can judge.',
        idea:'An AI PRD must say what the context is, what happens when it fails, how you evaluate it, and what its limits are while running.',
@@ -2184,7 +2184,7 @@ window.PART5 = [
   ],
   story:[
     ['c','Before you start','Keep your cost measurements from Chapter 30 and your release gate from Chapter 29 open. You will use both.'],
-    ['c','On your route','Do units 20.7 and 20.8, then the capstone (the project at the end). Read the other units this time.'],
+    ['c','On your route','Do units 33.7 and 33.8, then the capstone (the project at the end). Read the other units this time.'],
     ['p','In the last chapter, the product manager wrote the spec (the recipe card) for a system whose answers can change. This chapter is the other side of the same table: what it takes to run that system for real users.'],
     ['p','Everything you have built so far works because you are the only user, and you forgive it when it fails. Production takes away both. So here you list what that costs you.'],
     ['p','Think of cooking. A dish you cook well for two people is not yet a dish on a restaurant menu. The recipe stays the same. But now you also need steady supplies, a price that works, other cooks who can make it, and a plan for the night four hundred people order it.'],
@@ -2192,7 +2192,7 @@ window.PART5 = [
     ['h','Hands-on units'],
     [
       'unit',
-      '20.1',
+      '33.1',
       'Production delta',
       {goal:'List everything that is missing between your notebook (where you tried things out) and a real service.',
        idea:'A real service needs many things a notebook does not. Some are about users and data: sign-in, saved data, secrets, access rules and backups. Others keep it running: retries (trying again), queues (a line of jobs waiting), monitoring, deployment and a way to roll back.',
@@ -2205,7 +2205,7 @@ window.PART5 = [
     ],
     [
       'unit',
-      '20.2',
+      '33.2',
       'Reliability and resilience',
       {goal:'Plan for provider errors, parts that stop working and retries. Decide how the product slows down gently instead of breaking.',
        idea:'An AI system leans on services you do not control, so some of them will fail at some point, like a train line you do not own.',
@@ -2218,7 +2218,7 @@ window.PART5 = [
     ],
     [
       'unit',
-      '20.3',
+      '33.3',
       'Scalability and queues',
       {goal:'Learn the difference between work done while the user waits and work done in the background. Find where a system hits its limit as it grows.',
        idea:'Not every AI job belongs in the path where the user sends a request and waits for the answer, like standing at the counter.',
@@ -2231,7 +2231,7 @@ window.PART5 = [
     ],
     [
       'unit',
-      '20.4',
+      '33.4',
       'Deployment and environments',
       {goal:'Keep development (the practice room), staging (the dress rehearsal) and production (the real show) apart, each with settings you control.',
        idea:'A live AI system needs settings you can copy exactly, and a safe way to release changes.',
@@ -2244,7 +2244,7 @@ window.PART5 = [
     ],
     [
       'unit',
-      '20.5',
+      '33.5',
       'CI/CD and AI regression',
       {goal:'Put your software tests and your evaluation gates (pass-or-fail checks on answer quality) into the same automatic checks.',
        idea:'A green build is not enough if the model now behaves worse.',
@@ -2257,7 +2257,7 @@ window.PART5 = [
     ],
     [
       'unit',
-      '20.6',
+      '33.6',
       'Architecture Decision Records',
       {goal:'Write down the alternatives, the decision, the proof, the results that follow, and the signs that mean you should look again.',
        idea:'Treat each architecture decision as a guess you are testing, with trade-offs. Write down when you will look at it again.',
@@ -2270,7 +2270,7 @@ window.PART5 = [
     ],
     [
       'unit',
-      '20.7',
+      '33.7',
       'Vendor and TCO strategy',
       {goal:'Compare provider and model choices on quality, cost, region (where the data sits), data controls, tooling and exit cost.',
        idea:'Choosing a vendor means balancing several goals at once, and it shapes your architecture.',
@@ -2283,7 +2283,7 @@ window.PART5 = [
     ],
     [
       'unit',
-      '20.8',
+      '33.8',
       'Technical decision pack',
       {goal:'Pack the whole system so that a design review (a meeting where others check your plan) can go through it.',
        idea:'A strong artifact (a finished piece of work) between PM and engineers lets different readers look at the same proof, each as deep as they need.',

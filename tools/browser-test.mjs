@@ -71,6 +71,12 @@ const boot = async (page, hash = '', opts = {}) => {
     await page.evaluate(() => { window.STORE.S.lessonAll = true; window.STORE.flush(); });
     await revisit(page);
   }
+  /* a chapter keeps its background and its end-of-chapter extras in two folds
+     (Dec 2026 UX audit); tests of what a chapter contains open them */
+  if (/^#\/ch\//.test(hash) && !opts.lesson && !opts.folded) {
+    await page.evaluate(() => document.querySelectorAll('details.chinfo, details.further').forEach(d => { d.open = true; }));
+    await page.waitForTimeout(100);
+  }
   /* the route, project and skills pages fold everything but what you need now;
      tests of their contents open the folds, as a learner would */
   if (/^#\/(start|project|skills)/.test(hash) && !opts.focus) {
@@ -701,75 +707,56 @@ ok(/apple-mobile-web-app-capable/.test(html), 'iOS is told the page is app-capab
 console.log('\n— setup is reachable without hunting for it —');
 const nav = await newDevice(false);
 await boot(nav.page);
-/* Everything in the sidebar that is visible without opening "More". */
+/* The app's own places in the sidebar, visible without opening "More". The
+   book, the worksheet and the plan are other formats of the same course and
+   sit in their own quiet group (Dec 2026 UX audit). */
 const railLinks = async page => page.evaluate(() =>
-  [...document.querySelectorAll('#rail .railsec:not(.railcourse) a')].map(a => a.getAttribute('href')));
+  [...document.querySelectorAll('#rail .railsec:not(.railformats) a')].map(a => a.getAttribute('href')));
 const top = await railLinks(nav.page);
 ok(top.includes('#/setup'), 'the setup page is in the main nav, not the drawer', top.join(' | '));
-ok(['#/', '#/start', '/worksheet/', '#/project', '#/practice', '#/skills'].every(h => top.includes(h)),
+ok(['#/', '#/start', '#/project', '#/practice', '#/skills'].every(h => top.includes(h)),
    'the daily places are in the main nav', top.join(' '));
-/* Phase 5.2: about eight places before "More" (the chapter outline is not counted) */
-ok(top.length >= 7 && top.length <= 9, 'the main nav is trimmed to about eight places', String(top.length));
+ok(top.length >= 6 && top.length <= 8, 'the main nav is trimmed to about seven places', String(top.length));
 ok(top.length === new Set(top).size, 'no page is listed twice in the sidebar');
 ok(!top.includes('#/glossary'), 'the drawer is closed until asked for');
+{
+  const fm = await nav.page.evaluate(() => [...document.querySelectorAll('#rail .railformats a')].map(a => a.getAttribute('href')));
+  ok(fm.includes('/worksheet/') && fm.includes('/plan/') && fm.some(h => /\/book\//.test(h)),
+     'the book, the worksheet and the plan sit together as other formats', fm.join(' | '));
+}
 
 console.log('\n— the sidebar is grouped by what you are doing —');
 {
   const order = await nav.page.evaluate(() => [...document.querySelectorAll('#rail .railsec > h2')].map(h => h.textContent.trim()));
-  ok(order.join(' | ') === 'Follow the course | Practise and check | The course', 'two short groups and the course outline', order.join(' | '));
-  /* Dec 2026: the list of every chapter is folded until asked for */
-  ok(await nav.page.evaluate(() => !document.querySelector('#rail .railchs') && !document.querySelector('#rail .railpart') && !!document.querySelector('#rail button.railall')),
-     'the chapter list is folded by default, behind one button');
-  await nav.page.evaluate(() => document.querySelector('#rail button.railall').click());
-  const pos = await nav.page.evaluate(() => {
-    const all = [...document.querySelectorAll('#rail a')].map(a => a.getAttribute('href'));
-    return { route: all.indexOf('#/start'), sheet: all.indexOf('/worksheet/'), firstCh: all.findIndex(h => /^#\/ch\//.test(h)) };
-  });
-  ok(pos.route >= 0 && pos.sheet >= 0 && pos.route < pos.firstCh && pos.sheet < pos.firstCh,
-     'the route and the worksheet come before the chapter outline, not after it', JSON.stringify(pos));
-}
-
-console.log('\n— the next step stays on screen —');
-{
-  const bar = async () => nav.page.evaluate(() => { const b = document.getElementById('nextbar'); return b && !b.hidden ? b.innerText.replace(/\s+/g, ' ') : null; });
-  await nav.page.evaluate(() => { location.hash = '#/glossary'; });
-  await nav.page.waitForTimeout(500);
-  const t1 = await bar();
-  ok(/Your next step/i.test(t1 || '') && /Start here/.test(t1 || ''), 'every page carries a bar naming the next step on the route', String(t1));
-  ok(await nav.page.evaluate(() => { const r = document.getElementById('nextbar').getBoundingClientRect(); return Math.abs(r.bottom - innerHeight) < 2; }),
-     'pinned to the bottom of the screen');
-  ok(await nav.page.evaluate(() => /#\/ch\/ch0$/.test(document.querySelector('#nextbar a.nbgo').getAttribute('href'))), 'its button opens that step');
-  await nav.page.evaluate(() => { location.hash = '#/ch/ch0'; });
-  await nav.page.waitForTimeout(700);
-  ok(await bar() === null, 'in a lesson the bar steps aside: the lesson has its own Continue button');
-  /* the whole-chapter view keeps the bar */
-  await nav.page.evaluate(() => { window.STORE.S.lessonAll = true; window.STORE.flush(); location.hash = '#/glossary'; });
+  ok(order.join(' | ') === 'Learn | Practise | Other formats', 'three short groups: learn, practise, other formats', order.join(' | '));
+  /* Dec 2026 UX audit: the chapter list lives on the course page, not in a second copy in the sidebar */
+  ok(await nav.page.evaluate(() => !document.querySelector('#rail .railchs') && !document.querySelector('#rail .railpart') && !document.querySelector('#rail button.railall')),
+     'the sidebar carries no second copy of the chapter list');
+  ok(await nav.page.evaluate(() => !!document.querySelector('#rail .railfoot #themebtn') && !document.querySelector('.tbar #themebtn')),
+     'the theme switch lives at the foot of the sidebar, not in the top bar');
+  await nav.page.evaluate(() => { location.hash = '#/library'; });
+  await nav.page.waitForTimeout(400);
+  ok(await nav.page.evaluate(() => /#\/start$/.test(document.querySelector('#rail a.on').getAttribute('href'))),
+     'every view of the course lights up the one "The course" entry');
+  await nav.page.evaluate(() => { location.hash = '#/'; });
   await nav.page.waitForTimeout(300);
-  await nav.page.evaluate(() => { location.hash = '#/ch/ch0'; });
-  await nav.page.waitForTimeout(700);
-  ok(await nav.page.evaluate(() => !!document.querySelector('#nextbar button.nbgo')), 'on the step\u2019s own page the button takes you to Mark chapter complete');
-  await nav.page.evaluate(() => document.getElementById('chdone').click());
-  await nav.page.waitForTimeout(500);
-  const t2 = await bar();
-  ok(t2 && !/Start here/.test(t2) && /Before You Begin/.test(t2), 'and the bar moves on the moment the chapter is ticked', String(t2));
-  await nav.page.evaluate(() => { document.getElementById('chdone').click(); location.hash = '#/'; });
 }
 
-console.log('\n— the sidebar is an outline of the course —');
-const outline = await nav.page.evaluate(() => ({
-  parts: document.querySelectorAll('#rail .railpart').length,
-  open: [...document.querySelectorAll('#rail .railpart')].filter(b => b.getAttribute('aria-expanded') === 'true').length,
-  chapters: document.querySelectorAll('#rail .railchs a').length,
-  firstPart: (document.querySelector('#rail .railpart') || {}).textContent
-}));
-ok(outline.parts === 8, 'all eight parts are listed in order', String(outline.parts));
-ok(outline.open === 1, 'only the part you are in is open', String(outline.open));
-ok(outline.chapters >= 9, 'and its chapters are one click away', String(outline.chapters));
-await nav.page.evaluate(() => { document.querySelectorAll('#rail .railpart')[3].click(); });
-const opened = await nav.page.evaluate(() =>
-  [...document.querySelectorAll('#rail .railpart')].filter(b => b.getAttribute('aria-expanded') === 'true').length);
-ok(opened === 2, 'a closed part opens on a click', String(opened));
-await nav.page.evaluate(() => { document.querySelector('#rail .railtog:not(.railall)').click(); });
+console.log('\n— one next step, not three —');
+{
+  /* the floating bar duplicated the home card and the lesson's own Continue button */
+  for (const r of ['#/glossary', '#/', '#/ch/ch0']) {
+    await nav.page.evaluate(h => { location.hash = h; }, r);
+    await nav.page.waitForTimeout(500);
+    ok(await nav.page.evaluate(() => { const b = document.getElementById('nextbar'); return (!b || b.hidden || !b.checkVisibility()) && !document.body.classList.contains('hasnext'); }),
+       'no floating next-step bar on ' + r);
+  }
+  await nav.page.evaluate(() => { location.hash = '#/'; });
+  await nav.page.waitForTimeout(300);
+}
+
+console.log('\n— the More drawer —');
+await nav.page.evaluate(() => { document.querySelector('#rail .railtog').click(); });
 const drawer = await railLinks(nav.page);
 ok(drawer.includes('#/glossary') && drawer.includes('#/notebook') && drawer.includes('#/data'),
    'More opens the drawer');
@@ -778,7 +765,7 @@ ok(['#/install', '#/later', '#/library', '#/workbench', '#/playground', '#/sheet
 ok(await nav.page.evaluate(() => document.querySelectorAll('#rail .railgrp').length) === 5,
    'grouped under five headings, not one long list');
 ok(drawer.length === new Set(drawer).size, 'and still nothing is listed twice');
-await nav.page.evaluate(() => { document.querySelector('#rail .railtog:not(.railall)').click(); });
+await nav.page.evaluate(() => { document.querySelector('#rail .railtog').click(); });
 
 /* The on-ramp. Chapter 0 was ten gentle minutes with no code, then Setup was
    forty-five minutes of plumbing with nothing to show for it, then Chapter 1
@@ -1162,7 +1149,8 @@ console.log('\n— one view: each week links the other views, and notes reach th
   await boot(hv.page, '#/start');
   await hv.page.waitForSelector('#week-1');
   const v = await hv.page.evaluate(() => ({
-    views: [...document.querySelectorAll('.hubviews a')].map(a => a.getAttribute('href')),
+    views: [...document.querySelectorAll('.coursetabs a')].map(a => a.getAttribute('href')),
+    fmts: [...document.querySelectorAll('#rail .railformats a')].map(a => a.getAttribute('href')),
     months: document.querySelectorAll('.hubmonth').length, reviews: document.querySelectorAll('.hubreview').length,
     storyChip: [...document.querySelectorAll('#step-c_ch0 .gtwins a')].map(a => a.getAttribute('href')),
     doIt: [...document.querySelectorAll('#step-b_01-the-number-in-the-chat_html .gtwins a')].map(a => a.getAttribute('href')),
@@ -1171,7 +1159,8 @@ console.log('\n— one view: each week links the other views, and notes reach th
     how: !!document.querySelector('#week-5 .hubplan a[href="/plan/#setup"]'),
     further: document.querySelectorAll('#week-5 .hubplan a[target=_blank]').length
   }));
-  ok(v.views.join() === '/book/,/plan/,/plan/#curriculum,/worksheet/', 'the route page opens the book, the plan, the curriculum and the worksheet', JSON.stringify(v.views));
+  ok(v.views.join() === '#/start,#/library,#/paths', 'the route page is one course with three tabs: by week, by part, by goal', JSON.stringify(v.views));
+  ok(v.fmts.some(h => /\/book\//.test(h)) && v.fmts.includes('/plan/') && v.fmts.includes('/worksheet/'), 'and the book, the plan and the worksheet are one tap away as other formats', JSON.stringify(v.fmts));
   ok(v.months === 6 && v.reviews === 6, 'it shows all six months, each with its monthly review');
   ok(v.storyChip.includes('/book/preface.html') && v.doIt.includes('#/ch/a1') && v.about,
      'a chapter links its story in the book, a book chapter links the chapter to do, with what each covers', JSON.stringify(v));
@@ -1396,8 +1385,8 @@ console.log('\n— the worksheet: the whole course by topic, with notes that fol
   await other.page.goto(B + '/book/');
   ok(await other.page.locator('a[href="/worksheet/"]').count() >= 1, 'the book links to it');
   await boot(other.page, '#/start');
-  ok(await other.page.locator('.hubviews a[href="/worksheet/"]').count() === 1 && await other.page.locator('#rail a[href="/worksheet/"]').count() === 1,
-     'the playbook links to it, from the route page and the sidebar');
+  ok(await other.page.locator('#rail .railformats a[href="/worksheet/"]').count() === 1,
+     'the playbook links to it once, from the sidebar\u2019s other formats');
   await ws.ctx.close(); await other.ctx.close();
 }
 
@@ -1589,13 +1578,13 @@ const map = await navp.page.evaluate(() => ({
   open: document.querySelectorAll('details.cpart[open]').length,
   rows: document.querySelectorAll('.crow').length,
   next: document.querySelectorAll('.crow.next').length,
-  here: !!document.querySelector('.herecard a.ht'),
+  here: /By part/.test((document.querySelector('.coursetabs .ctab.on') || {}).textContent || ''),
   sep: !!document.querySelector('.tracksep')
 }));
 ok(map.parts === 8, 'the map has eight parts', String(map.parts));
 ok(map.open === 1, 'with only the current one open', String(map.open));
 ok(map.rows === N.chapters, 'every chapter is a row', String(map.rows));
-ok(map.next === 1 && map.here, 'one chapter is marked next, and the card above says so');
+ok(map.next === 1 && map.here, 'one chapter is marked next, under the course tabs with "By part" chosen');
 ok(!map.sep, 'and there is no "separate track" to puzzle over');
 await navp.page.evaluate(() => { location.hash = '#/library#part-5'; });
 await navp.page.waitForTimeout(400);
@@ -2312,7 +2301,7 @@ console.log('\n— the route, project, skills and practice pages lead with what 
   ok(sk.n === 8 && sk.open === 1, 'the skills page folds each group to one line, the first open', JSON.stringify(sk));
   ok(sk.eb.trim() === sk.real + ' tracked skills' && sk.real >= 47, 'and counts the skills it really has', sk.eb);
   await boot(d.page, '#/practice');
-  ok(await d.page.evaluate(() => document.querySelectorAll('.card.startpick').length === 1 && /Placement check/.test(document.querySelector('.card.startpick').textContent)), 'practice marks one session: Start here');
+  ok(await d.page.evaluate(() => document.querySelectorAll('.card.startpick').length === 1 && /Skills baseline/.test(document.querySelector('.card.startpick').textContent)), 'practice marks one session to start with: the skills baseline');
   await d.ctx.close();
 }
 
@@ -2323,6 +2312,10 @@ console.log('\n— the course atlas, the explainer card, play-first openers and 
   const d = await newDevice(false);
   /* every chapter has a place: an era (or the wrapper) and a hop */
   await boot(d.page, '#/library');
+  /* the big picture is one fold on the course map, not a wall above the chapters */
+  ok(await d.page.evaluate(() => { const f = document.querySelector('details.atfold'); return !!f && !f.open && !!f.querySelector('#atlas'); }),
+     'the atlas is folded on the course map until asked for');
+  await d.page.evaluate(() => { document.querySelector('details.atfold').open = true; });
   const placed = await d.page.evaluate(() => window.CHAPTERS.filter(c => !window.ATLAS.chapters[c.id]).map(c => c.id));
   ok(!placed.length, 'every one of the 75 chapters has a place on the atlas', placed.join());
   const at = await d.page.evaluate(() => ({ tabs: document.querySelectorAll('#atlas .attabbtn').length, eras: document.querySelectorAll('#atlas .era').length,
@@ -2339,11 +2332,13 @@ console.log('\n— the course atlas, the explainer card, play-first openers and 
   ok(hp.hops === 7 && rg.ch12 && rg.passes >= 3 && rg.lab, 'the request map has seven hops; retrieval lists its chapters across the passes and links its lab', JSON.stringify({ ...hp, ...rg }));
   /* the chapter header says where you are in the machine */
   await boot(d.page, '#/ch/ch12');
-  const pl = await d.page.evaluate(() => ({ hop: (document.querySelector('.chead .atpill') || {}).textContent, pass: (document.querySelector('.chead .atbadge') || {}).textContent,
-    why: (document.querySelector('.chead .atwhy') || {}).textContent, href: (document.querySelector('.chead .atpill') || {}).getAttribute?.('href') }));
+  const pl = await d.page.evaluate(() => ({ hop: (document.querySelector('.atlasline .atpill') || {}).textContent, pass: (document.querySelector('.atlasline .atbadge') || {}).textContent,
+    why: (document.querySelector('.atlasline .atwhy') || {}).textContent, href: (document.querySelector('.atlasline .atpill') || {}).getAttribute?.('href'),
+    folded: !!document.querySelector('details.chinfo .atlasline') }));
   ok(/Retrieval/.test(pl.hop) && pl.pass === 'Pass 2 of 4' && /^Built because/.test(pl.why) && pl.href === '#/library#hop-rag',
      'chapter 12 names its hop, its pass and why its idea exists', JSON.stringify(pl));
-  await d.page.click('.chead .atpill');
+  ok(pl.folded, 'in the chapter\u2019s "More about this chapter" fold, not the title block');
+  await d.page.click('.atlasline .atpill');
   await d.page.waitForSelector('#atlas .hop.on');
   ok(await d.page.evaluate(() => document.querySelector('#atlas .hop.on').dataset.hop === 'rag'), 'and the pill opens the request map on that hop');
   /* play first: a picture in the first screen of every chapter, before the long prose */
@@ -2351,14 +2346,17 @@ console.log('\n— the course atlas, the explainer card, play-first openers and 
   for (const id of ['ch10c', 'ch12', 'ch13a', 'c1', 'ch185']) {
     await d.page.goto(B + '/app/#/ch/' + id); await d.page.waitForFunction(() => document.querySelector('#main .chead'));
     await d.page.waitForTimeout(300);
-    const op = await d.page.evaluate(() => { const o = document.querySelector('.lpart.on .opener .chfig, .opener .chfig, .opener .lab'); return o ? { top: Math.round(o.getBoundingClientRect().top + scrollY) } : null; });
-    ok(op && op.top < 1000, 'chapter ' + id + ' opens with its picture or tool near the top (Play first)', JSON.stringify(op));
+    /* Dec 2026: the title and goals say why, then the picture to play with, then the story */
+    const op = await d.page.evaluate(() => { const o = document.querySelector('.opener'); if (!o) return null; const part = o.closest('.lpart');
+      return { first: !!part && part === document.querySelector('.lpart') && part.classList.contains('on'), fig: !!o.querySelector('.chfig, .lab, [data-fig]'),
+        top: Math.round(o.getBoundingClientRect().top + scrollY), label: (o.querySelector('.lbl, .oplbl') || o).textContent.slice(0, 40) }; });
+    ok(op && op.first && op.fig && op.top < 1000, 'chapter ' + id + ' puts its picture or tool in the first part, right after its goals (Try it)', JSON.stringify(op));
   }
-  /* the explainer: one tap away on the Experienced route, from the route page and the labs */
+  /* the explainer: one place for it, the interactive tools page (Dec 2026: the route page is just the route) */
   await d.page.evaluate(() => { window.STORE.S.route = 'experienced'; delete window.STORE.S.view; window.STORE.flush(); });
   await boot(d.page, '#/start', { focus: true });
-  const xc = await d.page.evaluate(() => { const c = document.getElementById('explainer-card'); return { vis: !!c && c.checkVisibility(), link: !!(c && c.querySelector('a[href="#/labs#explainer"]')) }; });
-  ok(xc.vis && xc.link, 'on the Experienced route the route page keeps the Transformer Explainer one tap away', JSON.stringify(xc));
+  ok(await d.page.evaluate(() => !document.getElementById('explainer-card') && !document.querySelector('#main .arcade')),
+     'the route page carries the route and nothing else: no explainer card, no arcade');
   await boot(d.page, '#/labs');
   ok(await d.page.evaluate(() => { const x = document.getElementById('explainer'); return !!x && /transformer-explainer/.test(x.querySelector('iframe').src) && x.getBoundingClientRect().top < 400; }),
      'and the labs page opens with it');
@@ -2451,14 +2449,15 @@ console.log('\n— boss levels, glossary families, the guardrail map, flash card
     badge: (document.querySelector('.bossbadge') || {}).textContent || '', saved: (window.STORE.S.boss || {}).incident }));
   ok(steps >= 5 && steps <= 7 && pm.meters !== m0 && pm.log === steps && /Firefighter/.test(pm.badge) && pm.saved && pm.saved.best === steps,
      'the 2 a.m. incident plays five to seven decisions, moves all four meters, ends in a post-mortem and a badge', JSON.stringify({ steps, ...pm, m0 }));
-  await boot(d.page, '#/start', { focus: true });
-  ok(await d.page.evaluate(() => !!document.querySelector('.arcade a.bdg.won[href="#/scenarios/incident"]')), 'the badge shows on the route page');
-  /* the arcade: every lab one tap from the route, ticked once played */
-  const ar = await d.page.evaluate(() => ({ tiles: document.querySelectorAll('.arcade a.artile').length, labs: Object.keys(window.LABS).length }));
-  ok(ar.tiles === ar.labs && ar.labs >= 30, 'the route page shows every lab as a tile', JSON.stringify(ar));
+  /* the arcade lives with the tools it lists (Dec 2026: the route page is just the route) */
   await boot(d.page, '#/labs');
+  ok(await d.page.evaluate(() => !!document.querySelector('.arcade a.bdg.won[href="#/scenarios/incident"]')), 'the badge shows on the interactive tools page');
+  /* the arcade: every lab one tap away, ticked once played */
+  const ar = await d.page.evaluate(() => ({ tiles: document.querySelectorAll('.arcade a.artile').length, labs: Object.keys(window.LABS).length }));
+  ok(ar.tiles === ar.labs && ar.labs >= 30, 'the tools page shows every lab as a tile', JSON.stringify(ar));
   await d.page.locator('#lab-escalator input[type=range]').first().fill('0');
-  await boot(d.page, '#/start', { focus: true });
+  await boot(d.page, '#/glossary');
+  await boot(d.page, '#/labs');
   ok(await d.page.evaluate(() => !!document.querySelector('.arcade a.artile.won[href="#/labs#lab-escalator"]')), 'and a lab you touched is ticked as played');
   /* glossary families */
   await boot(d.page, '#/glossary#clusters');
@@ -2583,6 +2582,7 @@ console.log('\n— the outside audit, Dec 2026: current MCP, three labs, questio
   ok(/You keep/.test(keep), 'a chapter says what you keep from it', keep);
   const asks = await d.page.locator('.askteam .askq').count();
   ok(asks === 3, 'and ends with three questions to ask your team', String(asks));
+  ok(await d.page.evaluate(() => !!document.querySelector('details.further .askteam')), 'kept in the one "Take it further" fold at the end');
   await d.page.locator('.askteam .askq').first().click();
   ok(await d.page.evaluate(() => (window.STORE.S.asked || {}).ch14p && window.STORE.S.asked.ch14p.includes(0)), 'a question ticks when you have asked it');
   const all = await d.page.evaluate(() => window.CHAPTERS.filter(c => !(c.ask && c.ask.length === 3)).map(c => c.id));
@@ -2680,6 +2680,57 @@ console.log('\n— the whole course in airplane mode —');
   ok(await pg.evaluate(() => { const b = document.getElementById('offbar'); return !!b && !b.hidden && /Offline/.test(b.textContent); }), 'and the app says it is offline, and what still needs the internet');
   await ctx.setOffline(false);
   await ctx.close();
+}
+
+/* The Dec 2026 UX audit: one course, one lesson template, one next step,
+   one numbering scheme. These are the promises the redesign makes. */
+console.log('\n— one course, one lesson template, one numbering scheme —');
+{
+  const d = await newDevice(false);
+  await boot(d.page, '#/');
+  ok(await d.page.evaluate(() => /^Today$/.test((document.querySelector('.tbar .crumb, #crumb') || {}).textContent || '')), 'the home is called Today, as in the sidebar');
+  ok(await d.page.evaluate(() => { const v = document.getElementById('viewbtn'); return !v || !v.checkVisibility(); }), 'the PM/Code switch is not in the top bar away from code');
+  ok(await d.page.evaluate(() => /\bquiet\b/.test(document.getElementById('syncpill').className)), 'the sign-in pill is quiet, not a call to action');
+  /* the paths page is the third tab of the same course */
+  await boot(d.page, '#/paths');
+  ok(await d.page.evaluate(() => /By goal/.test((document.querySelector('.coursetabs .ctab.on') || {}).textContent || '')), 'paths by goal are the course’s third tab');
+  /* a lesson opens on its title, its goals and what you keep; the rest is one fold */
+  await boot(d.page, '#/ch/ch3', { lesson: true });
+  const top = await d.page.evaluate(() => {
+    const part = document.querySelector('.lpart.on'); const story = part && part.querySelector('#story, .lseg, .unitbox');
+    const kids = [...part.children]; const pre = []; for (const k of kids) { if (k.matches('#story') || k.querySelector('#story') || k.matches('h3.sh, .lseg')) break; pre.push(k); }
+    return { pre: pre.map(k => k.className.split(' ')[0] || k.tagName), info: !!part.querySelector('details.chinfo:not([open])'),
+      head: !part.querySelector('.chead .atpill'), viewbtn: (() => { const v = document.getElementById('viewbtn'); return !!v && v.checkVisibility(); })() };
+  });
+  ok(top.info && top.head, 'a lesson keeps its background in one closed fold, and the title block holds the title', JSON.stringify(top));
+  ok(top.viewbtn, 'and the PM/Code switch is back on a page with code');
+  /* the end: one Continue or Mark complete, and one "Take it further" fold */
+  while (await d.page.locator('.lpart.on .lnext').count()) { await d.page.locator('.lpart.on .lnext').click(); await d.page.waitForTimeout(120); }
+  const end = await d.page.evaluate(() => ({ fin: (document.querySelector('.lpart.on .lfinish') || {}).textContent || '', further: !!document.querySelector('details.further:not([open])'),
+    done: (() => { const e = document.getElementById('chdone'); return !!e && e.checkVisibility(); })() }));
+  ok(/Mark chapter complete/.test(end.fin) && end.further && !end.done, 'the last part ends with one Mark chapter complete button and one closed "Take it further" fold', JSON.stringify(end));
+  /* units are numbered by their chapter: chapter 27 has units 27.1 to 27.5 */
+  await boot(d.page, '#/ch/ch14p');
+  const secs = await d.page.evaluate(() => [...document.querySelectorAll('[data-sec]')].map(e => e.getAttribute('data-sec')).filter(x => /^\d+\.\d+$/.test(x)));
+  ok(secs.length >= 3 && secs.every(x => x.startsWith('27.')), 'chapter 27’s units are numbered 27.1, 27.2 and on', secs.join(' '));
+  const stale = await d.page.evaluate(() => window.CHAPTERS.filter(c => c.part === 5 && c.num >= 21).filter(c => JSON.stringify(c).match(new RegExp('"(?:id|see)":"(?!' + c.num + '\\.)(?:[89]|1\\d|20)\\.\\d+"'))).map(c => c.id));
+  ok(!stale.length, 'no Part V unit keeps its old number', stale.join(','));
+  /* a rating saved under the old unit number moves to the new one, once */
+  await d.page.evaluate(() => { const S = window.STORE.S; S.mastery = { ...(S.mastery || {}), '14.3': 2 }; delete S.unitsRenumbered; window.STORE.flush(); });
+  await revisit(d.page);
+  const mg = await d.page.evaluate(() => ({ m: window.STORE.S.mastery['27.3'], old: window.STORE.S.mastery['14.3'], flag: window.STORE.S.unitsRenumbered }));
+  ok(mg.m === 2 && mg.old === undefined && mg.flag, 'a unit rating saved as 14.3 is carried to 27.3', JSON.stringify(mg));
+  /* the book's chapters are Stories, so "chapter" means one thing: a lesson in the app */
+  await boot(d.page, '#/start');
+  const st = await d.page.evaluate(() => ({ b1: (document.querySelector('#step-b_01-the-number-in-the-chat_html') || {}).innerText || '', a1: (document.querySelector('#step-c_a1 .gtwins') || {}).innerText || '' }));
+  ok(/^Story/.test(st.b1) && /Read the story/.test(st.b1) && !/Read the chapter/.test(st.b1), 'a book step on the route is a Story, read as a story', st.b1.slice(0, 80));
+  ok(/Story 1\./.test(st.a1) && !/Book 1/.test(st.a1), 'and a lesson names its story as Story 1, not Book 1', st.a1);
+  await d.ctx.close();
+  const bk = await (await fetch(B + '/book/01-the-number-in-the-chat.html')).text();
+  const bh = await (await fetch(B + '/book/hi/01-the-number-in-the-chat.html')).text();
+  ok(/<title>[^<]*· Story 1 ·/.test(bk) && /<title>[^<]*· Kahani 1 ·/.test(bh) && /class="eyebrow"><span class="num">1<\/span><span>Story 1/.test(bk), 'the book calls its chapters Stories, in both languages');
+  const wsh = await (await fetch(B + '/worksheet/')).text();
+  ok(/Story book/.test(wsh) || /Story \d/.test(wsh), 'and so does the worksheet');
 }
 
 await browser.close();

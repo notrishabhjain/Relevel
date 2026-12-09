@@ -69,8 +69,8 @@ Object.assign(window.HING = window.HING || {}, {
     'Yeh bhi Chapter 25 se. Yeh tab bhi sach hai jab call kisi protocol se hokar jaati hai.',
   'You do not need any new setup to follow the ideas. The hands-on units show a small example that really runs.':
     'Ideas samajhne ke liye koi naya setup nahi chahiye. Hands-on units ek chhota example dikhate hain jo sach mein chalta hai.',
-  'Do units 14.3 and 14.4. Then read the printed messages below. This time, only read the other units.':
-    'Units 14.3 aur 14.4 kijiye. Phir neeche ke printed messages padhiye. Is baar baaki units sirf padh lijiye.',
+  'Do units 27.3 and 27.4. Then read the printed messages below. This time, only read the other units.':
+    'Units 27.3 aur 27.4 kijiye. Phir neeche ke printed messages padhiye. Is baar baaki units sirf padh lijiye.',
   'In the last two chapters you gave a model tools. Then you let an agent (a helper that picks tools by itself) choose among them. You joined every tool by hand. Now you will see a standard way to join them. You will also see what the standard protects you from, and what it does not.':
     'Pichhle do chapters mein aapne model ko tools diye. Phir ek agent (ek helper jo khud tool chunta hai) ko unmein se chunne diya. Har tool aapne haath se joda tha. Ab aap unhe jodne ka ek standard tareeka dekhenge. Aap yeh bhi dekhenge ki standard aapko kis cheez se bachata hai aur kis se nahi.',
   'The standard is called <strong>MCP</strong>, short for Model Context Protocol. It is one shared way to connect AI apps to tools and data sources. You will probably never build one yourself. You do need to know what it covers and what it leaves out.':

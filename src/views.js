@@ -404,7 +404,7 @@ function practice(mode, arg){
     return w;
   }
 
-  const TITLES={diagnostic:'Placement check',due:'Review — due today',weak:'Weakest skills',
+  const TITLES={diagnostic:'Skills baseline',due:'Review — due today',weak:'Weakest skills',
     exam:'Full assessment',analysis:'Analytical items only',mixed:'Mixed practice',
     skill:'Skill drill',domain:'Domain drill'};
   let idx=0, correctN=0, t0=Date.now();
@@ -493,7 +493,7 @@ function practiceMenu(){
   w.appendChild(phead('Practice','Choose a session',
     'Every answer carries a confidence rating, because tracking whether you <em>knew</em> you knew is as useful as tracking whether you were right.'));
   const modes=[
-    ['diagnostic','Placement check','18 questions across every skill group. Sets your baseline.','~12 min'],
+    ['diagnostic','Skills baseline','18 questions across every skill group. Practice starts from what it finds.','~12 min'],
     ['due','Review what is due',due?due+' items have decayed back into the queue.':'Nothing due right now.','~'+Math.max(3,Math.ceil(due*0.8))+' min'],
     ['weak','Weakest skills','Ten items drawn from your six lowest skills.','~8 min'],
     ['analysis','Analysis only','Judgment and multi-step items. No recall questions.','~10 min'],
@@ -641,9 +641,9 @@ function analytics(){
   w.appendChild(phead('Measurement','How I am doing over time',
     'Four questions: is mastery rising, do you know when you know, where is the decay, and what has actually been practised.'));
   if(!st.att.length){
-    w.appendChild(h('p',{class:'empty',text:'Nothing measured yet. Run the placement check and this fills in.'}));
+    w.appendChild(h('p',{class:'empty',text:'Nothing measured yet. Run the skills baseline and this fills in.'}));
     w.appendChild(h('a',{class:'chip',href:'#/practice/diagnostic',
-      style:'padding:.5rem .9rem',text:'Placement check →'}));
+      style:'padding:.5rem .9rem',text:'Skills baseline →'}));
     return w;
   }
   const oc=eng.overconfidence(st), br=eng.brier(st);

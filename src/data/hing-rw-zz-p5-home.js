@@ -18,8 +18,6 @@ Object.assign(window.HING = window.HING || {}, {
     "Track C (optional)",
   "See Track C":
     "Track C dekhiye",
-  "Home: your next step and progress":
-    "Home: aapka agla step aur progress",
   "Practise and check":
     "Practice aur jaanch",
   "My skills":

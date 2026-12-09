@@ -250,7 +250,7 @@ function render(chapter, termsHere, glossHref, ui, num, say) {
 const UI = {
   en: {
     lang: 'en', edition: 'The reading edition', skip: 'Skip to the text', contents: 'Contents', smaller: 'Smaller text', larger: 'Larger text',
-    colours: 'Change colours', app: 'Course app', appTitle: 'Open the course app', chapter: 'Chapter', minRead: 'min read',
+    colours: 'Change colours', app: 'Course app', appTitle: 'Open the course app', chapter: 'Chapter', story: 'Story', minRead: 'min read',
     begin: 'Begin reading', resume: 'Continue', words: 'Key terms', wordsSub: 'Plain meanings, in the order you meet them.',
     askTitle: 'Three questions to ask your team', askSub: 'From app chapter {n}. Take them to work on Monday.', byGoal: 'Read by goal', byGoalSub: 'Short on time? Each path is a shorter way through the same chapters. The app has a placement quiz to help you choose.', byGoalApp: 'Paths and the placement quiz in the app',
     inapp: 'The same ideas, with the work to do, in the course app', retells: 'Retells app chapter', retellsMany: 'Retells app chapters', and: 'and', before: 'Before', next: 'Next', search: 'Find a chapter or a word',
@@ -265,7 +265,7 @@ const UI = {
   },
   hi: {
     lang: 'hi', edition: 'Padhne wala edition (Hinglish)', skip: 'Seedhe text par jaaiye', contents: 'Vishay-soochi', smaller: 'Chhota text', larger: 'Bada text',
-    colours: 'Rang badliye', app: 'Course app', appTitle: 'Course app kholiye', chapter: 'Chapter', minRead: 'min padhai',
+    colours: 'Rang badliye', app: 'Course app', appTitle: 'Course app kholiye', chapter: 'Chapter', story: 'Kahani', minRead: 'min padhai',
     begin: 'Padhna shuru kariye', resume: 'Wahin se jaari rakhiye', words: 'Mukhya shabd', wordsSub: 'Saral matlab, usi kram mein jis kram mein aap inse milenge.',
     askTitle: 'Apni team se poochhne ke teen sawaal', askSub: 'App ke chapter {n} se. Somvaar ko inhe kaam par le jaaiye.', byGoal: 'Lakshya ke hisaab se padhiye', byGoalSub: 'Samay kam hai? Har path unhi chapters se guzarne ka chhota raasta hai. App mein chunne mein madad ke liye ek placement quiz hai.', byGoalApp: 'App mein paths aur placement quiz',
     inapp: 'Yahi ideas, kaam ke saath, course app mein', retells: 'App ka yeh chapter is kahani mein hai:', retellsMany: 'App ke yeh chapters is kahani mein hain:', and: 'aur', before: 'Pichhla', next: 'Agla', search: 'Chapter ya shabd dhoondhiye',
@@ -493,7 +493,7 @@ ${parts.join('\n')}
     writeSay(c.file, c.title, c.n, say);
     const main = `<article class="chapter" data-file="${c.file}" data-title="${esc(c.title)}" data-n="${c.n}">
 <header class="chead">
-<p class="eyebrow"><span class="num">${c.n}</span><span>${ui.chapter} ${c.n}${s ? ` <i>·</i> ${esc(s.title)}` : ''}</span></p>
+<p class="eyebrow"><span class="num">${c.n}</span><span>${ui.story} ${c.n}${s ? ` <i>·</i> ${esc(s.title)}` : ''}</span></p>
 <h1 data-s="0">${esc(c.title)}</h1><p class="dek">${inline(c.summary)}</p>
 <p class="meta"><span>${mins(c)} ${ui.minRead}</span>${c.terms.length ? `<span>${c.terms.length} ${lang === 'hi' ? 'naye shabd' : 'new words'}</span>` : ''}${listenBtn}</p>
 ${retellsLine(c.course)}
@@ -509,7 +509,7 @@ ${routeBox(c.file)}
 ${courseLine(c.course)}
 ${pager(c.file)}
 </article>`;
-    write(c.file, shell({ title: `${c.title} · ${ui.chapter} ${c.n} · ${book.title}`, desc: c.summary, nav: tocNav(c.file), main, bodyClass: 'is-chapter', file: c.file, hue: s && s.hue }));
+    write(c.file, shell({ title: `${c.title} · ${ui.story} ${c.n} · ${book.title}`, desc: c.summary, nav: tocNav(c.file), main, bodyClass: 'is-chapter', file: c.file, hue: s && s.hue }));
   }
 
   /* ----- preface and afterword ----- */
@@ -541,7 +541,7 @@ ${pager(pg.file)}
 <p class="azrow">${letters.map(l => `<a href="#a-${l}">${l}</a>`).join('')}</p>
 <div class="prose glossary">
 ${letters.map(l => `<h2 id="a-${l}">${l}</h2><dl>${all.filter(t => t.term[0].toUpperCase() === l).map(t =>
-  `<div id="t-${slugify(t.term)}"><dt>${esc(t.term)}</dt><dd>${inline(t.plain)} <a class="where" href="${href(t.ch.file)}">${ui.chapter} ${t.ch.n}</a></dd></div>`).join('')}</dl>`).join('\n')}
+  `<div id="t-${slugify(t.term)}"><dt>${esc(t.term)}</dt><dd>${inline(t.plain)} <a class="where" href="${href(t.ch.file)}">${ui.story} ${t.ch.n}</a></dd></div>`).join('')}</dl>`).join('\n')}
 </div>
 </article>`;
   write('glossary.html', shell({ title: `${ui.glossary} · ${book.title}`, desc: ui.glossaryShort, nav: tocNav('glossary.html'), main: gl, bodyClass: 'is-front', file: 'glossary.html' }));
@@ -636,7 +636,6 @@ ${letters.map(l => `<h2 id="a-${l}">${l}</h2><dl>${all.filter(t => t.term[0].toU
 </div>
 <div class="heroart">${cover(book, ui)}</div>
 </header>
-${byGoal()}
 <section aria-label="${ui.contents}" class="contents-wrap">
 <div class="tochd"><h2 class="toch">${ui.contents}</h2>
 <label class="find big"><span class="sr">${ui.search}</span><input id="q2" type="search" placeholder="${ui.search}" autocomplete="off"></label></div>
@@ -645,6 +644,7 @@ ${groups}
 <ol class="frontlist">${front(B.afterword, ui.afterword)}<li class="front" data-t="${esc(ui.glossary.toLowerCase())}"><a href="${href('glossary.html')}" data-file="glossary.html"><span class="n dot"></span><span class="bd"><span class="ct">${esc(ui.glossary)}</span><span class="cs">${esc(ui.glossaryShort)}</span></span></a></li></ol>
 <p class="nomatch" id="nomatch" hidden>${ui.searchNone}</p>
 </section>
+${byGoal()}
 <aside class="inapp end"><span class="lead">${ui.readEdition}</span><span class="chips"><a href="${appUrl}">${ui.openApp} →</a>${hasOther ? `<a href="${otherBase}">${ui.otherEdition} →</a>` : ''}</span></aside>
 </article>`;
   /* The cover lists every chapter itself, but on a phone the header's Contents

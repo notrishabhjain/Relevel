@@ -173,8 +173,8 @@ Object.assign(window.HING = window.HING || {}, {
     'notepad mein teen lines',
   'To read, not to run yet':
     'Padhne ke liye, abhi chalaane ke liye nahi',
-  'Each week reads a chapter of the book, the story, and then does the chapter here that practises it, the same day or the next. Month 1 is the product half, with no code and nothing to install. On a day when ten minutes feels like too much, do one page and tick it anyway.':
-    'Har hafte kitaab ka ek chapter, yaani kahani, padha jaata hai aur phir yahan ka woh chapter kiya jaata hai jo use practice karwata hai, usi din ya agle din. Month 1 product wala aadha hai, na code, na kuch install karna. Jis din das minute bhi zyada lagein, ek page kijiye aur phir bhi tick kar dijiye.',
+  'Each week reads a story from the book, then does the lesson here that practises it, the same day or the next. Month 1 is the product half, with no code and nothing to install. On a day when ten minutes feels like too much, do one page and tick it anyway.':
+    'Har hafte kitaab ki ek kahani padhi jaati hai, phir yahan ka woh lesson kiya jaata hai jo use practice karwata hai, usi din ya agle din. Month 1 product wala aadha hai, na code, na kuch install karna. Jis din das minute bhi zyada lagein, ek page kijiye aur phir bhi tick kar dijiye.',
   'Today':
     'Aaj',
   'Your next step':
@@ -259,8 +259,6 @@ Object.assign(window.HING = window.HING || {}, {
   /* the worksheet, linked from the route page and the sidebar */
   'The worksheet':
     'Worksheet',
-  'everything by topic, with your notes':
-    'sab kuch topic ke hisaab se, aapke notes ke saath',
 
   /* the 28-week strip on the home and route pages */
   'This week':

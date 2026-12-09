@@ -71,8 +71,8 @@ Object.assign(window.HING = window.HING || {}, {
     'Chapter 2 se. Tote ki tarah banaane wala model ab ek asli action ke inputs bhi banaa sakta hai.',
   'Open your experiment harness (your test set-up) from Chapter 21 and the agent loop from Chapter 9. Keep both close by for the hands-on units.':
     'Chapter 21 ka apna experiment harness (test ka set-up) aur Chapter 9 ka agent loop kholiye. Hands-on units ke liye dono paas rakhiye.',
-  'Do units 12.1 and 12.5. Then run the short workflow cell (one box of code) below. Read the other units this time.':
-    'Units 12.1 aur 12.5 kijiye. Phir neeche ka chhota workflow cell (code ka ek dibba) chalaiye. Baaki units is baar sirf padhiye.',
+  'Do units 25.1 and 25.5. Then run the short workflow cell (one box of code) below. Read the other units this time.':
+    'Units 25.1 aur 25.5 kijiye. Phir neeche ka chhota workflow cell (code ka ek dibba) chalaiye. Baaki units is baar sirf padhiye.',
   'So far in this part, the model has read things and written answers. Think of a student who only reads and writes. In this chapter the model starts to <em>do</em> things. That means you must be more careful.':
     'Is part mein ab tak model ne padha hai aur jawaab likhe hain, ek aise student ki tarah jo sirf padhta aur likhta hai. Is chapter mein model kaam <em>karna</em> shuru karta hai. Isliye aapko zyada dhyan rakhna hai.',
   'A <strong>tool</strong> is a button the model can press to do something real. It can look up an invoice (a bill), send an email or change a record. Now the question is not whether the model can act. The question is what exactly it may do, with what data, and who checks.':
