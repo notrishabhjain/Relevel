@@ -267,6 +267,7 @@ article.wk p b{font:500 .68rem/1.3 var(--sans);letter-spacing:.06em;text-transfo
 .checks{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem}
 .chk{display:inline-flex;gap:.5rem;align-items:center;cursor:pointer}
 .chk input{width:1.15rem;height:1.15rem;accent-color:var(--accent);margin:0}
+@media (pointer:coarse){header.bar a.nav,header.bar button,header.bar .brand{min-height:40px;display:inline-flex;align-items:center}.chk input{width:1.4rem;height:1.4rem}.chk{min-height:40px}nav a,.toc a,a.jump{display:inline-block;padding:.45rem 0}.sb a{display:inline-block;padding:.5rem 0}}
 .fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.6rem}
 .fields label{display:flex;flex-direction:column;gap:.2rem;font:500 .68rem/1.3 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);min-width:0}
 input[type=text],input[type=url]{font:.88rem var(--sans);letter-spacing:0;text-transform:none;color:var(--ink);background:var(--raised);border:1px solid var(--rule);border-radius:3px;padding:.45rem .6rem;width:100%;min-width:0}
@@ -346,7 +347,7 @@ function page({ title, desc, panels }) {
 </header>
 <main>
 <p class="signpost" data-signpost data-lang="en" data-home="../app/#/"><span class="sp-what">The plan is the same route as a week-by-week schedule, with reviews and a parking lot. What you tick here counts on your home.</span></p>
-<p class="pathnote" style="margin:.2rem 0 1.2rem;padding:.6rem .8rem;border-left:3px solid var(--accent);background:var(--raised);font-size:.92rem">Short on time, or already a PM? <a href="../app/#/placement">Take the 10-question placement quiz</a> or <a href="../app/#/paths">pick a path by goal</a>: a shorter way through the same chapters, for agents and MCP, evaluation, cost, government delivery or the job hunt.</p>
+<p class="pathnote" style="margin:.2rem 0 1.2rem;padding:.6rem .8rem;border-left:3px solid var(--accent);background:var(--raised);font-size:.92rem">Short on time, or already a PM? <a href="../app/#/placement">Take the 10-question placement quiz</a> or <a href="../app/#/paths">pick a path by goal</a>: a shorter way through the same chapters, for agents and MCP, evaluation, cost, government delivery or the job hunt. Studying on a plane or away from distractions? <a href="../app/#/offline">Download the whole course for offline use</a>.</p>
 ${panels}
 <p class="note">Planning document, not advice. The route was set on 21 October 2026; job-market, price and regulatory details were checked on 7 October 2026 and will change. Confirm anything that matters at the source.</p>
 </main>

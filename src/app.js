@@ -1144,7 +1144,8 @@ function focusCard(){
     /* which route this is, and the way to change it (the picker is on the whole-course view) */
     box.appendChild(h('p',{class:'dim small froute'},[routeLine(S.route==='experienced'?'experienced':'full')+' ',
       h('a',{href:'#/#routepick',onclick:()=>{S.homeAll=true;save();}},T('Change route')+' →'),' \u00b7 ',
-      h('a',{href:'#/paths'},T('Paths by goal')+' →')]));
+      h('a',{href:'#/paths'},T('Paths by goal')+' →'),' \u00b7 ',
+      h('a',{href:'#/offline'},T('Use it offline')+' →')]));
     /* a reason to come back tomorrow: days in a row */
     const sd=window.ENG&&window.ENG.streakDetail?window.ENG.streakDetail(S):{days:0};
     box.appendChild(h('p',{class:'fstreak'},[
@@ -3082,6 +3083,148 @@ function explainerCard(where){
       h('a',{href:url,target:'_blank',rel:'noopener',text:T('Open on its own')+' \u2197'})])]));
   return card;
 }
+/* ---------------- the course in airplane mode (Dec 2026) ----------------
+   One download puts every file of the site on this device: the app, the
+   book in English and Hinglish, the worksheet, the plan, Python with numpy,
+   and the fonts. The service worker (sw.js) serves them when there is no
+   network. offline.json lists every file with a hash, so an update fetches
+   only what changed. What still needs the internet is said plainly. */
+const OFFKEY='aifz-offline-pack', OFFCACHE='aifz-offline-v1';
+function offlineState(){ try{ return JSON.parse(localStorage.getItem(OFFKEY)||'null'); }catch(e){ return null; } }
+function offlineSave(x){ try{ localStorage.setItem(OFFKEY,JSON.stringify(x)); }catch(e){} }
+const mb=b=>(b/1048576).toFixed(b>10485760?0:1)+' MB';
+async function offlineManifest(){ const r=await fetch('../offline.json',{cache:'no-store'}); if(!r.ok) throw new Error('offline.json '+r.status); return r.json(); }
+/* Python's own files, and the packages the lessons import, with what they depend on */
+async function pythonList(py){
+  const out=py.core.map(f=>py.base+f);
+  try{
+    const lock=await (await fetch(py.base+'pyodide-lock.json',{mode:'cors'})).json(), P=lock.packages||{}, seen=new Set();
+    const add=n=>{ const k=String(n).toLowerCase(); if(seen.has(k)||!P[k]) return; seen.add(k); out.push(py.base+P[k].file_name); (P[k].depends||[]).forEach(add); };
+    py.packages.forEach(add);
+  }catch(e){}
+  return out;
+}
+async function fontList(css){
+  const out=[];
+  for(const u of css){ out.push(u);
+    try{ const t=await (await fetch(u,{mode:'cors'})).text(); for(const m of t.matchAll(/url\((https:\/\/fonts\.gstatic\.com\/[^)]+)\)/g)) out.push(m[1]); }catch(e){} }
+  return [...new Set(out)];
+}
+async function offlineDownload(man,opt,onProg){
+  const cache=await caches.open(OFFCACHE);
+  const old=offlineState()||{}, have=old.h||{};
+  const jobs=man.files.filter(f=>have[f.u[0]]!==f.h||!opt.keep).map(f=>({urls:f.u,b:f.b,h:f.h,key:f.u[0]}));
+  if(opt.python&&man.python) (await pythonList(man.python)).forEach(u=>jobs.push({urls:[u],b:0,ext:true}));
+  if(opt.fonts) (await fontList(man.fonts||[])).forEach(u=>jobs.push({urls:[u],b:0,ext:true}));
+  let done=0, bytes=0, failed=[], extFailed=[];
+  const h=Object.assign({},have);
+  const one=async j=>{
+    try{
+      /* Python and the fonts are versioned: a copy already here is kept */
+      if(j.ext&&await cache.match(j.urls[0])){ done++; onProg(done,jobs.length,bytes); return; }
+      const res=await fetch(j.urls[0],j.ext?{mode:'cors',credentials:'omit'}:{cache:'reload'});
+      if(!res.ok) throw new Error(res.status);
+      const blob=await res.blob(); bytes+=blob.size;
+      for(const u of j.urls) await cache.put(u,new Response(blob,{headers:{'content-type':res.headers.get('content-type')||''}}));
+      if(j.key) h[j.key]=j.h;
+    }catch(e){ (j.ext?extFailed:failed).push(j.urls[0]); }
+    done++; onProg(done,jobs.length,bytes);
+  };
+  const q=jobs.slice(), N=4;
+  await Promise.all(Array.from({length:N},async()=>{ while(q.length) await one(q.shift()); }));
+  const st={v:man.v,at:Date.now(),h,python:!!opt.python,fonts:!!opt.fonts,failed:failed.length,files:man.files.length};
+  offlineSave(st);
+  return {failed,extFailed,bytes,count:jobs.length};
+}
+async function offlineCheck(man){
+  const cache=await caches.open(OFFCACHE); let ok=0;
+  for(const f of man.files) if(await cache.match(f.u[0],{ignoreSearch:true})) ok++;
+  return {ok,of:man.files.length};
+}
+function pageOffline(){
+  const w=h('div',{class:'wrap'});
+  w.appendChild(h('header',{class:'phead'},[h('h1',{text:T('Use the course offline')}),
+    h('p',{class:'lead',text:T('Download the whole course once. Then it works in airplane mode, with no notifications to pull you away: lessons, labs, the book in English and Hinglish, the worksheet, the plan, and Python for the code cells.')})]));
+  const box=h('section',{class:'offbox'}); w.appendChild(box);
+  const needs=h('section',{class:'offneeds'},[h('h2',{class:'sec',text:T('What still needs the internet')}),
+    h('ul',{},[
+      T('Calls to a model (Connect a model, and code cells that call one). Everything else in those lessons works.'),
+      T('Signing in, and saving to your account. Your progress is kept on this device and saves to your account when you are back online.'),
+      T('Recorded narration in the book. The phone’s own voice still reads every chapter aloud.'),
+      T('Outside links, such as further reading and the Transformer Explainer.'),
+      T('Installing new Python packages with pip. numpy and the libraries the lessons use are downloaded with the course.')].map(t=>h('li',{text:t})))]);
+  w.appendChild(needs);
+  w.appendChild(h('section',{class:'offneeds'},[h('h2',{class:'sec',text:T('Tips for airplane mode')}),
+    h('ul',{},[
+      T('Add the app to your home screen first. Phones keep an installed app’s downloads; a browser tab’s downloads can be cleared after a few weeks unused.'),
+      T('Open the app once while online after an update, then press Update here, so the offline copy matches.'),
+      T('Your notes, ticks and answers are saved on this device as you go. Make a backup now and then from My data and backups.')].map(t=>h('li',{text:t})))]));
+  const draw=async()=>{
+    box.innerHTML='';
+    const st=offlineState();
+    const online=navigator.onLine!==false;
+    let man=null; try{ man=await offlineManifest(); }catch(e){}
+    if(!('caches' in window)){ box.appendChild(h('p',{class:'warnline',text:T('This browser cannot keep files for offline use. Try Chrome, Edge or Safari.')})); return; }
+    const total=man?man.files.reduce((a,f)=>a+f.b,0):0;
+    const changed=man&&st?man.files.filter(f=>(st.h||{})[f.u[0]]!==f.h):[];
+    const ready=st&&man&&!changed.length&&!st.failed;
+    const head=h('div',{class:'offhead'},[
+      h('span',{class:'offic'+(ready?' ok':''),html:window.FIGS&&window.FIGS.iconSvg?window.FIGS.iconSvg(ready?'check':'cloud','offsvg'):''}),
+      h('div',{},[h('b',{text:ready?T('Ready for airplane mode'):st?T('An update is waiting'):T('Not downloaded yet')}),
+        h('p',{class:'dim small',text:st?T('Downloaded')+' '+new Date(st.at).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})+(changed.length?' · '+changed.length+' '+T('files changed since'):''):(man?T('About')+' '+mb(total)+' '+T('for the course, and about 17 MB for Python.'):'')})])]);
+    box.appendChild(head);
+    if(man){
+      const G={app:['The course app, labs and figures','app'],book:['The book in English','book'],bookhi:['The book in Hinglish','book'],worksheet:['The worksheet, English and Hinglish','grid'],plan:['The {weeks}-week plan','calendar']};
+      const ul=h('ul',{class:'offgroups'});
+      Object.keys(G).forEach(g=>{ const fs=man.files.filter(f=>f.g===g); if(!fs.length) return;
+        const got=st?fs.filter(f=>(st.h||{})[f.u[0]]===f.h).length:0;
+        ul.appendChild(h('li',{class:got===fs.length?'ok':''},[h('span',{class:'offgi',html:window.FIGS&&window.FIGS.iconSvg?window.FIGS.iconSvg(G[g][1],'offsvg'):''}),
+          h('span',{class:'offgt',text:WK(T(G[g][0]))}),h('span',{class:'dim small',text:mb(fs.reduce((a,f)=>a+f.b,0))}),h('span',{class:'offtick',text:got===fs.length?'✓':''})])); });
+      box.appendChild(ul);
+    }
+    const py=h('input',{type:'checkbox',id:'offpy'}); py.checked=st?st.python!==false:true;
+    box.appendChild(h('label',{class:'offopt'},[py,h('span',{text:T('Include Python and numpy for the code cells (about 17 MB)')})]));
+    const bar=h('div',{class:'offprog',hidden:'hidden'},[h('span',{class:'cpbar big'},h('i',{style:'width:0%'})),h('span',{class:'offpt dim small'})]);
+    const msg=h('p',{class:'offmsg',role:'status'});
+    const go=h('button',{class:'primary'},ready?T('Download again'):st?T('Update the offline copy'):(T('Download everything')+(man?' ('+mb(total)+')':'')));
+    go.disabled=!online||!man;
+    go.addEventListener('click',async()=>{
+      go.disabled=true; bar.hidden=false; msg.textContent='';
+      try{ if(navigator.storage&&navigator.storage.persist) await navigator.storage.persist(); }catch(e){}
+      try{
+        const r=await offlineDownload(man,{python:py.checked,fonts:true,keep:!!st&&!ready},(d,n,b)=>{
+          bar.querySelector('i').style.width=Math.round(d*100/Math.max(n,1))+'%';
+          bar.querySelector('.offpt').textContent=d+' / '+n+' '+T('files')+' · '+mb(b); });
+        const c=await offlineCheck(man);
+        msg.textContent=(r.failed.length?T('Some files did not download. Press the button again to retry them.')+' ('+r.failed.length+')':T('Done. Every file is on this device:'))+' '+c.ok+' / '+c.of+'.'+
+          (r.extFailed.length?' '+T('Python or the fonts could not be fetched just now; the course works without them, using your device\u2019s own fonts. Try again later to add them.'):'');
+      }catch(e){ msg.textContent=T('The download stopped. Check the connection and press the button again.'); }
+      setTimeout(draw,1600);
+    });
+    box.appendChild(h('div',{class:'pathact'},[go,
+      st?h('button',{class:'sm',onclick:async()=>{ const c=await offlineCheck(man); msg.textContent=T('Files on this device')+': '+c.ok+' / '+c.of+'.'; }},T('Check the offline copy')):null,
+      st?h('button',{class:'sm quiet',onclick:async()=>{ try{ await caches.delete(OFFCACHE); }catch(e){} try{ localStorage.removeItem(OFFKEY); }catch(e){} draw(); }},T('Remove it')):null].filter(Boolean)));
+    box.appendChild(bar); box.appendChild(msg);
+    if(!online) box.appendChild(h('p',{class:'warnline',text:T('You are offline now. Downloading needs a connection.')}));
+    if(navigator.storage&&navigator.storage.estimate){ try{ const e=await navigator.storage.estimate(); const pers=navigator.storage.persisted?await navigator.storage.persisted():false;
+      box.appendChild(h('p',{class:'dim small',text:T('Storage used by this site')+': '+mb(e.usage||0)+(e.quota?' '+T('of about')+' '+mb(e.quota):'')+' · '+T(pers?'kept safe from automatic clearing':'may be cleared by the browser if space runs low')})); }catch(e){} }
+  };
+  draw();
+  return w;
+}
+/* online or not: one quiet line under the top bar */
+function offlineBanner(){
+  let b=$('#offbar');
+  if(!b){ b=h('div',{class:'offbar',id:'offbar',role:'status',hidden:'hidden'}); const m=$('#main'); if(m&&m.parentNode) m.parentNode.insertBefore(b,m); }
+  const off=navigator.onLine===false, st=offlineState();
+  document.body.classList.toggle('isoffline',off);
+  if(!off){ b.hidden=true; return; }
+  b.hidden=false; b.innerHTML='';
+  b.appendChild(h('span',{text:'✈ '+T(st?'Offline. The course on this device works; model calls and saving to your account wait for the internet.':'Offline. Only pages you have opened before will load.')+' '}));
+  b.appendChild(h('a',{href:'#/offline',text:T(st?'Offline copy':'How to use it offline')+' →'}));
+}
+addEventListener('online',()=>{ try{offlineBanner();}catch(e){} });
+addEventListener('offline',()=>{ try{offlineBanner();}catch(e){} });
 /* ---------------- paths by goal, and the placement quiz (Dec 2026) ----------------
    From the outside audit: one goal at a time instead of the whole map. A path
    is a shorter way through chapters that already exist (src/data/paths.js);
@@ -3311,6 +3454,7 @@ function renderRail(){
       ['#/appendix','≡','Worksheet, question bank, sources']]);
     group('Settings',[
       ['#/language','अ','Language: English or Hinglish'],
+      ['#/offline','✈','Use the course offline'],
       ['#/install','▢','Install on iPad or phone'],
       ['#/data','⇄','My data and backups'],
       ['#/studio','✦','Edit this course',nDraft?'  ('+nDraft+')':'']]);
@@ -3985,14 +4129,14 @@ const ROUTES={'':()=>V().dashboard(),'library':pageHome,'start':pageStart,'scena
   'later':pageLater,'interview':pageInterview,'glossary':pageGlossary,'vendor':pageVendor,'map':pageMap,'card':pageCard,
   'appendix':pageAppendix,'evidence':pageEvidence,
   'decisions':pageDecisionLog,'failures':pageFailureLog,
-  'progress':pageProgress,'labs':pageLabs,'paths':pagePaths,'placement':pagePlacement,'data':()=>V().data(),
+  'progress':pageProgress,'labs':pageLabs,'paths':pagePaths,'placement':pagePlacement,'offline':pageOffline,'data':()=>V().data(),
   'studio':()=>window.STUDIO.studio([])};
 const CRUMB={'':'Home','scenarios':'Boss levels','interview':'Interview practice','library':'The course map','start':'Your route','skills':'My skills','analytics':'How I am doing over time',
   'exercises':'Longer exercises','processes':'Repeatable work routines','practice':'Practice','skill':'Skill',
   'data':'My data and backups','studio':'Edit this course','install':'Install on iPad or phone',
   'language':'Language','setup':'Connect a model','workbench':'Workbench','playground':'Playground','sheets':'Sheets','appendix':'Worksheet, question bank, sources','project':'Your project',
   'evidence':'Artifact vault','templates':'Fill-in templates','decisions':'Decision log','failures':'Failure log',
-  'paths':'Paths by goal','placement':'Find your starting point',
+  'paths':'Paths by goal','placement':'Find your starting point','offline':'Use the course offline',
   'labs':'Interactive tools','glossary':'Glossary of every term','map':'Where AI systems break',
   'ledger':'My predictions vs reality','card':'Governance doc builder','vendor':'Questions to ask vendors',
   'notebook':'My notes','later':'Not yet \u2014 what to ignore for now','progress':'Where you are'};
@@ -4193,7 +4337,8 @@ function applyTheme(){
   if(S.theme)document.documentElement.setAttribute('data-theme',S.theme);
   else document.documentElement.removeAttribute('data-theme');
   const b=$('#themebtn');
-  if(b)b.textContent=S.theme==='dark'?'Light':S.theme==='light'?'Dark':'Theme';
+  const lbl=S.theme==='dark'?'Light':S.theme==='light'?'Dark':'Theme';
+  if(b){ const t=b.querySelector('.thtx'); if(t) t.textContent=lbl; else b.textContent=lbl; b.title=lbl; }
 }
 
 /* The button says the language you would switch to, like the theme button. */
@@ -4334,7 +4479,7 @@ function boot(){
           text:'⚠ Progress is not being saved — open Progress & Backup'}),
         h('span',{class:'sp'}),
         h('a',{class:'syncpill',id:'syncpill',href:'#/data',hidden:'hidden'}),
-        h('button',{class:'sm',title:'Search (⌘K)',onclick:openPal},[h('span',{text:T('Search')}),h('span',{class:'kbd',text:'  ⌘K'})]),
+        h('button',{class:'sm srchbtn',title:'Search (⌘K)','aria-label':T('Search'),onclick:openPal},[h('span',{class:'srchic','aria-hidden':'true',text:'⌕'}),h('span',{class:'srchtx',text:T('Search')}),h('span',{class:'kbd',text:'  ⌘K'})]),
         /* Both languages, always visible, the live one filled in. The old
            button showed only the one you would switch to, which read as a
            label for the language you were already in. */
@@ -4344,9 +4489,9 @@ function boot(){
         /* PM view folds code into pictures; Code view opens every cell (P0-3) */
         h('button',{class:'sm langtog viewtog',id:'viewbtn',title:T('PM view or Code view'),
           onclick:()=>{ S.view=viewMode()==='pm'?'code':'pm'; save(); applyView(); if(/^#\/(ch|workbench)\b|^#\/ch\//.test(location.hash)) route(); }},
-          [h('span',{class:'vgo',text:T('PM view')}),h('span',{class:'vgo',text:T('Code view')})]),
-        h('button',{class:'sm',id:'themebtn',onclick:()=>{
-          S.theme=S.theme==='dark'?'light':S.theme==='light'?null:'dark';save();applyTheme();}},'Theme')]),
+          [h('span',{class:'vgo'},[T('PM'),h('span',{class:'vlong',text:' '+T('view')})]),h('span',{class:'vgo'},[T('Code'),h('span',{class:'vlong',text:' '+T('view')})])]),
+        h('button',{class:'sm',id:'themebtn','aria-label':T('Theme'),onclick:()=>{
+          S.theme=S.theme==='dark'?'light':S.theme==='light'?null:'dark';save();applyTheme();}},[h('span',{class:'thic','aria-hidden':'true',text:'◐'}),h('span',{class:'thtx',text:T('Theme')})])]),
       h('main',{class:'main',id:'main'})])]));
   document.body.appendChild(h('div',{class:'pal',id:'pal',onclick:e=>{if(e.target.id==='pal')closePal();}},
     [h('div',{class:'palbox'},[
@@ -4363,6 +4508,7 @@ function boot(){
   });
   applyTheme(); applyView();
   applyLang(false);
+  try{ offlineBanner(); }catch(e){}
   window.addEventListener('hashchange',route);
   route();
   ACCOUNT.boot().then(()=>{ if(ACCOUNT.state==='off') runAutoSync(); });
@@ -4406,7 +4552,10 @@ const ACCOUNT=(function(){
     };
     const v=map[state];
     if(!v){el.hidden=true;return;}
-    el.hidden=false; el.textContent=T(v[0]); el.className='syncpill '+v[1];
+    /* a short form for a phone's one-line top bar (Dec 2026) */
+    const SHORT={off:'Not saved',signedout:'Sign in',syncing:'Saving…',ok:'Saved',pulled:'Saved',offline:'Offline',conflict:'Choose a copy',error:'Not saved'};
+    el.hidden=false; el.textContent=''; el.className='syncpill '+v[1]; el.title=T(v[0]);
+    el.appendChild(h('span',{class:'splong',text:T(v[0])})); el.appendChild(h('span',{class:'spshort',text:T(SHORT[state])}));
   }
 
   /* The page renders before this probe resolves, so any view that shows account

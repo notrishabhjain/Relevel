@@ -132,6 +132,8 @@ function urlFor(pl, path){ return pl.mode === 'site' ? pl.relay + '?path=' + enc
 function explain(status, body, pl){
   const m = body && (body.message || (body.error && (body.error.message || body.error))) || '';
   const msg = typeof m === 'string' ? m : JSON.stringify(m);
+  if(status === 0 && typeof navigator !== 'undefined' && navigator.onLine === false)
+    return 'You are offline. A call to a model needs the internet. The rest of the lesson works offline, and your code and edits are kept: run this cell again when you are back online.';
   if(status === 0) return pl.mode === 'direct'
     ? 'The browser could not reach ' + pl.name + ' directly. It may not accept calls from a web page; the main site’s relay avoids this.'
     : 'The request did not reach this site’s relay. Check your connection.';

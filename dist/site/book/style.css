@@ -363,3 +363,9 @@ body.listening #aifz-rem{bottom:calc(4.9rem + env(safe-area-inset-bottom,0px))}
 .bygoal .chips{display:flex;flex-wrap:wrap;gap:.35rem;margin:0}
 .bygoal .chips a{font-family:var(--sans);font-size:.78rem;text-decoration:none;color:var(--ink);padding:.25rem .55rem;border-radius:999px;border:1px solid var(--rule);background:var(--paper)}
 .bygoal .chips a b{color:var(--accent);margin-right:.2rem}
+/* touch screens: thumb-sized controls (Dec 2026) */
+@media (pointer:coarse){
+  .b{min-height:40px;display:inline-flex;align-items:center}
+  .toc a,.cards a{min-height:40px}
+  .prose code{overflow-wrap:anywhere}
+}

@@ -2630,6 +2630,58 @@ console.log('\n— the outside audit, Dec 2026: current MCP, three labs, questio
   await d.ctx.close();
 }
 
+console.log('\n— phones and tablets: nothing wider than the screen, controls a thumb can hit —');
+{
+  const wide = [];
+  for (const [w, h, mob] of [[390, 844, true], [768, 1024, false], [1180, 820, false]]) {
+    const ctx = await browser.newContext({ viewport: { width: w, height: h }, isMobile: mob, hasTouch: true, serviceWorkers: 'block' });
+    await ctx.route('**/*', r => r.request().url().startsWith(B) ? r.continue() : r.abort());
+    const pg = await ctx.newPage();
+    await pg.goto(B + '/app/'); await pg.waitForFunction(() => window.STORE);
+    await pg.evaluate(() => { window.STORE.S.lessonAll = true; window.STORE.flush(); });
+    for (const u of ['/app/', '/app/#/ch/ch14p', '/app/#/ch/a3', '/app/#/paths', '/app/#/offline', '/app/#/labs', '/worksheet/', '/book/36-workflows-agents-and-the-standard-plug.html', '/plan/']) {
+      await pg.goto(B + u); if (u.includes('#')) await pg.reload(); await pg.waitForTimeout(700);
+      const sw = await pg.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+      if (sw > 1) wide.push(w + ' ' + u + ' +' + sw);
+    }
+    if (w === 390) {
+      await pg.goto(B + '/app/#/ch/ch14p'); await pg.waitForTimeout(600);
+      const bar = await pg.evaluate(() => ({ h: document.querySelector('.tbar').getBoundingClientRect().height,
+        small: [...document.querySelectorAll('.tbar button, .tbar a.syncpill')].filter(b => b.offsetParent && b.getBoundingClientRect().height < 40).length }));
+      ok(bar.h < 64 && bar.small === 0, 'on a phone the top bar is one row of thumb-sized controls', JSON.stringify(bar));
+    }
+    await ctx.close();
+  }
+  ok(!wide.length, 'no page scrolls sideways on a phone, a tablet held upright or a tablet held sideways', wide.join(', '));
+}
+
+console.log('\n— the whole course in airplane mode —');
+{
+  /* this one needs the service worker, which the other devices block */
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+  await ctx.route('**/*', r => r.request().url().startsWith(B) ? r.continue() : r.abort());
+  const pg = await ctx.newPage();
+  await pg.goto(B + '/app/');
+  await pg.waitForFunction(() => navigator.serviceWorker && navigator.serviceWorker.controller, null, { timeout: 20000 }).catch(() => {});
+  await pg.goto(B + '/app/#/offline'); await pg.waitForSelector('.offbox button.primary');
+  await pg.evaluate(() => { document.getElementById('offpy').checked = false; });
+  await pg.click('.offbox button.primary');
+  await pg.waitForFunction(() => /Every file is on this device|did not download/.test((document.querySelector('.offmsg') || {}).textContent || ''), null, { timeout: 120000 });
+  const msg = await pg.textContent('.offmsg');
+  ok(/Every file is on this device: (\d+) \/ \1/.test(msg), 'one button downloads every file of the course to the device', msg);
+  await ctx.setOffline(true);
+  const bad = [];
+  for (const [u, sel] of [['/app/', '#main .focus'], ['/app/#/ch/ch14p', '#main .chead'], ['/app/#/labs', '.lab'], ['/book/', '.cards'],
+    ['/book/hi/12-knowing-whether-it-works.html', '.prose'], ['/worksheet/', '#ws-week .tr-stop'], ['/worksheet/hi/', '#ws-week .tr-stop'], ['/plan/', 'main']]) {
+    try { await pg.goto(B + u, { timeout: 15000 }); await pg.waitForSelector(sel, { timeout: 8000 }); } catch (e) { bad.push(u); }
+  }
+  ok(!bad.length, 'in airplane mode the app, the book in both languages, the worksheet and the plan all open', bad.join(', '));
+  await pg.goto(B + '/app/'); await pg.waitForTimeout(500);
+  ok(await pg.evaluate(() => { const b = document.getElementById('offbar'); return !!b && !b.hidden && /Offline/.test(b.textContent); }), 'and the app says it is offline, and what still needs the internet');
+  await ctx.setOffline(false);
+  await ctx.close();
+}
+
 await browser.close();
 console.log('\n' + pass + ' passed, ' + fail + ' failed\n');
 process.exit(fail ? 1 : 0);
