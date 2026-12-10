@@ -17,6 +17,15 @@
   function $(s, r) { return (r || document).querySelector(s); }
   function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
   function fill(s, o) { return String(s).replace(/\{(\w+)\}/g, function (_, k) { return o[k] != null ? o[k] : ''; }); }
+  function weekOpen(h, open) {
+    h.classList.toggle('open', open);
+    var b = h.querySelector('.wkt'); if (b) b.setAttribute('aria-expanded', String(open));
+    (h._rows || []).forEach(function (r) { r.classList.toggle('wk-hidden', !open); });
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('.wkt'); if (!b) return;
+    var h = b.closest('.wkh'); h._user = !h.classList.contains('open'); weekOpen(h, h._user);
+  });
 
   /* ---------- progress ---------- */
   var S = P ? P.load() : {};
@@ -44,7 +53,29 @@
     Object.keys(per).forEach(function (t) {
       var sec = document.getElementById(t), x = per[t], pct = x.n ? Math.round(x.d * 100 / x.n) : 0;
       var bar = $('.thead .pbar i', sec); if (bar) bar.style.width = pct + '%';
-      var tc = $('.thead .tc', sec); if (tc) tc.textContent = x.d + '/' + x.n;
+      /* a topic says how far you are in words, and "All done" when it is (Dec 2026, "make it encouraging") */
+      var fin = x.n > 0 && x.d === x.n;
+      var tc = $('.thead .tc', sec); if (tc) tc.textContent = fin ? (L.topicAll || x.d + '/' + x.n) : fill(L.topicProg || '{d}/{n}', { d: x.d, n: x.n });
+      sec.classList.toggle('complete', fin);
+    });
+    /* each week is a fold: a finished week gets its tick and its count, and the first week
+       with something left to do is the open one, unless you opened or closed one yourself */
+    $$('.path').forEach(function (path) {
+      var heads = $$('.wkh', path), openAt = -1;
+      heads.forEach(function (h, i) {
+        var rows = [], n = h.nextElementSibling;
+        while (n && !n.classList.contains('wkh')) { if (n.classList.contains('it')) rows.push(n); n = n.nextElementSibling; }
+        h._rows = rows;
+        var d = rows.filter(function (r) { return r.classList.contains('done'); }).length;
+        h.classList.toggle('done', rows.length > 0 && d === rows.length);
+        var c = $('.wkc', h); if (c) c.textContent = fill(L.topicProg || '{d}/{n}', { d: d, n: rows.length });
+        if (openAt < 0 && d < rows.length) openAt = i;
+      });
+      if (openAt < 0) openAt = heads.length - 1;
+      heads.forEach(function (h, i) {
+        var open = h._user != null ? h._user : i === openAt || !!(h._rows || []).some(function (r) { return r.classList.contains('now'); });
+        weekOpen(h, open);
+      });
     });
     /* the overall number is the learner home's, so every surface agrees (Phase 5.1) */
     if (P && P.summary) { var sm = P.summary(S); got = sm.done; total = sm.total; }

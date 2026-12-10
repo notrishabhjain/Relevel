@@ -280,7 +280,8 @@ function render(M, lang) {
     `<a href="${s.app ? base + 'app/' + esc(s.app) : base + 'plan/'}"><b>Try</b> ${esc(pick(s.title, s.titleHi))}</a> <span class="sm">~${fm(s.mins)}</span>` +
     `<span class="sw">${esc(plain(pick(s.what, s.whatHi)))}</span></span></li>`;
   const chip = k => `<span class="kind k-${k}">${esc(L['v_' + k])}</span>`;
-  const weekHead = w => `<li class="wkh"><a href="${base}plan/#w${w.n}">${L.week} ${w.n} · ${esc(pick(w.title, w.titleHi))}</a> <span class="sm" data-w="${w.n}">${esc(w.dates)}</span></li>`;
+  /* a week is one fold inside its topic: the week you are on opens, a finished week shows its tick (Dec 2026) */
+  const weekHead = w => `<li class="wkh"><button type="button" class="wkt" aria-expanded="true"><span class="wkn">${L.week} ${w.n} · ${esc(pick(w.title, w.titleHi))}</span> <span class="sm" data-w="${w.n}">${esc(w.dates)}</span><span class="wkc"></span></button><a class="wkp" href="${base}plan/#w${w.n}">${esc(L.plan)} &rarr;</a></li>`;
   const lookRow = (w, ids) => `<li class="it k-look" data-k="look" data-steps="${ids.join(' ')}">${status}<span class="ib">${chip('look')}` +
     `<a href="${base}plan/#w${w.n}">${esc(L.lookBack)}: ${L.week} ${w.n}</a> <span class="sm">~5 ${L.min}</span><span class="sw">${esc(L.lookWhat)}</span></span></li>`;
 
@@ -343,12 +344,14 @@ function render(M, lang) {
   const body = `
 <header class="bar">
   <a class="brand" href="./">${esc(L.brand)}</a>
+  <nav class="navs" aria-label="${esc(L.brand)}">
   <a class="nav" href="${base}app/#/start">${L.app} &rarr;</a>
   <a class="nav" href="${bookBase}">${L.book} &rarr;</a>
   <a class="nav" href="${base}plan/">${L.plan} &rarr;</a>
   <a class="nav" href="${L.otherHref}" hreflang="${hi ? 'en' : 'hi'}">${L.other}</a>
   <a class="nav acct" id="ws-acct" href="${base}api/auth/login?next=${hi ? '/worksheet/hi/' : '/worksheet/'}" hidden>${esc(L.signIn)}</a>
   <button type="button" class="nav inst" data-install hidden></button>
+  </nav>
   <button id="theme" type="button" aria-label="Switch colour theme">&#9680;</button>
 </header>
 <main>
@@ -396,6 +399,11 @@ ${trackCSection(M, L, hi, base)}
 </aside>`;
   return { body, steps, jobs };
 }
+
+/* line icons for the step tags, as CSS masks (the same drawings as the app's, src/figs.js) */
+const ICON = { book: 'M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z M4 19V5 M8 7h7', idea: 'M9 18h6 M10 21h4 M12 3a6 6 0 0 0-3.5 10.9c.9.7 1.5 1.6 1.5 2.6V17h4v-.5c0-1 .6-1.9 1.5-2.6A6 6 0 0 0 12 3z',
+  bolt: 'M13 2L4 14h7l-1 8 9-12h-7z', loop: 'M4 12a8 8 0 0 1 14-5.3 M20 4v4h-4 M20 12a8 8 0 0 1-14 5.3 M4 20v-4h4', moon: 'M19 14.5A7.5 7.5 0 0 1 9.5 5a7.5 7.5 0 1 0 9.5 9.5z' };
+const MASK = n => `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><path d='${ICON[n]}'/></svg>`)}")`;
 
 /* the plan's colour tokens, light and dark, so the two pages look like one site */
 const TOKENS = PLAN_CSS.split('*{box-sizing:border-box}')[0];
@@ -658,6 +666,103 @@ details.finish[open]>summary::before{content:'\\25BE'}
   a{color:#000;text-decoration:none}
   .pbar i{print-color-adjust:exact;-webkit-print-color-adjust:exact}
   .done>.st,.half>.st,.pbar i{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+}
+/* ===================== Encouraging (Dec 2026, "the worksheet is still not up to the mark") =====================
+   The topic sheets were the old design: monospace DO/READ tags, capitalised headings, an
+   unreadable "Next" tag, a teal button beside the orange ones. Now: a word and an icon
+   for each kind of step, sentence case, one accent for actions, and ticks that show up. */
+header.bar{background:color-mix(in srgb,var(--raised) 88%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule-soft);gap:.25rem 1.3rem}
+header.bar .brand{font:600 1.05rem/1.2 var(--serif);letter-spacing:-.005em}
+header.bar a.nav{font-size:.9rem;color:var(--muted)}
+header.bar .navs{display:flex;align-items:center;gap:.25rem 1.2rem;flex-wrap:wrap}
+@media (max-width:560px){
+  header.bar{flex-wrap:wrap;row-gap:.35rem;padding-top:.45rem;padding-bottom:.45rem}
+  header.bar .brand{flex:1 1 auto;margin-right:0}
+  header.bar #theme{order:2}
+  header.bar .navs{order:3;flex:1 1 100%;flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;scrollbar-width:none;gap:1rem;margin:0 -16px;padding:0 16px .1rem}
+  header.bar .navs::-webkit-scrollbar{display:none}
+  header.bar .navs .nav{flex:none}
+}
+header.bar a.nav:hover{color:var(--ink)}
+header.bar #theme{width:2.2rem;height:2.2rem;border-radius:50%;border:1px solid var(--rule-soft);display:inline-grid;place-items:center;font-size:0;padding:0}
+header.bar #theme::before{content:"";width:16px;height:16px;background:var(--ink-2);-webkit-mask:${MASK('moon')} center/contain no-repeat;mask:${MASK('moon')} center/contain no-repeat}
+h3,details.sub>summary,.mine .nt span,.nc-lbl,.tag,.kind,.wkh{text-transform:none!important;letter-spacing:.01em!important}
+h3{font:600 .98rem/1.3 var(--sans);color:var(--ink)}
+details.sub>summary{font:500 .92rem/1.3 var(--sans);color:var(--ink-2)}
+.mine .nt span{font:600 .88rem/1.3 var(--sans);color:var(--ink-2)}
+/* a word and an icon for each kind of step */
+.kind.kind{display:inline-flex;align-items:center;gap:.28rem;font:600 .74rem/1.7 var(--sans);border:0;border-radius:999px;padding:0 .58rem 0 .46rem;margin-right:.5rem;vertical-align:.06em;color:var(--kc,var(--muted));background:color-mix(in srgb,var(--kc,var(--muted)) 12%,var(--raised))}
+.kind.kind::before{content:"";width:12px;height:12px;flex:none;background:currentColor;-webkit-mask:var(--ki) center/contain no-repeat;mask:var(--ki) center/contain no-repeat}
+.k-read .kind,.kind.k-read{--kc:#3b6fd4;--ki:${MASK('book')}}
+.k-chapter .kind,.kind.k-chapter{--kc:var(--hot);--ki:${MASK('idea')}}
+.k-try .kind,.kind.k-try{--kc:#a8700f;--ki:${MASK('bolt')}}
+.k-look .kind,.kind.k-look{--kc:#8a5cc4;--ki:${MASK('loop')}}
+.ib a b{font:600 .86rem/1 var(--sans);color:var(--muted);margin-right:.25rem}
+/* the steps: air instead of rules, a soft hover, a "Next" you can read */
+.it,.wk{border-top:0;padding:.6rem .6rem;margin:0 -.6rem;border-radius:14px;gap:.75rem}
+.it:hover{background:color-mix(in srgb,var(--sunk) 55%,transparent)}
+.st{width:1.75rem;height:1.75rem;font:600 .8rem var(--sans);border-width:2px}
+.it.now{background:var(--hot-wash);margin:.2rem -.6rem}
+.it.now .st{border-color:var(--hot);color:var(--hot)}
+.it.now .ib::after{color:#fff!important;background:var(--hot)!important;font:600 .74rem/1.65 var(--sans)!important;padding:0 .6rem!important;border-radius:999px!important}
+.wkh{display:flex;flex-wrap:wrap;align-items:baseline;gap:.15rem .6rem;margin:1.5rem 0 .35rem;font:600 .92rem/1.35 var(--sans);color:var(--ink-2)}
+.wkh:first-child{margin-top:.4rem}
+.wkh a{color:var(--ink)}
+.wkh .sm{font-weight:400}
+.wkh.done .wkn::after{content:"  \\2713";color:var(--good);font-weight:700}
+.wkh{justify-content:space-between;gap:.3rem .8rem;margin:.9rem 0 .2rem;padding:0}
+.wkt{flex:1;min-width:0;display:grid;grid-template-columns:.9rem 1fr auto;column-gap:.45rem;row-gap:.05rem;align-items:baseline;text-align:left;background:none;border:0;border-radius:12px;padding:.55rem .6rem;margin:0 -.6rem;font:600 .95rem/1.35 var(--sans);color:var(--ink);cursor:pointer}
+.wkt:hover{background:color-mix(in srgb,var(--sunk) 55%,transparent)}
+.wkt::before{content:"\\203A";display:inline-block;width:.8rem;color:var(--muted);transition:transform .2s;font-weight:700}
+.wkh.open .wkt::before{transform:rotate(90deg)}
+.wkt::before{grid-column:1;grid-row:1}
+.wkt .wkn{grid-column:2;grid-row:1}
+.wkt .sm{font-weight:400;grid-column:2;grid-row:2}
+.wkc{grid-column:3;grid-row:1;white-space:nowrap;font:500 .82rem var(--sans);color:var(--muted)}
+.wkh{align-items:flex-start}
+.wkp{margin-top:.6rem}
+.wkh.done .wkc{color:var(--good);font-weight:600}
+.wkp{flex:none;font-size:.82rem;color:var(--muted);text-decoration:none}
+.wkp:hover{color:var(--accent);text-decoration:underline}
+.it.wk-hidden{display:none}
+@media print{.it.wk-hidden{display:flex!important}.wkt::before{content:none}}
+/* a topic: a warm head, a softer body, its finish folded */
+.topic{border:0;border-radius:22px}
+.thead{border-bottom:0;padding:1.25rem 1.4rem 1rem;border-radius:22px 22px 0 0;background:linear-gradient(160deg,var(--warm-wash),var(--raised) 75%)}
+.thead .tn{background:var(--hot);color:#fff}
+.topic.complete .thead .tn{background:var(--good)}
+.thead .tof{font-size:.84rem}
+.thead .tprog{font-weight:500}
+.thead .tprog .pbar{width:7rem;height:8px}
+.topic.complete .thead .tprog .tc{color:var(--good);font-weight:600}
+.tbody{padding:.4rem 1.4rem 1.3rem}
+.intro{font:1.03rem/1.65 var(--serif)}
+.wsfigs .fx{border:0;border-radius:16px;background:var(--paper)}
+.finish{border-top:0;margin-top:1.2rem;background:var(--paper);border-radius:16px;padding:.15rem 1rem}
+.finish[open]{padding-bottom:1rem}
+.finish summary h3{margin:.7rem 0 .1rem}
+details.sub{border-top:0;margin-top:.6rem;padding:.3rem 1rem;background:var(--paper);border-radius:16px}
+details.sub>summary{padding:.35rem 0}
+.mine{border-radius:14px;background:var(--raised)}
+.tnav{border-top:0;padding:.6rem 1.4rem 1.3rem}
+.tnav a{border-radius:12px;border-color:var(--rule-soft)}
+.tnav a.tnext{background:var(--hot);border-color:var(--hot);color:#fff}
+/* the top of the whole-course view: a calm "continue" card, one accent */
+.hero{border:0;border-radius:22px;background:linear-gradient(160deg,var(--warm-wash),var(--raised) 70%)}
+.hero h1{font:500 .9rem/1.3 var(--sans);color:var(--muted)}
+.nc-lbl{font:600 .8rem/1.3 var(--sans)!important}
+button.nc-done{background:none;border:0;padding:.5rem .2rem;color:var(--muted);font:500 .95rem var(--sans);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--rule)}
+button.nc-done:hover{color:var(--ink)}
+.nc-job b{color:var(--ink)!important}
+/* the map of topics */
+a.tile{border:0;border-radius:16px;box-shadow:0 1px 2px #1D21250D}
+a.tile.here{background:var(--hot-wash);box-shadow:0 0 0 2px var(--hot)}
+a.tile[aria-current="true"]{box-shadow:0 0 0 2px var(--ink-2)}
+a.tile[aria-current="true"].here{box-shadow:0 0 0 2px var(--hot)}
+.note{border-top:0;text-align:center}
+@media (max-width:560px){
+  .thead{padding:1rem 1rem .85rem}.tbody{padding:.3rem 1rem 1.1rem}.tnav{padding:.5rem 1rem 1.1rem}
+  .it,.wk{padding:.55rem .45rem;margin:0 -.45rem}
 }
 `;
 

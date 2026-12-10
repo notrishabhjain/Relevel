@@ -1350,7 +1350,7 @@ console.log('\n— the worksheet: the whole course by topic, with notes that fol
   const wsChapters = EXPECT.chapters.filter(c => c.part !== 8).length;
   ok(w.topics === 14 && w.apps === wsChapters && w.books === 49 && w.before >= 8,
      `one page holds before-you-start, ${wsChapters} app chapters and the 49 pieces of the book, in 14 topics`, JSON.stringify(w));
-  ok(w.a1 && !w.a2 && w.t0 === '2/2' && /A1\.5/.test(w.next), 'its ticks come from the shared progress, and it names the next step', JSON.stringify(w));
+  ok(w.a1 && !w.a2 && /All done/.test(w.t0) && /A1\.5/.test(w.next), 'its ticks come from the shared progress, and it names the next step', JSON.stringify(w));
   ok(w.a1g && w.a4s && w.chpy, 'the short skills chapters sit in the topic that needs them');
   ok(w.project > 0 && w.reading > 0 && w.words > 0 && w.weekLink, 'each topic carries its project step, reading, words and plan weeks', JSON.stringify(w));
   /* Dec 2026: the worksheet opens on this week as a trail; the topics are one button away */
@@ -1538,6 +1538,9 @@ console.log('\n— the worksheet opens the app, the book and the plan beside its
   const rd = await newDevice(false);
   const pg = rd.page;
   await pg.goto(B + '/worksheet/#t1');
+  /* the weeks of a topic are folds (Dec 2026): open the one A3 is in */
+  await pg.waitForSelector('#t1 [data-ch="a3"]', { state: 'attached' });
+  await pg.evaluate(() => { let n = document.querySelector('#t1 [data-ch="a3"]'); while (n && !n.classList.contains('wkh')) n = n.previousElementSibling; if (n && !n.classList.contains('open')) n.querySelector('.wkt').click(); });
   await pg.waitForSelector('#t1 [data-ch="a3"] a');
   const url0 = pg.url();
   await pg.click('#t1 [data-ch="a3"] a');
@@ -1567,6 +1570,7 @@ console.log('\n— the worksheet and the app agree about who you are —');
   await pg.goto(B + '/worksheet/#t1');
   await pg.waitForFunction(() => { const a = document.getElementById('ws-acct'); return a && !a.hidden && /wssignin/.test(a.textContent); });
   ok(true, 'the worksheet says who is signed in');
+  await pg.evaluate(() => { let n = document.querySelector('#t1 [data-ch="a3"]'); while (n && !n.classList.contains('wkh')) n = n.previousElementSibling; if (n && !n.classList.contains('open')) n.querySelector('.wkt').click(); });
   await pg.waitForSelector('#t1 [data-ch="a3"] a');
   await pg.click('#t1 [data-ch="a3"] a');
   await pg.waitForFunction(() => !document.getElementById('ws-reader').hidden && /\/app\//.test(document.querySelector('#ws-reader .rd-frame').src));
@@ -2823,6 +2827,44 @@ console.log('\n— the book, welcoming too —');
   ok(st.fold, 'the key terms and the team questions wait in one closed fold', JSON.stringify(st));
   await pg.goto(B + '/book/hi/03-asking-about-yesterday.html');
   ok(await pg.evaluate(() => (document.querySelector('.goals h2') || {}).textContent === 'Is kahani mein'), 'and in Hinglish');
+  await d.ctx.close();
+}
+
+/* Dec 2026, "the worksheet is still not up to the mark": the topic sheets speak plainly
+   (a word and an icon per kind of step, sentence case, a Next you can read), each week
+   is a fold with the week you are on open, and finished weeks and topics say so. */
+console.log('\n— the worksheet, encouraging —');
+{
+  const d = await newDevice(false);
+  const pg = d.page;
+  await pg.goto(B + '/worksheet/'); await pg.waitForSelector('#ws-week .tr-stop');
+  await pg.click('#ws-full-on');
+  await pg.click('#ws-map a[data-t="t1"]'); await pg.waitForTimeout(300);
+  const a = await pg.evaluate(() => {
+    const heads = [...document.querySelectorAll('#t1 .wkh')], k = document.querySelector('#t1 .kind'), cs = getComputedStyle(k);
+    const vis = [...document.querySelectorAll('#t1 .path .it')].filter(r => r.checkVisibility()).length;
+    return { heads: heads.length, open: heads.filter(h => h.classList.contains('open')).map(h => heads.indexOf(h)), count: (heads[0].querySelector('.wkc') || {}).textContent,
+      vis, all: document.querySelectorAll('#t1 .path .it').length, tag: k.textContent, tt: cs.textTransform, mono: /mono/i.test(cs.fontFamily),
+      h3: getComputedStyle(document.querySelector('#t1 .tbody h3')).textTransform, plan: !!document.querySelector('#t1 a[href$="plan/#w3"]'),
+      next: getComputedStyle(document.querySelector('#t1 .tnav a.tnext')).backgroundColor };
+  });
+  ok(a.heads >= 4 && a.open.length === 1 && a.open[0] === 0 && /^0 of \d+ done$/.test(a.count) && a.vis < a.all, 'each week in a topic is a fold, with the week you are on open and its count', JSON.stringify(a));
+  ok(/^(Read|Do|Try|Check)$/.test(a.tag) && a.tt === 'none' && !a.mono && a.h3 === 'none', 'steps say Read, Do, Try or Check in plain words, and headings are in sentence case', JSON.stringify(a));
+  ok(a.plan && a.next === 'rgb(210, 90, 16)', 'each week still links its plan week, and the next topic is the one orange button', JSON.stringify(a));
+  await pg.click('#t1 .wkh:nth-of-type(2) .wkt').catch(async () => { await pg.locator('#t1 .wkt').nth(1).click(); });
+  ok(await pg.evaluate(() => document.querySelectorAll('#t1 .wkh.open').length === 2), 'one tap opens another week');
+  /* the Next tag is readable: white on orange */
+  await pg.click('#ws-map a[data-t="t0"]'); await pg.waitForTimeout(200);
+  ok(await pg.evaluate(() => { const r = document.querySelector('.it.now .ib'); return !!r && getComputedStyle(r, '::after').color === 'rgb(255, 255, 255)'; }), 'the Next tag on your next step is white on orange');
+  /* finishing: topic 0 is the start lesson and the preface */
+  await pg.evaluate(async () => { await window.AIFZ_PROGRESS.markDone('ch0'); await window.AIFZ_PROGRESS.markRead('preface.html'); });
+  await pg.reload(); await pg.waitForSelector('#ws-map a[data-t="t0"]', { state: 'attached' });
+  /* the page remembers the whole-course view across a reload */
+  await pg.evaluate(() => { if (!document.body.classList.contains('ws-full')) document.getElementById('ws-full-on').click(); });
+  await pg.click('#ws-map a[data-t="t0"]'); await pg.waitForTimeout(300);
+  const f = await pg.evaluate(() => ({ complete: document.getElementById('t0').classList.contains('complete'), tc: document.querySelector('#t0 .thead .tc').textContent,
+    week: (document.querySelector('#t0 .wkh') || {}).className || '', wc: ((document.querySelector('#t0 .wkh .wkc') || {}).textContent || '') }));
+  ok(f.complete && /All done/.test(f.tc) && /done/.test(f.week) && /^2 of 2 done$/.test(f.wc), 'a finished week gets its tick, and a finished topic says All done', JSON.stringify(f));
   await d.ctx.close();
 }
 
