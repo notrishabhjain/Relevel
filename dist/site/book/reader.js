@@ -150,9 +150,22 @@
     prog.hidden = !done;
     if (done) {
       $('.bar i', prog).style.width = (done * 100 / total) + '%';
-      $('.txt', prog).textContent = done + ' ' + (hi ? 'mein se' : 'of') + ' ' + total + ' ' + (hi ? 'chapter padhe gaye' : 'chapters read');
+      $('.txt', prog).textContent = done + ' ' + (hi ? 'mein se' : 'of') + ' ' + total + ' ' + (hi ? 'kahaniyan padhi gayi' : 'stories read');
     }
+    /* each part says how far you are, and the part with your next story is the open one */
+    var groups = $$('details.group'), q2 = $('#q2');
+    if (!groups.length) return;
+    var opened = false;
+    groups.forEach(function (g) {
+      var lis = $$('.cards > li', g), d = lis.filter(function (li) { return r[li.getAttribute('data-file')]; }).length, gn = $('.gn', g);
+      if (gn) { var n = lis.length; gn.textContent = d ? (hi ? n + ' mein se ' + d + ' padhi' : d + ' of ' + n + ' read') : (hi ? n + ' kahaniyan' : n + ' stories'); gn.classList.toggle('all', d === n); }
+      if (q2 && q2.value.trim()) return;
+      var here = !opened && d < lis.length;
+      if (here) opened = true;
+      if (!g._touched) g.open = here;
+    });
   }
+  $$('details.group').forEach(function (g) { var s0 = g.querySelector('summary'); if (s0) s0.addEventListener('click', function () { g._touched = true; }); });
   paintAll();
   tick();
   /* the account may know more than this device: show that too */
@@ -172,7 +185,10 @@
     $$('[data-sec]').forEach(function (g) {
       var vis = $$('li', g).some(function (li) { return !li.hidden; });
       g.hidden = !vis;
+      /* a search opens every part it finds something in */
+      if (q && vis && 'open' in g) g.open = true;
     });
+    if (!q) paintCount();
     $$('.nomatch').forEach(function (n) { n.hidden = any; });
   };
   ['#q', '#q2'].forEach(function (id) {

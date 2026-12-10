@@ -58,21 +58,47 @@
     weekTrail(nx);
     drawMap(per, nx);
     hello(nx, got);
+    journey(nx);
     redate();
   }
   var lastPer = {};
 
-  /* one encouraging line above the next step */
+  /* the hello above this week (Dec 2026, "make it welcoming"): a welcome on the
+     first visit, a greeting after that, and how far you have come in three chips */
   var cheered = null;
+  function ic(n) { return window.FIGS && window.FIGS.iconSvg ? '<span class="hic">' + window.FIGS.iconSvg(n, 'hicsvg') + '</span>' : ''; }
+  function esc(x) { return String(x == null ? '' : x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
   function hello(nx, got) {
     var el = $('#ws-hello'); if (!el) return;
-    if (!nx) { el.textContent = ''; return; }
+    if (!nx) { el.innerHTML = ''; el.hidden = true; return; }
+    el.hidden = false;
     var m = nx.mins || 10, prevT = nx.i > 0 ? byId[STEPS[nx.i - 1][0]].t : null;
     var tp = TOPICS.filter(function (t) { return t[0] === nx.t; })[0];
-    var x = prevT && lastPer[prevT];
+    var x = prevT && lastPer[prevT], sub;
     if (got && prevT && prevT !== nx.t && x && x.d === x.n && tp)
-      el.textContent = fill(L.helloTopic, { k: prevT.slice(1), j: nx.t.slice(1), t: tp[2] || tp[1] });
-    else el.textContent = fill(got ? L.helloBack : L.hello0, { n: got, m: m });
+      sub = fill(L.helloTopic, { k: prevT.slice(1), j: nx.t.slice(1), t: tp[2] || tp[1] });
+    else sub = fill(got ? L.helloBack : L.hello0, { n: got, m: m });
+    var hr = new Date().getHours(), g = (L.greet || [])[hr >= 5 && hr < 12 ? 0 : hr >= 12 && hr < 17 ? 1 : 2] || '';
+    var total = P && P.summary ? P.summary(S).total : STEPS.length, weeks = STEPS.length ? STEPS[STEPS.length - 1][7] : 1;
+    el.classList.toggle('fresh', !got);
+    el.innerHTML = '<div class="hellotext"><h1>' + esc(got ? g + '.' : L.welcome) + '</h1><p class="hsub">' + esc(sub) + '</p><div class="hchips">' +
+      '<span class="hchip">' + ic('check') + '<span>' + esc(fill(L.chipSteps, { n: got, of: total })) + '</span></span>' +
+      '<span class="hchip">' + ic('map') + '<span>' + esc(fill(L.chipWeek, { w: nx.w, n: weeks })) + '</span></span>' +
+      '<span class="hchip">' + ic('clock') + '<span>' + esc(fill(L.chipToday, { m: m })) + '</span></span></div></div>';
+  }
+  /* where the course is taking you: the months as one bar, this one lit */
+  function journey(nx) {
+    var el = $('#ws-journey'), M = (window.WS_TRAIL || {}).months || [];
+    if (!el) return;
+    if (!nx || !M.length) { el.hidden = true; return; }
+    var cur = 0; M.forEach(function (mo, i) { if (nx.w >= mo.from && nx.w <= mo.to) cur = i; });
+    var strip = function (n) { return String(n).replace(/^(Month|Mahina)\s*\d+:\s*/, ''); }, last = M[M.length - 1];
+    el.hidden = false;
+    el.setAttribute('aria-label', L.headed);
+    el.innerHTML = '<div class="jhead"><span class="jlbl">' + esc(L.headed) + '</span><span class="jnow">' +
+      esc(fill(L.monthOf, { m: cur + 1, n: M.length }) + ' \u00b7 ' + strip(M[cur].name)) + '</span></div>' +
+      '<div class="jbar">' + M.map(function (mo, i) { return '<span class="jseg' + (i < cur ? ' done' : i === cur ? ' now' : '') + '" title="' + esc(mo.name) + '"></span>'; }).join('') + '</div>' +
+      '<p class="jend">' + ic('flag') + '<span><b>' + esc(fill(L.byWeek, { n: last.to })) + ':</b> ' + esc(strip(last.name)) + '</span></p>';
   }
   function cheer(t) {
     var el = $('#ws-cheer'); if (!el || cheered === t) return;
@@ -173,8 +199,10 @@
         what: inf.w || '', done: done(st.id), href: base + st.href, step: st };
     });
     window.TRAIL.mount(box, {
-      lang: document.body.getAttribute('data-lang') === 'hi' ? 'hi' : 'en', week: wk, stops: stops,
-      info: function (s) { var o = TR.info[s.id] || {}; return { goals: o.g, fig: o.f, quiz: o.q, pred: o.p, summary: o.s, keep: o.k, ask: o.a }; },
+      lang: document.body.getAttribute('data-lang') === 'hi' ? 'hi' : 'en', week: wk, stops: stops, compact: true, extras: true,
+      /* the same "Up next" card as the app's Today page: the stop in its own words, one button,
+         the warm-up one tap away; goals and pictures wait in the lesson and the topics below */
+      info: function (s) { var o = TR.info[s.id] || {}; return { blurb: o.b || o.s, quiz: o.q, pred: o.p, keep: o.k, ask: o.a }; },
       onDone: P ? function (s, on) { doStep(s.step, on); } : null
     });
   }

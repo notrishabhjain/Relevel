@@ -21,7 +21,7 @@ import p from 'node:path';
 import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
 import { loadBook } from '../book/build.mjs';
-import { WEEKS, STEPS, START, COUNTS, EXP_WEEKS } from '../src/data/route.mjs';
+import { WEEKS, STEPS, START, COUNTS, EXP_WEEKS, MONTHS } from '../src/data/route.mjs';
 import { TOPICS, TRY_TOPIC, BEFORE, UI } from './data.mjs';
 import { CSS as PLAN_CSS } from '../plan/build.mjs';
 
@@ -211,6 +211,7 @@ export function trailData(M, lang) {
     if (s.what) o.w = tx(s.what);
     if (s.kind === 'chapter' && byId[s.ch]) {
       const c = byId[s.ch];
+      if (c.concept) o.b = tx(c.concept);
       if ((c.takeaway || []).length) o.g = c.takeaway.slice(0, 4).map(tx);
       const keep = (c.plan && c.plan.artifact) || (c.capstone && c.capstone.title); if (keep) o.k = tx(keep);
       if ((c.ask || []).length) o.a = c.ask.map(tx);
@@ -225,7 +226,9 @@ export function trailData(M, lang) {
     info[s.id] = o;
   }
   const weeks = WEEKS.map(w => ({ n: w.n, title: tx(w.title), why: tx(w.why || w.job || ''), ship: tx(w.ship || '') }));
-  return { info, weeks };
+  /* where the course is taking you: the months, for the bar under this week */
+  const months = MONTHS.map(m => ({ n: m.n, name: tx(m.name), from: m.from, to: m.to }));
+  return { info, weeks, months };
 }
 
 /* ---------- consistency ---------- */
@@ -350,8 +353,9 @@ function render(M, lang) {
 </header>
 <main>
 <section id="ws-now" class="wsnow" aria-label="${esc(L.nowLabel)}">
-  <p class="hello" id="ws-hello"></p>
+  <header class="hello" id="ws-hello"></header>
   <div id="ws-week"></div>
+  <section class="journey" id="ws-journey" hidden></section>
   <p class="nowfoot"><button type="button" id="ws-full-on" class="seeall">${esc(L.seeAll)} &rsaquo;</button>
   <a class="seeall" href="${base}app/#/paths">${esc(L.pathsLink)} &rsaquo;</a>
   <a class="seeall" href="${base}app/#/offline">${esc(L.offlineLink)} &rsaquo;</a></p>
@@ -402,13 +406,43 @@ html.js #ws-full{display:none}
 html.js body.ws-full #ws-full{display:block}
 html.js body.ws-full #ws-now{display:none}
 html:not(.js) #ws-now{display:none}
-.wsnow .hello{margin:0 0 .7rem;font:1.02rem/1.5 var(--serif);color:var(--ink-2)}
-.wsnow .hello:empty{display:none}
+/* the hello, this week and where you are headed (Dec 2026, "make it welcoming"): the same shape as the app's Today page */
+.wsnow{display:flex;flex-direction:column;gap:1.3rem}
+.wsnow .hello{margin:0;display:block;background:linear-gradient(135deg,var(--warm-wash,#FFF3E6),var(--warm-wash-2,#FDF8F1));border-radius:24px;padding:1.7rem 1.8rem 1.5rem;font:inherit;color:var(--ink)}
+.wsnow .hello[hidden]{display:none}
+.wsnow .hello h1{margin:0;font:600 clamp(1.8rem,4.4vw,2.5rem)/1.1 var(--serif);letter-spacing:-.01em}
+.wsnow .hello .hsub{margin:.65rem 0 0;max-width:38rem;font:400 1.04rem/1.55 var(--sans);color:var(--ink-2)}
+.hchips{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
+.hchip{display:inline-flex;align-items:center;gap:.4rem;padding:.42rem .8rem .42rem .6rem;border-radius:999px;background:var(--raised);font:500 .88rem/1 var(--sans);color:var(--ink-2);box-shadow:0 1px 2px #1D21250D}
+.hic{display:inline-grid;color:var(--muted)}
+.hicsvg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#ws-week .tr-week{margin:0}
+.journey{padding:1.1rem 1.3rem 1.15rem;border-radius:20px;background:var(--raised);box-shadow:0 1px 2px #1D21250A}
+.journey[hidden]{display:none}
+.jhead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.3rem 1rem;align-items:baseline}
+.jlbl{font:600 .95rem/1.3 var(--sans);color:var(--ink)}.jnow{font:500 .86rem/1.3 var(--sans);color:var(--muted)}
+.jbar{display:flex;gap:5px;margin:.75rem 0 .7rem}.jseg{flex:1;height:9px;border-radius:9px;background:var(--sunk)}
+.jseg.done{background:var(--good)}.jseg.now{background:linear-gradient(90deg,var(--hot),color-mix(in srgb,var(--hot) 45%,var(--sunk)))}
+.jend{display:flex;gap:.5rem;align-items:center;margin:0;font:400 .92rem/1.45 var(--sans);color:var(--ink-2)}.jend .hic{color:var(--hot)}
+.wsnow .nowfoot{justify-content:center;margin:0;font-family:var(--sans)}
+.wsnow .nowfoot .seeall{font-size:.9rem;color:var(--muted)}
+@media (max-width:640px){
+  .wsnow{gap:1rem}
+  .wsnow .hello{padding:1.1rem 1.1rem 1rem;border-radius:20px}
+  .wsnow .hello h1{font-size:1.7rem}
+  .wsnow .hello .hsub{margin-top:.45rem;font-size:.95rem;line-height:1.5}
+  .hchips{margin-top:.75rem;gap:.4rem}.hchip{font-size:.82rem;padding:.34rem .65rem .34rem .5rem}
+  header.bar{gap:.15rem .9rem}
+  header.bar .brand{flex-basis:auto}
+}
 .nowfoot,.backnow{margin:.4rem 0 1.2rem}
 .nowfoot{display:flex;flex-wrap:wrap;gap:.3rem 1.4rem}
 a.seeall{color:var(--ink-2);font-size:.95rem;text-underline-offset:3px;padding:.3rem 0}
 button.seeall{background:none;border:0;padding:.3rem 0;color:var(--ink-2);font-size:.95rem;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 button.seeall:hover{color:var(--accent)}
+:root{--warm-wash:#FFF3E6;--warm-wash-2:#FDF8F1}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--warm-wash:#221E1A;--warm-wash-2:#1A1C1D}}
+:root[data-theme="dark"]{--warm-wash:#221E1A;--warm-wash-2:#1A1C1D}
 @media (pointer:coarse){header.bar a.nav,header.bar button,header.bar .brand{min-height:40px;display:inline-flex;align-items:center}input[type=checkbox],.chk input{width:22px;height:22px}.builds a,.sm a{display:inline-block;padding:.35rem 0}.ib a{display:inline-block;padding:.35rem 0}}
 html{scroll-behavior:smooth}
 [id]{scroll-margin-top:4.5rem}
@@ -500,8 +534,7 @@ html.js .topic.cur,html.js body.ws-every .topic{display:block}
 body.ws-every .topic{margin-bottom:1rem}
 .hero{background:var(--raised);border:1px solid var(--rule-soft);border-radius:18px;padding:1.2rem 1.3rem 1rem;margin:0 0 1.2rem;box-shadow:0 1px 2px #1D21250A,0 14px 34px -18px #1D212540}
 .hero h1{font:600 .95rem/1.3 var(--sans);color:var(--muted);margin:0 0 .2rem}
-.hello{font:1.05rem/1.5 var(--serif);color:var(--ink);margin:0 0 .6rem}
-.hello:empty{display:none}
+
 .tmap{margin:0 0 1.2rem}
 .tmh{display:flex;flex-wrap:wrap;align-items:baseline;gap:.2rem .8rem;margin:0 0 .5rem}
 .tmh h2{margin:0}

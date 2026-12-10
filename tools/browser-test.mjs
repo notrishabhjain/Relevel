@@ -1203,6 +1203,9 @@ console.log('\n— the book’s cover on a phone: the menu, the buttons, an app 
     return { c, bg: getComputedStyle(document.body).backgroundColor }; });
   ok(ghost.c !== 'rgb(26, 18, 12)', 'outlined buttons keep readable text in the dark theme', JSON.stringify(ghost));
   await page.waitForTimeout(200);
+  /* Dec 2026: installing, offline and listening wait in one fold on the cover */
+  ok(await page.evaluate(() => { const a = document.querySelector('details.appbox'); return !!a && !a.open; }), 'the cover keeps install, offline and listening in one closed fold');
+  await page.click('details.appbox > summary');
   const btn = await page.evaluate(() => document.querySelector('.appbox [data-install]').textContent);
   ok(/Installed/.test(btn), 'with the app already on the phone, the button says so', btn);
   await page.click('.appbox [data-install]');
@@ -1247,6 +1250,7 @@ console.log('\n— the app, the book, the plan and the worksheet install as apps
   ok(/worksheet/i.test(await pg.title()) && await pg.locator('#ov-next').count() === 1, 'the worksheet opens without internet after it has been visited', await pg.title());
   await pc.setOffline(false);
   await pg.goto(B + '/book/'); await pg.waitForTimeout(800);
+  await pg.click('details.appbox > summary');
   await pg.click('#offline');
   await pg.waitForFunction(() => /pages saved/.test(document.querySelector('#offmsg').textContent), null, { timeout: 15000 }).catch(() => {});
   ok(/pages saved/.test(await pg.textContent('#offmsg')), 'Save the whole book offline keeps every page', await pg.textContent('#offmsg'));
@@ -1361,7 +1365,7 @@ console.log('\n— the worksheet: the whole course by topic, with notes that fol
   await ws.page.evaluate(() => { document.querySelector('#t3 details.finish').open = true; });
   await ws.page.check('[data-can="t3"]');
   await ws.page.fill('[data-note="t3"]', 'An answer key before trusting it');
-  await ws.page.click('h1');
+  await ws.page.click('#overview h1');
   await put;
   await ws.page.waitForFunction(() => /account/.test(document.getElementById('ws-saved').textContent));
   ok(await ws.page.evaluate(() => !document.querySelector('#t3 .tcan').hidden && /1 of 14/.test(document.getElementById('ov-can').textContent)),
@@ -1374,7 +1378,7 @@ console.log('\n— the worksheet: the whole course by topic, with notes that fol
   /* Hinglish */
   await other.page.goto(B + '/worksheet/hi/');
   await other.page.waitForFunction(() => /steps ho gaye/.test(document.getElementById('ov-steps').textContent));
-  const h = await other.page.evaluate(() => ({ h1: document.querySelector('h1').textContent, t1: document.querySelector('#t1 .tt').textContent,
+  const h = await other.page.evaluate(() => ({ h1: document.querySelector('#overview h1').textContent, t1: document.querySelector('#t1 .tt').textContent,
     book: document.querySelector('[data-book="04-who-else-is-standing-here.html"] a').getAttribute('href'),
     note: document.querySelector('[data-note="t3"]').value }));
   ok(h.h1 === 'Worksheet' && /neev/.test(h.t1) && h.book.endsWith('book/hi/04-who-else-is-standing-here.html') && h.note === 'An answer key before trusting it',
@@ -1483,18 +1487,25 @@ console.log('\n— the worksheet leads with one next step —');
   await pg.goto(B + '/worksheet/');
   /* Dec 2026: the home is this week as a trail of stops, each worked in place */
   await pg.waitForSelector('#ws-week .tr-stop.now');
+  /* Dec 2026 ("make it welcoming"): the same shape as the app's Today page: a welcome,
+     how far you are in chips, one Up next card in the chapter's own words, the months ahead */
   const t = await pg.evaluate(() => ({
+    h1: (document.querySelector('#ws-hello h1') || {}).textContent, chips: [...document.querySelectorAll('#ws-hello .hchip')].map(c => c.textContent),
     kick: document.querySelector('#ws-week .tr-kick').textContent, now: document.querySelector('#ws-week .tr-stop.now').getAttribute('data-stop'),
-    title: document.querySelector('#ws-week .tr-card .tr-ct').textContent, goals: document.querySelectorAll('#ws-week .tr-goal').length,
-    fig: !!document.querySelector('#ws-week .tr-card .tr-fig'), go: document.querySelector('#ws-week .tr-go').getAttribute('href'),
+    strip: !!document.querySelector('#ws-week.tr-week.compact .tr-map.tr-strip'), lead: (document.querySelector('#ws-week .tr-lead') || {}).textContent,
+    title: document.querySelector('#ws-week .tr-card .tr-ct').textContent, what: (document.querySelector('#ws-week .tr-card .tr-what') || {}).textContent || '',
+    goals: document.querySelectorAll('#ws-week .tr-goal').length, go: document.querySelector('#ws-week .tr-go').getAttribute('href'),
+    segs: document.querySelectorAll('#ws-journey .jseg').length, end: (document.querySelector('#ws-journey .jend') || {}).textContent || '',
     map: document.getElementById('ws-map').offsetParent ? 'shown' : 'none', topics: [...document.querySelectorAll('section.topic')].filter(x => x.offsetParent).length }));
-  ok(/Week 1/.test(t.kick) && t.now === 'c:ch0' && /Start here/.test(t.title), 'a new learner sees this week as a trail, with the pin on the first stop and that stop open below', JSON.stringify(t));
-  ok(t.goals >= 2 && t.fig && /app\/#\/ch\/ch0$/.test(t.go), 'the stop shows what you will be able to do, its picture, and one button to the lesson', JSON.stringify(t));
+  ok(t.h1 === 'Welcome to your worksheet' && t.chips.some(c => /^0 of \d+ steps done$/.test(c)) && t.chips.some(c => /^Week 1 of \d+$/.test(c)),
+     'a new learner is welcomed, with progress as chips', JSON.stringify(t));
+  ok(/Week 1/.test(t.kick) && t.strip && t.now === 'c:ch0' && t.lead === 'Up next' && /Start here/.test(t.title), 'this week is one strip of stops and one Up next card on the first stop', JSON.stringify(t));
+  ok(/ten minutes/.test(t.what) && t.goals === 0 && /app\/#\/ch\/ch0$/.test(t.go), 'the card speaks in the chapter\u2019s own words, with one button to the lesson', JSON.stringify(t));
+  ok(t.segs === 6 && /Ship it, and get the job/.test(t.end), 'and the months ahead end in the job', JSON.stringify(t));
   ok(t.map === 'none' && t.topics === 0, 'no topic map and no topic lists until asked for', JSON.stringify(t));
-  await pg.locator('#ws-week .tr-goal').first().click();
-  ok(await pg.evaluate(() => document.querySelector('#ws-week .tr-goal').classList.contains('on') && /already/.test(document.querySelector('#ws-week .tr-goals .tr-tip').textContent)), 'a goal ticks when tapped');
   await pg.locator('#ws-week .tr-stop').nth(3).click();
   await pg.waitForFunction(() => /A1\./.test(document.querySelector('#ws-week .tr-card .tr-ct').textContent));
+  await pg.locator('#ws-week details.tr-warm > summary').click();
   await pg.locator('#ws-week .tr-opt').first().click();
   ok(await pg.evaluate(() => !!document.querySelector('#ws-week .tr-fb.ok, #ws-week .tr-fb.no') && !!document.querySelector('#ws-week .tr-opt.right')), 'another stop opens in place, with a warm-up question that answers back');
   await pg.locator('#ws-week .tr-stop').nth(0).click();
@@ -2773,6 +2784,45 @@ console.log('\n— a welcoming Today page, and a finish that cheers —');
   await d.page.waitForTimeout(400);
   const fin = await d.page.evaluate(() => ({ cheer: (document.querySelector('.ldcheer') || {}).textContent || '', guard: (document.querySelector('.ldguard') || {}).textContent || '', next: !!document.querySelector('.ldnext') }));
   ok(/\w/.test(fin.cheer) && fin.next && !/stop/i.test(fin.guard), 'finishing a ten-minute lesson cheers and points to the next step, with no stop sign', JSON.stringify(fin));
+  await d.ctx.close();
+}
+
+/* Dec 2026, "update the book and worksheet as well": the book's cover opens with one
+   way in, the parts fold with the one you are in open, and a story ends warmly with
+   the next step and its extras in one fold. */
+console.log('\n— the book, welcoming too —');
+{
+  const d = await newDevice(false);
+  const pg = d.page;
+  await pg.goto(B + '/book/'); await pg.waitForSelector('details.group');
+  const c = await pg.evaluate(() => ({ groups: document.querySelectorAll('details.group').length, open: [...document.querySelectorAll('details.group')].map((g, i) => g.open ? i : -1).filter(i => i >= 0),
+    gn: (document.querySelector('details.group .gn') || {}).textContent, meta: (document.querySelector('.hero .meta') || {}).textContent || '', tag: !!document.querySelector('.hero .tag'),
+    goal: (() => { const g = document.querySelector('details.bygoal'); return !!g && !g.open; })(), begin: (document.getElementById('begin') || {}).textContent }));
+  ok(c.groups >= 7 && c.open.length === 1 && c.open[0] === 0 && /^\d+ stories$/.test(c.gn), 'the cover folds the parts, with only the one you are in open', JSON.stringify(c));
+  ok(/50 stories/.test(c.meta) && /min each/.test(c.meta) && !/k words/.test(c.meta) && !c.tag, 'it counts stories and minutes, not thousands of words, and says what it is once', JSON.stringify(c));
+  ok(c.goal && /Begin reading/.test(c.begin), 'reading by goal is one fold, and there is one button to begin', JSON.stringify(c));
+  await pg.fill('#q2', 'retrieval');
+  await pg.waitForTimeout(200);
+  ok(await pg.evaluate(() => [...document.querySelectorAll('details.group')].filter(g => !g.hidden && g.open).length >= 1 && [...document.querySelectorAll('details.group')].every(g => g.hidden || g.open)),
+     'a search opens every part it finds a story in');
+  await pg.fill('#q2', '');
+  /* the first part read: it says so, and the next part is the open one */
+  await pg.evaluate(async () => { for (const f of ['01-the-number-in-the-chat.html', '02-four-questions-before-building.html', '03-asking-about-yesterday.html', '04-who-else-is-standing-here.html', '05-choosing-what-not-to-do.html', '06-a-plan-others-can-believe.html', '07-writing-it-down.html']) await window.AIFZ_PROGRESS.markRead(f); });
+  await pg.reload(); await pg.waitForSelector('details.group');
+  await pg.waitForTimeout(300);
+  const r = await pg.evaluate(() => ({ gn: document.querySelector('details.group .gn').textContent, open: [...document.querySelectorAll('details.group')].map((g, i) => g.open ? i : -1).filter(i => i >= 0) }));
+  ok(/^7 of 7 read$/.test(r.gn) && r.open.length === 1 && r.open[0] === 1, 'a finished part says so, and the next part opens', JSON.stringify(r));
+  /* a story */
+  await pg.goto(B + '/book/03-asking-about-yesterday.html'); await pg.waitForSelector('.storyend');
+  const st = await pg.evaluate(() => ({ goals: (document.querySelector('.goals h2') || {}).textContent, end: (document.querySelector('.storyend .sehd') || {}).textContent || '',
+    go: (document.querySelector('.storyend a.rbgo') || {}).getAttribute?.('href'), inapp: document.querySelectorAll('.inapp').length,
+    fold: (() => { const f = document.querySelector('details.further'); return !!f && !f.open && !!f.querySelector('.wordsbox') && !!f.querySelector('.askbox'); })(),
+    eyebrow: getComputedStyle(document.querySelector('.eyebrow')).textTransform }));
+  ok(st.goals === 'In this story' && st.eyebrow === 'none', 'a story says "In this story", in sentence case', JSON.stringify(st));
+  ok(/end of Story 3/.test(st.end) && /#\/ch\/a3$/.test(st.go || '') && st.inapp === 0, 'it ends warmly, with one button to the next step and no second link to the same lesson', JSON.stringify(st));
+  ok(st.fold, 'the key terms and the team questions wait in one closed fold', JSON.stringify(st));
+  await pg.goto(B + '/book/hi/03-asking-about-yesterday.html');
+  ok(await pg.evaluate(() => (document.querySelector('.goals h2') || {}).textContent === 'Is kahani mein'), 'and in Hinglish');
   await d.ctx.close();
 }
 
