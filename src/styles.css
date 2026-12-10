@@ -2205,10 +2205,10 @@ label.gmpick select{max-width:100%}
    - fewer borders: callouts are a tint, cards inside cards lose their frame
    - nothing is hidden waiting for an animation
    ===================================================================== */
-:root{--lbl:600 .72rem/1.35 var(--sans)}
+:root{--lbl:600 .8rem/1.35 var(--sans)}
 .cplbl,.kicker,.eyebrow,.eyebrow span,.railsec h2,.railgrp,.mpk,.chainlbl,.flbl,.oplbl,.planhead .cplbl,
 .routeline .lbl,.projline .lbl,.callout .lbl,.labhead .k,.ctlbl,.ldcan h3,.railtog,.nc-lbl,.tr-kick,.lessonswitch,
-.chead .eyebrow span,.hero .kicker,.ophead .oplbl,.planlist dt{font:var(--lbl)!important;letter-spacing:.06em!important;text-transform:uppercase!important}
+.chead .eyebrow span,.hero .kicker,.ophead .oplbl,.planlist dt{font:var(--lbl)!important;letter-spacing:.01em!important;text-transform:none!important}
 .cplbl,.kicker,.eyebrow,.railsec h2,.railgrp,.mpk,.chainlbl,.callout .lbl,.labhead .k,.ctlbl,.railtog,.planlist dt{color:var(--muted)!important}
 .chead .eyebrow,.chead .eyebrow span{color:var(--muted)!important}
 .chead .eyebrow .dot{background:var(--rule)!important}
@@ -2274,3 +2274,165 @@ body.oncode .tbar #viewbtn{display:inline-flex!important}
 #story h4,.prose h4{font:600 1.0625rem/1.4 var(--serif)!important}
 #main b,#main strong{font-weight:600!important}
 .tr-gk,.lnum{font-weight:600!important}
+
+/* ===================== Welcome (Dec 2026, "make it welcoming") =====================
+   The learner found the app cluttered and not motivating. The Today page now
+   says hello, shows how far you have come in two chips, puts one "Up next"
+   card with one big button in front, and ends with where the course takes you.
+   The menu gets line icons instead of text symbols, and the surfaces get softer. */
+:root{--sun-1:#FFC069;--sun-2:#FF7A3D;--hill-1:#F4E6D3;--hill-2:#ECD9C0;--path:#C99E72;--warm-wash:#FFF3E6;--warm-wash-2:#FDF8F1;--hot:#D25A10}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--sun-1:#E8944F;--sun-2:#B5582C;--hill-1:#272C2F;--hill-2:#202528;--path:#7A6652;--warm-wash:#221E1A;--warm-wash-2:#1A1C1D}}
+:root[data-theme="dark"]{--sun-1:#E8944F;--sun-2:#B5582C;--hill-1:#272C2F;--hill-2:#202528;--path:#7A6652;--warm-wash:#221E1A;--warm-wash-2:#1A1C1D}
+
+/* the page: more air, one column */
+.focus{display:flex;flex-direction:column;gap:1.4rem;margin-top:.6rem}
+.fall{margin:1.6rem 0 0;text-align:center}
+.fall .showall{font-size:.92rem!important;color:var(--muted)}
+
+/* hello */
+.hello{display:grid;grid-template-columns:1fr auto;gap:1rem;align-items:center;
+  background:linear-gradient(135deg,var(--warm-wash),var(--warm-wash-2));border-radius:24px;padding:1.8rem 1.9rem 1.6rem}
+.hello .hdate{margin:0 0 .35rem;font:500 .86rem/1.3 var(--sans);color:var(--muted)}
+.hello h1{margin:0;font:600 clamp(1.9rem,4.6vw,2.6rem)/1.08 var(--serif);letter-spacing:-.01em;color:var(--ink)}
+.hello .hsub{margin:.7rem 0 0;max-width:34rem;font:400 1.06rem/1.55 var(--sans);color:var(--ink-2)}
+.hchips{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.1rem}
+.hchip{display:inline-flex;align-items:center;gap:.4rem;padding:.42rem .8rem .42rem .6rem;border-radius:999px;
+  background:var(--raised);font:500 .9rem/1 var(--sans);color:var(--ink-2);box-shadow:0 1px 2px #1D21250D}
+.hchip .hic{display:inline-grid;color:var(--muted)}
+.hicsvg,.navsvg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.hchip.fstreak.on{background:var(--hot);color:#fff}.hchip.fstreak.on .hic{color:#fff}
+.hchip .fsdays{font:700 1rem/1 var(--sans)}
+.helloart .hart{width:200px;height:auto;display:block}
+.ha-h1{fill:var(--hill-1)}.ha-h2{fill:var(--hill-2)}
+.ha-path{fill:none;stroke:var(--path);stroke-width:3;stroke-dasharray:1 7;stroke-linecap:round}
+.ha-you,.ha-flag{fill:var(--hot)}.ha-pole{stroke:var(--ink-2);stroke-width:2}
+@media (max-width:640px){
+  .hello{grid-template-columns:1fr;padding:1.35rem 1.25rem 1.25rem;border-radius:20px}
+  .helloart{display:none}
+  .hello .hsub{font-size:1rem}
+}
+
+/* this week: a slim strip and one card */
+.focus .tr-week.compact{background:var(--raised);border:0;border-radius:22px;padding:1.3rem 1.4rem 1.4rem;
+  box-shadow:0 1px 2px #1D21250A,0 18px 40px -26px #1D212559}
+.focus .tr-week.compact .tr-head{display:flex;align-items:flex-end;justify-content:space-between;gap:1rem}
+.focus .tr-week.compact .tr-kick{color:var(--muted);text-transform:none!important;letter-spacing:.01em;font-size:.82rem}
+.focus .tr-week.compact .tr-title{font:600 1.12rem/1.3 var(--sans);margin:.15rem 0 0}
+.focus .tr-week.compact .tr-prog{flex:none;font:500 .86rem/1 var(--sans);color:var(--muted);white-space:nowrap}
+.focus .tr-week.compact .tr-prog b{font-size:1.15rem;color:var(--ink)}
+.tr-map.tr-strip{display:flex;align-items:flex-start;gap:0;margin:1.1rem 0 0;height:auto!important}
+.tr-strip .tr-stop{position:relative;transform:none;flex:1 1 0;min-width:0;width:auto;display:flex;flex-direction:column;align-items:center;gap:.4rem;
+  background:none;border:0;padding:0 .2rem;cursor:pointer;font:inherit;color:var(--ink)}
+.tr-strip .tr-stop+.tr-stop::before{content:"";position:absolute;top:19px;right:calc(50% + 22px);left:calc(-50% + 22px);height:3px;border-radius:3px;background:var(--rule-soft)}
+.tr-strip .tr-stop.done+.tr-stop::before,.tr-strip .tr-stop.done+.tr-stop.done::before{background:var(--verified)}
+.tr-strip .tr-dot{width:40px;height:40px;border-width:2px;box-shadow:none}
+.tr-strip .tr-ic{width:19px;height:19px}
+.tr-strip .tr-ok{position:static;width:auto;height:auto;background:none;border:0;color:var(--verified);font:700 1.05rem/1 var(--sans)}
+.tr-strip .tr-stop.done .tr-dot{background:color-mix(in srgb,var(--verified) 14%,var(--raised));border-color:var(--verified)}
+.tr-strip .tr-stop.now .tr-dot{border-color:var(--hot);color:var(--hot);background:color-mix(in srgb,var(--hot) 10%,var(--raised))}
+.tr-strip .tr-stop.sel .tr-dot{transform:scale(1.12);border-width:2.5px}
+.tr-strip .tr-lb{font-size:.76rem;line-height:1.3;color:var(--muted);-webkit-line-clamp:2;max-width:9rem}
+.tr-strip .tr-lb em{display:none}
+.tr-strip .tr-stop.sel .tr-lb{color:var(--ink);font-weight:600}
+@media (max-width:640px){.tr-strip .tr-lb{display:none}.focus .tr-week.compact{padding:1.1rem 1rem 1.15rem;border-radius:18px}}
+
+.focus .tr-week.compact .tr-card{border:0;border-radius:18px;margin:1.1rem 0 0;padding:1.3rem 1.35rem 1.35rem;
+  background:linear-gradient(160deg,color-mix(in srgb,var(--hot) 7%,var(--raised)),var(--raised) 70%);animation:trin .3s ease-out}
+.focus .tr-week.compact .tr-ch{grid-template-columns:auto 1fr;gap:1.1rem}
+.focus .tr-week.compact .tr-blob{width:3.6rem;height:3.6rem}
+.tr-lead{display:inline-block;margin:0 0 .45rem;padding:.25rem .65rem;border-radius:999px;font:600 .78rem/1.2 var(--sans);
+  background:var(--sunk);color:var(--ink-2)}
+.tr-lead.next{background:var(--hot);color:#fff}
+.focus .tr-week.compact .tr-meta{font-size:.84rem}
+.focus .tr-week.compact .tr-kind{background:none;padding:0;color:var(--ink-2);text-transform:none!important;letter-spacing:0;font-size:.84rem}
+.focus .tr-week.compact .tr-ct{font:600 clamp(1.35rem,3.2vw,1.7rem)/1.22 var(--serif);margin:.3rem 0 .35rem}
+.focus .tr-week.compact .tr-what{font-size:1rem;line-height:1.6;color:var(--ink-2);max-width:38rem;
+  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.focus .tr-week.compact .tr-act{margin:1.1rem 0 0;gap:.4rem 1.1rem}
+.focus .tr-week.compact .tr-go{font-size:1.06rem!important;padding:.9rem 1.5rem;border-radius:14px;box-shadow:0 8px 20px -10px color-mix(in srgb,var(--hot) 70%,transparent)}
+.focus .tr-week.compact .tr-done{background:none;border:0;padding:.5rem 0;color:var(--muted);font-weight:500;font-size:.92rem;
+  text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--rule)}
+.focus .tr-week.compact .tr-done:hover{color:var(--ink)}
+@media (max-width:640px){
+  .focus .tr-week.compact .tr-ch{grid-template-columns:1fr}
+  .focus .tr-week.compact .tr-blob{display:none}
+  .focus .tr-week.compact .tr-go{flex:1 1 100%;text-align:center}
+  .focus .tr-week.compact .tr-done{flex:1 1 100%;text-align:center}
+}
+.tr-warm{margin:1rem 0 0;border-radius:14px;background:var(--raised);padding:.2rem .9rem}
+.tr-warm>summary{display:flex;align-items:center;gap:.5rem;padding:.6rem 0;cursor:pointer;list-style:none;font:500 .94rem/1.3 var(--sans);color:var(--ink-2)}
+.tr-warm>summary::-webkit-details-marker{display:none}
+.tr-warm>summary em{font-style:normal;font-size:.8rem;color:var(--muted);margin-left:auto}
+.tr-warm[open]>summary{border-bottom:1px solid var(--rule-soft);margin-bottom:.6rem}
+.tr-warm .tr-quiz,.tr-warm .tr-pred{border:0;padding:0 0 .8rem;background:none}
+.tr-warm .tr-quiz>.tr-sh,.tr-warm .tr-pred>.tr-sh{display:none}
+.focus .tr-week.compact .tr-look{margin-top:1rem;border:0;background:var(--raised)}
+.focus .tr-week.compact .tr-ship{margin-top:1rem;font-size:.9rem;color:var(--muted)}
+.focus .tr-week.compact .tr-undo{margin:.8rem 0 0;padding:.6rem .9rem;border-radius:12px;background:color-mix(in srgb,var(--verified) 10%,var(--raised))}
+
+/* where you're headed */
+.journey{padding:1.1rem 1.3rem 1.15rem;border-radius:20px;background:var(--raised);box-shadow:0 1px 2px #1D21250A}
+.jhead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.3rem 1rem;align-items:baseline}
+.jlbl{font:600 .95rem/1.3 var(--sans);color:var(--ink)}
+.jnow{font:500 .86rem/1.3 var(--sans);color:var(--muted)}
+.jbar{display:flex;gap:5px;margin:.75rem 0 .7rem}
+.jseg{flex:1;height:9px;border-radius:9px;background:var(--sunk)}
+.jseg.done{background:var(--verified)}
+.jseg.now{background:linear-gradient(90deg,var(--hot),color-mix(in srgb,var(--hot) 45%,var(--sunk)))}
+.jend{display:flex;gap:.5rem;align-items:center;margin:0;font:400 .92rem/1.45 var(--sans);color:var(--ink-2)}
+.jend .hic{color:var(--hot);display:inline-grid}
+.focus .fpath,.focus .froute{margin:0;text-align:center}
+.focus .froute{font-size:.84rem!important;color:var(--muted)}
+.focus .froute a{color:var(--muted)}
+
+/* the menu: line icons, calmer headings, a friendlier footer */
+.rail .nnum{display:inline-grid;place-items:center;min-width:20px;color:var(--muted);font-family:var(--sans)}
+.rail .navlist a{gap:.7rem;border-radius:10px;padding:.48rem .7rem;font-size:.95rem}
+.rail .navlist a.on{background:color-mix(in srgb,var(--hot) 12%,var(--raised));color:var(--ink);font-weight:600}
+.rail .navlist a.on .nnum{color:var(--hot);opacity:1}
+.rail .railsec h2{font:600 .78rem/1.3 var(--sans)!important;text-transform:none!important;letter-spacing:.01em!important;color:var(--muted)}
+.rail .railformats .navlist a{font-size:.88rem;color:var(--ink-2)}
+.railtheme{display:inline-flex;align-items:center;gap:.45rem}
+.railtheme .thic{display:inline-grid}
+.brand .bar{height:6px;border-radius:6px;background:var(--sunk);overflow:hidden}
+.brand .bar i{border-radius:6px;background:linear-gradient(90deg,var(--hot),#F0A040)}
+.brand .pct{font-family:var(--sans)!important;font-size:.8rem!important}
+/* the Today page is a dashboard, not a reading column */
+.wrap.today{max-width:54rem}
+.focus{box-shadow:none!important;background:none!important;border:0!important;padding:0!important;border-radius:0!important}
+.focus .hchip.fstreak{display:inline-flex;margin:0;font-size:.9rem;color:var(--ink-2)}
+.focus .hchip.fstreak.on{color:#fff}
+.focus .hchip .fsdays{display:inline;min-width:0;height:auto;padding:0;border-radius:0;background:none;color:inherit;font-weight:700}
+.focus .tr-week.compact .tr-look .tr-sh b{font:600 .95rem/1.3 var(--sans)!important;text-transform:none!important;letter-spacing:0!important;color:var(--ink)}
+.focus .tr-week.compact .tr-lq span{font:500 .95rem/1.4 var(--sans)!important;text-transform:none!important;letter-spacing:0!important;color:var(--ink-2)}
+.focus .tr-week.compact .tr-look textarea{border-radius:12px;border-color:var(--rule-soft);background:var(--paper)}
+
+/* labels speak in sentence case: friendlier than spaced capitals (Dec 2026, "make it welcoming") */
+.railtog{font:500 .88rem/1.4 var(--sans)!important;color:var(--ink-2)!important}
+.ldcan h3{color:var(--ink)!important}
+.ldtitle{font-size:clamp(1.9rem,4vw,2.4rem)!important}
+.ldsub{font-size:1.05rem!important}
+.ldcheer{margin:.4rem 0 0;text-align:center;font:600 1rem/1.3 var(--sans);color:var(--hot)}
+/* phones: the hello, this week and the button to start all fit on the first screen */
+@media (max-width:640px){
+  .focus{gap:1rem;margin-top:.2rem}
+  .hello{padding:1.1rem 1.1rem 1rem}
+  .hello .hdate{display:none}
+  .hello h1{font-size:1.7rem}
+  .hello .hsub{margin-top:.45rem;font-size:.95rem;line-height:1.5}
+  .hchips{margin-top:.75rem;gap:.4rem}
+  .hchip{font-size:.82rem;padding:.34rem .65rem .34rem .5rem}
+  .hicsvg{width:16px;height:16px}
+  .focus .tr-week.compact .tr-head{flex-direction:column;align-items:flex-start;gap:.2rem}
+  .focus .tr-week.compact .tr-title{font-size:1.02rem}
+  .tr-map.tr-strip{margin-top:.8rem}
+  .tr-strip .tr-dot{width:36px;height:36px}
+  .tr-strip .tr-stop+.tr-stop::before{top:17px;right:calc(50% + 20px);left:calc(-50% + 20px)}
+  .focus .tr-week.compact .tr-card{margin-top:.8rem;padding:1rem 1rem 1.05rem}
+  .focus .tr-week.compact .tr-ct{font-size:1.3rem}
+  .focus .tr-week.compact .tr-what{font-size:.95rem;-webkit-line-clamp:2}
+  .focus .tr-week.compact .tr-act{margin-top:.85rem}
+}
+/* lab badges were written for capitals ("lab 15.1"); in sentence case they start with one */
+.labhead .k{display:inline-block}
+.labhead .k::first-letter{text-transform:uppercase}

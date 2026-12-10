@@ -1108,8 +1108,11 @@ function stepTitle(x){ const hi=S.lang==='hi'; return x.kind==='chapter'?x.num+'
    with one button to open it and one to say it is done. Future weeks and the
    chapter outline stay behind "See the whole course". */
 function trailInfo(st){
+  if(st.kind==='read'){ const b=((window.BOOK||{}).list||[]).find(x=>x.file===st.book);
+    return b?{blurb:S.lang==='hi'&&b.summaryHi?b.summaryHi:b.summary}:{}; }
   if(st.kind!=='chapter'||!byId[st.ch]) return {};
   const c=byId[st.ch], o={};
+  if(c.concept) o.blurb=T(c.concept);
   const keep=(c.plan&&c.plan.artifact)||(c.capstone&&c.capstone.title); if(keep) o.keep=T(keep);
   const ask=c.ask||(window.ASK||{})[c.id]; if(ask) o.ask=ask.map(q=>T(q));
   if((c.takeaway||[]).length) o.goals=c.takeaway.slice(0,4).map(t=>T(t));
@@ -1122,6 +1125,52 @@ function trailInfo(st){
   else { const pb=(c.story||[]).find(b=>Array.isArray(b)&&b[0]==='pred'); if(pb&&pb[1]&&pb[1].ask) o.pred={ask:T(pb[1].ask),reveal:T(pb[1].reveal)}; }
   return o;
 }
+/* The Today page (Dec 2026, "make it welcoming"): a hello, how far you have
+   come in two chips, this week as a slim strip with one "Up next" card and
+   one big button, and where the course is taking you. The full trail with
+   goals and pictures stays on the worksheet; the lesson has all of it too. */
+function greeting(){ const h=new Date().getHours(); return T(h<5?'Good evening':h<12?'Good morning':h<17?'Good afternoon':'Good evening'); }
+function helloHero(R,nx){
+  const pr=R.progressOf(S,R.STEPS), fresh=pr.done===0, sd=window.ENG&&window.ENG.streakDetail?window.ENG.streakDetail(S):{days:0};
+  const mins=nx&&nx.mins?nx.mins:10, total=(R.WEEKS||[]).length;
+  const sub=!nx?T('You have finished every step on your route.')
+    :fresh?T('Learn to build and ship AI products, one small step at a time. No code to start, nothing to install. Your first step takes about {m} minutes.').replace('{m}',mins)
+    :sd.days>1?T('{n} days in a row. One step today keeps it going.').replace('{n}',sd.days)
+    :T('Pick up where you left off. One step is enough for today.');
+  const icon=n=>h('span',{class:'hic',html:window.FIGS&&window.FIGS.iconSvg?window.FIGS.iconSvg(n,'hicsvg'):''});
+  return h('header',{class:'hello'+(fresh?' fresh':'')},[
+    h('div',{class:'hellotext'},[
+      h('p',{class:'hdate',text:new Date().toLocaleDateString(S.lang==='hi'?'en-IN':undefined,{weekday:'long',day:'numeric',month:'long'})}),
+      h('h1',{text:fresh?T('Welcome to AI From Zero'):greeting()+'.'}),
+      h('p',{class:'hsub',text:sub}),
+      h('div',{class:'hchips'},[
+        /* a reason to come back tomorrow: days in a row */
+        h('span',{class:'hchip fstreak'+(sd.days?' on':'')},[icon('bolt'),
+          sd.days?h('span',{class:'fsdays',text:String(sd.days)}):null,
+          h('span',{text:sd.days>1?T('days in a row'):sd.days===1?T('day in a row'):T('Start your streak today')})]),
+        nx?h('span',{class:'hchip'},[icon('map'),h('span',{text:T('Week {w} of {n}').replace('{w}',nx.week).replace('{n}',total)})]):null,
+        nx&&!fresh?h('span',{class:'hchip'},[icon('clock'),h('span',{text:T('Today: about {m} min').replace('{m}',mins)})]):null])]),
+    h('div',{class:'helloart','aria-hidden':'true',html:HELLO_ART})]);
+}
+/* a sunrise over a path with a flag at the end: the course as a walk you can finish */
+const HELLO_ART='<svg viewBox="0 0 220 150" class="hart"><defs><linearGradient id="hsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--sun-1)"/><stop offset="1" style="stop-color:var(--sun-2)"/></linearGradient></defs>'+
+  '<circle class="ha-sun" cx="150" cy="72" r="34" fill="url(#hsky)"/>'+
+  '<path class="ha-h1" d="M0 118 C40 96 70 104 104 92 S170 70 220 80 V150 H0Z"/>'+
+  '<path class="ha-h2" d="M0 132 C50 116 96 126 140 112 S200 104 220 108 V150 H0Z"/>'+
+  '<path class="ha-path" d="M20 146 C60 132 90 140 120 124 S168 104 186 92"/>'+
+  '<circle class="ha-you" cx="20" cy="146" r="5"/><path class="ha-pole" d="M186 92 V62"/><path class="ha-flag" d="M186 62 L204 68 L186 75Z"/></svg>';
+/* where the course is taking you: the months as one bar, this month lit */
+function journeyBar(R,nx){
+  const M=R.MONTHS||[]; if(!M.length||!nx) return null;
+  const cur=Math.max(0,M.findIndex(m=>nx.week>=m.from&&nx.week<=m.to)), last=M[M.length-1];
+  const strip=n=>T(n).replace(/^(Month|Mahina)\s*\d+:\s*/,'');
+  return h('section',{class:'journey','aria-label':T("Where you're headed")},[
+    h('div',{class:'jhead'},[h('span',{class:'jlbl',text:T("Where you're headed")}),
+      h('span',{class:'jnow',text:T('Month {m} of {n}').replace('{m}',cur+1).replace('{n}',M.length)+' · '+strip(M[cur].name)})]),
+    h('div',{class:'jbar'},M.map((m,i)=>h('span',{class:'jseg'+(i<cur?' done':i===cur?' now':''),title:T(m.name)}))),
+    h('p',{class:'jend'},[h('span',{class:'hic',html:window.FIGS&&window.FIGS.iconSvg?window.FIGS.iconSvg('flag','hicsvg'):''}),
+      h('span',{},[h('b',{text:T('By week {n}').replace('{n}',last.to)+': '}),strip(last.name)])])]);
+}
 function focusCard(){
   const R=window.ROUTE; if(!R||!R.nextStep) return null;
   S.steps=S.steps||{}; S.read=S.read||{};
@@ -1130,19 +1179,21 @@ function focusCard(){
   const draw=()=>{
     box.innerHTML='';
     const nx=R.nextStep(S);
+    box.appendChild(helloHero(R,nx));
     if(!nx){ box.appendChild(h('h2',{class:'ftitle',text:T('You have finished every step on your route.')})); }
     else {
       const wk=(R.WEEKS||[]).find(w=>w.n===nx.week)||{n:nx.week,steps:[nx]};
       const stops=wk.steps.map(st=>({id:st.id,kind:['chapter','read','try'].includes(st.kind)?st.kind:'look',title:stepTitle(st),mins:st.mins,
         what:st.what?T(st.what):'',done:R.progressOf(S,[st]).done===1,href:R.stepHref(st,hi).replace(/^\/app\/(#\/)/,'$1'),st}));
       box.appendChild(tbox);
-      window.TRAIL.mount(tbox,{lang:hi?'hi':'en',week:{n:wk.n,title:T(wk.title||''),why:T(wk.why||wk.job||''),ship:T(wk.ship||'')},stops,
+      window.TRAIL.mount(tbox,{lang:hi?'hi':'en',compact:true,week:{n:wk.n,title:T(wk.title||''),why:T(wk.why||wk.job||''),ship:T(wk.ship||'')},stops,
         info:x=>trailInfo(x.st),goClass:'fopen',doneClass:'fdone',
         onDone:(x,on)=>{
           const key=stepKey(x.st); S[key[0]]=S[key[0]]||{};
           if(on){ S[key[0]][key[1]]=key[0]==='done'?true:Date.now(); if(key[0]==='done') S.sittings.push({ch:x.st.ch,at:Date.now()}); }
           else if(key[0]==='done') S.done[key[1]]=false; else delete S[key[0]][key[1]];
           save(); updateProgress(); draw(); }});
+      const jb=journeyBar(R,nx); if(jb) box.appendChild(jb);
     }
     /* a path chosen on #/paths: one line, with its next chapter */
     const P=S.path&&window.PATHS&&pathOf(S.path);
@@ -1154,11 +1205,6 @@ function focusCard(){
       h('a',{href:'#/#routepick',onclick:()=>{S.homeAll=true;save();}},T('Change route')+' →'),' \u00b7 ',
       h('a',{href:'#/paths'},T('Paths by goal')+' →'),' \u00b7 ',
       h('a',{href:'#/offline'},T('Use it offline')+' →')]));
-    /* a reason to come back tomorrow: days in a row */
-    const sd=window.ENG&&window.ENG.streakDetail?window.ENG.streakDetail(S):{days:0};
-    box.appendChild(h('p',{class:'fstreak'},[
-      h('span',{class:'fsdays',text:String(sd.days||0)}),
-      h('span',{text:sd.days>1?T('days in a row. Keep it going: one step today is enough.'):sd.days===1?T('day so far. Come back tomorrow to make it two.'):T('Do one step today to start your streak.')})]));
   };
   draw();
   return box;
@@ -1178,7 +1224,7 @@ function renderChapter(c){
       /* The playbook's chapters are measured in hours of work, not minutes of
          reading, and saying "one sitting" of a 14-hour chapter is a lie. */
       h('span',{text:c.minutes>=120?'~'+Math.round(c.minutes/60)+' hours':'~'+c.minutes+' min'}),
-      h('span',{class:'dot'}),h('span',{text:c.minutes>=120?'several sittings':'one sitting'})]),
+      h('span',{class:'dot'}),h('span',{text:T(c.minutes>=120?'Several sittings':'One sitting')})]),
     h('div',{class:'chnum',text:String(c.num).padStart(2,'0')}),
     h('h1',{text:T(c.title)}),
     /* on a phone the summary shows three lines; a tap shows the rest */
@@ -1845,6 +1891,7 @@ function lessonize(w,c){
     const hi=S.lang==='hi';
     done.append(
       h('div',{class:'ldburst','aria-hidden':'true'},[h('span',{class:'ldcheck',text:'✓'})].concat(Array.from({length:12},(_,k)=>h('i',{style:'--a:'+(k*30)+'deg'})))),
+      h('p',{class:'ldcheer',text:T(['Nice work.','Well done.','Good going.','One more step behind you.'][(String(c.num).charCodeAt(0)+String(c.num).length)%4])}),
       h('h2',{class:'ldtitle',text:T('Chapter {n} done').replace('{n}',c.num)}),
       h('p',{class:'ldsub',text:T(c.title)}),
       (c.takeaway||[]).length?h('div',{class:'ldcan'},[h('h3',{text:T('You can now')}),h('ul',{class:'plain'},c.takeaway.map(t=>h('li',{html:T(t)})))]):null,
@@ -1950,9 +1997,13 @@ function evidenceBlock(c){
 }
 
 function sittingGuard(){
-  const today=S.sittings.filter(s=>Date.now()-s.at<10*3600*1000).length;
-  if(today>=2)return '<div class="callout" style="border-left-color:var(--red)"><span class="lbl">Standing rule one</span><p>That is '+today+' chapters in one sitting. The rule exists because the energy you spend tonight is the energy that brings you back next time. Stop here.</p></div>';
-  if(today===1)return '<p class="dim" style="font-size:.85rem">One chapter done this sitting. The rule says stop — come back tomorrow.</p>';
+  /* Standing rule one, kept but measured in time, not chapters: a ten-minute
+     chapter is no reason to stop, and the rule should never sit under a
+     "Next" button telling you to go away (Dec 2026, "make it motivating"). */
+  const recent=S.sittings.filter(s=>Date.now()-s.at<10*3600*1000);
+  const mins=recent.reduce((a,s)=>a+((byId[s.ch]||{}).minutes||30),0);
+  if(recent.length>=3||mins>=180)return '<div class="callout" style="border-left-color:var(--red)"><span class="lbl">'+T('Standing rule one')+'</span><p>'+T('That is {n} chapters in one sitting. The rule exists because the energy you spend tonight is the energy that brings you back next time. Stop here.').replace('{n}',recent.length)+'</p></div>';
+  if(mins>=75)return '<p class="dim" style="font-size:.9rem">'+T('Good work today. This is a good place to stop: your place is saved for tomorrow.')+'</p>';
   return '';
 }
 
@@ -3398,6 +3449,8 @@ function renderRail(){
     h('a',{href:'#/',style:'text-decoration:none;color:inherit'},[h('h1',{text:'AI From Zero'})]),
     h('a',{class:'prog',href:'#/',style:'display:block;text-decoration:none;color:inherit'},[h('div',{class:'bar'},[h('i',{style:'width:'+(pr?pr.pct:0)+'%'})]),
       h('span',{class:'pct',text:pr?progressText(pr):''})])]));
+  /* line icons in the menu, not text symbols (Dec 2026, "make it welcoming") */
+  const ico=n=>window.FIGS&&window.FIGS.iconSvg?window.FIGS.iconSvg(n,'navsvg'):'';
   const here0='#'+(location.hash.split('#')[1]||'/');
   /* the course's three views (by week, by part, by goal) are one place in the menu */
   const here=['#/library','#/paths','#/placement'].includes(here0)?'#/start':here0;
@@ -3405,7 +3458,7 @@ function renderRail(){
     const s=h('div',{class:'railsec'+(cls?' '+cls:'')},[h('h2',{text:T(title)})]);
     s.appendChild(h('ul',{class:'navlist'},items.map(([href,num,label])=>
       h('li',{},[h('a',{href,class:here===href?'on':''},[
-        h('span',{class:'nnum',text:num}),h('span',{style:'flex:1',text:T(label)})])]))));
+        h('span',{class:'nnum',html:ico(num)}),h('span',{style:'flex:1',text:T(label)})])]))));
     return s;};
   const dueN=window.ENG?window.ENG.dueList(S).length:0;
 
@@ -3418,20 +3471,20 @@ function renderRail(){
      its three views, and the project. The book, the worksheet and the plan
      are other formats of the same course, so they sit together, quietly. */
   r.appendChild(sec('Learn',[
-    ['#/','◉','Today'],
-    ['#/start','▸','The course'],
-    ['#/project','◈','Your project']]));
+    ['#/','home','Today'],
+    ['#/start','map','The course'],
+    ['#/project','rocket','Your project']]));
 
   r.appendChild(sec('Practise',[
-    ['#/practice','▶','Practice questions'],
-    ['#/interview','◇','Interview practice'],
-    ['#/skills','▦','My skills'],
-    ['#/setup','⚙','Connect a model']]));
+    ['#/practice','target','Practice questions'],
+    ['#/interview','chat','Interview practice'],
+    ['#/skills','chart','My skills'],
+    ['#/setup','key','Connect a model']]));
 
   r.appendChild(sec('Other formats',[
-    ...(bookHere()?[[bookBase(),'❝','Read it as a story']]:[]),
-    [S.lang==='hi'?'/worksheet/hi/':'/worksheet/','▤','Worksheet to print and tick'],
-    ['/plan/','▦','Plan with dates and reviews']],'railformats'));
+    ...(bookHere()?[[bookBase(),'book','Read it as a story']]:[]),
+    [S.lang==='hi'?'/worksheet/hi/':'/worksheet/','doc','Worksheet to print and tick'],
+    ['/plan/','clock','Plan with dates and reviews']],'railformats'));
 
   const openMore=!!S.railmore;
   const nDraft=window.STUDIO?window.STUDIO.dirtyKinds().length:0;
@@ -3481,7 +3534,7 @@ function renderRail(){
   r.appendChild(more);
   /* colours live with the other settings, not in the top bar (Dec 2026 UX audit) */
   r.appendChild(h('div',{class:'railfoot'},[h('button',{class:'railtheme',id:'themebtn','aria-label':T('Theme'),onclick:()=>{
-    S.theme=S.theme==='dark'?'light':S.theme==='light'?null:'dark';save();applyTheme();}},[h('span',{class:'thic','aria-hidden':'true',text:'◐ '}),h('span',{class:'thtx',text:T('Theme')})])]));
+    S.theme=S.theme==='dark'?'light':S.theme==='light'?null:'dark';save();applyTheme();}},[h('span',{class:'thic','aria-hidden':'true',html:ico(S.theme==='dark'?'sun':'moon')}),h('span',{class:'thtx',text:T('Theme')})])]));
   try{ applyTheme(); }catch(e){}
 }
 
@@ -4363,7 +4416,8 @@ function applyTheme(){
   else document.documentElement.removeAttribute('data-theme');
   const b=$('#themebtn');
   const lbl=S.theme==='dark'?'Light':S.theme==='light'?'Dark':'Theme';
-  if(b){ const t=b.querySelector('.thtx'); if(t) t.textContent=lbl; else b.textContent=lbl; b.title=lbl; }
+  if(b){ const t=b.querySelector('.thtx'); if(t) t.textContent=lbl; else b.textContent=lbl; b.title=lbl;
+    const ic=b.querySelector('.thic'); if(ic&&window.FIGS&&window.FIGS.iconSvg) ic.innerHTML=window.FIGS.iconSvg(S.theme==='dark'?'sun':'moon','navsvg'); }
 }
 
 /* The button says the language you would switch to, like the theme button. */

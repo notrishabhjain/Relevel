@@ -24,6 +24,8 @@
        info: stop -> { goals: [html], fig: id, quiz: { q, opts, a, why }, pred: { ask, reveal }, summary },
        onDone: (stop, on) -> void      // the page marks it, then mounts again
        goClass, doneClass              // extra classes for the two buttons
+       compact                         // the app's Today page: a slim strip of stops and one
+                                       // "Up next" card; the worksheet keeps the full trail
      })
 
    Goal ticks, warm-up answers and notes are this browser's own: they help
@@ -47,7 +49,8 @@
       ship: 'By the end of this week you will have', progress: '{d} of {n} stops done',
       weekDone: 'Week {n} is done. Well done.', weekDoneTip: 'Your next week opens as soon as you start its first stop.',
       marked: 'Marked as done:', undo: 'Undo', prev: 'Previous stop', next: 'Next stop', min: 'min', h: 'h', trail: 'The stops of this week',
-      keep: 'You keep', ask: 'Take it to work: three questions for your team'
+      keep: 'You keep', ask: 'Take it to work: three questions for your team',
+      upNext: 'Up next', later: 'Later this week', warmUp: 'Warm up with one question first', predUp: 'Before you start, make a guess', optional: 'optional'
     },
     hi: {
       thisWeek: 'Is hafte', week: 'Hafta', stopOf: 'Stop {i} / {n}', here: 'Aap yahan hain',
@@ -63,7 +66,8 @@
       ship: 'Is hafte ke end tak aapke paas hoga', progress: '{n} mein se {d} stop ho gaye',
       weekDone: 'Hafta {n} poora hua. Shabaash.', weekDoneTip: 'Agla hafta uska pehla stop shuru karte hi khul jaata hai.',
       marked: 'Ho gaya mark kiya:', undo: 'Undo', prev: 'Pichhla stop', next: 'Agla stop', min: 'min', h: 'ghante', trail: 'Is hafte ke stop',
-      keep: 'Aapke paas rahega', ask: 'Kaam par le jaaiye: team ke liye teen sawaal'
+      keep: 'Aapke paas rahega', ask: 'Kaam par le jaaiye: team ke liye teen sawaal',
+      upNext: 'Aage yeh', later: 'Is hafte baad mein', warmUp: 'Pehle ek sawaal se warm-up kijiye', predUp: 'Shuru karne se pehle ek guess lagaiye', optional: 'optional'
     }
   };
   var KIND_IC = { read: 'book', look: 'loop' };
@@ -103,13 +107,23 @@
     st.sel = sel;
     var doneN = stops.filter(function (s) { return s.done; }).length;
 
+    var compact = !!cfg.compact;
     box.innerHTML = '';
     box.classList.add('tr-week');
+    box.classList.toggle('compact', compact);
     box.setAttribute('data-week', cfg.week ? cfg.week.n : '');
 
     /* the head: the week as a drawing, its name, why it matters, and a ring for how far */
     var wk = cfg.week || {}, pct = n ? doneN / n : 0, R = 22, C = 2 * Math.PI * R;
     var head = el('div', 'tr-head');
+    if (compact) {
+      /* the page above already says hello and why; the strip only names the week and how far */
+      var hc = el('div', 'tr-hm');
+      hc.appendChild(el('span', 'tr-kick', esc(L.thisWeek + ' · ' + L.week + ' ' + (wk.n || ''))));
+      hc.appendChild(el('h2', 'tr-title', esc(wk.title || '')));
+      head.appendChild(hc);
+      head.appendChild(el('span', 'tr-prog', '<b>' + doneN + '</b>/' + n + ' <span>' + esc(fill(L.progress, { d: doneN, n: n }).replace(/^\d+\s*(of|mein se)?\s*\d+\s*/, '')) + '</span>'));
+    } else {
     head.appendChild(el('div', 'tr-art', icon(window.FIGS && window.FIGS.pick ? window.FIGS.pick(wk.title || '') : 'flag', 'tr-art-svg')));
     var hm = el('div', 'tr-hm');
     hm.appendChild(el('span', 'tr-kick', esc(L.thisWeek + ' · ' + L.week + ' ' + (wk.n || ''))));
@@ -119,6 +133,7 @@
     head.appendChild(el('div', 'tr-ring', '<svg viewBox="0 0 56 56" aria-hidden="true"><circle class="bg" cx="28" cy="28" r="' + R + '"/>' +
       '<circle class="fg" cx="28" cy="28" r="' + R + '" stroke-dasharray="' + r1(C * pct) + ' ' + r1(C) + '" transform="rotate(-90 28 28)"/></svg>' +
       '<b>' + doneN + '/' + n + '</b><span class="tr-rl">' + esc(fill(L.progress, { d: doneN, n: n })) + '</span>'));
+    }
     box.appendChild(head);
 
     if (st.flash) {
@@ -136,6 +151,25 @@
     var card = el('div', 'tr-card'); card.setAttribute('role', 'tabpanel'); card.id = (box.id || 'tr') + '-card';
     box.appendChild(card);
 
+    function strip() {
+      map.classList.add('tr-strip');
+      stops.forEach(function (s, idx) {
+        var b = el('button', 'tr-stop k-' + s.kind + (s.done ? ' done' : '') + (idx === firstOpen ? ' now' : '') + (idx === sel ? ' sel' : ''));
+        b.type = 'button'; b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', String(idx === sel));
+        b.setAttribute('aria-controls', card.id); b.setAttribute('data-stop', s.id); b.tabIndex = idx === sel ? 0 : -1;
+        b.setAttribute('aria-label', fill(L.stopOf, { i: idx + 1, n: n }) + ': ' + s.title + (s.done ? ' (' + L.doneTag + ')' : ''));
+        b.title = (L.kinds[s.kind] || '') + ': ' + s.title;
+        b.innerHTML = '<span class="tr-dot">' + (s.done ? '<i class="tr-ok">✓</i>' : icon(pickIcon(s), 'tr-ic')) + '</span>' +
+          '<span class="tr-lb"><em>' + esc(L.kinds[s.kind] || '') + '</em>' + esc(s.title) + '</span>';
+        b.addEventListener('click', function () { choose(idx, true); });
+        b.addEventListener('keydown', function (e) {
+          var to = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? idx + 1 : e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? idx - 1 : e.key === 'Home' ? 0 : e.key === 'End' ? n - 1 : null;
+          if (to == null || to < 0 || to >= n) return;
+          e.preventDefault(); choose(to, true); var nb = map.querySelectorAll('.tr-stop')[to]; if (nb) nb.focus();
+        });
+        map.appendChild(b);
+      });
+    }
     function layout() {
       var W = Math.max(260, map.clientWidth || box.clientWidth || 600), vert = W / Math.max(n, 1) < 96, pts = [], H;
       map.classList.toggle('vert', vert);
@@ -179,9 +213,9 @@
       drawCard(card, cfg, stops, idx, firstOpen, st, L, choose);
       if (user && card.getBoundingClientRect().top > window.innerHeight - 120) card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
-    layout();
+    if (compact) strip(); else layout();
     choose(sel, false);
-    if (window.ResizeObserver && !box._ro) {
+    if (!compact && window.ResizeObserver && !box._ro) {
       var last = map.clientWidth;
       box._ro = new ResizeObserver(function () { var w = map.clientWidth; if (w && Math.abs(w - last) > 30) { last = w; if (box._tr && box._tr.cfg) mount(box, box._tr.cfg); } });
       box._ro.observe(box);
@@ -210,6 +244,7 @@
     if (s.what) cm.appendChild(el('p', 'tr-what', esc(s.what)));
     top.appendChild(cm);
     card.appendChild(top);
+    if (cfg.compact) { slimCard(card, cfg, s, idx, firstOpen, st, L, inf, mem, cm); return; }
 
     /* what you will be able to do: cards you tick when you already can */
     var goals = (inf.goals || []).slice(0, 4);
@@ -277,6 +312,42 @@
     nx.addEventListener('click', function () { choose(idx + 1, false); });
     nav.appendChild(pv); nav.appendChild(nx); act.appendChild(nav);
     card.appendChild(act);
+  }
+
+  /* The Today page's card: what this stop is, in a sentence that invites rather
+     than instructs, one big button, a quiet "done", and the warm-up folded
+     away for whoever wants it. Everything else is inside the lesson. */
+  function slimCard(card, cfg, s, idx, firstOpen, st, L, inf, mem, cm) {
+    var lead = el('span', 'tr-lead' + (idx === firstOpen ? ' next' : ''), esc(s.done ? '✓ ' + L.doneTag : idx === firstOpen ? L.upNext : L.later));
+    cm.insertBefore(lead, cm.firstChild);
+    /* the strip above already says which stop this is */
+    var meta = cm.querySelector('.tr-meta');
+    if (meta) meta.innerHTML = '<span class="tr-kind">' + esc(L.kinds[s.kind] || '') + '</span>' + (s.mins ? ' <span>· ~' + esc(mins(s.mins, L)) + '</span>' : '');
+    var w = cm.querySelector('.tr-what');
+    if (inf.blurb) { if (w) w.innerHTML = rich(inf.blurb); else cm.appendChild(el('p', 'tr-what', rich(inf.blurb))); }
+    var act = el('div', 'tr-act');
+    if (s.href) {
+      var go = el('a', 'tr-go' + (cfg.goClass ? ' ' + cfg.goClass : ''), esc((L.open[s.kind] || L.open.chapter) + ' →'));
+      go.href = s.href; go.setAttribute('data-title', s.title); act.appendChild(go);
+    }
+    if (cfg.onDone) {
+      var db = el('button', 'tr-done' + (s.done ? ' undo' : '') + (cfg.doneClass ? ' ' + cfg.doneClass : ''), esc(s.done ? L.notDone : L.doneNext));
+      db.type = 'button';
+      db.addEventListener('click', function () {
+        if (s.done) { st.flash = null; st.sel = idx; cfg.onDone(s, false); return; }
+        st.flash = { stop: s, title: s.title }; st.sel = null; cfg.onDone(s, true);
+      });
+      act.appendChild(db);
+    }
+    cm.appendChild(act);
+    if (s.kind === 'look') card.appendChild(look(s, mem, L));
+    var warm = inf.quiz && inf.quiz.opts && inf.quiz.opts.length ? quiz(s, inf.quiz, mem, L) : inf.pred && inf.pred.ask ? pred(s, inf.pred, mem, L) : null;
+    if (warm) {
+      var d = el('details', 'tr-warm');
+      if (mem.q[s.id] != null) d.open = true;
+      d.appendChild(el('summary', null, icon('bolt', 'tr-ksvg') + '<span>' + esc(inf.quiz ? L.warmUp : L.predUp) + '</span><em>' + esc(L.optional) + '</em>'));
+      d.appendChild(warm); card.appendChild(d);
+    }
   }
 
   /* a warm-up question that answers back at once */
