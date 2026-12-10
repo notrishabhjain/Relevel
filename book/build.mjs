@@ -251,32 +251,38 @@ const UI = {
   en: {
     lang: 'en', edition: 'The reading edition', skip: 'Skip to the text', contents: 'Contents', smaller: 'Smaller text', larger: 'Larger text',
     colours: 'Change colours', app: 'Course app', appTitle: 'Open the course app', chapter: 'Chapter', story: 'Story', minRead: 'min read',
-    begin: 'Begin reading', resume: 'Continue', words: 'Key terms', wordsSub: 'Plain meanings, in the order you meet them.',
+    begin: 'Begin reading', resume: 'Continue', words: 'Key terms', stories: 'stories', minEach: 'min each', storiesN: '{n} stories', storiesRead: '{d} of {n} read',
+    extras: 'Read offline, on your phone, or aloud', byGoalShort: 'Short on time? Read by goal',
+    endOf: 'You reached the end of Story {n}. Nice work.', further: 'Take it further: the key terms, three questions for your team, and the research',
+    welcomeLine: 'The whole course as {n} short stories. Read one here, then practise it in the app.', wordsSub: 'Plain meanings, in the order you meet them.',
     askTitle: 'Three questions to ask your team', askSub: 'From app chapter {n}. Take them to work on Monday.', byGoal: 'Read by goal', byGoalSub: 'Short on time? Each path is a shorter way through the same chapters. The app has a placement quiz to help you choose.', byGoalApp: 'Paths and the placement quiz in the app',
-    inapp: 'The same ideas, with the work to do, in the course app', retells: 'Retells app chapter', retellsMany: 'Retells app chapters', and: 'and', before: 'Before', next: 'Next', search: 'Find a chapter or a word',
-    searchNone: 'Nothing matches that.', read: 'read', ofN: 'of', chaptersRead: 'chapters read', preface: 'Preface', afterword: 'Afterword',
-    glossary: 'Words, in plain language', glossaryDek: n => `Every word the book teaches, in alphabetical order, with the chapter that first explains it. ${n} words.`,
-    glossaryShort: 'Every word the book teaches, with the chapter that explains it.', chapterWord: 'Chapter', chapters: 'chapters', approx: 'about', k: 'k words',
-    explained: 'words explained', summary: 'Chapter summary', table: 'Table', goals: 'In this chapter', keyTerms: 'Key terms',
+    inapp: 'The same ideas, with the work to do, in the course app', retells: 'Retells app chapter', retellsMany: 'Retells app chapters', and: 'and', before: 'Before', next: 'Next', search: 'Find a story or a word',
+    searchNone: 'Nothing matches that.', read: 'read', ofN: 'of', chaptersRead: 'stories read', preface: 'Preface', afterword: 'Afterword',
+    glossary: 'Words, in plain language', glossaryDek: n => `Every word the book teaches, in alphabetical order, with the story that first explains it. ${n} words.`,
+    glossaryShort: 'Every word the book teaches, with the story that explains it.', chapterWord: 'Chapter', chapters: 'chapters', approx: 'about', k: 'k words',
+    explained: 'words explained', summary: 'Story summary', table: 'Table', goals: 'In this story', keyTerms: 'Key terms',
     boxes: { key: 'Key idea', def: 'Definition', example: 'Worked example', case: 'Case', watch: 'Common mistake' }, switchTo: 'Hinglish', switchTitle: 'Read this in Hinglish', front: 'Front and back', theStory: 'The story',
-    scrollTop: 'Back to top', fromThe: 'From the book', readEdition: 'This is the reading edition. The exercises, tools and tracking live in the course app, and every chapter here says which app chapters it retells.',
-    openApp: 'Open the course app', otherEdition: 'Hinglish edition', carryHint: 'To take with you', meet: 'Words you will meet', pagerKinds: 'Previous and next chapter', filterOn: 'Showing chapters that match',
-    deeper: 'Go deeper', deeperSub: 'Where this chapter’s ideas decided something in the real world, and the research they come from.', inWorld: 'In the real world', research: 'Research'
+    scrollTop: 'Back to top', fromThe: 'From the book', readEdition: 'This is the reading edition. The exercises, tools and tracking live in the course app, and every story here says which app chapters it retells.',
+    openApp: 'Open the course app', otherEdition: 'Hinglish edition', carryHint: 'To take with you', meet: 'Words you will meet', pagerKinds: 'Previous and next story', filterOn: 'Showing stories that match',
+    deeper: 'Go deeper', deeperSub: 'Where this story’s ideas decided something in the real world, and the research they come from.', inWorld: 'In the real world', research: 'Research'
   },
   hi: {
     lang: 'hi', edition: 'Padhne wala edition (Hinglish)', skip: 'Seedhe text par jaaiye', contents: 'Vishay-soochi', smaller: 'Chhota text', larger: 'Bada text',
     colours: 'Rang badliye', app: 'Course app', appTitle: 'Course app kholiye', chapter: 'Chapter', story: 'Kahani', minRead: 'min padhai',
-    begin: 'Padhna shuru kariye', resume: 'Wahin se jaari rakhiye', words: 'Mukhya shabd', wordsSub: 'Saral matlab, usi kram mein jis kram mein aap inse milenge.',
+    begin: 'Padhna shuru kariye', resume: 'Wahin se jaari rakhiye', words: 'Mukhya shabd', stories: 'kahaniyan', minEach: 'min har ek', storiesN: '{n} kahaniyan', storiesRead: '{n} mein se {d} padhi',
+    extras: 'Offline, phone par, ya sunkar padhiye', byGoalShort: 'Samay kam hai? Lakshya ke hisaab se padhiye',
+    endOf: 'Kahani {n} poori hui. Badhiya.', further: 'Aur aage: mukhya shabd, team ke liye teen sawaal, aur research',
+    welcomeLine: 'Poora course {n} chhoti kahaniyon mein. Yahan ek padhiye, phir app mein uski practice kijiye.', wordsSub: 'Saral matlab, usi kram mein jis kram mein aap inse milenge.',
     askTitle: 'Apni team se poochhne ke teen sawaal', askSub: 'App ke chapter {n} se. Somvaar ko inhe kaam par le jaaiye.', byGoal: 'Lakshya ke hisaab se padhiye', byGoalSub: 'Samay kam hai? Har path unhi chapters se guzarne ka chhota raasta hai. App mein chunne mein madad ke liye ek placement quiz hai.', byGoalApp: 'App mein paths aur placement quiz',
-    inapp: 'Yahi ideas, kaam ke saath, course app mein', retells: 'App ka yeh chapter is kahani mein hai:', retellsMany: 'App ke yeh chapters is kahani mein hain:', and: 'aur', before: 'Pichhla', next: 'Agla', search: 'Chapter ya shabd dhoondhiye',
-    searchNone: 'Kuch nahi mila.', read: 'padha', ofN: 'mein se', chaptersRead: 'chapter padhe gaye', preface: 'Shuruaat se pehle', afterword: 'Aakhri baat',
-    glossary: 'Shabd, saral bhasha mein', glossaryDek: n => `Kitaab mein sikhaaye gaye har shabd ka matlab, alphabet ke kram mein, us chapter ke saath jahan woh pehli baar samjhaya gaya. Kul ${n} shabd.`,
-    glossaryShort: 'Kitaab ke har shabd ka saral matlab, chapter ke saath.', chapterWord: 'Chapter', chapters: 'chapter', approx: 'lagbhag', k: ' hazaar shabd',
-    explained: 'shabd samjhaaye gaye', summary: 'Chapter ka saaransh', table: 'Table', goals: 'Is chapter mein', keyTerms: 'Mukhya shabd',
+    inapp: 'Yahi ideas, kaam ke saath, course app mein', retells: 'App ka yeh chapter is kahani mein hai:', retellsMany: 'App ke yeh chapters is kahani mein hain:', and: 'aur', before: 'Pichhla', next: 'Agla', search: 'Kahani ya shabd dhoondhiye',
+    searchNone: 'Kuch nahi mila.', read: 'padha', ofN: 'mein se', chaptersRead: 'kahaniyan padhi gayi', preface: 'Shuruaat se pehle', afterword: 'Aakhri baat',
+    glossary: 'Shabd, saral bhasha mein', glossaryDek: n => `Kitaab mein sikhaaye gaye har shabd ka matlab, alphabet ke kram mein, us kahani ke saath jahan woh pehli baar samjhaya gaya. Kul ${n} shabd.`,
+    glossaryShort: 'Kitaab ke har shabd ka saral matlab, kahani ke saath.', chapterWord: 'Chapter', chapters: 'chapter', approx: 'lagbhag', k: ' hazaar shabd',
+    explained: 'shabd samjhaaye gaye', summary: 'Kahani ka saaransh', table: 'Table', goals: 'Is kahani mein', keyTerms: 'Mukhya shabd',
     boxes: { key: 'Mukhya vichaar', def: 'Paribhasha', example: 'Hal kiya hua udaharan', case: 'Case', watch: 'Aam galti' }, switchTo: 'English', switchTitle: 'Read this in English', front: 'Shuru aur ant', theStory: 'Kahani',
-    scrollTop: 'Upar jaaiye', fromThe: 'Kitaab se', readEdition: 'Yeh padhne wala edition hai. Exercises, tools aur tracking course app mein hain, aur har chapter batata hai ki woh app ke kaun se chapters ko kahani mein sunata hai.',
-    openApp: 'Course app kholiye', otherEdition: 'English edition', carryHint: 'Saath le jaane layak', meet: 'Jin shabdon se milenge', pagerKinds: 'Pichhla aur agla chapter', filterOn: 'Milte-julte chapter',
-    deeper: 'Aur gehraai mein', deeperSub: 'Kahan is chapter ke ideas ne asli duniya mein kuch tay kiya, aur woh kis research se aate hain.', inWorld: 'Asli duniya mein', research: 'Research'
+    scrollTop: 'Upar jaaiye', fromThe: 'Kitaab se', readEdition: 'Yeh padhne wala edition hai. Exercises, tools aur tracking course app mein hain, aur har kahani batati hai ki woh app ke kaun se chapters ko sunati hai.',
+    openApp: 'Course app kholiye', otherEdition: 'English edition', carryHint: 'Saath le jaane layak', meet: 'Jin shabdon se milenge', pagerKinds: 'Pichhli aur agli kahani', filterOn: 'Milti-julti kahaniyan',
+    deeper: 'Aur gehraai mein', deeperSub: 'Kahan is kahani ke ideas ne asli duniya mein kuch tay kiya, aur woh kis research se aate hain.', inWorld: 'Asli duniya mein', research: 'Research'
   }
 };
 
@@ -436,11 +442,11 @@ ${parts.join('\n')}
 
   /* ----- where each chapter sits on the route (src/data/route.mjs) ----- */
   const RB = lang === 'hi'
-    ? { on: 'Aapke raaste par', week: 'Week', whole: 'Chapter ke end tak pahunchte hi yeh apne aap tick ho jaata hai, aapke account mein bhi.',
-        halves: 'Yeh chapter do din mein hai. Har hissa khatam hote hi apne aap tick ho jaata hai.', mark: 'Padh liya', done: 'Padha gaya ✓', back: 'Poora hafta ek jagah',
+    ? { on: 'Aapke raaste par', week: 'Week', whole: 'Kahani ke end tak pahunchte hi yeh apne aap tick ho jaati hai, aapke account mein bhi.',
+        halves: 'Yeh kahani do din mein hai. Har hissa khatam hote hi apne aap tick ho jaata hai.', mark: 'Padh liya', done: 'Padha gaya ✓', back: 'Poora hafta ek jagah',
         plan: 'Plan mein', next: 'Raaste par agla kadam', nextCh: 'ab app mein yahi karke dekhiye', nextBook: 'agli kahani', signin: 'Tick abhi sirf is device par hain. Sign in kijiye taaki har device par rahein.', signinLink: 'Sign in' }
-    : { on: 'On your route', week: 'Week', whole: 'This chapter ticks itself when you reach the end, in your account too.',
-        halves: 'This chapter is split over two days. Each half ticks itself as you finish it.', mark: 'Mark as read', done: 'Read ✓', back: 'The whole week in one view',
+    : { on: 'On your route', week: 'Week', whole: 'This story ticks itself when you reach the end, in your account too.',
+        halves: 'This story is split over two days. Each half ticks itself as you finish it.', mark: 'Mark as read', done: 'Read ✓', back: 'The whole week in one view',
         plan: 'In the plan', next: 'Next on your route', nextCh: 'now do it in the app', nextBook: 'the next story', signin: 'Ticks are saved on this device only. Sign in to keep them on every device.', signinLink: 'Sign in' };
   /* The reading lists of the course chapters this one retells, without repeats. */
   const readingBox = ids => {
@@ -456,7 +462,7 @@ ${parts.join('\n')}
   const nextLine = cur => {
     const i = ROUTE_STEPS.findIndex(x => x.id === cur.id), nx = ROUTE_STEPS[i + 1];
     if (!nx || nx.kind === 'look') return '';
-    if (nx.kind === 'chapter') return `<p class="rbnext"><b>${RB.next}:</b> <a href="${appUrl}#/ch/${nx.ch}">${esc(nx.num + '. ' + (opts.courseTitle ? (opts.courseTitle(nx.ch) || nx.title) : nx.title))}</a> <span class="small">(${RB.nextCh})</span></p>`;
+    if (nx.kind === 'chapter') return `<p class="rbnext"><b>${RB.next}:</b> <a class="go rbgo" href="${appUrl}#/ch/${nx.ch}">${esc(nx.num + '. ' + (opts.courseTitle ? (opts.courseTitle(nx.ch) || nx.title) : nx.title))} →</a> <span class="small">(${RB.nextCh})</span></p>`;
     if (nx.kind === 'read') return `<p class="rbnext"><b>${RB.next}:</b> <a href="${href(nx.book)}${nx.at ? '#' + nx.at : ''}">${esc(lang === 'hi' && nx.titleHi ? nx.titleHi : nx.title)}</a> <span class="small">(${RB.nextBook})</span></p>`;
     return '';
   };
@@ -502,11 +508,16 @@ ${goalsBox(c.goals)}
 <div class="prose">
 ${prose}
 </div>
-${wordsBox(c.terms)}
-${askBox(c.course)}
-${readingBox(c.course)}
+<section class="storyend"><h2 class="sehd"><span class="seok" aria-hidden="true">✓</span>${esc(ui.endOf.replace('{n}', c.n))}</h2>
 ${routeBox(c.file)}
-${courseLine(c.course)}
+${(() => { const st = ROUTE_STEPS.filter(x => x.kind === 'read' && x.book === c.file), last = st[st.length - 1];
+  const nx = last ? ROUTE_STEPS[ROUTE_STEPS.findIndex(x => x.id === last.id) + 1] : null;
+  /* the route's next step already links the app chapter this story retells: say it once */
+  return nx && nx.kind === 'chapter' && (c.course || []).includes(nx.ch) && (c.course || []).length === 1 ? '' : courseLine(c.course); })()}
+</section>
+${(() => { const x = [wordsBox(c.terms), askBox(c.course), readingBox(c.course)].filter(Boolean).join('\n');
+  /* the extras wait in one fold, as at the end of an app lesson (Dec 2026, "make it welcoming") */
+  return x ? `<details class="further"><summary>${esc(ui.further)}</summary>\n${x}\n</details>` : ''; })()}
 ${pager(c.file)}
 </article>`;
     write(c.file, shell({ title: `${c.title} · ${ui.story} ${c.n} · ${book.title}`, desc: c.summary, nav: tocNav(c.file), main, bodyClass: 'is-chapter', file: c.file, hue: s && s.hue }));
@@ -598,8 +609,11 @@ ${letters.map(l => `<h2 id="a-${l}">${l}</h2><dl>${all.filter(t => t.term[0].toU
     return `<li style="--hue:${s ? s.hue : 'var(--accent)'}" data-t="${esc((c.title + ' ' + c.summary).toLowerCase())}" data-file="${c.file}"><a href="${href(c.file)}" data-file="${c.file}"><span class="n">${c.n}</span><span class="bd"><span class="ct">${esc(c.title)}</span><span class="cs">${esc(c.summary)}</span><span class="cm">${mins(c)} ${ui.minRead}<i class="tick" aria-label="${ui.read}">✓ ${ui.read}</i></span></span></a></li>`;
   };
   const front = (pg, kind) => pg ? `<li class="front" data-t="${esc((pg.title + ' ' + kind).toLowerCase())}"><a href="${href(pg.file)}" data-file="${pg.file}"><span class="n dot"></span><span class="bd"><span class="ct">${esc(pg.title)}</span><span class="cs">${esc(pg.summary)}</span></span></a></li>` : '';
+  /* each part is one fold, with the part you are reading open (Dec 2026, "make it welcoming"):
+     fifty cards at once was a wall; the reader script opens the part with your next story */
   const groups = sections.length
-    ? sections.map(s => `<section class="group" style="--hue:${s.hue}" data-sec><header><span class="rn">${s.i + 1}</span><div><h3>${esc(s.title)}</h3><p>${esc(s.blurb || '')}</p></div></header><ol class="cards">${B.chapters.filter(c => c.n >= s.from && c.n <= s.to).map(card).join('\n')}</ol></section>`).join('\n')
+    ? sections.map(s => { const cs = B.chapters.filter(c => c.n >= s.from && c.n <= s.to);
+      return `<details class="group" style="--hue:${s.hue}" data-sec${s.i === 0 ? ' open' : ''}><summary><span class="rn">${s.i + 1}</span><span class="gtx"><span class="gt">${esc(s.title)}</span><span class="gb">${esc(s.blurb || '')}</span></span><span class="gn" data-n="${cs.length}">${esc(ui.storiesN.replace('{n}', cs.length))}</span></summary><ol class="cards">${cs.map(card).join('\n')}</ol></details>`; }).join('\n')
     : `<ol class="cards">${B.chapters.map(card).join('\n')}</ol>`;
   /* Read by goal (src/data/paths.js): each path, with the book chapters that
      retell its app chapters, in reading order. */
@@ -612,7 +626,7 @@ ${letters.map(l => `<h2 id="a-${l}">${l}</h2><dl>${all.filter(t => t.term[0].toU
       if (!cs.length) return '';
       return `<li><h3>${esc(x.title)}</h3><p>${esc(x.who)}</p><p class="chips">${cs.map(c => `<a href="${href(c.file)}" data-file="${c.file}"><b>${c.n}</b> ${esc(c.title)}</a>`).join('')}</p></li>`;
     }).join('');
-    return `<section class="bygoal" aria-label="${ui.byGoal}"><h2 class="toch">${ui.byGoal}</h2><p class="sub">${ui.byGoalSub} <a href="${appUrl}#/paths">${ui.byGoalApp} →</a></p><ul>${rows}</ul></section>`;
+    return `<details class="bygoal" aria-label="${ui.byGoal}"><summary>${ui.byGoalShort}</summary><p class="sub">${ui.byGoalSub} <a href="${appUrl}#/paths">${ui.byGoalApp} →</a></p><ul>${rows}</ul></details>`;
   };
   const idx = `<article class="cover" data-file="index.html" data-title="${esc(ui.contents)}">
 <header class="hero">
@@ -620,19 +634,18 @@ ${letters.map(l => `<h2 id="a-${l}">${l}</h2><dl>${all.filter(t => t.term[0].toU
 <p class="eyebrow">${esc(book.edition)}</p>
 <h1>${esc(book.title)}</h1>
 <p class="subtitle">${esc(book.subtitle)}</p>
-<p class="tag">${esc(book.tagline)}</p>
-<p class="signpost" data-signpost data-lang="${lang}" data-home="/app/#/"><span class="sp-what">${lang === 'hi' ? 'Yeh kitaab poore course ko ek kahani ki tarah sunaati hai. Yahan ek chapter padhiye, phir app mein uski practice kijiye.' : 'The book tells the whole course as a story. Read a chapter here, then practise it in the app.'}</span></p>
-<p class="startrow"><a class="go" id="begin" href="${href(B.preface ? B.preface.file : B.chapters[0].file)}">${ui.begin}</a><a class="go ghost" id="resume" href="#" hidden>${ui.resume}</a></p>
-<p class="meta"><span>${B.chapters.length} ${ui.chapters}</span><span>${ui.approx} ${Math.round(totalWords / 1000)}${ui.k}</span><span>${all.length} ${ui.explained}</span></p>
+<p class="signpost" data-signpost data-lang="${lang}" data-home="/app/#/"><span class="sp-what">${esc(ui.welcomeLine.replace('{n}', B.chapters.length))}</span></p>
+<p class="startrow"><a class="go" id="begin" href="${href(B.preface ? B.preface.file : B.chapters[0].file)}">${ui.begin} →</a><a class="go" id="resume" href="#" hidden>${ui.resume}</a></p>
+<p class="meta"><span>${B.chapters.length} ${ui.stories}</span><span>${ui.approx} ${Math.round(B.chapters.reduce((a, c) => a + mins(c), 0) / B.chapters.length)} ${ui.minEach}</span><span>${all.length} ${ui.explained}</span></p>
 <div class="prog" id="prog" hidden><span class="bar"><i></i></span><span class="txt"></span></div>
-<div class="appbox">
+<details class="appbox"><summary>${esc(ui.extras)}</summary>
 <p>${lang === 'hi' ? 'Phone par kitaab ko app ki tarah rakhiye, aur poori kitaab bina internet ke padhne ke liye save kar lijiye.' : 'Keep the book as an app on your phone, and save the whole book to read without internet.'}</p>
 <p class="approw"><button type="button" class="go" data-install hidden></button><button type="button" class="go ghost" id="offline">${lang === 'hi' ? 'Poori kitaab offline save kijiye' : 'Save the whole book offline'}</button><span class="offmsg" id="offmsg" role="status"></span></p>
 <p class="small"><a href="${appUrl}#/offline">${lang === 'hi' ? 'Poora course airplane mode mein: app, kitaab, worksheet, plan aur Python, sab offline' : 'The whole course in airplane mode: the app, the book, the worksheet, the plan and Python, all offline'} →</a></p>
 <p class="small"><a href="${appUrl}#/start">${lang === 'hi' ? 'Kitaab, playbook aur plan ek jagah: aapka raasta' : 'The book, the playbook and the plan in one view: your route'} →</a></p>
 <p class="small"><a href="${lang === 'hi' ? '/worksheet/hi/' : '/worksheet/'}">${lang === 'hi' ? 'Poora course topic ke hisaab se, ek page par: worksheet' : 'The whole course by topic, on one page: the worksheet'} →</a></p>
-<p class="small">${lang === 'hi' ? 'Har chapter suna bhi ja sakta hai: chapter ke upar <b>Suniye</b> dabaiye.' : 'Every chapter can be read aloud: press <b>Listen</b> at the top of a chapter.'} <a href="${siteBase}voices.html">${lang === 'hi' ? 'Awaazein' : 'Narrator voices'} →</a></p>
-</div>
+<p class="small">${lang === 'hi' ? 'Har kahani suni bhi ja sakti hai: kahani ke upar <b>Suniye</b> dabaiye.' : 'Every story can be read aloud: press <b>Listen</b> at the top of a story.'} <a href="${siteBase}voices.html">${lang === 'hi' ? 'Awaazein' : 'Narrator voices'} →</a></p>
+</details>
 </div>
 <div class="heroart">${cover(book, ui)}</div>
 </header>

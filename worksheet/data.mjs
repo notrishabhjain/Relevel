@@ -156,8 +156,11 @@ export const BEFORE = [
 /* The page's labels. {n} and {of} are filled in by the page. */
 export const UI = {
   en: {
-    hello0: 'Welcome. Your first step is below and takes about {m} minutes. Press the orange button to begin.',
-    helloBack: 'Welcome back. {n} steps done so far. The next one takes about {m} minutes.',
+    hello0: 'The whole course as one path, one small step at a time. Print it, tick it, or work through it here. Your first step takes about {m} minutes.',
+    helloBack: 'Pick up where you left off. {n} steps done so far, and one step is enough for today.',
+    welcome: 'Welcome to your worksheet', greet: ['Good morning', 'Good afternoon', 'Good evening'],
+    chipSteps: '{n} of {of} steps done', chipWeek: 'Week {w} of {n}', chipToday: 'Today: about {m} min',
+    headed: 'Where you\u2019re headed', monthOf: 'Month {m} of {n}', byWeek: 'By week {n}',
     helloTopic: 'Topic {k} is done. Well done! Now topic {j}: {t}.',
     mapTitle: 'All topics', mapHint: 'Tap a topic to open it.', topicOf: 'Topic {n} of {of}', hereTag: 'You are here',
     prevTopic: 'Topic {n}', nextTopic: 'Next: topic {n}, {t}', aboutTitle: 'About this page: how it works, time, save as PDF',
@@ -198,8 +201,11 @@ export const UI = {
     yes: 'Yes', no: 'No'
   },
   hi: {
-    hello0: 'Swagat hai. Aapka pehla step neeche hai, lagbhag {m} minute ka. Shuru karne ke liye orange button dabaiye.',
-    helloBack: 'Wapas swagat hai. Ab tak {n} steps ho gaye. Agla lagbhag {m} minute ka hai.',
+    hello0: 'Poora course ek raaste ki tarah, ek chhota step ek baar mein. Print kijiye, tick kijiye, ya yahin kaam kijiye. Aapka pehla step lagbhag {m} minute ka hai.',
+    helloBack: 'Jahan chhoda tha, wahin se shuru kijiye. Ab tak {n} steps ho gaye, aur aaj ke liye ek step kaafi hai.',
+    welcome: 'Aapki worksheet mein swagat hai', greet: ['Good morning', 'Good afternoon', 'Good evening'],
+    chipSteps: '{of} mein se {n} steps ho gaye', chipWeek: 'Hafta {w} / {n}', chipToday: 'Aaj: lagbhag {m} min',
+    headed: 'Aap kahan pahunchenge', monthOf: 'Mahina {m} / {n}', byWeek: 'Hafte {n} tak',
     helloTopic: 'Topic {k} poora ho gaya. Shabaash! Ab topic {j}: {t}.',
     mapTitle: 'Saare topics', mapHint: 'Kholne ke liye kisi topic par tap kijiye.', topicOf: 'Topic {n}, {of} mein se', hereTag: 'Aap yahan hain',
     prevTopic: 'Topic {n}', nextTopic: 'Agla: topic {n}, {t}', aboutTitle: 'Is page ke baare mein: kaise chalta hai, samay, PDF',

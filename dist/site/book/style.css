@@ -369,3 +369,74 @@ body.listening #aifz-rem{bottom:calc(4.9rem + env(safe-area-inset-bottom,0px))}
   .toc a,.cards a{min-height:40px}
   .prose code{overflow-wrap:anywhere}
 }
+
+/* ===================== Welcome (Dec 2026, "make it welcoming") =====================
+   Same principles as the app's Today page: one clear way in (start, or continue
+   where you left off), progress as a win, the rest folded, labels in sentence case. */
+.eyebrow,.goals h2,.carry h2,.wordsbox h2,.toch,.toc li.sec,.pager .dir,.box .boxlabel,.brand .ed,th{text-transform:none!important;letter-spacing:.01em!important}
+.eyebrow{font-size:.86rem;font-weight:600}
+.goals h2{font-size:.9rem;font-family:var(--sans)}
+.box .boxlabel{font-size:.8rem}
+.toc li.sec{font-size:.78rem}
+.pager .dir{font-size:.8rem}
+.toch{font-size:1rem;color:var(--ink)}
+/* the cover */
+.herotext .signpost{border:0;background:none;padding:0;margin:0 0 1.2rem;font-size:1.02rem;color:var(--ink2)}
+.startrow .go{font-size:1.02rem;padding:.9rem 1.7rem;border-radius:14px}
+#resume:not([hidden])~#begin,.go.quiet{background:none!important;color:var(--accent)!important;box-shadow:none!important;border:0!important;padding-left:.2rem;padding-right:.2rem;text-decoration:underline;text-underline-offset:3px}
+.startrow{align-items:center}
+.appbox{display:block;border:0;background:color-mix(in srgb,var(--accent) 5%,var(--card));padding:.2rem 1rem;margin-top:1rem}
+.appbox>summary{cursor:pointer;list-style:none;padding:.6rem 0;font-weight:500;color:var(--ink2)}
+.appbox>summary::-webkit-details-marker{display:none}
+.appbox>summary::before{content:"+";display:inline-block;width:1.1rem;color:var(--accent);font-weight:700}
+.appbox[open]>summary::before{content:"\2212"}
+.appbox[open]{padding-bottom:.9rem}
+.appbox>p{margin:.45rem 0 0}
+/* the parts: one fold each, the one you are in open */
+details.group{margin:1rem 0;border-radius:18px;background:var(--card);box-shadow:0 1px 2px #1D21250A}
+details.group>summary{display:flex;gap:1rem;align-items:center;padding:1rem 1.1rem;cursor:pointer;list-style:none}
+details.group>summary::-webkit-details-marker{display:none}
+details.group .gtx{flex:1;min-width:0;display:flex;flex-direction:column;gap:.15rem}
+details.group .gt{font:500 1.25rem/1.25 var(--serif)}
+details.group .gb{font-family:var(--sans);font-size:.85rem;color:var(--muted);line-height:1.45}
+details.group:not([open]) .gb{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+details.group .gn{flex:none;font-family:var(--sans);font-size:.82rem;color:var(--muted);white-space:nowrap}
+details.group .gn.all{color:var(--hue);font-weight:600}
+details.group .gn::after{content:"\203A";display:inline-block;margin-left:.5rem;transition:transform .2s;color:var(--muted)}
+details.group[open] .gn::after{transform:rotate(90deg)}
+details.group>.cards{padding:0 1.1rem 1.1rem;margin:0}
+details.group .cards .cs{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+/* read by goal: one fold */
+details.bygoal{margin:2rem 0;border-radius:18px;background:var(--card);padding:.2rem 1.1rem;box-shadow:0 1px 2px #1D21250A}
+details.bygoal>summary{cursor:pointer;list-style:none;padding:.9rem 0;font:500 1.1rem/1.3 var(--serif)}
+details.bygoal>summary::-webkit-details-marker{display:none}
+details.bygoal>summary::after{content:"\203A";margin-left:.5rem;color:var(--muted);display:inline-block;transition:transform .2s}
+details.bygoal[open]>summary::after{transform:rotate(90deg)}
+details.bygoal[open]{padding-bottom:1rem}
+@media (max-width:640px){
+  details.group>summary{padding:.85rem .9rem;gap:.75rem}
+  details.group .gt{font-size:1.1rem}
+  details.group .gb{display:none}
+  details.group>.cards{padding:0 .8rem .9rem}
+}
+@media (max-width:640px){
+  .is-cover .heroart{display:none}
+  details.group .gb,details.group:not([open]) .gb{display:none}
+}
+/* the end of a story: one warm card with the next step, the extras in one fold */
+.storyend{margin:2.4rem 0 1rem;padding:1.3rem 1.4rem 1.2rem;border-radius:20px;background:linear-gradient(160deg,color-mix(in srgb,var(--hue) 9%,var(--card)),var(--card) 70%);box-shadow:0 1px 2px #1D21250A,0 14px 34px -24px #1D212559}
+.storyend .sehd{display:flex;align-items:center;gap:.6rem;margin:0 0 .6rem;font:600 1.25rem/1.3 var(--serif);text-transform:none;letter-spacing:0;color:var(--ink)}
+.storyend .seok{flex:none;display:inline-grid;place-items:center;width:2rem;height:2rem;border-radius:50%;background:var(--hue);color:#fff;font:700 1rem/1 var(--sans)}
+.storyend .routebox,.storyend .inapp{margin:.6rem 0 0;border:0;background:none;padding:0;box-shadow:none}
+.storyend .inapp{padding-top:.8rem;border-top:1px solid var(--rule)}
+details.further{margin:1rem 0 1.6rem;border-radius:16px;background:var(--card);padding:.2rem 1.1rem;box-shadow:0 1px 2px #1D21250A}
+details.further>summary{cursor:pointer;list-style:none;padding:.85rem 0;font-family:var(--sans);font-weight:500;color:var(--ink2)}
+details.further>summary::-webkit-details-marker{display:none}
+details.further>summary::before{content:"+";display:inline-block;width:1.1rem;color:var(--hue);font-weight:700}
+details.further[open]>summary::before{content:"\2212"}
+details.further[open]{padding-bottom:1rem}
+details.further>aside{margin:.8rem 0 0}
+@media print{details.further{display:block}details.further>*{display:block!important}}
+.storyend .rbnext{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .8rem;margin:.9rem 0 .3rem}
+.storyend .rbnext .go{text-decoration:none;font-size:.98rem;padding:.75rem 1.3rem;border-radius:14px}
+.storyend .rbnext .small{color:var(--muted)}
