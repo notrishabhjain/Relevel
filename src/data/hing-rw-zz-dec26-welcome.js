@@ -20,12 +20,6 @@ Object.assign(window.HING = window.HING || {}, {
     "din lagaatar",
   "Week {w} of {n}":
     "Hafta {w} / {n}",
-  "Today: about {m} min":
-    "Aaj: lagbhag {m} min",
-  "Where you're headed":
-    "Aap kahan pahunchenge",
-  "Month {m} of {n}":
-    "Mahina {m} / {n}",
   "By week {n}":
     "Hafte {n} tak",
   "Standing rule one":
@@ -45,5 +39,11 @@ Object.assign(window.HING = window.HING || {}, {
   "One sitting":
     "Ek baithak",
   "Several sittings":
-    "Kai baithak"
+    "Kai baithak",
+  "The story so far":
+    "Ab tak ki kahani",
+  "Part {n} of {m}":
+    "Hissa {n} / {m}",
+  "Ship it, and get the job":
+    "Ship kijiye, aur naukri paaiye"
 });

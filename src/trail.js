@@ -50,7 +50,7 @@
       weekDone: 'Week {n} is done. Well done.', weekDoneTip: 'Your next week opens as soon as you start its first stop.',
       marked: 'Marked as done:', undo: 'Undo', prev: 'Previous stop', next: 'Next stop', min: 'min', h: 'h', trail: 'The stops of this week',
       keep: 'You keep', ask: 'Take it to work: three questions for your team',
-      upNext: 'Up next', later: 'Later this week', warmUp: 'Warm up with one question first', predUp: 'Before you start, make a guess', optional: 'optional'
+      upNext: 'Up next', later: 'Later this week', lookUp: 'Write your three lines here', warmUp: 'Warm up with one question first', predUp: 'Before you start, make a guess', optional: 'optional'
     },
     hi: {
       thisWeek: 'Is hafte', week: 'Hafta', stopOf: 'Stop {i} / {n}', here: 'Aap yahan hain',
@@ -67,7 +67,7 @@
       weekDone: 'Hafta {n} poora hua. Shabaash.', weekDoneTip: 'Agla hafta uska pehla stop shuru karte hi khul jaata hai.',
       marked: 'Ho gaya mark kiya:', undo: 'Undo', prev: 'Pichhla stop', next: 'Agla stop', min: 'min', h: 'ghante', trail: 'Is hafte ke stop',
       keep: 'Aapke paas rahega', ask: 'Kaam par le jaaiye: team ke liye teen sawaal',
-      upNext: 'Aage yeh', later: 'Is hafte baad mein', warmUp: 'Pehle ek sawaal se warm-up kijiye', predUp: 'Shuru karne se pehle ek guess lagaiye', optional: 'optional'
+      upNext: 'Aage yeh', later: 'Is hafte baad mein', lookUp: 'Apni teen lines yahan likhiye', warmUp: 'Pehle ek sawaal se warm-up kijiye', predUp: 'Shuru karne se pehle ek guess lagaiye', optional: 'optional'
     }
   };
   var KIND_IC = { read: 'book', look: 'loop' };
@@ -226,7 +226,7 @@
       var fin = el('div', 'tr-fin', '<span class="tr-fin-ic">' + icon('star', 'tr-fin-svg') + '</span><span><b>' + esc(fill(L.weekDone, { n: wk.n })) + '</b><br>' + esc(L.weekDoneTip) + '</span>');
       box.insertBefore(fin, map);
     }
-    if (wk.ship) box.appendChild(el('p', 'tr-ship', icon('flag', 'tr-ship-svg') + '<span><b>' + esc(L.ship) + ':</b> ' + esc(wk.ship) + '</span>'));
+    if (wk.ship && !compact) box.appendChild(el('p', 'tr-ship', icon('flag', 'tr-ship-svg') + '<span><b>' + esc(L.ship) + ':</b> ' + esc(wk.ship) + '</span>'));
   }
 
   function drawCard(card, cfg, stops, idx, firstOpen, st, L, choose) {
@@ -340,7 +340,13 @@
       act.appendChild(db);
     }
     cm.appendChild(act);
-    if (s.kind === 'look') card.appendChild(look(s, mem, L));
+    /* the look-back's three boxes wait behind one line, so the start page stays light */
+    if (s.kind === 'look') {
+      var lk = el('details', 'tr-warm tr-lookfold');
+      if ([0, 1, 2].some(function (i) { return mem.n['l:' + s.id + ':' + i]; })) lk.open = true;
+      lk.appendChild(el('summary', null, icon('pen', 'tr-ksvg') + '<span>' + esc(L.lookUp) + '</span><em>' + esc(L.optional) + '</em>'));
+      lk.appendChild(look(s, mem, L)); card.appendChild(lk);
+    }
     /* the worksheet is the page you print and take to work: it keeps what you keep, and the team questions, one line each */
     if (cfg.extras) {
       if (inf.keep) card.appendChild(el('p', 'tr-keep', icon('doc', 'tr-ksvg') + '<span><b>' + esc(L.keep) + ':</b> ' + rich(inf.keep) + '</span>'));
@@ -533,7 +539,64 @@
     '.tr-strip .tr-lb{display:none}.tr-map.tr-strip{margin-top:.8rem}.tr-strip .tr-dot{width:36px;height:36px}.tr-strip .tr-stop+.tr-stop::before{top:17px;right:calc(50% + 20px);left:calc(-50% + 20px)}' +
     '.tr-week.compact .tr-card{margin-top:.8rem;padding:1rem 1rem 1.05rem}.tr-week.compact .tr-ch{grid-template-columns:1fr}.tr-week.compact .tr-blob{display:none}.tr-week.compact .tr-ct{font-size:1.3rem}' +
     '.tr-week.compact .tr-what{font-size:.95rem;-webkit-line-clamp:2}.tr-week.compact .tr-act{margin-top:.85rem}.tr-week.compact .tr-go,.tr-week.compact .tr-done{flex:1 1 100%;text-align:center}}' +
-    '@media print{.tr-week{display:none}}';
+    '.tr-week.compact .tr-what{-webkit-line-clamp:2}' +
+    /* the story road */
+    '.road{--th:var(--hot,var(--accent,#D25A10));--tg:var(--good,var(--verified,#2c7a4b));background:var(--raised,#fff);border-radius:22px;padding:1.1rem 0 1rem;box-shadow:0 1px 2px #1D21250A}' +
+    '.road[hidden]{display:none}' +
+    '.rdh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:.2rem 1rem;padding:0 1.3rem}' +
+    '.rdl{font:600 1rem/1.3 var(--serif,Georgia,serif);color:var(--ink,#1d2125)}.rdc{font:500 .84rem/1.3 var(--sans,system-ui);color:var(--muted,#6b7268)}' +
+    '.rdrow{position:relative;list-style:none;margin:.8rem 0 0;padding:.2rem 1.3rem .5rem;display:flex;gap:.7rem;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:thin}' +
+    '.rdstop{position:relative;flex:0 0 12.5rem;scroll-snap-align:center}' +
+    '.rdstop::before{content:"";position:absolute;top:1.05rem;left:-.7rem;width:.7rem;height:3px;background:var(--rule-soft,#e6e8e3)}.rdstop:first-child::before{display:none}' +
+    '.rdstop.done::before,.rdstop.now::before{background:var(--tg)}' +
+    '.rda{display:flex;flex-direction:column;gap:.3rem;height:100%;padding:.75rem .85rem .85rem;border-radius:16px;background:var(--paper,#faf7f2);color:var(--ink,#1d2125);text-decoration:none;border:2px solid transparent;transition:transform .15s,border-color .15s}' +
+    'a.rda:hover{transform:translateY(-2px);border-color:var(--rule,#d6d9d2)}' +
+    '.rdn{display:grid;place-items:center;width:1.7rem;height:1.7rem;border-radius:50%;font:700 .82rem/1 var(--sans,system-ui);background:var(--raised,#fff);color:var(--muted,#6b7268);border:2px solid var(--rule,#d6d9d2)}' +
+    '.rdstop.done .rdn{background:var(--tg);border-color:var(--tg);color:#fff}' +
+    '.rdstop.now .rda{border-color:var(--th);background:color-mix(in srgb,var(--th) 8%,var(--raised,#fff))}' +
+    '.rdstop.now .rdn{background:var(--th);border-color:var(--th);color:#fff}' +
+    '.rdtag{position:absolute;top:.8rem;right:.8rem;font:600 .68rem/1.5 var(--sans,system-ui);color:#fff;background:var(--th);border-radius:999px;padding:0 .5rem}' +
+    '.rdt{font:600 .92rem/1.3 var(--sans,system-ui)}' +
+    '.rdk{font:italic 400 .88rem/1.45 var(--serif,Georgia,serif);color:var(--ink-2,#3b4146);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}' +
+    '.rdstop.next .rda{opacity:.78}' +
+    '.rdend{display:flex;gap:.5rem;align-items:center;margin:.4rem 1.3rem 0;font:400 .9rem/1.45 var(--sans,system-ui);color:var(--ink-2,#3b4146)}.rdend .tr-ksvg{stroke:var(--th)}' +
+    '@media (max-width:640px){.road{border-radius:18px;padding:.9rem 0 .85rem}.rdh,.rdend{padding:0 1rem}.rdend{margin:.3rem 1rem 0}.rdrow{padding:.2rem 1rem .5rem}.rdstop{flex-basis:11rem}}' +
+    '@media print{.tr-week,.road{display:none}}';
 
-  window.TRAIL = { mount: mount, UI: UI };
+  /* The story road (Dec 2026, "the topics should follow a storyline"): the whole course as
+     one row of story stops, each with the line of the story it opens on, the ones you have
+     finished ticked, the one you are in lit, the rest waiting. Shared by the app's Today
+     page (the book's parts) and the worksheet (its topics).
+       TRAIL.road(box, { label, count, end, here, stops: [{ n, title, hook, state: done|now|next, href, onPick }] }) */
+  function road(box, cfg) {
+    if (!box || !cfg) return;
+    injectCss();
+    var stops = cfg.stops || [];
+    box.innerHTML = '';
+    box.classList.add('road');
+    var hd = el('div', 'rdh');
+    hd.appendChild(el('span', 'rdl', esc(cfg.label || '')));
+    if (cfg.count) hd.appendChild(el('span', 'rdc', esc(cfg.count)));
+    box.appendChild(hd);
+    var ol = el('ol', 'rdrow');
+    var nowEl = null;
+    stops.forEach(function (s, i) {
+      var li = el('li', 'rdstop ' + (s.state || 'next'));
+      var a = el(s.href || s.onPick ? 'a' : 'div', 'rda');
+      if (s.href) a.href = s.href;
+      if (s.onPick) a.addEventListener('click', function (e) { e.preventDefault(); s.onPick(s); });
+      a.innerHTML = '<span class="rdn" aria-hidden="true">' + (s.state === 'done' ? '\u2713' : esc(s.n != null ? s.n : i + 1)) + '</span>' +
+        (s.state === 'now' && cfg.here ? '<span class="rdtag">' + esc(cfg.here) + '</span>' : '') +
+        '<span class="rdt">' + esc(s.title) + '</span>' + (s.hook ? '<span class="rdk">' + esc(s.hook) + '</span>' : '');
+      a.setAttribute('aria-label', (s.n != null ? s.n + '. ' : '') + s.title + (s.state === 'done' ? ' (\u2713)' : '') + (s.state === 'now' && cfg.here ? ' (' + cfg.here + ')' : ''));
+      li.appendChild(a); ol.appendChild(li);
+      if (s.state === 'now') nowEl = li;
+    });
+    box.appendChild(ol);
+    if (cfg.end) box.appendChild(el('p', 'rdend', icon('flag', 'tr-ksvg') + '<span>' + cfg.end + '</span>'));
+    /* the stop you are in starts in view */
+    if (nowEl) setTimeout(function () { var x = nowEl.offsetLeft - (ol.clientWidth - nowEl.offsetWidth) / 2; if (x > 0) ol.scrollLeft = x; }, 0);
+  }
+
+  window.TRAIL = { mount: mount, road: road, UI: UI };
 })();

@@ -112,24 +112,29 @@
     var hr = new Date().getHours(), g = (L.greet || [])[hr >= 5 && hr < 12 ? 0 : hr >= 12 && hr < 17 ? 1 : 2] || '';
     var total = P && P.summary ? P.summary(S).total : STEPS.length, weeks = STEPS.length ? STEPS[STEPS.length - 1][7] : 1;
     el.classList.toggle('fresh', !got);
-    el.innerHTML = '<div class="hellotext"><h1>' + esc(got ? g + '.' : L.welcome) + '</h1><p class="hsub">' + esc(sub) + '</p><div class="hchips">' +
+    /* lighter (Dec 2026): a line of hello and two chips; a sentence only on a first visit or a finished topic */
+    var topicDone = sub === fill(L.helloTopic, { k: prevT ? prevT.slice(1) : '', j: nx.t.slice(1), t: tp ? tp[2] || tp[1] : '' });
+    el.innerHTML = '<div class="hellotext"><h1>' + esc(got ? g + '.' : L.welcome) + '</h1>' + (!got || topicDone ? '<p class="hsub">' + esc(sub) + '</p>' : '') + '<div class="hchips">' +
       '<span class="hchip">' + ic('check') + '<span>' + esc(fill(L.chipSteps, { n: got, of: total })) + '</span></span>' +
-      '<span class="hchip">' + ic('map') + '<span>' + esc(fill(L.chipWeek, { w: nx.w, n: weeks })) + '</span></span>' +
-      '<span class="hchip">' + ic('clock') + '<span>' + esc(fill(L.chipToday, { m: m })) + '</span></span></div></div>';
+      '<span class="hchip">' + ic('map') + '<span>' + esc(fill(L.chipWeek, { w: nx.w, n: weeks })) + '</span></span></div></div>';
   }
-  /* where the course is taking you: the months as one bar, this one lit */
+  /* the story so far (Dec 2026, "topics follow a storyline"): the fourteen topics as one road,
+     each opening on the line of its first story; finished ones ticked, yours lit; a tap opens it */
   function journey(nx) {
-    var el = $('#ws-journey'), M = (window.WS_TRAIL || {}).months || [];
+    var el = $('#ws-journey'), TP = (window.WS_TRAIL || {}).topics || [], M = (window.WS_TRAIL || {}).months || [];
     if (!el) return;
-    if (!nx || !M.length) { el.hidden = true; return; }
-    var cur = 0; M.forEach(function (mo, i) { if (nx.w >= mo.from && nx.w <= mo.to) cur = i; });
-    var strip = function (n) { return String(n).replace(/^(Month|Mahina)\s*\d+:\s*/, ''); }, last = M[M.length - 1];
+    if (!TP.length || !window.TRAIL || !window.TRAIL.road) { el.hidden = true; return; }
     el.hidden = false;
-    el.setAttribute('aria-label', L.headed);
-    el.innerHTML = '<div class="jhead"><span class="jlbl">' + esc(L.headed) + '</span><span class="jnow">' +
-      esc(fill(L.monthOf, { m: cur + 1, n: M.length }) + ' \u00b7 ' + strip(M[cur].name)) + '</span></div>' +
-      '<div class="jbar">' + M.map(function (mo, i) { return '<span class="jseg' + (i < cur ? ' done' : i === cur ? ' now' : '') + '" title="' + esc(mo.name) + '"></span>'; }).join('') + '</div>' +
-      '<p class="jend">' + ic('flag') + '<span><b>' + esc(fill(L.byWeek, { n: last.to })) + ':</b> ' + esc(strip(last.name)) + '</span></p>';
+    var cur = nx ? nx.t : null, at = 0;
+    var stops = TP.map(function (t, i) {
+      var x = lastPer[t.id] || { d: 0, n: 0 }, fin = x.n > 0 && x.d === x.n;
+      if (t.id === cur) at = i;
+      return { n: t.n, title: t.title, hook: t.hook, state: t.id === cur ? 'now' : fin ? 'done' : 'next',
+        onPick: function () { setFull(true); var a = document.querySelector('#ws-map a[data-t="' + t.id + '"]'); if (a) a.click(); } };
+    });
+    var last = M[M.length - 1], strip = function (n) { return String(n).replace(/^(Month|Mahina)\s*\d+:\s*/, ''); };
+    window.TRAIL.road(el, { label: L.storySoFar, count: fill(L.topicsDone, { d: stops.filter(function (x) { return x.state === 'done'; }).length, n: TP.length }), here: L.here, stops: stops,
+      end: last ? '<b>' + esc(fill(L.byWeek, { n: last.to })) + ':</b> ' + esc(strip(last.name)) : '' });
   }
   function cheer(t) {
     var el = $('#ws-cheer'); if (!el || cheered === t) return;

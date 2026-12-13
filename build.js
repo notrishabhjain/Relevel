@@ -141,6 +141,9 @@ for (const c of BOOK_SRC.chapters) {
     titleHi: h ? h.title : '', summaryHi: h ? h.summary : '' });
   for (const id of c.course) BOOK_MAP.chapters[id] = { n: c.n, file: c.file, title: c.title };
 }
+/* the book's parts, as the acts of the story road on the app's Today page */
+BOOK_MAP.sections = (BOOK_SRC.book.sections || []).map((x, i) => ({ from: x.from, to: x.to, title: x.title,
+  titleHi: ((BOOK_HI && BOOK_HI.book.sections) || [])[i] ? BOOK_HI.book.sections[i].title : '' }));
 const bookJs = 'window.BOOK=' + JSON.stringify(BOOK_MAP) + ';\n' + 'window.PLANX=' + JSON.stringify(planExtras()) + ';';
 /* What the plan adds on top of the route, for the one-page view in the app:
    the how-to recipes' titles, the optional reading per week, the monthly

@@ -1495,13 +1495,23 @@ console.log('\n— the worksheet leads with one next step —');
     strip: !!document.querySelector('#ws-week.tr-week.compact .tr-map.tr-strip'), lead: (document.querySelector('#ws-week .tr-lead') || {}).textContent,
     title: document.querySelector('#ws-week .tr-card .tr-ct').textContent, what: (document.querySelector('#ws-week .tr-card .tr-what') || {}).textContent || '',
     goals: document.querySelectorAll('#ws-week .tr-goal').length, go: document.querySelector('#ws-week .tr-go').getAttribute('href'),
-    segs: document.querySelectorAll('#ws-journey .jseg').length, end: (document.querySelector('#ws-journey .jend') || {}).textContent || '',
+    segs: document.querySelectorAll('#ws-journey .rdstop').length, rnow: (document.querySelector('#ws-journey .rdstop.now .rdt') || {}).textContent,
+    hook: (document.querySelector('#ws-journey .rdstop:nth-child(2) .rdk') || {}).textContent || '', end: (document.querySelector('#ws-journey .rdend') || {}).textContent || '',
     map: document.getElementById('ws-map').offsetParent ? 'shown' : 'none', topics: [...document.querySelectorAll('section.topic')].filter(x => x.offsetParent).length }));
   ok(t.h1 === 'Welcome to your worksheet' && t.chips.some(c => /^0 of \d+ steps done$/.test(c)) && t.chips.some(c => /^Week 1 of \d+$/.test(c)),
      'a new learner is welcomed, with progress as chips', JSON.stringify(t));
   ok(/Week 1/.test(t.kick) && t.strip && t.now === 'c:ch0' && t.lead === 'Up next' && /Start here/.test(t.title), 'this week is one strip of stops and one Up next card on the first stop', JSON.stringify(t));
   ok(/ten minutes/.test(t.what) && t.goals === 0 && /app\/#\/ch\/ch0$/.test(t.go), 'the card speaks in the chapter\u2019s own words, with one button to the lesson', JSON.stringify(t));
-  ok(t.segs === 6 && /Ship it, and get the job/.test(t.end), 'and the months ahead end in the job', JSON.stringify(t));
+  ok(t.segs === 14 && t.rnow === 'Before you start' && /identity numbers/.test(t.hook) && /Ship it, and get the job/.test(t.end),
+     'the topics are one story road: each opens on a line of the story, yours lit, ending in the job', JSON.stringify(t));
+  /* a tap on a stop opens that topic */
+  await pg.locator('#ws-journey .rdstop').nth(2).locator('.rda').click();
+  await pg.waitForTimeout(300);
+  ok(await pg.evaluate(() => document.body.classList.contains('ws-full') && document.getElementById('t2').classList.contains('cur')), 'a tap on a stop of the story opens that topic');
+  ok(await pg.evaluate(() => /In the story/.test((document.querySelector('#t2 .thook') || {}).textContent || '') && /Next in the story:.*Topic 3/.test((document.querySelector('#t2 .tnextstory') || {}).textContent || '')),
+     'and the topic opens on its line of the story and ends on what comes next in it');
+  await pg.click('#ws-map a[data-t="t0"]');
+  await pg.click('#ws-full-off');
   ok(t.map === 'none' && t.topics === 0, 'no topic map and no topic lists until asked for', JSON.stringify(t));
   await pg.locator('#ws-week .tr-stop').nth(3).click();
   await pg.waitForFunction(() => /A1\./.test(document.querySelector('#ws-week .tr-card .tr-ct').textContent));
@@ -2763,14 +2773,15 @@ console.log('\n— a welcoming Today page, and a finish that cheers —');
   const d = await newDevice(false);
   await boot(d.page, '#/');
   const t = await d.page.evaluate(() => ({ h1: (document.querySelector('.focus .hello h1') || {}).textContent, sub: (document.querySelector('.focus .hello .hsub') || {}).textContent || '',
-    chips: [...document.querySelectorAll('.focus .hchip')].map(c => c.textContent.trim()), segs: document.querySelectorAll('.focus .journey .jseg').length,
-    now: [...document.querySelectorAll('.focus .journey .jseg')].findIndex(x => x.classList.contains('now')), end: (document.querySelector('.focus .journey .jend') || {}).textContent || '',
+    chips: [...document.querySelectorAll('.focus .hchip')].map(c => c.textContent.trim()), segs: document.querySelectorAll('.focus .storyroad .rdstop').length,
+    now: [...document.querySelectorAll('.focus .storyroad .rdstop')].findIndex(x => x.classList.contains('now')), end: (document.querySelector('.focus .storyroad .rdend') || {}).textContent || '',
+    hook: (document.querySelector('.focus .storyroad .rdstop .rdk') || {}).textContent || '',
     lead: (document.querySelector('.focus .tr-lead') || {}).textContent, meta: (document.querySelector('.focus .tr-card .tr-meta') || {}).textContent || '',
     what: (document.querySelector('.focus .tr-card .tr-what') || {}).textContent || '', hint: !!document.querySelector('#main .signpost.home'),
     icons: document.querySelectorAll('#rail .navlist .nnum svg').length, glyphs: [...document.querySelectorAll('#rail .navlist .nnum')].filter(n => /[◉▸◈▶◇▦⚙❝▤]/.test(n.textContent)).length }));
   ok(t.h1 === 'Welcome to AI From Zero' && /one small step at a time/.test(t.sub), 'a first visit is welcomed, with what the course is and how small the first step is', JSON.stringify(t));
   ok(t.chips.some(c => /Start your streak today/.test(c)) && t.chips.some(c => /^Week 1 of \d+$/.test(c)), 'progress shows as a streak and a week, not a wall of steps', JSON.stringify(t.chips));
-  ok(t.segs === 6 && t.now === 0 && /By week \d+: Ship it, and get the job/.test(t.end), 'and where the course leads: six months, this one lit, ending in the job', JSON.stringify(t));
+  ok(t.segs === 7 && t.now === 0 && /identity numbers/.test(t.hook) && /By week \d+: Ship it, and get the job/.test(t.end), 'and the story so far: seven parts, each on a line of the story, this one lit, ending in the job', JSON.stringify(t));
   ok(t.lead === 'Up next' && !/Stop \d/.test(t.meta) && /ten minutes/.test(t.what) && !/Read the chapter and answer the boxes/.test(t.what),
      'one Up next card that invites, in the chapter’s own words, not instructions', JSON.stringify(t));
   ok(!t.hint, 'no "This is your home" explainer in front of it');
