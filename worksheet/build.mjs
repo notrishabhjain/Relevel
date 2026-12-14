@@ -48,6 +48,9 @@ const esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g,
    and drop anything else, so a line reads the same here as in the app. */
 const rich = s => String(s == null ? '' : s).replace(/<(?!\/?(strong|em|code|b|i)>)[^>]*>/g, '');
 const plain = s => String(s == null ? '' : s).replace(/<[^>]+>/g, '');
+/* the line of the story a topic opens on: the first sentence of its first story (Dec 2026, "topics follow a storyline") */
+const firstLine = t => { const x = plain(t).replace(/\s+/g, ' ').trim(), m = x.match(/^.{12,200}?[.!?](\s|$)/); return m ? m[0].trim() : x; };
+const topicHook = (t, hi) => { const b = t.reads.find(r => r.n) || t.reads[0]; return b ? firstLine(hi ? b.summaryHi || b.summary : b.summary) : ''; };
 /* the course's figures (src/data/figs-*.js), drawn in the page by /figs.js */
 const FIG = (() => {
   const ctx = { window: {} }; vm.createContext(ctx);
@@ -228,7 +231,8 @@ export function trailData(M, lang) {
   const weeks = WEEKS.map(w => ({ n: w.n, title: tx(w.title), why: tx(w.why || w.job || ''), ship: tx(w.ship || '') }));
   /* where the course is taking you: the months, for the bar under this week */
   const months = MONTHS.map(m => ({ n: m.n, name: tx(m.name), from: m.from, to: m.to }));
-  return { info, weeks, months };
+  const topics = M.topics.map(t => ({ id: t.id, n: t.n, title: hi ? t.shortHi : t.short, hook: topicHook(t, hi) }));
+  return { info, weeks, months, topics };
 }
 
 /* ---------- consistency ---------- */
@@ -295,6 +299,8 @@ function render(M, lang) {
     const appBy = Object.fromEntries(t.apps.map(c => [c.id, c])), readBy = Object.fromEntries(t.reads.map(b => [b.file, b]));
     const tryBy = Object.fromEntries(t.tries.map(x => [x.id, x])), weekBy = Object.fromEntries(t.weeks.map(w => [w.n, w]));
     const parts = [];
+    const hook = topicHook(t, hi);
+    if (hook) parts.push(`<p class="thook"><span>${esc(L.inStory)}</span> ${esc(hook)}</p>`);
     parts.push(`<p class="intro">${esc(pick(t.intro, t.introHi))}</p>`);
     /* the topic's picture first, before the list (Dec 2026: every section opens with a picture) */
     if (t.figs.length) parts.push(`<div class="wsfigs"><div class="wsfig" data-fig="${t.figs[0]}"></div></div>`);
@@ -335,7 +341,9 @@ function render(M, lang) {
       `<span class="tn">${t.n}</span><span class="tic" data-ic-for="${esc(pick(t.title, t.hi))}" aria-hidden="true"></span><span class="tof">${esc(fill(L.topicOf, { n: t.n, of: last }))}</span>` +
       `<h2 class="tt">${esc(pick(t.title, t.hi))}</h2>` +
       `<span class="tprog"><span class="pbar"><i></i></span><span class="tc"></span></span><span class="tcan" hidden>✓</span></div>` +
-      `<div class="tbody">${parts.join('')}</div>${tnav}</section>`;
+      `<div class="tbody">${parts.join('')}</div>` +
+      (next && topicHook(next, hi) ? `<p class="tnextstory"><b>${esc(L.nextInStory)}</b> ${esc(L.topic)} ${next.n}, ${esc(pick(next.short, next.shortHi))}: <i>${esc(topicHook(next, hi))}</i></p>` : '') +
+      `${tnav}</section>`;
   };
 
   const steps = M.steps.map(s => [s.id, s.k, s.ch || s.book || '', s.t, pick(s.title, s.k === 'read' ? sc(s.titleHi) : s.titleHi), s.href.replace(/^BOOK/, hi ? 'book/hi/' : 'book/'), s.mins, s.w]);
@@ -358,7 +366,7 @@ function render(M, lang) {
 <section id="ws-now" class="wsnow" aria-label="${esc(L.nowLabel)}">
   <header class="hello" id="ws-hello"></header>
   <div id="ws-week"></div>
-  <section class="journey" id="ws-journey" hidden></section>
+  <section class="road" id="ws-journey" hidden></section>
   <p class="nowfoot"><button type="button" id="ws-full-on" class="seeall">${esc(L.seeAll)} &rsaquo;</button>
   <a class="seeall" href="${base}app/#/paths">${esc(L.pathsLink)} &rsaquo;</a>
   <a class="seeall" href="${base}app/#/offline">${esc(L.offlineLink)} &rsaquo;</a></p>
@@ -760,6 +768,19 @@ a.tile.here{background:var(--hot-wash);box-shadow:0 0 0 2px var(--hot)}
 a.tile[aria-current="true"]{box-shadow:0 0 0 2px var(--ink-2)}
 a.tile[aria-current="true"].here{box-shadow:0 0 0 2px var(--hot)}
 .note{border-top:0;text-align:center}
+/* lighter start (Dec 2026): the hello is one row, the story road shows where the topics lead */
+.wsnow .hello{padding:1.15rem 1.5rem 1.1rem;border-radius:20px}
+.wsnow .hello .hellotext{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem 1rem}
+.wsnow .hello h1{font-size:clamp(1.6rem,3.6vw,2.1rem)}
+.wsnow .hello .hsub{flex-basis:100%;order:2;margin:0}
+.wsnow .hello .hchips{order:1;margin-top:0}
+.wsnow .hello.fresh .hchips{order:3}
+@media (max-width:560px){.wsnow .hello{padding:1rem 1.1rem}.wsnow .hello h1{font-size:1.55rem}}
+.thook{margin:.9rem 0 .2rem;font:italic 400 1.05rem/1.55 var(--serif);color:var(--ink)}
+.thook span{display:block;font:600 .8rem/1.3 var(--sans);font-style:normal;color:var(--hot);margin-bottom:.15rem}
+.tnextstory{margin:0;padding:.9rem 1.4rem 0;font:400 .92rem/1.5 var(--sans);color:var(--ink-2)}
+.tnextstory b{color:var(--ink)}.tnextstory i{font-family:var(--serif)}
+@media (max-width:560px){.tnextstory{padding:.8rem 1rem 0}}
 @media (max-width:560px){
   .thead{padding:1rem 1rem .85rem}.tbody{padding:.3rem 1rem 1.1rem}.tnav{padding:.5rem 1rem 1.1rem}
   .it,.wk{padding:.55rem .45rem;margin:0 -.45rem}

@@ -2436,3 +2436,13 @@ body.oncode .tbar #viewbtn{display:inline-flex!important}
 /* lab badges were written for capitals ("lab 15.1"); in sentence case they start with one */
 .labhead .k{display:inline-block}
 .labhead .k::first-letter{text-transform:uppercase}
+/* lighter start (Dec 2026, "the starting page still feels heavy"): the hello is one row,
+   the Up next card is the one big thing, and the story road shows where it all leads */
+.hello{grid-template-columns:1fr;padding:1.15rem 1.5rem 1.1rem;border-radius:20px}
+.hello .hellotext{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem 1rem}
+.hello h1{font-size:clamp(1.6rem,3.6vw,2.1rem)}
+.hello .hsub{flex-basis:100%;order:2;margin-top:0}
+.hello .hchips{order:1;margin-top:0}
+.hello.fresh .hchips{order:3}
+.focus .storyroad{margin:0}
+@media (max-width:640px){.hello{padding:1rem 1.1rem}.hello h1{font-size:1.55rem}}

@@ -1138,38 +1138,40 @@ function helloHero(R,nx){
     :sd.days>1?T('{n} days in a row. One step today keeps it going.').replace('{n}',sd.days)
     :T('Pick up where you left off. One step is enough for today.');
   const icon=n=>h('span',{class:'hic',html:window.FIGS&&window.FIGS.iconSvg?window.FIGS.iconSvg(n,'hicsvg'):''});
+  /* lighter (Dec 2026, "the start still feels heavy"): a line of hello and two chips; the story road below carries the picture */
   return h('header',{class:'hello'+(fresh?' fresh':'')},[
     h('div',{class:'hellotext'},[
-      h('p',{class:'hdate',text:new Date().toLocaleDateString(S.lang==='hi'?'en-IN':undefined,{weekday:'long',day:'numeric',month:'long'})}),
       h('h1',{text:fresh?T('Welcome to AI From Zero'):greeting()+'.'}),
-      h('p',{class:'hsub',text:sub}),
+      fresh||!nx?h('p',{class:'hsub',text:sub}):null,
       h('div',{class:'hchips'},[
         /* a reason to come back tomorrow: days in a row */
         h('span',{class:'hchip fstreak'+(sd.days?' on':'')},[icon('bolt'),
           sd.days?h('span',{class:'fsdays',text:String(sd.days)}):null,
           h('span',{text:sd.days>1?T('days in a row'):sd.days===1?T('day in a row'):T('Start your streak today')})]),
         nx?h('span',{class:'hchip'},[icon('map'),h('span',{text:T('Week {w} of {n}').replace('{w}',nx.week).replace('{n}',total)})]):null,
-        nx&&!fresh?h('span',{class:'hchip'},[icon('clock'),h('span',{text:T('Today: about {m} min').replace('{m}',mins)})]):null])]),
-    h('div',{class:'helloart','aria-hidden':'true',html:HELLO_ART})]);
+        null])])]);
 }
-/* a sunrise over a path with a flag at the end: the course as a walk you can finish */
-const HELLO_ART='<svg viewBox="0 0 220 150" class="hart"><defs><linearGradient id="hsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--sun-1)"/><stop offset="1" style="stop-color:var(--sun-2)"/></linearGradient></defs>'+
-  '<circle class="ha-sun" cx="150" cy="72" r="34" fill="url(#hsky)"/>'+
-  '<path class="ha-h1" d="M0 118 C40 96 70 104 104 92 S170 70 220 80 V150 H0Z"/>'+
-  '<path class="ha-h2" d="M0 132 C50 116 96 126 140 112 S200 104 220 108 V150 H0Z"/>'+
-  '<path class="ha-path" d="M20 146 C60 132 90 140 120 124 S168 104 186 92"/>'+
-  '<circle class="ha-you" cx="20" cy="146" r="5"/><path class="ha-pole" d="M186 92 V62"/><path class="ha-flag" d="M186 62 L204 68 L186 75Z"/></svg>';
-/* where the course is taking you: the months as one bar, this month lit */
-function journeyBar(R,nx){
-  const M=R.MONTHS||[]; if(!M.length||!nx) return null;
-  const cur=Math.max(0,M.findIndex(m=>nx.week>=m.from&&nx.week<=m.to)), last=M[M.length-1];
-  const strip=n=>T(n).replace(/^(Month|Mahina)\s*\d+:\s*/,'');
-  return h('section',{class:'journey','aria-label':T("Where you're headed")},[
-    h('div',{class:'jhead'},[h('span',{class:'jlbl',text:T("Where you're headed")}),
-      h('span',{class:'jnow',text:T('Month {m} of {n}').replace('{m}',cur+1).replace('{n}',M.length)+' · '+strip(M[cur].name)})]),
-    h('div',{class:'jbar'},M.map((m,i)=>h('span',{class:'jseg'+(i<cur?' done':i===cur?' now':''),title:T(m.name)}))),
-    h('p',{class:'jend'},[h('span',{class:'hic',html:window.FIGS&&window.FIGS.iconSvg?window.FIGS.iconSvg('flag','hicsvg'):''}),
-      h('span',{},[h('b',{text:T('By week {n}').replace('{n}',last.to)+': '}),strip(last.name)])])]);
+/* The story so far (Dec 2026, "the topics should follow a storyline"): the book's parts
+   as the acts of one story, each opening on the line of its first story; finished acts
+   ticked, the one you are in lit. A tap opens that part of the course. */
+function firstLine(t){ const m=String(t||'').replace(/\s+/g,' ').trim().match(/^.{12,200}?[.!?](\s|$)/); return m?m[0].trim():String(t||''); }
+function storyRoad(R){
+  const B=window.BOOK||{}, secs=(B.sections||[]).filter(x=>x.from<48), list=B.list||[];
+  if(!secs.length||!window.TRAIL||!window.TRAIL.road) return null;
+  const hi=S.lang==='hi', read=S.read||{};
+  /* the act you are in: the one holding the first story on your route you have not read */
+  const nextRead=(R.STEPS||[]).find(x=>x.kind==='read'&&!R.stepDone(x,S)&&(list.find(b=>b.file===x.book)||{}).n>0);
+  const nn=nextRead?(list.find(b=>b.file===nextRead.book)||{}).n:null;
+  const cur=nn?Math.max(0,secs.findIndex(x=>nn>=x.from&&nn<=x.to)):secs.length-1;
+  const box=h('section',{class:'road storyroad','aria-label':T('The story so far')});
+  const stops=secs.map((x,i)=>{
+    const first=list.find(b=>b.n===x.from)||{};
+    return {n:i+1,title:hi&&x.titleHi?x.titleHi:T(x.title),hook:firstLine(hi&&first.summaryHi?first.summaryHi:first.summary),
+      state:i<cur?'done':i===cur?'now':'next',href:'#/library#part-'+(i+1)};
+  });
+  window.TRAIL.road(box,{label:T('The story so far'),count:T('Part {n} of {m}').replace('{n}',cur+1).replace('{m}',secs.length),here:T('You are here'),stops,
+    end:'<b>'+T('By week {n}').replace('{n}',(R.WEEKS||[]).length)+':</b> '+T('Ship it, and get the job')});
+  return box;
 }
 function focusCard(){
   const R=window.ROUTE; if(!R||!R.nextStep) return null;
@@ -1193,7 +1195,7 @@ function focusCard(){
           if(on){ S[key[0]][key[1]]=key[0]==='done'?true:Date.now(); if(key[0]==='done') S.sittings.push({ch:x.st.ch,at:Date.now()}); }
           else if(key[0]==='done') S.done[key[1]]=false; else delete S[key[0]][key[1]];
           save(); updateProgress(); draw(); }});
-      const jb=journeyBar(R,nx); if(jb) box.appendChild(jb);
+      const sr=storyRoad(R); if(sr) box.appendChild(sr);
     }
     /* a path chosen on #/paths: one line, with its next chapter */
     const P=S.path&&window.PATHS&&pathOf(S.path);
