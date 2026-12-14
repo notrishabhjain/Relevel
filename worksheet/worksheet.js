@@ -90,6 +90,7 @@
     drawMap(per, nx);
     hello(nx, got);
     journey(nx);
+    storyFaces();
     redate();
   }
   var lastPer = {};
@@ -99,41 +100,61 @@
   var cheered = null;
   function ic(n) { return window.FIGS && window.FIGS.iconSvg ? '<span class="hic">' + window.FIGS.iconSvg(n, 'hicsvg') + '</span>' : ''; }
   function esc(x) { return String(x == null ? '' : x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
-  function hello(nx, got) {
-    var el = $('#ws-hello'); if (!el) return;
-    if (!nx) { el.innerHTML = ''; el.hidden = true; return; }
-    el.hidden = false;
-    var m = nx.mins || 10, prevT = nx.i > 0 ? byId[STEPS[nx.i - 1][0]].t : null;
-    var tp = TOPICS.filter(function (t) { return t[0] === nx.t; })[0];
-    var x = prevT && lastPer[prevT], sub;
-    if (got && prevT && prevT !== nx.t && x && x.d === x.n && tp)
-      sub = fill(L.helloTopic, { k: prevT.slice(1), j: nx.t.slice(1), t: tp[2] || tp[1] });
-    else sub = fill(got ? L.helloBack : L.hello0, { n: got, m: m });
-    var hr = new Date().getHours(), g = (L.greet || [])[hr >= 5 && hr < 12 ? 0 : hr >= 12 && hr < 17 ? 1 : 2] || '';
-    var total = P && P.summary ? P.summary(S).total : STEPS.length, weeks = STEPS.length ? STEPS[STEPS.length - 1][7] : 1;
-    el.classList.toggle('fresh', !got);
-    /* lighter (Dec 2026): a line of hello and two chips; a sentence only on a first visit or a finished topic */
-    var topicDone = sub === fill(L.helloTopic, { k: prevT ? prevT.slice(1) : '', j: nx.t.slice(1), t: tp ? tp[2] || tp[1] : '' });
-    el.innerHTML = '<div class="hellotext"><h1>' + esc(got ? g + '.' : L.welcome) + '</h1>' + (!got || topicDone ? '<p class="hsub">' + esc(sub) + '</p>' : '') + '<div class="hchips">' +
-      '<span class="hchip">' + ic('check') + '<span>' + esc(fill(L.chipSteps, { n: got, of: total })) + '</span></span>' +
-      '<span class="hchip">' + ic('map') + '<span>' + esc(fill(L.chipWeek, { w: nx.w, n: weeks })) + '</span></span></div></div>';
+  /* the story start (Dec 2026, "make it visually engaging, with proper storytelling"): the page
+     opens like the first page of a story, the same as the app's Today page (src/trail.js). A
+     drawn scene says where the story is, with one line of it and one button to carry on; the
+     cast is introduced on a first visit; the topics are a winding road below. */
+  /* each topic sheet opens on its line of the story, told beside Anaya's portrait */
+  function storyFaces() {
+    if (!window.TRAIL || !window.TRAIL.face) return;
+    $$('.thook').forEach(function (p) {
+      if (p.classList.contains('withface')) return;
+      var sp = p.querySelector('span'), rest = p.innerHTML.replace(sp ? sp.outerHTML : '', '').trim();
+      p.classList.add('withface');
+      p.innerHTML = '<i class="tface">' + window.TRAIL.face(0) + '</i>' + (sp ? sp.outerHTML : '') + '<em>' + rest + '</em>';
+    });
   }
-  /* the story so far (Dec 2026, "topics follow a storyline"): the fourteen topics as one road,
-     each opening on the line of its first story; finished ones ticked, yours lit; a tap opens it */
+  function wsLang() { return document.body.getAttribute('data-lang') === 'hi' ? 'hi' : 'en'; }
+  function hello(nx, got) {
+    var el = $('#ws-hello'); if (!el || !window.TRAIL || !window.TRAIL.hero) return;
+    var lang = wsLang(), U = window.TRAIL.STORY[lang], TP = (window.WS_TRAIL || {}).topics || [];
+    var m = nx ? nx.mins || 10 : 10, weeks = STEPS.length ? STEPS[STEPS.length - 1][7] : 1, total = P && P.summary ? P.summary(S).total : STEPS.length;
+    var tp = nx ? TP.filter(function (t) { return t.id === nx.t; })[0] : null, lastN = TP.length ? TP[TP.length - 1].n : 0;
+    var prevT = nx && nx.i > 0 ? byId[STEPS[nx.i - 1][0]].t : null, x = prevT && lastPer[prevT];
+    var topicDone = !!(got && nx && prevT && prevT !== nx.t && x && x.d === x.n && tp);
+    var hr = new Date().getHours(), g = (L.greet || [])[hr >= 5 && hr < 12 ? 0 : hr >= 12 && hr < 17 ? 1 : 2] || '';
+    var cfg = { lang: lang, fresh: !got };
+    if (!nx) { cfg.title = U.finTitle; cfg.lead = U.fin; }
+    else if (!got) {
+      cfg.kicker = fill(U.wsKick, { p: TP.length, w: weeks, m: m }); cfg.title = U.premiseTitle; cfg.lead = U.premise;
+      cfg.cta = { label: U.start, href: base + nx.href }; cfg.meta = U.next + ': ' + nx.title; cfg.castId = 'ws-cast';
+    } else {
+      cfg.kicker = g + ' · ' + fill(U.topicOf, { n: tp ? tp.n : '', m: lastN });
+      cfg.title = tp ? tp.title : nx.title;
+      /* a topic just finished: say so first */
+      cfg.lead = topicDone ? fill(L.helloTopic, { k: prevT.slice(1), j: nx.t.slice(1), t: tp.title }) + ' ' + (tp.hook || '') : (tp && tp.hook) || '';
+      cfg.cta = { label: U.cont, href: base + nx.href }; cfg.meta = U.next + ': ' + nx.title + (nx.mins ? ' · ~' + nx.mins + ' min' : '');
+      cfg.chips = [window.TRAIL.chip('check', esc(fill(L.chipSteps, { n: got, of: total }))), window.TRAIL.chip('map', esc(fill(L.chipWeek, { w: nx.w, n: weeks })))];
+    }
+    window.TRAIL.hero(el, cfg);
+    var c = $('#ws-cast');
+    if (c) { if (!got && nx) window.TRAIL.cast(c, lang); else { c.hidden = true; c.innerHTML = ''; } }
+  }
+  /* the story map: the fourteen topics as one winding road, each told in the line of its
+     first story; finished ones ticked, yours lit; a tap on the lit one's card opens it */
   function journey(nx) {
     var el = $('#ws-journey'), TP = (window.WS_TRAIL || {}).topics || [], M = (window.WS_TRAIL || {}).months || [];
     if (!el) return;
-    if (!TP.length || !window.TRAIL || !window.TRAIL.road) { el.hidden = true; return; }
-    el.hidden = false;
-    var cur = nx ? nx.t : null, at = 0;
-    var stops = TP.map(function (t, i) {
+    if (!TP.length || !window.TRAIL || !window.TRAIL.map) { el.hidden = true; return; }
+    var lang = wsLang(), U = window.TRAIL.STORY[lang], cur = nx ? nx.t : null;
+    var stops = TP.map(function (t) {
       var x = lastPer[t.id] || { d: 0, n: 0 }, fin = x.n > 0 && x.d === x.n;
-      if (t.id === cur) at = i;
-      return { n: t.n, title: t.title, hook: t.hook, state: t.id === cur ? 'now' : fin ? 'done' : 'next',
+      return { n: t.n, kind: U.topic, title: t.title, hook: t.hook, icon: window.FIGS && window.FIGS.pick ? window.FIGS.pick(t.title) : 'idea',
+        state: t.id === cur ? 'now' : fin ? 'done' : 'next',
         onPick: function () { setFull(true); var a = document.querySelector('#ws-map a[data-t="' + t.id + '"]'); if (a) a.click(); } };
     });
     var last = M[M.length - 1], strip = function (n) { return String(n).replace(/^(Month|Mahina)\s*\d+:\s*/, ''); };
-    window.TRAIL.road(el, { label: L.storySoFar, count: fill(L.topicsDone, { d: stops.filter(function (x) { return x.state === 'done'; }).length, n: TP.length }), here: L.here, stops: stops,
+    window.TRAIL.map(el, { lang: lang, label: U.mapLabel, count: fill(L.topicsDone, { d: stops.filter(function (x) { return x.state === 'done'; }).length, n: TP.length }), stops: stops,
       end: last ? '<b>' + esc(fill(L.byWeek, { n: last.to })) + ':</b> ' + esc(strip(last.name)) : '' });
   }
   function cheer(t) {

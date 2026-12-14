@@ -364,9 +364,10 @@ function render(M, lang) {
 </header>
 <main>
 <section id="ws-now" class="wsnow" aria-label="${esc(L.nowLabel)}">
-  <header class="hello" id="ws-hello"></header>
+  <header class="shero" id="ws-hello" hidden></header>
+  <section class="scast" id="ws-cast" hidden></section>
   <div id="ws-week"></div>
-  <section class="road" id="ws-journey" hidden></section>
+  <section class="smap" id="ws-journey" hidden></section>
   <p class="nowfoot"><button type="button" id="ws-full-on" class="seeall">${esc(L.seeAll)} &rsaquo;</button>
   <a class="seeall" href="${base}app/#/paths">${esc(L.pathsLink)} &rsaquo;</a>
   <a class="seeall" href="${base}app/#/offline">${esc(L.offlineLink)} &rsaquo;</a></p>
@@ -776,8 +777,19 @@ a.tile[aria-current="true"].here{box-shadow:0 0 0 2px var(--hot)}
 .wsnow .hello .hchips{order:1;margin-top:0}
 .wsnow .hello.fresh .hchips{order:3}
 @media (max-width:560px){.wsnow .hello{padding:1rem 1.1rem}.wsnow .hello h1{font-size:1.55rem}}
-.thook{margin:.9rem 0 .2rem;font:italic 400 1.05rem/1.55 var(--serif);color:var(--ink)}
-.thook span{display:block;font:600 .8rem/1.3 var(--sans);font-style:normal;color:var(--hot);margin-bottom:.15rem}
+.thook{position:relative;margin:.9rem 0 .4rem;padding:.9rem 1.1rem .95rem;border-radius:16px;background:linear-gradient(135deg,#0C3731,#1D6B5A);color:#FDF8F1;font:italic 400 1.05rem/1.55 var(--serif)}
+.thook span{display:block;font:600 .8rem/1.3 var(--sans);font-style:normal;color:#FFE3BC;margin-bottom:.15rem}
+.thook.withface{display:grid;grid-template-columns:52px 1fr;gap:.2rem .9rem;align-items:center}
+.thook .tface{grid-row:span 2;width:52px;height:52px;border-radius:50%;overflow:hidden;border:2.5px solid rgba(253,248,241,.85)}
+.thook .tface svg{width:100%;height:100%;display:block}
+/* the whole-course view opens in the story's colours too (Dec 2026) */
+#overview.hero{background:radial-gradient(110% 90% at 100% 0%,rgba(240,138,60,.32),transparent 55%),linear-gradient(140deg,#0C3731 0%,#14544A 55%,#1D6B5A 100%);color:#FDF8F1;box-shadow:0 22px 44px -26px rgba(12,55,49,.8)}
+#overview.hero h1,#overview .nc-meta,#overview .nc-how,#overview .nc-job,#overview .ov,#overview .ov #ov-can{color:rgba(253,248,241,.85)}
+#overview .nc-title{color:#fff}#overview .nc-lbl{color:#FFE3BC!important}#overview .nc-job b{color:#FFE3BC!important}
+#overview a.nc-go{background:#F08A3C;color:#1b0f06}#overview button.nc-done{color:#FFE3BC;text-decoration-color:rgba(253,248,241,.4)}
+#overview .pbar{background:rgba(253,248,241,.18)}#overview .pbar i{background:#F08A3C}#overview .nc-undo{background:rgba(253,248,241,.12);color:#FDF8F1}
+#overview .kind{background:rgba(253,248,241,.14);color:#FFE3BC}
+@media print{.thook{background:none;color:inherit;padding:0}.thook span{color:inherit}.thook .tface{display:none}.thook.withface{display:block}}
 .tnextstory{margin:0;padding:.9rem 1.4rem 0;font:400 .92rem/1.5 var(--sans);color:var(--ink-2)}
 .tnextstory b{color:var(--ink)}.tnextstory i{font-family:var(--serif)}
 @media (max-width:560px){.tnextstory{padding:.8rem 1rem 0}}
