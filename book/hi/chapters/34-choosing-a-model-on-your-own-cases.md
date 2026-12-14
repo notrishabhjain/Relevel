@@ -130,7 +130,11 @@ Anaya ne poochha ki kuch models tez type kyun karte hain aur kuch dheere. Imran 
 
 Us memory mein ek cheez aur thi, usne kaha. Model har padhe hue shabd par notes rakhta hai, **KV cache**, taaki use dobara na padhna pade. Ek saath bahut logon ki lambi chats memory ko notes se bhar deti hain.
 
+Anaya ne poochha ki bade providers itni jaldi jawaab kaise dete hain. Ek tarkeeb, Imran ne kaha, yeh hai ki ek chhota model kuch shabdon ka draft banaye aur bada model unhe ek hi baar mein jaanch le. Jab draft sahi hon, to bhandaar ke darwaaze ka ek chakkar kai shabd le aata hai.
+
 Phir Mr. Bhatia ne founder wala sawaal poochha. Kya woh khud model chalaayein aur har token ka paisa dena band karein? Imran ne do numbers likhe. Kiraye ka GPU har ghante utna hi padta hai, busy ho ya khaali. Unka guard har ghante kuch minute hi busy rahega. Us hisaab se apna model API se lagbhag das guna mehnga padega. Woh tabhi host karenge jab unke data ke niyam kabhi iski maang karein. Anaya ne yeh hisaab model selection card par, fallback ke neeche, likh diya.
+
+Imran ne "busy" shabd par ek chetavani jodi. GPU ka apna meter har woh minute ginta hai jismein koi bhi kaam chale, yeh nahi ki chip ka kitna hissa kaam kar raha hai. Isliye usne GPU ki keemat ek ghante mein serve kiye shabdon se aanki, meter se nahi.
 
 ## Saaraansh
 

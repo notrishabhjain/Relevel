@@ -17,6 +17,7 @@ terms:
   - tool registry | front desk par manzoor suppliers ki list jaisa: woh tools jinhe agent call kar sakta hai; jo tool list mein nahi, woh chal hi nahi sakta, model kaise bhi maange | 
   - agent memory | kaam ki diary aur sabakon ki notebook jaisa: haath ke kaam ka record, aur pichhle kaamon ke notes jo naya kaam milta-julta lage tab laaye jaate hain | 
   - reflection | chitthi post karne se pehle use ek baar aur padhne jaisa: draft ko final hone se pehle niyamon se jaanchna, agent khud kare ya ek doosra model, ek aur call ki keemat par | 
+  - memory poisoning | diary mein chupke se rakhe jaali note jaisa: agent ki long-term memory mein rakhi ek instruction, jo phir har agle kaam mein laut aati hai | 
 ---
 
 October ke pehle hafte mein pilot chal raha tha. Farah Sheikh ne ek request ki jo bilkul vajib lagti thi. Woh chahti thi ki support console ka apna ek assistant ho. Console woh screen hai jahan support agents customers ko jawaab dete hain. Assistant agent ko tez kaam karne mein madad karega.
@@ -137,9 +138,13 @@ Sabse upar un tools ki list thi jinhe agent use kar sakta tha: numbers dhoondhna
 
 Uske neeche loop tha. Model se agla step maango, JSON mein likha hua. Us step ko registry se jaancho. Tool chalaao. Jo hua use likho. Ruko jab model kahe ki kaam ho gaya, ya jab paanch steps khatam ho jaayein, jo pehle ho.
 
+Anaya ne poochha ki agar koi tool beech mein toot jaaye to kya hota hai. Imran ne loop ke neeche ek line aur jodi. Error baaki har nateeje ki tarah record mein jaata hai, usne kaha, aur model use agle step par padhta hai. Crash run ko khatam kar deta aur use kuch nahi sikhaata.
+
 Farah ne poochha ki agent kya yaad rakhta hai. Do cheezein, Imran ne kaha. Is kaam ka record, jo har step ke saath badhta hai aur har baar dobara padha jaata hai. Aur pichhle kaamon ke sabakon ki ek notebook, jo naya kaam milta-julta lage tab laayi jaati hai. Dono **agent memory** hain, aur notebook ka ek maalik chahiye, kyunki kharab run se save hua sabak baad mein kharab instruction ban jaata hai.
 
-Lakshmi ne poochha ki unhe kaise pata chalega ki jawaab bahar jaane se pehle surakshit hai. Imran ne neeche ek line jodi: ek jaanch jo lagaataar paanch ankon wale har jawaab ko rok leti thi. Yahi **reflection** hai, usne kaha, final hone se pehle draft par ek doosri nazar. Ek doosra model bhi yeh jaanch kar sakta hai, ek aur call ki keemat par.
+Farah ne un messages ke baare mein socha jo woh har din padhti thi. Agar koi sabak kisi aise web page se copy hua ho jismein ek hukm chhupa ho? Tab woh hukm har agle kaam mein laut aayega, Imran ne kaha. Ise **memory poisoning** kehte hain. Unhone notebook ke paas niyam likh diya: sirf wahi save karo jo kisi insaan ne kaha ya manzoor kiya, taareekh aur us kaam ke saath jisse woh aaya.
+
+Lakshmi ne poochha ki unhe kaise pata chalega ki jawaab bahar jaane se pehle surakshit hai. Imran ne neeche ek line jodi: ek jaanch jo lagaataar paanch ankon wale har jawaab ko rok leti thi. Yahi **reflection** hai, usne kaha, final hone se pehle draft par ek doosri nazar. Ek doosra model bhi yeh jaanch kar sakta hai, ek aur call ki keemat par. Par use milaane ke liye ek likha hua niyam chahiye, usne joda. Sirf yeh poochhne par ki jawaab achha hai ya nahi, model zyaadatar haan hi kehta hai.
 
 Phir usne upar ka stand-in model kaata, uski jagah unke asli model ka naam likha, aur baaki har line waisi hi chhod di. "Framework asal mein bas yahi ek line badalta hai," usne kaha.
 

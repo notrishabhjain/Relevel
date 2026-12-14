@@ -1354,6 +1354,10 @@ console.log('\n— the worksheet: the whole course by topic, with notes that fol
   ok(w.a1 && !w.a2 && /All done/.test(w.t0) && /A1\.5/.test(w.next), 'its ticks come from the shared progress, and it names the next step', JSON.stringify(w));
   ok(w.a1g && w.a4s && w.chpy, 'the short skills chapters sit in the topic that needs them');
   ok(w.project > 0 && w.reading > 0 && w.words > 0 && w.weekLink, 'each topic carries its project step, reading, words and plan weeks', JSON.stringify(w));
+  {
+    const ws = fs.readFileSync('dist/site/worksheet/index.html', 'utf8'), wsHi = fs.readFileSync('dist/site/worksheet/hi/index.html', 'utf8');
+    ok(/<span class="tag">Hands-on<\/span>/.test(ws) && /<span class="tag">Haath se<\/span>/.test(wsHi), 'its reading tags the free hands-on lessons apart from cases and papers, in both languages');
+  }
   /* Dec 2026: the worksheet opens on this week as a trail; the topics are one button away */
   const tr = await ws.page.evaluate(() => ({ full: document.body.classList.contains('ws-full'), vis: getComputedStyle(document.getElementById('ws-full')).display,
     stops: document.querySelectorAll('#ws-week .tr-stop').length, now: (document.querySelector('#ws-week .tr-stop.now') || {}).getAttribute?.('data-stop') }));

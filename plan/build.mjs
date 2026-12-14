@@ -54,6 +54,13 @@ export function weekReading(w, n = 2) {
   for (const id of ids) for (const r of READING[id] || []) if (!seen.has(r[3])) { seen.add(r[3]); rows.push(r); }
   return [...rows.filter(r => r[0] === 'case').slice(0, n), ...rows.filter(r => r[0] === 'paper').slice(0, n)];
 }
+/* the free lessons that build the week's ideas step by step (reading kind 'learn') */
+export function weekLearn(w, n = 3) {
+  const ids = w.steps.filter(s => s.kind === 'chapter').map(s => s.ch);
+  const seen = new Set(), rows = [];
+  for (const id of ids) for (const r of READING[id] || []) if (r[0] === 'learn' && !seen.has(r[3])) { seen.add(r[3]); rows.push(r); }
+  return rows.slice(0, n);
+}
 
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const slug = s => s.toLowerCase().replace(/<[^>]+>/g, '').replace(/&[a-z]+;/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'section';
@@ -415,8 +422,11 @@ export function weekFig(w) {
 }
 function weekCard(w, recipes) {
   const how = w.how.map(id => `<a href="#${id}">${esc(recipes.get(id) || id)}</a>`).join('<br>');
-  const further = w.further.length
-    ? `<p><b>Going further</b><span class="lk">${w.further.map(k => `<a href="${RESOURCES[k][1]}" target="_blank" rel="noopener noreferrer">${esc(RESOURCES[k][0])}</a>`).join('')}</span></p>` : '';
+  const own = new Set(w.further.map(k => RESOURCES[k][1]));
+  const learn = weekLearn(w).filter(r => !own.has(r[3]));
+  const further = w.further.length || learn.length
+    ? `<p><b>Going further</b><span class="lk">${w.further.map(k => `<a href="${RESOURCES[k][1]}" target="_blank" rel="noopener noreferrer">${esc(RESOURCES[k][0])}</a>`).join('')}` +
+      `${learn.map(r => `<a href="${esc(r[3])}" target="_blank" rel="noopener noreferrer" title="${esc(r[4])}">Hands-on: ${esc(r[1])}</a>`).join('')}</span></p>` : '';
   const rd = weekReading(w);
   const deeper = rd.length
     ? `<p><b>Research and the real world</b><span class="lk">${rd.map(r => `<a href="${esc(r[3])}" target="_blank" rel="noopener noreferrer" title="${esc(r[4])}">${r[0] === 'paper' ? 'Paper: ' : 'Case: '}${esc(r[1])}</a>`).join('')}</span></p>` : '';

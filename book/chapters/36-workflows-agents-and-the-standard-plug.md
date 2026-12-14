@@ -17,6 +17,7 @@ terms:
   - tool registry | like the list of approved suppliers at a front desk: the tools an agent may call; a tool not on the list cannot run, however the model asks | 
   - agent memory | like a work diary and a notebook of lessons: the record of the task in hand, and notes from earlier tasks fetched when a new one looks similar | 
   - reflection | like reading a letter once more before you post it: a check of a draft against rules before it is final, by the agent or by a second model, at the cost of one more call | 
+  - memory poisoning | like a forged note slipped into a diary: an instruction planted in an agent's long-term memory, which then comes back in every later task | 
 ---
 
 In the first week of October, the pilot was running. Farah Sheikh made a request that sounded perfectly reasonable. She wanted the support console to have an assistant of its own. The console is the screen where support agents answer customers. The assistant would help an agent work faster.
@@ -137,9 +138,13 @@ At the top was the list of tools the agent could use: find the numbers, and mask
 
 Below it was the loop. Ask the model for the next step, written as JSON. Check that step against the registry. Run the tool. Write down what happened. Stop when the model says it has finished, or when five steps are used up, whichever comes first.
 
+Anaya asked what happens when a tool breaks halfway. Imran added one more line under the loop. The error goes into the record like any other result, he said, and the model reads it on the next step. A crash would end the run and teach it nothing.
+
 Farah asked what the agent remembers. Two things, said Imran. The record of this task, which grows with every step and is read again each time. And a notebook of lessons from earlier tasks, fetched when a new task looks similar. Both are **agent memory**, and the notebook needs an owner, because a lesson saved from a bad run turns into a bad instruction later.
 
-Lakshmi asked how they would know an answer was safe before it went out. Imran added one line at the bottom: a check that held back any answer with five digits in a row. That is **reflection**, he said, a second look at the draft before it is final. A second model could do the check too, for the cost of one more call.
+Farah thought of the messages she read every day. What if a lesson was copied from a web page with an order hidden in it? Then the order would come back in every later task, said Imran. That is **memory poisoning**. They wrote the rule beside the notebook: save only what a person stated or approved, with the date and the task it came from.
+
+Lakshmi asked how they would know an answer was safe before it went out. Imran added one line at the bottom: a check that held back any answer with five digits in a row. That is **reflection**, he said, a second look at the draft before it is final. A second model could do the check too, for the cost of one more call. But it needs a written rule to check against, he added. Asked only whether an answer is good, a model mostly says yes.
 
 Then he crossed out the stand-in model at the top, wrote the name of their real one in its place, and left every other line as it was. "That is the only line a framework really changes," he said.
 

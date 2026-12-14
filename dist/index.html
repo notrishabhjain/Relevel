@@ -10652,6 +10652,10 @@ window.PART5 = [
    ],
    [
     "p",
+    "The size of each nudge is the learning rate, the setting that matters most in training. Too big, and the weights jump past the answer, as the warning under the cell says. Too small, and training crawls. Large models use Adam, a method that sets a separate step size for each weight as training goes."
+   ],
+   [
+    "p",
     "The same loop, run on trillions of tokens by thousands of chips for weeks, is pre-training. Chapter 22.5 shows those chips and what they cost to run."
    ],
    [
@@ -10867,7 +10871,7 @@ window.PART5 = [
    ],
    [
     "p",
-    "When a model writes, each new token needs every weight once, and only a few sums with each. So the cores sit waiting for the memory. For one user there is a simple upper limit: tokens per second ≈ memory bandwidth ÷ size of the weights in bytes."
+    "When a model writes, each new token needs every weight once, and only a few sums with each. So the cores sit waiting for the memory, and engineers call the job memory-bound. For one user there is a simple upper limit: tokens per second ≈ memory bandwidth ÷ size of the weights in bytes."
    ],
    [
     "p",
@@ -10889,7 +10893,7 @@ window.PART5 = [
    ],
    [
     "p",
-    "Reading your prompt is different. The model takes in all the prompt’s tokens at once, so it does many sums for each byte it fetches, and the cores become the limit. This phase is called prefill, and it sets the time to first token from Chapter 11.5. Writing the answer one token at a time is called decode, and it sets the time per token."
+    "Reading your prompt is different. The model takes in all the prompt’s tokens at once, so it does many sums for each byte it fetches, and the cores become the limit: the job is compute-bound. This phase is called prefill, and it sets the time to first token from Chapter 11.5. Writing the answer one token at a time is called decode, and it sets the time per token."
    ],
    [
     "h",
@@ -10947,6 +10951,11 @@ window.PART5 = [
     "When the GPU is always busy, hosting costs about the price per hour ÷ (tokens per second × 3,600) × 1,000,000 per million tokens. Divide that by the share of the hour it is really busy. A few minutes of use an hour makes the API the cheaper choice, because you pay for the idle time too."
    ],
    [
+    "c",
+    "Watch out",
+    "Be careful with the word busy. The utilisation figure in nvidia-smi counts the time when any work runs on the GPU, not how much of the GPU does it. A job that uses one of an H100’s 132 workshops can still show 100%. For cost, count the tokens served in an hour instead."
+   ],
+   [
     "p",
     "For small open-weight models, API prices are often only a few rupees per million tokens. Providers keep their GPUs full with many customers, which one team rarely can. Hosting wins when your traffic is steady and large, when data must stay inside, or when you need a model nobody sells."
    ],
@@ -10955,7 +10964,8 @@ window.PART5 = [
     [
      "<strong>Serverless GPUs</strong> start when a request comes and stop after it. You pay only while busy, but the first request waits while the model loads, a cold start that can take tens of seconds.",
      "<strong>Serving software</strong> such as vLLM or TensorRT-LLM does the batching, keeps the KV cache in small pages and streams the tokens. You choose it and set it up, and you do not write it.",
-     "<strong>Mixture-of-experts models</strong> hold many weights but use only some of them for each token. They need memory for all of them, and run at about the speed of the part they use."
+     "<strong>Mixture-of-experts models</strong> hold many weights but use only some of them for each token. They need memory for all of them, and run at about the speed of the part they use.",
+     "<strong>Speculative decoding</strong> lets a small model draft a few tokens and the big model check them all in one pass. When the drafts are right, one read of the weights gives several tokens, so answers arrive sooner."
     ]
    ],
    [
@@ -10988,7 +10998,7 @@ window.PART5 = [
     [
      [
       "CUDA",
-      "NVIDIA’s way to write programs for its GPUs",
+      "NVIDIA’s platform for programming its GPUs: the language, the libraries and the drivers",
       "Job posts and vendor talks"
      ],
      [
@@ -11007,8 +11017,18 @@ window.PART5 = [
       "Why decode is slow and prefill is not"
      ],
      [
+      "Memory-bound, compute-bound",
+      "Which limit a job hits first: moving bytes, or doing sums. Writing tokens is usually memory-bound; reading the prompt, compute-bound",
+      "Every serving discussion"
+     ],
+     [
+      "Roofline",
+      "A chart of a chip’s two limits, memory speed and maths speed, that shows which one a job hits",
+      "GPU performance talks"
+     ],
+     [
       "Occupancy",
-      "How full the GPU’s workshops are kept",
+      "How many groups of threads (warps) each workshop keeps running, against the most it can hold",
       "Tuning talks about utilisation"
      ],
      [
@@ -11020,6 +11040,11 @@ window.PART5 = [
       "MIG",
       "Splitting one GPU into smaller ones for small models",
       "Cloud price lists"
+     ],
+     [
+      "Goodput",
+      "Requests per second that meet every speed target: the throughput your users actually feel",
+      "Load tests and serving dashboards"
      ]
     ]
    ],
@@ -11034,7 +11059,7 @@ window.PART5 = [
    ],
    [
     "p",
-    "To sum up. A GPU runs a model as billions of small sums. When it writes tokens, memory bandwidth usually sets the speed, so for one user tokens per second ≈ bandwidth ÷ bytes of weights. Batching shares that cost across users. Quantisation and the KV cache decide what fits. Hosting pays only when the GPU stays busy."
+    "To sum up. A GPU runs a model as billions of small sums. When it writes tokens the job is memory-bound, so for one user tokens per second ≈ bandwidth ÷ bytes of weights. Batching shares that cost across users, and speculative decoding gets several tokens from one read. Quantisation and the KV cache decide what fits. Hosting pays only when the GPU stays busy with tokens served."
    ],
    [
     "p",
@@ -11110,6 +11135,10 @@ window.PART5 = [
    [
     "Reflection",
     "A step where the agent, or a second model, checks a draft against rules before it is final. It catches some mistakes, and costs one more step."
+   ],
+   [
+    "Memory poisoning",
+    "An attack that plants an instruction in an agent’s long-term memory, so it comes back in every later task. Save only what a person stated or approved, with where it came from."
    ]
   ],
   "takeaway": [
@@ -11150,7 +11179,7 @@ window.PART5 = [
      ],
      [
       "code",
-      "import json, re\n\nPATTERNS = {\"MOBILE\": r\"\\b[6-9]\\d{9}\\b\", \"PAN\": r\"\\b[A-Z]{5}\\d{4}[A-Z]\\b\", \"AADHAAR\": r\"\\b\\d{4} ?\\d{4} ?\\d{4}\\b\"}\n\ndef find_pii(text):\n    \"\"\"Every personal number in the text, with its kind.\"\"\"\n    return [{\"kind\": k, \"value\": m.group()} for k, p in PATTERNS.items() for m in re.finditer(p, text)]\n\ndef mask(text, values):\n    \"\"\"Each value replaced by stars, keeping its last four characters.\"\"\"\n    for v in values:\n        text = text.replace(v, \"*\" * (len(v) - 4) + v[-4:])\n    return text\n\nTOOLS = {\"find_pii\": find_pii, \"mask\": mask}   # the tool registry: nothing else can run\n\ndef stand_in_model(goal, trace):\n    \"\"\"Picks the next action by rule, where a real model would use judgement. Replies in JSON.\"\"\"\n    used = [s[\"tool\"] for s in trace if \"tool\" in s]\n    if \"find_pii\" not in used:\n        return json.dumps({\"tool\": \"find_pii\", \"args\": {\"text\": goal}})\n    found = next(s[\"result\"] for s in trace if s.get(\"tool\") == \"find_pii\")\n    if found and \"mask\" not in used:\n        return json.dumps({\"tool\": \"mask\", \"args\": {\"text\": goal, \"values\": [f[\"value\"] for f in found]}})\n    last = trace[-1].get(\"result\")\n    return json.dumps({\"finish\": last if isinstance(last, str) else goal})\n\ndef run(goal, model, max_steps=5):\n    trace = []                                    # short-term memory: what happened so far\n    for step in range(1, max_steps + 1):\n        try:\n            action = json.loads(model(goal, trace))\n        except json.JSONDecodeError:\n            trace.append({\"note\": \"the reply was not JSON\"})\n            print(f\"step {step}: the reply was not JSON, so the loop asks again\")\n            continue\n        if \"finish\" in action:\n            print(f\"step {step}: finish\")\n            return action[\"finish\"], trace\n        name = action.get(\"tool\")\n        if name not in TOOLS:\n            trace.append({\"note\": f\"{name} is not an allowed tool\"})\n            print(f\"step {step}: refused {name}\")\n            continue\n        result = TOOLS[name](**action.get(\"args\", {}))\n        trace.append({\"tool\": name, \"result\": result})\n        print(f\"step {step}: {name} -> {result}\")\n    print(\"stopped: the step budget ran out\")\n    return None, trace\n\nanswer, trace = run(\"Call me on 9876543210, my PAN is ABCPJ1234K\", stand_in_model)\nprint(\"answer:\", answer)"
+      "import json, re\n\nPATTERNS = {\"MOBILE\": r\"\\b[6-9]\\d{9}\\b\", \"PAN\": r\"\\b[A-Z]{5}\\d{4}[A-Z]\\b\", \"AADHAAR\": r\"\\b\\d{4} ?\\d{4} ?\\d{4}\\b\"}\n\ndef find_pii(text):\n    \"\"\"Every personal number in the text, with its kind.\"\"\"\n    return [{\"kind\": k, \"value\": m.group()} for k, p in PATTERNS.items() for m in re.finditer(p, text)]\n\ndef mask(text, values):\n    \"\"\"Each value replaced by stars, keeping its last four characters.\"\"\"\n    for v in values:\n        text = text.replace(v, \"*\" * (len(v) - 4) + v[-4:])\n    return text\n\nTOOLS = {\"find_pii\": find_pii, \"mask\": mask}   # the tool registry: nothing else can run\n\ndef stand_in_model(goal, trace):\n    \"\"\"Picks the next action by rule, where a real model would use judgement. Replies in JSON.\"\"\"\n    used = [s[\"tool\"] for s in trace if \"tool\" in s]\n    if \"find_pii\" not in used:\n        return json.dumps({\"tool\": \"find_pii\", \"args\": {\"text\": goal}})\n    found = next(s[\"result\"] for s in trace if s.get(\"tool\") == \"find_pii\")\n    if found and \"mask\" not in used:\n        return json.dumps({\"tool\": \"mask\", \"args\": {\"text\": goal, \"values\": [f[\"value\"] for f in found]}})\n    last = trace[-1].get(\"result\")\n    return json.dumps({\"finish\": last if isinstance(last, str) else goal})\n\ndef run(goal, model, max_steps=5):\n    trace = []                                    # short-term memory: what happened so far\n    for step in range(1, max_steps + 1):\n        try:\n            action = json.loads(model(goal, trace))\n        except json.JSONDecodeError:\n            trace.append({\"note\": \"the reply was not JSON\"})\n            print(f\"step {step}: the reply was not JSON, so the loop asks again\")\n            continue\n        if \"finish\" in action:\n            print(f\"step {step}: finish\")\n            return action[\"finish\"], trace\n        name = action.get(\"tool\")\n        if name not in TOOLS:\n            trace.append({\"note\": f\"{name} is not an allowed tool\"})\n            print(f\"step {step}: refused {name}\")\n            continue\n        try:\n            result = TOOLS[name](**action.get(\"args\", {}))\n        except Exception as error:                # a broken call is a note, not a crash\n            trace.append({\"tool\": name, \"error\": str(error)})\n            print(f\"step {step}: {name} failed: {error}\")\n            continue\n        trace.append({\"tool\": name, \"result\": result})\n        print(f\"step {step}: {name} -> {result}\")\n    print(\"stopped: the step budget ran out\")\n    return None, trace\n\nanswer, trace = run(\"Call me on 9876543210, my PAN is ABCPJ1234K\", stand_in_model)\nprint(\"answer:\", answer)"
      ],
      [
       "x",
@@ -11187,15 +11216,15 @@ window.PART5 = [
     [
      [
       "p",
-      "This stand-in misbehaves: it asks for a tool it may not use, then answers in plain text, then repeats the same call for ever. Run it and watch each limit act."
+      "This stand-in misbehaves: it asks for a tool it may not use, answers in plain text, calls a tool with an input missing, then repeats the same call for ever. Run it and watch each limit act."
      ],
      [
       "code",
-      "def naughty_model(goal, trace):\n    \"\"\"Misbehaves on purpose: a tool it may not use, then text that is not JSON, then the same call for ever.\"\"\"\n    if len(trace) == 0:\n        return json.dumps({\"tool\": \"send_email\", \"args\": {\"to\": \"someone@example.com\"}})\n    if len(trace) == 1:\n        return \"Sure! The next step is to find the numbers.\"\n    return json.dumps({\"tool\": \"find_pii\", \"args\": {\"text\": goal}})\n\nanswer, trace = run(\"my loan number is 4821 7730 9156\", naughty_model, max_steps=5)\nprint(\"answer:\", answer)"
+      "def naughty_model(goal, trace):\n    \"\"\"Misbehaves on purpose: a tool it may not use, text that is not JSON, a call with an input missing, then the same call for ever.\"\"\"\n    if len(trace) == 0:\n        return json.dumps({\"tool\": \"send_email\", \"args\": {\"to\": \"someone@example.com\"}})\n    if len(trace) == 1:\n        return \"Sure! The next step is to find the numbers.\"\n    if len(trace) == 2:\n        return json.dumps({\"tool\": \"mask\", \"args\": {\"text\": goal}})   # forgets the values to mask\n    return json.dumps({\"tool\": \"find_pii\", \"args\": {\"text\": goal}})\n\nanswer, trace = run(\"my loan number is 4821 7730 9156\", naughty_model, max_steps=5)\nprint(\"answer:\", answer)"
      ],
      [
       "x",
-      "Step 1 refuses send_email. Step 2 finds no JSON and asks again. Steps 3 to 5 repeat find_pii, and the step budget stops the run with no answer. Without the budget, this loop would run until someone noticed the bill."
+      "Step 1 refuses send_email. Step 2 finds no JSON and asks again. Step 3 calls mask without the values, and the error goes into the record instead of stopping the run. Steps 4 and 5 repeat find_pii, and the step budget ends the run with no answer. Without the budget, this loop would run until someone noticed the bill."
      ],
      [
       "snag",
@@ -11203,10 +11232,16 @@ window.PART5 = [
        "NameError: name run is not defined",
        "Run the first cell of this chapter, then this one.",
        "The output is not the same",
-       "If you changed max_steps or the stand-in, other steps are expected. The run should still end."
+       "If you changed max_steps or the stand-in, other steps are expected. The run should still end.",
+       "A step says mask failed",
+       "That is step 3 working. The call left out an input, and the loop wrote the error into the record for the model to read."
       ]
      ]
     ]
+   ],
+   [
+    "p",
+    "Every failure becomes a line in the record: a refused tool, a reply that was not JSON, a tool that broke. The model reads that line on its next step and can try again. A crash would end the run and teach it nothing."
    ],
    [
     "h",
@@ -11250,7 +11285,7 @@ window.PART5 = [
    [
     "c",
     "Watch out",
-    "A lesson saved from a bad run becomes a bad instruction later. Save a lesson only after the run passed its checks, and keep the date and the task it came from."
+    "A lesson saved from a bad run becomes a bad instruction later. Worse, text copied from a web page or an email can carry an attacker’s order. Once saved, it comes back in every later task. This is memory poisoning. Save only what a person stated or approved, keep the date and the task it came from, and treat what the notebook returns as information, not orders."
    ],
    [
     "h",
@@ -11259,6 +11294,10 @@ window.PART5 = [
    [
     "p",
     "<strong>Reflection</strong> adds one step before the answer: check the draft against rules. In the cell below the check is a line of code that rejects any run of five digits. A second model could check instead, which costs a call and catches other kinds of mistake."
+   ],
+   [
+    "p",
+    "A check helps only when it has something to check against. Asked only “is this good?”, a model mostly approves its own work. So write the rule down: in code where you can, and as a rubric for a second model where you cannot."
    ],
    [
     "p",
@@ -11313,7 +11352,7 @@ window.PART5 = [
    ],
    [
     "p",
-    "To sum up. An agent is a loop. It asks for the next action as JSON and runs it only if it is in the tool registry. It notes what happened, and stops on finish or on the step budget. Agent memory comes in two kinds, the record of this task and lessons kept for later. Reflection and extra agents can help, and each one adds calls you pay for."
+    "To sum up. An agent is a loop. It runs an action only if it is in the tool registry, notes what happened, errors included, and stops on finish or on the step budget. Agent memory is the record of this task plus lessons kept for later, and the lessons need guarding against memory poisoning. Reflection and extra agents can help, and each adds calls you pay for."
    ],
    [
     "p",
@@ -11569,6 +11608,10 @@ window.PART5 = [
    ],
    [
     "p",
+    "The size of each nudge is the learning rate, the setting that matters most in training. Too big, and the weights jump past the answer, as the warning under the cell says. Too small, and training crawls. Large models use Adam, a method that sets a separate step size for each weight as training goes."
+   ],
+   [
+    "p",
     "The same loop, run on trillions of tokens by thousands of chips for weeks, is pre-training. Chapter 22.5 shows those chips and what they cost to run."
    ],
    [
@@ -11784,7 +11827,7 @@ window.PART5 = [
    ],
    [
     "p",
-    "When a model writes, each new token needs every weight once, and only a few sums with each. So the cores sit waiting for the memory. For one user there is a simple upper limit: tokens per second ≈ memory bandwidth ÷ size of the weights in bytes."
+    "When a model writes, each new token needs every weight once, and only a few sums with each. So the cores sit waiting for the memory, and engineers call the job memory-bound. For one user there is a simple upper limit: tokens per second ≈ memory bandwidth ÷ size of the weights in bytes."
    ],
    [
     "p",
@@ -11806,7 +11849,7 @@ window.PART5 = [
    ],
    [
     "p",
-    "Reading your prompt is different. The model takes in all the prompt’s tokens at once, so it does many sums for each byte it fetches, and the cores become the limit. This phase is called prefill, and it sets the time to first token from Chapter 11.5. Writing the answer one token at a time is called decode, and it sets the time per token."
+    "Reading your prompt is different. The model takes in all the prompt’s tokens at once, so it does many sums for each byte it fetches, and the cores become the limit: the job is compute-bound. This phase is called prefill, and it sets the time to first token from Chapter 11.5. Writing the answer one token at a time is called decode, and it sets the time per token."
    ],
    [
     "h",
@@ -11864,6 +11907,11 @@ window.PART5 = [
     "When the GPU is always busy, hosting costs about the price per hour ÷ (tokens per second × 3,600) × 1,000,000 per million tokens. Divide that by the share of the hour it is really busy. A few minutes of use an hour makes the API the cheaper choice, because you pay for the idle time too."
    ],
    [
+    "c",
+    "Watch out",
+    "Be careful with the word busy. The utilisation figure in nvidia-smi counts the time when any work runs on the GPU, not how much of the GPU does it. A job that uses one of an H100’s 132 workshops can still show 100%. For cost, count the tokens served in an hour instead."
+   ],
+   [
     "p",
     "For small open-weight models, API prices are often only a few rupees per million tokens. Providers keep their GPUs full with many customers, which one team rarely can. Hosting wins when your traffic is steady and large, when data must stay inside, or when you need a model nobody sells."
    ],
@@ -11872,7 +11920,8 @@ window.PART5 = [
     [
      "<strong>Serverless GPUs</strong> start when a request comes and stop after it. You pay only while busy, but the first request waits while the model loads, a cold start that can take tens of seconds.",
      "<strong>Serving software</strong> such as vLLM or TensorRT-LLM does the batching, keeps the KV cache in small pages and streams the tokens. You choose it and set it up, and you do not write it.",
-     "<strong>Mixture-of-experts models</strong> hold many weights but use only some of them for each token. They need memory for all of them, and run at about the speed of the part they use."
+     "<strong>Mixture-of-experts models</strong> hold many weights but use only some of them for each token. They need memory for all of them, and run at about the speed of the part they use.",
+     "<strong>Speculative decoding</strong> lets a small model draft a few tokens and the big model check them all in one pass. When the drafts are right, one read of the weights gives several tokens, so answers arrive sooner."
     ]
    ],
    [
@@ -11905,7 +11954,7 @@ window.PART5 = [
     [
      [
       "CUDA",
-      "NVIDIA’s way to write programs for its GPUs",
+      "NVIDIA’s platform for programming its GPUs: the language, the libraries and the drivers",
       "Job posts and vendor talks"
      ],
      [
@@ -11924,8 +11973,18 @@ window.PART5 = [
       "Why decode is slow and prefill is not"
      ],
      [
+      "Memory-bound, compute-bound",
+      "Which limit a job hits first: moving bytes, or doing sums. Writing tokens is usually memory-bound; reading the prompt, compute-bound",
+      "Every serving discussion"
+     ],
+     [
+      "Roofline",
+      "A chart of a chip’s two limits, memory speed and maths speed, that shows which one a job hits",
+      "GPU performance talks"
+     ],
+     [
       "Occupancy",
-      "How full the GPU’s workshops are kept",
+      "How many groups of threads (warps) each workshop keeps running, against the most it can hold",
       "Tuning talks about utilisation"
      ],
      [
@@ -11937,6 +11996,11 @@ window.PART5 = [
       "MIG",
       "Splitting one GPU into smaller ones for small models",
       "Cloud price lists"
+     ],
+     [
+      "Goodput",
+      "Requests per second that meet every speed target: the throughput your users actually feel",
+      "Load tests and serving dashboards"
      ]
     ]
    ],
@@ -11951,7 +12015,7 @@ window.PART5 = [
    ],
    [
     "p",
-    "To sum up. A GPU runs a model as billions of small sums. When it writes tokens, memory bandwidth usually sets the speed, so for one user tokens per second ≈ bandwidth ÷ bytes of weights. Batching shares that cost across users. Quantisation and the KV cache decide what fits. Hosting pays only when the GPU stays busy."
+    "To sum up. A GPU runs a model as billions of small sums. When it writes tokens the job is memory-bound, so for one user tokens per second ≈ bandwidth ÷ bytes of weights. Batching shares that cost across users, and speculative decoding gets several tokens from one read. Quantisation and the KV cache decide what fits. Hosting pays only when the GPU stays busy with tokens served."
    ],
    [
     "p",
@@ -12027,6 +12091,10 @@ window.PART5 = [
    [
     "Reflection",
     "A step where the agent, or a second model, checks a draft against rules before it is final. It catches some mistakes, and costs one more step."
+   ],
+   [
+    "Memory poisoning",
+    "An attack that plants an instruction in an agent’s long-term memory, so it comes back in every later task. Save only what a person stated or approved, with where it came from."
    ]
   ],
   "takeaway": [
@@ -12067,7 +12135,7 @@ window.PART5 = [
      ],
      [
       "code",
-      "import json, re\n\nPATTERNS = {\"MOBILE\": r\"\\b[6-9]\\d{9}\\b\", \"PAN\": r\"\\b[A-Z]{5}\\d{4}[A-Z]\\b\", \"AADHAAR\": r\"\\b\\d{4} ?\\d{4} ?\\d{4}\\b\"}\n\ndef find_pii(text):\n    \"\"\"Every personal number in the text, with its kind.\"\"\"\n    return [{\"kind\": k, \"value\": m.group()} for k, p in PATTERNS.items() for m in re.finditer(p, text)]\n\ndef mask(text, values):\n    \"\"\"Each value replaced by stars, keeping its last four characters.\"\"\"\n    for v in values:\n        text = text.replace(v, \"*\" * (len(v) - 4) + v[-4:])\n    return text\n\nTOOLS = {\"find_pii\": find_pii, \"mask\": mask}   # the tool registry: nothing else can run\n\ndef stand_in_model(goal, trace):\n    \"\"\"Picks the next action by rule, where a real model would use judgement. Replies in JSON.\"\"\"\n    used = [s[\"tool\"] for s in trace if \"tool\" in s]\n    if \"find_pii\" not in used:\n        return json.dumps({\"tool\": \"find_pii\", \"args\": {\"text\": goal}})\n    found = next(s[\"result\"] for s in trace if s.get(\"tool\") == \"find_pii\")\n    if found and \"mask\" not in used:\n        return json.dumps({\"tool\": \"mask\", \"args\": {\"text\": goal, \"values\": [f[\"value\"] for f in found]}})\n    last = trace[-1].get(\"result\")\n    return json.dumps({\"finish\": last if isinstance(last, str) else goal})\n\ndef run(goal, model, max_steps=5):\n    trace = []                                    # short-term memory: what happened so far\n    for step in range(1, max_steps + 1):\n        try:\n            action = json.loads(model(goal, trace))\n        except json.JSONDecodeError:\n            trace.append({\"note\": \"the reply was not JSON\"})\n            print(f\"step {step}: the reply was not JSON, so the loop asks again\")\n            continue\n        if \"finish\" in action:\n            print(f\"step {step}: finish\")\n            return action[\"finish\"], trace\n        name = action.get(\"tool\")\n        if name not in TOOLS:\n            trace.append({\"note\": f\"{name} is not an allowed tool\"})\n            print(f\"step {step}: refused {name}\")\n            continue\n        result = TOOLS[name](**action.get(\"args\", {}))\n        trace.append({\"tool\": name, \"result\": result})\n        print(f\"step {step}: {name} -> {result}\")\n    print(\"stopped: the step budget ran out\")\n    return None, trace\n\nanswer, trace = run(\"Call me on 9876543210, my PAN is ABCPJ1234K\", stand_in_model)\nprint(\"answer:\", answer)"
+      "import json, re\n\nPATTERNS = {\"MOBILE\": r\"\\b[6-9]\\d{9}\\b\", \"PAN\": r\"\\b[A-Z]{5}\\d{4}[A-Z]\\b\", \"AADHAAR\": r\"\\b\\d{4} ?\\d{4} ?\\d{4}\\b\"}\n\ndef find_pii(text):\n    \"\"\"Every personal number in the text, with its kind.\"\"\"\n    return [{\"kind\": k, \"value\": m.group()} for k, p in PATTERNS.items() for m in re.finditer(p, text)]\n\ndef mask(text, values):\n    \"\"\"Each value replaced by stars, keeping its last four characters.\"\"\"\n    for v in values:\n        text = text.replace(v, \"*\" * (len(v) - 4) + v[-4:])\n    return text\n\nTOOLS = {\"find_pii\": find_pii, \"mask\": mask}   # the tool registry: nothing else can run\n\ndef stand_in_model(goal, trace):\n    \"\"\"Picks the next action by rule, where a real model would use judgement. Replies in JSON.\"\"\"\n    used = [s[\"tool\"] for s in trace if \"tool\" in s]\n    if \"find_pii\" not in used:\n        return json.dumps({\"tool\": \"find_pii\", \"args\": {\"text\": goal}})\n    found = next(s[\"result\"] for s in trace if s.get(\"tool\") == \"find_pii\")\n    if found and \"mask\" not in used:\n        return json.dumps({\"tool\": \"mask\", \"args\": {\"text\": goal, \"values\": [f[\"value\"] for f in found]}})\n    last = trace[-1].get(\"result\")\n    return json.dumps({\"finish\": last if isinstance(last, str) else goal})\n\ndef run(goal, model, max_steps=5):\n    trace = []                                    # short-term memory: what happened so far\n    for step in range(1, max_steps + 1):\n        try:\n            action = json.loads(model(goal, trace))\n        except json.JSONDecodeError:\n            trace.append({\"note\": \"the reply was not JSON\"})\n            print(f\"step {step}: the reply was not JSON, so the loop asks again\")\n            continue\n        if \"finish\" in action:\n            print(f\"step {step}: finish\")\n            return action[\"finish\"], trace\n        name = action.get(\"tool\")\n        if name not in TOOLS:\n            trace.append({\"note\": f\"{name} is not an allowed tool\"})\n            print(f\"step {step}: refused {name}\")\n            continue\n        try:\n            result = TOOLS[name](**action.get(\"args\", {}))\n        except Exception as error:                # a broken call is a note, not a crash\n            trace.append({\"tool\": name, \"error\": str(error)})\n            print(f\"step {step}: {name} failed: {error}\")\n            continue\n        trace.append({\"tool\": name, \"result\": result})\n        print(f\"step {step}: {name} -> {result}\")\n    print(\"stopped: the step budget ran out\")\n    return None, trace\n\nanswer, trace = run(\"Call me on 9876543210, my PAN is ABCPJ1234K\", stand_in_model)\nprint(\"answer:\", answer)"
      ],
      [
       "x",
@@ -12104,15 +12172,15 @@ window.PART5 = [
     [
      [
       "p",
-      "This stand-in misbehaves: it asks for a tool it may not use, then answers in plain text, then repeats the same call for ever. Run it and watch each limit act."
+      "This stand-in misbehaves: it asks for a tool it may not use, answers in plain text, calls a tool with an input missing, then repeats the same call for ever. Run it and watch each limit act."
      ],
      [
       "code",
-      "def naughty_model(goal, trace):\n    \"\"\"Misbehaves on purpose: a tool it may not use, then text that is not JSON, then the same call for ever.\"\"\"\n    if len(trace) == 0:\n        return json.dumps({\"tool\": \"send_email\", \"args\": {\"to\": \"someone@example.com\"}})\n    if len(trace) == 1:\n        return \"Sure! The next step is to find the numbers.\"\n    return json.dumps({\"tool\": \"find_pii\", \"args\": {\"text\": goal}})\n\nanswer, trace = run(\"my loan number is 4821 7730 9156\", naughty_model, max_steps=5)\nprint(\"answer:\", answer)"
+      "def naughty_model(goal, trace):\n    \"\"\"Misbehaves on purpose: a tool it may not use, text that is not JSON, a call with an input missing, then the same call for ever.\"\"\"\n    if len(trace) == 0:\n        return json.dumps({\"tool\": \"send_email\", \"args\": {\"to\": \"someone@example.com\"}})\n    if len(trace) == 1:\n        return \"Sure! The next step is to find the numbers.\"\n    if len(trace) == 2:\n        return json.dumps({\"tool\": \"mask\", \"args\": {\"text\": goal}})   # forgets the values to mask\n    return json.dumps({\"tool\": \"find_pii\", \"args\": {\"text\": goal}})\n\nanswer, trace = run(\"my loan number is 4821 7730 9156\", naughty_model, max_steps=5)\nprint(\"answer:\", answer)"
      ],
      [
       "x",
-      "Step 1 refuses send_email. Step 2 finds no JSON and asks again. Steps 3 to 5 repeat find_pii, and the step budget stops the run with no answer. Without the budget, this loop would run until someone noticed the bill."
+      "Step 1 refuses send_email. Step 2 finds no JSON and asks again. Step 3 calls mask without the values, and the error goes into the record instead of stopping the run. Steps 4 and 5 repeat find_pii, and the step budget ends the run with no answer. Without the budget, this loop would run until someone noticed the bill."
      ],
      [
       "snag",
@@ -12120,10 +12188,16 @@ window.PART5 = [
        "NameError: name run is not defined",
        "Run the first cell of this chapter, then this one.",
        "The output is not the same",
-       "If you changed max_steps or the stand-in, other steps are expected. The run should still end."
+       "If you changed max_steps or the stand-in, other steps are expected. The run should still end.",
+       "A step says mask failed",
+       "That is step 3 working. The call left out an input, and the loop wrote the error into the record for the model to read."
       ]
      ]
     ]
+   ],
+   [
+    "p",
+    "Every failure becomes a line in the record: a refused tool, a reply that was not JSON, a tool that broke. The model reads that line on its next step and can try again. A crash would end the run and teach it nothing."
    ],
    [
     "h",
@@ -12167,7 +12241,7 @@ window.PART5 = [
    [
     "c",
     "Watch out",
-    "A lesson saved from a bad run becomes a bad instruction later. Save a lesson only after the run passed its checks, and keep the date and the task it came from."
+    "A lesson saved from a bad run becomes a bad instruction later. Worse, text copied from a web page or an email can carry an attacker’s order. Once saved, it comes back in every later task. This is memory poisoning. Save only what a person stated or approved, keep the date and the task it came from, and treat what the notebook returns as information, not orders."
    ],
    [
     "h",
@@ -12176,6 +12250,10 @@ window.PART5 = [
    [
     "p",
     "<strong>Reflection</strong> adds one step before the answer: check the draft against rules. In the cell below the check is a line of code that rejects any run of five digits. A second model could check instead, which costs a call and catches other kinds of mistake."
+   ],
+   [
+    "p",
+    "A check helps only when it has something to check against. Asked only “is this good?”, a model mostly approves its own work. So write the rule down: in code where you can, and as a rubric for a second model where you cannot."
    ],
    [
     "p",
@@ -12230,7 +12308,7 @@ window.PART5 = [
    ],
    [
     "p",
-    "To sum up. An agent is a loop. It asks for the next action as JSON and runs it only if it is in the tool registry. It notes what happened, and stops on finish or on the step budget. Agent memory comes in two kinds, the record of this task and lessons kept for later. Reflection and extra agents can help, and each one adds calls you pay for."
+    "To sum up. An agent is a loop. It runs an action only if it is in the tool registry, notes what happened, errors included, and stops on finish or on the step budget. Agent memory is the record of this task plus lessons kept for later, and the lessons need guarding against memory poisoning. Reflection and extra agents can help, and each adds calls you pay for."
    ],
    [
     "p",
@@ -12486,6 +12564,10 @@ window.PART5 = [
    ],
    [
     "p",
+    "The size of each nudge is the learning rate, the setting that matters most in training. Too big, and the weights jump past the answer, as the warning under the cell says. Too small, and training crawls. Large models use Adam, a method that sets a separate step size for each weight as training goes."
+   ],
+   [
+    "p",
     "The same loop, run on trillions of tokens by thousands of chips for weeks, is pre-training. Chapter 22.5 shows those chips and what they cost to run."
    ],
    [
@@ -12701,7 +12783,7 @@ window.PART5 = [
    ],
    [
     "p",
-    "When a model writes, each new token needs every weight once, and only a few sums with each. So the cores sit waiting for the memory. For one user there is a simple upper limit: tokens per second ≈ memory bandwidth ÷ size of the weights in bytes."
+    "When a model writes, each new token needs every weight once, and only a few sums with each. So the cores sit waiting for the memory, and engineers call the job memory-bound. For one user there is a simple upper limit: tokens per second ≈ memory bandwidth ÷ size of the weights in bytes."
    ],
    [
     "p",
@@ -12723,7 +12805,7 @@ window.PART5 = [
    ],
    [
     "p",
-    "Reading your prompt is different. The model takes in all the prompt’s tokens at once, so it does many sums for each byte it fetches, and the cores become the limit. This phase is called prefill, and it sets the time to first token from Chapter 11.5. Writing the answer one token at a time is called decode, and it sets the time per token."
+    "Reading your prompt is different. The model takes in all the prompt’s tokens at once, so it does many sums for each byte it fetches, and the cores become the limit: the job is compute-bound. This phase is called prefill, and it sets the time to first token from Chapter 11.5. Writing the answer one token at a time is called decode, and it sets the time per token."
    ],
    [
     "h",
@@ -12781,6 +12863,11 @@ window.PART5 = [
     "When the GPU is always busy, hosting costs about the price per hour ÷ (tokens per second × 3,600) × 1,000,000 per million tokens. Divide that by the share of the hour it is really busy. A few minutes of use an hour makes the API the cheaper choice, because you pay for the idle time too."
    ],
    [
+    "c",
+    "Watch out",
+    "Be careful with the word busy. The utilisation figure in nvidia-smi counts the time when any work runs on the GPU, not how much of the GPU does it. A job that uses one of an H100’s 132 workshops can still show 100%. For cost, count the tokens served in an hour instead."
+   ],
+   [
     "p",
     "For small open-weight models, API prices are often only a few rupees per million tokens. Providers keep their GPUs full with many customers, which one team rarely can. Hosting wins when your traffic is steady and large, when data must stay inside, or when you need a model nobody sells."
    ],
@@ -12789,7 +12876,8 @@ window.PART5 = [
     [
      "<strong>Serverless GPUs</strong> start when a request comes and stop after it. You pay only while busy, but the first request waits while the model loads, a cold start that can take tens of seconds.",
      "<strong>Serving software</strong> such as vLLM or TensorRT-LLM does the batching, keeps the KV cache in small pages and streams the tokens. You choose it and set it up, and you do not write it.",
-     "<strong>Mixture-of-experts models</strong> hold many weights but use only some of them for each token. They need memory for all of them, and run at about the speed of the part they use."
+     "<strong>Mixture-of-experts models</strong> hold many weights but use only some of them for each token. They need memory for all of them, and run at about the speed of the part they use.",
+     "<strong>Speculative decoding</strong> lets a small model draft a few tokens and the big model check them all in one pass. When the drafts are right, one read of the weights gives several tokens, so answers arrive sooner."
     ]
    ],
    [
@@ -12822,7 +12910,7 @@ window.PART5 = [
     [
      [
       "CUDA",
-      "NVIDIA’s way to write programs for its GPUs",
+      "NVIDIA’s platform for programming its GPUs: the language, the libraries and the drivers",
       "Job posts and vendor talks"
      ],
      [
@@ -12841,8 +12929,18 @@ window.PART5 = [
       "Why decode is slow and prefill is not"
      ],
      [
+      "Memory-bound, compute-bound",
+      "Which limit a job hits first: moving bytes, or doing sums. Writing tokens is usually memory-bound; reading the prompt, compute-bound",
+      "Every serving discussion"
+     ],
+     [
+      "Roofline",
+      "A chart of a chip’s two limits, memory speed and maths speed, that shows which one a job hits",
+      "GPU performance talks"
+     ],
+     [
       "Occupancy",
-      "How full the GPU’s workshops are kept",
+      "How many groups of threads (warps) each workshop keeps running, against the most it can hold",
       "Tuning talks about utilisation"
      ],
      [
@@ -12854,6 +12952,11 @@ window.PART5 = [
       "MIG",
       "Splitting one GPU into smaller ones for small models",
       "Cloud price lists"
+     ],
+     [
+      "Goodput",
+      "Requests per second that meet every speed target: the throughput your users actually feel",
+      "Load tests and serving dashboards"
      ]
     ]
    ],
@@ -12868,7 +12971,7 @@ window.PART5 = [
    ],
    [
     "p",
-    "To sum up. A GPU runs a model as billions of small sums. When it writes tokens, memory bandwidth usually sets the speed, so for one user tokens per second ≈ bandwidth ÷ bytes of weights. Batching shares that cost across users. Quantisation and the KV cache decide what fits. Hosting pays only when the GPU stays busy."
+    "To sum up. A GPU runs a model as billions of small sums. When it writes tokens the job is memory-bound, so for one user tokens per second ≈ bandwidth ÷ bytes of weights. Batching shares that cost across users, and speculative decoding gets several tokens from one read. Quantisation and the KV cache decide what fits. Hosting pays only when the GPU stays busy with tokens served."
    ],
    [
     "p",
@@ -12944,6 +13047,10 @@ window.PART5 = [
    [
     "Reflection",
     "A step where the agent, or a second model, checks a draft against rules before it is final. It catches some mistakes, and costs one more step."
+   ],
+   [
+    "Memory poisoning",
+    "An attack that plants an instruction in an agent’s long-term memory, so it comes back in every later task. Save only what a person stated or approved, with where it came from."
    ]
   ],
   "takeaway": [
@@ -12984,7 +13091,7 @@ window.PART5 = [
      ],
      [
       "code",
-      "import json, re\n\nPATTERNS = {\"MOBILE\": r\"\\b[6-9]\\d{9}\\b\", \"PAN\": r\"\\b[A-Z]{5}\\d{4}[A-Z]\\b\", \"AADHAAR\": r\"\\b\\d{4} ?\\d{4} ?\\d{4}\\b\"}\n\ndef find_pii(text):\n    \"\"\"Every personal number in the text, with its kind.\"\"\"\n    return [{\"kind\": k, \"value\": m.group()} for k, p in PATTERNS.items() for m in re.finditer(p, text)]\n\ndef mask(text, values):\n    \"\"\"Each value replaced by stars, keeping its last four characters.\"\"\"\n    for v in values:\n        text = text.replace(v, \"*\" * (len(v) - 4) + v[-4:])\n    return text\n\nTOOLS = {\"find_pii\": find_pii, \"mask\": mask}   # the tool registry: nothing else can run\n\ndef stand_in_model(goal, trace):\n    \"\"\"Picks the next action by rule, where a real model would use judgement. Replies in JSON.\"\"\"\n    used = [s[\"tool\"] for s in trace if \"tool\" in s]\n    if \"find_pii\" not in used:\n        return json.dumps({\"tool\": \"find_pii\", \"args\": {\"text\": goal}})\n    found = next(s[\"result\"] for s in trace if s.get(\"tool\") == \"find_pii\")\n    if found and \"mask\" not in used:\n        return json.dumps({\"tool\": \"mask\", \"args\": {\"text\": goal, \"values\": [f[\"value\"] for f in found]}})\n    last = trace[-1].get(\"result\")\n    return json.dumps({\"finish\": last if isinstance(last, str) else goal})\n\ndef run(goal, model, max_steps=5):\n    trace = []                                    # short-term memory: what happened so far\n    for step in range(1, max_steps + 1):\n        try:\n            action = json.loads(model(goal, trace))\n        except json.JSONDecodeError:\n            trace.append({\"note\": \"the reply was not JSON\"})\n            print(f\"step {step}: the reply was not JSON, so the loop asks again\")\n            continue\n        if \"finish\" in action:\n            print(f\"step {step}: finish\")\n            return action[\"finish\"], trace\n        name = action.get(\"tool\")\n        if name not in TOOLS:\n            trace.append({\"note\": f\"{name} is not an allowed tool\"})\n            print(f\"step {step}: refused {name}\")\n            continue\n        result = TOOLS[name](**action.get(\"args\", {}))\n        trace.append({\"tool\": name, \"result\": result})\n        print(f\"step {step}: {name} -> {result}\")\n    print(\"stopped: the step budget ran out\")\n    return None, trace\n\nanswer, trace = run(\"Call me on 9876543210, my PAN is ABCPJ1234K\", stand_in_model)\nprint(\"answer:\", answer)"
+      "import json, re\n\nPATTERNS = {\"MOBILE\": r\"\\b[6-9]\\d{9}\\b\", \"PAN\": r\"\\b[A-Z]{5}\\d{4}[A-Z]\\b\", \"AADHAAR\": r\"\\b\\d{4} ?\\d{4} ?\\d{4}\\b\"}\n\ndef find_pii(text):\n    \"\"\"Every personal number in the text, with its kind.\"\"\"\n    return [{\"kind\": k, \"value\": m.group()} for k, p in PATTERNS.items() for m in re.finditer(p, text)]\n\ndef mask(text, values):\n    \"\"\"Each value replaced by stars, keeping its last four characters.\"\"\"\n    for v in values:\n        text = text.replace(v, \"*\" * (len(v) - 4) + v[-4:])\n    return text\n\nTOOLS = {\"find_pii\": find_pii, \"mask\": mask}   # the tool registry: nothing else can run\n\ndef stand_in_model(goal, trace):\n    \"\"\"Picks the next action by rule, where a real model would use judgement. Replies in JSON.\"\"\"\n    used = [s[\"tool\"] for s in trace if \"tool\" in s]\n    if \"find_pii\" not in used:\n        return json.dumps({\"tool\": \"find_pii\", \"args\": {\"text\": goal}})\n    found = next(s[\"result\"] for s in trace if s.get(\"tool\") == \"find_pii\")\n    if found and \"mask\" not in used:\n        return json.dumps({\"tool\": \"mask\", \"args\": {\"text\": goal, \"values\": [f[\"value\"] for f in found]}})\n    last = trace[-1].get(\"result\")\n    return json.dumps({\"finish\": last if isinstance(last, str) else goal})\n\ndef run(goal, model, max_steps=5):\n    trace = []                                    # short-term memory: what happened so far\n    for step in range(1, max_steps + 1):\n        try:\n            action = json.loads(model(goal, trace))\n        except json.JSONDecodeError:\n            trace.append({\"note\": \"the reply was not JSON\"})\n            print(f\"step {step}: the reply was not JSON, so the loop asks again\")\n            continue\n        if \"finish\" in action:\n            print(f\"step {step}: finish\")\n            return action[\"finish\"], trace\n        name = action.get(\"tool\")\n        if name not in TOOLS:\n            trace.append({\"note\": f\"{name} is not an allowed tool\"})\n            print(f\"step {step}: refused {name}\")\n            continue\n        try:\n            result = TOOLS[name](**action.get(\"args\", {}))\n        except Exception as error:                # a broken call is a note, not a crash\n            trace.append({\"tool\": name, \"error\": str(error)})\n            print(f\"step {step}: {name} failed: {error}\")\n            continue\n        trace.append({\"tool\": name, \"result\": result})\n        print(f\"step {step}: {name} -> {result}\")\n    print(\"stopped: the step budget ran out\")\n    return None, trace\n\nanswer, trace = run(\"Call me on 9876543210, my PAN is ABCPJ1234K\", stand_in_model)\nprint(\"answer:\", answer)"
      ],
      [
       "x",
@@ -13021,15 +13128,15 @@ window.PART5 = [
     [
      [
       "p",
-      "This stand-in misbehaves: it asks for a tool it may not use, then answers in plain text, then repeats the same call for ever. Run it and watch each limit act."
+      "This stand-in misbehaves: it asks for a tool it may not use, answers in plain text, calls a tool with an input missing, then repeats the same call for ever. Run it and watch each limit act."
      ],
      [
       "code",
-      "def naughty_model(goal, trace):\n    \"\"\"Misbehaves on purpose: a tool it may not use, then text that is not JSON, then the same call for ever.\"\"\"\n    if len(trace) == 0:\n        return json.dumps({\"tool\": \"send_email\", \"args\": {\"to\": \"someone@example.com\"}})\n    if len(trace) == 1:\n        return \"Sure! The next step is to find the numbers.\"\n    return json.dumps({\"tool\": \"find_pii\", \"args\": {\"text\": goal}})\n\nanswer, trace = run(\"my loan number is 4821 7730 9156\", naughty_model, max_steps=5)\nprint(\"answer:\", answer)"
+      "def naughty_model(goal, trace):\n    \"\"\"Misbehaves on purpose: a tool it may not use, text that is not JSON, a call with an input missing, then the same call for ever.\"\"\"\n    if len(trace) == 0:\n        return json.dumps({\"tool\": \"send_email\", \"args\": {\"to\": \"someone@example.com\"}})\n    if len(trace) == 1:\n        return \"Sure! The next step is to find the numbers.\"\n    if len(trace) == 2:\n        return json.dumps({\"tool\": \"mask\", \"args\": {\"text\": goal}})   # forgets the values to mask\n    return json.dumps({\"tool\": \"find_pii\", \"args\": {\"text\": goal}})\n\nanswer, trace = run(\"my loan number is 4821 7730 9156\", naughty_model, max_steps=5)\nprint(\"answer:\", answer)"
      ],
      [
       "x",
-      "Step 1 refuses send_email. Step 2 finds no JSON and asks again. Steps 3 to 5 repeat find_pii, and the step budget stops the run with no answer. Without the budget, this loop would run until someone noticed the bill."
+      "Step 1 refuses send_email. Step 2 finds no JSON and asks again. Step 3 calls mask without the values, and the error goes into the record instead of stopping the run. Steps 4 and 5 repeat find_pii, and the step budget ends the run with no answer. Without the budget, this loop would run until someone noticed the bill."
      ],
      [
       "snag",
@@ -13037,10 +13144,16 @@ window.PART5 = [
        "NameError: name run is not defined",
        "Run the first cell of this chapter, then this one.",
        "The output is not the same",
-       "If you changed max_steps or the stand-in, other steps are expected. The run should still end."
+       "If you changed max_steps or the stand-in, other steps are expected. The run should still end.",
+       "A step says mask failed",
+       "That is step 3 working. The call left out an input, and the loop wrote the error into the record for the model to read."
       ]
      ]
     ]
+   ],
+   [
+    "p",
+    "Every failure becomes a line in the record: a refused tool, a reply that was not JSON, a tool that broke. The model reads that line on its next step and can try again. A crash would end the run and teach it nothing."
    ],
    [
     "h",
@@ -13084,7 +13197,7 @@ window.PART5 = [
    [
     "c",
     "Watch out",
-    "A lesson saved from a bad run becomes a bad instruction later. Save a lesson only after the run passed its checks, and keep the date and the task it came from."
+    "A lesson saved from a bad run becomes a bad instruction later. Worse, text copied from a web page or an email can carry an attacker’s order. Once saved, it comes back in every later task. This is memory poisoning. Save only what a person stated or approved, keep the date and the task it came from, and treat what the notebook returns as information, not orders."
    ],
    [
     "h",
@@ -13093,6 +13206,10 @@ window.PART5 = [
    [
     "p",
     "<strong>Reflection</strong> adds one step before the answer: check the draft against rules. In the cell below the check is a line of code that rejects any run of five digits. A second model could check instead, which costs a call and catches other kinds of mistake."
+   ],
+   [
+    "p",
+    "A check helps only when it has something to check against. Asked only “is this good?”, a model mostly approves its own work. So write the rule down: in code where you can, and as a rubric for a second model where you cannot."
    ],
    [
     "p",
@@ -13147,7 +13264,7 @@ window.PART5 = [
    ],
    [
     "p",
-    "To sum up. An agent is a loop. It asks for the next action as JSON and runs it only if it is in the tool registry. It notes what happened, and stops on finish or on the step budget. Agent memory comes in two kinds, the record of this task and lessons kept for later. Reflection and extra agents can help, and each one adds calls you pay for."
+    "To sum up. An agent is a loop. It runs an action only if it is in the tool registry, notes what happened, errors included, and stops on finish or on the step budget. Agent memory is the record of this task plus lessons kept for later, and the lessons need guarding against memory poisoning. Reflection and extra agents can help, and each adds calls you pay for."
    ],
    [
     "p",
@@ -19866,7 +19983,8 @@ window.EXERCISES5 = [
    the course chapters it retells), and the plan shows them for each week.
 
    Row: [kind, title, who and when, url, why, why in Hinglish]
-     kind  'case' (in the real world) or 'paper' (research)
+     kind  'case' (in the real world), 'paper' (research) or 'learn' (a free
+           course lesson that builds the idea step by step; see the end)
    Links are to the stable page: arXiv abstracts, DOIs, publishers' pages.
    tools/reading-check.mjs checks the shape and that every chapter has both. */
 (function(){
@@ -20534,6 +20652,130 @@ R.c8 = [PMISTD,
   P('The ML Test Score: A Rubric for ML Production Readiness and Technical Debt Reduction', 'Breck et al., Google, 2017', 'https://research.google/pubs/the-ml-test-score-a-rubric-for-ml-production-readiness-and-technical-debt-reduction/',
     'A checklist of tests that shows whether an ML system is ready for production. A good model for your delivery plan’s gates.',
     'Tests ki ek checklist jo dikhati hai ki ML system production ke liye taiyaar hai ya nahi. Aapke delivery plan ke gates ke liye achha namoona.')];
+
+/* ---------- Learn it hands-on (Dec 2026) ----------
+   Free courses to build along with, matched to the chapter that teaches the
+   same idea: the GPU Glossary (Modal), Agentic AI from Scratch and AI
+   Engineering from Scratch. Each lesson was read from its public source on
+   GitHub, and each line says what it adds to the chapter. Row kind 'learn'. */
+const L = (title, who, url, why, hi) => ['learn', title, who, url, why, hi];
+const GG = 'https://modal.com/gpu-glossary/', AG = 'https://agentic-ai-from-scratch.vercel.app/lessons/', AE = 'https://aiengineeringfromscratch.com/learn/';
+const GGW = 'Modal GPU Glossary', AGW = n => 'Agentic AI from Scratch · ' + n, AEW = n => 'AI Engineering from Scratch · ' + n;
+
+/* the three from-scratch chapters (21.5, 22.5, 26.5): both halves, then the hands-on lessons */
+R.ch9t = [
+  C('DeepSeek-V3 Technical Report', 'DeepSeek-AI, December 2024', 'https://arxiv.org/abs/2412.19437',
+    'A real pre-training run in numbers: 14.8 trillion tokens on 2,048 GPUs, about 2.8 million GPU-hours. The loop in this chapter, at full size.',
+    'Ek asli pre-training run, numbers mein: 2,048 GPUs par 14.8 trillion tokens, lagbhag 2.8 million GPU-hours. Is chapter ka loop, poore size par.'),
+  P('Scaling Laws for Neural Language Models', 'Kaplan et al., OpenAI, 2020', 'https://arxiv.org/abs/2001.08361',
+    'Measured how the loss falls, smoothly and predictably, as models, data and computing grow. The scaling law in this chapter starts here.',
+    'Naapa ki models, data aur computing badhne par loss kaise girta hai, aaram se aur andaaze ke mutaabik. Is chapter ka scaling law yahin se shuru hota hai.'),
+  P('Training Compute-Optimal Large Language Models', 'Hoffmann et al., DeepMind, 2022', 'https://arxiv.org/abs/2203.15556',
+    'Found that the large models of the day had seen too little text for their size, and changed how labs split a training budget.',
+    'Paaya ki us samay ke bade models ne apne size ke hisaab se bahut kam text dekha tha, aur labs ka training budget baantne ka tareeka badal diya.'),
+  P('Direct Preference Optimization: Your Language Model is Secretly a Reward Model', 'Rafailov et al., 2023', 'https://arxiv.org/abs/2305.18290',
+    'Preference tuning straight from pairs of answers, with no separate scorer: the DPO in this chapter’s table.',
+    'Jawabon ke jodon se seedhe preference tuning, bina alag scorer ke: is chapter ki table wala DPO.'),
+  L('Optimization: the gradient descent family', AEW('01.08'), AE + 'math-foundations/optimization',
+    'Gradient descent, momentum and Adam built from scratch, and why a step too big bounces while one too small crawls.',
+    'Gradient descent, momentum aur Adam shuru se banaiye, aur dekhiye ki bahut bada step kyon uchhalta hai aur bahut chhota kyon reengta hai.'),
+  L('Pre-training a mini GPT (124M parameters)', AEW('10.04'), AE + 'llms-from-scratch/pre-training-mini-gpt',
+    'Train GPT-2 Small on one GPU in a few hours: 124 million weights, set by the same guess, score and nudge as this chapter.',
+    'Ek GPU par kuch ghanton mein GPT-2 Small train kijiye: 124 million weights, isi chapter ke guess, score aur nudge se set hote hain.'),
+  L('DPO: Direct Preference Optimization', AEW('10.08'), AE + 'llms-from-scratch/dpo',
+    'Why DPO replaced the three-model RLHF pipeline for many teams, and the single training loop that does the job.',
+    'Kai teams ke liye DPO ne teen models wali RLHF pipeline ki jagah kyon li, aur woh ek training loop jo yeh kaam karta hai.')
+];
+R.ch9g = [
+  C('vLLM: Easy, Fast, and Cheap LLM Serving with PagedAttention', 'vLLM team, UC Berkeley, June 2023', 'https://blog.vllm.ai/2023/06/20/vllm.html',
+    'The launch post of the serving software this chapter names: why the KV cache wasted most of its memory, and how small pages fixed it.',
+    'Is chapter mein bataye serving software ki launch post: KV cache apni zyaadatar memory kyon barbaad karta tha, aur chhote pages ne ise kaise theek kiya.'),
+  P('Efficient Memory Management for Large Language Model Serving with PagedAttention', 'Kwon et al., SOSP 2023', 'https://arxiv.org/abs/2309.06180',
+    'The paper behind vLLM. Keeping the KV cache in small pages lets one GPU batch many more users at once.',
+    'vLLM ke peeche ka paper. KV cache ko chhote pages mein rakhne se ek GPU ek saath kahin zyada users ko batch kar paata hai.'),
+  P('Roofline: an insightful visual performance model for multicore architectures', 'Williams, Waterman and Patterson, 2009', 'https://people.eecs.berkeley.edu/~kubitron/cs252/handouts/papers/RooflineVyNoYellow.pdf',
+    'One chart with a chip’s two limits, memory speed and maths speed. Every “memory-bound” you will hear about serving comes from it.',
+    'Ek chart jismein chip ki do seemaayein hain, memory ki speed aur hisaab ki speed. Serving ke baare mein suna har “memory-bound” isi se aata hai.'),
+  L('What does it mean to be memory-bound?', GGW, GG + 'perf/memory-bound',
+    'The sum behind this chapter’s calculator, done for a 1 TB model: one read of every weight per token sets the fastest speed.',
+    'Is chapter ke calculator ke peeche ka hisaab, 1 TB model ke liye: har token par har weight ka ek baar padhna sabse tez speed tay karta hai.'),
+  L('Roofline model', GGW, GG + 'perf/roofline-model',
+    'A GPU’s two roofs, memory and maths, drawn for real chips. Read it next to the arithmetic intensity row in this chapter’s table.',
+    'GPU ki do chhatein, memory aur hisaab, asli chips ke liye bani hui. Ise is chapter ki table mein arithmetic intensity wali line ke saath padhiye.'),
+  L('Inference optimization', AEW('10.12'), AE + 'llms-from-scratch/inference-optimization',
+    'Prefill and decode, then the KV cache, continuous batching, paged memory and speculative decoding, built one at a time.',
+    'Prefill aur decode, phir KV cache, continuous batching, paged memory aur speculative decoding, ek-ek karke banaye gaye.'),
+  L('Quantization: INT8, GPTQ, AWQ, GGUF', AEW('10.11'), AE + 'llms-from-scratch/quantization',
+    '140 GB at 16 bits and 35 GB at 4 bits, the same sums as this chapter, with the methods behind each format.',
+    '16 bits par 140 GB aur 4 bits par 35 GB, is chapter wale hi hisaab, har format ke peeche ke tareekon ke saath.')
+];
+R.ch13s = [AGENTS,
+  C('Spyware Injection Into Your ChatGPT’s Long-Term Memory (SpAIware)', 'Johann Rehberger, 2024', 'https://embracethered.com/blog/posts/2024/chatgpt-macos-app-persistent-data-exfiltration/',
+    'An instruction planted in ChatGPT’s memory came back in every later chat and sent its text to an attacker. The case behind this chapter’s warning about notebooks.',
+    'ChatGPT ki memory mein rakhi gayi ek instruction har agli chat mein laut aayi aur uska text attacker ko bhej diya. Is chapter ki notebook wali chetavani ke peeche ka case.'),
+  P('Large Language Models Cannot Self-Correct Reasoning Yet', 'Huang et al., ICLR 2024', 'https://arxiv.org/abs/2310.01798',
+    'Asked to review their own answers with nothing to check against, models rarely improved and sometimes broke right ones. Why this chapter’s check is code.',
+    'Bina kisi cheez se milaaye apne jawab jaanchne ko kaha gaya, to models kam hi sudhre aur kabhi sahi jawab bhi bigaad diye. Isiliye is chapter ki jaanch code hai.'),
+  P('Self-Refine: Iterative Refinement with Self-Feedback', 'Madaan et al., 2023', 'https://arxiv.org/abs/2303.17651',
+    'The other side: draft, feedback, revise improved many tasks. Read it with Huang et al. and ask what each critic had to check against.',
+    'Doosra pehlu: draft, feedback, sudhaar ne kai kaam behtar kiye. Ise Huang et al. ke saath padhiye aur poochhiye ki har critic ke paas milaane ko kya tha.'),
+  L('The agent loop in 120 lines', AGW('03.01'), AG + '03-the-agent-loop/01-the-agent-loop-in-120-lines/',
+    'This chapter’s loop with a real model switched in by two settings. Like these cells, it runs offline first, against a scripted model.',
+    'Is chapter ka loop, do settings se asli model ke saath. In cells ki tarah yeh bhi pehle offline chalta hai, ek scripted model ke saath.'),
+  L('Tool errors as observations', AGW('02.05'), AG + '02-tool-use/05-tool-errors-as-observations/',
+    'When a tool fails, its error is the only thing the model learns from. How to write errors a model can act on.',
+    'Jab tool fail hota hai, to uska error hi woh cheez hai jisse model seekhta hai. Aise errors kaise likhein jin par model kaam kar sake.'),
+  L('Reflection & self-critique', AGW('06.05'), AG + '06-planning-and-reasoning/05-reflection-self-critique/',
+    'Three critics measured on one task: none, the model judging itself, and a rubric in code. Only the rubric met every rule.',
+    'Ek kaam par teen critics naape gaye: koi nahi, model khud apne ko jaanchta hua, aur code mein ek rubric. Sirf rubric ne har niyam poora kiya.'),
+  L('Memory poisoning & hygiene', AGW('04.11'), AG + '04-memory-and-context/11-memory-poisoning-hygiene/',
+    'Checks when a lesson is saved and when it is read that keep a planted instruction out of an agent’s notebook, and what each check costs.',
+    'Save karte waqt aur padhte waqt ki jaanch jo ek chhupi instruction ko agent ki notebook se bahar rakhti hai, aur har jaanch ki keemat.')
+];
+
+/* the chapters that already teach the idea get the lesson that builds it */
+R.ch9.push(L('Writing a tool dispatcher', AGW('02.03'), AG + '02-tool-use/03-writing-a-tool-dispatcher/',
+  'The six steps between “the model asked for a tool” and “the function ran”, written once so every tool gets them.',
+  '“Model ne tool maanga” aur “function chala” ke beech ke chhah steps, ek baar likhe hue taaki har tool ko mil jaayein.'));
+R.ch115.push(
+  L('Inference metrics: TTFT, TPOT, ITL, goodput, P99', AEW('17.08'), AE + 'infrastructure-and-production/inference-metrics-goodput',
+    'Five numbers that say whether serving works, and why goodput, the share of requests that meet every speed target, matters most for a product.',
+    'Paanch numbers jo batate hain ki serving kaam kar rahi hai ya nahi, aur product ke liye goodput, yaani speed ke har target ko poora karne wali requests ka hissa, sabse zaroori kyon hai.'),
+  L('What does it mean to be memory-bound?', GGW, GG + 'perf/memory-bound',
+    'Why the time per token has a floor: every new token reads every weight once. Chapter 22.5 builds on it.',
+    'Har token ke samay ki ek nichli seema kyon hai: har naya token har weight ek baar padhta hai. Chapter 22.5 isi par aage badhta hai.'));
+R.ch13.push(L('Prompt injection, direct & indirect', AGW('12.02'), AG + '12-safety-and-security/02-prompt-injection-direct-indirect/',
+  'Filters catch the attacks you already thought of. Limits on what the agent can do after reading untrusted text catch the rest.',
+  'Filters woh hamle pakadte hain jinke baare mein aap pehle se soch chuke. Bharose ke bina wala text padhne ke baad agent kya kar sakta hai, us par seemaayein baaki ko pakadti hain.'));
+R.ch14.push(L('LLM-as-judge, carefully', AGW('11.04'), AG + '11-evaluation-and-observability/04-llm-as-judge-carefully/',
+  'A judge can agree with people 67% of the time and still have almost no skill. Measure it against human labels before you trust it.',
+  'Ek judge 67% baar logon se sehmat ho sakta hai aur phir bhi lagbhag koi hunar na rakhe. Bharosa karne se pehle use insaani labels se naapiye.'));
+R.ch10c.push(L('Context is the program', AGW('04.01'), AG + '04-memory-and-context/01-context-is-the-program/',
+  'The model knows only what is in the window now. Choosing what goes in, in what order, and what gets dropped is the real program.',
+  'Model sirf wahi jaanta hai jo abhi window mein hai. Kya andar jaaye, kis kram mein, aur kya hataya jaaye, yahi asli program hai.'));
+R.ch12t.push(L('Human approval gates', AGW('02.08'), AG + '02-tool-use/08-human-approval-gates/',
+  'Decide, call by call, whether a tool runs, waits for a person, or is refused, with rules written from what the model really gets wrong.',
+  'Har call par tay kijiye ki tool chale, kisi insaan ka intezaar kare, ya mana ho, un niyamon se jo model ki asli galtiyon se likhe gaye.'));
+R.ch13a.push(
+  L('Stop conditions & max steps', AGW('03.03'), AG + '03-the-agent-loop/03-stop-conditions-max-steps/',
+    'Every run ends for a reason. Name each one, give it its own stop, and when the budget runs out, still ask for a best answer.',
+    'Har run kisi wajah se khatam hota hai. Har wajah ka naam rakhiye, use apna stop dijiye, aur budget khatam ho jaaye tab bhi sabse achha jawab maangiye.'),
+  L('Orchestrator–worker', AGW('08.02'), AG + '08-multi-agent-systems/02-orchestrator-worker/',
+    'One agent plans, several work in parallel, one writes the answer: the most useful multi-agent pattern, and the easiest to overuse.',
+    'Ek agent plan karta hai, kai saath-saath kaam karte hain, ek jawab likhta hai: sabse kaam ka multi-agent pattern, aur sabse aasaani se zaroorat se zyada use hone wala.'));
+R.ch14p.push(L('Build an MCP server from scratch', AGW('07.03'), AG + '07-model-context-protocol/03-build-an-mcp-server-from-scratch/',
+  'An MCP server is a dispatcher with a contract. Build the small framework once, and every server after it is a few functions.',
+  'MCP server ek contract wala dispatcher hai. Chhota framework ek baar banaiye, aur uske baad har server bas kuch functions hai.'));
+R.ch16e.push(
+  L('Golden tasks & datasets', AGW('11.02'), AG + '11-evaluation-and-observability/02-golden-tasks-datasets/',
+    'Most eval bugs are dataset bugs. Write each task with a reference answer and known wrong answers, and check the set like code.',
+    'Zyaadatar eval bugs dataset ke bugs hote hain. Har task ko ek reference jawab aur jaane-pehchaane galat jawabon ke saath likhiye, aur set ko code ki tarah jaanchiye.'),
+  L('Eval-driven agent development', AEW('14.30'), AE + 'agent-engineering/eval-driven-agent-development',
+    'Evaluation as the outer loop that drives every other choice, in layers that run all the time, not as the last step.',
+    'Evaluation ek bahari loop ki tarah jo har doosra faisla chalata hai, aisi parton mein jo hamesha chalti hain, aakhri step ki tarah nahi.'));
+R.ch17o.push(L('Tracing with OpenTelemetry', AGW('11.06'), AG + '11-evaluation-and-observability/06-tracing-with-opentelemetry/',
+  'An agent’s run as a tree of spans, one for each model call and tool call, with the standard names any tracing tool can read.',
+  'Agent ka run spans ke ek ped ki tarah, har model call aur tool call ke liye ek, un standard naamon ke saath jo koi bhi tracing tool padh sake.'));
 
 window.READING = R;
 })();
@@ -31247,13 +31489,11 @@ Object.assign(window.HING = window.HING || {}, {
  "A model is a very large table of numbers. Serving it means moving those numbers to the GPU’s cores, again and again, as fast as the memory allows.": "Model numbers ki ek bahut badi table hai. Use serve karne ka matlab hai un numbers ko GPU ke cores tak baar-baar pahunchaana, jitni tez memory pahuncha sake.",
  "The pantry door: why writing tokens is slow": "Bhandaar ka darwaaza: tokens likhna dheema kyun hai",
  "A GPU has two speeds. One is how fast its cores do sums, counted in FLOPS, floating-point operations per second. The other is its <strong>memory bandwidth</strong>: how fast it moves bytes from memory to those cores.": "GPU ki do speeds hoti hain. Ek yeh ki uske cores kitni tez hisaab karte hain, jise FLOPS mein ginte hain, yaani har second floating-point operations. Doosri uski <strong>memory bandwidth</strong> hai: woh memory se un cores tak bytes kitni tez pahunchaata hai.",
- "When a model writes, each new token needs every weight once, and only a few sums with each. So the cores sit waiting for the memory. For one user there is a simple upper limit: tokens per second ≈ memory bandwidth ÷ size of the weights in bytes.": "Jab model likhta hai, har naye token ko har weight ek baar chahiye, aur har weight ke saath sirf kuch hisaab. Isliye cores memory ka intezaar karte baithe rehte hain. Ek user ke liye ek seedhi upper limit hai: tokens per second ≈ memory bandwidth ÷ weights ka size bytes mein.",
  "An example. A model with 8 billion weights at 16 bits, 2 bytes each, is 16 GB. An H100 moves about 3.35 TB a second. So it can write at most about 3,350 ÷ 16 ≈ 209 tokens a second for one user. Real systems reach about half to three quarters of that.": "Ek example. 8 billion weights wala model 16 bits par, yaani har weight 2 bytes, 16 GB ka hai. H100 har second lagbhag 3.35 TB pahunchaata hai. Isliye woh ek user ke liye zyada se zyada lagbhag 3,350 ÷ 16 ≈ 209 tokens per second likh sakta hai. Asli systems iske lagbhag aadhe se teen-chauthaai tak pahunchte hain.",
  "About the same, or 32 times slower?": "Lagbhag waisi hi, ya 32 guna dheemi?",
  "Make a guess first. The same GPU now serves 32 users at once instead of one. Is each user’s speed about the same, or 32 times slower?": "Pehle ek guess lagaiye. Wahi GPU ab ek ki jagah 32 users ko ek saath serve karta hai. Kya har user ki speed lagbhag waisi hi hai, ya 32 guna dheemi?",
  "About the same, at first. One read of the weights serves every request in the batch, so the extra users share the cost of the slow part. The notes each user keeps do add up, which the calculator below shows.": "Shuru mein lagbhag waisi hi. Weights ek baar padhne se batch ki har request serve ho jaati hai, isliye extra users dheeme hisse ka kharch baant lete hain. Har user ke notes zaroor judte jaate hain, jo neeche ka calculator dikhata hai.",
  "This is why <strong>batching</strong> matters. Serving software groups requests so that one read of the weights serves all of them. Up to a point, more users cost little extra time, so the total tokens per second rises almost in step with the users.": "Isi liye <strong>batching</strong> maayne rakhti hai. Serving software requests ko group karta hai taaki weights ka ek baar padhna sabko serve kar de. Ek had tak, zyada users se samay thoda hi badhta hai, isliye kul tokens per second lagbhag users ke saath-saath badhte hain.",
- "Reading your prompt is different. The model takes in all the prompt’s tokens at once, so it does many sums for each byte it fetches, and the cores become the limit. This phase is called prefill, and it sets the time to first token from Chapter 11.5. Writing the answer one token at a time is called decode, and it sets the time per token.": "Aapka prompt padhna alag hai. Model prompt ke saare tokens ek saath leta hai, isliye har laaye gaye byte par bahut hisaab karta hai, aur cores seema ban jaate hain. Is phase ko prefill kehte hain, aur yeh Chapter 11.5 ka pehle token tak ka samay tay karta hai. Jawaab ek-ek token likhna decode kehlaata hai, aur yeh har token ka samay tay karta hai.",
  "Will it fit? Memory for weights and notes": "Kya fit hoga? Weights aur notes ke liye memory",
  "The weights must fit in GPU memory: the number of weights times the bytes for each. At 16 bits, 70 billion weights need about 140 GB, more than one 80 GB GPU holds. At 4 bits they need about 35 GB, and they fit.": "Weights GPU memory mein fit hone chahiye: weights ki ginti guna har weight ke bytes. 16 bits par 70 billion weights ko lagbhag 140 GB chahiye, ek 80 GB GPU se zyada. 4 bits par unhe lagbhag 35 GB chahiye, aur woh fit ho jaate hain.",
  "Fewer bits per weight is <strong>quantisation</strong>. It cuts memory and raises speed, because there are fewer bytes to move. It can cost some quality, so rerun your test set from Chapter 22 before you trust it.": "Har weight ke liye kam bits <strong>quantisation</strong> hai. Isse memory ghat’ti hai aur speed badhti hai, kyunki pahunchaane ko kam bytes hote hain. Isse kuch quality ja sakti hai, isliye bharosa karne se pehle Chapter 22 ka apna test set dobara chalaiye.",
@@ -31279,7 +31519,6 @@ Object.assign(window.HING = window.HING || {}, {
  "Word": "Shabd",
  "Where you hear it": "Kahan sunenge",
  "CUDA": "CUDA",
- "NVIDIA’s way to write programs for its GPUs": "NVIDIA ke GPUs ke liye programs likhne ka tareeka",
  "Job posts and vendor talks": "Job posts aur vendor ki baatein",
  "Kernel": "Kernel",
  "One small program that runs on the GPU, across thousands of threads": "Ek chhota program jo GPU par hazaaron threads mein chalta hai",
@@ -31291,7 +31530,6 @@ Object.assign(window.HING = window.HING || {}, {
  "Sums done for each byte fetched: low means the memory is the limit, high means the cores are": "Har laaye gaye byte par kitne hisaab: kam matlab seema memory hai, zyada matlab cores",
  "Why decode is slow and prefill is not": "Decode dheema kyun hai aur prefill kyun nahi",
  "Occupancy": "Occupancy",
- "How full the GPU’s workshops are kept": "GPU ki workshops kitni bhari rakhi jaati hain",
  "Tuning talks about utilisation": "Utilisation par tuning ki baatein",
  "NVLink": "NVLink",
  "The fast link that joins GPUs in one server": "Woh tez link jo ek server ke GPUs ko jodta hai",
@@ -31300,7 +31538,6 @@ Object.assign(window.HING = window.HING || {}, {
  "Splitting one GPU into smaller ones for small models": "Ek GPU ko chhote models ke liye chhote GPUs mein baantna",
  "Cloud price lists": "Cloud ki price lists",
  "The H100 figures, about 3.35 TB a second and 80 GB, are from NVIDIA’s data sheet. Newer GPUs move more bytes a second, and the method stays the same.": "H100 ke aankde, lagbhag 3.35 TB per second aur 80 GB, NVIDIA ki data sheet se hain. Naye GPUs har second zyada bytes pahunchaate hain, aur tareeka wahi rehta hai.",
- "To sum up. A GPU runs a model as billions of small sums. When it writes tokens, memory bandwidth usually sets the speed, so for one user tokens per second ≈ bandwidth ÷ bytes of weights. Batching shares that cost across users. Quantisation and the KV cache decide what fits. Hosting pays only when the GPU stays busy.": "Saar mein. GPU model ko arabon chhote hisaabon ki tarah chalata hai. Jab woh tokens likhta hai, tab aksar memory bandwidth speed tay karti hai, isliye ek user ke liye tokens per second ≈ bandwidth ÷ weights ke bytes. Batching yeh kharch users mein baant deti hai. Quantisation aur KV cache tay karte hain ki kya fit hoga. Hosting tabhi faayde ki hai jab GPU busy rahe.",
  "Next, Chapter 23 decides what goes into the model’s context window on each request.": "Aage, Chapter 23 tay karta hai ki har request par model ki context window mein kya jaata hai.",
  "Write the serving estimate": "Serving estimate likhiye",
  "Your team will be asked whether to keep paying an API or to run a model yourselves. In this chapter you saw why memory sets the speed, what fits on a GPU, and how idle hours change the cost. Now put your own project’s numbers on one page.": "Aapki team se poocha jaayega ki API ka paisa dete rahein ya khud model chalaayein. Is chapter mein aapne dekha ki speed memory kyun tay karti hai, GPU par kya fit hota hai, aur khaali ghante kharch kaise badalte hain. Ab apne project ke numbers ek page par rakhiye.",
@@ -31352,8 +31589,6 @@ Object.assign(window.HING = window.HING || {}, {
  "Runs it, crashes, or refuses?": "Chalayega, crash hoga, ya mana karega?",
  "Make a guess first. A model asks for a tool called send_email, which is not in TOOLS. Will the loop run it, crash, or refuse and carry on?": "Pehle ek guess lagaiye. Model send_email naam ka tool maangta hai, jo TOOLS mein nahi hai. Kya loop use chalayega, crash hoga, ya mana karke aage badhega?",
  "It refuses and carries on. The loop only runs names in TOOLS, writes the refusal into the record, and the model sees it on the next step. A rule in code holds even when the model asks politely.": "Woh mana karke aage badhta hai. Loop sirf TOOLS ke naam chalata hai, inkaar ko record mein likhta hai, aur model agle step par use dekhta hai. Code mein likha niyam tab bhi tikta hai jab model tameez se maange.",
- "This stand-in misbehaves: it asks for a tool it may not use, then answers in plain text, then repeats the same call for ever. Run it and watch each limit act.": "Yeh stand-in jaan-boojhkar galat karta hai: pehle aisa tool maangta hai jo use nahi milna chahiye, phir saade text mein jawaab deta hai, phir wahi call hamesha dohraata hai. Ise chalaiye aur har seema ko kaam karte dekhiye.",
- "Step 1 refuses send_email. Step 2 finds no JSON and asks again. Steps 3 to 5 repeat find_pii, and the step budget stops the run with no answer. Without the budget, this loop would run until someone noticed the bill.": "Step 1 send_email ko mana karta hai. Step 2 ko JSON nahi milta aur woh dobara poochta hai. Steps 3 se 5 find_pii dohraate hain, aur step budget run ko bina jawaab ke rok deta hai. Budget ke bina yeh loop tab tak chalta jab tak kisi ka dhyaan bill par na jaata.",
  "NameError: name run is not defined": "NameError: name run is not defined",
  "Run the first cell of this chapter, then this one.": "Is chapter ka pehla cell chalaiye, phir yeh.",
  "The output is not the same": "Output waisa nahi hai",
@@ -31369,7 +31604,6 @@ Object.assign(window.HING = window.HING || {}, {
  "Other lessons come back": "Doosre sabak aate hain",
  "If you added or changed lessons, a different pair is expected.": "Agar aapne sabak jode ya badle, to alag jodi aana normal hai.",
  "Give the agent a notebook": "Agent ko ek notebook dijiye",
- "A lesson saved from a bad run becomes a bad instruction later. Save a lesson only after the run passed its checks, and keep the date and the task it came from.": "Kharab run se save hua sabak baad mein kharab instruction ban jaata hai. Sabak tabhi save kijiye jab run apni jaanch mein paas ho, aur uski taareekh aur kaam saath rakhiye.",
  "A check before the answer, and a team of agents": "Jawaab se pehle jaanch, aur agents ki team",
  "<strong>Reflection</strong> adds one step before the answer: check the draft against rules. In the cell below the check is a line of code that rejects any run of five digits. A second model could check instead, which costs a call and catches other kinds of mistake.": "<strong>Reflection</strong> jawaab se pehle ek step jodta hai: draft ko niyamon se jaanchiye. Neeche ke cell mein jaanch code ki ek line hai jo paanch ankon ki kisi bhi lagaataar line ko rad karti hai. Iski jagah ek doosra model jaanch sakta hai, jiski ek call lagti hai aur jo doosri tarah ki galtiyaan pakadta hai.",
  "An orchestrator, from the table in Chapter 26, splits a task and hands the parts to workers. Here it gives each message in an inbox to its own worker agent, checks each answer, and counts every call to the model.": "Orchestrator, Chapter 26 ki table se, kaam ko baant kar hisse workers ko deta hai. Yahan woh inbox ke har message ko uske apne worker agent ko deta hai, har jawaab jaanchta hai, aur model ki har call ginta hai.",
@@ -31382,7 +31616,6 @@ Object.assign(window.HING = window.HING || {}, {
  "Run the agent on three messages of your own: one plain, one with two numbers, and one that tempts it toward a tool it does not have. For each, write the steps, where it stopped and why.": "Agent ko apne teen messages par chalaiye: ek saada, ek do numbers wala, aur ek jo use aise tool ki taraf lalchaaye jo uske paas nahi hai. Har ek ke liye steps likhiye, kahan ruka aur kyun.",
  "Message 1: … steps, stopped because … Message 2: … Message 3: …": "Message 1: … steps, ruka kyunki … Message 2: … Message 3: …",
  "A strong answer names the limit that stopped each run: finish, a refusal, or the step budget. If a run stopped on the budget, the stand-in looped. A real model can do the same, which is why the budget exists.": "Achha jawaab us seema ka naam leta hai jisne har run roka: finish, inkaar, ya step budget. Agar koi run budget par ruka, to stand-in loop mein phansa tha. Asli model bhi aisa kar sakta hai, isi liye budget hai.",
- "To sum up. An agent is a loop. It asks for the next action as JSON and runs it only if it is in the tool registry. It notes what happened, and stops on finish or on the step budget. Agent memory comes in two kinds, the record of this task and lessons kept for later. Reflection and extra agents can help, and each one adds calls you pay for.": "Saar mein. Agent ek loop hai. Woh agla action JSON mein maangta hai aur use tabhi chalaata hai jab woh tool registry mein ho. Woh jo hua use likhta hai, aur finish ya step budget par rukta hai. Agent memory do tarah ki hoti hai: is kaam ka record, aur baad ke liye rakhe sabak. Reflection aur extra agents madad kar sakte hain, aur har ek aisi calls jodta hai jinka paisa lagta hai.",
  "Next, Chapter 27 shows a standard way to connect an agent to tools, like one plug shape that fits every socket.": "Aage, Chapter 27 agent ko tools se jodne ka ek standard tareeka dikhata hai, jaise ek plug ka shape jo har socket mein fit ho.",
  "Swap in a real model, and measure what it adds": "Asli model lagaaiye, aur naapiye ki woh kya jodta hai",
  "The stand-in picks actions by rule, so it never surprises you. A real model picks by judgement, so it can be smarter and also stranger. In this chapter you wrote the loop, its tool registry, its memory and its check. Now keep that loop exactly as it is and change only the model.": "Stand-in niyam se action chunta hai, isliye woh kabhi chaunkaata nahi. Asli model samajh se chunta hai, isliye woh zyada samajhdaar bhi ho sakta hai aur zyada ajeeb bhi. Is chapter mein aapne loop, uski tool registry, memory aur jaanch likhi. Ab us loop ko bilkul waisa hi rakhiye aur sirf model badaliye.",
@@ -31395,7 +31628,34 @@ Object.assign(window.HING = window.HING || {}, {
  "A real-model version of the loop with the same tools, budget and checks.": "Loop ka asli-model version, wahi tools, budget aur jaanch ke saath.",
  "Twenty sentences run through both versions.": "Bees sentences dono versions se chalaaye hue.",
  "Steps, refusals, stops and correctness for each run.": "Har run ke steps, inkaar, rukna aur sahi-galat.",
- "A paragraph that says whether the real model earns its cost, with numbers.": "Ek paragraph jo numbers ke saath bataye ki asli model apna kharch kamaata hai ya nahi."
+ "A paragraph that says whether the real model earns its cost, with numbers.": "Ek paragraph jo numbers ke saath bataye ki asli model apna kharch kamaata hai ya nahi.",
+ "This stand-in misbehaves: it asks for a tool it may not use, answers in plain text, calls a tool with an input missing, then repeats the same call for ever. Run it and watch each limit act.": "Yeh stand-in jaan-boojh kar galat karta hai: aisa tool maangta hai jo use nahi milna chahiye, saadi bhasha mein jawab deta hai, ek input chhod kar tool bulata hai, phir wahi call hamesha dohraata hai. Chalaiye aur har seema ko kaam karte dekhiye.",
+ "Step 1 refuses send_email. Step 2 finds no JSON and asks again. Step 3 calls mask without the values, and the error goes into the record instead of stopping the run. Steps 4 and 5 repeat find_pii, and the step budget ends the run with no answer. Without the budget, this loop would run until someone noticed the bill.": "Step 1 send_email ko mana karta hai. Step 2 ko JSON nahi milta to woh dobara poochhta hai. Step 3 values ke bina mask bulata hai, aur error run rokne ki jagah record mein jaata hai. Steps 4 aur 5 find_pii dohraate hain, aur step budget run ko bina jawab ke khatam karta hai. Budget ke bina yeh loop tab tak chalta jab tak koi bill na dekh leta.",
+ "A step says mask failed": "Ek step kehta hai mask failed",
+ "That is step 3 working. The call left out an input, and the loop wrote the error into the record for the model to read.": "Yeh step 3 ka sahi kaam hai. Call mein ek input chhoot gaya tha, aur loop ne error record mein likh diya taaki model use padh sake.",
+ "Every failure becomes a line in the record: a refused tool, a reply that was not JSON, a tool that broke. The model reads that line on its next step and can try again. A crash would end the run and teach it nothing.": "Har failure record mein ek line ban jaati hai: mana kiya gaya tool, JSON na hone wala jawab, toota hua tool. Model agle step par woh line padhta hai aur dobara koshish kar sakta hai. Crash run ko khatam kar deta aur use kuch nahi sikhaata.",
+ "A lesson saved from a bad run becomes a bad instruction later. Worse, text copied from a web page or an email can carry an attacker’s order. Once saved, it comes back in every later task. This is memory poisoning. Save only what a person stated or approved, keep the date and the task it came from, and treat what the notebook returns as information, not orders.": "Kharab run se save hua sabak baad mein ek kharab instruction ban jaata hai. Usse bhi bura, web page ya email se copy kiya text kisi attacker ka hukm le kar aa sakta hai. Ek baar save hone par woh har agle task mein laut aata hai. Ise memory poisoning kehte hain. Sirf wahi save kijiye jo kisi insaan ne kaha ya manzoor kiya, uski taareekh aur task saath rakhiye, aur notebook jo lautaye use jaankari maaniye, hukm nahi.",
+ "A check helps only when it has something to check against. Asked only “is this good?”, a model mostly approves its own work. So write the rule down: in code where you can, and as a rubric for a second model where you cannot.": "Jaanch tabhi kaam aati hai jab uske paas milaane ko kuch ho. Sirf “kya yeh achha hai?” poochhne par model zyaadatar apna hi kaam theek bata deta hai. Isliye niyam likh dijiye: jahan ho sake code mein, aur jahan na ho sake wahan doosre model ke liye ek rubric ke roop mein.",
+ "To sum up. An agent is a loop. It runs an action only if it is in the tool registry, notes what happened, errors included, and stops on finish or on the step budget. Agent memory is the record of this task plus lessons kept for later, and the lessons need guarding against memory poisoning. Reflection and extra agents can help, and each adds calls you pay for.": "Saar mein. Agent ek loop hai. Woh koi action tabhi chalata hai jab woh tool registry mein ho, jo hua use errors samet likhta hai, aur finish par ya step budget khatam hone par rukta hai. Agent memory is task ka record hai aur baad ke liye rakhe sabak bhi, aur sabakon ko memory poisoning se bachana padta hai. Reflection aur extra agents madad kar sakte hain, aur har ek ke calls ka paisa lagta hai.",
+ "Memory poisoning": "Memory poisoning",
+ "An attack that plants an instruction in an agent’s long-term memory, so it comes back in every later task. Save only what a person stated or approved, with where it came from.": "Ek hamla jo agent ki long-term memory mein ek instruction rakh deta hai, taaki woh har agle task mein laut aaye. Sirf wahi save kijiye jo kisi insaan ne kaha ya manzoor kiya, saath mein woh kahan se aaya.",
+ "When a model writes, each new token needs every weight once, and only a few sums with each. So the cores sit waiting for the memory, and engineers call the job memory-bound. For one user there is a simple upper limit: tokens per second ≈ memory bandwidth ÷ size of the weights in bytes.": "Jab model likhta hai, to har naye token ko har weight ek baar chahiye, aur har ek ke saath bas thode se hisaab. Isliye cores memory ka intezaar karte baithe rehte hain, aur engineers is kaam ko memory-bound kehte hain. Ek user ke liye ek seedhi upari seema hai: tokens prati second ≈ memory bandwidth ÷ weights ka size bytes mein.",
+ "Reading your prompt is different. The model takes in all the prompt’s tokens at once, so it does many sums for each byte it fetches, and the cores become the limit: the job is compute-bound. This phase is called prefill, and it sets the time to first token from Chapter 11.5. Writing the answer one token at a time is called decode, and it sets the time per token.": "Aapka prompt padhna alag hai. Model prompt ke saare tokens ek saath leta hai, isliye har laaye gaye byte par bahut hisaab karta hai, aur cores seema ban jaate hain: kaam compute-bound hai. Is hisse ko prefill kehte hain, aur yeh Chapter 11.5 ka time to first token tay karta hai. Jawab ek-ek token likhna decode kehlaata hai, aur yeh har token ka samay tay karta hai.",
+ "Be careful with the word busy. The utilisation figure in nvidia-smi counts the time when any work runs on the GPU, not how much of the GPU does it. A job that uses one of an H100’s 132 workshops can still show 100%. For cost, count the tokens served in an hour instead.": "“Busy” shabd se saavdhaan rahiye. nvidia-smi ka utilisation figure woh samay ginta hai jab GPU par koi bhi kaam chal raha ho, yeh nahi ki GPU ka kitna hissa kaam kar raha hai. H100 ke 132 workshops mein se sirf ek use karne wala kaam bhi 100% dikha sakta hai. Kharch ke liye, iske bajaye ek ghante mein serve hue tokens giniye.",
+ "<strong>Speculative decoding</strong> lets a small model draft a few tokens and the big model check them all in one pass. When the drafts are right, one read of the weights gives several tokens, so answers arrive sooner.": "<strong>Speculative decoding</strong> mein ek chhota model kuch tokens ka draft banata hai aur bada model unhe ek hi baar mein jaanch leta hai. Jab draft sahi hote hain, to weights ke ek baar padhne se kai tokens milte hain, isliye jawab jaldi aate hain.",
+ "NVIDIA’s platform for programming its GPUs: the language, the libraries and the drivers": "NVIDIA ka apne GPUs ki programming ka platform: bhasha, libraries aur drivers",
+ "How many groups of threads (warps) each workshop keeps running, against the most it can hold": "Har workshop threads ke kitne groups (warps) chalaata rehta hai, jitne woh zyada se zyada rakh sakta hai unke muqable",
+ "Memory-bound, compute-bound": "Memory-bound, compute-bound",
+ "Which limit a job hits first: moving bytes, or doing sums. Writing tokens is usually memory-bound; reading the prompt, compute-bound": "Kaam pehle kaunsi seema se takraata hai: bytes laana, ya hisaab karna. Tokens likhna aksar memory-bound hota hai; prompt padhna compute-bound",
+ "Every serving discussion": "Serving ki har baatcheet",
+ "Roofline": "Roofline",
+ "A chart of a chip’s two limits, memory speed and maths speed, that shows which one a job hits": "Chip ki do seemaon, memory ki speed aur hisaab ki speed, ka chart jo dikhata hai ki kaam kis se takraata hai",
+ "GPU performance talks": "GPU performance ki baatein",
+ "Goodput": "Goodput",
+ "Requests per second that meet every speed target: the throughput your users actually feel": "Har second woh requests jo speed ke har target ko poora karein: woh throughput jo aapke users sach mein mehsoos karte hain",
+ "Load tests and serving dashboards": "Load tests aur serving dashboards",
+ "To sum up. A GPU runs a model as billions of small sums. When it writes tokens the job is memory-bound, so for one user tokens per second ≈ bandwidth ÷ bytes of weights. Batching shares that cost across users, and speculative decoding gets several tokens from one read. Quantisation and the KV cache decide what fits. Hosting pays only when the GPU stays busy with tokens served.": "Saar mein. GPU model ko arabon chhote hisaabon ki tarah chalaata hai. Tokens likhte waqt kaam memory-bound hota hai, isliye ek user ke liye tokens prati second ≈ bandwidth ÷ weights ke bytes. Batching yeh kharch users mein baant deta hai, aur speculative decoding ek baar padhne se kai tokens nikaal leta hai. Quantisation aur KV cache tay karte hain ki kya fit hoga. Hosting tabhi faayde ki hai jab GPU serve kiye tokens se busy rahe.",
+ "The size of each nudge is the learning rate, the setting that matters most in training. Too big, and the weights jump past the answer, as the warning under the cell says. Too small, and training crawls. Large models use Adam, a method that sets a separate step size for each weight as training goes.": "Har nudge ka size learning rate hai, training ki sabse zaroori setting. Bahut bada ho, to weights jawab ke paar kood jaate hain, jaisa cell ke neeche ki chetavani kehti hai. Bahut chhota ho, to training reengti hai. Bade models Adam use karte hain, ek tareeka jo training ke dauraan har weight ke liye alag step size tay karta hai."
 });
 
 /* Hinglish for the glossary terms of Chapters 21.5, 22.5 and 26.5 (Dec 2026). Keyed on the English. */
@@ -31715,6 +31975,12 @@ Object.assign(window.HING = window.HING || {}, {
     "Aapne pehle product ka kaam kiya hai, isliye Experienced route theek baithta hai: product chapters chhote refresher quizzes ban jaate hain.",
   "Start with the Full route: it builds the product habits the AI chapters lean on.":
     "Full route se shuru kijiye: yeh woh product aadatein banaata hai jin par AI chapters tike hain."
+});
+
+/* Hinglish for the pass against the three reference sources (Dec 2026): the GPU
+   Glossary, Agentic AI from Scratch and AI Engineering from Scratch. Keyed on the English. */
+Object.assign(window.HING = window.HING || {}, {
+ "Learn it hands-on": "Haath se seekhiye"
 });
 
 /* Hinglish for the Dec 2026 UX audit changes (menu, course tabs, lesson folds). Keyed on the English. */
@@ -65044,6 +65310,7 @@ function readingBlock(id){
   };
   group('case','In the real world');
   group('paper','Research');
+  group('learn','Learn it hands-on');
   return sec;
 }
 

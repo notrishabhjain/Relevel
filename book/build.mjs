@@ -264,7 +264,7 @@ const UI = {
     boxes: { key: 'Key idea', def: 'Definition', example: 'Worked example', case: 'Case', watch: 'Common mistake' }, switchTo: 'Hinglish', switchTitle: 'Read this in Hinglish', front: 'Front and back', theStory: 'The story',
     scrollTop: 'Back to top', fromThe: 'From the book', readEdition: 'This is the reading edition. The exercises, tools and tracking live in the course app, and every story here says which app chapters it retells.',
     openApp: 'Open the course app', otherEdition: 'Hinglish edition', carryHint: 'To take with you', meet: 'Words you will meet', pagerKinds: 'Previous and next story', filterOn: 'Showing stories that match',
-    deeper: 'Go deeper', deeperSub: 'Where this story’s ideas decided something in the real world, and the research they come from.', inWorld: 'In the real world', research: 'Research'
+    deeper: 'Go deeper', deeperSub: 'Where this story’s ideas decided something in the real world, the research they come from, and free lessons that build them step by step.', inWorld: 'In the real world', research: 'Research', learn: 'Learn it hands-on'
   },
   hi: {
     lang: 'hi', edition: 'Padhne wala edition (Hinglish)', skip: 'Seedhe text par jaaiye', contents: 'Vishay-soochi', smaller: 'Chhota text', larger: 'Bada text',
@@ -282,7 +282,7 @@ const UI = {
     boxes: { key: 'Mukhya vichaar', def: 'Paribhasha', example: 'Hal kiya hua udaharan', case: 'Case', watch: 'Aam galti' }, switchTo: 'English', switchTitle: 'Read this in English', front: 'Shuru aur ant', theStory: 'Kahani',
     scrollTop: 'Upar jaaiye', fromThe: 'Kitaab se', readEdition: 'Yeh padhne wala edition hai. Exercises, tools aur tracking course app mein hain, aur har kahani batati hai ki woh app ke kaun se chapters ko sunati hai.',
     openApp: 'Course app kholiye', otherEdition: 'English edition', carryHint: 'Saath le jaane layak', meet: 'Jin shabdon se milenge', pagerKinds: 'Pichhli aur agli kahani', filterOn: 'Milti-julti kahaniyan',
-    deeper: 'Aur gehraai mein', deeperSub: 'Kahan is kahani ke ideas ne asli duniya mein kuch tay kiya, aur woh kis research se aate hain.', inWorld: 'Asli duniya mein', research: 'Research'
+    deeper: 'Aur gehraai mein', deeperSub: 'Kahan is kahani ke ideas ne asli duniya mein kuch tay kiya, woh kis research se aate hain, aur muft lessons jo unhe step-by-step banate hain.', inWorld: 'Asli duniya mein', research: 'Research', learn: 'Haath se seekhiye'
   }
 };
 
@@ -454,7 +454,7 @@ ${parts.join('\n')}
     if (!rows.length) return '';
     const li = r => `<li><a href="${esc(r[3])}" target="_blank" rel="noopener">${esc(r[1])}</a> <span class="who">· ${esc(r[2])}</span><p>${esc(lang === 'hi' && r[5] ? r[5] : r[4])}</p></li>`;
     const part = (kind, title) => { const xs = rows.filter(r => r[0] === kind).slice(0, 4); return xs.length ? `<h3>${title}</h3><ul>${xs.map(li).join('')}</ul>` : ''; };
-    return `<aside class="deeper" aria-label="${ui.deeper}"><h2>${ui.deeper}</h2><p class="sub">${ui.deeperSub}</p>${part('case', ui.inWorld)}${part('paper', ui.research)}</aside>`;
+    return `<aside class="deeper" aria-label="${ui.deeper}"><h2>${ui.deeper}</h2><p class="sub">${ui.deeperSub}</p>${part('case', ui.inWorld)}${part('paper', ui.research)}${part('learn', ui.learn)}</aside>`;
   };
   /* The step after this one on the route: usually the app chapter that
      practises what this chapter told as a story. */

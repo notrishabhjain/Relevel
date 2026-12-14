@@ -161,7 +161,7 @@ console.log('\n— the from-scratch chapters run, and print what they promise �
 for (const [id, want] of [
   ['ch9t', [/after 'the': \{'bill': 3, 'app': 1\}[\s\S]*the bill is due on friday/, /loss 0\.85[\s\S]*loss 0\.96[\s\S]*loss 1\.97/, /step 12: chance of 'bill' = 0\.75, loss = 0\.562/]],
   ['ch9g', [/weights 16 GB \+ notes 4\.2 GB; fits on one GPU: True[\s\S]*about ₹87 per million tokens/]],
-  ['ch13s', [/step 2: mask -> Call me on \*{6}3210, my PAN is \*{6}234K[\s\S]*step 3: finish/, /step 1: refused send_email[\s\S]*stopped: the step budget ran out/, /recalled: Loan numbers/, /model calls: 8/]]]) {
+  ['ch13s', [/step 2: mask -> Call me on \*{6}3210, my PAN is \*{6}234K[\s\S]*step 3: finish/, /step 1: refused send_email[\s\S]*step 3: mask failed[\s\S]*stopped: the step budget ran out/, /recalled: Loan numbers/, /model calls: 8/]]]) {
   await page.goto(BASE + '/app/#/ch/' + id);
   await page.waitForSelector('.prose .pycell');
   const cells = page.locator('.prose .pycell');
@@ -169,6 +169,8 @@ for (const [id, want] of [
   for (let i = 0; i < want.length; i++) outs.push(await runCell(cells.nth(i)));
   const miss = want.filter((re, i) => !re.test(outs[i] || ''));
   ok(!miss.length && !/Traceback/.test(outs.join('')), id + ': every cell runs with no key and prints what the chapter says', miss.map(String).join(' ') + ' ' + outs.join(' | ').slice(0, 300));
+  const rd = await page.evaluate(() => ({ heads: [...document.querySelectorAll('#reading .rdh')].map(x => x.textContent), learn: document.querySelectorAll('#reading ul.rdlist')[2]?.querySelectorAll('a').length || 0 }));
+  ok(rd.heads.join('|') === 'In the real world|Research|Learn it hands-on' && rd.learn >= 3, id + ': goes deeper with the real world, the research and three or more hands-on lessons', JSON.stringify(rd));
 }
 
 console.log('\n— the course’s code runs unchanged —');

@@ -141,6 +141,15 @@ console.log('\n— the words Listen reads —');
 
 const base = process.env.BASE;
 if (base) {
+  console.log('\n— going deeper, hands-on —');
+  {
+    const f36 = B.chapters.find(c => /^36-/.test(c.file)).file;
+    const en = read(f36), hi = fs.readFileSync(p.join(OUT, 'hi', f36), 'utf8');
+    ok(/<h3>In the real world<\/h3>[\s\S]*<h3>Research<\/h3>[\s\S]*<h3>Learn it hands-on<\/h3>/.test(en) && /agentic-ai-from-scratch\.vercel\.app\/lessons\//.test(en),
+      'a story ends with the real world, the research, and the free lessons that build it step by step');
+    ok(/<h3>Haath se seekhiye<\/h3>/.test(hi), 'and the Hinglish edition says so in Hinglish');
+  }
+
   console.log('\n— in a browser —');
   const HERE = '/opt/pw-browsers/chromium';
   const browser = await chromium.launch(fs.existsSync(HERE) ? { executablePath: HERE } : {});

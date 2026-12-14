@@ -6,6 +6,12 @@ import fs from 'node:fs';
 const B = process.env.BASE || 'http://127.0.0.1:8788';
 let pass = 0, fail = 0;
 const ok = (c, m, extra) => { c ? (pass++, console.log('  ok  ', m)) : (fail++, console.log('  FAIL', m, extra ?? '')); };
+{
+  const html = fs.readFileSync(new URL('../dist/site/plan/index.html', import.meta.url), 'utf8');
+  const n = (html.match(/>Hands-on: /g) || []).length;
+  ok(n >= 8 && /agentic-ai-from-scratch\.vercel\.app\/lessons\/03-the-agent-loop/.test(html) && /modal\.com\/gpu-glossary\//.test(html),
+    'the weeks link the free lessons that build their chapters, under Going further', String(n));
+}
 
 const HERE = '/opt/pw-browsers/chromium';
 const browser = await chromium.launch(fs.existsSync(HERE) ? { executablePath: HERE } : {});

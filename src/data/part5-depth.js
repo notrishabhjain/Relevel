@@ -219,6 +219,10 @@
    ],
    [
     "p",
+    "The size of each nudge is the learning rate, the setting that matters most in training. Too big, and the weights jump past the answer, as the warning under the cell says. Too small, and training crawls. Large models use Adam, a method that sets a separate step size for each weight as training goes."
+   ],
+   [
+    "p",
     "The same loop, run on trillions of tokens by thousands of chips for weeks, is pre-training. Chapter 22.5 shows those chips and what they cost to run."
    ],
    [
@@ -434,7 +438,7 @@
    ],
    [
     "p",
-    "When a model writes, each new token needs every weight once, and only a few sums with each. So the cores sit waiting for the memory. For one user there is a simple upper limit: tokens per second ≈ memory bandwidth ÷ size of the weights in bytes."
+    "When a model writes, each new token needs every weight once, and only a few sums with each. So the cores sit waiting for the memory, and engineers call the job memory-bound. For one user there is a simple upper limit: tokens per second ≈ memory bandwidth ÷ size of the weights in bytes."
    ],
    [
     "p",
@@ -456,7 +460,7 @@
    ],
    [
     "p",
-    "Reading your prompt is different. The model takes in all the prompt’s tokens at once, so it does many sums for each byte it fetches, and the cores become the limit. This phase is called prefill, and it sets the time to first token from Chapter 11.5. Writing the answer one token at a time is called decode, and it sets the time per token."
+    "Reading your prompt is different. The model takes in all the prompt’s tokens at once, so it does many sums for each byte it fetches, and the cores become the limit: the job is compute-bound. This phase is called prefill, and it sets the time to first token from Chapter 11.5. Writing the answer one token at a time is called decode, and it sets the time per token."
    ],
    [
     "h",
@@ -514,6 +518,11 @@
     "When the GPU is always busy, hosting costs about the price per hour ÷ (tokens per second × 3,600) × 1,000,000 per million tokens. Divide that by the share of the hour it is really busy. A few minutes of use an hour makes the API the cheaper choice, because you pay for the idle time too."
    ],
    [
+    "c",
+    "Watch out",
+    "Be careful with the word busy. The utilisation figure in nvidia-smi counts the time when any work runs on the GPU, not how much of the GPU does it. A job that uses one of an H100’s 132 workshops can still show 100%. For cost, count the tokens served in an hour instead."
+   ],
+   [
     "p",
     "For small open-weight models, API prices are often only a few rupees per million tokens. Providers keep their GPUs full with many customers, which one team rarely can. Hosting wins when your traffic is steady and large, when data must stay inside, or when you need a model nobody sells."
    ],
@@ -522,7 +531,8 @@
     [
      "<strong>Serverless GPUs</strong> start when a request comes and stop after it. You pay only while busy, but the first request waits while the model loads, a cold start that can take tens of seconds.",
      "<strong>Serving software</strong> such as vLLM or TensorRT-LLM does the batching, keeps the KV cache in small pages and streams the tokens. You choose it and set it up, and you do not write it.",
-     "<strong>Mixture-of-experts models</strong> hold many weights but use only some of them for each token. They need memory for all of them, and run at about the speed of the part they use."
+     "<strong>Mixture-of-experts models</strong> hold many weights but use only some of them for each token. They need memory for all of them, and run at about the speed of the part they use.",
+     "<strong>Speculative decoding</strong> lets a small model draft a few tokens and the big model check them all in one pass. When the drafts are right, one read of the weights gives several tokens, so answers arrive sooner."
     ]
    ],
    [
@@ -555,7 +565,7 @@
     [
      [
       "CUDA",
-      "NVIDIA’s way to write programs for its GPUs",
+      "NVIDIA’s platform for programming its GPUs: the language, the libraries and the drivers",
       "Job posts and vendor talks"
      ],
      [
@@ -574,8 +584,18 @@
       "Why decode is slow and prefill is not"
      ],
      [
+      "Memory-bound, compute-bound",
+      "Which limit a job hits first: moving bytes, or doing sums. Writing tokens is usually memory-bound; reading the prompt, compute-bound",
+      "Every serving discussion"
+     ],
+     [
+      "Roofline",
+      "A chart of a chip’s two limits, memory speed and maths speed, that shows which one a job hits",
+      "GPU performance talks"
+     ],
+     [
       "Occupancy",
-      "How full the GPU’s workshops are kept",
+      "How many groups of threads (warps) each workshop keeps running, against the most it can hold",
       "Tuning talks about utilisation"
      ],
      [
@@ -587,6 +607,11 @@
       "MIG",
       "Splitting one GPU into smaller ones for small models",
       "Cloud price lists"
+     ],
+     [
+      "Goodput",
+      "Requests per second that meet every speed target: the throughput your users actually feel",
+      "Load tests and serving dashboards"
      ]
     ]
    ],
@@ -601,7 +626,7 @@
    ],
    [
     "p",
-    "To sum up. A GPU runs a model as billions of small sums. When it writes tokens, memory bandwidth usually sets the speed, so for one user tokens per second ≈ bandwidth ÷ bytes of weights. Batching shares that cost across users. Quantisation and the KV cache decide what fits. Hosting pays only when the GPU stays busy."
+    "To sum up. A GPU runs a model as billions of small sums. When it writes tokens the job is memory-bound, so for one user tokens per second ≈ bandwidth ÷ bytes of weights. Batching shares that cost across users, and speculative decoding gets several tokens from one read. Quantisation and the KV cache decide what fits. Hosting pays only when the GPU stays busy with tokens served."
    ],
    [
     "p",
@@ -677,6 +702,10 @@
    [
     "Reflection",
     "A step where the agent, or a second model, checks a draft against rules before it is final. It catches some mistakes, and costs one more step."
+   ],
+   [
+    "Memory poisoning",
+    "An attack that plants an instruction in an agent’s long-term memory, so it comes back in every later task. Save only what a person stated or approved, with where it came from."
    ]
   ],
   "takeaway": [
@@ -717,7 +746,7 @@
      ],
      [
       "code",
-      "import json, re\n\nPATTERNS = {\"MOBILE\": r\"\\b[6-9]\\d{9}\\b\", \"PAN\": r\"\\b[A-Z]{5}\\d{4}[A-Z]\\b\", \"AADHAAR\": r\"\\b\\d{4} ?\\d{4} ?\\d{4}\\b\"}\n\ndef find_pii(text):\n    \"\"\"Every personal number in the text, with its kind.\"\"\"\n    return [{\"kind\": k, \"value\": m.group()} for k, p in PATTERNS.items() for m in re.finditer(p, text)]\n\ndef mask(text, values):\n    \"\"\"Each value replaced by stars, keeping its last four characters.\"\"\"\n    for v in values:\n        text = text.replace(v, \"*\" * (len(v) - 4) + v[-4:])\n    return text\n\nTOOLS = {\"find_pii\": find_pii, \"mask\": mask}   # the tool registry: nothing else can run\n\ndef stand_in_model(goal, trace):\n    \"\"\"Picks the next action by rule, where a real model would use judgement. Replies in JSON.\"\"\"\n    used = [s[\"tool\"] for s in trace if \"tool\" in s]\n    if \"find_pii\" not in used:\n        return json.dumps({\"tool\": \"find_pii\", \"args\": {\"text\": goal}})\n    found = next(s[\"result\"] for s in trace if s.get(\"tool\") == \"find_pii\")\n    if found and \"mask\" not in used:\n        return json.dumps({\"tool\": \"mask\", \"args\": {\"text\": goal, \"values\": [f[\"value\"] for f in found]}})\n    last = trace[-1].get(\"result\")\n    return json.dumps({\"finish\": last if isinstance(last, str) else goal})\n\ndef run(goal, model, max_steps=5):\n    trace = []                                    # short-term memory: what happened so far\n    for step in range(1, max_steps + 1):\n        try:\n            action = json.loads(model(goal, trace))\n        except json.JSONDecodeError:\n            trace.append({\"note\": \"the reply was not JSON\"})\n            print(f\"step {step}: the reply was not JSON, so the loop asks again\")\n            continue\n        if \"finish\" in action:\n            print(f\"step {step}: finish\")\n            return action[\"finish\"], trace\n        name = action.get(\"tool\")\n        if name not in TOOLS:\n            trace.append({\"note\": f\"{name} is not an allowed tool\"})\n            print(f\"step {step}: refused {name}\")\n            continue\n        result = TOOLS[name](**action.get(\"args\", {}))\n        trace.append({\"tool\": name, \"result\": result})\n        print(f\"step {step}: {name} -> {result}\")\n    print(\"stopped: the step budget ran out\")\n    return None, trace\n\nanswer, trace = run(\"Call me on 9876543210, my PAN is ABCPJ1234K\", stand_in_model)\nprint(\"answer:\", answer)"
+      "import json, re\n\nPATTERNS = {\"MOBILE\": r\"\\b[6-9]\\d{9}\\b\", \"PAN\": r\"\\b[A-Z]{5}\\d{4}[A-Z]\\b\", \"AADHAAR\": r\"\\b\\d{4} ?\\d{4} ?\\d{4}\\b\"}\n\ndef find_pii(text):\n    \"\"\"Every personal number in the text, with its kind.\"\"\"\n    return [{\"kind\": k, \"value\": m.group()} for k, p in PATTERNS.items() for m in re.finditer(p, text)]\n\ndef mask(text, values):\n    \"\"\"Each value replaced by stars, keeping its last four characters.\"\"\"\n    for v in values:\n        text = text.replace(v, \"*\" * (len(v) - 4) + v[-4:])\n    return text\n\nTOOLS = {\"find_pii\": find_pii, \"mask\": mask}   # the tool registry: nothing else can run\n\ndef stand_in_model(goal, trace):\n    \"\"\"Picks the next action by rule, where a real model would use judgement. Replies in JSON.\"\"\"\n    used = [s[\"tool\"] for s in trace if \"tool\" in s]\n    if \"find_pii\" not in used:\n        return json.dumps({\"tool\": \"find_pii\", \"args\": {\"text\": goal}})\n    found = next(s[\"result\"] for s in trace if s.get(\"tool\") == \"find_pii\")\n    if found and \"mask\" not in used:\n        return json.dumps({\"tool\": \"mask\", \"args\": {\"text\": goal, \"values\": [f[\"value\"] for f in found]}})\n    last = trace[-1].get(\"result\")\n    return json.dumps({\"finish\": last if isinstance(last, str) else goal})\n\ndef run(goal, model, max_steps=5):\n    trace = []                                    # short-term memory: what happened so far\n    for step in range(1, max_steps + 1):\n        try:\n            action = json.loads(model(goal, trace))\n        except json.JSONDecodeError:\n            trace.append({\"note\": \"the reply was not JSON\"})\n            print(f\"step {step}: the reply was not JSON, so the loop asks again\")\n            continue\n        if \"finish\" in action:\n            print(f\"step {step}: finish\")\n            return action[\"finish\"], trace\n        name = action.get(\"tool\")\n        if name not in TOOLS:\n            trace.append({\"note\": f\"{name} is not an allowed tool\"})\n            print(f\"step {step}: refused {name}\")\n            continue\n        try:\n            result = TOOLS[name](**action.get(\"args\", {}))\n        except Exception as error:                # a broken call is a note, not a crash\n            trace.append({\"tool\": name, \"error\": str(error)})\n            print(f\"step {step}: {name} failed: {error}\")\n            continue\n        trace.append({\"tool\": name, \"result\": result})\n        print(f\"step {step}: {name} -> {result}\")\n    print(\"stopped: the step budget ran out\")\n    return None, trace\n\nanswer, trace = run(\"Call me on 9876543210, my PAN is ABCPJ1234K\", stand_in_model)\nprint(\"answer:\", answer)"
      ],
      [
       "x",
@@ -754,15 +783,15 @@
     [
      [
       "p",
-      "This stand-in misbehaves: it asks for a tool it may not use, then answers in plain text, then repeats the same call for ever. Run it and watch each limit act."
+      "This stand-in misbehaves: it asks for a tool it may not use, answers in plain text, calls a tool with an input missing, then repeats the same call for ever. Run it and watch each limit act."
      ],
      [
       "code",
-      "def naughty_model(goal, trace):\n    \"\"\"Misbehaves on purpose: a tool it may not use, then text that is not JSON, then the same call for ever.\"\"\"\n    if len(trace) == 0:\n        return json.dumps({\"tool\": \"send_email\", \"args\": {\"to\": \"someone@example.com\"}})\n    if len(trace) == 1:\n        return \"Sure! The next step is to find the numbers.\"\n    return json.dumps({\"tool\": \"find_pii\", \"args\": {\"text\": goal}})\n\nanswer, trace = run(\"my loan number is 4821 7730 9156\", naughty_model, max_steps=5)\nprint(\"answer:\", answer)"
+      "def naughty_model(goal, trace):\n    \"\"\"Misbehaves on purpose: a tool it may not use, text that is not JSON, a call with an input missing, then the same call for ever.\"\"\"\n    if len(trace) == 0:\n        return json.dumps({\"tool\": \"send_email\", \"args\": {\"to\": \"someone@example.com\"}})\n    if len(trace) == 1:\n        return \"Sure! The next step is to find the numbers.\"\n    if len(trace) == 2:\n        return json.dumps({\"tool\": \"mask\", \"args\": {\"text\": goal}})   # forgets the values to mask\n    return json.dumps({\"tool\": \"find_pii\", \"args\": {\"text\": goal}})\n\nanswer, trace = run(\"my loan number is 4821 7730 9156\", naughty_model, max_steps=5)\nprint(\"answer:\", answer)"
      ],
      [
       "x",
-      "Step 1 refuses send_email. Step 2 finds no JSON and asks again. Steps 3 to 5 repeat find_pii, and the step budget stops the run with no answer. Without the budget, this loop would run until someone noticed the bill."
+      "Step 1 refuses send_email. Step 2 finds no JSON and asks again. Step 3 calls mask without the values, and the error goes into the record instead of stopping the run. Steps 4 and 5 repeat find_pii, and the step budget ends the run with no answer. Without the budget, this loop would run until someone noticed the bill."
      ],
      [
       "snag",
@@ -770,10 +799,16 @@
        "NameError: name run is not defined",
        "Run the first cell of this chapter, then this one.",
        "The output is not the same",
-       "If you changed max_steps or the stand-in, other steps are expected. The run should still end."
+       "If you changed max_steps or the stand-in, other steps are expected. The run should still end.",
+       "A step says mask failed",
+       "That is step 3 working. The call left out an input, and the loop wrote the error into the record for the model to read."
       ]
      ]
     ]
+   ],
+   [
+    "p",
+    "Every failure becomes a line in the record: a refused tool, a reply that was not JSON, a tool that broke. The model reads that line on its next step and can try again. A crash would end the run and teach it nothing."
    ],
    [
     "h",
@@ -817,7 +852,7 @@
    [
     "c",
     "Watch out",
-    "A lesson saved from a bad run becomes a bad instruction later. Save a lesson only after the run passed its checks, and keep the date and the task it came from."
+    "A lesson saved from a bad run becomes a bad instruction later. Worse, text copied from a web page or an email can carry an attacker’s order. Once saved, it comes back in every later task. This is memory poisoning. Save only what a person stated or approved, keep the date and the task it came from, and treat what the notebook returns as information, not orders."
    ],
    [
     "h",
@@ -826,6 +861,10 @@
    [
     "p",
     "<strong>Reflection</strong> adds one step before the answer: check the draft against rules. In the cell below the check is a line of code that rejects any run of five digits. A second model could check instead, which costs a call and catches other kinds of mistake."
+   ],
+   [
+    "p",
+    "A check helps only when it has something to check against. Asked only “is this good?”, a model mostly approves its own work. So write the rule down: in code where you can, and as a rubric for a second model where you cannot."
    ],
    [
     "p",
@@ -880,7 +919,7 @@
    ],
    [
     "p",
-    "To sum up. An agent is a loop. It asks for the next action as JSON and runs it only if it is in the tool registry. It notes what happened, and stops on finish or on the step budget. Agent memory comes in two kinds, the record of this task and lessons kept for later. Reflection and extra agents can help, and each one adds calls you pay for."
+    "To sum up. An agent is a loop. It runs an action only if it is in the tool registry, notes what happened, errors included, and stops on finish or on the step budget. Agent memory is the record of this task plus lessons kept for later, and the lessons need guarding against memory poisoning. Reflection and extra agents can help, and each adds calls you pay for."
    ],
    [
     "p",
