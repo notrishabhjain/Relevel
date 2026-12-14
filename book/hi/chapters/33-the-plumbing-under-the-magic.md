@@ -1,12 +1,13 @@
 ---
 title: Jaadu Ke Neeche Ki Plumbing
 summary: Do ghante tak guard se galti hui, aur kahin koi error nahi dikha. Isliye Anaya us ek unpredictable hisse ke aas-paas ka aam software padhna seekhti hai, jaise plumber ka pipes ka naqsha. Aap data contracts, Python, HTTP aur status codes, environment variables, Git aur experiment runners se milte hain.
-course: ch8f
+course: ch8f ch9t
 goals:
   - data contract samjhana, aur yeh ki chupchaap toot jaana sabse khatarnaak kyun hai
   - ek request aur ek reply padhna, aur status code se pehchaanna ki kaun si taraf fail hui
   - batana ki secrets kahan rakhne chahiye, repository kya record karti hai, aur error ko neeche se kaise padhte hain
   - samjhana ki test ko ek baar fail hote dekhna kyun zaroori hai, aur experiment runner se kya mumkin hota hai
+  - batana ki model agla shabd guess karke kaise seekhta hai, aur uski training mein kuch bhi yeh kyun nahi jaanchta ki sentence sach hai
 terms:
   - HTTP | request bhejne aur reply paane ke rules, jaise chitthi post karne ke rules; har reply par ek number hota hai jo batata hai ki kaam hua ya nahi | 
   - status code | HTTP reply par likha number, report card ke marks jaisa: 200 matlab kaam hua, 4xx matlab aapki request galat thi, 5xx matlab doosri taraf fail hua | status codes
@@ -14,6 +15,8 @@ terms:
   - Git | ek tool jo aapke kaam ka har version save karta hai, badlaavon ki photo album jaisa, taaki aap kisi bhi purane version par wapas ja sakein | 
   - experiment runner | ek dobara use hone wala program jo har experiment likh leta hai, lab notebook jaisa: inputs, outputs, settings, timings aur errors; isse aap result dohra kar aur compare kar sakte hain | 
   - data contract | system ke do hisson ke beech data ke baare mein chupa hua vaada, jaise "form mein hamesha naam ka box hoga"; jaise ek field maujood hogi aur list khaali nahi hogi | 
+  - gradient descent | jaise kohre mein pahaad se utarna, ek-ek sambhal kar kadam: woh tareeka jisse training model ke har number ko us disha mein ek chhota kadam chalaati hai jisse pichhla guess kam chaunkaata | 
+  - scaling laws | models ka growth chart jaisa: woh pakka pattern ki zyada numbers, zyada text aur zyada computing model ki galti ko ek andaaze laayak had tak ghatate hain | scaling law
 ---
 
 September ke doosre Thursday ko guard ne Pune ke har order number ko do ghante tak chhupa diya. Kisi ko pata nahi chala, jab tak ek customer ne likha nahi. Usne poochha ki uske order number ko kya hua.
@@ -124,6 +127,20 @@ Paanch baje Imran ne poochha ki usne kya seekha. Usne terms ki list nahi di. Dia
 Yeh chhoti list thi, aur kuch nahi, aisa bhi nahi tha. Jab koi engineer use diagram dikhayega, woh hisson ko pehchaan legi. Ek naye driver ko sochiye jo ab road signs padh sakta hai. Page ke upar usne woh vaakya joda jo Imran ne shuru mein kaha tha. Woh use rakhna chahti thi.
 
 AI system ek software system hai jisme ek hissa unpredictable hai. Aam software mein jo kuch galat ho sakta hai, woh ab bhi ho sakta hai. Aur ek aur failure hai, sabse chupchaap, jisme koi error nahi dikhta.
+
+## Machine ne kaise seekha
+
+Us Sunday Anaya ne Dr. Meenakshi Rao ko phone kiya, jaise woh zyada tar hafton karti thi. Usne woh sawaal poochha jo diagram se ghar tak uske saath aaya tha. Agar model niyamon se nahi bana, to uski kaabiliyat aayi kahan se?
+
+Dr. Rao hans padin. Chaalees saal pehle, unhone kaha, unke students haath se shabd ginte the. Woh purane akhbaaron ka dher lete aur likhte ki kaun sa shabd kiske baad aaya. "the bill" ke baad sabse zyada "is" aata tha. "is" ke baad "due". Is tarah hazaar panne giniye, aur aap agla shabd kaafi achha guess kar sakte hain.
+
+Language model bhi wahin se shuru hota hai, unhone kaha, bas kahin zyada text aur kahin zyada numbers ke saath. Woh agla shabd guess karta hai. Asli shabd dekhta hai. Note karta hai ki woh kitna chaunka. Phir apne har number ko us disha mein ek chhota kadam chalaata hai jisse chaunkna kam hota. Is kadam ko **gradient descent** kehte hain. Ise arabon baar kijiye, aur guess achhe ho jaate hain.
+
+Anaya ne poochha ki phir woh kabhi poore bharose se galat kyun hota hai. Kyunki us score mein kuch bhi yeh nahi poochhta ki sentence sach hai, Dr. Rao ne kaha. Unke students ki ginti us bill ke liye bhi "the bill is due on friday" bana sakti thi jo Monday ko due tha. Usne sirf yeh seekha tha ki aam taur par aage kya aata hai.
+
+Unhone ek baat aur jodi. Labs ne paaya ki zyada numbers, zyada text aur zyada computing galti ko ek pakke tareeke se ghatate hain, jiska andaaza pehle se lagaya ja sakta hai. Inhi patterns ko **scaling laws** kehte hain. Isi liye models badhte jaate hain, aur unki training ke bill bhi.
+
+Monday ko Anaya ne course ka chhota counting model unke chat logs jaise chhe bane-banaaye sentences par chalaya. Usne ek aisa sentence likha jo kisi ne type nahi kiya tha. Anaya ne use print karke apni desk ke upar laga diya, yaad dilaane ke liye ki fluent ka matlab kya hota hai.
 
 ## Saaraansh
 

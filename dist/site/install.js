@@ -40,6 +40,9 @@
     old: 'Chrome still says “This app is already installed”, and the only app on your phone is <b>AI From Zero</b>? That is an install from before 27 October, which claimed the whole site, the book and the plan included. Remove it once (long-press its icon → App info → Uninstall), reload this page and install from here. Then install AI From Zero again from its own page. All four apps show the same progress.'
   };
 
+  /* Inside the Android app everything is already on the phone: no service
+     worker, and no "install" button for an app you are already in. */
+  if (/AIFZApp\//.test(navigator.userAgent)) return;
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(function () {});
 
   var installed = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;

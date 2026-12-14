@@ -982,9 +982,10 @@ ok(planCh3.beforeNeeds,
 console.log('\n— Part V is reachable and complete —');
 const partV = await v4.page.evaluate(() =>
   window.CHAPTERS.filter(c => c.part === 5).map(c => c.id));
-ok(partV.length === 14, 'all fourteen applied-track chapters are present', String(partV.length));
+/* fourteen from the v4.1 workbook, and three depth chapters from scratch (Dec 2026): 21.5, 22.5 and 26.5 */
+ok(partV.length === 17 && ['ch9t', 'ch9g', 'ch13s'].every(id => partV.includes(id)), 'all seventeen applied-track chapters are present, the three from-scratch ones among them', String(partV.length));
 let missingPlan = 0, missingCap = 0, missingWords = 0;
-for (const id of ['ch8f', 'ch13a', 'ch18s', 'ch21cap']) {
+for (const id of ['ch8f', 'ch9g', 'ch13a', 'ch13s', 'ch18s', 'ch21cap']) {
   await boot(v4.page, '#/ch/' + id);
   const r = await v4.page.evaluate(() => ({
     plan: document.querySelectorAll('.planlist dt').length,
@@ -2492,7 +2493,7 @@ console.log('\n— boss levels, glossary families, the guardrail map, flash card
   /* glossary families */
   await boot(d.page, '#/glossary#clusters');
   const cl = await d.page.evaluate(() => ({ n: document.querySelectorAll('details.cluster').length, lat: !!document.querySelector('#cluster-latency') }));
-  ok(cl.n === 8 && cl.lat, 'the glossary groups terms into eight families', JSON.stringify(cl));
+  ok(cl.n === 11 && cl.lat, 'the glossary groups terms into eleven families', JSON.stringify(cl));
   await d.page.locator('#cluster-latency > summary').click();
   ok(await d.page.evaluate(() => document.querySelectorAll('#cluster-latency .clcard').length === 3 && !!document.querySelector('#cluster-latency a[href="#/labs#lab-ttftrace"]')),
      'opening the latency trio shows TTFT, TPOT and throughput side by side, with the streaming race');
@@ -2707,6 +2708,8 @@ console.log('\n— the whole course in airplane mode —');
   await pg.waitForFunction(() => /Every file is on this device|did not download/.test((document.querySelector('.offmsg') || {}).textContent || ''), null, { timeout: 120000 });
   const msg = await pg.textContent('.offmsg');
   ok(/Every file is on this device: (\d+) \/ \1/.test(msg), 'one button downloads every file of the course to the device', msg);
+  ok(await pg.evaluate(() => { const a = document.querySelector('#android-app a.apkget'); return !!a && /releases\/latest\/download\/ai-from-zero\.apk$/.test(a.href); }),
+     'the offline page also offers the Android app, the newest release');
   await ctx.setOffline(true);
   const bad = [];
   for (const [u, sel] of [['/app/', '#main .focus'], ['/app/#/ch/ch14p', '#main .chead'], ['/app/#/labs', '.lab'], ['/book/', '.cards'],
@@ -2714,6 +2717,9 @@ console.log('\n— the whole course in airplane mode —');
     try { await pg.goto(B + u, { timeout: 15000 }); await pg.waitForSelector(sel, { timeout: 8000 }); } catch (e) { bad.push(u); }
   }
   ok(!bad.length, 'in airplane mode the app, the book in both languages, the worksheet and the plan all open', bad.join(', '));
+  /* the fonts are the site's own files now (assets/fonts), so they are in the download too */
+  await pg.goto(B + '/book/'); await pg.waitForSelector('.cards');
+  ok(await pg.evaluate(async () => { await document.fonts.ready; return document.fonts.check('16px Newsreader') && document.fonts.check('16px Inter'); }), 'and the fonts come from the device, not from Google');
   await pg.goto(B + '/app/'); await pg.waitForTimeout(500);
   ok(await pg.evaluate(() => { const b = document.getElementById('offbar'); return !!b && !b.hidden && /Offline/.test(b.textContent); }), 'and the app says it is offline, and what still needs the internet');
   await ctx.setOffline(false);

@@ -3192,8 +3192,29 @@ async function offlineCheck(man){
   for(const f of man.files) if(await cache.match(f.u[0],{ignoreSearch:true})) ok++;
   return {ok,of:man.files.length};
 }
+/* The Android app (android/): the whole site inside one app that needs no internet.
+   Built by .github/workflows/android.yml on every change to main. */
+const APK_URL='https://github.com/notrishabhjain/Relevel/releases/latest/download/ai-from-zero.apk';
+const IN_APP=()=>/AIFZApp\//.test(navigator.userAgent);
+function apkBox(){
+  return h('section',{class:'offneeds apkbox',id:'android-app'},[h('h2',{class:'sec',text:T('Get the Android app')}),
+    h('p',{text:T('One app with the whole course inside it: the lessons, the story book, the worksheet, the plan and Python. It works with no internet at all.')}),
+    h('ol',{},[T('Open this page on your Android phone and press the button below.'),
+      T('Open the downloaded file, and allow the install when the phone asks.'),
+      T('Open AI From Zero from your app list. Your progress on this phone stays in the app.')].map(t=>h('li',{text:t}))),
+    h('p',{},[h('a',{class:'primary apkget',href:APK_URL,text:T('Download the app (APK)')})]),
+    h('p',{class:'dim small',text:T('Android may warn that the app is not from the Play Store. That is expected for an app you install from a file.')})]);
+}
 function pageOffline(){
   const w=h('div',{class:'wrap'});
+  if(IN_APP()){
+    w.appendChild(h('header',{class:'phead'},[h('h1',{text:T('Use the course offline')}),
+      h('p',{class:'lead',text:T('You are using the Android app. Everything is already on this phone: every chapter, the book in English and Hinglish, the worksheet, the plan, the labs and Python. There is nothing to download.')})]));
+    w.appendChild(h('section',{class:'offneeds'},[h('h2',{class:'sec',text:T('What still needs the internet')}),
+      h('ul',{},[T('Calls to a model (Connect a model, and code cells that call one). Everything else in those lessons works.'),
+        T('Outside links, such as further reading and the Transformer Explainer.')].map(t=>h('li',{text:t})))]));
+    return w;
+  }
   w.appendChild(h('header',{class:'phead'},[h('h1',{text:T('Use the course offline')}),
     h('p',{class:'lead',text:T('Download the whole course once. Then it works in airplane mode, with no notifications to pull you away: lessons, labs, the book in English and Hinglish, the worksheet, the plan, and Python for the code cells.')})]));
   const box=h('section',{class:'offbox'}); w.appendChild(box);
@@ -3205,6 +3226,7 @@ function pageOffline(){
       T('Outside links, such as further reading and the Transformer Explainer.'),
       T('Installing new Python packages with pip. numpy and the libraries the lessons use are downloaded with the course.')].map(t=>h('li',{text:t})))]);
   w.appendChild(needs);
+  w.appendChild(apkBox());
   w.appendChild(h('section',{class:'offneeds'},[h('h2',{class:'sec',text:T('Tips for airplane mode')}),
     h('ul',{},[
       T('Add the app to your home screen first. Phones keep an installed app’s downloads; a browser tab’s downloads can be cleared after a few weeks unused.'),

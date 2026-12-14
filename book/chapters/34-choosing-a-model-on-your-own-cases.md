@@ -1,17 +1,22 @@
 ---
 title: Choosing a Model on Your Own Cases
 summary: A founder wants to switch to whichever model topped last week's chart. The team does what you do before buying a car. They test-drive three models on their own roads, write the choice on a card, and plan what each model sees. You meet leaderboards, routing, model selection cards and provenance.
-course: ch9m ch10c
+course: ch9m ch9g ch10c
 goals:
   - explain why a leaderboard does not tell you which model suits your task
   - build a benchmark from your own cases, including hard ones, and compare models with only the model changing
   - describe routing and record a decision on a model selection card
   - specify what goes into each request, treat memory as separate stores, and keep provenance for decisions
+  - estimate whether a model fits on a GPU and how fast it can write, and say when hosting it costs less than an API
 terms:
   - leaderboard | a school's rank list, but for models; it shows scores on someone else's tests, not yours | leaderboards
   - model selection card | a one-page file card for the choice: the task, the quality target, the limits on data, speed and cost, the options tried, the evidence and the fallback; it shows a reviewer why you chose that model | selection card
   - routing | a front desk that sends easy requests to the cheap helper and only the hard ones to the dear expert; each request goes to the cheapest model that can handle it | 
   - provenance | the paper trail that says where something came from, so you can trace a claim or a decision to its source, its version and the code that made it | 
+  - GPU | like a kitchen with thousands of cooks who each do one simple step: a chip with thousands of small cores that do sums side by side; the model's numbers sit in its own memory | GPUs
+  - memory bandwidth | like the width of the pantry door: how many bytes a second a GPU moves from its memory to its cores; when a model writes one word at a time, it sets the speed | 
+  - quantisation | like packing the same clothes into a smaller bag: storing each of a model's numbers in fewer bits, such as 4 instead of 16, so it fits in less memory and runs faster, after a test that it still works | 
+  - KV cache | like notes in the margin of a long letter: what a model keeps on every word it has already read, so it need not read them again; long chats for many people fill the memory with them | 
 ---
 
 On the fourth Monday of September, the founder, Mr. Bhatia, came into the office. His laptop was open to a bar chart. One bar was much taller than the others. It belonged to a model released the week before. He wanted to switch to it.
@@ -112,6 +117,20 @@ The last matter was a quiet one. When the guard hid a detail, it wrote down why.
 This is **provenance**. It is the paper trail that says where something came from. Think of the bill and the warranty card that come with a phone.
 
 It mattered more than she had expected. A citation helps only if the reader can reach the evidence. And a decision you cannot reproduce cannot be defended. In September, Lakshmi asked why a certain name had been hidden on a Tuesday in August. Anaya found the answer in forty seconds. She did not mention that nobody had asked before.
+
+## What runs the model
+
+That evening Imran drew a second picture on the whiteboard. It was not a model this time. It was the chip that runs one.
+
+"Every answer is sums," he said. "Billions of them for each word." A **GPU** does them on thousands of small cores at once, like a kitchen where each cook does one simple step. The model's numbers sit in the GPU's own memory, often 80 GB. Before a model can answer at all, its numbers have to fit there.
+
+Anaya asked why some models type quickly and some slowly. Imran pointed to a thin line he had drawn between the memory and the cores. For each new word, he said, every number travels along that line once. The cooks are quick, and they wait at the pantry door. How many bytes the door lets through each second is the **memory bandwidth**, and it sets the speed. Divide it by the size of the model and you get a rough ceiling on words per second for one person.
+
+"So a smaller model is faster," said Anaya. Or the same model packed into fewer bits, said Imran. That is **quantisation**: 4 bits a number instead of 16. It fits in a quarter of the space and moves four times as fast. You test it again in case it lost something on the way.
+
+There was one more thing in that memory, he said. The model keeps notes on every word it has already read, the **KV cache**, so it need not read them again. Long chats for many people at once fill the memory with notes.
+
+Then Mr. Bhatia asked the founder's question. Should they run a model themselves and stop paying for every token? Imran wrote two numbers. A rented GPU costs the same every hour, busy or idle. Their guard would be busy a few minutes in each hour. At that rate a model of their own would cost about ten times the API. They would host only if the rules on their data ever demanded it. Anaya added the sum to the model selection card, under the fallback.
 
 ## Summary
 

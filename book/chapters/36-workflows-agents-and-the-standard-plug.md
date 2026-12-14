@@ -1,18 +1,22 @@
 ---
 title: Workflows, Agents and the Standard Plug
 summary: A bank teller can look up a balance but cannot send money on a customer's word. Three questions about a support console are settled by crossing things out. How much should a model decide? How do you stop it? What does a standard plug promise, and what does it not? The chapter teaches tool contracts, idempotency, fixed workflows, bounded agents and MCP.
-course: ch12t ch13a ch14p
+course: ch12t ch13a ch13s ch14p
 goals:
   - write a tool contract, and see why the server decides permissions, not the model
   - explain idempotency, and why a retry is safe only when the action is
   - use the crossing-out test to pick a fixed workflow over an agent, and put limits on an agent when you really need one
   - say what MCP promises and what it does not
+  - write an agent loop from scratch, with a tool registry, a step budget, memory and a check before the answer
 terms:
   - tool contract | like the rules printed on a machine: a precise written agreement for one function a model may call, with its name, what it does and does not do, its parameters, its errors, its side effects and who may call it | tool contracts
   - idempotency | like pressing a lift button twice: an action that can safely run twice, or is protected so that running it twice has only one effect; it decides whether a retry is safe | idempotent
   - fixed workflow | like a recipe with the steps written in order: the steps are decided in advance and written into code, and a model is used only for the steps that need judgement | fixed workflows
   - bounded agent | like a helper with a list of errands and a curfew: an AI agent with hard limits on steps, time and cost, a state it keeps in plain view, and a "cannot resolve" ending, so it always stops | bounded agents
   - MCP | Model Context Protocol: like a plug and a socket, a standard for connecting AI applications to tools and data, so any tool built to the standard fits any application built to it | Model Context Protocol
+  - tool registry | like the list of approved suppliers at a front desk: the tools an agent may call; a tool not on the list cannot run, however the model asks | 
+  - agent memory | like a work diary and a notebook of lessons: the record of the task in hand, and notes from earlier tasks fetched when a new one looks similar | 
+  - reflection | like reading a letter once more before you post it: a check of a draft against rules before it is final, by the agent or by a second model, at the cost of one more call | 
 ---
 
 In the first week of October, the pilot was running. Farah Sheikh made a request that sounded perfectly reasonable. She wanted the support console to have an assistant of its own. The console is the screen where support agents answer customers. The assistant would help an agent work faster.
@@ -124,6 +128,20 @@ So the team marked the path as well as the answer. The ordered list of steps an 
 Anaya asked whether they would still choose an agent if nobody had called it one. Imran had run twenty test nights three ways. One way was a single call. One was a fixed sequence. One was the bounded agent. On ordinary nights, the sequence did nearly as well as the agent. It cost a quarter as much. The agent did better only on the strange nights. So the agent would be used for the strange ones.
 
 She asked whether a second agent might help. Extra complexity must buy something you can measure, Imran said. No second agent had been asked to yet.
+
+## Forty lines on a whiteboard
+
+Before Thursday's call with the vendor, Imran wanted the team to see the inside of an agent once. He wrote one on the whiteboard in plain Python. It took about forty lines.
+
+At the top was the list of tools the agent could use: find the numbers, and mask them. He called it the **tool registry**. "If a tool is not on this list," he said, "it cannot run, however nicely the model asks."
+
+Below it was the loop. Ask the model for the next step, written as JSON. Check that step against the registry. Run the tool. Write down what happened. Stop when the model says it has finished, or when five steps are used up, whichever comes first.
+
+Farah asked what the agent remembers. Two things, said Imran. The record of this task, which grows with every step and is read again each time. And a notebook of lessons from earlier tasks, fetched when a new task looks similar. Both are **agent memory**, and the notebook needs an owner, because a lesson saved from a bad run turns into a bad instruction later.
+
+Lakshmi asked how they would know an answer was safe before it went out. Imran added one line at the bottom: a check that held back any answer with five digits in a row. That is **reflection**, he said, a second look at the draft before it is final. A second model could do the check too, for the cost of one more call.
+
+Then he crossed out the stand-in model at the top, wrote the name of their real one in its place, and left every other line as it was. "That is the only line a framework really changes," he said.
 
 ## The plug on the wall
 

@@ -41,7 +41,19 @@ window.PLAY = {
     { id: 'rollout', name: 'Safe rollout', lab: 'spikegates',
       terms: [['Shadow mode', 'Runs on real traffic, nobody sees its answers', 'trainee watching'],
         ['Canary release', 'A small share of real users first', 'first few'],
-        ['Kill switch', 'One switch that turns the AI off, owned by a named person', 'emergency stop']] }
+        ['Kill switch', 'One switch that turns the AI off, owned by a named person', 'emergency stop']] },
+    { id: 'learning', name: 'How a model learns', lab: '',
+      terms: [['Training loss', 'How surprised it was by the real next word', 'golf score'],
+        ['Gradient descent', 'Nudge every number a small step downhill', 'foggy hill'],
+        ['Scaling law', 'More data and computing, steadily better', 'rising marks']] },
+    { id: 'serving', name: 'What runs the model', lab: 'tco',
+      terms: [['Memory bandwidth', 'How fast the weights reach the cores: the usual speed limit', 'pantry door'],
+        ['Quantisation', 'Fewer bits per weight: less memory, a little less quality', 'rounded prices'],
+        ['KV cache', 'Notes on the words already read, growing with every chat', 'order pad']] },
+    { id: 'agentparts', name: 'An agent, from scratch', lab: 'mcpa2a',
+      terms: [['Tool registry', 'The only tools it may call, by name', 'approved list'],
+        ['Agent memory', 'Notes kept beyond one step', 'case register'],
+        ['Reflection', 'A check on the draft before it is final', 'read it twice']] }
   ],
   cheats: {
     6: { fig: 'four-risks', models: ['Fall in love with the problem, not the solution.', 'Every product faces four risks: value, usability, feasibility and viability.', 'Ask what people did, not what they would do.', 'A metric without a target is a wish.', 'A model predicts or generates; know which one you need.'],

@@ -17,7 +17,7 @@ window.PART5 = [
 
 /* ---------------------------------------------------------------- 21 / bk 8 */
 {
-  id:'ch8f', num:21, part:5, curriculumTier:'core', phase:2, prerequisites:['ch1','ch7'], nextUnits:['ch9m'], minutes:60, labs:[],
+  id:'ch8f', num:21, part:5, curriculumTier:'core', phase:2, prerequisites:['ch1','ch7'], nextUnits:['ch9t','ch9m'], minutes:60, labs:[],
   /* Check yourself (audit plan, Phase 3a): pass 80% to mark the chapter known. */
   selfcheck:{"pass": 0.8, "items": [{"q": "An AI system is ordinary software with one part that guesses. What follows from that?", "opts": ["Ordinary bugs no longer matter", "Only the model can fail", "Every ordinary software failure can still happen, plus the failures of the guessing part", "Tests are of no use for AI"], "a": 2, "why": "The network, the code and the data around the model fail in all the usual ways.", "see": ""}, {"q": "Your call to the model returns 401. What is it, and will a retry help?", "opts": ["The key or sign-in is wrong. Fix it; trying again will not help.", "The server is busy. Retry at once.", "The page was not found. Retry later.", "A timeout. Retry three times."], "a": 0, "why": "401 means you are not allowed in. The same request will fail the same way.", "see": "21.2"}, {"q": "Which status usually means “wait a little, then try again”?", "opts": ["401: not signed in", "404: not found", "400: a bad request", "429: too many requests"], "a": 3, "why": "A 429 says you are going too fast. Wait, then retry, with a longer wait each time.", "see": "21.2"}, {"q": "Where should an API key live in your project?", "opts": ["In the first line of the script", "In an environment variable or a secret file listed in .gitignore, never in the code", "In README.md", "In a comment, so teammates can find it"], "a": 1, "why": "Keep secrets outside the source code, and print only a masked prefix.", "see": "21.3"}, {"q": "What makes an experiment something another person can run again?", "opts": ["A screenshot of the result", "A repository with a README, a requirements file and one command that runs it the same way", "A long message explaining what you did", "Keeping it on your own laptop"], "a": 1, "why": "If someone must ask you what you did by hand, it is not yet evidence.", "see": "21.3"}, {"q": "A small test suite for a model call should cover which three cases?", "opts": ["Only the expected answer", "Speed, colour and font", "Three different models", "An expected answer, missing input, and a malformed response"], "a": 3, "why": "You judge a system by what happens when things go wrong, not only when all goes well.", "see": "21.4"}, {"q": "Which details should every experiment record carry?", "opts": ["A request ID, a timestamp, the model and the status", "Only the answer text", "The user’s password", "Nothing: the screen output is enough"], "a": 0, "why": "With these four, you can follow any failure back to the request that caused it.", "see": "21.4"}, {"q": "What is the experiment harness for?", "opts": ["To make the model answer faster", "To replace evaluation", "To record inputs, outputs, settings, latency and errors the same way on every run", "To hide errors from users"], "a": 2, "why": "The harness is the bridge between “I tried it” and “I measured it”.", "see": "21.5"}]},
   title:'Software basics for AI work: Python, HTTP, Git and tests',
@@ -168,7 +168,7 @@ window.PART5 = [
 
 /* ---------------------------------------------------------------- 22 / bk 9 */
 {
-  id:'ch9m', num:22, part:5, curriculumTier:'core', phase:3, prerequisites:['ch2','ch6','ch8f'], nextUnits:['ch10c'], minutes:55, labs:['costmodel'],
+  id:'ch9m', num:22, part:5, curriculumTier:'core', phase:3, prerequisites:['ch2','ch6','ch8f'], nextUnits:['ch9g','ch10c'], minutes:55, labs:['costmodel'],
   title:'Choosing a model: benchmark on your own cases',
   concept:'A leaderboard (a ranking list) shows how models did on someone else\'s task. It is like a topper list from another school. In this chapter you see what really changes when you change the model. Then you run a benchmark of your own ten cases. You write a model selection card with the proof for your choice.',
   plan:{
@@ -853,7 +853,7 @@ window.PART5 = [
 
 /* --------------------------------------------------------------- 26 / bk 13 */
 {
-  id:'ch13a', num:26, part:5, curriculumTier:'core', phase:3, prerequisites:['ch12t','ch1'], nextUnits:['ch14p','b5'], minutes:65, labs:['agentloop','approve'],
+  id:'ch13a', num:26, part:5, curriculumTier:'core', phase:3, prerequisites:['ch12t','ch1'], nextUnits:['ch13s','ch14p','b5'], minutes:65, labs:['agentloop','approve'],
   title:'Agents: loops, stopping conditions and control',
   concept:'An agent picks actions, checks what came back and keeps going toward a goal. The hard part is control, not brains. You will build an agent with firm limits, add stopping conditions (rules for when to stop), and measure it against the fixed workflow from Chapter 25.',
   plan:{
