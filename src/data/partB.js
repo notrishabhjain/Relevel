@@ -402,7 +402,7 @@ window.PART7 = [
       after:'Here p = 0.30 and the MDE is 0.10. The sum is 16 × 0.30 × 0.70 ÷ 0.01 = 336 accounts per group, or 672 in total. At 150 new accounts a month, that takes about four and a half months. That is probably too slow for a product that changes every week. You have two options. Aim only for a larger effect, which needs fewer users. Or decide from watching sessions and a careful before-and-after comparison, and say clearly that this is weaker evidence.'}],
     ['q','I609'],
 
-    ["p", "One more habit from experiment design. For every metric you hope will rise, name a <strong>counter-metric</strong>: the number that would also rise if the win were fake. Sign-ups pair with the share who stay a week. Fewer support tickets pair with the share of users who gave up. Chapter 20.5 turns this into a written metric contract."],
+    ["p", "One more habit from experiment design. For every metric you hope will rise, name a <strong>counter-metric</strong>: the number that would also rise if the win were fake. Sign-ups pair with the share who stay a week. Fewer support tickets pair with the share of users who gave up. Chapter 20.5 turns this into a written metric contract, and Chapter 29 gave the reason a name: Goodhart’s law."],
     ['h','Idea 5: Data quality, QA and causal humility'],
     ['p','Here is an uncomfortable fact. Bad data looks exactly like good data on a chart. So check your tracking before you trust a single number:'],
     ['n',[

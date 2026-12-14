@@ -38,6 +38,8 @@ Table: Teen input metrics
 
 Karan ne ek aur sentence jodha. Uske mutabik, isne uski pichhli job bachayi thi. Agar koi input badhe aur North Star nahi, toh link galat hai. Yeh jaanna kaam ki baat hai.
 
+Anaya ne yahi chetavani gate review mein ek doosre naam se suni thi. Yeh Goodhart's law tha: jo number lakshya ban jaata hai, woh us cheez ke bina bhi badh sakta hai jiske liye woh tha. Isliye har input ke bagal mein ek pahredaar rakha gaya, aur pahredaar inputs ke saath usi dashboard par gaye.
+
 ## Jo hota hai uski ek list
 
 Phir Karan ne woh hissa samjhaya jise woh boring kehta tha. Yahi sabse zaroori bhi tha. Ek product jo hota hai use record karta hai. Har ek ko event kehte hain, jaise gate par visitor register ki ek line. Rule na ho, toh chhe log ek hi event ko chhe naam denge.

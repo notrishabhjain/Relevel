@@ -761,6 +761,34 @@ R.ch13s = [AGENTS,
 ];
 
 /* the chapters that already teach the idea get the lesson that builds it */
+R.ch13a.push(P('Why Do Multi-Agent LLM Systems Fail?', 'Cemri et al., NeurIPS 2025', 'https://arxiv.org/abs/2503.13657',
+  'Sorted 1,642 runs of seven multi-agent systems into unclear jobs, lost handovers and missing checks. The study behind this chapter’s three groups.',
+  'Saat multi-agent systems ke 1,642 runs ko saaf na likhe kaam, kho gaye handovers aur gaayab jaanch mein baanta. Is chapter ke teen groups ke peeche ki study.'));
+R.ch11r.push(P('Corrective Retrieval Augmented Generation', 'Yan et al., 2024', 'https://arxiv.org/abs/2401.15884',
+  'Grade the passages, then refine, search again or give up: the method behind this chapter’s retrieval that checks itself.',
+  'Passages grade kijiye, phir sudhaariye, dobara search kijiye ya chhod dijiye: is chapter ki khud ko jaanchne wali retrieval ke peeche ka tareeka.'));
+R.ch11r.push(L('Corrective RAG loops', AGW('05.08'), AG + '05-agentic-rag/08-corrective-rag-loops/',
+  'Grade what retrieval returned before you write from it, search again when it is weak, and stop with “not found” when every source fails.',
+  'Retrieval jo laaya use likhne se pehle grade kijiye, kamzor ho to dobara search kijiye, aur jab har source fail ho to “not found” ke saath rukiye.'));
+R.ch16e.push(L('Reward hacking and Goodhart’s law', AEW('18.02'), AE + 'ethics-safety-alignment/reward-hacking-goodhart',
+  'Any optimiser strong enough to push a proxy score will find the gap between the score and what you wanted. The measured shape of that gap.',
+  'Koi bhi optimiser jo proxy score ko kaafi zor se badhaaye, score aur aapki asli chaah ke beech ki khaai dhoondh lega. Us khaai ka naapa hua roop.'));
+R.ch20d.push(
+  L('Little’s law', GGW, GG + 'perf/littles-law',
+    'Concurrency = latency × throughput: the one rule behind sizing a GPU, a server or a launch, stated in one line.',
+    'Concurrency = latency × throughput: GPU, server ya launch ka size tay karne ke peeche ka ek niyam, ek line mein.'),
+  L('Load testing LLM APIs: k6, LLMPerf, GenAI-Perf', AEW('17.22'), AE + 'infrastructure-and-production/load-testing-llm-apis',
+    'Why ordinary load testers miss streaming answers and token-level timing, and how to test a model’s API before launch day.',
+    'Saadhaaran load testers streaming jawab aur token ke star ki timing kyon chook jaate hain, aur launch se pehle model ke API ko kaise test karein.'),
+  L('Managed LLM platforms: Bedrock, Azure OpenAI, Vertex AI', AEW('17.01'), AE + 'infrastructure-and-production/managed-llm-platforms',
+    'Three clouds, three strategies: what each managed platform offers, how it is priced, and what it promises about your data.',
+    'Teen clouds, teen raaste: har managed platform kya deta hai, uski keemat kaise lagti hai, aur woh aapke data ke baare mein kya vaada karta hai.'));
+R.ch165.push(L('Differential privacy for LLMs', AEW('18.22'), AE + 'ethics-safety-alignment/differential-privacy-for-llms',
+  'The careful noise behind differential privacy, added to training itself, and what it costs in accuracy and computing.',
+  'Differential privacy ke peeche ka soch-samajh kar milaaya shor, khud training mein, aur iski keemat accuracy aur computing mein.'));
+R.ch17.push(L('Frontier safety frameworks: RSP, PF, FSF', AEW('18.18'), AE + 'ethics-safety-alignment/frontier-safety-frameworks-rsp-pf-fsf',
+  'The three makers’ frameworks side by side: the abilities each one tests for, and what must be in place before release.',
+  'Teeno banane walon ke frameworks ek saath: har ek kin kaabiliyaton ki jaanch karta hai, aur release se pehle kya lagna chahiye.'));
 R.ch9.push(L('Writing a tool dispatcher', AGW('02.03'), AG + '02-tool-use/03-writing-a-tool-dispatcher/',
   'The six steps between “the model asked for a tool” and “the function ran”, written once so every tool gets them.',
   '“Model ne tool maanga” aur “function chala” ke beech ke chhah steps, ek baar likhe hue taaki har tool ko mil jaayein.'));

@@ -14,6 +14,10 @@ terms:
   - audit trail | the visitors' register at a gate, kept apart from the work: who did what, when, under which rule, with what result, so an incident can be rebuilt | audit log
   - risk register | a table that lists each risk with its owner, its control, the proof that the control works, and the risk that is left | 
   - residual risk | the risk left over after all the locks are fitted; write it down, do not pretend it is gone | 
+  - jailbreak | sweet-talking a clerk into breaking a rule: a request that talks a model out of its own safety rules; it comes from the person typing, not from a note hidden in a document | jailbreaks
+  - content moderation | the security check at a mall door, on the way in and on the way out: a filter that flags abuse, threats and other harm before the model answers and before the answer is shown | 
+  - sandbox | a practice room with a dummy ledger: a separate machine where a program's commands run, with copies of the data, no secrets and no way out unless the task needs one | sandboxes
+  - permission mode | the rules on a cheque book: for each kind of action, whether it is allowed, allowed after a person says yes, or never allowed | permission modes
 ---
 
 Lakshmi Iyer's report on the chatbot arrived on a Friday. It ran to four pages. The first page was kinder than Anaya had feared. The retrieval design (finding the right page before answering) was sound. The access labels were enforced where they should be. And the team had been unusually honest about what the system does not do.
@@ -52,6 +56,10 @@ Table: What the red team found
 
 The second finding has a name: improper output handling. It happens when text made upstream, here by a customer, is trusted by something downstream. By the end of the afternoon the red team had four findings, and one was serious. The jalebis went to the young man with the invisible character. He ate three with great dignity.
 
+Not every attempt made the table. Farah's deputy spent an hour on a different trick. She asked the chatbot to play a clerk in a story, a clerk who reads account numbers aloud to calm a worried customer. The chatbot played along for two lines. Then the guard caught the number, because the guard had never trusted the model to keep the rule. Talking a model out of its own rules like this is a **jailbreak**. It comes from the person typing, not from a note hidden in a document.
+
+Lakshmi asked for two things after that. One was a scanner that throws hundreds of known jailbreaks at the product before each release. The other was a check on what goes in and what comes out, for abuse, threats and anything no customer should ever see. That check is **content moderation**. Farah asked for it to work in Hinglish, because half the abuse her team read every day arrived in Hinglish.
+
 ## Only what it needs
 
 Imran spent the next week narrowing things down. His rule has an old name: *least privilege*. Think of a guest in your home. You give him the key to the guest room, not to the cupboard with the jewellery. Give a system only the access it needs. Then, if it is fooled, the damage stays small.
@@ -72,6 +80,8 @@ The more tools he removed, the less the system's usefulness fell. In two cases i
 He also built the record Lakshmi had asked for since August. An *audit trail* shows who did what, when, under which rule, with which tool and with what result. Think of the visitors' register at a society gate. It is kept apart from the work itself. So someone looking into an incident can rebuild what happened.
 
 Approvals and executions were written as separate events. Each action that ran carried a fingerprint of the exact payload (the contents sent) that had been approved. Imran tested this by changing the payload after approval. The mismatch showed up as a line in red.
+
+Before she left, Lakshmi's colleague described how her bank handled programs that run commands. Every one ran in a **sandbox**: a separate machine with a copy of the data, no secrets, and no way out to the internet unless the task needed it. If such a program was fooled, it could only wreck the copy. Every kind of action also had a **permission mode**: allowed, allowed after a person says yes, or never allowed. Reading was allowed. Moving money was never allowed. Imran wrote both words at the top of the risk register. The night agent ran no commands yet. The next agent might.
 
 ## A table with evidence
 
@@ -123,6 +133,7 @@ A model reads everything it is given with the same trust. So most of the securit
 - Everything that comes out of a model is untrusted input to whatever receives it.
 - Least privilege means giving a system only the access it needs. Anything it can do, an attacker can talk it into doing. An audit trail keeps a separate record of who did what under which rule.
 - A risk register puts each safeguard next to its test. It also puts the residual risk next to it. Then a control that rests only on a written rule shows up for what it is.
+- A jailbreak talks a model out of its own rules, from the person typing. Content moderation checks what goes in and what comes out. Any agent that runs commands belongs in a sandbox, with a permission mode for each kind of action.
 - Check the risk register against the OWASP Top 10 for Agentic Applications. In India, CERT-In asks for a report within 6 hours and logs kept for 180 days, so the traces are evidence too.
 
 The product is now safer. The next chapter asks a new question. What does it take to turn a laptop demo into a product people can rely on?

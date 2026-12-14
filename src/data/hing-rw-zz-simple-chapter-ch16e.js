@@ -279,8 +279,6 @@ Object.assign(window.HING = window.HING || {}, {
     'Hum ship nahi kar rahe kyunki …',
   'If your sentence has the word "seems", it will not stop anything. Thresholds stop releases. Impressions do not.':
     'Agar aapke sentence mein "lagta hai" jaisa word hai, toh woh kuch nahi rokega. Release thresholds rokte hain. Impressions nahi.',
-  'So here is the whole chapter in a few lines. Keep a test set with a version number. Score at several levels, so a good total cannot hide a broken part. Use a model as judge only after you check it against people. Agree the pass mark before you look at the results.':
-    'Toh poora chapter chand lines mein yeh hai. Version number wala test set rakhiye. Kai levels par score kijiye, taaki ek achha total kisi toote hue part ko na chhupa sake. Model ko judge tabhi banaiye jab use insaanon ke against check kar lein. Pass mark results dekhne se pehle tay kijiye.',
   'Next, in Chapter 30, you will see how to keep watching the system once it is live.':
     'Agle Chapter 30 mein aap dekhenge ki system live hone ke baad use lagaatar kaise dekhte rehte hain.',
 });

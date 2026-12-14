@@ -301,8 +301,6 @@ Object.assign(window.HING = window.HING || {}, {
     'Agar aapke plan ko aisi evaluation chahiye jo aapke paas nahi hai, toh evaluation set (aapki answer key) hi aapka exit plan hai. Aksar yahi sabse badi baat aap seekhte hain.',
   'Let us pull it together. A prototype works because you are its only user. Production needs a list of everything the prototype lacks. That list is the production delta.':
     'Chaliye sab ek jagah jod lein. Prototype isliye chalta hai kyunki aap uske akele user hain. Production ko un sab cheezon ki list chahiye jo prototype mein nahi hain. Wahi list production delta hai.',
-  'You also saw that response time is a budget shared across a chain of steps. And a vendor needs more than a price and quality check. Count data controls, region, support and, above all, the cost of leaving.':
-    'Aapne yeh bhi dekha ki response time ek budget hai jo steps ki zanjeer mein baanta jaata hai. Aur vendor ko price aur quality ki jaanch se zyada chahiye. Data controls, region, support, aur sabse upar, chhodne ka kharch bhi ginye.',
   'Next, Chapter 34 brings the whole system together in one capstone project.':
     'Agle Chapter 34 mein poora system ek capstone project mein jud jaata hai.',
 });

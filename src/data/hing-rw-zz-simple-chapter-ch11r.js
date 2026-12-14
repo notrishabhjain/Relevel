@@ -249,6 +249,4 @@ Object.assign(window.HING = window.HING || {}, {
     '10 baje … phir … tak …',
   'If your answer depends on a nightly rebuild, your system keeps quoting the deleted document from 10am until the rebuild. That gap is a decision, so make it on purpose.':
     'Agar aapka jawaab raat ke rebuild par tika hai, to aapka system 10 baje se rebuild tak hataye document ko quote karta rahega. Yeh gap ek faisla hai, isliye ise soch-samajhkar lijiye.',
-  'In short: ingestion sets the ceiling. Permissions and deletions must reach the index. Every extra stage must prove it is worth its cost. Next, in Chapter 25, you will give the model controlled access to actions, not only to evidence.':
-    'Chhote mein: ingestion chhat tay karta hai. Permissions aur deletions index tak pahunchne chahiye. Har extra stage ko saabit karna hoga ki woh apne kharch ke layak hai. Agle Chapter 25 mein aap model ko kaamon tak niyantrit pahunch denge, sirf saboot tak nahin.',
 });

@@ -14,6 +14,7 @@ terms:
   - human oversight | a person who can see the proof behind an output and can say no to it; only watching outputs go by does not count | 
   - shadow AI | staff quietly using free consumer AI tools, often by pasting in office documents, because those tools help and nothing approved is as good | 
   - DPDP Act | India's Digital Personal Data Protection Act, 2023, the law that says how to treat people's diaries (personal data); it asks for far more than finding and hiding personal details | Digital Personal Data Protection Act
+  - frontier safety framework | a model maker's published promise about its most capable models: the dangerous abilities it tests for, and the safeguards it needs before release | frontier safety frameworks
 ---
 
 On the first Tuesday of August, Lakshmi Iyer began a long afternoon with a saying from her bank days. If it is not written down, it did not happen. Imran Qureshi had brought a laptop. Anaya had brought the answer key (the teacher's list of right answers). It now had two hundred and four rows. Farah Sheikh came with a bag of roasted peanuts and no reason to be there. She was allowed to stay.
@@ -131,6 +132,8 @@ Next came two standards that buyers ask about. ISO/IEC 42001 says how an organis
 Last came India's own guidance. In November 2025, MeitY published the India AI Governance Guidelines. They give seven principles, starting with trust and people first. They are not a law, and they favour voluntary steps. The binding duties still come from the DPDP Act and from sector regulators. For a bank, that means the Reserve Bank, whose FREE-AI report uses the same seven principles.
 
 "Voluntary is not the same as optional," Lakshmi said. "The bank's auditors will ask for these anyway."
+
+She had added one more page to the vendor file. The companies that make the largest models publish their own promises about them. Anthropic calls its version a Responsible Scaling Policy, OpenAI a Preparedness Framework, and Google DeepMind a Frontier Safety Framework. Together they are known as **frontier safety frameworks**. Each lists the dangerous abilities its maker tests for, such as real help with a cyber attack, and what must be in place before such a model is released. "They are promises, not laws," Lakshmi said, "and they get rewritten. File the copy you read, with its date."
 
 *Last verified: November 2026. The sources and their dates are listed in the app, in Appendix E of the reference pages.*
 

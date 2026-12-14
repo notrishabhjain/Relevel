@@ -15,6 +15,7 @@ terms:
   - trace record | parcel ka scan log, bas ek request ke liye: input, versions, steps, timing, cost aur woh khatam kaise hui | trace records
   - p95 | woh time jise 100 mein se 95 requests beat kar deti hain; yeh dheemi chand requests dikhata hai jo average chhupa leta hai | 
   - canary release | trial run: badlaav pehle kuch hi users ko dikhana, purana version taiyaar rakhkar, sabko dene se pehle | canary
+  - Goodhart's law | keelon ki ginti par paisa paane wali factory jaisa jo chhoti, bekaar keelein banane lagti hai: jab koi naap lakshya ban jaata hai, to woh achha naap nahi rehta | 
 ---
 
 Friday raat ke 10:50 baje the. Doosri team ka ek engineer ek milte-julte project ke liye guard ki configuration (uski settings file) use kar raha tha. Finder ke instruction ki ek line par uski nazar ruki. Usmein likha tha: "Agar shak ho toh detail ko personal maano."
@@ -133,6 +134,8 @@ Ab tak golden dataset har badlaav par 99% score karta tha. Lagatar teen releases
 "To gate ka kaam ho gaya," kisi ne kaha. Anaya ne sir hilaya. Jis test ko poori class pass kar le, woh ab nahi batata ki kaun behtar hai. Ise eval saturation kehte hain. Golden dataset ab sirf ek baat batata tha: koi purani cheez nahi tooti. Yeh rakhne laayak tha, isliye woh regression suite ban gaya, jahan 100% ke paas ka score hi maqsad hai.
 
 Par woh ab progress nahi dikha sakta tha. Isliye team ne trace records ki taaza failures se naye, mushkil cases likhe. Naya set 60% se shuru hua. Ab uske paas chadhne ki jagah thi, aur har badlaav dikha sakta tha ki usne madad ki ya nahi.
+
+Imran ne ulta darr rakha. Agar naya set lakshya ban gaya, to woh bhi jhooth bolne lagega. Chats band karne par inaam paane wala support bot unhe jaldi band karna seekh leta hai. Lambe jawab pasand karne wale judge ko lambe jawab milte hain. Jab koi number lakshya ban jaata hai, to woh us cheez ko naapna band kar deta hai jiske liye woh tha. Ise **Goodhart's law** kehte hain. Isliye gate ke har lakshya ke bagal mein ek pahredaar rakha gaya, aur jab bhi koi score uchhla, Anaya ne bees transcripts padhe.
 
 *Aakhri baar jaancha gaya: November 2026. Sources aur unki taareekhein app mein, reference pages ke Appendix E mein di gayi hain.*
 

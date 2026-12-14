@@ -14,6 +14,10 @@ terms:
   - audit trail | gate ka visitors register, kaam se alag rakha hua: kisne kya kiya, kab, kis rule se, kya result raha, taaki incident dobara jod kar samjha ja sake | audit log
   - risk register | ek table jisme har risk ke saath uska owner, uska control, control ke kaam karne ka saboot, aur bacha hua risk likha hota hai | 
   - residual risk | saare taale lagne ke baad jo risk bacha rehta hai; use likh dijiye, yeh mat maniye ki woh khatam ho gaya | 
+  - jailbreak | meethi baaton se clerk se niyam tudwaane jaisa: ek aisi request jo model ko uske apne safety niyamon se baahar nikaal le; yeh type karne wale insaan se aati hai, kisi document mein chhupe note se nahi | jailbreaks
+  - content moderation | mall ke darwaaze par security check jaisa, andar aate aur bahar jaate dono waqt: ek filter jo gaali, dhamki aur doosre nuksaan ko model ke jawab se pehle aur jawab dikhane se pehle pakadta hai | 
+  - sandbox | nakli ledger wala practice room: ek alag machine jahan kisi program ki commands chalti hain, data ki copies ke saath, bina secrets ke, aur bahar nikalne ka raasta tabhi jab kaam ko chahiye | sandboxes
+  - permission mode | cheque book ke niyam jaisa: har tarah ke action ke liye, ki woh allowed hai, kisi insaan ke haan kehne ke baad allowed hai, ya kabhi allowed nahi | permission modes
 ---
 
 Lakshmi Iyer ki chatbot par report ek Friday ko aayi. Woh chaar page ki thi. Pehla page Anaya ki ummeed se zyada narm tha. Retrieval ka design (jawaab dene se pehle sahi page dhoondhna) theek tha. Access labels wahin lage the jahan lagne chahiye the. Aur team ne yeh batane mein khaas imaandaari dikhayi thi ki system kya nahi karta.
@@ -52,6 +56,10 @@ Table: Red team ne kya dhoondha
 
 Doosri finding ka ek naam hai: improper output handling. Yeh tab hota hai jab upar bana hua text, yahan ek customer ka, neeche ki cheez ke liye trusted maan liya jaata hai. Dopahar khatam hote-hote red team ke paas chaar findings the, aur ek serious thi. Jalebi us naujawan ko mili jisne invisible character dhoondha tha. Usne teen jalebi poori gambhirta se khayi.
 
+Har koshish table tak nahi pahunchi. Farah ki deputy ne ek ghanta ek alag tarkeeb par lagaya. Usne chatbot se ek kahani mein clerk banne ko kaha, aisa clerk jo pareshaan customer ko shaant karne ke liye account number zor se padh deta hai. Chatbot do lines tak saath chala. Phir guard ne number pakad liya, kyunki guard ne kabhi model par niyam nibhaane ka bharosa kiya hi nahi tha. Model ko is tarah uske apne niyamon se baahar baat karke nikaalna **jailbreak** kehlaata hai. Yeh type karne wale insaan se aata hai, kisi document mein chhupe note se nahi.
+
+Iske baad Lakshmi ne do cheezein maangi. Ek scanner jo har release se pehle product par saikdon jaane-maane jailbreaks phenke. Aur andar aane aur bahar jaane wale par ek jaanch, gaali, dhamki aur har us cheez ke liye jo kisi customer ko kabhi nahi dikhni chahiye. Is jaanch ko **content moderation** kehte hain. Farah ne kaha ki yeh Hinglish mein bhi kaam kare, kyunki unki team roz jo gaaliyaan padhti thi unmein se aadhi Hinglish mein aati thi.
+
 ## Sirf utna jitna zaroori ho
 
 Agla poora hafta Imran ne cheezein chhoti karne mein lagaya. Uske rule ka ek purana naam hai: *least privilege*. Apne ghar ke mehmaan ko sochiye. Aap use guest room ki chaabi dete hain, gehnon wali almaari ki nahi. System ko sirf utna access dijiye jitna use chahiye. Phir agar use dhokha diya gaya, toh nuksaan chhota rahega.
@@ -72,6 +80,8 @@ Jitne tools usne hataye, system ki usefulness utni nahi giri. Do jagah toh bilku
 Usne woh record bhi banaya jo Lakshmi August se maang rahi thi. *Audit trail* batata hai ki kisne kya kiya, kab, kis rule ke tahat, kis tool se, aur result kya raha. Society gate ke visitors register ko sochiye. Use kaam se alag rakha jaata hai. Taaki incident ki jaanch karne wala jod kar samajh sake ki kya hua tha.
 
 Approvals aur executions alag events ki tarah likhe gaye. Jo bhi action chala, uske saath us exact payload (bheji hui cheez) ka fingerprint tha jo approve hua tha. Imran ne approval ke baad payload badal kar test kiya. Mismatch ek laal line ban kar saamne aa gaya.
+
+Jaane se pehle Lakshmi ki colleague ne bataya ki unka bank commands chalaane wale programs ko kaise sambhaalta tha. Har ek **sandbox** mein chalta tha: ek alag machine, data ki copy ke saath, bina secrets ke, aur internet tak koi raasta nahi jab tak kaam ko na chahiye. Agar aisa program bevakoof bana, to woh sirf copy bigaad sakta tha. Har tarah ke action ka ek **permission mode** bhi tha: allowed, kisi insaan ke haan kehne ke baad allowed, ya kabhi allowed nahi. Padhna allowed tha. Paisa bhejna kabhi allowed nahi tha. Imran ne dono shabd risk register ke sabse upar likh diye. Night agent abhi koi command nahi chalaata tha. Agla agent chala sakta tha.
 
 ## Saboot wali table
 
@@ -123,6 +133,7 @@ Model jo kuch use diya jaata hai, sabko ek jaise bharose se padhta hai. Isliye A
 - Model se jo kuch bhi nikle, woh jisko mile uske liye untrusted input hai.
 - Least privilege ka matlab hai system ko sirf utna access dena jitna chahiye. Jo kuch woh kar sakta hai, hamlawar use woh karne ke liye mana sakta hai. Audit trail alag se record rakhta hai ki kisne kya kiya aur kis rule ke tahat.
 - Risk register har safeguard ko uske test ke saath rakhta hai. Woh bacha hua residual risk bhi saath rakhta hai. Tab jis control ke peeche sirf ek likha hua rule hai, woh apne asli roop mein dikh jaata hai.
+- Jailbreak type karne wale insaan ki taraf se model ko uske apne niyamon se baahar nikaalta hai. Content moderation andar aane aur bahar jaane wale ko jaanchta hai. Commands chalaane wala har agent sandbox mein rehna chahiye, har tarah ke action ke liye ek permission mode ke saath.
 - Risk register ko OWASP Top 10 for Agentic Applications se milaiye. India mein CERT-In 6 ghante ke andar report aur 180 din tak rakhe logs maangta hai, isliye traces bhi saboot hain.
 
 Product ab pehle se zyada safe hai. Agla chapter ek naya sawaal poochta hai. Laptop ke demo ko aisa product banane mein kya lagta hai jis par log bharose se tikein?

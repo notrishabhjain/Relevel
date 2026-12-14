@@ -13,6 +13,7 @@ terms:
   - idempotency | lift ka button do baar dabane jaisa: aisa action jo do baar chalana safe hai, ya aise protect kiya gaya hai ki do baar chalne ka sirf ek hi asar ho; yeh tay karta hai ki retry safe hai ya nahi | idempotent
   - fixed workflow | kram se likhi recipe jaisa: steps pehle se tay hote hain aur code mein likhe hote hain, aur model sirf un steps mein use hota hai jinhe judgement chahiye | fixed workflows
   - bounded agent | errands ki list aur curfew wale helper jaisa: aisa AI agent jiske steps, time aur cost par hard limits hain, ek state jo woh saaf dikhata rakhta hai, aur ek "cannot resolve" ending, taaki woh hamesha ruke | bounded agents
+  - plan-and-execute | ghar se nikalne se pehle din ke kaam list mein likhne aur phir unhe kaatne jaisa: agent pehle apna poora plan numbered steps mein likhta hai, phir unhe poora karta hai, aur jab koi step chaunkaaye to dobara plan karne ka niyam chahiye | 
   - MCP | Model Context Protocol: plug aur socket jaisa, AI applications ko tools aur data se jodne ka ek standard, jisse standard par bana koi bhi tool standard par bani kisi bhi application mein lag jaata hai | Model Context Protocol
   - tool registry | front desk par manzoor suppliers ki list jaisa: woh tools jinhe agent call kar sakta hai; jo tool list mein nahi, woh chal hi nahi sakta, model kaise bhi maange | 
   - agent memory | kaam ki diary aur sabakon ki notebook jaisa: haath ke kaam ka record, aur pichhle kaamon ke notes jo naya kaam milta-julta lage tab laaye jaate hain | 
@@ -126,9 +127,13 @@ Table: Night-queue ka ek run, step-by-step mark kiya hua
 
 Isliye team ne jawaab ke saath raasta bhi mark kiya. Agent ne jo steps liye, unki kram se list uski trajectory hai. Yeh helper ka liya hua raasta hai, sirf yeh nahi ki woh kahan pahuncha. Ise final jawaab se alag score karna *trajectory evaluation* hai. Chaar sawaal ise cover karte hain. Kya agent ne sahi tool use kiya? Kya usne faltu steps liye? Kya woh sahi tareeke se ruka? Kya woh apni bounds ke andar raha? Anaya ne run ko answer key mein ek case ki tarah jod diya. Sahi raasta sahi jawaab ke bagal mein likha tha.
 
+Imran ke paas dikhaane ko ek run aur tha. Ek lambi raat agent ne pehle apne liye paanch steps ka plan likha tha. Yahi **plan-and-execute** hai: pehle plan, phir use poora karna. Step do mein pata chala ki order tha hi nahi. Agent phir bhi step teen par chala gaya, jo ek maujood order ke liye likha gaya tha. Plan bhavishya ka ek andaaza hai, Imran ne kaha. Use achaanak hone wali baaton ka ek niyam chahiye. Jab koi step aisa kuch laaye jiski plan ko ummeed nahi thi, to plan ka baaki hissa dobara likho, ya "cannot resolve" ke saath ruko. Usne yeh niyam agent ki limits mein jod diya.
+
 Anaya ne poochha ki agar koi use agent na kehta, toh bhi kya agent chuna jaata? Imran ne bees test raatein teen tareeke se chalayi thi. Ek tareeka ek single call tha. Ek fixed sequence tha. Ek bounded agent tha. Aam raaton mein sequence ne lagbhag agent jitna achha kiya. Uska kharch chauthai tha. Agent sirf ajeeb raaton mein behtar nikla. Toh agent ajeeb raaton ke liye use hoga.
 
 Usne poochha ki kya doosra agent madad karega. Extra jatilta se kuch napne layak milna chahiye, Imran ne kaha. Kisi doosre agent se abhi tak yeh nahi maanga gaya tha.
+
+Usne agents ki teams se bane systems ke solah sau se zyada runs ki ek study padhi thi. Unki zyaadatar failures kisi ek model mein nahi thi. Woh aise kaamon se aayi jinhe kisi ne kas kar nahi likha tha, un baaton se jo ek agent ke agle ko kaam saunpte waqt kho gayi, aur is se ki aakhri jawaab kisi ne nahi jaancha. Team ka kharch bhi zyada hota hai, kyunki har agent apna hissa padhta aur likhta hai. Night queue ke liye ek bounded agent kaafi tha.
 
 ## Whiteboard par chaalees lines
 

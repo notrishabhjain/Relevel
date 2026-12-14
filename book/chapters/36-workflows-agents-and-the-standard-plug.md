@@ -13,6 +13,7 @@ terms:
   - idempotency | like pressing a lift button twice: an action that can safely run twice, or is protected so that running it twice has only one effect; it decides whether a retry is safe | idempotent
   - fixed workflow | like a recipe with the steps written in order: the steps are decided in advance and written into code, and a model is used only for the steps that need judgement | fixed workflows
   - bounded agent | like a helper with a list of errands and a curfew: an AI agent with hard limits on steps, time and cost, a state it keeps in plain view, and a "cannot resolve" ending, so it always stops | bounded agents
+  - plan-and-execute | like writing the day's errands on a list before leaving home, then crossing them off: an agent writes its whole plan as numbered steps first, then carries them out, and needs a rule to replan when a step surprises it | 
   - MCP | Model Context Protocol: like a plug and a socket, a standard for connecting AI applications to tools and data, so any tool built to the standard fits any application built to it | Model Context Protocol
   - tool registry | like the list of approved suppliers at a front desk: the tools an agent may call; a tool not on the list cannot run, however the model asks | 
   - agent memory | like a work diary and a notebook of lessons: the record of the task in hand, and notes from earlier tasks fetched when a new one looks similar | 
@@ -126,9 +127,13 @@ Table: One night-queue run, marked step by step
 
 So the team marked the path as well as the answer. The ordered list of steps an agent took is its trajectory. It is the route the helper took, not just where it ended up. Scoring it separately from the final answer is *trajectory evaluation*. Four questions cover it. Did the agent use the right tool? Did it take needless steps? Did it stop properly? Did it stay inside its bounds? Anaya added the run to the answer key as a case. The correct path sat beside the correct answer.
 
+Imran had one more run to show. On a long night the agent had first written itself a plan of five steps. This is **plan-and-execute**: plan first, then carry it out. Step two found that the order did not exist. The agent went on to step three anyway, which had been written for an order that did. A plan is a guess about the future, Imran said. It needs a rule for surprises. When a step comes back with something the plan did not expect, rewrite the rest of the plan, or stop with "cannot resolve". He added the rule to the agent's limits.
+
 Anaya asked whether they would still choose an agent if nobody had called it one. Imran had run twenty test nights three ways. One way was a single call. One was a fixed sequence. One was the bounded agent. On ordinary nights, the sequence did nearly as well as the agent. It cost a quarter as much. The agent did better only on the strange nights. So the agent would be used for the strange ones.
 
 She asked whether a second agent might help. Extra complexity must buy something you can measure, Imran said. No second agent had been asked to yet.
+
+He had read a study of more than sixteen hundred runs of systems built from teams of agents. Most of their failures were not in any one model. They came from jobs nobody had written down tightly, from details lost when one agent handed work to the next, and from nobody checking the final answer. A team also costs more, because every agent reads and writes its own share. For the night queue, one bounded agent was enough.
 
 ## Forty lines on a whiteboard
 
