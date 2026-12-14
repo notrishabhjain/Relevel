@@ -7,11 +7,13 @@ goals:
   - tasveer mein detail dhoondhna aur use mitana alag rakhna, taaki mitane par koi bahas na kar sake
   - voice pipeline ko stage-by-stage batana, har stage kahan matlab badal sakta hai, aur time kahan jaata hai
   - aisa test banana jo har tarah ke input ko kai levels par score kare, taaki dikhe ki kaun sa stage toota
+  - woh chaar lines likhna jo customers ke liye model se tasveerein banwaane se pehle team ko chahiye: rights, manzoori, label aur review
 terms:
   - multimodal | padhne, dekhne aur sunne wale insaan jaisa: sirf text nahi, pages, tasveerein, tables aur speech bhi lene ke kaabil; isse badal jaata hai ki evidence kise kehte hain aur use wapas kaise trace karte hain | 
   - speech-to-text | bolne wale ko type karte clerk jaisa: woh software jo record ki hui speech ko likhe hue words mein badalta hai; yeh kisi bhi voice system ka pehla stage hai aur pehli jagah jahan matlab kho sakta hai | ASR
   - voice pipeline | kai daudne walon ki relay race jaisa: alag-alag stages ki chain jisse voice system guzarta hai, awaaz pakadne se lekar us par action lene tak; har stage delay jodta hai aur har ek matlab badal sakta hai | voice pipelines
   - speaker attribution | natak ki script mein har line ke bagal mein naam likhne jaisa: recording mein yeh pata lagana ki kisne kaun se words kahe; yeh technical lagta hai, lekin privacy decision ki tarah behave karta hai | 
+  - diffusion model | purane radio ko tune karne jaisa, pehle khar-khar aur har ghumaav ke saath gaana thoda aur saaf: aisa model jo random noise se shuru karke, diye gaye shabdon ke sahaare, use step dar step saaf karke tasveer ya video banata hai | diffusion models
 ---
 
 October ke doosre hafte mein Farah Sheikh ne ek voice note do baar chalaya. Doosri baar usne kisi ki taraf nahi dekha. Pilot ke shuruaati numbers tik gaye the. Pune ke sweeps single figures mein rahe. Lakshmi Iyer ne kaha tha ki woh khush hain, usi lahje mein jo woh un baaton ke liye rakhti thi jo woh dohrana nahi chahti. Isi se voice note aur zyada bechain karne wala lag raha tha.
@@ -47,6 +49,14 @@ Vision bhi andaaze par chalta hai, jaise model ki har cheez. Dhundhla card use c
 
 Anaya ne specification mein ek rule joda. Agar card ki photograph dhundhli ho ya adhoori dhaki ho, toh andaaza mat lagao. Poori image chhupa do aur saaf photo maango.
 :::
+
+## Model ki banaayi tasveer
+
+Usi hafte Mr. Bhatia ne kuch naya maanga. Marketing team chahti thi ki model sirf photo na padhe, Diwali ka ek banner bhi banaaye. Imran ne samjhaaya ki aisa model kaise kaam karta hai. Zyaadatar image aur video models **diffusion model** hote hain. Woh random noise se shuru karta hai aur aapke diye shabdon ke sahaare use thoda-thoda saaf karta hai. Yeh purane radio ko tune karne jaisa hai: pehle sirf khar-khar, phir har ghumaav ke saath gaana thoda aur saaf aata hai.
+
+Lakshmi ne wahi sawaal poochha jo woh hamesha poochhti thi. Unhe kaise pata chalega ki ise use karna surakshit hai? Anaya ne specification mein chaar lines likhin. Provider ko batana hoga ki model kis par train hua, aur business mein uske istemaal ki zimmedaari leni hogi. Kisi asli insaan ka chehra ya awaaz nahi, jab tak us insaan ki likhit manzoori na ho. Har asli jaisi dikhne wali tasveer par ek dikhne wala label aur Content Credentials. Har tasveer bahar jaane se pehle ek insaan jaanchega, shabd dar shabd, kyunki tasveer ke andar ka text ab bhi galat aa sakta hai, khaas kar Hindi mein.
+
+Mr. Bhatia ne kaha ki banner se to samay bachna tha. Imran ne kaha ki bachega, jab yeh chaar lines lag jaayengi. Unke bina, ek galat chehra saal bhar ke banners se zyaada mehnga padega.
 
 ## Awaaz
 
@@ -117,6 +127,7 @@ Voice notes ka aakhri result paanch mein se do tha. Sirf yahi figure dekhne wali
 Pages, tasveerein aur speech lene wala system unhe text ki tarah nahi dekh sakta. Sirf shabd nikaalne se layout, tables aur context kho jaate hain. Evidence ko original tak wapas jaane ka raasta bhi chahiye.
 
 - Tasveeron ke liye, model ko batane dijiye ki details kahan hain. Saade code ko unhe mitane dijiye. Tab mitane par koi bahas nahi kar sakta.
+- Diffusion model tasveerein aur video bana sakta hai. Customers ke liye banwaane se pehle rights, manzoori, label aur ek insaan ka review tay kijiye.
 - Voice system alag stages ki pipeline hai. Woh capture se transcription aur tidying se hote hue action tak chalti hai. Har stage matlab badal sakta hai, aur har ek time kharch karta hai. Sabse dheemi par pehle dekhiye.
 - Kisne kya kaha, yeh privacy decision hai, technical detail nahi.
 - Sirf text ka test baaki roopon ki har failure chhupa leta hai. Har tarah ke input ko kai levels par score kijiye. Tab dikhega ki kaun sa stage toota.

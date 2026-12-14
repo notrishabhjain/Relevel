@@ -341,7 +341,9 @@ window.GLOSSARY = [
   ["Step view", "Think of a courier app that tracks a parcel: packed, shipped, out for delivery. A step view shows an agent’s work one plain line per step, as it happens. Every change gets its own line, so a person can check it or undo it, and the raw record stays one click away.", 26.8],
   ["Undo window", "Think of the minute a food app gives you to cancel an order, before the kitchen starts cooking. An undo window is the time in which an action can still be taken back. An action with one can run and offer undo; an action without one, like a sent message, waits for a yes first.", 26.8],
   ["Background run", "Think of a night chowkidar who wakes you only when something is wrong, and reports in the morning. A background run is agent work that goes on after the person leaves the screen. It needs a status page, a stop button, a notice only when someone must act, and a summary at the end.", 26.8],
-  ["Generative UI", "Think of a waiter who brings only dishes on the menu, never one made up on the spot. Generative UI lets a model choose screen parts, such as a card, a table or a button, in place of plain text. It picks only from parts your code has built, and your code checks every field before anything is shown.", 26.8]
+  ["Generative UI", "Think of a waiter who brings only dishes on the menu, never one made up on the spot. Generative UI lets a model choose screen parts, such as a card, a table or a button, in place of plain text. It picks only from parts your code has built, and your code checks every field before anything is shown.", 26.8],
+  /* Chapter 28: when the model makes the picture (Dec 2026) */
+  ["Diffusion model", "Think of tuning an old radio: static first, then the song a little clearer with each turn. A diffusion model makes an image or a video by starting from random noise and clearing it step by step, guided by the words it is given. The same prompt gives a different result each time.", 28]
 ];
 
 /* ---------- Vendor Interrogation Deck ---------- */

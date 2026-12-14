@@ -2649,6 +2649,20 @@ console.log('\n— the outside audit, Dec 2026: current MCP, three labs, questio
   await d.page.waitForSelector('.l3brief');
   await d.page.locator('.l3opts button', { hasText: 'Rules' }).click();
   ok(await d.page.evaluate(() => /^Right/.test(document.querySelector('.l3brief ~ .l2verdict').textContent)), 'the ten-brief game answers back with the reason');
+  /* allow, ask or deny, and launch day (Dec 2026) */
+  await boot(d.page, '#/ch/ch18s');
+  await d.page.waitForSelector('#lab-permmodes .l3step');
+  const pm = d.page.locator('#lab-permmodes .l3step');
+  const modes = ['Ask', 'Allow', 'Deny', 'Allow', 'Deny', 'Ask', 'Ask', 'Deny', 'Ask'];
+  for (let i = 0; i < modes.length; i++) await pm.nth(i).getByRole('button', { name: modes[i], exact: true }).click();
+  await d.page.locator('#lab-permmodes .l2btns button', { hasText: 'Check my answers' }).click();
+  ok(await d.page.evaluate(() => /^9 of 9 match/.test(document.querySelector('#lab-permmodes .l2verdict').textContent)), 'the permissions lab scores nine of nine when secrets, customers and the live system are denied');
+  await boot(d.page, '#/ch/ch20d');
+  await d.page.waitForSelector('#lab-launchday .l2verdict');
+  const lv = () => d.page.evaluate(() => document.querySelector('#lab-launchday .l2verdict').textContent);
+  ok(/= 80 in flight[\s\S]*3 servers, plus one spare[\s\S]*Goodput: 100%/.test(await lv()), 'the launch-day lab sizes the chapter’s peak: 80 in flight, 3 servers and a spare', await lv());
+  await d.page.locator('#lab-launchday input[type=range]').nth(4).fill('2');
+  ok(/Goodput: 20%/.test(await lv()) && await d.page.locator('#lab-launchday .qd').count() > 0, 'and twice the crowd leaves a queue and drops goodput to 20%', await lv());
   /* paths and placement */
   await boot(d.page, '#/paths');
   const paths = await d.page.evaluate(() => ({ n: document.querySelectorAll('.pathcard').length, stops: document.querySelectorAll('#path-agents .pathtrail li').length }));

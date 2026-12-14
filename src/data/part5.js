@@ -1374,9 +1374,16 @@ window.PART5 = [
        ph:'Attribution (who said it) … retention (how long it is kept) … overlapping speech (two voices at once) …',
        after:'Speaker attribution looks like a small technical detail, but it acts like a privacy decision.'}
     ],
+    ["h", "When the model makes the picture"],
+    ["p", "So far in this chapter the model read pictures and sound. Some models make them: a product photo, a festival banner, a ten-second video. Most of these are a <strong>diffusion model</strong>. It starts from random noise and clears it a little at a time, guided by your words. It is like tuning an old radio: first static, then the song comes through a little more with each turn."],
+    ["p", "Because it starts from noise, the same prompt gives a different picture each time. Text inside an image can still come out wrong, above all in Indian scripts, so check every word. Video adds time, so a face or a hand can change between frames, and a few seconds of video cost far more to make than one picture."],
+    ["p", "For a product team, the hard questions are not about pixels. Chapter 17 covered who owns what a model makes, and how to label it. Put those answers in the spec with two more, before the first image reaches a customer."],
+    ["tb", ["Question", "What the spec says"], [["Rights", "What the model was trained on, and whether the provider stands behind its use for business (Chapter 17)"], ["Likeness", "No real person’s face or voice without that person’s written consent"], ["Label", "A visible label and Content Credentials on every realistic image, voice or video (Chapter 17)"], ["Review", "A person checks each image before it goes out: faces, hands and every word of text"]]],
+    ["key", "Making the picture is the easy part. Settle the rights, the consent, the label and the review before the first image ships."],
     ['h','Summary'],
     ['p','Let us pull it together. A PDF is a page with layout. So if you pull out only the words, things are lost without any warning.'],
     ['p','An image gives you likely readings, not sure ones, so you keep track of the source. A voice system is a pipeline, and each stage needs its own check. For a table or an image, the answer key comes from a person.'],
+    ["p", "When the model makes the picture, a diffusion model does the drawing, and the spec settles the rights, the consent, the label and a person’s review."],
     ['p','Next, Chapter 29 builds a step-by-step way to prove whether all these parts work.']
   ],
   capstone:{
@@ -1782,7 +1789,7 @@ window.PART5 = [
 
 /* --------------------------------------------------------------- 31 / bk 18 */
 {
-  id:'ch18s', num:31, part:5, curriculumTier:'core', phase:4, prerequisites:['ch13','ch12t','ch75'], nextUnits:['ch19pm','ch21cap','b5'], minutes:55, labs:['injection','trifecta'],
+  id:'ch18s', num:31, part:5, curriculumTier:'core', phase:4, prerequisites:['ch13','ch12t','ch75'], nextUnits:['ch19pm','ch21cap','b5'], minutes:55, labs:['injection','trifecta','permmodes'],
   title:'Security and governance: controls around an untrusted model',
   concept:'Assume someone will fool the model. Everything around it can be attacked: the app, the retrieved content, the tools, the identity layer (who is who) and the data pipeline (the path data travels). You will apply least privilege (only the keys that are needed). And you will build a risk register where every control has a test.',
   plan:{
@@ -1971,6 +1978,8 @@ window.PART5 = [
     ["tb", ["Answer", "What happens", "Use it for"], [["Allow", "The action runs, and is logged", "Reading files in the project, running the tests"], ["Ask", "The agent waits until a person approves this exact action", "Writing outside the project, installing a package, anything that costs money"], ["Deny", "The action is refused, however the request is worded", "Reading secrets, sending email, changing the live system"]]],
     ["key", "Start an agent with most actions on Ask, and read the approval log each week. An action approved many times without a change can move to Allow. An approval that people give without reading is not a control: deny that action or redesign it."],
     ["pred", {"id": "ch31-mode", "short": true, "ph": "Allow, Ask or Deny?", "ask": "Make a guess first. Your coding agent asks to delete a folder of old test files inside the project. Which permission mode should that action have on day one?", "reveal": "Ask, at first. Inside the project a deletion can be undone from version control, so once the log shows it is routine it can move to Allow. Deleting outside the project, or touching secrets or the live system, stays on Deny."}],
+    ["p", "Try it on one agent. Sort its nine requests, then read the reason under each one."],
+    ["lab", "permmodes"],
     ["h", "Jailbreaks, red-team tools and moderation"],
     ["p", "A <strong>jailbreak</strong> is a request that talks the model out of its own safety rules: a role-play, a story inside a story, or a long run of fake examples. Prompt injection hides an order in data the system fetches. A jailbreak comes straight from the person typing, who wants what the model was trained to refuse."],
     ["p", "Nobody can list every jailbreak by hand, so teams use red-team tools. Open-source scanners such as garak and PyRIT send hundreds of known attack prompts at your system and report which ones got through. Run one before each release, like the regression tests in Chapter 29, and file the results with your risk register."],
@@ -2191,7 +2200,7 @@ window.PART5 = [
 
 /* --------------------------------------------------------------- 33 / bk 20 */
 {
-  id:'ch20d', num:33, part:5, curriculumTier:'core', phase:5, prerequisites:['ch185','ch17o','ch16e'], nextUnits:['ch21cap','b7'], minutes:55, labs:['costmodel'],
+  id:'ch20d', num:33, part:5, curriculumTier:'core', phase:5, prerequisites:['ch185','ch17o','ch16e'], nextUnits:['ch21cap','b7'], minutes:55, labs:['costmodel','launchday'],
   title:'Production architecture, delivery and vendor strategy',
   concept:'A prototype works because you are the only user and you forgive its mistakes, like a dish cooked at home. Production takes away both. In this chapter you list what a prototype is missing. You treat response time as a budget shared across the steps. You score vendors on more than price and quality.',
   plan:{
@@ -2373,6 +2382,8 @@ window.PART5 = [
     ["p", "Each server holds only so many requests before answers slow down, so the law tells you what to buy before the users arrive. On the day, watch <strong>goodput</strong>: the requests per second that meet every speed target you promised, not just the ones that finished. High throughput with low goodput means many users are waiting past your promise."],
     ["p", "You can see both before launch. Load-testing tools such as k6 and LLMPerf send a planned crowd of requests at a copy of the system and record how long each answer took. The cell below does a rough version of both sums."],
     ["do", "Size the launch", [["p", "Press Run. Then change the numbers in capitals: double PEAK_PER_MIN for a festival sale, or halve SECONDS_EACH by streaming shorter answers."], ["code", "import math, random\n\nPEAK_PER_MIN = 1200      # requests in the busiest minute you expect\nSECONDS_EACH = 4.0       # average time one answer takes, end to end\nSLOTS_PER_SERVER = 32    # requests one server can hold before answers slow down\nTARGET_SECONDS = 6.0     # the promise: an answer within this many seconds\n\nper_second = PEAK_PER_MIN / 60\nin_flight = per_second * SECONDS_EACH                    # Little's law\nservers = math.ceil(in_flight / SLOTS_PER_SERVER)\nprint(f\"{per_second:.0f} requests a second x {SECONDS_EACH:.0f} s each = {in_flight:.0f} in flight\")\nprint(f\"servers at the peak: {servers}, with one spare: {servers + 1}\")\n\n# a load test, made up: answers slow sharply as the servers fill, as real ones do\nrng = random.Random(3)\nfor load in (0.5, 0.8, 1.0, 1.2):\n    times = [SECONDS_EACH * (1 + load ** 4 * rng.random()) for _ in range(1000)]\n    good = sum(t <= TARGET_SECONDS for t in times) / len(times)\n    print(f\"at {load:.0%} of capacity, goodput: {good:.0%} of answers within {TARGET_SECONDS:.0f} s\")"], ["x", "You should see 20 requests a second and 80 in flight, so 3 servers at the peak and 4 with a spare. The made-up load test shows the cliff: goodput stays at 100% up to 80% of capacity, then about half the answers miss 6 seconds at full load, and three in four miss it beyond. Size for the busiest minute with room to spare, and test past it before launch."], ["snag", ["NameError: name math is not defined", "Run the whole cell: its first line imports math and random.", "Your goodput numbers differ", "The load test uses a fixed random seed, so the same code prints the same lines. If you changed a number in capitals, different results are expected."]]]],
+    ["p", "The lab below does the same sums with sliders. Push the crowd past your plan, and watch goodput fall while every server is still up."],
+    ["lab", "launchday"],
     ["key", "Size for the busiest minute, not the average day, and load-test past it. A system that holds on an average evening and falls over at the peak fails exactly when the most people are watching."],
     ["h", "Where the model runs"],
     ["p", "There are three common ways to reach a model. They differ most in where your data goes and how hard it is to leave."],

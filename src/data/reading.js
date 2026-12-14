@@ -813,6 +813,16 @@ R.ch165.push(L('Differential privacy for LLMs', AEW('18.22'), AE + 'ethics-safet
 R.ch17.push(L('Frontier safety frameworks: RSP, PF, FSF', AEW('18.18'), AE + 'ethics-safety-alignment/frontier-safety-frameworks-rsp-pf-fsf',
   'The three makers’ frameworks side by side: the abilities each one tests for, and what must be in place before release.',
   'Teeno banane walon ke frameworks ek saath: har ek kin kaabiliyaton ki jaanch karta hai, aur release se pehle kya lagna chahiye.'));
+R.ch15mm.push(
+  L('Diffusion models: DDPM from scratch', AEW('08.06'), AE + 'generative-ai/diffusion-ddpm-from-scratch',
+    'The noise-and-clear loop behind nearly every image and video model today, built step by step.',
+    'Aaj lagbhag har image aur video model ke peeche ka noise-aur-saaf-karne wala loop, step dar step bana hua.'),
+  L('Video generation', AEW('08.10'), AE + 'generative-ai/video-generation',
+    'The same idea with time added, and why a video takes ten to a hundred times the computing of a picture.',
+    'Wahi idea, samay jodkar, aur kyon video mein ek tasveer se das se sau guna zyaada computing lagti hai.'),
+  L('Watermarking: SynthID, Stable Signature, C2PA', AEW('18.23'), AE + 'ethics-safety-alignment/watermarking-synthid-stable-signature-c2pa',
+    'Marks hidden in the pixels, and signed records kept beside the file: what each one survives, and what strips it.',
+    'Pixels mein chhupe nishaan, aur file ke saath rakhe signed records: har ek kis cheez ko jhel leta hai, aur kya use mita deta hai.'));
 R.ch9.push(L('Writing a tool dispatcher', AGW('02.03'), AG + '02-tool-use/03-writing-a-tool-dispatcher/',
   'The six steps between “the model asked for a tool” and “the function ran”, written once so every tool gets them.',
   '“Model ne tool maanga” aur “function chala” ke beech ke chhah steps, ek baar likhe hue taaki har tool ko mil jaayein.'));

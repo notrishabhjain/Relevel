@@ -27,7 +27,7 @@ const labIds = new Set(Object.keys(C.reference.LABKEYS || {}).length
   ? Object.keys(C.reference.LABKEYS)
   : ['tokenizer','receipt','temperature','chunker','meaningmap','prdial','schema','agentloop',
      'contextrot','cache','reasoning','fusion','injection','trifecta','judge','costmodel',
-     'systemcard','prd','redmap','regress','approve','brief10']);
+     'systemcard','prd','redmap','regress','approve','brief10','launchday','permmodes']);
 
 const blocksOf = c => [
   ...(c.story || []),
