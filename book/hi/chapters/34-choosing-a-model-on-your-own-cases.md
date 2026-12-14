@@ -1,17 +1,22 @@
 ---
 title: Apne Cases Par Model Chunna
 summary: Ek founder us model par switch karna chahta hai jo pichhle hafte ke chart mein sabse upar tha. Team wahi karti hai jo aap car kharidne se pehle karte hain. Woh teen models ko apni sadkon par test drive karte hain, faisla ek card par likhte hain, aur tay karte hain ki har model kya dekhega. Aap leaderboards, routing, model selection cards aur provenance se milte hain.
-course: ch9m ch10c
+course: ch9m ch9g ch10c
 goals:
   - samjhana ki leaderboard yeh nahi batata ki aapke kaam ke liye kaun sa model theek hai
   - apne cases se benchmark banana, mushkil cases ke saath, aur models ko compare karna jab sirf model badle
   - routing samjhana aur faisla ek model selection card par likhna
   - tay karna ki har request mein kya jaata hai, memory ko alag-alag stores ki tarah dekhna, aur faislon ka provenance rakhna
+  - andaaza lagaana ki model GPU par fit hota hai ya nahi aur kitni tez likh sakta hai, aur batana ki use host karna API se kab sasta padta hai
 terms:
   - leaderboard | school ki rank list jaisa, par models ke liye; woh kisi aur ke tests par scores dikhata hai, aapke nahi | leaderboards
   - model selection card | faisle ka ek page ka file card: kaam, quality target, data, speed aur cost ki limits, try kiye options, evidence aur fallback; isse reviewer dekh leta hai ki aapne woh model kyun chuna | selection card
   - routing | ek front desk jo aasaan requests sasti madadgaar ko bhejta hai aur sirf mushkil wali mehngi expert ko; har request us sabse sasti model ke paas jaati hai jo use sambhal sake | 
   - provenance | woh kaagazi nishaan jo batata hai ki koi cheez kahan se aayi, taaki aap ek claim ya decision ko uske source, version aur banane wale code tak trace kar sakein | 
+  - GPU | hazaaron rasoiyon wali rasoi jaisa, jahan har rasoiya ek aasaan kaam karta hai: hazaaron chhote cores wali chip jo saath-saath hisaab karte hain; model ke numbers uski apni memory mein rehte hain | GPUs
+  - memory bandwidth | bhandaar ke darwaaze ki chaudaai jaisa: GPU har second apni memory se cores tak kitne bytes pahunchaata hai; jab model ek-ek shabd likhta hai, tab yahi speed tay karta hai | 
+  - quantisation | wahi kapde chhote bag mein bharne jaisa: model ke har number ko kam bits mein rakhna, jaise 16 ki jagah 4, taaki woh kam memory mein fit ho aur tez chale, yeh test karne ke baad ki woh ab bhi kaam karta hai | 
+  - KV cache | lambi chitthi ke haashiye ke notes jaisa: model har padhe hue shabd par jo rakhta hai, taaki use dobara na padhna pade; bahut logon ki lambi chats memory ko inse bhar deti hain | 
 ---
 
 September ke chauthe Monday ko founder, Mr. Bhatia, office aaye. Unka laptop ek bar chart par khula tha. Ek bar baaki sab se bahut lamba tha. Woh ek aise model ka tha jo pichhle hafte aaya tha. Woh us par switch karna chahte the.
@@ -112,6 +117,20 @@ Aakhri baat shaant thi. Jab guard koi detail chhupata, woh likh leta ki kyun. Ha
 Yeh hai **provenance**. Yeh woh kaagazi nishaan hai jo batata hai ki koi cheez kahan se aayi. Phone ke saath aane wale bill aur warranty card ko sochiye.
 
 Yeh uski ummeed se zyada kaam ka nikla. Citation tabhi kaam ki hai jab padhne wala evidence tak pahunch sake. Aur jis faisle ko dohra nahi sakte, use bachaya nahi ja sakta. September mein Lakshmi ne poochha ki August ke ek Tuesday ko ek khaas naam kyun chhupaya gaya tha. Anaya ko jawaab chaalis second mein mil gaya. Usne yeh nahi kaha ki pehle kisi ne poochha hi nahi tha.
+
+## Model ko kya chalaata hai
+
+Us shaam Imran ne whiteboard par ek doosri tasveer banayi. Is baar woh model nahi tha. Woh chip thi jo model ko chalaati hai.
+
+"Har jawaab hisaab hai," usne kaha. "Har shabd ke liye arabon." **GPU** unhe ek saath hazaaron chhote cores par karta hai, jaise rasoi jahan har rasoiya ek aasaan kaam karta hai. Model ke numbers GPU ki apni memory mein rehte hain, aksar 80 GB. Model jawaab de sake, isse pehle uske numbers wahan fit hone chahiye.
+
+Anaya ne poochha ki kuch models tez type kyun karte hain aur kuch dheere. Imran ne memory aur cores ke beech kheenchi ek patli line ki taraf ishaara kiya. Har naye shabd ke liye, usne kaha, har number us line par ek baar safar karta hai. Rasoiye tez hain, aur woh bhandaar ke darwaaze par intezaar karte hain. Darwaaza har second kitne bytes nikalne deta hai, woh **memory bandwidth** hai, aur wahi speed tay karti hai. Use model ke size se bhaag dijiye, aur ek insaan ke liye har second shabdon ki ek moti upper limit mil jaati hai.
+
+"Matlab chhota model tez hai," Anaya ne kaha. Ya wahi model kam bits mein pack kiya hua, Imran ne kaha. Yahi **quantisation** hai: har number 16 ki jagah 4 bits. Woh ek chauthaai jagah mein fit hota hai aur chaar guna tez chalta hai. Aap use dobara test karte hain, kahin raaste mein kuch kho na gaya ho.
+
+Us memory mein ek cheez aur thi, usne kaha. Model har padhe hue shabd par notes rakhta hai, **KV cache**, taaki use dobara na padhna pade. Ek saath bahut logon ki lambi chats memory ko notes se bhar deti hain.
+
+Phir Mr. Bhatia ne founder wala sawaal poochha. Kya woh khud model chalaayein aur har token ka paisa dena band karein? Imran ne do numbers likhe. Kiraye ka GPU har ghante utna hi padta hai, busy ho ya khaali. Unka guard har ghante kuch minute hi busy rahega. Us hisaab se apna model API se lagbhag das guna mehnga padega. Woh tabhi host karenge jab unke data ke niyam kabhi iski maang karein. Anaya ne yeh hisaab model selection card par, fallback ke neeche, likh diya.
 
 ## Saaraansh
 

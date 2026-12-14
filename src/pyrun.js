@@ -34,6 +34,8 @@ const VERSION='0.27.7';
 const CDN='https://cdn.jsdelivr.net/pyodide/v'+VERSION+'/full/';
 function indexURL(){
   let u=window.PYODIDE_URL; try{ u=u||localStorage.getItem('aifz.pyodideUrl'); }catch(e){}
+  /* the Android app carries Python inside it (android/, /pyodide/) */
+  if(!u&&/AIFZApp\//.test(navigator.userAgent)) u='/pyodide/';
   return new URL(u||CDN, location.href).href;
 }
 const store=()=>window.STORE;

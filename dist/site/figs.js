@@ -1206,6 +1206,43 @@ window.FIGPLACE = Object.assign(window.FIGPLACE || {}, {
   b7: [['pm-objection', 'h:1'], ['three-doors', 'h:2'], ['job-funnel', 'h:4']]
 });
 
+/* the three depth chapters (src/data/part5-depth.js, Dec 2026) */
+window.FIGDATA = Object.assign(window.FIGDATA || {}, {
+  'tiny-learn': { t: 'flow', loop: true, loopL: ['next token, next sentence: go again', 'agla token, agla sentence: phir se'],
+    title: ['How a model learns: guess, check, nudge, repeat', 'Model kaise seekhta hai: guess, jaanch, thoda badlaav, dohraana'],
+    steps: [
+      { l: ['Guess the next token', 'Agla token guess'], ic: 'idea', d: ['The model gives every possible next token a chance.', 'Model har sambhav agle token ko ek chance deta hai.'] },
+      { l: ['See the real one', 'Asli dekhiye'], ic: 'eye', d: ['The training text says what really came next.', 'Training text batata hai ki asal mein aage kya aaya.'] },
+      { l: ['Measure the surprise', 'Chaunkna naapiye'], ic: 'chart', d: ['The training loss is high when the real token got a low chance.', 'Training loss tab ooncha hai jab asli token ko kam chance mila.'] },
+      { l: ['Nudge the weights', 'Weights thoda badliye'], ic: 'gear', d: ['Gradient descent moves each weight a small step downhill.', 'Gradient descent har weight ko neeche ki taraf ek chhota kadam chalata hai.'] }
+    ],
+    cap: ['Pre-training is this loop, run on trillions of tokens. Nothing in it checks whether a sentence is true.', 'Pre-training yahi loop hai, kharbon tokens par. Ismein kuch bhi nahi jaanchta ki sentence sach hai.'] },
+
+  'gpu-speed': { t: 'bars',
+    title: ['One GPU, one user: memory sets the speed', 'Ek GPU, ek user: speed memory tay karti hai'],
+    items: [['8B, 16-bit', '8B, 16-bit'], ['8B, 4-bit', '8B, 4-bit'], ['70B, 4-bit', '70B, 4-bit']],
+    sets: [
+      { l: ['GB of weights', 'Weights ke GB'], v: [16, 4, 35], hi: 2, d: ['All three fit on one 80 GB GPU. 70B at 16 bits, 140 GB, would not.', 'Teeno ek 80 GB GPU par fit hote hain. 70B 16 bits par, 140 GB, fit nahi hota.'] },
+      { l: ['Tokens a second, at most', 'Har second tokens, zyada se zyada'], v: [209, 838, 96], hi: 1, d: ['3.35 TB a second ÷ the weights. Real systems reach about half to three quarters of this.', '3.35 TB per second ÷ weights. Asli systems iske lagbhag aadhe se teen-chauthaai tak pahunchte hain.'] }
+    ],
+    cap: ['Fewer bits mean fewer bytes to move, so the same GPU writes faster.', 'Kam bits matlab pahunchaane ko kam bytes, isliye wahi GPU tez likhta hai.'] },
+
+  'agent-scratch': { t: 'flow', loop: true, loopL: ['not finished, steps left: go again', 'kaam baaki, steps bache: phir se'],
+    title: ['An agent written from scratch: four parts in a loop', 'Shuru se likha agent: loop mein chaar hisse'],
+    steps: [
+      { l: ['Ask for the next action', 'Agla action maangiye'], ic: 'chat', d: ['The model replies with one action, as JSON.', 'Model ek action JSON mein bhejta hai.'] },
+      { l: ['Check it against the registry', 'Registry se jaanchiye'], ic: 'shield', d: ['A tool that is not on the list is refused, and the refusal is noted.', 'List se bahar ka tool mana hota hai, aur inkaar likha jaata hai.'] },
+      { l: ['Run the tool', 'Tool chalaiye'], ic: 'tool', d: ['Only your code runs tools. The model only asks.', 'Tools sirf aapka code chalata hai. Model sirf maangta hai.'] },
+      { l: ['Note what happened', 'Jo hua likhiye'], ic: 'pen', d: ['The record is short-term memory. Lessons go to long-term memory.', 'Record short-term memory hai. Sabak long-term memory mein jaate hain.'] }
+    ],
+    cap: ['The loop stops on finish, or when the step budget runs out, whatever the model says.', 'Loop finish par, ya step budget khatam hone par rukta hai, model kuch bhi kahe.'] }
+});
+window.FIGPLACE = Object.assign(window.FIGPLACE || {}, {
+  ch9t: [['tiny-learn', 'h:3']],
+  ch9g: [['gpu-speed', 'h:2']],
+  ch13s: [['agent-scratch', 'h:1']]
+});
+
 /* Figures: the course's diagrams, drawn as SVG in the page and made to be
    touched. One file serves all four portals (the app, the book, the plan and
    the worksheet), so a picture means the same thing wherever it appears.

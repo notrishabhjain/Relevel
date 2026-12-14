@@ -1,12 +1,13 @@
 ---
 title: The Plumbing Under the Magic
 summary: For two hours the guard got something wrong, and no error showed anywhere. So Anaya learns to read the plain software around the one unpredictable part, like a plumber's diagram of pipes. You meet data contracts, Python, HTTP and status codes, environment variables, Git and experiment runners.
-course: ch8f
+course: ch8f ch9t
 goals:
   - explain a data contract, and why a silent break is the most dangerous kind
   - read a request and a reply, and tell from the status code which side failed
   - say where secrets belong, what a repository records, and how to read an error from the bottom
   - explain why a test should be seen to fail once, and what an experiment runner makes possible
+  - say how a model learns by guessing the next word, and why nothing in its training checks whether a sentence is true
 terms:
   - HTTP | the rules for sending a request and getting a reply, like the rules of posting a letter; each reply has a number that says if it worked | 
   - status code | the number on an HTTP reply, like a marks slip: 200 means it worked, 4xx means your request was wrong, 5xx means the other side failed | status codes
@@ -14,6 +15,8 @@ terms:
   - Git | a tool that saves every version of your work, like a photo album of changes, so you can go back to any earlier one | 
   - experiment runner | a reusable program that writes down every experiment, like a lab notebook: inputs, outputs, settings, timings and errors; it lets you repeat and compare results | 
   - data contract | the quiet promise between two parts of a system about the data passed along, like "the form will always have a name box"; for example, a field will be there and a list will not be empty | 
+  - gradient descent | like walking down a hill in fog, one careful step at a time: the way training moves each of a model's numbers a tiny step in the direction that would have made its last guess less surprising | 
+  - scaling laws | like a growth chart for models: the steady pattern that more numbers, more text and more computing lower a model's error by an amount you can predict | scaling law
 ---
 
 On the second Thursday of September, the guard hid every order number in Pune for two hours. Nobody noticed until a customer wrote in. She asked what had happened to her order number.
@@ -124,6 +127,20 @@ At five o'clock Imran asked what she had learned. She did not give him a list of
 It was a short list, and it was not nothing. When an engineer showed her a diagram, she would know the parts. Think of a new driver who can finally read the road signs. At the top of the page she added the sentence Imran had said at the start. She wanted to keep it.
 
 An AI system is a software system with one unpredictable part. Everything that goes wrong in ordinary software can still go wrong. And there is one more failure, the quietest, which shows no error.
+
+## How the machine learned
+
+That Sunday Anaya phoned Dr. Meenakshi Rao, as she did most weeks. She asked the question that had followed her home from the diagram. If the model was not built from rules, where did its skill come from?
+
+Dr. Rao laughed. Forty years earlier, she said, her students had counted words by hand. They took a pile of old newspapers and wrote down which word came after which. After "the bill" came "is" more often than anything else. After "is" came "due". Count a thousand pages that way and you can guess the next word quite well.
+
+A language model starts in the same place, she said, with far more text and far more numbers. It guesses the next word. It sees the real one. It notes how surprised it was. Then it moves every one of its numbers a tiny step in the direction that would have made the surprise smaller. That step is called **gradient descent**. Do it billions of times and the guesses get good.
+
+Anaya asked why it was ever confidently wrong, then. Because nothing in that score asks whether a sentence is true, said Dr. Rao. Her students' counting could produce "the bill is due on friday" for a bill that was due on Monday. It had only learned what usually comes next.
+
+She added one more thing. The labs found that more numbers, more text and more computing lower the error in a steady way they can predict ahead of time. Those patterns are the **scaling laws**. They are why the models keep growing, and why the bills for training them grow too.
+
+On Monday Anaya ran the tiny counting model from the course on six made-up sentences in the style of their chat logs. It wrote a sentence nobody had typed. She printed it and pinned it above her desk, as a reminder of what fluent means.
 
 ## Summary
 

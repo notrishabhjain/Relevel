@@ -1,18 +1,22 @@
 ---
 title: Workflows, Agents Aur Standard Plug
 summary: Bank ka teller balance dekh sakta hai, lekin kisi ke kehne par paisa nahi bhej sakta. Support console ke teen sawaal cheezein kaatkar tay hote hain. Model ko kitna tay karne dein? Use kaise rokein? Standard plug kya vaada karta hai, aur kya nahi? Chapter mein tool contracts, idempotency, fixed workflows, bounded agents aur MCP aate hain.
-course: ch12t ch13a ch14p
+course: ch12t ch13a ch13s ch14p
 goals:
   - tool contract likhna, aur samajhna ki permissions server tay karta hai, model nahi
   - idempotency samjhana, aur yeh ki retry tabhi safe hai jab action safe ho
   - crossing-out test se agent ke bajaay fixed workflow chunna, aur jab sach mein agent chahiye ho toh uspar limits lagana
   - batana ki MCP kya vaada karta hai aur kya nahi
+  - shuru se ek agent loop likhna, tool registry, step budget, memory aur jawaab se pehle jaanch ke saath
 terms:
   - tool contract | machine par chhape niyamon jaisa: ek function, jo model bula sakta hai, uska theek-theek likha hua agreement, jisme uska naam, woh kya karta hai aur kya nahi, parameters, errors, side effects, aur use kaun bula sakta hai likha hota hai | tool contracts
   - idempotency | lift ka button do baar dabane jaisa: aisa action jo do baar chalana safe hai, ya aise protect kiya gaya hai ki do baar chalne ka sirf ek hi asar ho; yeh tay karta hai ki retry safe hai ya nahi | idempotent
   - fixed workflow | kram se likhi recipe jaisa: steps pehle se tay hote hain aur code mein likhe hote hain, aur model sirf un steps mein use hota hai jinhe judgement chahiye | fixed workflows
   - bounded agent | errands ki list aur curfew wale helper jaisa: aisa AI agent jiske steps, time aur cost par hard limits hain, ek state jo woh saaf dikhata rakhta hai, aur ek "cannot resolve" ending, taaki woh hamesha ruke | bounded agents
   - MCP | Model Context Protocol: plug aur socket jaisa, AI applications ko tools aur data se jodne ka ek standard, jisse standard par bana koi bhi tool standard par bani kisi bhi application mein lag jaata hai | Model Context Protocol
+  - tool registry | front desk par manzoor suppliers ki list jaisa: woh tools jinhe agent call kar sakta hai; jo tool list mein nahi, woh chal hi nahi sakta, model kaise bhi maange | 
+  - agent memory | kaam ki diary aur sabakon ki notebook jaisa: haath ke kaam ka record, aur pichhle kaamon ke notes jo naya kaam milta-julta lage tab laaye jaate hain | 
+  - reflection | chitthi post karne se pehle use ek baar aur padhne jaisa: draft ko final hone se pehle niyamon se jaanchna, agent khud kare ya ek doosra model, ek aur call ki keemat par | 
 ---
 
 October ke pehle hafte mein pilot chal raha tha. Farah Sheikh ne ek request ki jo bilkul vajib lagti thi. Woh chahti thi ki support console ka apna ek assistant ho. Console woh screen hai jahan support agents customers ko jawaab dete hain. Assistant agent ko tez kaam karne mein madad karega.
@@ -124,6 +128,20 @@ Isliye team ne jawaab ke saath raasta bhi mark kiya. Agent ne jo steps liye, unk
 Anaya ne poochha ki agar koi use agent na kehta, toh bhi kya agent chuna jaata? Imran ne bees test raatein teen tareeke se chalayi thi. Ek tareeka ek single call tha. Ek fixed sequence tha. Ek bounded agent tha. Aam raaton mein sequence ne lagbhag agent jitna achha kiya. Uska kharch chauthai tha. Agent sirf ajeeb raaton mein behtar nikla. Toh agent ajeeb raaton ke liye use hoga.
 
 Usne poochha ki kya doosra agent madad karega. Extra jatilta se kuch napne layak milna chahiye, Imran ne kaha. Kisi doosre agent se abhi tak yeh nahi maanga gaya tha.
+
+## Whiteboard par chaalees lines
+
+Vendor ke saath Thursday ki call se pehle, Imran chahta tha ki team ek baar agent ke andar jhaank le. Usne whiteboard par saade Python mein ek agent likha. Lagbhag chaalees lines lagin.
+
+Sabse upar un tools ki list thi jinhe agent use kar sakta tha: numbers dhoondhna, aur unhe mask karna. Usne ise **tool registry** kaha. "Agar koi tool is list mein nahi hai," usne kaha, "to woh chal hi nahi sakta, model kitni bhi tameez se maange."
+
+Uske neeche loop tha. Model se agla step maango, JSON mein likha hua. Us step ko registry se jaancho. Tool chalaao. Jo hua use likho. Ruko jab model kahe ki kaam ho gaya, ya jab paanch steps khatam ho jaayein, jo pehle ho.
+
+Farah ne poochha ki agent kya yaad rakhta hai. Do cheezein, Imran ne kaha. Is kaam ka record, jo har step ke saath badhta hai aur har baar dobara padha jaata hai. Aur pichhle kaamon ke sabakon ki ek notebook, jo naya kaam milta-julta lage tab laayi jaati hai. Dono **agent memory** hain, aur notebook ka ek maalik chahiye, kyunki kharab run se save hua sabak baad mein kharab instruction ban jaata hai.
+
+Lakshmi ne poochha ki unhe kaise pata chalega ki jawaab bahar jaane se pehle surakshit hai. Imran ne neeche ek line jodi: ek jaanch jo lagaataar paanch ankon wale har jawaab ko rok leti thi. Yahi **reflection** hai, usne kaha, final hone se pehle draft par ek doosri nazar. Ek doosra model bhi yeh jaanch kar sakta hai, ek aur call ki keemat par.
+
+Phir usne upar ka stand-in model kaata, uski jagah unke asli model ka naam likha, aur baaki har line waisi hi chhod di. "Framework asal mein bas yahi ek line badalta hai," usne kaha.
 
 ## Deewar par plug
 

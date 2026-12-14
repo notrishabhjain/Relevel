@@ -1,0 +1,43 @@
+package com.aifromzero.app;
+
+/** Checks the rules that decide which packed file answers which address (Paths.java). Plain JVM: run by tools/apk-test.mjs. */
+public final class PathsTest {
+    private static int pass, fail;
+
+    private static void ok(boolean c, String what) {
+        if (c) { pass++; System.out.println("  ok   " + what); }
+        else { fail++; System.out.println("  FAIL " + what); }
+    }
+
+    private static String j(String[] a) {
+        if (a == null) return "null";
+        StringBuilder b = new StringBuilder("[");
+        for (int i = 0; i < a.length; i++) b.append(i > 0 ? "," : "").append(a[i]);
+        return b.append("]").toString();
+    }
+
+    public static void main(String[] args) {
+        String H = Paths.HOST;
+        ok(j(Paths.candidates(H, "/app/")).equals("[site/app/index.html]"), "a folder address opens its index page");
+        ok(j(Paths.candidates(H, "/")).equals("[site/index.html]"), "the root opens the site's own index");
+        ok(j(Paths.candidates(H, "/book/01-the-number-in-the-chat.html")).equals("[site/book/01-the-number-in-the-chat.html]"), "a page address is that file");
+        ok(j(Paths.candidates(H, "/worksheet")).equals("[site/worksheet,site/worksheet/index.html]"), "an address with no dot is tried as a file, then as a folder");
+        ok(j(Paths.candidates(H, "/api/health")).equals("[" + Paths.API + "]"), "the backend's addresses get the quick no-backend answer");
+        ok(Paths.candidates(H, "/../secrets").length == 0 && Paths.candidates(H, "/app/..%2f").length == 0 || Paths.candidates(H, "/app/../x").length == 0, "no address climbs out of the packed site");
+        ok(Paths.candidates("example.com", "/app/") == null, "another website is not answered from the app");
+        ok(j(Paths.candidates("cdn.jsdelivr.net", "/pyodide/v0.27.7/full/pyodide.asm.wasm")).equals("[site/pyodide/pyodide.asm.wasm]"), "Python from the CDN comes from the app's copy");
+        ok(Paths.candidates("cdn.jsdelivr.net", "/npm/some-lib@1/x.js") == null, "other CDN files are left to the network");
+        ok(Paths.candidates("APPASSETS.ANDROIDPLATFORM.NET", "/app/") != null, "the host is matched without regard to case");
+        ok(Paths.mime("site/pyodide/pyodide.asm.wasm").equals("application/wasm"), "WebAssembly is sent as application/wasm, so it can stream");
+        ok(Paths.mime("site/fonts/newsreader-latin-opsz-normal.woff2").equals("font/woff2"), "fonts are sent as fonts");
+        ok(Paths.mime("site/app/index.html").equals("text/html") && "utf-8".equals(Paths.encoding("text/html")), "pages are UTF-8 HTML");
+        ok(Paths.encoding("image/png") == null && "utf-8".equals(Paths.encoding("application/json")), "binary files have no text encoding, JSON does");
+        String html = Paths.withToken("<!doctype html><html><head><title>x</title></head>", "abc");
+        ok(html.indexOf("<head><script>window.__AIFZ_TOKEN=\"abc\";</script><title>") > 0, "every page of ours carries the bridge token, first thing in the head");
+        ok(Paths.quote("a\"</script>").equals("\"a\\\"\\u003c/script\\u003e\""), "a quoted value cannot close the script it sits in");
+        ok(Paths.fileName("../../etc/passwd").equals("_.._etc_passwd") || Paths.fileName("../../etc/passwd").indexOf('/') < 0, "a saved file's name has no folders in it");
+        ok(Paths.fileName("").equals("download") && Paths.fileName("notes (1).md").equals("notes _1_.md"), "a saved file always has a plain name");
+        System.out.println(pass + " passed, " + fail + " failed");
+        if (fail > 0) System.exit(1);
+    }
+}

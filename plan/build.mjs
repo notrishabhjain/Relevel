@@ -329,9 +329,7 @@ function page({ title, desc, panels }) {
 <meta name="apple-mobile-web-app-title" content="AI PM Plan">
 <meta name="theme-color" content="#ECEEEA" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#121517" media="(prefers-color-scheme: dark)">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap">
+<link rel="stylesheet" href="/fonts/fonts.css">
 <style>${CSS}</style>
 <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('aipm-plan-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 </head>
@@ -375,6 +373,7 @@ document.querySelectorAll('.code').forEach(function(b){
 ${TRACKER_JS}
 </script>
 <script src="/install.js" defer></script>
+<script src="/dock.js" defer></script>
 </body>
 </html>
 `;

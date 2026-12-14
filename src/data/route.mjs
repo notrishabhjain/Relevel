@@ -18,8 +18,8 @@ export const START = '2026-10-19';
    exists; the experienced route already includes Track C (null until built). */
 export const COUNTS = {
  "weeks": 28,
- "steps": 166,
- "appChapters": 75,
+ "steps": 169,
+ "appChapters": 78,
  "bookChapters": 50,
  "routes": {
   "full": {
@@ -1322,7 +1322,7 @@ export const WEEKS = [
   "light": false,
   "why": "Part V goes over the same ideas again. This time it goes as deep as a real launch needs. You know every idea already. Now you learn the plumbing under it, and pick a model on your own cases.",
   "job": "AI-native companies ask which model you chose and why. You choose on your own cases and name a back-up.",
-  "mins": 168,
+  "mins": 223,
   "steps": [
    {
     "id": "b:33-the-plumbing-under-the-magic.html",
@@ -1341,6 +1341,15 @@ export const WEEKS = [
     "num": "21",
     "title": "Software basics for AI work: Python, HTTP, Git and tests",
     "mins": 75,
+    "what": "Read the chapter and answer the boxes. Run its hands-on steps. Then do the short version of its project task: a few lines, not the whole build. At the end, press “Mark chapter complete”."
+   },
+   {
+    "id": "c:ch9t",
+    "kind": "chapter",
+    "ch": "ch9t",
+    "num": "21.5",
+    "title": "How a model learns: train a tiny one in your browser",
+    "mins": 55,
     "what": "Read the chapter and answer the boxes. Run its hands-on steps. Then do the short version of its project task: a few lines, not the whole build. At the end, press “Mark chapter complete”."
    },
    {
@@ -1383,8 +1392,17 @@ export const WEEKS = [
   "light": false,
   "why": "Weeks 12 to 14 built context and search for a prototype. This week does them again for real users. You add access rules, freshness and a budget.",
   "job": "Context engineering is among the skills rising toward 2027. This week you decide on purpose what the model sees.",
-  "mins": 165,
+  "mins": 225,
   "steps": [
+   {
+    "id": "c:ch9g",
+    "kind": "chapter",
+    "ch": "ch9g",
+    "num": "22.5",
+    "title": "GPUs and serving: the machine that runs the model",
+    "mins": 60,
+    "what": "Read the chapter and answer the boxes. Run its hands-on steps. Then do the short version of its project task: a few lines, not the whole build. At the end, press “Mark chapter complete”."
+   },
    {
     "id": "c:ch10c",
     "kind": "chapter",
@@ -1435,7 +1453,7 @@ export const WEEKS = [
   "light": false,
   "why": "In Week 13 a model called one tool. This week you chain tools into workflows and agents. An agent is a helper with a list of errands and a step limit. You set limits on what they may do alone.",
   "job": "Built agents are the proof that the hardest door asks for. You build a workflow and an agent, and you publish the numbers.",
-  "mins": 187,
+  "mins": 252,
   "steps": [
    {
     "id": "b:36-workflows-agents-and-the-standard-plug.html",
@@ -1463,6 +1481,15 @@ export const WEEKS = [
     "num": "26",
     "title": "Agents: loops, stopping conditions and control",
     "mins": 80,
+    "what": "Read the chapter and answer the boxes. Run its hands-on steps. Then do the short version of its project task: a few lines, not the whole build. At the end, press “Mark chapter complete”."
+   },
+   {
+    "id": "c:ch13s",
+    "kind": "chapter",
+    "ch": "ch13s",
+    "num": "26.5",
+    "title": "Build an agent from scratch: the loop in plain Python",
+    "mins": 65,
     "what": "Read the chapter and answer the boxes. Run its hands-on steps. Then do the short version of its project task: a few lines, not the whole build. At the end, press “Mark chapter complete”."
    },
    {
@@ -2716,7 +2743,7 @@ export const EXP_WEEKS = [
   "light": false,
   "why": "Part V goes over the same ideas at the depth a real launch needs. If you already write software, the plumbing chapter is a quick check.",
   "job": "AI-native companies ask which model you chose and why, and what the model sees. You answer from your own cases.",
-  "mins": 265,
+  "mins": 380,
   "steps": [
    {
     "id": "c:ch8f",
@@ -2729,12 +2756,30 @@ export const EXP_WEEKS = [
     "what": "Take the Check yourself quiz at the top of the chapter. If you pass, mark it known. If not, read the parts it names, then try again."
    },
    {
+    "id": "c:ch9t",
+    "kind": "chapter",
+    "ch": "ch9t",
+    "num": "21.5",
+    "title": "How a model learns: train a tiny one in your browser",
+    "mins": 55,
+    "what": "Read the chapter and answer the boxes. Run its hands-on steps. Then do the short version of its project task: a few lines, not the whole build. At the end, press “Mark chapter complete”."
+   },
+   {
     "id": "c:ch9m",
     "kind": "chapter",
     "ch": "ch9m",
     "num": "22",
     "title": "Choosing a model: benchmark on your own cases",
     "mins": 70,
+    "what": "Read the chapter and answer the boxes. Run its hands-on steps. Then do the short version of its project task: a few lines, not the whole build. At the end, press “Mark chapter complete”."
+   },
+   {
+    "id": "c:ch9g",
+    "kind": "chapter",
+    "ch": "ch9g",
+    "num": "22.5",
+    "title": "GPUs and serving: the machine that runs the model",
+    "mins": 60,
     "what": "Read the chapter and answer the boxes. Run its hands-on steps. Then do the short version of its project task: a few lines, not the whole build. At the end, press “Mark chapter complete”."
    },
    {
@@ -2783,7 +2828,7 @@ export const EXP_WEEKS = [
   "light": false,
   "why": "You chain tools into workflows and agents with limits, connect them the standard way, and add more kinds of input.",
   "job": "Built agents are the proof the hardest door asks for. You publish the numbers.",
-  "mins": 360,
+  "mins": 425,
   "steps": [
    {
     "id": "c:ch12t",
@@ -2801,6 +2846,15 @@ export const EXP_WEEKS = [
     "num": "26",
     "title": "Agents: loops, stopping conditions and control",
     "mins": 80,
+    "what": "Read the chapter and answer the boxes. Run its hands-on steps. Then do the short version of its project task: a few lines, not the whole build. At the end, press “Mark chapter complete”."
+   },
+   {
+    "id": "c:ch13s",
+    "kind": "chapter",
+    "ch": "ch13s",
+    "num": "26.5",
+    "title": "Build an agent from scratch: the loop in plain Python",
+    "mins": 65,
     "what": "Read the chapter and answer the boxes. Run its hands-on steps. Then do the short version of its project task: a few lines, not the whole build. At the end, press “Mark chapter complete”."
    },
    {

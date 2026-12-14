@@ -156,6 +156,21 @@ await page.waitForSelector('.prose .pycell');
   ok(!miss.length && !/Error/.test(all), 'every cell prints what the chapter says it will', miss.map(String).join(' ') + ' ' + all.slice(0, 400));
 }
 
+/* The three depth chapters (Dec 2026): every cell prints what its "what you should see" box says. */
+console.log('\n— the from-scratch chapters run, and print what they promise —');
+for (const [id, want] of [
+  ['ch9t', [/after 'the': \{'bill': 3, 'app': 1\}[\s\S]*the bill is due on friday/, /loss 0\.85[\s\S]*loss 0\.96[\s\S]*loss 1\.97/, /step 12: chance of 'bill' = 0\.75, loss = 0\.562/]],
+  ['ch9g', [/weights 16 GB \+ notes 4\.2 GB; fits on one GPU: True[\s\S]*about ₹87 per million tokens/]],
+  ['ch13s', [/step 2: mask -> Call me on \*{6}3210, my PAN is \*{6}234K[\s\S]*step 3: finish/, /step 1: refused send_email[\s\S]*stopped: the step budget ran out/, /recalled: Loan numbers/, /model calls: 8/]]]) {
+  await page.goto(BASE + '/app/#/ch/' + id);
+  await page.waitForSelector('.prose .pycell');
+  const cells = page.locator('.prose .pycell');
+  const outs = [];
+  for (let i = 0; i < want.length; i++) outs.push(await runCell(cells.nth(i)));
+  const miss = want.filter((re, i) => !re.test(outs[i] || ''));
+  ok(!miss.length && !/Traceback/.test(outs.join('')), id + ': every cell runs with no key and prints what the chapter says', miss.map(String).join(' ') + ' ' + outs.join(' | ').slice(0, 300));
+}
+
 console.log('\n— the course’s code runs unchanged —');
 await page.goto(BASE + '/app/#/workbench');
 await page.waitForSelector('.pyscratch textarea');

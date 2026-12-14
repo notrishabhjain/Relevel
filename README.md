@@ -76,7 +76,7 @@ Nothing in the course sends you to another window to do the work.
 | **Embedded tools** | A chapter can place a free outside tool inside the page (`['embed', url, title, height]`); A8 uses it for the attention viewer. |
 | **Go deeper** (`src/data/reading.js`) | Every chapter ends with where its idea decided something in the real world and the research it comes from, each with a line on why to read it, in English and Hinglish. The book shows the same lists at the end of each chapter, and the plan shows them for each week. `tools/reading-check.mjs` checks every chapter has both halves. |
 
-Python is loaded from cdn.jsdelivr.net (pinned to the version in `package.json`); the dev server serves the npm copy at `/_pyodide/` for the tests, which use a fake provider (`tools/handson-test.mjs`).
+Python is loaded from cdn.jsdelivr.net (pinned to the version in `package.json`); the dev server serves the npm copy at `/_pyodide/` for the tests, which use a fake provider (`tools/handson-test.mjs`). The Android app carries its own copy, so Python runs there with no connection.
 
 ## Installing it on a phone or tablet
 
@@ -99,6 +99,26 @@ Signing in from the worksheet: its header shows **Sign in with GitHub** (or who 
 signed in as). GitHub will not load inside a frame, so a sign-in link inside the
 worksheet's reading panel signs in with the whole window and comes back to the
 worksheet.
+
+## The Android app
+
+One app holds the whole course, for any Android phone (Android 5.0 or later), and
+works with no internet: the lessons and labs, the story book in English and Hinglish,
+the worksheet, the plan, and Python for the code cells. Download
+[`ai-from-zero.apk`](https://github.com/notrishabhjain/Relevel/releases/latest/download/ai-from-zero.apk)
+on the phone, open it, and allow the install.
+
+It is the same site as the web app, packed into the APK at build time, so the two never
+drift apart. A bottom bar joins the modules (Today, Course, Story, Worksheet, and More
+for the plan, practice, labs, glossary, project, interview, notes and language), and
+each opens inside the app. Progress stays on the phone, with backups to
+*Downloads/AI From Zero*. Every push to `main` builds, checks and publishes a new
+release (`.github/workflows/android.yml`); `android/README.md` explains how it works and
+how to build it yourself.
+
+The web app works offline too. Pages you open stay readable, and *Use the course
+offline* (`#/offline`) saves the whole course, Python and the fonts for airplane mode.
+The fonts are now served from the site, not Google Fonts.
 
 ## Curriculum
 
@@ -473,7 +493,8 @@ A technical field manual rather than a product page, because the book's own voic
   can draw the boxes and the red ink is the credential, so the accent never appears as
   decoration.
 - Newsreader (editorial serif) for prose, IBM Plex Sans for the interface, IBM Plex Mono
-  for code, receipts, and data.
+  for code, receipts, and data. The faces are served from the site itself
+  (`assets/fonts/`, SIL Open Font License), so they work offline and in the Android app.
 - Cool oat-grey graph-pad ground; full light and dark palettes defined at token level.
 
 ## Provenance

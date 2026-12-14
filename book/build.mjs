@@ -355,9 +355,7 @@ export function buildBook(root, outDir, opts = {}) {
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="AFZ Book">
 ${hasOther && file !== 'voices.html' ? `<link rel="alternate" hreflang="${lang === 'hi' ? 'en' : 'hi-Latn'}" href="${otherBase}${file === 'index.html' ? '' : file}">` : ''}
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&display=swap">
+<link rel="stylesheet" href="/fonts/fonts.css">
 <link rel="stylesheet" href="${assetBase}style.css">
 <script>try{var t=localStorage.getItem('aifz-book-theme');if(t)document.documentElement.setAttribute('data-theme',t);var s=localStorage.getItem('aifz-book-size');if(s)document.documentElement.style.setProperty('--fs',s+'rem')}catch(e){}</script>
 </head>
@@ -383,6 +381,7 @@ ${main}
 </div>
 <script src="/progress.js" defer></script>
 <script src="/install.js" defer></script>
+<script src="/dock.js" defer></script>
 <script src="${assetBase}reader.js" defer></script>
 <script src="/figs.js" defer></script>
 <script src="${assetBase}listen.js" defer></script>

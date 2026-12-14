@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- the story's night green and its lamp orange (src/trail.js) -->
+    <color name="brand_dark">#0C3731</color>
+    <color name="brand_mid">#1D6B5A</color>
+    <color name="lamp">#F08A3C</color>
+</resources>
