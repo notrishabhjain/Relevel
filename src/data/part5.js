@@ -858,7 +858,7 @@ window.PART5 = [
 
 /* --------------------------------------------------------------- 26 / bk 13 */
 {
-  id:'ch13a', num:26, part:5, curriculumTier:'core', phase:3, prerequisites:['ch12t','ch1'], nextUnits:['ch13s','ch14p','b5'], minutes:65, labs:['agentloop','approve'],
+  id:'ch13a', num:26, part:5, curriculumTier:'core', phase:3, prerequisites:['ch12t','ch1'], nextUnits:['ch13s','ch13u','ch14p','b5'], minutes:65, labs:['agentloop','approve'],
   title:'Agents: loops, stopping conditions and control',
   concept:'An agent picks actions, checks what came back and keeps going toward a goal. The hard part is control, not brains. You will build an agent with firm limits, add stopping conditions (rules for when to stop), and measure it against the fixed workflow from Chapter 25.',
   plan:{

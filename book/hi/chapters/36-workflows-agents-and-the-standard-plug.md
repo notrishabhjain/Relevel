@@ -1,13 +1,14 @@
 ---
 title: Workflows, Agents Aur Standard Plug
 summary: Bank ka teller balance dekh sakta hai, lekin kisi ke kehne par paisa nahi bhej sakta. Support console ke teen sawaal cheezein kaatkar tay hote hain. Model ko kitna tay karne dein? Use kaise rokein? Standard plug kya vaada karta hai, aur kya nahi? Chapter mein tool contracts, idempotency, fixed workflows, bounded agents aur MCP aate hain.
-course: ch12t ch13a ch13s ch14p
+course: ch12t ch13a ch13s ch13u ch14p
 goals:
   - tool contract likhna, aur samajhna ki permissions server tay karta hai, model nahi
   - idempotency samjhana, aur yeh ki retry tabhi safe hai jab action safe ho
   - crossing-out test se agent ke bajaay fixed workflow chunna, aur jab sach mein agent chahiye ho toh uspar limits lagana
   - batana ki MCP kya vaada karta hai aur kya nahi
   - shuru se ek agent loop likhna, tool registry, step budget, memory aur jawaab se pehle jaanch ke saath
+  - agent ka kaam step view mein dikhana, aur tay karna ki kaun se actions undo de sakte hain aur kaun se insaan ka intezaar karein
 terms:
   - tool contract | machine par chhape niyamon jaisa: ek function, jo model bula sakta hai, uska theek-theek likha hua agreement, jisme uska naam, woh kya karta hai aur kya nahi, parameters, errors, side effects, aur use kaun bula sakta hai likha hota hai | tool contracts
   - idempotency | lift ka button do baar dabane jaisa: aisa action jo do baar chalana safe hai, ya aise protect kiya gaya hai ki do baar chalne ka sirf ek hi asar ho; yeh tay karta hai ki retry safe hai ya nahi | idempotent
@@ -19,6 +20,9 @@ terms:
   - agent memory | kaam ki diary aur sabakon ki notebook jaisa: haath ke kaam ka record, aur pichhle kaamon ke notes jo naya kaam milta-julta lage tab laaye jaate hain | 
   - reflection | chitthi post karne se pehle use ek baar aur padhne jaisa: draft ko final hone se pehle niyamon se jaanchna, agent khud kare ya ek doosra model, ek aur call ki keemat par | 
   - memory poisoning | diary mein chupke se rakhe jaali note jaisa: agent ki long-term memory mein rakhi ek instruction, jo phir har agle kaam mein laut aati hai | 
+  - step view | courier app mein parcel ki tracking jaisa: ek screen jo agent ka kaam har step ki ek seedhi line mein, hote hi, dikhaati hai; har badlaav ki apni line hoti hai, aur kachcha record ek click door rehta hai | step views
+  - undo window | food app mein order cancel karne ke ek minute jaisa: woh samay jismein koi action abhi bhi waapas liya ja sakta hai; koi action chal kar undo tabhi de sakta hai jab uski window kisi insaan ke notice karne ke samay se lambi ho | undo windows
+  - background run | raat ke chowkidar jaisa jo tabhi jagaata hai jab kuch gadbad ho, aur subah report deta hai: agent ka aisa kaam jo insaan ke screen chhodne ke baad bhi chalta hai, aur tabhi bolta hai jab atke, fail ho ya use faisla chahiye | background runs
 ---
 
 October ke pehle hafte mein pilot chal raha tha. Farah Sheikh ne ek request ki jo bilkul vajib lagti thi. Woh chahti thi ki support console ka apna ek assistant ho. Console woh screen hai jahan support agents customers ko jawaab dete hain. Assistant agent ko tez kaam karne mein madad karega.
@@ -153,6 +157,16 @@ Lakshmi ne poochha ki unhe kaise pata chalega ki jawaab bahar jaane se pehle sur
 
 Phir usne upar ka stand-in model kaata, uski jagah unke asli model ka naam likha, aur baaki har line waisi hi chhod di. "Framework asal mein bas yahi ek line badalta hai," usne kaha.
 
+## Subah ki shift ko kya dikhta hai
+
+Agli subah Farah ne night queue khola, yeh dekhne ke liye ki agent ne kya kiya. Imran ki pehli screen uska record bilkul waise hi dikhaati thi jaise loop use rakhta tha: JSON, milliseconds mein timings, aur ek hi lookup teen baar. Farah ne ek minute scroll kiya aur ruk gayi. "Meri team ke paas har case ke liye nabbe second hote hain," usne kaha. "Woh yeh nahi padhenge."
+
+Imran ne ise **step view** ki tarah dobara likha: har step ki ek seedhi line, jaise courier app parcel ko track karta hai. Chaar purane messages padhe. Do numbers mile jo Aadhaar jaise lagte the. Prastaav: "keep hidden". Kachcha record ek click door raha, jise bhi jaanchna ho uske liye. Sirf padhne wale steps ek line baant sakte the. Jo step kuch propose kare ya badle, use hamesha apni alag line milti, taaki koi insaan use jaanch sake.
+
+Lakshmi Imran ki action ki teen kismon par laut gayi. Jo write undo ho sakta hai, usne poochha, woh kab tak undo ho sakta hai? Ticket par note kabhi bhi hataaya ja sakta hai. Refund sirf kuch din tak palta ja sakta hai. Jis samay tak koi action abhi bhi waapas liya ja sakta hai, woh uski **undo window** hai. Yeh us ek minute jaisa hai jo food app order cancel karne ke liye deta hai. Koi action chal kar undo tabhi de sakta tha jab uski window us samay se lambi ho jo kisi insaan ko use notice karne mein lagta hai. Isse chhoti window, window thi hi nahi, aur woh action insaan ka intezaar karta.
+
+Farah ka ek sawaal aur tha. Agent poori raat kaam karta tha, jab sab so rahe hote. Use kaise pata chalega ki agent ko uski zaroorat hai? Yeh ek **background run** hai, Imran ne kaha: aisa kaam jo insaan ke screen chhodne ke baad bhi chalta rehta hai. Woh tabhi ek notice bhejega jab atak jaaye ya use koi faisla chahiye, aur nau baje ek saaraansh. Har step par notice hafte bhar mein mute ho jaayega. Phir woh ek notice bhi chhoot jaayega jo sach mein zaroori tha.
+
 ## Deewar par plug
 
 Guruwar ko console vendor ne ek elaan kiya. Vendor woh company hai jo aapko product bechti hai. Uska product ab MCP ke zariye AI assistants se jud sakta tha. **MCP**, yaani Model Context Protocol, AI application ko tools aur data se jodne ka ek standard tareeka hai. Deewar ke socket jaisa sochiye. Standard par bana koi bhi appliance usme lag jaata hai. Isi tarah MCP standard par bana koi bhi tool, usi par bani kisi bhi application mein lag jaata hai.
@@ -178,6 +192,7 @@ Tool ek function hai jo model maang sakta hai. Har tool ko ek tool contract chah
 - Permissions server lagata hai. Unhe kabhi model ke bharose mat chhodiye. Jo action kuch badalta hai, use batana hoga ki do baar chalne par kya hoga. Yahi idempotency hai.
 - Agent jaisi lagne wali kai features fixed workflow mein behtar hoti hain. Model sirf wahan use hota hai jahan shabd samajhne padte hain. Ek tez test hai: har woh tool kaat do jo ek seedha rule lagbhag har baar sahi chunta hai.
 - Jab sach mein agent chahiye, use bound kijiye. Steps, time aur cost par limit lagaiye. Explicit state rakhiye. Use ek "cannot resolve" ending dijiye. Jo action undo nahi ho sakta, use insaan approve karta hai.
+- Agent ka kaam step view mein dikhaiye, har badlaav ki apni line ke saath. Koi action chal kar undo tabhi de jab uski undo window kisi insaan ke notice karne ke samay se lambi ho. Background run tabhi bolta hai jab kisi ko kuch karna ho.
 - MCP ek standard plug hai. Woh vaada karta hai ki cheezein fit hongi. Woh unki safety ke baare mein kuch nahi kehta. Jo tool khoja ja sake, woh isi wajah se authorised nahi ho jaata.
 
 Agle chapter mein Farah ek voice note do baar bajaati hai. Anaya dekhti hai ki guard ko ab tak sirf typed text par test kiya gaya hai.

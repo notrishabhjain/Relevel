@@ -1235,12 +1235,24 @@ window.FIGDATA = Object.assign(window.FIGDATA || {}, {
       { l: ['Run the tool', 'Tool chalaiye'], ic: 'tool', d: ['Only your code runs tools. The model only asks.', 'Tools sirf aapka code chalata hai. Model sirf maangta hai.'] },
       { l: ['Note what happened', 'Jo hua likhiye'], ic: 'pen', d: ['The record is short-term memory. Lessons go to long-term memory.', 'Record short-term memory hai. Sabak long-term memory mein jaate hain.'] }
     ],
-    cap: ['The loop stops on finish, or when the step budget runs out, whatever the model says.', 'Loop finish par, ya step budget khatam hone par rukta hai, model kuch bhi kahe.'] }
+    cap: ['The loop stops on finish, or when the step budget runs out, whatever the model says.', 'Loop finish par, ya step budget khatam hone par rukta hai, model kuch bhi kahe.'] },
+
+  'agent-ux': { t: 'flow',
+    title: ['What an agent’s screen shows', 'Agent ki screen kya dikhaati hai'],
+    steps: [
+      { l: ['Show each step', 'Har step dikhaiye'], ic: 'eye', d: ['One plain line per step, as it happens. Each change on its own line.', 'Har step ki ek seedhi line, jaise hi ho. Har badlaav ki apni line.'] },
+      { l: ['Act, and offer undo', 'Kijiye, aur undo dijiye'], ic: 'loop', d: ['A change that can be put back runs, with undo for a while.', 'Jo badlaav waapas rakha ja sake, woh chalta hai, kuch der undo ke saath.'] },
+      { l: ['Ask first if there is no undo', 'Undo na ho to pehle poochhiye'], ic: 'check', d: ['A message or a payment waits for a yes, showing the exact text or amount.', 'Message ya payment haan ka intezaar karta hai, theek text ya rakam dikhaate hue.'] },
+      { l: ['Tell people when they must act', 'Jab kuch karna ho, tab bataiye'], ic: 'send', d: ['A background run sends a notice when it is stuck, fails or needs a yes.', 'Background run notice bhejta hai jab woh atke, fail ho ya use haan chahiye.'] },
+      { l: ['End with a summary', 'Ant mein saaraansh'], ic: 'list', d: ['What changed, what failed, and what is left for a person.', 'Kya badla, kya fail hua, aur insaan ke liye kya bacha.'] }
+    ],
+    cap: ['Every change gets its own line, and nothing that cannot come back runs without a yes.', 'Har badlaav ki apni line, aur jo waapas na aa sake woh haan ke bina nahi chalta.'] }
 });
 window.FIGPLACE = Object.assign(window.FIGPLACE || {}, {
   ch9t: [['tiny-learn', 'h:3']],
   ch9g: [['gpu-speed', 'h:2']],
-  ch13s: [['agent-scratch', 'h:1']]
+  ch13s: [['agent-scratch', 'h:1']],
+  ch13u: [['agent-ux', 'h:1']]
 });
 
 /* Figures: the course's diagrams, drawn as SVG in the page and made to be

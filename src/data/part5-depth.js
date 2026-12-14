@@ -664,6 +664,7 @@
    "chpy"
   ],
   "nextUnits": [
+   "ch13u",
    "ch14p",
    "b5"
   ],
@@ -923,7 +924,7 @@
    ],
    [
     "p",
-    "Next, Chapter 27 shows a standard way to connect an agent to tools, like one plug shape that fits every socket."
+    "Next, Chapter 26.8 turns this loop’s record into a screen that people can read, approve and undo."
    ]
   ],
   "capstone": {
@@ -944,9 +945,288 @@
     "A paragraph that says whether the real model earns its cost, with numbers."
    ]
   }
+ },
+ {
+  "id": "ch13u",
+  "num": 26.8,
+  "part": 5,
+  "curriculumTier": "core",
+  "phase": 3,
+  "prerequisites": [
+   "ch13s",
+   "ch13a",
+   "ch115"
+  ],
+  "nextUnits": [
+   "ch14p",
+   "b5"
+  ],
+  "minutes": 40,
+  "labs": [],
+  "title": "Agent UX: showing the work, approvals, undo and background runs",
+  "concept": "An agent works for minutes, changes things and may finish while you are away. A chat box was not built for that. People need to see each step, say yes before anything that cannot be undone, take back what can be, and hear when the agent needs them. You will turn an agent’s record into a screen that does all four.",
+  "plan": {
+   "first": "Run the cell and read an agent’s record as four plain lines, one of them waiting for you.",
+   "build": "Sort every action by whether it can be undone, decide what the screen does for each, and plan the notices for a run that finishes later.",
+   "brk": "Move the customer reply into the undo list and run the cell again. The screen now offers undo on a message that cannot come back.",
+   "artifact": "An undo table for every action, a step view for one real task, and a notice plan for background runs.",
+   "gate": "Point to every action that reaches a customer, and show the card a person approves before it runs."
+  },
+  "needs": [
+   [
+    "The agent loop and its record",
+    "From Chapter 26.5. In this chapter that record becomes a screen for the people beside the agent.",
+    26.5
+   ],
+   [
+    "Approve, edit or reject",
+    "From Chapter 26. Here you decide which steps need it, and what the card must show.",
+    26
+   ],
+   [
+    "Streaming: showing progress as it happens",
+    "From Chapter 11.5. A step view does for actions what streaming does for words.",
+    11.5
+   ],
+   [
+    "Designing for wrong answers",
+    "From Chapter 20. An agent’s screen must also let people catch a mistake and correct it.",
+    20
+   ]
+  ],
+  "words": [
+   [
+    "Step view",
+    "A screen that shows what an agent did, one plain line per step, as it happens. Reads can be grouped. Every change gets its own line, so a person can check it or undo it. The raw record stays one click away."
+   ],
+   [
+    "Undo window",
+    "The time in which a finished action can still be taken back. An action with an undo window can run and offer undo. An action without one, like a sent message, waits for a yes first."
+   ],
+   [
+    "Background run",
+    "Agent work that goes on after the person leaves the screen. It sends a notice only when it is stuck, fails or needs a decision, has a stop button, and ends with a summary."
+   ],
+   [
+    "Generative UI",
+    "Screen parts that a model chooses, such as a card, a table or a button, in place of plain text. The model picks only from parts your code has built, and your code checks every field before anything is shown."
+   ]
+  ],
+  "takeaway": [
+   "Turn an agent’s record into a step view, with every change on its own line.",
+   "Sort actions by whether they can be undone, ask first only where they cannot, and show the real text on the card.",
+   "Plan what a background run tells people, and when, so that nobody misses the step that waits for them."
+  ],
+  "ask": [
+   "When our agent changes something, where does a person see it, and how long does it take them to find it?",
+   "Which of our agent’s actions cannot be undone, and does each one wait for a yes?",
+   "When a long agent task needs a decision, how does the person find out, and what happens if nobody answers?"
+  ],
+  "story": [
+   [
+    "c",
+    "Before you start",
+    "The cell uses a record like the one your Chapter 26.5 agent keeps, so it runs with no key and no internet. This chapter does not change what the agent does. It changes what people see while it works, and what they can stop or take back."
+   ],
+   [
+    "p",
+    "In Chapter 26.5 the agent printed its steps for you, the builder. Now think of a support team that works beside it. They do not read JSON. They need to know three things: what the agent did, what it is about to do, and how to take something back."
+   ],
+   [
+    "p",
+    "A chat box was built for a reply that comes in seconds. An agent can work for minutes, touch three systems and finish while you are at lunch. Its screen has to do more."
+   ],
+   [
+    "h",
+    "Show the work as it happens"
+   ],
+   [
+    "p",
+    "A raw record is accurate and unreadable: JSON, timings and the same call three times. A single “Done” hides too much. If the agent also sent a message, that was the one line the person needed to see."
+   ],
+   [
+    "p",
+    "A <strong>step view</strong> sits between the two. It shows one plain line per step, as the step happens, like a courier app that tracks a parcel: packed, shipped, out for delivery. The raw details stay one click away, for whoever needs to check."
+   ],
+   [
+    "l",
+    [
+     "<strong>One plain line per step.</strong> “Hid two numbers”, not <code>mask(text=…)</code>.",
+     "<strong>Group the dull steps.</strong> Five lookups can be one line: “Read 5 tickets”.",
+     "<strong>Never group changes.</strong> Each edit, message or payment gets its own line, so a person can check it or undo it.",
+     "<strong>Never hide a failure.</strong> “Failed twice, then worked” stays on the screen.",
+     "<strong>Show outside text as text.</strong> A customer’s message can carry hidden code. The screen shows it and never runs it."
+    ]
+   ],
+   [
+    "key",
+    "A step view answers two questions in seconds: what did it change, and where did it go wrong? Every change gets its own line."
+   ],
+   [
+    "h",
+    "Ask before what cannot be undone, and make the rest undoable"
+   ],
+   [
+    "p",
+    "In Chapter 26 a person approved, edited or rejected an agent’s plan. Ask too often, though, and people stop reading. They press Approve the way you tick “I agree” on a long page. So ask less, and ask only where it matters."
+   ],
+   [
+    "p",
+    "The test is undo. Some actions can be put back exactly, like an edit to a note. Some can be reversed for a while, like a refund. Some can never be taken back, like a message that has reached a customer."
+   ],
+   [
+    "tb",
+    [
+     "Kind of action",
+     "Example",
+     "What the screen does"
+    ],
+    [
+     [
+      "Can be put back",
+      "Edit a draft or a ticket note",
+      "Act, show it in the step view, offer undo"
+     ],
+     [
+      "Can be reversed for a while",
+      "A refund, a booking",
+      "Ask when the amount matters, and offer a reversal while the window is open"
+     ],
+     [
+      "Can never be taken back",
+      "Send a message, delete data, publish",
+      "Always ask first, and show exactly what will go out"
+     ]
+    ]
+   ],
+   [
+    "p",
+    "The time in which an action can still be taken back is its <strong>undo window</strong>. Think of the minute a food app gives you to cancel an order, before the kitchen starts cooking. An action with an undo window can run and offer undo. An action without one waits for a yes."
+   ],
+   [
+    "p",
+    "The approval card must show the action itself: the exact message, the amount, and who receives it. Do not show the model’s own summary of it. A summary can sound fine while the action is wrong."
+   ],
+   [
+    "pred",
+    {
+     "id": "ch268-undo",
+     "short": true,
+     "ph": "Ask first, or act and offer undo?",
+     "ask": "Make a guess first. The agent wants to add a private note to a ticket, then email the customer. Which one needs a yes before it runs?",
+     "reveal": "The email. The note can be removed, so the agent adds it and offers undo for a while. The email cannot be called back once it reaches the customer, so a person approves the exact text first. An Undo button on a sent email would promise what the screen cannot do."
+    }
+   ],
+   [
+    "do",
+    "Turn a record into a step view",
+    [
+     [
+      "p",
+      "Press Run. The cell takes a record like the one your Chapter 26.5 agent keeps. It writes one plain line per step, offers undo where it can, and stops at the step that needs a person."
+     ],
+     [
+      "code",
+      "# A record like the one your Chapter 26.5 agent keeps, one step to a line\nTRACE = [\n    {\"tool\": \"find_pii\", \"result\": [{\"kind\": \"MOBILE\", \"value\": \"9876543210\"}]},\n    {\"tool\": \"mask\", \"result\": \"Call me on ******3210\"},\n    {\"tool\": \"save_note\", \"result\": \"added to ticket 4471\"},\n    {\"tool\": \"send_reply\", \"result\": \"waiting\"},\n]\nSAY = {                                   # what each step means to a person\n    \"find_pii\": \"Looked for personal numbers\",\n    \"mask\": \"Hid them, keeping the last four digits\",\n    \"save_note\": \"Saved the masked message to the ticket\",\n    \"send_reply\": \"Send this reply to the customer?\",\n}\nNEEDS_YES = {\"send_reply\"}                # cannot be undone: ask first\nUNDO_SECONDS = {\"save_note\": 30}          # can be undone: act, and offer undo\n\ndone = waiting = 0\nfor i, step in enumerate(TRACE, 1):\n    name = step[\"tool\"]\n    line = f\"{i}. {SAY.get(name, name)}\"\n    if name in NEEDS_YES:\n        line += \"   [Approve] [Edit] [Reject]\"\n        waiting += 1\n    else:\n        if name in UNDO_SECONDS:\n            line += f\"   (undo for {UNDO_SECONDS[name]} s)\"\n        done += 1\n    print(line)\nprint(f\"{done} steps done, {waiting} waiting for you\")"
+     ],
+     [
+      "x",
+      "Four plain lines. The first two only look and change the agent’s own draft, so they just show. Saving the note changes the ticket, so it gets 30 seconds of undo. The reply would reach a customer and could not come back, so it waits with three buttons. The last line says what is done and what waits for you."
+     ],
+     [
+      "snag",
+      [
+       "A step shows its tool name, not a sentence",
+       "That tool has no line in SAY. Add one plain sentence for it. A team beside the agent should never have to read a tool name.",
+       "The reply shows undo, not the three buttons",
+       "send_reply has moved from NEEDS_YES to UNDO_SECONDS. The screen now offers undo on a message that cannot come back. Move it back."
+      ]
+     ]
+    ]
+   ],
+   [
+    "h",
+    "Work that finishes later"
+   ],
+   [
+    "p",
+    "Some tasks take an hour: checking last night’s tickets, or writing a weekly report. Nobody watches a screen for an hour. A <strong>background run</strong> keeps going after the person leaves, and reports back when it finishes, fails or needs a decision."
+   ],
+   [
+    "p",
+    "It goes wrong in two ways. Too quiet: the agent has waited since morning for a yes that nobody saw. Too loud: a notice for every step, so people mute it within a week, and then miss the one that mattered."
+   ],
+   [
+    "l",
+    [
+     "<strong>A status page</strong> where anyone can see what is running, what is done and what waits.",
+     "<strong>A notice only when someone must act:</strong> it is stuck, it failed, or it needs a yes. Good news can wait for one summary.",
+     "<strong>A stop button</strong> that works at any step, and says what was already done.",
+     "<strong>A summary at the end</strong>, written as a step view: what changed, what failed, and what is left for a person."
+    ]
+   ],
+   [
+    "key",
+    "Tell people when they must act, and only then. A run that waits for a yes nobody sees is as stuck as one that crashed."
+   ],
+   [
+    "h",
+    "When the answer is not text"
+   ],
+   [
+    "p",
+    "Ask about order 1042, and a card with the items and a Return button can be clearer than a paragraph. When a model chooses screen parts like these, it is called <strong>generative UI</strong>."
+   ],
+   [
+    "p",
+    "The safe way: the model picks only from parts your code has built, such as a card, a table or a button, and fills in their fields. Your code checks every field, and a button’s action must be on an allowed list. If the check fails, show plain text. Never let the model write the page itself, because a customer’s text could then become code on your screen."
+   ],
+   [
+    "try",
+    {
+     "id": "ch268-ux",
+     "mins": 8,
+     "min": 60,
+     "rows": 5,
+     "task": "Take one task your agent does, or the one from Chapter 26.5. List every action it can take. For each, write whether it can be put back, reversed for a while, or never taken back, and what the screen does: show it, offer undo, or ask first. Then write the one notice a person gets when the agent needs them.",
+     "ph": "find_pii: only reads, just show it. save_note: can be put back, undo for 30 s. send_reply: … Notice: …",
+     "after": "A strong answer asks first only for what cannot be taken back, and puts the exact text or amount on that card. It never offers undo on a sent message. Its one notice names the decision, the deadline, and what happens if nobody answers."
+    }
+   ],
+   [
+    "h",
+    "Summary"
+   ],
+   [
+    "p",
+    "To sum up. An agent’s screen shows its work as a step view, with every change on its own line. Ask before any action that cannot be undone, and put the real text or amount on the card. Give the rest an undo window. A background run speaks up only when someone must act, and ends with a summary. With generative UI, a model picks from screen parts your code built and checks."
+   ],
+   [
+    "p",
+    "Next, Chapter 27 shows a standard way to connect an agent to tools, like one plug shape that fits every socket."
+   ]
+  ],
+  "capstone": {
+   "title": "Design the screen for your agent, and test it on a colleague",
+   "brief": "A step view is good only if a busy person can read it. In this chapter you turned a record into plain lines, sorted actions by undo, and planned the notices for a run that finishes later. Now build that screen for your own agent, and watch someone use it.",
+   "where": "Use your agent from Chapter 26.5, or its capstone version with a real model. Write your results in the notes box below.",
+   "steps": [
+    "List every action your agent can take, and mark each one: can be put back, reversed for a while, or never taken back.",
+    "Write a SAY line for every tool, and run the step view on five real records.",
+    "Write the approval card for each action that cannot be taken back. Show the exact text or amount, and who receives it.",
+    "Plan the notices for a background run: which states send one, who gets it, and what the final summary says.",
+    "Give one colleague a record and your step view. Time how long they take to say what changed, and note what they got wrong."
+   ],
+   "done": [
+    "An undo table for every action, with what the screen does for each.",
+    "A step view run on five real records.",
+    "An approval card for every action that cannot be taken back.",
+    "A notice plan, and one colleague’s time to read the step view."
+   ]
+  }
  }
 ];
-  var after = { ch9t: 'ch8f', ch9g: 'ch9m', ch13s: 'ch13a' };
+  var after = { ch9t: 'ch8f', ch9g: 'ch9m', ch13s: 'ch13a', ch13u: 'ch13s' };
   NEW.forEach(function (c) {
     if (window.PART5.some(function (x) { return x.id === c.id; })) return;
     var i = window.PART5.findIndex(function (x) { return x.id === after[c.id]; });

@@ -982,10 +982,11 @@ ok(planCh3.beforeNeeds,
 console.log('\n— Part V is reachable and complete —');
 const partV = await v4.page.evaluate(() =>
   window.CHAPTERS.filter(c => c.part === 5).map(c => c.id));
-/* fourteen from the v4.1 workbook, and three depth chapters from scratch (Dec 2026): 21.5, 22.5 and 26.5 */
-ok(partV.length === 17 && ['ch9t', 'ch9g', 'ch13s'].every(id => partV.includes(id)), 'all seventeen applied-track chapters are present, the three from-scratch ones among them', String(partV.length));
+/* fourteen from the v4.1 workbook, three depth chapters from scratch (Dec 2026): 21.5, 22.5 and 26.5,
+   and 26.8 on what people see while an agent works */
+ok(partV.length === 18 && ['ch9t', 'ch9g', 'ch13s', 'ch13u'].every(id => partV.includes(id)), 'all eighteen applied-track chapters are present, the three from-scratch ones and agent UX among them', String(partV.length));
 let missingPlan = 0, missingCap = 0, missingWords = 0;
-for (const id of ['ch8f', 'ch9g', 'ch13a', 'ch13s', 'ch18s', 'ch21cap']) {
+for (const id of ['ch8f', 'ch9g', 'ch13a', 'ch13s', 'ch13u', 'ch18s', 'ch21cap']) {
   await boot(v4.page, '#/ch/' + id);
   const r = await v4.page.evaluate(() => ({
     plan: document.querySelectorAll('.planlist dt').length,

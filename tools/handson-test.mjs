@@ -161,6 +161,7 @@ console.log('\n— the from-scratch chapters run, and print what they promise �
 for (const [id, want] of [
   ['ch9t', [/after 'the': \{'bill': 3, 'app': 1\}[\s\S]*the bill is due on friday/, /loss 0\.85[\s\S]*loss 0\.96[\s\S]*loss 1\.97/, /step 12: chance of 'bill' = 0\.75, loss = 0\.562/]],
   ['ch9g', [/weights 16 GB \+ notes 4\.2 GB; fits on one GPU: True[\s\S]*about ₹87 per million tokens/]],
+  ['ch13u', [/1\. Looked for personal numbers[\s\S]*\(undo for 30 s\)[\s\S]*\[Approve\] \[Edit\] \[Reject\][\s\S]*3 steps done, 1 waiting for you/]],
   ['ch20d', [/20 requests a second x 4 s each = 80 in flight[\s\S]*servers at the peak: 3, with one spare: 4[\s\S]*at 100% of capacity, goodput: 49%/]],
   ['ch13s', [/step 2: mask -> Call me on \*{6}3210, my PAN is \*{6}234K[\s\S]*step 3: finish/, /step 1: refused send_email[\s\S]*step 3: mask failed[\s\S]*stopped: the step budget ran out/, /recalled: Loan numbers/, /model calls: 8/]]]) {
   await page.goto(BASE + '/app/#/ch/' + id);

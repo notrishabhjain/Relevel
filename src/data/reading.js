@@ -759,6 +759,30 @@ R.ch13s = [AGENTS,
     'Checks when a lesson is saved and when it is read that keep a planted instruction out of an agent’s notebook, and what each check costs.',
     'Save karte waqt aur padhte waqt ki jaanch jo ek chhupi instruction ko agent ki notebook se bahar rakhti hai, aur har jaanch ki keemat.')
 ];
+R.ch13u = [
+  C('People + AI Guidebook: Explainability + Trust', 'Google PAIR', 'https://pair.withgoogle.com/chapter/explainability-trust/',
+    'How to show what an AI did and how sure it is, so that people trust it as much as it deserves: no more, and no less.',
+    'AI ne kya kiya aur woh kitna pakka hai, yeh kaise dikhaayein, taaki log us par utna hi bharosa karein jitna woh laayak hai: na zyaada, na kam.'),
+  C('Human-in-the-loop', 'LangGraph documentation', 'https://langchain-ai.github.io/langgraph/concepts/human_in_the_loop/',
+    'How a real framework pauses an agent for a yes, saves where it stopped, and carries on after the answer, even hours later.',
+    'Ek asli framework agent ko haan ke liye kaise rokta hai, kahan ruka yeh save karta hai, aur jawaab ke baad aage chalta hai, ghanton baad bhi.'),
+  AMERSHI,
+  L('Showing the work: step views', AGW('14.02'), AG + '14-agent-ux/02-showing-the-work-step-views/',
+    'Rules for turning a raw trace into lines people read: group the reads, never group changes or failures, and escape every string.',
+    'Kachchi trace ko padhne laayak lines banaane ke niyam: reads ko ek saath rakhiye, badlaav ya failures ko kabhi nahi, aur har string ko escape kijiye.'),
+  L('Approvals & undo', AGW('14.03'), AG + '14-agent-ux/03-approvals-undo/',
+    'Three kinds of undo, put back, reversed and impossible, and an approval card that shows the real arguments. This chapter’s table, built in Python.',
+    'Undo ki teen kismein, waapas rakhna, palatna aur namumkin, aur ek approval card jo asli arguments dikhata hai. Is chapter ki table, Python mein bani.'),
+  L('Human-in-the-loop: propose-then-commit', AEW('15.15'), AE + 'autonomous-systems/propose-then-commit',
+    'The approval step done properly: save the proposal, show what it touches and how to roll it back, act only on a yes, then check that it happened.',
+    'Approval step sahi tareeke se: proposal save kijiye, dikhaaiye woh kya chhoota hai aur use kaise roll back karein, sirf haan par kijiye, phir jaanchiye ki woh hua.'),
+  L('Background agents & notifications', AGW('14.06'), AG + '14-agent-ux/06-background-agents-notifications/',
+    'Which states send a notice now and which wait for a digest, so that people neither miss a decision nor mute the agent.',
+    'Kaun si states abhi notice bhejti hain aur kaun si digest ka intezaar karti hain, taaki log na koi faisla chookein, na agent ko mute karein.'),
+  L('Generative UI', AGW('14.07'), AG + '14-agent-ux/07-generative-ui/',
+    'The model proposes a screen as JSON, and a catalogue of built parts decides what may appear. Escaping and checking, and why you need both.',
+    'Model JSON mein screen propose karta hai, aur bane hue hisson ka catalogue tay karta hai ki kya dikh sakta hai. Escaping aur jaanch, aur dono kyon chahiye.')
+];
 
 /* the chapters that already teach the idea get the lesson that builds it */
 R.ch13a.push(P('Why Do Multi-Agent LLM Systems Fail?', 'Cemri et al., NeurIPS 2025', 'https://arxiv.org/abs/2503.13657',

@@ -1,13 +1,14 @@
 ---
 title: Workflows, Agents and the Standard Plug
 summary: A bank teller can look up a balance but cannot send money on a customer's word. Three questions about a support console are settled by crossing things out. How much should a model decide? How do you stop it? What does a standard plug promise, and what does it not? The chapter teaches tool contracts, idempotency, fixed workflows, bounded agents and MCP.
-course: ch12t ch13a ch13s ch14p
+course: ch12t ch13a ch13s ch13u ch14p
 goals:
   - write a tool contract, and see why the server decides permissions, not the model
   - explain idempotency, and why a retry is safe only when the action is
   - use the crossing-out test to pick a fixed workflow over an agent, and put limits on an agent when you really need one
   - say what MCP promises and what it does not
   - write an agent loop from scratch, with a tool registry, a step budget, memory and a check before the answer
+  - show an agent's work as a step view, and decide which actions may offer undo and which must wait for a person
 terms:
   - tool contract | like the rules printed on a machine: a precise written agreement for one function a model may call, with its name, what it does and does not do, its parameters, its errors, its side effects and who may call it | tool contracts
   - idempotency | like pressing a lift button twice: an action that can safely run twice, or is protected so that running it twice has only one effect; it decides whether a retry is safe | idempotent
@@ -19,6 +20,9 @@ terms:
   - agent memory | like a work diary and a notebook of lessons: the record of the task in hand, and notes from earlier tasks fetched when a new one looks similar | 
   - reflection | like reading a letter once more before you post it: a check of a draft against rules before it is final, by the agent or by a second model, at the cost of one more call | 
   - memory poisoning | like a forged note slipped into a diary: an instruction planted in an agent's long-term memory, which then comes back in every later task | 
+  - step view | like a courier app tracking a parcel: a screen that shows an agent's work one plain line per step, as it happens; every change gets its own line, and the raw record stays one click away | step views
+  - undo window | like the minute a food app gives you to cancel an order: the time in which an action can still be taken back; an action may run and offer undo only if its window is longer than a person needs to notice it | undo windows
+  - background run | like a night chowkidar who wakes you only when something is wrong, and reports in the morning: agent work that goes on after the person leaves the screen, and speaks up only when it is stuck, fails or needs a decision | background runs
 ---
 
 In the first week of October, the pilot was running. Farah Sheikh made a request that sounded perfectly reasonable. She wanted the support console to have an assistant of its own. The console is the screen where support agents answer customers. The assistant would help an agent work faster.
@@ -153,6 +157,16 @@ Lakshmi asked how they would know an answer was safe before it went out. Imran a
 
 Then he crossed out the stand-in model at the top, wrote the name of their real one in its place, and left every other line as it was. "That is the only line a framework really changes," he said.
 
+## What the morning shift sees
+
+The next morning, Farah opened the night queue to see what the agent had done. Imran's first screen showed its record exactly as the loop kept it: JSON, timings in milliseconds, and the same lookup three times. Farah scrolled for a minute and stopped. "My team has ninety seconds a case," she said. "They will not read this."
+
+Imran rewrote it as a **step view**: one plain line for each step, like a courier app that tracks a parcel. Read four earlier messages. Found two numbers that looked like Aadhaar. Proposed: "keep hidden". The raw record stayed one click away, for whoever needed to check. Steps that only read could share a line. A step that proposed or changed something always got a line of its own, so a person could check it.
+
+Lakshmi went back to Imran's three kinds of action. A write that can be undone, she asked, can be undone until when? A note on a ticket can be removed at any time. A refund can be reversed only for a few days. The time in which an action can still be taken back is its **undo window**. It is like the minute a food app gives you to cancel an order. An action could run and offer undo only if its window was longer than a person needed to notice it. A shorter window was no window at all, and the action waited for a person.
+
+Farah had one more question. The agent worked through the night while everyone slept. How would she know when it needed her? It was a **background run**, said Imran: work that goes on after the person leaves the screen. It would send one notice when it was stuck or needed a decision, and a summary at nine. A notice for every step would be muted within a week. Then the one notice that mattered would be missed too.
+
 ## The plug on the wall
 
 On Thursday the console vendor made an announcement. A vendor is the company that sells you a product. Its product could now connect to AI assistants through MCP. **MCP**, the Model Context Protocol, is a standard way to connect an AI application to tools and data. Think of a wall socket. Any appliance made to the standard fits it. In the same way, any tool built to the MCP standard fits any application built to it.
@@ -178,6 +192,7 @@ A tool is a function a model may ask for. Each one needs a tool contract. The co
 - The server enforces permissions. Never leave them to the model. An action that changes something must say what happens if it runs twice. That is idempotency.
 - Many features that seem to need an agent are better as a fixed workflow. A model is used only where words must be understood. A quick test is to cross out every tool that a plain rule would choose correctly nearly every time.
 - When you really need an agent, bound it. Limit steps, time and cost. Keep explicit state. Give it a "cannot resolve" ending. A person approves anything that cannot be undone.
+- Show an agent's work as a step view, with every change on its own line. An action may run and offer undo only while its undo window is longer than a person needs to notice it. A background run speaks up only when someone must act.
 - MCP is a standard plug. It promises that things fit. It says nothing about their safety. A tool that can be discovered is not thereby authorised.
 
 Next, Farah plays a voice note twice. Anaya sees that the guard has only ever been tested on typed text.
