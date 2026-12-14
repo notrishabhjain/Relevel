@@ -28,8 +28,6 @@ Object.assign(window.HING = window.HING || {}, {
     "Documents banaiye",
   "Undo":
     "Wapas lijiye",
-  "You have finished every step on your route.":
-    "Aapne apne raaste ka har step poora kar liya hai.",
   "about":
     "lagbhag",
   "See the whole course":

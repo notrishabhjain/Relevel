@@ -2446,3 +2446,8 @@ body.oncode .tbar #viewbtn{display:inline-flex!important}
 .hello.fresh .hchips{order:3}
 .focus .storyroad{margin:0}
 @media (max-width:640px){.hello{padding:1rem 1.1rem}.hello h1{font-size:1.55rem}}
+/* The story start (Dec 2026): the hero's button and streak chip keep the hero's own look */
+.focus .shero .sh-cta.fopen{background:#F08A3C;border:0;color:#1b0f06;border-radius:14px}
+.focus .shero .sh-cta.fopen:hover{background:#F49A52;filter:none}
+.focus .shero .sh-chip.fstreak{display:inline-flex;margin:0;gap:.35rem;font-size:.86rem;color:#FDF8F1}
+.focus{gap:1.25rem}

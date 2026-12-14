@@ -1490,22 +1490,27 @@ console.log('\n— the worksheet leads with one next step —');
   /* Dec 2026 ("make it welcoming"): the same shape as the app's Today page: a welcome,
      how far you are in chips, one Up next card in the chapter's own words, the months ahead */
   const t = await pg.evaluate(() => ({
-    h1: (document.querySelector('#ws-hello h1') || {}).textContent, chips: [...document.querySelectorAll('#ws-hello .hchip')].map(c => c.textContent),
+    h1: (document.querySelector('#ws-hello h1.sh-title') || {}).textContent, kicker: (document.querySelector('#ws-hello .sh-kick') || {}).textContent, faces: document.querySelectorAll('#ws-hello .sh-face svg').length,
+    cast: [...document.querySelectorAll('#ws-cast .sc-p .sc-n')].map(c => c.textContent), cta: (document.querySelector('#ws-hello a.sh-cta') || {}).getAttribute?.('href') || '',
     kick: document.querySelector('#ws-week .tr-kick').textContent, now: document.querySelector('#ws-week .tr-stop.now').getAttribute('data-stop'),
     strip: !!document.querySelector('#ws-week.tr-week.compact .tr-map.tr-strip'), lead: (document.querySelector('#ws-week .tr-lead') || {}).textContent,
     title: document.querySelector('#ws-week .tr-card .tr-ct').textContent, what: (document.querySelector('#ws-week .tr-card .tr-what') || {}).textContent || '',
     goals: document.querySelectorAll('#ws-week .tr-goal').length, go: document.querySelector('#ws-week .tr-go').getAttribute('href'),
-    segs: document.querySelectorAll('#ws-journey .rdstop').length, rnow: (document.querySelector('#ws-journey .rdstop.now .rdt') || {}).textContent,
-    hook: (document.querySelector('#ws-journey .rdstop:nth-child(2) .rdk') || {}).textContent || '', end: (document.querySelector('#ws-journey .rdend') || {}).textContent || '',
+    segs: document.querySelectorAll('#ws-journey button.sm-node').length, rnow: (document.querySelector('#ws-journey .sm-lab.now') || {}).textContent,
+    road: !!document.querySelector('#ws-journey svg path.sm-road'), end: (document.querySelector('#ws-journey .sm-lab.fin') || {}).textContent || '',
     map: document.getElementById('ws-map').offsetParent ? 'shown' : 'none', topics: [...document.querySelectorAll('section.topic')].filter(x => x.offsetParent).length }));
-  ok(t.h1 === 'Welcome to your worksheet' && t.chips.some(c => /^0 of \d+ steps done$/.test(c)) && t.chips.some(c => /^Week 1 of \d+$/.test(c)),
-     'a new learner is welcomed, with progress as chips', JSON.stringify(t));
+  ok(/Aadhaar numbers into a chatbot/.test(t.h1) && /14 topics/.test(t.kicker) && t.faces === 5 && /app\/#\/ch\/ch0$/.test(t.cta),
+     'a new learner opens on the story: the case in one line, the five people in it, one button to begin', JSON.stringify(t));
+  ok(t.cast.length === 5 && t.cast[0] === 'Anaya Deshmukh', 'and meets the cast, as on a film poster', JSON.stringify(t.cast));
   ok(/Week 1/.test(t.kick) && t.strip && t.now === 'c:ch0' && t.lead === 'Up next' && /Start here/.test(t.title), 'this week is one strip of stops and one Up next card on the first stop', JSON.stringify(t));
   ok(/ten minutes/.test(t.what) && t.goals === 0 && /app\/#\/ch\/ch0$/.test(t.go), 'the card speaks in the chapter\u2019s own words, with one button to the lesson', JSON.stringify(t));
-  ok(t.segs === 14 && t.rnow === 'Before you start' && /identity numbers/.test(t.hook) && /Ship it, and get the job/.test(t.end),
-     'the topics are one story road: each opens on a line of the story, yours lit, ending in the job', JSON.stringify(t));
-  /* a tap on a stop opens that topic */
-  await pg.locator('#ws-journey .rdstop').nth(2).locator('.rda').click();
+  ok(t.segs === 14 && t.road && t.rnow === 'Before you start' && /Ship it, and get the job/.test(t.end),
+     'the topics are one winding story map, yours lit, ending in the job', JSON.stringify(t));
+  /* a tap on a stop tells what happens there; its button opens that topic */
+  await pg.locator('#ws-journey button.sm-node').nth(1).click();
+  ok(/identity numbers/.test(await text(pg, '#ws-journey .sm-card .sm-ch')), 'a tap on a stop tells its line of the story', await text(pg, '#ws-journey .sm-card'));
+  await pg.locator('#ws-journey button.sm-node').nth(2).click();
+  await pg.locator('#ws-journey .sm-card .sm-open').click();
   await pg.waitForTimeout(300);
   ok(await pg.evaluate(() => document.body.classList.contains('ws-full') && document.getElementById('t2').classList.contains('cur')), 'a tap on a stop of the story opens that topic');
   ok(await pg.evaluate(() => /In the story/.test((document.querySelector('#t2 .thook') || {}).textContent || '') && /Next in the story:.*Topic 3/.test((document.querySelector('#t2 .tnextstory') || {}).textContent || '')),
@@ -2105,7 +2110,7 @@ console.log('\n— one step at a time: the home and the worksheet —');
   const ws = await d.page.evaluate(() => ({ title: document.querySelector('#ov-next .nc-title').textContent,
     shown: [...document.querySelectorAll('section.topic')].filter(x => getComputedStyle(x).display !== 'none').map(x => x.id).join(),
     here: (document.querySelector('#ws-map a.tile.here') || {}).dataset?.t, hello: document.getElementById('ws-hello').textContent }));
-  ok(/Start here/.test(ws.title) && ws.shown === 't0' && ws.here === 't0' && /Welcome/.test(ws.hello),
+  ok(/Start here/.test(ws.title) && ws.shown === 't0' && ws.here === 't0' && /Aadhaar/.test(ws.hello),
      'its whole-course view has a welcome, the next step, a map of all topics and only the topic you are in', JSON.stringify(ws));
   await d.page.locator('#ov-next button.nc-done').click();
   await d.page.waitForFunction(() => !/Start here/.test(document.querySelector('#ov-next .nc-title').textContent));
@@ -2773,16 +2778,18 @@ console.log('\n— a welcoming Today page, and a finish that cheers —');
 {
   const d = await newDevice(false);
   await boot(d.page, '#/');
-  const t = await d.page.evaluate(() => ({ h1: (document.querySelector('.focus .hello h1') || {}).textContent, sub: (document.querySelector('.focus .hello .hsub') || {}).textContent || '',
-    chips: [...document.querySelectorAll('.focus .hchip')].map(c => c.textContent.trim()), segs: document.querySelectorAll('.focus .storyroad .rdstop').length,
-    now: [...document.querySelectorAll('.focus .storyroad .rdstop')].findIndex(x => x.classList.contains('now')), end: (document.querySelector('.focus .storyroad .rdend') || {}).textContent || '',
-    hook: (document.querySelector('.focus .storyroad .rdstop .rdk') || {}).textContent || '',
+  const t = await d.page.evaluate(() => ({ h1: (document.querySelector('.focus .shero h1') || {}).textContent, sub: (document.querySelector('.focus .shero .sh-lead') || {}).textContent || '',
+    kicker: (document.querySelector('.focus .shero .sh-kick') || {}).textContent || '', cast: document.querySelectorAll('.focus #story-cast .sc-p').length,
+    chips: [...document.querySelectorAll('.focus .sh-chip')].map(c => c.textContent.trim()), segs: document.querySelectorAll('.focus .storymap button.sm-node').length,
+    now: [...document.querySelectorAll('.focus .storymap button.sm-node')].findIndex(x => x.classList.contains('now')), end: (document.querySelector('.focus .storymap .sm-lab.fin') || {}).textContent || '',
+    hook: (document.querySelector('.focus .storymap .sm-card .sm-ch') || {}).textContent || '',
     lead: (document.querySelector('.focus .tr-lead') || {}).textContent, meta: (document.querySelector('.focus .tr-card .tr-meta') || {}).textContent || '',
     what: (document.querySelector('.focus .tr-card .tr-what') || {}).textContent || '', hint: !!document.querySelector('#main .signpost.home'),
     icons: document.querySelectorAll('#rail .navlist .nnum svg').length, glyphs: [...document.querySelectorAll('#rail .navlist .nnum')].filter(n => /[◉▸◈▶◇▦⚙❝▤]/.test(n.textContent)).length }));
-  ok(t.h1 === 'Welcome to AI From Zero' && /one small step at a time/.test(t.sub), 'a first visit is welcomed, with what the course is and how small the first step is', JSON.stringify(t));
-  ok(t.chips.some(c => /Start your streak today/.test(c)) && t.chips.some(c => /^Week 1 of \d+$/.test(c)), 'progress shows as a streak and a week, not a wall of steps', JSON.stringify(t.chips));
-  ok(t.segs === 7 && t.now === 0 && /identity numbers/.test(t.hook) && /By week \d+: Ship it, and get the job/.test(t.end), 'and the story so far: seven parts, each on a line of the story, this one lit, ending in the job', JSON.stringify(t));
+  ok(/Aadhaar numbers into a chatbot/.test(t.h1) && /Anaya/.test(t.sub) && /one small step at a time/.test(t.sub) && /7 parts .* 28 weeks .* 10 minutes/.test(t.kicker),
+     'a first visit opens on the story: the case, the person in it, and how small the first step is', JSON.stringify(t));
+  ok(t.cast === 5 && t.chips.some(c => /Start your streak today/.test(c)), 'it introduces the five people in the story, and invites a streak', JSON.stringify(t.chips));
+  ok(t.segs === 7 && t.now === 0 && /Anaya notices something odd/.test(t.hook) && /By week \d+: Ship it, and get the job/.test(t.end), 'and the story map: seven parts on one road, this one lit and told, ending in the job', JSON.stringify(t));
   ok(t.lead === 'Up next' && !/Stop \d/.test(t.meta) && /ten minutes/.test(t.what) && !/Read the chapter and answer the boxes/.test(t.what),
      'one Up next card that invites, in the chapter’s own words, not instructions', JSON.stringify(t));
   ok(!t.hint, 'no "This is your home" explainer in front of it');
@@ -2790,8 +2797,9 @@ console.log('\n— a welcoming Today page, and a finish that cheers —');
   /* after a step, the hello becomes a greeting */
   await d.page.locator('.focus button.fdone').click();
   await d.page.waitForTimeout(300);
-  ok(await d.page.evaluate(() => /^Good (morning|afternoon|evening)\.$/.test(document.querySelector('.focus .hello h1').textContent) && /1/.test(document.querySelector('.focus .hchip.fstreak').textContent)),
-     'once you have started, it greets you and counts your streak');
+  ok(await d.page.evaluate(() => /^Good (morning|afternoon|evening) · Part 1 of 7$/.test(document.querySelector('.focus .shero .sh-kick').textContent) && /problem worth solving/i.test(document.querySelector('.focus .shero h1').textContent)
+     && /1/.test(document.querySelector('.focus .sh-chip.fstreak').textContent) && !document.querySelector('.focus #story-cast')),
+     'once you have started, it greets you, names the part of the story you are in, and counts your streak');
   /* a short lesson finished: a cheer, and no "the rule says stop" under the Next button */
   await d.page.evaluate(() => { delete window.STORE.S.done.ch0; window.STORE.S.sittings = []; window.STORE.flush(); });
   await boot(d.page, '#/ch/ch0', { lesson: true });

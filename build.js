@@ -143,7 +143,8 @@ for (const c of BOOK_SRC.chapters) {
 }
 /* the book's parts, as the acts of the story road on the app's Today page */
 BOOK_MAP.sections = (BOOK_SRC.book.sections || []).map((x, i) => ({ from: x.from, to: x.to, title: x.title,
-  titleHi: ((BOOK_HI && BOOK_HI.book.sections) || [])[i] ? BOOK_HI.book.sections[i].title : '' }));
+  titleHi: ((BOOK_HI && BOOK_HI.book.sections) || [])[i] ? BOOK_HI.book.sections[i].title : '',
+  blurb: x.blurb || '', blurbHi: ((BOOK_HI && BOOK_HI.book.sections) || [])[i] ? BOOK_HI.book.sections[i].blurb || '' : '' }));
 const bookJs = 'window.BOOK=' + JSON.stringify(BOOK_MAP) + ';\n' + 'window.PLANX=' + JSON.stringify(planExtras()) + ';';
 /* What the plan adds on top of the route, for the one-page view in the app:
    the how-to recipes' titles, the optional reading per week, the monthly

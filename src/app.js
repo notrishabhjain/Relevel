@@ -1130,46 +1130,43 @@ function trailInfo(st){
    one big button, and where the course is taking you. The full trail with
    goals and pictures stays on the worksheet; the lesson has all of it too. */
 function greeting(){ const h=new Date().getHours(); return T(h<5?'Good evening':h<12?'Good morning':h<17?'Good afternoon':'Good evening'); }
-function helloHero(R,nx){
-  const pr=R.progressOf(S,R.STEPS), fresh=pr.done===0, sd=window.ENG&&window.ENG.streakDetail?window.ENG.streakDetail(S):{days:0};
-  const mins=nx&&nx.mins?nx.mins:10, total=(R.WEEKS||[]).length;
-  const sub=!nx?T('You have finished every step on your route.')
-    :fresh?T('Learn to build and ship AI products, one small step at a time. No code to start, nothing to install. Your first step takes about {m} minutes.').replace('{m}',mins)
-    :sd.days>1?T('{n} days in a row. One step today keeps it going.').replace('{n}',sd.days)
-    :T('Pick up where you left off. One step is enough for today.');
-  const icon=n=>h('span',{class:'hic',html:window.FIGS&&window.FIGS.iconSvg?window.FIGS.iconSvg(n,'hicsvg'):''});
-  /* lighter (Dec 2026, "the start still feels heavy"): a line of hello and two chips; the story road below carries the picture */
-  return h('header',{class:'hello'+(fresh?' fresh':'')},[
-    h('div',{class:'hellotext'},[
-      h('h1',{text:fresh?T('Welcome to AI From Zero'):greeting()+'.'}),
-      fresh||!nx?h('p',{class:'hsub',text:sub}):null,
-      h('div',{class:'hchips'},[
-        /* a reason to come back tomorrow: days in a row */
-        h('span',{class:'hchip fstreak'+(sd.days?' on':'')},[icon('bolt'),
-          sd.days?h('span',{class:'fsdays',text:String(sd.days)}):null,
-          h('span',{text:sd.days>1?T('days in a row'):sd.days===1?T('day in a row'):T('Start your streak today')})]),
-        nx?h('span',{class:'hchip'},[icon('map'),h('span',{text:T('Week {w} of {n}').replace('{w}',nx.week).replace('{n}',total)})]):null,
-        null])])]);
-}
-/* The story so far (Dec 2026, "the topics should follow a storyline"): the book's parts
-   as the acts of one story, each opening on the line of its first story; finished acts
-   ticked, the one you are in lit. A tap opens that part of the course. */
+/* The story start (Dec 2026, "make it visually engaging, with proper storytelling"):
+   the Today page opens like the first page of a story. A drawn scene says where the
+   story is and gives one line of it, with one button to carry on and the five people
+   in it; the cast is introduced on a first visit; the book's parts are a winding road
+   below, done ones ticked, yours lit, and a tap on any part tells what happens there. */
 function firstLine(t){ const m=String(t||'').replace(/\s+/g,' ').trim().match(/^.{12,200}?[.!?](\s|$)/); return m?m[0].trim():String(t||''); }
-function storyRoad(R){
-  const B=window.BOOK||{}, secs=(B.sections||[]).filter(x=>x.from<48), list=B.list||[];
-  if(!secs.length||!window.TRAIL||!window.TRAIL.road) return null;
-  const hi=S.lang==='hi', read=S.read||{};
-  /* the act you are in: the one holding the first story on your route you have not read */
+const PART_ICONS=['target','chip','search','tool','shield','gear','rocket'];
+function storyParts(R){
+  const B=window.BOOK||{}, secs=(B.sections||[]).filter(x=>x.from<48), list=B.list||[], hi=S.lang==='hi';
+  /* the part you are in: the one holding the first story on your route you have not read */
   const nextRead=(R.STEPS||[]).find(x=>x.kind==='read'&&!R.stepDone(x,S)&&(list.find(b=>b.file===x.book)||{}).n>0);
   const nn=nextRead?(list.find(b=>b.file===nextRead.book)||{}).n:null;
   const cur=nn?Math.max(0,secs.findIndex(x=>nn>=x.from&&nn<=x.to)):secs.length-1;
-  const box=h('section',{class:'road storyroad','aria-label':T('The story so far')});
-  const stops=secs.map((x,i)=>{
-    const first=list.find(b=>b.n===x.from)||{};
-    return {n:i+1,title:hi&&x.titleHi?x.titleHi:T(x.title),hook:firstLine(hi&&first.summaryHi?first.summaryHi:first.summary),
-      state:i<cur?'done':i===cur?'now':'next',href:'#/library#part-'+(i+1)};
-  });
-  window.TRAIL.road(box,{label:T('The story so far'),count:T('Part {n} of {m}').replace('{n}',cur+1).replace('{m}',secs.length),here:T('You are here'),stops,
+  return {cur,parts:secs.map((x,i)=>{ const first=list.find(b=>b.n===x.from)||{};
+    return {n:i+1,title:hi&&x.titleHi?x.titleHi:T(x.title),blurb:hi&&x.blurbHi?x.blurbHi:x.blurb||'',
+      hook:firstLine(hi&&first.summaryHi?first.summaryHi:first.summary),icon:PART_ICONS[i]||'book'}; })};
+}
+function storyHero(R,nx,sp,href){
+  const TR=window.TRAIL, hi=S.lang==='hi', U=TR.STORY[hi?'hi':'en'], pr=R.progressOf(S,R.STEPS), fresh=pr.done===0;
+  const sd=window.ENG&&window.ENG.streakDetail?window.ENG.streakDetail(S):{days:0}, total=(R.WEEKS||[]).length, mins=nx&&nx.mins?nx.mins:10;
+  const box=h('header',{class:'shero'}), p=sp.parts[sp.cur]||{}, fill=(t,o)=>t.replace(/\{(\w+)\}/g,(_,k)=>o[k]);
+  const cfg={lang:hi?'hi':'en',fresh};
+  if(!nx){ Object.assign(cfg,{kicker:fill(U.partOf,{n:sp.parts.length,m:sp.parts.length}),title:U.finTitle,lead:U.fin,cta:{label:T('See the whole project'),href:'#/project'}}); }
+  else if(fresh){ Object.assign(cfg,{kicker:fill(U.premiseKick,{p:sp.parts.length,w:total,m:mins}),title:U.premiseTitle,lead:U.premise,
+    cta:{label:U.start,href,cls:'fopen'},meta:U.next+': '+stepTitle(nx),castId:'story-cast',chips:[TR.chip('bolt',T('Start your streak today'),'fstreak')]}); }
+  else Object.assign(cfg,{kicker:greeting()+' · '+fill(U.partOf,{n:sp.cur+1,m:sp.parts.length}),title:p.title,lead:p.blurb||p.hook,
+    cta:{label:U.cont,href,cls:'fopen'},meta:U.next+': '+stepTitle(nx)+' · ~'+mins+' min',
+    chips:[TR.chip('bolt',sd.days?'<b>'+sd.days+'</b> '+(sd.days>1?T('days in a row'):T('day in a row')):T('Start your streak today'),'fstreak'),
+      TR.chip('map',T('Week {w} of {n}').replace('{w}',nx.week).replace('{n}',total))]});
+  TR.hero(box,cfg);
+  return box;
+}
+function storyMapBox(R,sp){
+  const TR=window.TRAIL, hi=S.lang==='hi', U=TR.STORY[hi?'hi':'en'];
+  const box=h('section',{class:'smap storymap','aria-label':U.mapLabel});
+  TR.map(box,{lang:hi?'hi':'en',label:U.mapLabel,count:T('Part {n} of {m}').replace('{n}',sp.cur+1).replace('{m}',sp.parts.length),
+    stops:sp.parts.map((x,i)=>({n:x.n,kind:U.part,title:x.title,hook:x.blurb||x.hook,icon:x.icon,state:i<sp.cur?'done':i===sp.cur?'now':'next',href:'#/library#part-'+x.n})),
     end:'<b>'+T('By week {n}').replace('{n}',(R.WEEKS||[]).length)+':</b> '+T('Ship it, and get the job')});
   return box;
 }
@@ -1180,9 +1177,10 @@ function focusCard(){
   const tbox=h('div',{class:'ftrail',id:'home-trail'});
   const draw=()=>{
     box.innerHTML='';
-    const nx=R.nextStep(S);
-    box.appendChild(helloHero(R,nx));
-    if(!nx){ box.appendChild(h('h2',{class:'ftitle',text:T('You have finished every step on your route.')})); }
+    const nx=R.nextStep(S), sp=storyParts(R), fresh=R.progressOf(S,R.STEPS).done===0;
+    box.appendChild(storyHero(R,nx,sp,nx?R.stepHref(nx,hi).replace(/^\/app\/(#\/)/,'$1'):''));
+    if(fresh&&nx){ const c=h('section',{class:'scast',id:'story-cast'}); window.TRAIL.cast(c,hi?'hi':'en'); box.appendChild(c); }
+    if(!nx){ box.appendChild(storyMapBox(R,sp)); }
     else {
       const wk=(R.WEEKS||[]).find(w=>w.n===nx.week)||{n:nx.week,steps:[nx]};
       const stops=wk.steps.map(st=>({id:st.id,kind:['chapter','read','try'].includes(st.kind)?st.kind:'look',title:stepTitle(st),mins:st.mins,
@@ -1195,7 +1193,7 @@ function focusCard(){
           if(on){ S[key[0]][key[1]]=key[0]==='done'?true:Date.now(); if(key[0]==='done') S.sittings.push({ch:x.st.ch,at:Date.now()}); }
           else if(key[0]==='done') S.done[key[1]]=false; else delete S[key[0]][key[1]];
           save(); updateProgress(); draw(); }});
-      const sr=storyRoad(R); if(sr) box.appendChild(sr);
+      box.appendChild(storyMapBox(R,sp));
     }
     /* a path chosen on #/paths: one line, with its next chapter */
     const P=S.path&&window.PATHS&&pathOf(S.path);
