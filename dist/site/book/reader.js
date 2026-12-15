@@ -51,6 +51,8 @@
   else if (menu) menu.hidden = true;
   if (scrim) scrim.addEventListener('click', function () { setDrawer(false); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setDrawer(false); });
+  /* the phone's Back button in the Android app closes the contents first (src/dock.js) */
+  window.__aifzPageBack = function () { if (toc && toc.classList.contains('open')) { setDrawer(false); return true; } return false; };
   var here = toc && $('li.here', toc);
   if (here && toc.scrollTo) toc.scrollTo({ top: Math.max(0, here.offsetTop - toc.clientHeight / 3) });
 

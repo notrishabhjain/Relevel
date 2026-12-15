@@ -14,6 +14,7 @@ Object.assign(window.HING = window.HING || {}, {
   'mastery': 'mastery',
   'skills measured': 'skills naape gaye',
   'Search': 'Search',
+  'Menu': 'Menu',
 
   'My records': 'Mere records',
   'Look things up': 'Cheezein dhoondhiye',

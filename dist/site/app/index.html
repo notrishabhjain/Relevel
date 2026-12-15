@@ -433,12 +433,15 @@ input[type=range]{padding:0;accent-color:var(--red)}
 .dim{color:var(--muted)}
 
 .railtoggle{display:none}
+.railscrim{display:none}.railscrim[hidden]{display:none!important}
 @media (max-width:900px){
   .shell{grid-template-columns:1fr}
   .rail{position:fixed;left:0;top:0;width:280px;z-index:60;transform:translateX(-100%);
     transition:transform .2s;box-shadow:var(--shadow)}
   .rail.open{transform:none}
   .railtoggle{display:inline-flex}
+  /* the page behind the open sidebar: dimmed, and a tap on it closes the sidebar */
+  .railscrim{display:block;position:fixed;inset:0;z-index:55;background:rgba(5,15,13,.38);-webkit-tap-highlight-color:transparent}
   .wrap,.wrap-wide,.tbar{padding-left:1.1rem;padding-right:1.1rem}
   .chnum{font-size:3.2rem}
   .chead h1{font-size:1.85rem}
@@ -25060,6 +25063,7 @@ Object.assign(window.HING = window.HING || {}, {
   'mastery': 'mastery',
   'skills measured': 'skills naape gaye',
   'Search': 'Search',
+  'Menu': 'Menu',
 
   'My records': 'Mere records',
   'Look things up': 'Cheezein dhoondhiye',
@@ -69069,12 +69073,14 @@ function route(){
   }
   const cb=$('#crumb');if(cb)cb.textContent=T(crumb);
   renderRail();
+  /* before the anchor jump below, which returns early: a sidebar link to a
+     place on a page (#/labs#lab-tco) must close the sidebar too */
+  setRail(false);
   /* a secondary hash (#/exercises#E01) targets an element on the rendered page */
   const anchor=location.hash.split('#')[2];
   if(anchor){const el=document.getElementById(anchor);
     if(el){if(window.LESSON_REVEAL)window.LESSON_REVEAL(el);for(let a=el;a;a=a.parentElement){if(a.tagName==='DETAILS')a.open=true;}el.scrollIntoView({block:'start'});return;}}
   window.scrollTo(0,0);
-  $('#rail').classList.remove('open');
   try{renderNextBar();}catch(e){}
 }
 
@@ -69337,13 +69343,25 @@ function renderNextBar(){
   }
 }
 
+/* The sidebar on a phone or a narrow window slides over the page. It closes
+   on a tap anywhere outside it, on Escape, on the phone's Back button (the
+   Android app asks the page first, src/dock.js) and when a link is followed. */
+function setRail(on){
+  const r=$('#rail'); if(!r) return;
+  r.classList.toggle('open',!!on);
+  const s=$('#railscrim'); if(s) s.hidden=!on;
+  const b=document.querySelector('.railtoggle'); if(b) b.setAttribute('aria-expanded',on?'true':'false');
+}
+window.__aifzPageBack=()=>{ const r=$('#rail'); if(r&&r.classList.contains('open')){ setRail(false); return true; } return false; };
+
 /* ---------------- boot ---------------- */
 function boot(){
   document.body.appendChild(h('div',{class:'shell'},[
     h('nav',{class:'rail',id:'rail'}),
     h('div',{},[
       h('div',{class:'tbar'},[
-        h('button',{class:'sm railtoggle',onclick:()=>$('#rail').classList.toggle('open')},'☰'),
+        h('button',{class:'sm railtoggle','aria-controls':'rail','aria-expanded':'false','aria-label':T('Menu'),
+          onclick:()=>setRail(!$('#rail').classList.contains('open'))},'☰'),
         h('span',{class:'crumb',id:'crumb'}),
         h('a',{class:'savewarn',id:'savewarn',hidden:'hidden',href:'#/data',
           text:'⚠ Progress is not being saved — open Progress & Backup'}),
@@ -69367,8 +69385,11 @@ function boot(){
       h('input',{id:'palinput',placeholder:'Search chapters, terms, questions, vendor claims, failures…',
         oninput:e=>palSearch(e.target.value)}),
       h('div',{class:'palres',id:'palres'})])]));
+  /* the page behind the open sidebar, dimmed: a tap anywhere on it closes the sidebar */
+  document.body.appendChild(h('div',{class:'railscrim',id:'railscrim',hidden:'hidden','aria-hidden':'true',onclick:()=>setRail(false)}));
   document.addEventListener('keydown',e=>{
     if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openPal();return;}
+    if(e.key==='Escape'&&!$('#pal').classList.contains('open')&&$('#rail').classList.contains('open')){setRail(false);return;}
     if(!$('#pal').classList.contains('open'))return;
     if(e.key==='Escape')closePal();
     else if(e.key==='ArrowDown'){e.preventDefault();palMove(1);}

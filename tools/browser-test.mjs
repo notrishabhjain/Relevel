@@ -2707,6 +2707,18 @@ console.log('\n— phones and tablets: nothing wider than the screen, controls a
       const bar = await pg.evaluate(() => ({ h: document.querySelector('.tbar').getBoundingClientRect().height,
         small: [...document.querySelectorAll('.tbar button, .tbar a.syncpill')].filter(b => b.offsetParent && b.getBoundingClientRect().height < 40).length }));
       ok(bar.h < 64 && bar.small === 0, 'on a phone the top bar is one row of thumb-sized controls', JSON.stringify(bar));
+      /* the sidebar slides over the page; it once stayed open after a tap on the page */
+      const railOpen = () => pg.evaluate(() => document.getElementById('rail').classList.contains('open'));
+      await pg.tap('.railtoggle'); await pg.waitForTimeout(300);
+      const opened = await railOpen(), h0 = await pg.evaluate(() => location.hash);
+      await pg.touchscreen.tap(360, 420); await pg.waitForTimeout(300);
+      const tapped = !(await railOpen()) && (await pg.evaluate(() => location.hash)) === h0;
+      await pg.tap('.railtoggle'); await pg.waitForTimeout(300); await pg.keyboard.press('Escape'); await pg.waitForTimeout(200);
+      const esc = !(await railOpen());
+      await pg.tap('.railtoggle'); await pg.waitForTimeout(300);
+      const back = (await pg.evaluate(() => window.__aifzPageBack())) === true && !(await railOpen());
+      ok(opened && tapped && esc && back, 'on a phone the sidebar closes on a tap anywhere outside it, without opening what was under the tap, and on Escape and Back',
+        JSON.stringify({ opened, tapped, esc, back }));
     }
     await ctx.close();
   }
