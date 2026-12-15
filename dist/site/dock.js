@@ -172,6 +172,8 @@
   /* the phone's Back button asks the page first (android/MainActivity.java) */
   window.__aifzBack = function () {
     if (sheet && sheet.classList.contains('open')) { open(false); return true; }
+    /* then whatever the page itself has open: the app's sidebar, the book's contents */
+    try { if (typeof window.__aifzPageBack === 'function' && window.__aifzPageBack()) return true; } catch (e) { }
     return false;
   };
 
