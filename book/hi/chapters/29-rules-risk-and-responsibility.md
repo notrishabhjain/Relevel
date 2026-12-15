@@ -14,6 +14,7 @@ terms:
   - human oversight | ek insaan jo output ke peeche ka saboot dekh sakta hai aur use na keh sakta hai; outputs ko bas guzarte dekhna isme nahi ginta | 
   - shadow AI | staff ka chupke se free consumer AI tools chalana, aksar office ke documents paste karke, kyunki woh tools kaam ke hain aur koi approved tool utna achha nahi | 
   - DPDP Act | India ka Digital Personal Data Protection Act, 2023, jo batata hai ki logon ki diary (personal data) ke saath kaise pesh aana hai; yeh data dhoondhne aur chhupane se kahin zyada maangta hai | Digital Personal Data Protection Act
+  - frontier safety framework | model banane wale ka apne sabse saksham models ke baare mein chhapa vaada: woh kin khatarnaak kaabiliyaton ki jaanch karta hai, aur release se pehle kaun se safeguards chahiye | frontier safety frameworks
 ---
 
 August ke pehle Tuesday ko Lakshmi Iyer ne ek lambi dopahar ki shuruaat apne bank ke dinon ki ek kahawat se ki. Agar likha nahi gaya, toh hua hi nahi. Imran Qureshi laptop laya tha. Anaya answer key (teacher ki sahi jawaabon ki list) laayi thi. Ab usme do sau chaar rows thi. Farah Sheikh bhune hue peanuts ka packet lekar aayi thi, bina kisi wajah ke. Use rukne di gayi.
@@ -131,6 +132,8 @@ Phir aaye do standards jinke baare mein khareedne wale poochhte hain. ISO/IEC 42
 Aakhir mein aaya India ka apna margdarshan. November 2025 mein MeitY ne India AI Governance Guidelines prakashit keen. Inmein saat siddhant hain, jo bharose aur logon ko pehle rakhne se shuru hote hain. Yeh kaanoon nahi hain, aur svaichhik kadamon ko badhava dete hain. Zaroori duties ab bhi DPDP Act aur sector regulators se aati hain. Bank ke liye iska matlab hai Reserve Bank, jiski FREE-AI report wahi saat siddhant use karti hai.
 
 "Svaichhik ka matlab vaikalpik nahi hai," Lakshmi ne kaha. "Bank ke auditors phir bhi inhe maangenge."
+
+Unhone vendor file mein ek page aur joda tha. Sabse bade models banane wali companies unke baare mein apne vaade chhaapti hain. Anthropic apne version ko Responsible Scaling Policy kehta hai, OpenAI Preparedness Framework, aur Google DeepMind Frontier Safety Framework. In sabko milaakar **frontier safety frameworks** kehte hain. Har ek un khatarnaak kaabiliyaton ki list deta hai jinki uska banane wala jaanch karta hai, jaise cyber hamle mein asli madad, aur aise model ko release karne se pehle kya lagna chahiye. "Yeh vaade hain, kaanoon nahi," Lakshmi ne kaha, "aur dobara likhe jaate hain. Jo copy aapne padhi use uski taareekh ke saath file kijiye."
 
 *Aakhri baar jaancha gaya: November 2026. Sources aur unki taareekhein app mein, reference pages ke Appendix E mein di gayi hain.*
 

@@ -7,11 +7,13 @@ goals:
   - keep finding a detail in an image apart from erasing it, so nobody can argue the erasing away
   - describe a voice pipeline stage by stage, with where each stage can change meaning and where the time goes
   - build a test that scores each kind of input at several levels, so it shows which stage broke
+  - write the four lines a team needs before a model makes pictures for customers: rights, consent, label and review
 terms:
   - multimodal | like a person who reads, looks and listens: able to take in more than text, such as pages, pictures, tables and speech, which changes what counts as evidence and how it is traced | 
   - speech-to-text | like a clerk typing what you say: software that turns recorded speech into written words; it is the first stage of any voice system and the first place where meaning can be lost | ASR
   - voice pipeline | like a relay race with many runners: the chain of separate stages a voice system runs through, from catching the sound to acting on it, each adding delay and each able to change the meaning | voice pipelines
   - speaker attribution | like writing a name beside each line of a play script: working out who said which words in a recording; it looks technical and behaves like a privacy decision | 
+  - diffusion model | like tuning an old radio, static first and the song a little clearer with each turn: a model that makes an image or a video by starting from random noise and clearing it step by step, guided by the words it is given | diffusion models
 ---
 
 In the second week of October, Farah Sheikh played a voice note twice. The second time she did not look at anyone. The pilot's early numbers had held. Pune's sweeps stayed in single figures. Lakshmi Iyer had said she was pleased, in the tone she used for things she did not mean to repeat. That made the voice note more uncomfortable.
@@ -47,6 +49,14 @@ Vision is a guess with odds, like everything else a model does. A blurry card ca
 
 Anaya added a rule to the specification. If a card photograph is blurred or partly covered, do not guess. Hide the whole image and ask for a clearer one.
 :::
+
+## A picture the model makes
+
+That week Mr. Bhatia asked for something new. The marketing team wanted the model to make a Diwali banner, not only read a photograph. Imran explained how such a model works. Most image and video models are a **diffusion model**. It starts from random noise and clears it a little at a time, guided by the words you give it. It is like tuning an old radio: first static, then the song comes through a little more with each turn.
+
+Lakshmi asked the question she always asked. How would they know it was safe to use? Anaya wrote four lines for the specification. The provider must say what the model was trained on, and stand behind its use for business. No real person's face or voice unless that person has agreed in writing. Every realistic image carries a visible label and Content Credentials. A person checks each image before it goes out, word by word, because text inside a picture can still come out wrong, above all in Hindi.
+
+Mr. Bhatia said the banner was meant to save time. Imran said it would, once the four lines were in place. Without them, one wrong face would cost more than a year of banners.
 
 ## The voice
 
@@ -117,6 +127,7 @@ The final result for the voice notes was two out of five. A team shown only that
 A system that takes in pages, pictures and speech cannot treat them as text. Pulling out the words alone loses layout, tables and context. The evidence also needs a way back to the original.
 
 - For pictures, let the model say where the details are. Let ordinary code erase them. Then nobody can argue the erasing away.
+- A diffusion model can make pictures and video. Before it makes one for customers, settle the rights, the consent, the label and a person's review.
 - A voice system is a pipeline of separate stages. They run from capture through transcription and tidying to action. Each stage can change the meaning, and each spends time. Look first at the slowest.
 - Who said what is a privacy decision, not a technical detail.
 - A test made only of text hides every failure in the other forms. Score each kind of input at several levels. Then it shows which stage broke.

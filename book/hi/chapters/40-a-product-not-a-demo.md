@@ -14,6 +14,8 @@ terms:
   - latency budget | ek request ke liye kul intezaar ka time, jo uske stages mein baanta hota hai, jaise safar train, bus aur paidal mein baanta jaata hai, taaki sabse dheema stage mile aur uska koi owner ho | 
   - architecture decision record | ek bade technical choice par chhota note: baaki options, chuna hua option, saboot, nateeje, aur kya hone par aap use dobara dekhenge | ADR, ADRs
   - exit cost | ek provider ko chhodkar doosre par jaane ki keemat, paise, time aur risk mein, jaise bank badalne ki mehnat; ek vendor quality mein jeet kar bhi aapko saalon tak baandh sakta hai | 
+  - Little's law | restaurant jaisa: agar ghante mein bees mehmaan aayein aur har ek teen ghante ruke, to kisi bhi samay lagbhag saath baithe hote hain; chal rahi requests barabar hain har second aane wali guna har ek ke seconds | 
+  - goodput | sirf samay par pahunchi trainon ko ginne jaisa: har second woh requests jo har speed vaade ko poora karein, sirf khatam hone wali nahi | 
 ---
 
 November ke pehle hafte Mr. Bhatia ne poocha ki guard khatam hua ya nahi. Jawaab sunkar woh thode nirash dikhe. Anaya apni specification (product ka recipe card) ek tulna se samjha rahi thi.
@@ -86,6 +88,10 @@ Har kaam us raaste mein nahi hona chahiye jo customer ke send dabane se reply mi
 
 Judge apni raftaar se queue nipatata tha. Verdict aate hi agent ki screen update ho jaati thi. Naya policy document lene wale dheemi kaam ke saath bhi yehi kiya gaya. Upload, processing, indexing aur status report karna alag steps hain. Inmein se koi bhi customer ko rokna nahi chahiye.
 
+Tyohaar ki raat live raaste ko kitna chahiye hoga? Imran ne computers se bhi purana ek niyam use kiya, **Little's law**. Chal rahe messages barabar hain har second aane wale messages, guna har ek ke seconds. Aam shaam ko, har second do messages aur har ek teen second, matlab chhe chal rahe. Das guna par, saath. Har server replies dheemi hone se pehle solah sambhaal sakta tha. Isliye peak par chaar servers, aur ek paanchva spare.
+
+Lakshmi ne poochha ki us raat unhe kaise pata chalega ki sab theek chal raha hai. Replies gin kar nahi, Imran ne kaha. Samay par pahunchi replies gin kar. Har second woh replies jo har speed vaade ko poora karein, **goodput** kehlaati hain. System vyast aur theek dikh sakta hai jabki uski aadhi replies der se hon. Unhone tay kiya ki goodput dekhenge, aur Diwali se pehle copy ko aam traffic ke baarah guna par load-test karenge.
+
 Kuch failures pakke aane the. Unke liye team ne ek table likhi jise Imran reliability matrix kehta tha. Har dependency (woh hissa jis par system tikta hai) ke liye usmein likha tha ki woh dheemi ho, band ho, ya rate-limited ho toh kya hoga. Rate-limited ka matlab hai dheema hone ko kaha gaya. Neeche uska ek hissa hai.
 
 Table: Reliability matrix ka ek hissa
@@ -133,6 +139,8 @@ Table: Vendors ko kaise score kiya gaya
 Aakhri row woh hai jo zyadatar sheets chhod deti hain. Ek provider quality mein aur data controls mein jeet sakta hai, aur phir bhi use chhodne mein ek saal lag sakta hai. Aisa company ko us se zyada lambe waqt ke liye phansa sakta hai jitna uska business plan chalta hai.
 
 Yehi *exit cost* hai. Bank badalna kitna mushkil hota hai, yeh sochiye. Sheet ke bagal mein Anaya ne woh aadat likhi jo baaki sab se zyada tikne wali thi. Ek decision ek hypothesis hai jiski ek keemat hai, isliye pehle se likh dijiye ki aap use kab dobara dekhenge.
+
+Lakshmi ka doosri row ke baare mein ek sawaal tha. Kya model India mein chal sakta hai? Do vikalp chal sakte the. Ek managed cloud platform, jaisa bade cloud companies bechti hain, model ko Sahaj ke apne cloud account ke andar, ek Indian region mein chalaata. Model banane wale ki apni service text ko videsh bhejti thi, apne niyamon ke tahat. Khud chalaane par sab kuch ghar par rehta, aur khaali baithe sabse zyada kharch hota. Anaya ne har vikalp ke bagal mein region aur data residency likhi, us taareekh ke saath jab usne inhe jaancha tha. Region ki lists badalti rehti hain, Imran ne kaha.
 
 ## Ek Won't, palta hua
 

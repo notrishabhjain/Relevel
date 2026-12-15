@@ -180,8 +180,6 @@ Object.assign(window.HING = window.HING || {}, {
     "<strong>Production.</strong> Kya yeh sabke liye, surakshit, aapke bina chal sakta hai? Ise owners, monitoring, kill switch aur support plan chahiye.",
   "Write a metric contract, with a counter-metric, before the pilot starts.":
     "Pilot shuru hone se pehle counter-metric ke saath metric contract likhiye.",
-  "One more habit from experiment design. For every metric you hope will rise, name a <strong>counter-metric</strong>: the number that would also rise if the win were fake. Sign-ups pair with the share who stay a week. Fewer support tickets pair with the share of users who gave up. Chapter 20.5 turns this into a written metric contract.":
-    "Experiment design ki ek aur aadat. Har us metric ke liye jiske badhne ki aap ummeed karte hain, ek <strong>counter-metric</strong> ka naam lijiye: woh number jo jeet nakli hone par bhi badhega. Sign-ups ke saath woh hissa jo ek hafta tika rahe. Kam support tickets ke saath woh hissa jisne haar maan li. Chapter 20.5 ise likhe hue metric contract mein badalta hai.",
   "One new kind of tool to know: <strong>Agent Skills</strong>. Each is a folder of instructions that teaches a coding or work agent your team’s way of doing a task. Chapter 27 explains them. Treat each one like code, with an owner, a review and a test.":
     "Ek naye kism ka tool jaaniye: <strong>Agent Skills</strong>. Har ek instructions ka ek folder hai jo coding ya kaam karne waale agent ko aapki team ka kaam karne ka tarika sikhaata hai. Chapter 27 inhe samjhaata hai. Har ek ko code ki tarah maaniye, ek owner, review aur test ke saath.",
   "Idea 6: The feedback ratchet":

@@ -1938,6 +1938,7 @@ function readingBlock(id){
   };
   group('case','In the real world');
   group('paper','Research');
+  group('learn','Learn it hands-on');
   return sec;
 }
 

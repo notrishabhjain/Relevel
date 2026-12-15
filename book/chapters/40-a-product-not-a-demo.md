@@ -14,6 +14,8 @@ terms:
   - latency budget | the total waiting time a request may use, split among its stages, like a trip split into train, bus and walk, so the slowest stage is found and owned | 
   - architecture decision record | a short note on one big technical choice: the other options, the choice, the proof, the results, and what would make you look again | ADR, ADRs
   - exit cost | the price in money, time and risk of leaving one provider for another, like the cost of changing your bank; a vendor can win on quality and still trap you for years | 
+  - Little's law | like a restaurant: if twenty guests arrive an hour and each stays three hours, about sixty are seated at any time; requests in flight equal arrivals per second times seconds each | 
+  - goodput | like counting only the trains that arrived on time: the requests a second that meet every speed promise, not just those that finished | 
 ---
 
 In the first week of November, Mr. Bhatia asked whether the guard was finished. The answer left him looking faintly let down. Anaya had been explaining her specification (the recipe card for the product) with a comparison.
@@ -86,6 +88,10 @@ Not every job belongs in the path between a customer pressing send and getting a
 
 The judge worked through the queue at its own pace. The agent's screen was updated when a verdict came. The slow job of taking in a new policy document got the same treatment. Uploading, processing, indexing and reporting status are separate steps. None of them should hold up a customer.
 
+How much would the live path need on the night itself? Imran used a rule older than computers, **Little's law**. The messages in flight equal the messages arriving each second, times the seconds each one takes. On a normal evening, two messages a second at three seconds each meant six in flight. At ten times, it meant sixty. Each server could hold sixteen before replies slowed. So four servers at the peak, and a fifth as a spare.
+
+Lakshmi asked how they would know on the night whether it was working. Not by counting replies, said Imran. By counting replies that arrived on time. The replies a second that meet every speed promise are the **goodput**. A system can look busy and healthy while half its replies are late. They agreed to watch the goodput, and to load-test the copy at twelve times the usual traffic before Diwali.
+
 Some failures were certain to come. For those, the team wrote a table that Imran called the reliability matrix. For each dependency (a part the system leans on), it said what would happen if that part was slow, down or rate-limited. Rate-limited means told to slow down. Here is part of it.
 
 Table: Part of the reliability matrix
@@ -131,6 +137,8 @@ Table: How vendors were scored
 | Exit cost: what it would take, in money, time and risk, to leave |
 
 The last row is the one most sheets leave out. A provider might win on quality and on data controls, yet take a year to leave. That can trap a company for longer than its business plan lasts. This is *exit cost*. Think of how hard it is to change your bank. Beside the sheet, Anaya wrote the habit that would outlast everything else. A decision is a hypothesis with a price, so say when you would look at it again.
+
+Lakshmi had one question about the second row. Could the model run in India? Two of the options could. A managed cloud platform, the kind the big cloud companies sell, would run the model inside Sahaj's own cloud account, in an Indian region. The model maker's own service sent text abroad, under its own terms. Running it themselves kept everything at home and cost the most when idle. Anaya wrote the region and the data residency beside each option, with the date she had checked them. Region lists change, Imran said.
 
 ## A Won't, reversed
 

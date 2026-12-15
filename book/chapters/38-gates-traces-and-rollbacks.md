@@ -15,6 +15,7 @@ terms:
   - trace record | the scan log of a parcel, but for one request: the input, the versions, the steps, the timings, the cost and how it ended | trace records
   - p95 | the time that 95 out of 100 requests beat; it shows the slow few that an average hides | 
   - canary release | a trial run: show a change to a few users first, with the old version ready, before everyone gets it | canary
+  - Goodhart's law | like a factory paid by the number of nails that starts making tiny, useless nails: when a measure becomes a target, it stops being a good measure | 
 ---
 
 It was ten to eleven on a Friday night. An engineer from another team was borrowing the guard's configuration (its settings file) for a similar project. One line in the finder's instruction caught his eye. It said: "If unsure, treat the detail as personal."
@@ -133,6 +134,8 @@ By now, the golden dataset scored 99% on every change. Three releases in a row s
 "Then the gate is finished," someone said. Anaya shook her head. A test the whole class passes no longer tells you who is better. This is called eval saturation. The golden dataset now said only one thing: nothing old had broken. That was worth keeping, so it became the regression suite, where a score near 100% is the point.
 
 But it could no longer show progress. So the team wrote new, harder cases from the latest failures in the trace records. The new set started at 60%. Now it had room to climb, and each change could show whether it helped.
+
+Imran raised the opposite worry. If the new set became the target, it would start to lie too. A support bot rewarded for closing chats learns to close them early. A judge that likes long answers gets long answers. When a number becomes the target, it stops measuring what it stood for. This is **Goodhart's law**. So every target on the gate got a guard beside it, and Anaya read twenty transcripts whenever a score jumped.
 
 *Last verified: November 2026. The sources and their dates are listed in the app, in Appendix E of the reference pages.*
 

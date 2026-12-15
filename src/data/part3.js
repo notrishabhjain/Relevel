@@ -569,6 +569,13 @@ window.PART3 = [
        ph:'You may send … . Never send … . If it came from a customer, … . If unsure, … .',
        after:'Rules that work have the same shape. They settle the common cases straight away. They name one clear kind that is never sent. They give a set route for unsure cases, so nobody has to guess in the moment. Rules that say “use your judgement” fail. A person who is unsure and in a hurry reads that as permission. Name a person or a channel for the unsure cases.'}
     ],
+    ["h", "Take out what the task does not need"],
+    ["p", "Often the model does not need to know who someone is. It needs to know what happened. So before text leaves your system, take out what the task does not need. There are three ways, from the safest to the least safe."],
+    ["tb", ["Way", "What it does", "Example"], [["Aggregate", "Sends counts and totals instead of rows about people", "“37 complaints about late refunds this week”, not the 37 complaints"], ["Remove or mask", "Deletes the detail, or keeps a few characters", "Aadhaar 1234 5678 9012 becomes XXXX XXXX 9012"], ["Pseudonymise", "Swaps each name or number for a stand-in, and keeps the key to swap back inside your system", "Rahul Sharma becomes Customer 1 in the prompt, and Rahul again in the reply"]]],
+    ["p", "The third way is called <strong>pseudonymisation</strong>. Pseudonymised text is still personal data, because you hold the key that turns it back into a person, so the DPDP Act still applies to it. What it buys you is a smaller leak if the vendor is breached, and a vendor that never learns who your customers are."],
+    ["p", "You may also hear of differential privacy. It adds a little careful noise, to published counts or even to training, so that no single person can be picked out. You will rarely build it yourself, but you should know what it promises."],
+    ["key", "The safest personal data is the data you never send. Aggregate where you can, mask what you must keep, and keep the pseudonymisation key at home."],
+    ["pred", {"id": "ch165-strip", "short": true, "ph": "Keep, mask or swap?", "ask": "Make a guess first. A summary bot needs to know that a complaint is about a late refund to a customer in Pune. Which details must it get, and which can you take out?", "reveal": "It needs the issue, the dates and the city. It does not need the name, the phone number or the account number. Pseudonymise the customer as “Customer 1” and keep the key in your system, so the person who handles the case can still find them."}],
     ['h','Retrieval sends what it finds'],
     ['p','There is one last catch, and it surprises many teams.'],
     ['c','Watch out','Retrieval (finding the right pages and handing them to the model) sends whatever it finds. You may have chosen with care what goes into your document store. Then you built a system that sends three chunks (small cut-out pieces) from it with every request. So your choice about the document store is really a choice about every query (every question asked).'],
@@ -758,7 +765,12 @@ window.PART3 = [
     ['p','There is one more risk, and it sits outside every system you build. Staff are already pasting office documents into public chat tools. This is called shadow AI, like a back-door shop nobody told the owner about.'],
     ['p','A ban rarely works, because the tools are useful. A ban changes the policy, not what people really do. A better answer is an approved option that is good enough, plus clear guidance on what may be pasted.'],
     ['q','I093'],
-    ['p','That completes the picture: a risk tier, a system card, a deletion drill, real oversight and a vendor file. Next, in Chapter 18, you pull your artifacts together into one requirements document (a paper that says what to build) and plan for the day your model is retired.']
+    ["h", "What the model makers promise"],
+    ["p", "Your vendor file asks what a provider does with your data. The makers of the largest models also publish what they will do as those models grow more capable. Anthropic calls its version a Responsible Scaling Policy, OpenAI a Preparedness Framework, and Google DeepMind a Frontier Safety Framework. Together they are known as frontier safety frameworks."],
+    ["p", "Each names dangerous abilities the maker tests for, such as real help with a cyber attack or a weapon, and the safeguards that must be in place before a model with those abilities is released. They are the makers’ own promises, not laws, and they are rewritten from time to time."],
+    ["key", "For a buyer, a frontier safety framework is evidence, not a guarantee. File the version you read, with its date, next to the vendor’s data terms, and ask which version the model you use was tested under."],
+    ["c", "Last verified: December 2026", "Anthropic’s Responsible Scaling Policy, OpenAI’s Preparedness Framework and Google DeepMind’s Frontier Safety Framework are each published on the maker’s own website, with a version history."],
+    ['p','That completes the picture: a risk tier, a system card, a deletion drill, real oversight, and a vendor file that holds the maker’s own safety promises. Next, in Chapter 18, you pull your artifacts together into one requirements document (a paper that says what to build) and plan for the day your model is retired.']
   ],
 },
 {

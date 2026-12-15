@@ -213,6 +213,4 @@ Object.assign(window.HING = window.HING || {}, {
     'Ek aur risk hai, aur woh aapke banaye har system ke bahar baitha hai. Staff pehle se office documents public chat tools mein paste kar rahe hain. Ise shadow AI kehte hain, jaise peeche ke darwaaze ki dukaan jiske baare mein malik ko kisi ne nahi bataya.',
   'A ban rarely works, because the tools are useful. A ban changes the policy, not what people really do. A better answer is an approved option that is good enough, plus clear guidance on what may be pasted.':
     'Pabandi shaayad hi kaam karti hai, kyunki tools kaam ke hain. Pabandi policy badalti hai, logon ka asli vyavhaar nahi. Behtar jawaab hai ek manzoor kiya hua vikalp jo kaafi achha ho, aur saaf guidance ki kya paste kiya ja sakta hai.',
-  'That completes the picture: a risk tier, a system card, a deletion drill, real oversight and a vendor file. Next, in Chapter 18, you pull your artifacts together into one requirements document (a paper that says what to build) and plan for the day your model is retired.':
-    'Isse poori tasveer ban gayi: ek risk tier, ek system card, ek deletion drill, asli oversight aur ek vendor file. Agle Chapter 18 mein aap apne saare artifacts ko ek requirements document mein jodenge (ek kaagaz jo batata hai kya banana hai) aur us din ki taiyaari karenge jab aapka model retire hoga.',
 });

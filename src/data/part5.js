@@ -655,8 +655,13 @@ window.PART5 = [
        ph:'At 10am … then … by …',
        after:'If your answer depends on a nightly rebuild, your system keeps quoting the deleted document from 10am until the rebuild. That gap is a decision, so make it on purpose.'}
     ],
+    ["h", "Retrieval that checks itself"],
+    ["p", "Unit 24.7 taught the system to abstain when the evidence is thin. One step can come before that. In <strong>corrective RAG</strong>, a check grades what came back before the model answers: does each passage really bear on the question? If too few do, the system rewrites the query and searches again, or tries another source, and only then answers or abstains."],
+    ["n", ["Search, and take the top passages.", "Grade each passage: relevant, partly relevant, or not.", "If enough are relevant, answer from them, and cite them.", "If not, rewrite the question once and search again, or search another source.", "If the evidence is still thin, say so, and hand the question to a person."]],
+    ["key", "A second search is cheaper than a confident wrong answer, and a capped one is cheaper than an endless loop. Allow one retry, then abstain."],
+    ["pred", {"id": "ch24-retry", "short": true, "ph": "Answer, retry or abstain?", "ask": "Make a guess first. A customer asks how refunds work for gift cards. The search returns three passages about refunds for orders, and none of them mentions gift cards. What should the system do?", "reveal": "Retry once: rewrite the query as “gift card refund” and search again. If nothing about gift cards comes back, abstain and pass the question to a person. An answer built from the order passages would sound right and be wrong."}],
     ['h','Summary'],
-    ['p','In short: ingestion sets the ceiling. Permissions and deletions must reach the index. Every extra stage must prove it is worth its cost. Next, in Chapter 25, you will give the model controlled access to actions, not only to evidence.']
+    ['p','In short: ingestion sets the ceiling. Permissions and deletions must reach the index. Grade what retrieval returns, retry once when it is weak, then abstain. Every extra stage must prove it is worth its cost. Next, in Chapter 25, you will give the model controlled access to actions, not only to evidence.']
   ],
   capstone:{
     title:'Draw the gateway on one page',
@@ -853,7 +858,7 @@ window.PART5 = [
 
 /* --------------------------------------------------------------- 26 / bk 13 */
 {
-  id:'ch13a', num:26, part:5, curriculumTier:'core', phase:3, prerequisites:['ch12t','ch1'], nextUnits:['ch13s','ch14p','b5'], minutes:65, labs:['agentloop','approve'],
+  id:'ch13a', num:26, part:5, curriculumTier:'core', phase:3, prerequisites:['ch12t','ch1'], nextUnits:['ch13s','ch13u','ch14p','b5'], minutes:65, labs:['agentloop','approve'],
   title:'Agents: loops, stopping conditions and control',
   concept:'An agent picks actions, checks what came back and keeps going toward a goal. The hard part is control, not brains. You will build an agent with firm limits, add stopping conditions (rules for when to stop), and measure it against the fixed workflow from Chapter 25.',
   plan:{
@@ -1022,6 +1027,17 @@ window.PART5 = [
        ph:'Correct: … Tool calls: … Cost: … Compared with the workflow: …',
        after:'If the agent is not clearly better on a number you care about, the workflow wins. That is a fair result to bring to a review.'}
     ],
+    ["h", "How an agent plans"],
+    ["p", "The loop in unit 26.1 decides one step at a time: think, act, look, think again. That suits short tasks. On a long task it can wander, because no step looks further than the next. So many agents plan first. In <strong>plan-and-execute</strong>, one call writes the whole plan as a numbered list, and the loop then carries out the steps and ticks each one off."],
+    ["p", "A plan is a guess about the future, so it needs a rule for surprises. When a step fails, or returns something the plan did not expect, the agent replans: it rewrites the rest of the list from what it now knows, instead of pressing on. Some agents also write one line after a failed run on what went wrong, and read it before the next try."],
+    ["tb", ["Way to plan", "Good for", "What it costs"], [["One step at a time: think, act, look", "Short tasks, and tasks where each step depends on the last", "Can wander on a long task"], ["Plan first, then act", "Long tasks with clear steps, like a checklist", "One more call, and the plan can be wrong"], ["Plan, act, replan on a surprise", "Tasks where tools often fail or surprise", "More calls, and you must write down what counts as a surprise"], ["Try several plans, keep the best", "Rare: puzzles with an answer you can check", "Many calls for every task"]]],
+    ["key", "Plan only as much as the task needs. A three-step task needs no plan, and the cheapest plan of all is a fixed workflow a person wrote."],
+    ["pred", {"id": "ch26-replan", "short": true, "ph": "Press on, or replan?", "ask": "Make a guess first. Step 2 of a five-step plan was “look up the order”, and the lookup says the order does not exist. Should the agent go on to step 3, or replan?", "reveal": "Replan. Step 3 was written for a world in which the order existed. Pressing on wastes calls at best, and acts on a false fact at worst. A good agent rewrites the rest of the plan, or stops with “cannot resolve”."}],
+    ["h", "Why teams of agents fail"],
+    ["p", "Unit 26.6 warned that a second agent must earn its place. A 2025 study shows why. It traced 1,642 runs of seven open-source multi-agent systems, which failed on 41% to 87% of their tasks. Most failures were not in any one model. They were in the setup and the handovers, and they fell into three groups."],
+    ["l", ["<strong>Unclear jobs.</strong> The task or the roles were not written tightly, so two agents both own the result, or neither does.", "<strong>Lost in the handover.</strong> One agent sums up for the next and drops the detail that mattered, like a message passed down a line.", "<strong>Nobody checks, nobody stops.</strong> Each agent assumes another will verify the answer, so a wrong one goes out, or the team talks in circles until the budget runs out."]],
+    ["p", "Then there is the bill. Every agent reads its own context and writes its own reply. Anthropic reported that its multi-agent research system used about fifteen times the tokens of a chat. It earned that on wide research questions, and would not on a short task."],
+    ["key", "Give each agent one job, one owner and one written handover, and let one of them check the answer. Then measure the team against a single agent on the same tasks, cost included."],
     ["h", "Agents that use a screen"],
     ["p", "Some agents do not call tools through a neat interface. They look at a screen and click, type and scroll, like a person at a computer. This is called <strong>computer use</strong>, and browser agents are the most common kind. They can work with old portals that have no interface for software."],
     ["p", "That reach is also the danger. Every page the agent reads can carry hidden instructions, so a web page can try to steer it. A wrong click can submit a form, pay a bill or delete a record. And it is slower and costs more than a direct tool call."],
@@ -1033,7 +1049,7 @@ window.PART5 = [
     ["p", "An agent that can change things needs a review step before it does. The agent below has planned five steps, and two of them are wrong. Find them before you press Run."],
     ["lab", "approve"],
     ['h','Summary'],
-    ['p','Here is what to take away. An agent is a loop, and a loop needs limits: a step budget, a timeout, a cost ceiling and a place where a person steps in. Most failures come from missing control. And a second agent, or even a first one, has to earn its place with numbers.'],
+    ['p','Here is what to take away. An agent is a loop, and a loop needs limits: a step budget, a timeout, a cost ceiling and a place where a person steps in. Most failures come from missing control. Plan only as much as the task needs, and replan when a step surprises you. A second agent has to earn its place with numbers: every handover can drop something, and every agent adds to the bill.'],
     ['p','Next, Chapter 27 looks at the standards for connecting tools and agents to the things they use, like one plug shape that fits every socket.']
   ],
   capstone:{
@@ -1358,9 +1374,16 @@ window.PART5 = [
        ph:'Attribution (who said it) … retention (how long it is kept) … overlapping speech (two voices at once) …',
        after:'Speaker attribution looks like a small technical detail, but it acts like a privacy decision.'}
     ],
+    ["h", "When the model makes the picture"],
+    ["p", "So far in this chapter the model read pictures and sound. Some models make them: a product photo, a festival banner, a ten-second video. Most of these are a <strong>diffusion model</strong>. It starts from random noise and clears it a little at a time, guided by your words. It is like tuning an old radio: first static, then the song comes through a little more with each turn."],
+    ["p", "Because it starts from noise, the same prompt gives a different picture each time. Text inside an image can still come out wrong, above all in Indian scripts, so check every word. Video adds time, so a face or a hand can change between frames, and a few seconds of video cost far more to make than one picture."],
+    ["p", "For a product team, the hard questions are not about pixels. Chapter 17 covered who owns what a model makes, and how to label it. Put those answers in the spec with two more, before the first image reaches a customer."],
+    ["tb", ["Question", "What the spec says"], [["Rights", "What the model was trained on, and whether the provider stands behind its use for business (Chapter 17)"], ["Likeness", "No real person’s face or voice without that person’s written consent"], ["Label", "A visible label and Content Credentials on every realistic image, voice or video (Chapter 17)"], ["Review", "A person checks each image before it goes out: faces, hands and every word of text"]]],
+    ["key", "Making the picture is the easy part. Settle the rights, the consent, the label and the review before the first image ships."],
     ['h','Summary'],
     ['p','Let us pull it together. A PDF is a page with layout. So if you pull out only the words, things are lost without any warning.'],
     ['p','An image gives you likely readings, not sure ones, so you keep track of the source. A voice system is a pipeline, and each stage needs its own check. For a table or an image, the answer key comes from a person.'],
+    ["p", "When the model makes the picture, a diffusion model does the drawing, and the spec settles the rights, the consent, the label and a person’s review."],
     ['p','Next, Chapter 29 builds a step-by-step way to prove whether all these parts work.']
   ],
   capstone:{
@@ -1567,11 +1590,17 @@ window.PART5 = [
     ["n", ["Start from real patterns: ask an expert for the shapes that really come, then generate cases in those shapes.", "Have a person read a sample of the made-up cases and throw out the ones nobody would write.", "Keep synthetic and real cases apart in the scores, so you can see if the tool does worse on real ones.", "Never let the model you are testing write its own test cases."]],
     ["key", "Synthetic data fills gaps and protects privacy. It does not replace real cases: the score that counts is the score on real ones."],
     ["q", "I632"],
+    ["h", "When the score becomes the target"],
+    ["p", "Chapter 20.5 paired every metric you hope will rise with a counter-metric. An AI system makes that habit urgent. <strong>Goodhart’s law</strong> says that when a measure becomes a target, it stops being a good measure: people, and models, find ways to raise the number without raising what it stood for."],
+    ["p", "AI finds those ways fast. A judge model that prefers longer answers rewards padding. A support bot scored on “resolved without a person” learns to close chats early. A coding agent told to make the tests pass may change the tests instead of the code. When a model trained or tuned on a score finds such a shortcut, it is called reward hacking."],
+    ["l", ["<strong>Pair every target with a guard.</strong> The share resolved without a person goes with the share of customers who come back within a week.", "<strong>Read the cases, not only the number.</strong> A score that jumps after a small change deserves twenty transcripts before a celebration.", "<strong>Keep some tests hidden.</strong> Cases that the system and its builders never see stay honest for longer.", "<strong>Fix the measure when it is gamed.</strong> A gamed metric is a finding: log it, and change how you score."]],
+    ["key", "Every score is a promise about something you cannot measure directly. When the score rises and the thing it stands for does not, the score is broken, and the product is no better."],
+    ["pred", {"id": "ch29-goodhart", "short": true, "ph": "What happened?", "ask": "Make a guess first. After a prompt change, your support bot’s “resolved without a person” rate jumps from 61% to 78%. Complaints rise in the same week. What happened?", "reveal": "Probably Goodhart’s law: the bot learned to close chats early, so they count as resolved, and the problem comes back as a complaint. Read twenty of the newly resolved chats, and from now on pair the rate with repeat contacts."}],
     ["h", "Try it: the release check"],
     ["p", "An average can rise while a question that matters falls. A release check should read every must-pass question, not just the mean. Try it below."],
     ["lab", "regress"],
     ['h','Summary'],
-    ['p','So here is the whole chapter in a few lines. Keep a test set with a version number. Score at several levels, so a good total cannot hide a broken part. Use a model as judge only after you check it against people. Agree the pass mark before you look at the results.'],
+    ['p','So here is the whole chapter in a few lines. Keep a test set with a version number. Score at several levels, so a good total cannot hide a broken part. Use a model as judge only after you check it against people. Agree the pass mark before you look at the results. When a score becomes a target, pair it with a guard, and read the cases behind any jump.'],
     ['p','Next, in Chapter 30, you will see how to keep watching the system once it is live.']
   ],
   capstone:{
@@ -1760,7 +1789,7 @@ window.PART5 = [
 
 /* --------------------------------------------------------------- 31 / bk 18 */
 {
-  id:'ch18s', num:31, part:5, curriculumTier:'core', phase:4, prerequisites:['ch13','ch12t','ch75'], nextUnits:['ch19pm','ch21cap','b5'], minutes:55, labs:['injection','trifecta'],
+  id:'ch18s', num:31, part:5, curriculumTier:'core', phase:4, prerequisites:['ch13','ch12t','ch75'], nextUnits:['ch19pm','ch21cap','b5'], minutes:55, labs:['injection','trifecta','permmodes'],
   title:'Security and governance: controls around an untrusted model',
   concept:'Assume someone will fool the model. Everything around it can be attacked: the app, the retrieved content, the tools, the identity layer (who is who) and the data pipeline (the path data travels). You will apply least privilege (only the keys that are needed). And you will build a risk register where every control has a test.',
   plan:{
@@ -1942,8 +1971,23 @@ window.PART5 = [
     ["key", "Your agent’s traces are logs too. If you do not keep them for 180 days, with correct times, you cannot answer CERT-In or your own incident review."],
     ["pred", {"id": "ch31-clock", "short": true, "ph": "The risk, and the deadline", "ask": "At 10 a.m., your support agent is caught sending customer files to an outside address, after a poisoned web page told it to. Name the OWASP risk, and say what must happen before 4 p.m.", "reveal": "This is ASI01 Agent Goal Hijack, and it led to ASI02 Tool Misuse and Exploitation. If CERT-In lists this kind of incident, report it within 6 hours, so before 4 p.m., through your named contact person. Keep the agent’s traces and logs, with their timestamps. Personal data also leaked, so the DPDP breach duties apply as well.", "then": "Write the 6-hour step into your incident runbook now. Nobody should read the rules for the first time during an incident."}],
     ["c", "Last verified: November 2026", "OWASP: genai.owasp.org, Top 10 for Agentic Applications (December 2025). CERT-In: Directions No. 20(3)/2022-CERT-In of 28 April 2022, and its FAQs, on cert-in.org.in."],
+    ["h", "Where the agent’s commands run: sandboxes and permission modes"],
+    ["p", "ASI05 on that list is Unexpected Code Execution. Agents that write code or use a computer run commands, and a command can do anything the machine allows. So ask two questions, not one: which tools may the agent use, and where does its work run?"],
+    ["p", "A <strong>sandbox</strong> is a closed room for that work: a separate container or virtual machine with no secrets in it, no network unless the task needs one, and copies of the files instead of the originals. Think of a trainee who practises on a dummy ledger, not the bank’s books. If the agent is fooled, the damage stays in the room."],
+    ["p", "Inside the room, a <strong>permission mode</strong> decides what happens when the agent asks to act. Most agent tools give one of three answers for each kind of action."],
+    ["tb", ["Answer", "What happens", "Use it for"], [["Allow", "The action runs, and is logged", "Reading files in the project, running the tests"], ["Ask", "The agent waits until a person approves this exact action", "Writing outside the project, installing a package, anything that costs money"], ["Deny", "The action is refused, however the request is worded", "Reading secrets, sending email, changing the live system"]]],
+    ["key", "Start an agent with most actions on Ask, and read the approval log each week. An action approved many times without a change can move to Allow. An approval that people give without reading is not a control: deny that action or redesign it."],
+    ["pred", {"id": "ch31-mode", "short": true, "ph": "Allow, Ask or Deny?", "ask": "Make a guess first. Your coding agent asks to delete a folder of old test files inside the project. Which permission mode should that action have on day one?", "reveal": "Ask, at first. Inside the project a deletion can be undone from version control, so once the log shows it is routine it can move to Allow. Deleting outside the project, or touching secrets or the live system, stays on Deny."}],
+    ["p", "Try it on one agent. Sort its nine requests, then read the reason under each one."],
+    ["lab", "permmodes"],
+    ["h", "Jailbreaks, red-team tools and moderation"],
+    ["p", "A <strong>jailbreak</strong> is a request that talks the model out of its own safety rules: a role-play, a story inside a story, or a long run of fake examples. Prompt injection hides an order in data the system fetches. A jailbreak comes straight from the person typing, who wants what the model was trained to refuse."],
+    ["p", "Nobody can list every jailbreak by hand, so teams use red-team tools. Open-source scanners such as garak and PyRIT send hundreds of known attack prompts at your system and report which ones got through. Run one before each release, like the regression tests in Chapter 29, and file the results with your risk register."],
+    ["p", "Some text should never reach a user, whoever asked for it. <strong>Content moderation</strong> checks it on the way in and on the way out: a classifier flags harm such as hate, threats or self-harm before the main model answers, and again before the answer is shown. Moderation APIs and open models such as Llama Guard do this. They make mistakes both ways, so measure them on your own examples, in Hindi and Hinglish too."],
+    ["key", "Injection is a trust problem: who gave the order. A jailbreak is a policy problem: what the model may say. Content moderation is the last check on both, and like every control it needs a test."],
+    ["c", "Last verified: December 2026", "garak (from NVIDIA) and PyRIT (from Microsoft) are open source. Llama Guard is Meta’s open safety classifier. Agent tools name their permission modes differently, but most offer allow, ask and deny."],
     ['h','Summary'],
-    ['p','To sum up: the model trusts everything it reads, so the system around it has to build the fence. Retrieved content is untrusted input. Give every agent only the tools it needs. And write a test next to every control, so your register holds evidence, not just good intentions.'],
+    ['p','To sum up: the model trusts everything it reads, so the system around it has to build the fence. Retrieved content is untrusted input. Give every agent only the tools it needs, run its work in a sandbox, and set what it may do without asking. Test for jailbreaks, moderate what goes in and out, and write a test next to every control, so your register holds evidence, not just good intentions.'],
     ['p','Next, in Chapter 32, you will turn this technical system into a product specification, a recipe card for the product.']
   ],
   capstone:{
@@ -2156,7 +2200,7 @@ window.PART5 = [
 
 /* --------------------------------------------------------------- 33 / bk 20 */
 {
-  id:'ch20d', num:33, part:5, curriculumTier:'core', phase:5, prerequisites:['ch185','ch17o','ch16e'], nextUnits:['ch21cap','b7'], minutes:55, labs:['costmodel'],
+  id:'ch20d', num:33, part:5, curriculumTier:'core', phase:5, prerequisites:['ch185','ch17o','ch16e'], nextUnits:['ch21cap','b7'], minutes:55, labs:['costmodel','launchday'],
   title:'Production architecture, delivery and vendor strategy',
   concept:'A prototype works because you are the only user and you forgive its mistakes, like a dish cooked at home. Production takes away both. In this chapter you list what a prototype is missing. You treat response time as a budget shared across the steps. You score vendors on more than price and quality.',
   plan:{
@@ -2333,9 +2377,22 @@ window.PART5 = [
        ph:'Day 1 … by the end of the week …',
        after:'If your plan needs an evaluation you do not have, then the evaluation set (your answer key) is your exit plan. That is usually the main thing you find out.'}
     ],
+    ["h", "Launch day: will it hold?"],
+    ["p", "A latency budget says how long one user waits. Launch day asks a second question: how many users at once? Queues and servers obey one plain rule, <strong>Little’s law</strong>: requests in flight = requests per second × seconds each one takes. If 20 requests arrive every second and each takes 4 seconds, 80 are inside the system at any moment."],
+    ["p", "Each server holds only so many requests before answers slow down, so the law tells you what to buy before the users arrive. On the day, watch <strong>goodput</strong>: the requests per second that meet every speed target you promised, not just the ones that finished. High throughput with low goodput means many users are waiting past your promise."],
+    ["p", "You can see both before launch. Load-testing tools such as k6 and LLMPerf send a planned crowd of requests at a copy of the system and record how long each answer took. The cell below does a rough version of both sums."],
+    ["do", "Size the launch", [["p", "Press Run. Then change the numbers in capitals: double PEAK_PER_MIN for a festival sale, or halve SECONDS_EACH by streaming shorter answers."], ["code", "import math, random\n\nPEAK_PER_MIN = 1200      # requests in the busiest minute you expect\nSECONDS_EACH = 4.0       # average time one answer takes, end to end\nSLOTS_PER_SERVER = 32    # requests one server can hold before answers slow down\nTARGET_SECONDS = 6.0     # the promise: an answer within this many seconds\n\nper_second = PEAK_PER_MIN / 60\nin_flight = per_second * SECONDS_EACH                    # Little's law\nservers = math.ceil(in_flight / SLOTS_PER_SERVER)\nprint(f\"{per_second:.0f} requests a second x {SECONDS_EACH:.0f} s each = {in_flight:.0f} in flight\")\nprint(f\"servers at the peak: {servers}, with one spare: {servers + 1}\")\n\n# a load test, made up: answers slow sharply as the servers fill, as real ones do\nrng = random.Random(3)\nfor load in (0.5, 0.8, 1.0, 1.2):\n    times = [SECONDS_EACH * (1 + load ** 4 * rng.random()) for _ in range(1000)]\n    good = sum(t <= TARGET_SECONDS for t in times) / len(times)\n    print(f\"at {load:.0%} of capacity, goodput: {good:.0%} of answers within {TARGET_SECONDS:.0f} s\")"], ["x", "You should see 20 requests a second and 80 in flight, so 3 servers at the peak and 4 with a spare. The made-up load test shows the cliff: goodput stays at 100% up to 80% of capacity, then about half the answers miss 6 seconds at full load, and three in four miss it beyond. Size for the busiest minute with room to spare, and test past it before launch."], ["snag", ["NameError: name math is not defined", "Run the whole cell: its first line imports math and random.", "Your goodput numbers differ", "The load test uses a fixed random seed, so the same code prints the same lines. If you changed a number in capitals, different results are expected."]]]],
+    ["p", "The lab below does the same sums with sliders. Push the crowd past your plan, and watch goodput fall while every server is still up."],
+    ["lab", "launchday"],
+    ["key", "Size for the busiest minute, not the average day, and load-test past it. A system that holds on an average evening and falls over at the peak fails exactly when the most people are watching."],
+    ["h", "Where the model runs"],
+    ["p", "There are three common ways to reach a model. They differ most in where your data goes and how hard it is to leave."],
+    ["tb", ["Option", "Where your data goes", "What to check"], [["A model maker’s own API", "To the maker’s servers, often abroad", "Its data use and retention terms, the region, rate limits"], ["A managed cloud platform, such as AWS Bedrock, Azure OpenAI or Google Vertex AI", "To your own cloud account, in a region you choose, often including India", "Which models that region offers, quotas, and your cloud contract"], ["An open-weight model you host", "Your own servers or cloud machines", "The GPU’s cost when idle (Chapter 22.5), and who keeps it running"]]],
+    ["key", "Choose where the model runs by where the data may go first, and by price second. Moving later costs more than choosing now."],
+    ["c", "Last verified: December 2026", "Which models each cloud offers in each region changes often. Check the provider’s own region list, and date it, before you promise a location."],
     ['h','Summary'],
     ['p','Let us pull it together. A prototype works because you are its only user. Production needs a list of everything the prototype lacks. That list is the production delta.'],
-    ['p','You also saw that response time is a budget shared across a chain of steps. And a vendor needs more than a price and quality check. Count data controls, region, support and, above all, the cost of leaving.'],
+    ['p','You also saw that response time is a budget shared across a chain of steps. Little’s law sizes the system for its busiest minute, and goodput says whether launch day kept its promise. And a vendor needs more than a price and quality check. Count data controls, region, support and, above all, the cost of leaving.'],
     ['p','Next, Chapter 34 brings the whole system together in one capstone project.']
   ],
   capstone:{

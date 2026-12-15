@@ -10,6 +10,7 @@ goals:
 terms:
   - retention | us dukaandaar jaisa jo aapke jaane ke baad ek mahine tak bill ki copy rakhta hai; provider aapka bheja hua kitni der rakhta hai, jo aksar jawaab dene ke time se bahut zyada hota hai | 
   - data residency | us godown ke pate jaisa jahan aapka maal rakha hai; woh desh ya region jahan provider aapka bheja hua store aur handle karta hai | residency
+  - pseudonymisation | roll number se jaanchi exam copies jaisa, naam ek alag register mein: data nikalne se pehle naam aur number stand-ins se badalna, aur chaabi ghar par rakhna | pseudonymise
 ---
 
 July ke teesre Monday ko Lakshmi Iyer ne apni desk par teen documents rakhe. Usne unke kinare barabar kiye. Ek, usne Anaya se kaha, woh kisi ko bhi bhej degi. Ek woh kabhi nahi bhejegi. Teesre ke baare mein use pata nahi tha. Phir usne Anaya se kaha ki bataye kaun sa kaun sa hai, aur kyun. Anaya samajh gayi ki yeh ek test hai. Use pakka nahi tha ki test kis cheez ka hai.
@@ -94,6 +95,8 @@ Store mein jo kuch hai woh mil sakta hai. Jo mil jaata hai woh bheja jaata hai. 
 Anaya ko yeh diagrams se samajh nahi aaya tha. Ek choice ek baar ki gayi thi, jab kisi ne ek folder system mein daala. Ab woh chat ki raftaar se lakhon baar dohraai ja rahi thi. Agar store mein kuch aisa tha jo bahar nahi jaana chahiye, toh woh bahar jaayega.
 
 Har tukde par lage labels, jo June ka kaam the, ise rokne ka raasta dete the. Lekin pehli choice phir bhi yeh thi ki andar kya daalna hai. Woh choice ek insaan ki thi.
+
+Jo bahar jaata tha uske liye Imran ke paas ek aur idea tha. Model ko yeh jaanne ki zaroorat nahi thi ki customer kaun hai, sirf yeh ki kya hua. Isliye message nikalne se pehle guard har naam aur number ko ek stand-in se badal sakta tha, Customer 1 ya Account A, aur chaabi Sahaj mein rakh sakta tha. Jawab stand-ins ke saath laut-ta, aur guard unhe wapas ghar ke naamon mein badal deta. Ise **pseudonymisation** kehte hain. Lakshmi ne ek chetavani jodi. Badla hua text phir bhi personal data tha, kyunki chaabi Sahaj ke paas thi. Isse bas yeh ghatta tha ki vendor par leak hone par kya saamne aa sakta hai.
 
 ::: key Jo rule yaad par nirbhar hai woh ek ichha hai
 Guard likhe hue rule ko lagu karta hai. Rule kehta hai ki identity number kabhi mat bhejo. Guard woh hai jo kisi ko galti se bhi aisa karne se rokta hai. Lakshmi ne kaha ki jo rule logon ke yaad rakhne par nirbhar hai woh sirf ek ichha hai.

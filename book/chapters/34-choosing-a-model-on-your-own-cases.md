@@ -130,7 +130,11 @@ Anaya asked why some models type quickly and some slowly. Imran pointed to a thi
 
 There was one more thing in that memory, he said. The model keeps notes on every word it has already read, the **KV cache**, so it need not read them again. Long chats for many people at once fill the memory with notes.
 
+Anaya asked how the big providers answered so quickly. One trick, said Imran, is to let a small model draft a few words and have the big one check them all in one pass. When the drafts are right, one trip through the pantry door brings several words.
+
 Then Mr. Bhatia asked the founder's question. Should they run a model themselves and stop paying for every token? Imran wrote two numbers. A rented GPU costs the same every hour, busy or idle. Their guard would be busy a few minutes in each hour. At that rate a model of their own would cost about ten times the API. They would host only if the rules on their data ever demanded it. Anaya added the sum to the model selection card, under the fallback.
+
+Imran added a warning about the word busy. The GPU’s own meter counts every minute in which any work runs, not how much of the chip is working. So he priced the GPU by the words it served in an hour, not by the meter.
 
 ## Summary
 

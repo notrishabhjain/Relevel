@@ -136,6 +136,8 @@ Dr. Rao laughed. Forty years earlier, she said, her students had counted words b
 
 A language model starts in the same place, she said, with far more text and far more numbers. It guesses the next word. It sees the real one. It notes how surprised it was. Then it moves every one of its numbers a tiny step in the direction that would have made the surprise smaller. That step is called **gradient descent**. Do it billions of times and the guesses get good.
 
+How big a step? Anaya asked. That is the learning rate, said Dr. Rao, and it worries the engineers more than any other setting. Too big, and the numbers jump past the answer. Too small, and the model learns at a crawl.
+
 Anaya asked why it was ever confidently wrong, then. Because nothing in that score asks whether a sentence is true, said Dr. Rao. Her students' counting could produce "the bill is due on friday" for a bill that was due on Monday. It had only learned what usually comes next.
 
 She added one more thing. The labs found that more numbers, more text and more computing lower the error in a steady way they can predict ahead of time. Those patterns are the **scaling laws**. They are why the models keep growing, and why the bills for training them grow too.

@@ -38,6 +38,8 @@ Table: Three input metrics
 
 Karan added one more sentence. He said it had saved his last job. If an input goes up and the North Star does not, the link is wrong. That is a useful thing to learn.
 
+Anaya had heard the same warning at the gate review, under another name. It was Goodhart's law: a number that becomes the target can rise without the thing it stood for. So each input got a guard beside it, and the guards went on the same dashboard as the inputs.
+
 ## A list of things that happen
 
 Next Karan described what he called the dull part. It was also the most important one. A product records things that happen. Each one is called an event, like a line in a visitor register at a gate. Without a rule, six people will name the same event six ways.

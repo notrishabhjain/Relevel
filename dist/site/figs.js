@@ -1235,12 +1235,24 @@ window.FIGDATA = Object.assign(window.FIGDATA || {}, {
       { l: ['Run the tool', 'Tool chalaiye'], ic: 'tool', d: ['Only your code runs tools. The model only asks.', 'Tools sirf aapka code chalata hai. Model sirf maangta hai.'] },
       { l: ['Note what happened', 'Jo hua likhiye'], ic: 'pen', d: ['The record is short-term memory. Lessons go to long-term memory.', 'Record short-term memory hai. Sabak long-term memory mein jaate hain.'] }
     ],
-    cap: ['The loop stops on finish, or when the step budget runs out, whatever the model says.', 'Loop finish par, ya step budget khatam hone par rukta hai, model kuch bhi kahe.'] }
+    cap: ['The loop stops on finish, or when the step budget runs out, whatever the model says.', 'Loop finish par, ya step budget khatam hone par rukta hai, model kuch bhi kahe.'] },
+
+  'agent-ux': { t: 'flow',
+    title: ['What an agent’s screen shows', 'Agent ki screen kya dikhaati hai'],
+    steps: [
+      { l: ['Show each step', 'Har step dikhaiye'], ic: 'eye', d: ['One plain line per step, as it happens. Each change on its own line.', 'Har step ki ek seedhi line, jaise hi ho. Har badlaav ki apni line.'] },
+      { l: ['Act, and offer undo', 'Kijiye, aur undo dijiye'], ic: 'loop', d: ['A change that can be put back runs, with undo for a while.', 'Jo badlaav waapas rakha ja sake, woh chalta hai, kuch der undo ke saath.'] },
+      { l: ['Ask first if there is no undo', 'Undo na ho to pehle poochhiye'], ic: 'check', d: ['A message or a payment waits for a yes, showing the exact text or amount.', 'Message ya payment haan ka intezaar karta hai, theek text ya rakam dikhaate hue.'] },
+      { l: ['Tell people when they must act', 'Jab kuch karna ho, tab bataiye'], ic: 'send', d: ['A background run sends a notice when it is stuck, fails or needs a yes.', 'Background run notice bhejta hai jab woh atke, fail ho ya use haan chahiye.'] },
+      { l: ['End with a summary', 'Ant mein saaraansh'], ic: 'list', d: ['What changed, what failed, and what is left for a person.', 'Kya badla, kya fail hua, aur insaan ke liye kya bacha.'] }
+    ],
+    cap: ['Every change gets its own line, and nothing that cannot come back runs without a yes.', 'Har badlaav ki apni line, aur jo waapas na aa sake woh haan ke bina nahi chalta.'] }
 });
 window.FIGPLACE = Object.assign(window.FIGPLACE || {}, {
   ch9t: [['tiny-learn', 'h:3']],
   ch9g: [['gpu-speed', 'h:2']],
-  ch13s: [['agent-scratch', 'h:1']]
+  ch13s: [['agent-scratch', 'h:1']],
+  ch13u: [['agent-ux', 'h:1']]
 });
 
 /* Figures: the course's diagrams, drawn as SVG in the page and made to be
@@ -2101,7 +2113,12 @@ window.FIGPLACE = Object.assign(window.FIGPLACE || {}, {
         l.classList.add('sc-cards');
         Array.prototype.forEach.call(l.children, function (li) {
           var s = document.createElement('span'); s.className = 'sc-li'; s.setAttribute('aria-hidden', 'true');
-          s.innerHTML = iconSvg(pick(li.textContent), 'sc-svg sm'); li.insertBefore(s, li.firstChild);
+          s.innerHTML = iconSvg(pick(li.textContent), 'sc-svg sm');
+          /* the item's words go in one box beside the icon: left loose, a bold
+             lead-in becomes a column of its own and breaks inside its words */
+          var t = document.createElement('span'); t.className = 'sc-lt';
+          while (li.firstChild) t.appendChild(li.firstChild);
+          li.appendChild(s); li.appendChild(t);
         });
       } else return;
       reveal(l);
@@ -2129,7 +2146,7 @@ window.FIGPLACE = Object.assign(window.FIGPLACE || {}, {
     'ol.sc-steps.fx-rv.in>li:nth-child(2){transition-delay:.12s}ol.sc-steps.fx-rv.in>li:nth-child(3){transition-delay:.24s}ol.sc-steps.fx-rv.in>li:nth-child(4){transition-delay:.36s}ol.sc-steps.fx-rv.in>li:nth-child(5){transition-delay:.48s}ol.sc-steps.fx-rv.in>li:nth-child(n+6){transition-delay:.6s}' +
     'ul.sc-cards{list-style:none;padding:0;margin:1rem 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(13rem,100%),1fr));gap:.55rem}ul.sc-cards>li,ol.sc-steps>li{min-width:0;overflow-wrap:anywhere}' +
     'ul.sc-cards>li{display:flex;gap:.6rem;align-items:flex-start;margin:0;padding:.6rem .7rem;border-radius:10px;border:1px solid var(--rule,#cfd3cb);background:var(--raised,var(--card,#f6f7f4));line-height:1.45}' +
-    'ul.sc-cards>li::before{content:none!important;display:none!important}.sc-li{flex:none;width:1.7rem;height:1.7rem;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--accent,#1F6F5C) 12%,transparent)}.sc-svg.sm{width:1.05rem;height:1.05rem}' +
+    'ul.sc-cards>li::before{content:none!important;display:none!important}.sc-lt{flex:1;min-width:0}.sc-li{flex:none;width:1.7rem;height:1.7rem;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--accent,#1F6F5C) 12%,transparent)}.sc-svg.sm{width:1.05rem;height:1.05rem}' +
     'ul.sc-cards.fx-rv>li{opacity:0;transform:translateY(8px);transition:opacity .45s ease,transform .45s ease}ul.sc-cards.fx-rv.in>li{opacity:1;transform:none}ul.sc-cards.fx-rv.in>li:nth-child(2){transition-delay:.1s}ul.sc-cards.fx-rv.in>li:nth-child(3){transition-delay:.2s}ul.sc-cards.fx-rv.in>li:nth-child(n+4){transition-delay:.3s}' +
     '@media (prefers-reduced-motion:reduce){.fx-rv,.fx-rv>li,.fx-rv .sc-svg path{opacity:1!important;transform:none!important;transition:none!important;stroke-dashoffset:0!important}.sc-ring{animation:none!important}}' +
     '@media print{.fx-rv,.fx-rv>li{opacity:1!important;transform:none!important}.fx-rv .sc-svg path{stroke-dashoffset:0!important}}';

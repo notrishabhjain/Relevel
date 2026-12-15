@@ -12,7 +12,10 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const ctx = { window: {} }; vm.createContext(ctx);
-for (const f of ['partA', 'part1', 'part2', 'part3', 'part4', 'part5', 'partB', 'partC', 'reading'])
+/* the same files, in the same order, as build.js: part5-depth.js splices
+   Chapters 21.5, 22.5 and 26.5 into Part V, so it comes after part5.js.
+   Leaving it out once let those chapters ship with no list at all. */
+for (const f of ['partA', 'part1', 'part2', 'part3', 'part4', 'part5', 'part5-depth', 'partB', 'partC', 'reading'])
   vm.runInContext(fs.readFileSync(path.join(ROOT, 'src/data', f + '.js'), 'utf8'), ctx);
 const W = ctx.window, R = W.READING || {};
 const chapters = Object.keys(W).filter(k => /^PART/.test(k)).flatMap(k => W[k]).filter(c => c && c.id);
@@ -20,7 +23,7 @@ const ids = new Set(chapters.map(c => c.id));
 
 const problems = [];
 const fail = m => problems.push(m);
-let rows = 0;
+let rows = 0, learn = 0;
 const urls = new Set();
 for (const c of chapters) {
   const list = R[c.id];
@@ -33,7 +36,8 @@ for (const c of chapters) {
     const [kind, title, who, url, why, hi] = r;
     const at = `${c.id}: "${String(title).slice(0, 50)}"`;
     if (r.length !== 6) fail(`${at} has ${r.length} fields, not 6`);
-    if (kind !== 'case' && kind !== 'paper') fail(`${at} has kind "${kind}"`);
+    if (!['case', 'paper', 'learn'].includes(kind)) fail(`${at} has kind "${kind}"`);
+    if (kind === 'learn') learn++;
     if (!title || !who) fail(`${at} is missing its title or source`);
     if (!/^https:\/\/[^\s]+$/.test(url || '')) fail(`${at} has no https link`);
     if (/arxiv\.org\/(pdf|html)\//.test(url)) fail(`${at} links a PDF or HTML copy; link the abstract page`);
@@ -46,7 +50,7 @@ for (const c of chapters) {
 }
 for (const id of Object.keys(R)) if (!ids.has(id)) fail(`reading list for unknown chapter "${id}"`);
 
-console.log(`${rows} reading items across ${chapters.length} chapters · ${urls.size} distinct links`);
+console.log(`${rows} reading items across ${chapters.length} chapters · ${urls.size} distinct links · ${learn} hands-on lessons`);
 if (problems.length) {
   console.error('\n' + problems.length + ' problem(s):');
   problems.forEach(p => console.error('  ' + p));

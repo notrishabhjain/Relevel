@@ -291,8 +291,6 @@ Object.assign(window.HING = window.HING || {}, {
     'Sahi: … Tool calls: … Kharch: … Workflow se tulna: …',
   'If the agent is not clearly better on a number you care about, the workflow wins. That is a fair result to bring to a review.':
     'Agar agent kisi aise number par saaf behtar nahi jiski aapko parwah hai, toh workflow jeetta hai. Review mein laane ke liye yeh ek jaayaz result hai.',
-  'Here is what to take away. An agent is a loop, and a loop needs limits: a step budget, a timeout, a cost ceiling and a place where a person steps in. Most failures come from missing control. And a second agent, or even a first one, has to earn its place with numbers.':
-    'Yeh saath le jaaiye. Agent ek loop hai, aur loop ko limits chahiye: ek step budget, ek timeout, ek cost ceiling, aur ek jagah jahan insaan beech mein aata hai. Zyadatar failures control ki kami se aati hain. Aur doosra agent, ya pehla bhi, numbers ke saath apni jagah kamaata hai.',
   'Next, Chapter 27 looks at the standards for connecting tools and agents to the things they use, like one plug shape that fits every socket.':
     'Aage Chapter 27 un standards ko dekhta hai jinse tools aur agents ko unki cheezon se jodte hain, jaise ek plug ka shape jo har socket mein lage.',
 });

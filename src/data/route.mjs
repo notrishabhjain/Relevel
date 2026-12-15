@@ -18,8 +18,8 @@ export const START = '2026-10-19';
    exists; the experienced route already includes Track C (null until built). */
 export const COUNTS = {
  "weeks": 28,
- "steps": 169,
- "appChapters": 78,
+ "steps": 170,
+ "appChapters": 79,
  "bookChapters": 50,
  "routes": {
   "full": {
@@ -1174,7 +1174,7 @@ export const WEEKS = [
   "light": false,
   "why": "You now have quality, cost and data rules in hand. So you can write down what the system must do. You also write who is responsible when it is wrong. The spec in A7 gets its AI version.",
   "job": "Governance is on every consulting posting. The system card is what you would hand a ministry’s review committee.",
-  "mins": 136,
+  "mins": 137,
   "steps": [
    {
     "id": "b:29-rules-risk-and-responsibility.html",
@@ -1183,7 +1183,7 @@ export const WEEKS = [
     "n": 29,
     "title": "Rules, Risk and Responsibility",
     "titleHi": "Rules, Risk Aur Zimmedaari",
-    "mins": 12,
+    "mins": 13,
     "what": "Read the story. The page ticks itself when you reach the end."
    },
    {
@@ -1322,7 +1322,7 @@ export const WEEKS = [
   "light": false,
   "why": "Part V goes over the same ideas again. This time it goes as deep as a real launch needs. You know every idea already. Now you learn the plumbing under it, and pick a model on your own cases.",
   "job": "AI-native companies ask which model you chose and why. You choose on your own cases and name a back-up.",
-  "mins": 223,
+  "mins": 227,
   "steps": [
    {
     "id": "b:33-the-plumbing-under-the-magic.html",
@@ -1331,7 +1331,7 @@ export const WEEKS = [
     "n": 33,
     "title": "The Plumbing Under the Magic",
     "titleHi": "Jaadu Ke Neeche Ki Plumbing",
-    "mins": 9,
+    "mins": 11,
     "what": "Read the story. The page ticks itself when you reach the end."
    },
    {
@@ -1359,7 +1359,7 @@ export const WEEKS = [
     "n": 34,
     "title": "Choosing a Model on Your Own Cases",
     "titleHi": "Apne Cases Par Model Chunna",
-    "mins": 9,
+    "mins": 11,
     "what": "Read the story. The page ticks itself when you reach the end."
    },
    {
@@ -1453,7 +1453,7 @@ export const WEEKS = [
   "light": false,
   "why": "In Week 13 a model called one tool. This week you chain tools into workflows and agents. An agent is a helper with a list of errands and a step limit. You set limits on what they may do alone.",
   "job": "Built agents are the proof that the hardest door asks for. You build a workflow and an agent, and you publish the numbers.",
-  "mins": 252,
+  "mins": 310,
   "steps": [
    {
     "id": "b:36-workflows-agents-and-the-standard-plug.html",
@@ -1462,7 +1462,7 @@ export const WEEKS = [
     "n": 36,
     "title": "Workflows, Agents and the Standard Plug",
     "titleHi": "Workflows, Agents Aur Standard Plug",
-    "mins": 12,
+    "mins": 15,
     "what": "Read the story. The page ticks itself when you reach the end."
    },
    {
@@ -1490,6 +1490,15 @@ export const WEEKS = [
     "num": "26.5",
     "title": "Build an agent from scratch: the loop in plain Python",
     "mins": 65,
+    "what": "Read the chapter and answer the boxes. Run its hands-on steps. Then do the short version of its project task: a few lines, not the whole build. At the end, press “Mark chapter complete”."
+   },
+   {
+    "id": "c:ch13u",
+    "kind": "chapter",
+    "ch": "ch13u",
+    "num": "26.8",
+    "title": "Agent UX: showing the work, approvals, undo and background runs",
+    "mins": 55,
     "what": "Read the chapter and answer the boxes. Run its hands-on steps. Then do the short version of its project task: a few lines, not the whole build. At the end, press “Mark chapter complete”."
    },
    {
@@ -1600,7 +1609,7 @@ export const WEEKS = [
   "light": false,
   "why": "You assume the worst about the model. Then you write the spec, and the decision pack that the capstone will be judged against.",
   "job": "The case or PRD round gives you a prompt and a clock. The risk register, the spec and the decision pack are your practice.",
-  "mins": 297,
+  "mins": 300,
   "steps": [
    {
     "id": "b:39-assuming-the-worst.html",
@@ -1609,7 +1618,7 @@ export const WEEKS = [
     "n": 39,
     "title": "Assuming the Worst",
     "titleHi": "Sabse Bure Ko Maan Kar Chalna",
-    "mins": 11,
+    "mins": 13,
     "what": "Read the story. The page ticks itself when you reach the end."
    },
    {
@@ -1628,7 +1637,7 @@ export const WEEKS = [
     "n": 40,
     "title": "A Product, Not a Demo",
     "titleHi": "Ek Product, Demo Nahi",
-    "mins": 11,
+    "mins": 12,
     "what": "Read the story. The page ticks itself when you reach the end."
    },
    {
@@ -1769,7 +1778,7 @@ export const WEEKS = [
   "light": false,
   "why": "You have a shipped product. Now come the questions a client or a ministry asks next. Who pays for it? How do people find it and stay? How will you know it works? This is a first pass. The long builds can wait for May.",
   "job": "Consulting and public-sector roles ask who pays and how you would measure success. This week you can answer both for your own project.",
-  "mins": 242,
+  "mins": 243,
   "steps": [
    {
     "id": "b:42-who-pays-and-how-much.html",
@@ -1818,7 +1827,7 @@ export const WEEKS = [
     "n": 44,
     "title": "Counting What Matters",
     "titleHi": "Jo Maayne Rakhta Hai Use Ginna",
-    "mins": 9,
+    "mins": 10,
     "what": "Read the story. The page ticks itself when you reach the end."
    },
    {
@@ -2828,7 +2837,7 @@ export const EXP_WEEKS = [
   "light": false,
   "why": "You chain tools into workflows and agents with limits, connect them the standard way, and add more kinds of input.",
   "job": "Built agents are the proof the hardest door asks for. You publish the numbers.",
-  "mins": 425,
+  "mins": 480,
   "steps": [
    {
     "id": "c:ch12t",
@@ -2855,6 +2864,15 @@ export const EXP_WEEKS = [
     "num": "26.5",
     "title": "Build an agent from scratch: the loop in plain Python",
     "mins": 65,
+    "what": "Read the chapter and answer the boxes. Run its hands-on steps. Then do the short version of its project task: a few lines, not the whole build. At the end, press “Mark chapter complete”."
+   },
+   {
+    "id": "c:ch13u",
+    "kind": "chapter",
+    "ch": "ch13u",
+    "num": "26.8",
+    "title": "Agent UX: showing the work, approvals, undo and background runs",
+    "mins": 55,
     "what": "Read the chapter and answer the boxes. Run its hands-on steps. Then do the short version of its project task: a few lines, not the whole build. At the end, press “Mark chapter complete”."
    },
    {

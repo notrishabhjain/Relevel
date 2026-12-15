@@ -982,10 +982,11 @@ ok(planCh3.beforeNeeds,
 console.log('\n— Part V is reachable and complete —');
 const partV = await v4.page.evaluate(() =>
   window.CHAPTERS.filter(c => c.part === 5).map(c => c.id));
-/* fourteen from the v4.1 workbook, and three depth chapters from scratch (Dec 2026): 21.5, 22.5 and 26.5 */
-ok(partV.length === 17 && ['ch9t', 'ch9g', 'ch13s'].every(id => partV.includes(id)), 'all seventeen applied-track chapters are present, the three from-scratch ones among them', String(partV.length));
+/* fourteen from the v4.1 workbook, three depth chapters from scratch (Dec 2026): 21.5, 22.5 and 26.5,
+   and 26.8 on what people see while an agent works */
+ok(partV.length === 18 && ['ch9t', 'ch9g', 'ch13s', 'ch13u'].every(id => partV.includes(id)), 'all eighteen applied-track chapters are present, the three from-scratch ones and agent UX among them', String(partV.length));
 let missingPlan = 0, missingCap = 0, missingWords = 0;
-for (const id of ['ch8f', 'ch9g', 'ch13a', 'ch13s', 'ch18s', 'ch21cap']) {
+for (const id of ['ch8f', 'ch9g', 'ch13a', 'ch13s', 'ch13u', 'ch18s', 'ch21cap']) {
   await boot(v4.page, '#/ch/' + id);
   const r = await v4.page.evaluate(() => ({
     plan: document.querySelectorAll('.planlist dt').length,
@@ -1354,6 +1355,10 @@ console.log('\n— the worksheet: the whole course by topic, with notes that fol
   ok(w.a1 && !w.a2 && /All done/.test(w.t0) && /A1\.5/.test(w.next), 'its ticks come from the shared progress, and it names the next step', JSON.stringify(w));
   ok(w.a1g && w.a4s && w.chpy, 'the short skills chapters sit in the topic that needs them');
   ok(w.project > 0 && w.reading > 0 && w.words > 0 && w.weekLink, 'each topic carries its project step, reading, words and plan weeks', JSON.stringify(w));
+  {
+    const ws = fs.readFileSync('dist/site/worksheet/index.html', 'utf8'), wsHi = fs.readFileSync('dist/site/worksheet/hi/index.html', 'utf8');
+    ok(/<span class="tag">Hands-on<\/span>/.test(ws) && /<span class="tag">Haath se<\/span>/.test(wsHi), 'its reading tags the free hands-on lessons apart from cases and papers, in both languages');
+  }
   /* Dec 2026: the worksheet opens on this week as a trail; the topics are one button away */
   const tr = await ws.page.evaluate(() => ({ full: document.body.classList.contains('ws-full'), vis: getComputedStyle(document.getElementById('ws-full')).display,
     stops: document.querySelectorAll('#ws-week .tr-stop').length, now: (document.querySelector('#ws-week .tr-stop.now') || {}).getAttribute?.('data-stop') }));
@@ -2644,6 +2649,20 @@ console.log('\n— the outside audit, Dec 2026: current MCP, three labs, questio
   await d.page.waitForSelector('.l3brief');
   await d.page.locator('.l3opts button', { hasText: 'Rules' }).click();
   ok(await d.page.evaluate(() => /^Right/.test(document.querySelector('.l3brief ~ .l2verdict').textContent)), 'the ten-brief game answers back with the reason');
+  /* allow, ask or deny, and launch day (Dec 2026) */
+  await boot(d.page, '#/ch/ch18s');
+  await d.page.waitForSelector('#lab-permmodes .l3step');
+  const pm = d.page.locator('#lab-permmodes .l3step');
+  const modes = ['Ask', 'Allow', 'Deny', 'Allow', 'Deny', 'Ask', 'Ask', 'Deny', 'Ask'];
+  for (let i = 0; i < modes.length; i++) await pm.nth(i).getByRole('button', { name: modes[i], exact: true }).click();
+  await d.page.locator('#lab-permmodes .l2btns button', { hasText: 'Check my answers' }).click();
+  ok(await d.page.evaluate(() => /^9 of 9 match/.test(document.querySelector('#lab-permmodes .l2verdict').textContent)), 'the permissions lab scores nine of nine when secrets, customers and the live system are denied');
+  await boot(d.page, '#/ch/ch20d');
+  await d.page.waitForSelector('#lab-launchday .l2verdict');
+  const lv = () => d.page.evaluate(() => document.querySelector('#lab-launchday .l2verdict').textContent);
+  ok(/= 80 in flight[\s\S]*3 servers, plus one spare[\s\S]*Goodput: 100%/.test(await lv()), 'the launch-day lab sizes the chapter’s peak: 80 in flight, 3 servers and a spare', await lv());
+  await d.page.locator('#lab-launchday input[type=range]').nth(4).fill('2');
+  ok(/Goodput: 20%/.test(await lv()) && await d.page.locator('#lab-launchday .qd').count() > 0, 'and twice the crowd leaves a queue and drops goodput to 20%', await lv());
   /* paths and placement */
   await boot(d.page, '#/paths');
   const paths = await d.page.evaluate(() => ({ n: document.querySelectorAll('.pathcard').length, stops: document.querySelectorAll('#path-agents .pathtrail li').length }));

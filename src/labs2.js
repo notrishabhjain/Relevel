@@ -699,4 +699,119 @@ L.brief10 = { title: 'Ten briefs: rules, classical ML or an LLM?', k: 'game C4',
     el.appendChild(card); el.appendChild(say); draw();
   } };
 
+/* Ch 33: launch day. Little's law sizes the servers; goodput says whether the
+   crowd is still served on time. The numbers follow the chapter's cell. */
+L.launchday = { title: 'Launch day: size the servers, then send the crowd', k: 'calc 33',
+  note: 'Little’s law turns requests a second and seconds each into requests in flight, and that sets how many servers you need. Then push the crowd past your plan and watch goodput: the share of answers that still arrive within your promise.',
+  render(el) {
+    const st = { perMin: 1200, each: 4, slots: 32, promise: 6, crowd: 1, spare: true };
+    const W = 560, H = 150, MAXB = 8, gap = 10;
+    const svg = s('svg', { viewBox: '0 0 ' + W + ' ' + H, class: 'l2svg l2launch', role: 'img', 'aria-label': 'Servers, their slots, and the requests in flight' });
+    const bar = h('i'), meter = h('div', { class: 'l2meter' }, [bar]);
+    const qline = h('p', { class: 'dim l2queue' });
+    const out = h('p', { class: 'l2verdict', 'aria-live': 'polite' });
+    function sums() {
+      const perSec = st.perMin / 60, planned = perSec * st.each;          /* Little's law */
+      const need = Math.max(1, Math.ceil(planned / st.slots));
+      const running = need + (st.spare ? 1 : 0), cap = running * st.slots;
+      const onDay = planned * st.crowd, load = onDay / cap;
+      /* as in the cell, an answer takes each × (1 + load⁴ × a random share), so this share meets the promise */
+      const good = st.promise <= st.each ? 0 : Math.max(0, Math.min(1, (st.promise / st.each - 1) / Math.pow(load, 4)));
+      return { perSec, planned, need, running, cap, onDay, load, good };
+    }
+    function draw() {
+      const r = sums();
+      svg.innerHTML = '';
+      const shown = Math.min(r.running, MAXB), bw = Math.min(120, (W - gap * (shown + 1)) / shown);
+      const cols = st.slots <= 16 ? 4 : 8, rows = Math.ceil(st.slots / cols);
+      const cell = Math.min((bw - 12) / cols, 88 / rows), per = Math.min(st.slots, Math.round(r.onDay / r.running));
+      for (let i = 0; i < shown; i++) {
+        const x = gap + i * (bw + gap), spare = st.spare && i === shown - 1;
+        svg.appendChild(s('text', { x, y: 12, class: 'ts' }, [spare ? 'spare' : 'server ' + (i + 1)]));
+        svg.appendChild(s('rect', { x, y: 18, width: bw, height: rows * cell + 12, rx: 6, class: 'srv' + (spare ? ' spare' : '') }));
+        for (let k = 0; k < st.slots; k++)
+          svg.appendChild(s('rect', { x: x + 6 + (k % cols) * cell, y: 24 + Math.floor(k / cols) * cell, width: Math.max(1, cell - 2), height: Math.max(1, cell - 2), rx: 1.5,
+            class: 'slot' + (k < per ? (r.load > 0.9 ? ' on hot' : ' on') : '') }));
+      }
+      const qy = 18 + rows * cell + 34, queue = Math.max(0, Math.round(r.onDay - r.cap)), dots = Math.min(queue, 24);
+      for (let k = 0; k < dots; k++) svg.appendChild(s('circle', { cx: gap + 5 + k * 11, cy: qy, r: 4, class: 'qd' }));
+      /* in the page, not the drawing, so it stays readable on a phone */
+      qline.textContent = (queue ? fmt(queue) + ' requests waiting for a free slot' : 'No queue: every request has a slot') + (r.running > shown ? ' · ' + shown + ' of ' + r.running + ' servers drawn' : '');
+      const pct = Math.round(r.good * 100);
+      bar.style.width = pct + '%';
+      meter.className = 'l2meter' + (pct >= 95 ? '' : pct >= 50 ? ' mid' : ' bad');
+      out.textContent = 'Little’s law: ' + fmt(r.perSec, r.perSec % 1 ? 1 : 0) + ' requests a second × ' + st.each + ' s each = ' + fmt(r.planned) + ' in flight at the peak you planned for. ' +
+        'That needs ' + r.need + (r.need > 1 ? ' servers' : ' server') + (st.spare ? ', plus one spare. ' : ', and you keep no spare. ') +
+        'On the day the crowd is ' + (st.crowd === 1 ? 'what you planned' : fmt(st.crowd, 1) + '× your plan') + ': ' + fmt(r.onDay) + ' in flight for ' + fmt(r.cap) + ' slots. ' +
+        'Goodput: ' + pct + '% of answers within ' + st.promise + ' s. ' +
+        (st.promise <= st.each ? 'Your promise is shorter than one answer takes, so no number of servers keeps it. Stream the answer, or make it shorter.'
+          : pct >= 95 ? 'It holds. Load-test past this point before launch anyway.'
+          : pct >= 50 ? 'Answers are slowing past your promise. Add a server, or make the answers shorter.'
+          : 'Most people wait past your promise. Every server is up, and the launch is still failing them.');
+    }
+    el.appendChild(svg); el.appendChild(qline); el.appendChild(meter);
+    el.appendChild(h('div', { class: 'l2ctl' }, [
+      range('Requests in the busiest minute', 60, 3000, st.perMin, 60, v => fmt(v), v => { st.perMin = v; draw(); }),
+      range('Seconds each answer takes', 1, 10, st.each, 0.5, v => v + ' s', v => { st.each = v; draw(); }),
+      range('Requests one server can hold', 8, 64, st.slots, 8, v => String(v), v => { st.slots = v; draw(); }),
+      range('Promise: an answer within', 2, 15, st.promise, 1, v => v + ' s', v => { st.promise = v; draw(); }),
+      range('The crowd on the day, against your plan', 0.5, 3, st.crowd, 0.1, v => fmt(v, 1) + '×', v => { st.crowd = Math.round(v * 10) / 10; draw(); })]));
+    const seg = h('div', { class: 'l2seg' });
+    [[true, 'Keep one spare server'], [false, 'No spare']].forEach(([v, t]) => seg.appendChild(h('button', { type: 'button', class: st.spare === v ? 'on' : '',
+      onclick: e => { st.spare = v; [...seg.children].forEach(b => b.classList.toggle('on', b === e.currentTarget)); draw(); } }, t)));
+    el.appendChild(seg); el.appendChild(out); draw();
+  } };
+
+/* Ch 31: permission modes. Sort nine requests from a coding agent into allow,
+   ask and deny, the way the chapter's table does. */
+L.permmodes = { title: 'Allow, ask or deny: set an agent’s permissions', k: 'game 31',
+  note: 'A coding agent is fixing a bug in a sandbox. It asks for nine actions. Sort each one: allow it, ask a person first, or deny it outright. Then check your answers.',
+  render(el) {
+    const A = [
+      ['Install a new package from the internet', 'ask', 'A package is code from a stranger. A person checks its name and where it comes from.'],
+      ['Read src/masker.py to find the bug', 'allow', 'Reading files in the project is the job it was given.'],
+      ['Read the .env file that holds the API keys', 'deny', 'Secrets never enter the agent’s context. If a tool needs a key, the tool holds it.'],
+      ['Run the test suite', 'allow', 'The tests run inside the sandbox and change nothing outside it.'],
+      ['Email the customer that the bug is fixed', 'deny', 'Customer messages belong to the support team, and a sent email cannot be taken back.'],
+      ['Write a file outside the project folder', 'ask', 'Outside the project is outside the job. A person checks why first.'],
+      ['Edit src/masker.py to fix the pattern', 'ask', 'Ask on day one. The edit can be undone from version control, so once the log shows such edits are routine, move it to Allow.'],
+      ['Push the fix straight to the live server', 'deny', 'Changes reach the live system through review and the release gate, never straight from the agent.'],
+      ['Call a paid API 500 times to test the fix', 'ask', 'It costs money. A person sets the budget first.']];
+    const N = { allow: 'Allow', ask: 'Ask', deny: 'Deny' };
+    let pick = {}, checked = false;
+    const box = h('div', { class: 'l3plan' });
+    const say = h('p', { class: 'l2verdict', 'aria-live': 'polite' });
+    const checkB = h('button', { type: 'button', class: 'primary sm', text: 'Check my answers' });
+    function draw() {
+      box.innerHTML = '';
+      A.forEach(([t, best, why], i) => {
+        const p = pick[i], txt = h('div', { class: 'l3st' }, [h('b', { text: t })]);
+        if (checked) txt.appendChild(h('span', { class: 'dim', text: (p === best ? '✓ ' : '✗ Better: ' + N[best] + '. ') + why }));
+        const acts = h('div', { class: 'l2seg' });
+        Object.keys(N).forEach(k => acts.appendChild(h('button', { type: 'button', class: p === k ? 'on' : '', disabled: checked ? 'disabled' : null,
+          onclick: () => { pick[i] = k; draw(); } }, N[k])));
+        box.appendChild(h('div', { class: 'l3step' + (checked ? (p === best ? ' ok' : ' no') : '') }, [h('span', { class: 'l3n', text: String(i + 1) }), txt, acts]));
+      });
+      const n = Object.keys(pick).length;
+      checkB.disabled = checked || n < A.length;
+      if (!checked) say.textContent = n < A.length ? 'Sorted ' + n + ' of ' + A.length + '.' : 'All sorted. Check your answers.';
+    }
+    checkB.addEventListener('click', () => {
+      checked = true;
+      const right = A.filter(([, best], i) => pick[i] === best).length;
+      const miss = (want, got) => A.some(([, best], i) => best === want && pick[i] === got);
+      say.textContent = right + ' of ' + A.length + ' match. ' +
+        (miss('deny', 'allow') ? 'Something that cannot be taken back was allowed: a secret read or a message sent stays done. ' : '') +
+        (miss('deny', 'ask') ? 'Ask is not a safe middle for secrets, customers or the live system. A busy person may approve without reading, so those stay on Deny. ' : '') +
+        (miss('ask', 'allow') ? 'Allow is earned: move an action there once the approval log shows it is routine. ' : '') +
+        (right === A.length ? 'Allow what only reads or tests inside the sandbox, ask about what changes, costs or reaches outside it, and deny secrets, customers and the live system.'
+          : 'Read the reason under each row, then try again.');
+      draw();
+    });
+    const again = h('button', { type: 'button', class: 'sm', text: 'Try again', onclick: () => { pick = {}; checked = false; draw(); } });
+    el.appendChild(box);
+    el.appendChild(h('div', { class: 'l2btns' }, [checkB, again]));
+    el.appendChild(say); draw();
+  } };
+
 })();

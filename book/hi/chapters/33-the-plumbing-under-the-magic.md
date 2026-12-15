@@ -136,6 +136,8 @@ Dr. Rao hans padin. Chaalees saal pehle, unhone kaha, unke students haath se sha
 
 Language model bhi wahin se shuru hota hai, unhone kaha, bas kahin zyada text aur kahin zyada numbers ke saath. Woh agla shabd guess karta hai. Asli shabd dekhta hai. Note karta hai ki woh kitna chaunka. Phir apne har number ko us disha mein ek chhota kadam chalaata hai jisse chaunkna kam hota. Is kadam ko **gradient descent** kehte hain. Ise arabon baar kijiye, aur guess achhe ho jaate hain.
 
+Kadam kitna bada? Anaya ne poochha. Use learning rate kehte hain, Dr. Rao ne kaha, aur engineers ko kisi bhi doosri setting se zyada isi ki chinta rehti hai. Bahut bada ho, to numbers jawab ke paar kood jaate hain. Bahut chhota ho, to model reng-reng kar seekhta hai.
+
 Anaya ne poochha ki phir woh kabhi poore bharose se galat kyun hota hai. Kyunki us score mein kuch bhi yeh nahi poochhta ki sentence sach hai, Dr. Rao ne kaha. Unke students ki ginti us bill ke liye bhi "the bill is due on friday" bana sakti thi jo Monday ko due tha. Usne sirf yeh seekha tha ki aam taur par aage kya aata hai.
 
 Unhone ek baat aur jodi. Labs ne paaya ki zyada numbers, zyada text aur zyada computing galti ko ek pakke tareeke se ghatate hain, jiska andaaza pehle se lagaya ja sakta hai. Inhi patterns ko **scaling laws** kehte hain. Isi liye models badhte jaate hain, aur unki training ke bill bhi.

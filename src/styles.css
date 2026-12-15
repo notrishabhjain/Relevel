@@ -2107,6 +2107,12 @@ label.gmpick select{max-width:100%}
 .l3opts{display:flex;flex-wrap:wrap;gap:.4rem}
 .l3opts button{font:inherit;font-size:.88rem;padding:.45rem .9rem;border-radius:8px;border:1.5px solid var(--rule);background:var(--raised);color:var(--ink);cursor:pointer}
 .l3opts button.right{border-color:var(--verified);background:var(--verified-wash)}.l3opts button.wrong{border-color:var(--red);background:var(--red-wash)}
+.l2svg .srv{fill:var(--raised);stroke:var(--rule);stroke-width:1.5}.l2svg .srv.spare{stroke-dasharray:4 3}
+.l2svg .slot{fill:var(--sunk)}.l2svg .slot.on{fill:var(--p2)}.l2svg .slot.hot{fill:var(--amber)}.l2svg .qd{fill:var(--red)}
+.l2meter{height:10px;border-radius:999px;background:var(--sunk);overflow:hidden;margin:.2rem 0 .5rem}.l2meter>i{display:block;height:100%;width:0;background:var(--verified);transition:width .3s}
+.l2meter.mid>i{background:var(--amber)}.l2meter.bad>i{background:var(--red)}
+.l2queue{margin:-.2rem 0 .35rem;font-size:.84rem}
+.l3step.ok{border-color:var(--verified)}.l3step.no{border-color:var(--red)}
 /* three questions to ask your team (Dec 2026) */
 .askteam{margin:1.4rem 0 0;padding:1rem 1.1rem;border:1px solid var(--rule);border-radius:var(--r);background:var(--raised)}
 .askhead{display:flex;gap:.8rem;align-items:flex-start}.askhead p{margin:.2rem 0 0}

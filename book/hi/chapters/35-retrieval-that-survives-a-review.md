@@ -12,6 +12,7 @@ terms:
   - parser | photocopier jaisa program jo kisi file, jaise PDF, ko saade text aur structure mein badalta hai; uski galtiyan uske baad ki har cheez ko dikhti hi nahi | parsers
   - access control | har almari ke apne taale jaisa: rules jo tay karte hain ki kaun sa user kaun sa document ya chunk dekh sakta hai, jo application aur data layer mein lagte hain, model ke bharose nahi chhode jaate | access label, access labels
   - abstention | us student jaisa jo andaaza lagane ki jagah "mujhe nahi pata" likhta hai: system jawaab na dene ka faisla karta hai, aur yeh kehta hai, jab uske paas evidence nahi hai; yeh product behaviour hai jise design karna padta hai, instruction ka ek sentence nahi | abstain
+  - corrective RAG | likhna shuru karne se pehle nikaali kitaabein jaanchne aur vishay se hati hon to ek baar shelf par lautne jaisa: jawaab se pehle retrieval ke laaye ko grade karna, phir kamzor ho to dobara search karna ya mana karna | 
 ---
 
 Review doosri manzil ke bade kamre mein hui. Gyarah log aaye, aur biscuits ki ek plate bhi. Lakshmi Iyer ne yeh bulayi thi. Chatbot do saal se Imran Qureshi ka project tha. Ab woh kuch aur banne wala tha.
@@ -96,6 +97,8 @@ Do cheezein Anaya ke liye zyada nayi thi. Pehli, search se pehle sawaal ko dobar
 Doosri thi **abstention**, jise usne sabse aakhir ke liye rakha tha. Ek system abstain karta hai jab woh jawaab na dene ka faisla karta hai, aur yeh kehta hai, kyunki uske paas evidence nahi hai. Yeh us student jaisa hai jo andaaza lagane ki jagah "mujhe nahi pata" likhta hai. Imran ne ise product behaviour bataya. Yeh instruction ka sentence nahi hai. Jab jawaab documents mein hai hi nahi, toh chatbot kya karta hai? Kya woh customer se poochhta hai ki uska matlab kya tha? Ya kehta hai ki use nahi pata, aur kisi insaan ka option deta hai?
 
 Usne Farah ke saath ise doosre tareeke se design kiya tha, teen languages mein. Jawaab na dene ka rule ek number tha. Use aise sawaalon se test kiya gaya jinka koi jawaab nahi tha. Pehle ki searches yeh kabhi nahi kar paayi thi.
+
+Jawaab dene aur haar maanne ke beech ek step aur tha. Model ke ek bhi shabd likhne se pehle, ek jaanch laaye gaye har tukde ko grade karti thi. Kya woh sach mein sawaal se juda tha? Agar bahut kam jude hote, to system sawaal ek baar dobara likhta aur phir search karta, aur tabhi jawaab deta ya haar maanta. Imran ne ise **corrective RAG** kaha. Ek retry, usne kaha, do kabhi nahi. Doosri search ek bharosemand galat jawaab se sasti hai, aur kabhi na khatam hone wali search dono se buri.
 
 ## Kya hum dikha sakte hain ki jawaab kahan se aaya?
 

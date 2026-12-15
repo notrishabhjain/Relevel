@@ -136,7 +136,8 @@ export function model(root, C) {
       .map(r => ({ term: r[0], def: r[1], defHi: H[r[1]] || r[1] }));
     const urls = new Set(), reading = [];
     for (const c of apps) for (const r of READING[c.id] || []) if (!urls.has(r[3])) { urls.add(r[3]); reading.push(r); }
-    reading.sort((a, b) => (a[0] === b[0] ? 0 : a[0] === 'case' ? -1 : 1));
+    const KIND = { case: 0, paper: 1, learn: 2 };
+    reading.sort((a, b) => KIND[a[0]] - KIND[b[0]]);
     const figs = ti === 0 ? ['how-course-works'] : [];
     if (ti) for (const c of apps) for (const [id] of FIG.place[c.id] || []) if (!figs.includes(id)) figs.push(id);
     /* the topic's steps in the order the route gives them: read, do, look back */
@@ -330,7 +331,7 @@ function render(M, lang) {
       ? `<ul>${t.builds.map(b => `<li><b>${rich(pick(b.what, b.whatHi))}</b> <span class="sm">${hi ? '' : 'from '}<a href="${base}app/#/ch/${b.ch}">${esc(b.num)}</a>${hi ? ' se' : ''}, <a href="#${b.topic}">${L.topic} ${b.topic.slice(1)}</a></span> <span class="sw">${esc(plain(pick(b.why, b.whyHi)))}</span></li>`).join('')}</ul>`
       : `<p class="sm">${t.n === 1 ? `<a href="#t0">${esc(pick(TOPICS[0].title, TOPICS[0].hi))}</a>` : L.buildsNone}</p>`) + '</div>');
     if (t.reading.length) extra.push(`<h3>${L.deeper} <span class="sm">(${t.reading.length})</span></h3><ul class="rd">` +
-      t.reading.map(r => `<li><span class="tag">${r[0] === 'paper' ? L.paper : L.kase}</span> <a ${ext(r[3])}>${esc(r[1])}</a> <span class="sm">${esc(r[2])}</span><span class="sw">${esc(pick(r[4], r[5] || r[4]))}</span></li>`).join('') + '</ul>');
+      t.reading.map(r => `<li><span class="tag">${r[0] === 'paper' ? L.paper : r[0] === 'learn' ? L.learn : L.kase}</span> <a ${ext(r[3])}>${esc(r[1])}</a> <span class="sm">${esc(r[2])}</span><span class="sw">${esc(pick(r[4], r[5] || r[4]))}</span></li>`).join('') + '</ul>');
     if (t.words.length) extra.push(`<h3>${L.words} <span class="sm">(${t.words.length})</span></h3><dl class="words">` +
       t.words.map(w => `<dt>${esc(w.term)}</dt><dd>${esc(plain(pick(w.def, w.defHi)))}</dd>`).join('') + '</dl>');
     parts.push(`<details class="sub extras"><summary>${L.extrasTitle}</summary>${extra.join('')}</details>`);

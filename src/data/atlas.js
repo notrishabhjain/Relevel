@@ -79,7 +79,7 @@ window.ATLAS = {
     ch17: ['w', 'guard'], ch18: ['w', 'query'],
     ch185: ['w', 'router'], ch19: ['e2', 'llm'], ch20: ['w', 'guard'], ch205: ['w', 'trace'],
     ch8f: ['e2', 'llm'], ch9t: ['e2', 'llm'], ch9m: ['e2', 'router'], ch9g: ['e2', 'llm'], ch10c: ['e3', 'rag'], ch11r: ['e3', 'rag'], ch12t: ['e4', 'rag'],
-    ch13a: ['e4', 'rag'], ch13s: ['e4', 'rag'], ch14p: ['e4', 'rag'], ch15mm: ['e2', 'llm'], ch16e: ['w', 'trace'], ch17o: ['w', 'trace'],
+    ch13a: ['e4', 'rag'], ch13s: ['e4', 'rag'], ch13u: ['e4', 'rag'], ch14p: ['e4', 'rag'], ch15mm: ['e2', 'llm'], ch16e: ['w', 'trace'], ch17o: ['w', 'trace'],
     ch18s: ['w', 'guard'], ch19pm: ['w', 'query'], ch20d: ['w', 'router'], ch21cap: ['w', 'query'],
     b1: ['w', 'router'], b2: ['w', 'query'], b3: ['w', 'trace'], b4: ['w', 'query'], b5: ['e4', 'guard'],
     b6: ['w', 'trace'], b7: ['w', 'query'],

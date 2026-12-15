@@ -10,6 +10,7 @@ goals:
 terms:
   - retention | like a shopkeeper who keeps your bill copy for a month after you leave; it is how long a provider keeps what you send, often far longer than the time it takes to answer | 
   - data residency | like the address of the godown where your goods sit; it is the country or region where a provider stores and handles what you send | residency
+  - pseudonymisation | like exam papers marked by roll number, with the names kept in a separate register: swapping names and numbers for stand-ins before data leaves, and keeping the key at home | pseudonymise
 ---
 
 On the third Monday of July, Lakshmi Iyer put three documents on her desk. She lined up their edges. One, she told Anaya, she would send to anyone. One she would never send. About the third she did not know. Then she asked Anaya to say which was which, and why. Anaya could tell it was a test. She was not sure what it was testing.
@@ -94,6 +95,8 @@ Whatever is in the store can be found. Whatever is found is sent. "Our decision 
 Anaya had not understood this from the diagrams. A choice was made once, when someone dragged a folder into the system. Now it was repeated hundreds of thousands of times, at the speed of the chat. If the store held something that should not travel, it would travel.
 
 The labels on each piece, which were June's work, offered a way to stop it. But the first choice was still what to put in at all. That choice belonged to a person.
+
+Imran had one more idea for what did travel. The model did not need to know who a customer was, only what had happened. So before a message left, the guard could swap each name and number for a stand-in, Customer 1 or Account A, and keep the key at Sahaj. The answer came back with the stand-ins, and the guard swapped them home again. This is **pseudonymisation**. Lakshmi added a warning. The swapped text was still personal data, because Sahaj held the key. It only shrank what a leak at the vendor could reveal.
 
 ::: key A rule that depends on memory is a wish
 The guard enforces the written rule. The rule says never to send an identity number. The guard is what stops anyone from doing it by accident. Lakshmi said a rule that depends on people remembering it is only a wish.

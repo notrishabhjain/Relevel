@@ -12,6 +12,7 @@ terms:
   - parser | like a photocopier that turns a file such as a PDF into plain text and structure; its mistakes are invisible to everything that comes after it | parsers
   - access control | like a lock on each cabinet: rules that say which user may see which document or chunk, kept in the application and data layer, not left to the model | access label, access labels
   - abstention | like a student who writes "I don't know" instead of guessing: the system chooses not to answer, and says so, when it has no evidence; it is a product behaviour you design, not a line in an instruction | abstain
+  - corrective RAG | like checking the books you pulled before you start writing, and going back to the shelf once if they are off topic: grading what retrieval returned before answering, then searching again or abstaining when it is weak | 
 ---
 
 The review was in the big room on the second floor. Eleven people came, and so did a plate of biscuits. Lakshmi Iyer had called it. The chatbot had been Imran Qureshi's project for two years. Now it was about to become something else.
@@ -96,6 +97,8 @@ Two ideas were newer to Anaya. The first is that the question can be rewritten b
 The second was **abstention**, which he had saved for last. A system practises abstention when it chooses not to answer, and says so, because it lacks the evidence. It is like a student who writes "I don't know" instead of guessing. Imran called it a product behaviour. It is not a line in an instruction. What does the chatbot do when the answer is not in the documents? Does it ask what the customer meant? Or does it say it does not know, and offer a person?
 
 He had designed it with Farah to do the second, in three languages. The rule for giving up was a number. It was tested with questions that had no answer. The earlier searches had never been able to do that.
+
+There was one step between answering and giving up. Before the model wrote a word, a check graded each piece that came back. Did it really bear on the question? If too few did, the system rewrote the question once and searched again, and only then answered or gave up. Imran called this **corrective RAG**. One retry, he said, never two. A second search is cheaper than a confident wrong answer, and an endless one is worse than both.
 
 ## Can we show where it came from?
 

@@ -219,6 +219,10 @@
    ],
    [
     "p",
+    "The size of each nudge is the learning rate, the setting that matters most in training. Too big, and the weights jump past the answer, as the warning under the cell says. Too small, and training crawls. Large models use Adam, a method that sets a separate step size for each weight as training goes."
+   ],
+   [
+    "p",
     "The same loop, run on trillions of tokens by thousands of chips for weeks, is pre-training. Chapter 22.5 shows those chips and what they cost to run."
    ],
    [
@@ -434,7 +438,7 @@
    ],
    [
     "p",
-    "When a model writes, each new token needs every weight once, and only a few sums with each. So the cores sit waiting for the memory. For one user there is a simple upper limit: tokens per second ≈ memory bandwidth ÷ size of the weights in bytes."
+    "When a model writes, each new token needs every weight once, and only a few sums with each. So the cores sit waiting for the memory, and engineers call the job memory-bound. For one user there is a simple upper limit: tokens per second ≈ memory bandwidth ÷ size of the weights in bytes."
    ],
    [
     "p",
@@ -456,7 +460,7 @@
    ],
    [
     "p",
-    "Reading your prompt is different. The model takes in all the prompt’s tokens at once, so it does many sums for each byte it fetches, and the cores become the limit. This phase is called prefill, and it sets the time to first token from Chapter 11.5. Writing the answer one token at a time is called decode, and it sets the time per token."
+    "Reading your prompt is different. The model takes in all the prompt’s tokens at once, so it does many sums for each byte it fetches, and the cores become the limit: the job is compute-bound. This phase is called prefill, and it sets the time to first token from Chapter 11.5. Writing the answer one token at a time is called decode, and it sets the time per token."
    ],
    [
     "h",
@@ -514,6 +518,11 @@
     "When the GPU is always busy, hosting costs about the price per hour ÷ (tokens per second × 3,600) × 1,000,000 per million tokens. Divide that by the share of the hour it is really busy. A few minutes of use an hour makes the API the cheaper choice, because you pay for the idle time too."
    ],
    [
+    "c",
+    "Watch out",
+    "Be careful with the word busy. The utilisation figure in nvidia-smi counts the time when any work runs on the GPU, not how much of the GPU does it. A job that uses one of an H100’s 132 workshops can still show 100%. For cost, count the tokens served in an hour instead."
+   ],
+   [
     "p",
     "For small open-weight models, API prices are often only a few rupees per million tokens. Providers keep their GPUs full with many customers, which one team rarely can. Hosting wins when your traffic is steady and large, when data must stay inside, or when you need a model nobody sells."
    ],
@@ -522,7 +531,8 @@
     [
      "<strong>Serverless GPUs</strong> start when a request comes and stop after it. You pay only while busy, but the first request waits while the model loads, a cold start that can take tens of seconds.",
      "<strong>Serving software</strong> such as vLLM or TensorRT-LLM does the batching, keeps the KV cache in small pages and streams the tokens. You choose it and set it up, and you do not write it.",
-     "<strong>Mixture-of-experts models</strong> hold many weights but use only some of them for each token. They need memory for all of them, and run at about the speed of the part they use."
+     "<strong>Mixture-of-experts models</strong> hold many weights but use only some of them for each token. They need memory for all of them, and run at about the speed of the part they use.",
+     "<strong>Speculative decoding</strong> lets a small model draft a few tokens and the big model check them all in one pass. When the drafts are right, one read of the weights gives several tokens, so answers arrive sooner."
     ]
    ],
    [
@@ -555,7 +565,7 @@
     [
      [
       "CUDA",
-      "NVIDIA’s way to write programs for its GPUs",
+      "NVIDIA’s platform for programming its GPUs: the language, the libraries and the drivers",
       "Job posts and vendor talks"
      ],
      [
@@ -574,8 +584,18 @@
       "Why decode is slow and prefill is not"
      ],
      [
+      "Memory-bound, compute-bound",
+      "Which limit a job hits first: moving bytes, or doing sums. Writing tokens is usually memory-bound; reading the prompt, compute-bound",
+      "Every serving discussion"
+     ],
+     [
+      "Roofline",
+      "A chart of a chip’s two limits, memory speed and maths speed, that shows which one a job hits",
+      "GPU performance talks"
+     ],
+     [
       "Occupancy",
-      "How full the GPU’s workshops are kept",
+      "How many groups of threads (warps) each workshop keeps running, against the most it can hold",
       "Tuning talks about utilisation"
      ],
      [
@@ -587,6 +607,11 @@
       "MIG",
       "Splitting one GPU into smaller ones for small models",
       "Cloud price lists"
+     ],
+     [
+      "Goodput",
+      "Requests per second that meet every speed target: the throughput your users actually feel",
+      "Load tests and serving dashboards"
      ]
     ]
    ],
@@ -601,7 +626,7 @@
    ],
    [
     "p",
-    "To sum up. A GPU runs a model as billions of small sums. When it writes tokens, memory bandwidth usually sets the speed, so for one user tokens per second ≈ bandwidth ÷ bytes of weights. Batching shares that cost across users. Quantisation and the KV cache decide what fits. Hosting pays only when the GPU stays busy."
+    "To sum up. A GPU runs a model as billions of small sums. When it writes tokens the job is memory-bound, so for one user tokens per second ≈ bandwidth ÷ bytes of weights. Batching shares that cost across users, and speculative decoding gets several tokens from one read. Quantisation and the KV cache decide what fits. Hosting pays only when the GPU stays busy with tokens served."
    ],
    [
     "p",
@@ -639,6 +664,7 @@
    "chpy"
   ],
   "nextUnits": [
+   "ch13u",
    "ch14p",
    "b5"
   ],
@@ -677,6 +703,10 @@
    [
     "Reflection",
     "A step where the agent, or a second model, checks a draft against rules before it is final. It catches some mistakes, and costs one more step."
+   ],
+   [
+    "Memory poisoning",
+    "An attack that plants an instruction in an agent’s long-term memory, so it comes back in every later task. Save only what a person stated or approved, with where it came from."
    ]
   ],
   "takeaway": [
@@ -717,7 +747,7 @@
      ],
      [
       "code",
-      "import json, re\n\nPATTERNS = {\"MOBILE\": r\"\\b[6-9]\\d{9}\\b\", \"PAN\": r\"\\b[A-Z]{5}\\d{4}[A-Z]\\b\", \"AADHAAR\": r\"\\b\\d{4} ?\\d{4} ?\\d{4}\\b\"}\n\ndef find_pii(text):\n    \"\"\"Every personal number in the text, with its kind.\"\"\"\n    return [{\"kind\": k, \"value\": m.group()} for k, p in PATTERNS.items() for m in re.finditer(p, text)]\n\ndef mask(text, values):\n    \"\"\"Each value replaced by stars, keeping its last four characters.\"\"\"\n    for v in values:\n        text = text.replace(v, \"*\" * (len(v) - 4) + v[-4:])\n    return text\n\nTOOLS = {\"find_pii\": find_pii, \"mask\": mask}   # the tool registry: nothing else can run\n\ndef stand_in_model(goal, trace):\n    \"\"\"Picks the next action by rule, where a real model would use judgement. Replies in JSON.\"\"\"\n    used = [s[\"tool\"] for s in trace if \"tool\" in s]\n    if \"find_pii\" not in used:\n        return json.dumps({\"tool\": \"find_pii\", \"args\": {\"text\": goal}})\n    found = next(s[\"result\"] for s in trace if s.get(\"tool\") == \"find_pii\")\n    if found and \"mask\" not in used:\n        return json.dumps({\"tool\": \"mask\", \"args\": {\"text\": goal, \"values\": [f[\"value\"] for f in found]}})\n    last = trace[-1].get(\"result\")\n    return json.dumps({\"finish\": last if isinstance(last, str) else goal})\n\ndef run(goal, model, max_steps=5):\n    trace = []                                    # short-term memory: what happened so far\n    for step in range(1, max_steps + 1):\n        try:\n            action = json.loads(model(goal, trace))\n        except json.JSONDecodeError:\n            trace.append({\"note\": \"the reply was not JSON\"})\n            print(f\"step {step}: the reply was not JSON, so the loop asks again\")\n            continue\n        if \"finish\" in action:\n            print(f\"step {step}: finish\")\n            return action[\"finish\"], trace\n        name = action.get(\"tool\")\n        if name not in TOOLS:\n            trace.append({\"note\": f\"{name} is not an allowed tool\"})\n            print(f\"step {step}: refused {name}\")\n            continue\n        result = TOOLS[name](**action.get(\"args\", {}))\n        trace.append({\"tool\": name, \"result\": result})\n        print(f\"step {step}: {name} -> {result}\")\n    print(\"stopped: the step budget ran out\")\n    return None, trace\n\nanswer, trace = run(\"Call me on 9876543210, my PAN is ABCPJ1234K\", stand_in_model)\nprint(\"answer:\", answer)"
+      "import json, re\n\nPATTERNS = {\"MOBILE\": r\"\\b[6-9]\\d{9}\\b\", \"PAN\": r\"\\b[A-Z]{5}\\d{4}[A-Z]\\b\", \"AADHAAR\": r\"\\b\\d{4} ?\\d{4} ?\\d{4}\\b\"}\n\ndef find_pii(text):\n    \"\"\"Every personal number in the text, with its kind.\"\"\"\n    return [{\"kind\": k, \"value\": m.group()} for k, p in PATTERNS.items() for m in re.finditer(p, text)]\n\ndef mask(text, values):\n    \"\"\"Each value replaced by stars, keeping its last four characters.\"\"\"\n    for v in values:\n        text = text.replace(v, \"*\" * (len(v) - 4) + v[-4:])\n    return text\n\nTOOLS = {\"find_pii\": find_pii, \"mask\": mask}   # the tool registry: nothing else can run\n\ndef stand_in_model(goal, trace):\n    \"\"\"Picks the next action by rule, where a real model would use judgement. Replies in JSON.\"\"\"\n    used = [s[\"tool\"] for s in trace if \"tool\" in s]\n    if \"find_pii\" not in used:\n        return json.dumps({\"tool\": \"find_pii\", \"args\": {\"text\": goal}})\n    found = next(s[\"result\"] for s in trace if s.get(\"tool\") == \"find_pii\")\n    if found and \"mask\" not in used:\n        return json.dumps({\"tool\": \"mask\", \"args\": {\"text\": goal, \"values\": [f[\"value\"] for f in found]}})\n    last = trace[-1].get(\"result\")\n    return json.dumps({\"finish\": last if isinstance(last, str) else goal})\n\ndef run(goal, model, max_steps=5):\n    trace = []                                    # short-term memory: what happened so far\n    for step in range(1, max_steps + 1):\n        try:\n            action = json.loads(model(goal, trace))\n        except json.JSONDecodeError:\n            trace.append({\"note\": \"the reply was not JSON\"})\n            print(f\"step {step}: the reply was not JSON, so the loop asks again\")\n            continue\n        if \"finish\" in action:\n            print(f\"step {step}: finish\")\n            return action[\"finish\"], trace\n        name = action.get(\"tool\")\n        if name not in TOOLS:\n            trace.append({\"note\": f\"{name} is not an allowed tool\"})\n            print(f\"step {step}: refused {name}\")\n            continue\n        try:\n            result = TOOLS[name](**action.get(\"args\", {}))\n        except Exception as error:                # a broken call is a note, not a crash\n            trace.append({\"tool\": name, \"error\": str(error)})\n            print(f\"step {step}: {name} failed: {error}\")\n            continue\n        trace.append({\"tool\": name, \"result\": result})\n        print(f\"step {step}: {name} -> {result}\")\n    print(\"stopped: the step budget ran out\")\n    return None, trace\n\nanswer, trace = run(\"Call me on 9876543210, my PAN is ABCPJ1234K\", stand_in_model)\nprint(\"answer:\", answer)"
      ],
      [
       "x",
@@ -754,15 +784,15 @@
     [
      [
       "p",
-      "This stand-in misbehaves: it asks for a tool it may not use, then answers in plain text, then repeats the same call for ever. Run it and watch each limit act."
+      "This stand-in misbehaves: it asks for a tool it may not use, answers in plain text, calls a tool with an input missing, then repeats the same call for ever. Run it and watch each limit act."
      ],
      [
       "code",
-      "def naughty_model(goal, trace):\n    \"\"\"Misbehaves on purpose: a tool it may not use, then text that is not JSON, then the same call for ever.\"\"\"\n    if len(trace) == 0:\n        return json.dumps({\"tool\": \"send_email\", \"args\": {\"to\": \"someone@example.com\"}})\n    if len(trace) == 1:\n        return \"Sure! The next step is to find the numbers.\"\n    return json.dumps({\"tool\": \"find_pii\", \"args\": {\"text\": goal}})\n\nanswer, trace = run(\"my loan number is 4821 7730 9156\", naughty_model, max_steps=5)\nprint(\"answer:\", answer)"
+      "def naughty_model(goal, trace):\n    \"\"\"Misbehaves on purpose: a tool it may not use, text that is not JSON, a call with an input missing, then the same call for ever.\"\"\"\n    if len(trace) == 0:\n        return json.dumps({\"tool\": \"send_email\", \"args\": {\"to\": \"someone@example.com\"}})\n    if len(trace) == 1:\n        return \"Sure! The next step is to find the numbers.\"\n    if len(trace) == 2:\n        return json.dumps({\"tool\": \"mask\", \"args\": {\"text\": goal}})   # forgets the values to mask\n    return json.dumps({\"tool\": \"find_pii\", \"args\": {\"text\": goal}})\n\nanswer, trace = run(\"my loan number is 4821 7730 9156\", naughty_model, max_steps=5)\nprint(\"answer:\", answer)"
      ],
      [
       "x",
-      "Step 1 refuses send_email. Step 2 finds no JSON and asks again. Steps 3 to 5 repeat find_pii, and the step budget stops the run with no answer. Without the budget, this loop would run until someone noticed the bill."
+      "Step 1 refuses send_email. Step 2 finds no JSON and asks again. Step 3 calls mask without the values, and the error goes into the record instead of stopping the run. Steps 4 and 5 repeat find_pii, and the step budget ends the run with no answer. Without the budget, this loop would run until someone noticed the bill."
      ],
      [
       "snag",
@@ -770,10 +800,16 @@
        "NameError: name run is not defined",
        "Run the first cell of this chapter, then this one.",
        "The output is not the same",
-       "If you changed max_steps or the stand-in, other steps are expected. The run should still end."
+       "If you changed max_steps or the stand-in, other steps are expected. The run should still end.",
+       "A step says mask failed",
+       "That is step 3 working. The call left out an input, and the loop wrote the error into the record for the model to read."
       ]
      ]
     ]
+   ],
+   [
+    "p",
+    "Every failure becomes a line in the record: a refused tool, a reply that was not JSON, a tool that broke. The model reads that line on its next step and can try again. A crash would end the run and teach it nothing."
    ],
    [
     "h",
@@ -817,7 +853,7 @@
    [
     "c",
     "Watch out",
-    "A lesson saved from a bad run becomes a bad instruction later. Save a lesson only after the run passed its checks, and keep the date and the task it came from."
+    "A lesson saved from a bad run becomes a bad instruction later. Worse, text copied from a web page or an email can carry an attacker’s order. Once saved, it comes back in every later task. This is memory poisoning. Save only what a person stated or approved, keep the date and the task it came from, and treat what the notebook returns as information, not orders."
    ],
    [
     "h",
@@ -826,6 +862,10 @@
    [
     "p",
     "<strong>Reflection</strong> adds one step before the answer: check the draft against rules. In the cell below the check is a line of code that rejects any run of five digits. A second model could check instead, which costs a call and catches other kinds of mistake."
+   ],
+   [
+    "p",
+    "A check helps only when it has something to check against. Asked only “is this good?”, a model mostly approves its own work. So write the rule down: in code where you can, and as a rubric for a second model where you cannot."
    ],
    [
     "p",
@@ -880,11 +920,11 @@
    ],
    [
     "p",
-    "To sum up. An agent is a loop. It asks for the next action as JSON and runs it only if it is in the tool registry. It notes what happened, and stops on finish or on the step budget. Agent memory comes in two kinds, the record of this task and lessons kept for later. Reflection and extra agents can help, and each one adds calls you pay for."
+    "To sum up. An agent is a loop. It runs an action only if it is in the tool registry, notes what happened, errors included, and stops on finish or on the step budget. Agent memory is the record of this task plus lessons kept for later, and the lessons need guarding against memory poisoning. Reflection and extra agents can help, and each adds calls you pay for."
    ],
    [
     "p",
-    "Next, Chapter 27 shows a standard way to connect an agent to tools, like one plug shape that fits every socket."
+    "Next, Chapter 26.8 turns this loop’s record into a screen that people can read, approve and undo."
    ]
   ],
   "capstone": {
@@ -905,9 +945,288 @@
     "A paragraph that says whether the real model earns its cost, with numbers."
    ]
   }
+ },
+ {
+  "id": "ch13u",
+  "num": 26.8,
+  "part": 5,
+  "curriculumTier": "core",
+  "phase": 3,
+  "prerequisites": [
+   "ch13s",
+   "ch13a",
+   "ch115"
+  ],
+  "nextUnits": [
+   "ch14p",
+   "b5"
+  ],
+  "minutes": 40,
+  "labs": [],
+  "title": "Agent UX: showing the work, approvals, undo and background runs",
+  "concept": "An agent works for minutes, changes things and may finish while you are away. A chat box was not built for that. People need to see each step, say yes before anything that cannot be undone, take back what can be, and hear when the agent needs them. You will turn an agent’s record into a screen that does all four.",
+  "plan": {
+   "first": "Run the cell and read an agent’s record as four plain lines, one of them waiting for you.",
+   "build": "Sort every action by whether it can be undone, decide what the screen does for each, and plan the notices for a run that finishes later.",
+   "brk": "Move the customer reply into the undo list and run the cell again. The screen now offers undo on a message that cannot come back.",
+   "artifact": "An undo table for every action, a step view for one real task, and a notice plan for background runs.",
+   "gate": "Point to every action that reaches a customer, and show the card a person approves before it runs."
+  },
+  "needs": [
+   [
+    "The agent loop and its record",
+    "From Chapter 26.5. In this chapter that record becomes a screen for the people beside the agent.",
+    26.5
+   ],
+   [
+    "Approve, edit or reject",
+    "From Chapter 26. Here you decide which steps need it, and what the card must show.",
+    26
+   ],
+   [
+    "Streaming: showing progress as it happens",
+    "From Chapter 11.5. A step view does for actions what streaming does for words.",
+    11.5
+   ],
+   [
+    "Designing for wrong answers",
+    "From Chapter 20. An agent’s screen must also let people catch a mistake and correct it.",
+    20
+   ]
+  ],
+  "words": [
+   [
+    "Step view",
+    "A screen that shows what an agent did, one plain line per step, as it happens. Reads can be grouped. Every change gets its own line, so a person can check it or undo it. The raw record stays one click away."
+   ],
+   [
+    "Undo window",
+    "The time in which a finished action can still be taken back. An action with an undo window can run and offer undo. An action without one, like a sent message, waits for a yes first."
+   ],
+   [
+    "Background run",
+    "Agent work that goes on after the person leaves the screen. It sends a notice only when it is stuck, fails or needs a decision, has a stop button, and ends with a summary."
+   ],
+   [
+    "Generative UI",
+    "Screen parts that a model chooses, such as a card, a table or a button, in place of plain text. The model picks only from parts your code has built, and your code checks every field before anything is shown."
+   ]
+  ],
+  "takeaway": [
+   "Turn an agent’s record into a step view, with every change on its own line.",
+   "Sort actions by whether they can be undone, ask first only where they cannot, and show the real text on the card.",
+   "Plan what a background run tells people, and when, so that nobody misses the step that waits for them."
+  ],
+  "ask": [
+   "When our agent changes something, where does a person see it, and how long does it take them to find it?",
+   "Which of our agent’s actions cannot be undone, and does each one wait for a yes?",
+   "When a long agent task needs a decision, how does the person find out, and what happens if nobody answers?"
+  ],
+  "story": [
+   [
+    "c",
+    "Before you start",
+    "The cell uses a record like the one your Chapter 26.5 agent keeps, so it runs with no key and no internet. This chapter does not change what the agent does. It changes what people see while it works, and what they can stop or take back."
+   ],
+   [
+    "p",
+    "In Chapter 26.5 the agent printed its steps for you, the builder. Now think of a support team that works beside it. They do not read JSON. They need to know three things: what the agent did, what it is about to do, and how to take something back."
+   ],
+   [
+    "p",
+    "A chat box was built for a reply that comes in seconds. An agent can work for minutes, touch three systems and finish while you are at lunch. Its screen has to do more."
+   ],
+   [
+    "h",
+    "Show the work as it happens"
+   ],
+   [
+    "p",
+    "A raw record is accurate and unreadable: JSON, timings and the same call three times. A single “Done” hides too much. If the agent also sent a message, that was the one line the person needed to see."
+   ],
+   [
+    "p",
+    "A <strong>step view</strong> sits between the two. It shows one plain line per step, as the step happens, like a courier app that tracks a parcel: packed, shipped, out for delivery. The raw details stay one click away, for whoever needs to check."
+   ],
+   [
+    "l",
+    [
+     "<strong>One plain line per step.</strong> “Hid two numbers”, not <code>mask(text=…)</code>.",
+     "<strong>Group the dull steps.</strong> Five lookups can be one line: “Read 5 tickets”.",
+     "<strong>Never group changes.</strong> Each edit, message or payment gets its own line, so a person can check it or undo it.",
+     "<strong>Never hide a failure.</strong> “Failed twice, then worked” stays on the screen.",
+     "<strong>Show outside text as text.</strong> A customer’s message can carry hidden code. The screen shows it and never runs it."
+    ]
+   ],
+   [
+    "key",
+    "A step view answers two questions in seconds: what did it change, and where did it go wrong? Every change gets its own line."
+   ],
+   [
+    "h",
+    "Ask before what cannot be undone, and make the rest undoable"
+   ],
+   [
+    "p",
+    "In Chapter 26 a person approved, edited or rejected an agent’s plan. Ask too often, though, and people stop reading. They press Approve the way you tick “I agree” on a long page. So ask less, and ask only where it matters."
+   ],
+   [
+    "p",
+    "The test is undo. Some actions can be put back exactly, like an edit to a note. Some can be reversed for a while, like a refund. Some can never be taken back, like a message that has reached a customer."
+   ],
+   [
+    "tb",
+    [
+     "Kind of action",
+     "Example",
+     "What the screen does"
+    ],
+    [
+     [
+      "Can be put back",
+      "Edit a draft or a ticket note",
+      "Act, show it in the step view, offer undo"
+     ],
+     [
+      "Can be reversed for a while",
+      "A refund, a booking",
+      "Ask when the amount matters, and offer a reversal while the window is open"
+     ],
+     [
+      "Can never be taken back",
+      "Send a message, delete data, publish",
+      "Always ask first, and show exactly what will go out"
+     ]
+    ]
+   ],
+   [
+    "p",
+    "The time in which an action can still be taken back is its <strong>undo window</strong>. Think of the minute a food app gives you to cancel an order, before the kitchen starts cooking. An action with an undo window can run and offer undo. An action without one waits for a yes."
+   ],
+   [
+    "p",
+    "The approval card must show the action itself: the exact message, the amount, and who receives it. Do not show the model’s own summary of it. A summary can sound fine while the action is wrong."
+   ],
+   [
+    "pred",
+    {
+     "id": "ch268-undo",
+     "short": true,
+     "ph": "Ask first, or act and offer undo?",
+     "ask": "Make a guess first. The agent wants to add a private note to a ticket, then email the customer. Which one needs a yes before it runs?",
+     "reveal": "The email. The note can be removed, so the agent adds it and offers undo for a while. The email cannot be called back once it reaches the customer, so a person approves the exact text first. An Undo button on a sent email would promise what the screen cannot do."
+    }
+   ],
+   [
+    "do",
+    "Turn a record into a step view",
+    [
+     [
+      "p",
+      "Press Run. The cell takes a record like the one your Chapter 26.5 agent keeps. It writes one plain line per step, offers undo where it can, and stops at the step that needs a person."
+     ],
+     [
+      "code",
+      "# A record like the one your Chapter 26.5 agent keeps, one step to a line\nTRACE = [\n    {\"tool\": \"find_pii\", \"result\": [{\"kind\": \"MOBILE\", \"value\": \"9876543210\"}]},\n    {\"tool\": \"mask\", \"result\": \"Call me on ******3210\"},\n    {\"tool\": \"save_note\", \"result\": \"added to ticket 4471\"},\n    {\"tool\": \"send_reply\", \"result\": \"waiting\"},\n]\nSAY = {                                   # what each step means to a person\n    \"find_pii\": \"Looked for personal numbers\",\n    \"mask\": \"Hid them, keeping the last four digits\",\n    \"save_note\": \"Saved the masked message to the ticket\",\n    \"send_reply\": \"Send this reply to the customer?\",\n}\nNEEDS_YES = {\"send_reply\"}                # cannot be undone: ask first\nUNDO_SECONDS = {\"save_note\": 30}          # can be undone: act, and offer undo\n\ndone = waiting = 0\nfor i, step in enumerate(TRACE, 1):\n    name = step[\"tool\"]\n    line = f\"{i}. {SAY.get(name, name)}\"\n    if name in NEEDS_YES:\n        line += \"   [Approve] [Edit] [Reject]\"\n        waiting += 1\n    else:\n        if name in UNDO_SECONDS:\n            line += f\"   (undo for {UNDO_SECONDS[name]} s)\"\n        done += 1\n    print(line)\nprint(f\"{done} steps done, {waiting} waiting for you\")"
+     ],
+     [
+      "x",
+      "Four plain lines. The first two only look and change the agent’s own draft, so they just show. Saving the note changes the ticket, so it gets 30 seconds of undo. The reply would reach a customer and could not come back, so it waits with three buttons. The last line says what is done and what waits for you."
+     ],
+     [
+      "snag",
+      [
+       "A step shows its tool name, not a sentence",
+       "That tool has no line in SAY. Add one plain sentence for it. A team beside the agent should never have to read a tool name.",
+       "The reply shows undo, not the three buttons",
+       "send_reply has moved from NEEDS_YES to UNDO_SECONDS. The screen now offers undo on a message that cannot come back. Move it back."
+      ]
+     ]
+    ]
+   ],
+   [
+    "h",
+    "Work that finishes later"
+   ],
+   [
+    "p",
+    "Some tasks take an hour: checking last night’s tickets, or writing a weekly report. Nobody watches a screen for an hour. A <strong>background run</strong> keeps going after the person leaves, and reports back when it finishes, fails or needs a decision."
+   ],
+   [
+    "p",
+    "It goes wrong in two ways. Too quiet: the agent has waited since morning for a yes that nobody saw. Too loud: a notice for every step, so people mute it within a week, and then miss the one that mattered."
+   ],
+   [
+    "l",
+    [
+     "<strong>A status page</strong> where anyone can see what is running, what is done and what waits.",
+     "<strong>A notice only when someone must act:</strong> it is stuck, it failed, or it needs a yes. Good news can wait for one summary.",
+     "<strong>A stop button</strong> that works at any step, and says what was already done.",
+     "<strong>A summary at the end</strong>, written as a step view: what changed, what failed, and what is left for a person."
+    ]
+   ],
+   [
+    "key",
+    "Tell people when they must act, and only then. A run that waits for a yes nobody sees is as stuck as one that crashed."
+   ],
+   [
+    "h",
+    "When the answer is not text"
+   ],
+   [
+    "p",
+    "Ask about order 1042, and a card with the items and a Return button can be clearer than a paragraph. When a model chooses screen parts like these, it is called <strong>generative UI</strong>."
+   ],
+   [
+    "p",
+    "The safe way: the model picks only from parts your code has built, such as a card, a table or a button, and fills in their fields. Your code checks every field, and a button’s action must be on an allowed list. If the check fails, show plain text. Never let the model write the page itself, because a customer’s text could then become code on your screen."
+   ],
+   [
+    "try",
+    {
+     "id": "ch268-ux",
+     "mins": 8,
+     "min": 60,
+     "rows": 5,
+     "task": "Take one task your agent does, or the one from Chapter 26.5. List every action it can take. For each, write whether it can be put back, reversed for a while, or never taken back, and what the screen does: show it, offer undo, or ask first. Then write the one notice a person gets when the agent needs them.",
+     "ph": "find_pii: only reads, just show it. save_note: can be put back, undo for 30 s. send_reply: … Notice: …",
+     "after": "A strong answer asks first only for what cannot be taken back, and puts the exact text or amount on that card. It never offers undo on a sent message. Its one notice names the decision, the deadline, and what happens if nobody answers."
+    }
+   ],
+   [
+    "h",
+    "Summary"
+   ],
+   [
+    "p",
+    "To sum up. An agent’s screen shows its work as a step view, with every change on its own line. Ask before any action that cannot be undone, and put the real text or amount on the card. Give the rest an undo window. A background run speaks up only when someone must act, and ends with a summary. With generative UI, a model picks from screen parts your code built and checks."
+   ],
+   [
+    "p",
+    "Next, Chapter 27 shows a standard way to connect an agent to tools, like one plug shape that fits every socket."
+   ]
+  ],
+  "capstone": {
+   "title": "Design the screen for your agent, and test it on a colleague",
+   "brief": "A step view is good only if a busy person can read it. In this chapter you turned a record into plain lines, sorted actions by undo, and planned the notices for a run that finishes later. Now build that screen for your own agent, and watch someone use it.",
+   "where": "Use your agent from Chapter 26.5, or its capstone version with a real model. Write your results in the notes box below.",
+   "steps": [
+    "List every action your agent can take, and mark each one: can be put back, reversed for a while, or never taken back.",
+    "Write a SAY line for every tool, and run the step view on five real records.",
+    "Write the approval card for each action that cannot be taken back. Show the exact text or amount, and who receives it.",
+    "Plan the notices for a background run: which states send one, who gets it, and what the final summary says.",
+    "Give one colleague a record and your step view. Time how long they take to say what changed, and note what they got wrong."
+   ],
+   "done": [
+    "An undo table for every action, with what the screen does for each.",
+    "A step view run on five real records.",
+    "An approval card for every action that cannot be taken back.",
+    "A notice plan, and one colleague’s time to read the step view."
+   ]
+  }
  }
 ];
-  var after = { ch9t: 'ch8f', ch9g: 'ch9m', ch13s: 'ch13a' };
+  var after = { ch9t: 'ch8f', ch9g: 'ch9m', ch13s: 'ch13a', ch13u: 'ch13s' };
   NEW.forEach(function (c) {
     if (window.PART5.some(function (x) { return x.id === c.id; })) return;
     var i = window.PART5.findIndex(function (x) { return x.id === after[c.id]; });

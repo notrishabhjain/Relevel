@@ -11,7 +11,7 @@ window.PATHS = [
   { id: 'aiess', icon: 'bolt', title: 'Already a PM: the AI essentials', who: 'You run products already and need to lead AI work well. Skips the product basics.',
     chapters: ['a8', 'ch1', 'ch15b', 'ch2', 'ch21', 'ch22', 'ch7', 'ch9', 'ch14', 'ch15', 'ch17', 'ch18', 'ch20', 'ch205', 'ch19pm'] },
   { id: 'agents', icon: 'tool', title: 'Agents, tools and MCP', who: 'You will ship features that call tools or act on their own. Contracts, loops, MCP, skills and controls.',
-    chapters: ['ch9', 'ch8', 'ch85', 'ch12t', 'ch13a', 'ch14p', 'ch13', 'ch18s', 'ch17o', 'b5'] },
+    chapters: ['ch9', 'ch8', 'ch85', 'ch12t', 'ch13a', 'ch13u', 'ch14p', 'ch13', 'ch18s', 'ch17o', 'b5'] },
   { id: 'evals', icon: 'check', title: 'Evaluation and reliability', who: 'You own quality. Test sets, judges, error analysis, release checks and monitoring.',
     chapters: ['ch22', 'ch6', 'ch14', 'ch145', 'ch16e', 'ch20', 'ch205', 'ch17o', 'b6'] },
   { id: 'money', icon: 'money', title: 'Cost, build or buy, and the business case', who: 'You hold the budget. What a feature costs, when to build, and how to prove it pays.',

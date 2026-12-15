@@ -10,7 +10,8 @@
    the course chapters it retells), and the plan shows them for each week.
 
    Row: [kind, title, who and when, url, why, why in Hinglish]
-     kind  'case' (in the real world) or 'paper' (research)
+     kind  'case' (in the real world), 'paper' (research) or 'learn' (a free
+           course lesson that builds the idea step by step; see the end)
    Links are to the stable page: arXiv abstracts, DOIs, publishers' pages.
    tools/reading-check.mjs checks the shape and that every chapter has both. */
 (function(){
@@ -678,6 +679,192 @@ R.c8 = [PMISTD,
   P('The ML Test Score: A Rubric for ML Production Readiness and Technical Debt Reduction', 'Breck et al., Google, 2017', 'https://research.google/pubs/the-ml-test-score-a-rubric-for-ml-production-readiness-and-technical-debt-reduction/',
     'A checklist of tests that shows whether an ML system is ready for production. A good model for your delivery plan’s gates.',
     'Tests ki ek checklist jo dikhati hai ki ML system production ke liye taiyaar hai ya nahi. Aapke delivery plan ke gates ke liye achha namoona.')];
+
+/* ---------- Learn it hands-on (Dec 2026) ----------
+   Free courses to build along with, matched to the chapter that teaches the
+   same idea: the GPU Glossary (Modal), Agentic AI from Scratch and AI
+   Engineering from Scratch. Each lesson was read from its public source on
+   GitHub, and each line says what it adds to the chapter. Row kind 'learn'. */
+const L = (title, who, url, why, hi) => ['learn', title, who, url, why, hi];
+const GG = 'https://modal.com/gpu-glossary/', AG = 'https://agentic-ai-from-scratch.vercel.app/lessons/', AE = 'https://aiengineeringfromscratch.com/learn/';
+const GGW = 'Modal GPU Glossary', AGW = n => 'Agentic AI from Scratch · ' + n, AEW = n => 'AI Engineering from Scratch · ' + n;
+
+/* the three from-scratch chapters (21.5, 22.5, 26.5): both halves, then the hands-on lessons */
+R.ch9t = [
+  C('DeepSeek-V3 Technical Report', 'DeepSeek-AI, December 2024', 'https://arxiv.org/abs/2412.19437',
+    'A real pre-training run in numbers: 14.8 trillion tokens on 2,048 GPUs, about 2.8 million GPU-hours. The loop in this chapter, at full size.',
+    'Ek asli pre-training run, numbers mein: 2,048 GPUs par 14.8 trillion tokens, lagbhag 2.8 million GPU-hours. Is chapter ka loop, poore size par.'),
+  P('Scaling Laws for Neural Language Models', 'Kaplan et al., OpenAI, 2020', 'https://arxiv.org/abs/2001.08361',
+    'Measured how the loss falls, smoothly and predictably, as models, data and computing grow. The scaling law in this chapter starts here.',
+    'Naapa ki models, data aur computing badhne par loss kaise girta hai, aaram se aur andaaze ke mutaabik. Is chapter ka scaling law yahin se shuru hota hai.'),
+  P('Training Compute-Optimal Large Language Models', 'Hoffmann et al., DeepMind, 2022', 'https://arxiv.org/abs/2203.15556',
+    'Found that the large models of the day had seen too little text for their size, and changed how labs split a training budget.',
+    'Paaya ki us samay ke bade models ne apne size ke hisaab se bahut kam text dekha tha, aur labs ka training budget baantne ka tareeka badal diya.'),
+  P('Direct Preference Optimization: Your Language Model is Secretly a Reward Model', 'Rafailov et al., 2023', 'https://arxiv.org/abs/2305.18290',
+    'Preference tuning straight from pairs of answers, with no separate scorer: the DPO in this chapter’s table.',
+    'Jawabon ke jodon se seedhe preference tuning, bina alag scorer ke: is chapter ki table wala DPO.'),
+  L('Optimization: the gradient descent family', AEW('01.08'), AE + 'math-foundations/optimization',
+    'Gradient descent, momentum and Adam built from scratch, and why a step too big bounces while one too small crawls.',
+    'Gradient descent, momentum aur Adam shuru se banaiye, aur dekhiye ki bahut bada step kyon uchhalta hai aur bahut chhota kyon reengta hai.'),
+  L('Pre-training a mini GPT (124M parameters)', AEW('10.04'), AE + 'llms-from-scratch/pre-training-mini-gpt',
+    'Train GPT-2 Small on one GPU in a few hours: 124 million weights, set by the same guess, score and nudge as this chapter.',
+    'Ek GPU par kuch ghanton mein GPT-2 Small train kijiye: 124 million weights, isi chapter ke guess, score aur nudge se set hote hain.'),
+  L('DPO: Direct Preference Optimization', AEW('10.08'), AE + 'llms-from-scratch/dpo',
+    'Why DPO replaced the three-model RLHF pipeline for many teams, and the single training loop that does the job.',
+    'Kai teams ke liye DPO ne teen models wali RLHF pipeline ki jagah kyon li, aur woh ek training loop jo yeh kaam karta hai.')
+];
+R.ch9g = [
+  C('vLLM: Easy, Fast, and Cheap LLM Serving with PagedAttention', 'vLLM team, UC Berkeley, June 2023', 'https://blog.vllm.ai/2023/06/20/vllm.html',
+    'The launch post of the serving software this chapter names: why the KV cache wasted most of its memory, and how small pages fixed it.',
+    'Is chapter mein bataye serving software ki launch post: KV cache apni zyaadatar memory kyon barbaad karta tha, aur chhote pages ne ise kaise theek kiya.'),
+  P('Efficient Memory Management for Large Language Model Serving with PagedAttention', 'Kwon et al., SOSP 2023', 'https://arxiv.org/abs/2309.06180',
+    'The paper behind vLLM. Keeping the KV cache in small pages lets one GPU batch many more users at once.',
+    'vLLM ke peeche ka paper. KV cache ko chhote pages mein rakhne se ek GPU ek saath kahin zyada users ko batch kar paata hai.'),
+  P('Roofline: an insightful visual performance model for multicore architectures', 'Williams, Waterman and Patterson, 2009', 'https://people.eecs.berkeley.edu/~kubitron/cs252/handouts/papers/RooflineVyNoYellow.pdf',
+    'One chart with a chip’s two limits, memory speed and maths speed. Every “memory-bound” you will hear about serving comes from it.',
+    'Ek chart jismein chip ki do seemaayein hain, memory ki speed aur hisaab ki speed. Serving ke baare mein suna har “memory-bound” isi se aata hai.'),
+  L('What does it mean to be memory-bound?', GGW, GG + 'perf/memory-bound',
+    'The sum behind this chapter’s calculator, done for a 1 TB model: one read of every weight per token sets the fastest speed.',
+    'Is chapter ke calculator ke peeche ka hisaab, 1 TB model ke liye: har token par har weight ka ek baar padhna sabse tez speed tay karta hai.'),
+  L('Roofline model', GGW, GG + 'perf/roofline-model',
+    'A GPU’s two roofs, memory and maths, drawn for real chips. Read it next to the arithmetic intensity row in this chapter’s table.',
+    'GPU ki do chhatein, memory aur hisaab, asli chips ke liye bani hui. Ise is chapter ki table mein arithmetic intensity wali line ke saath padhiye.'),
+  L('Inference optimization', AEW('10.12'), AE + 'llms-from-scratch/inference-optimization',
+    'Prefill and decode, then the KV cache, continuous batching, paged memory and speculative decoding, built one at a time.',
+    'Prefill aur decode, phir KV cache, continuous batching, paged memory aur speculative decoding, ek-ek karke banaye gaye.'),
+  L('Quantization: INT8, GPTQ, AWQ, GGUF', AEW('10.11'), AE + 'llms-from-scratch/quantization',
+    '140 GB at 16 bits and 35 GB at 4 bits, the same sums as this chapter, with the methods behind each format.',
+    '16 bits par 140 GB aur 4 bits par 35 GB, is chapter wale hi hisaab, har format ke peeche ke tareekon ke saath.')
+];
+R.ch13s = [AGENTS,
+  C('Spyware Injection Into Your ChatGPT’s Long-Term Memory (SpAIware)', 'Johann Rehberger, 2024', 'https://embracethered.com/blog/posts/2024/chatgpt-macos-app-persistent-data-exfiltration/',
+    'An instruction planted in ChatGPT’s memory came back in every later chat and sent its text to an attacker. The case behind this chapter’s warning about notebooks.',
+    'ChatGPT ki memory mein rakhi gayi ek instruction har agli chat mein laut aayi aur uska text attacker ko bhej diya. Is chapter ki notebook wali chetavani ke peeche ka case.'),
+  P('Large Language Models Cannot Self-Correct Reasoning Yet', 'Huang et al., ICLR 2024', 'https://arxiv.org/abs/2310.01798',
+    'Asked to review their own answers with nothing to check against, models rarely improved and sometimes broke right ones. Why this chapter’s check is code.',
+    'Bina kisi cheez se milaaye apne jawab jaanchne ko kaha gaya, to models kam hi sudhre aur kabhi sahi jawab bhi bigaad diye. Isiliye is chapter ki jaanch code hai.'),
+  P('Self-Refine: Iterative Refinement with Self-Feedback', 'Madaan et al., 2023', 'https://arxiv.org/abs/2303.17651',
+    'The other side: draft, feedback, revise improved many tasks. Read it with Huang et al. and ask what each critic had to check against.',
+    'Doosra pehlu: draft, feedback, sudhaar ne kai kaam behtar kiye. Ise Huang et al. ke saath padhiye aur poochhiye ki har critic ke paas milaane ko kya tha.'),
+  L('The agent loop in 120 lines', AGW('03.01'), AG + '03-the-agent-loop/01-the-agent-loop-in-120-lines/',
+    'This chapter’s loop with a real model switched in by two settings. Like these cells, it runs offline first, against a scripted model.',
+    'Is chapter ka loop, do settings se asli model ke saath. In cells ki tarah yeh bhi pehle offline chalta hai, ek scripted model ke saath.'),
+  L('Tool errors as observations', AGW('02.05'), AG + '02-tool-use/05-tool-errors-as-observations/',
+    'When a tool fails, its error is the only thing the model learns from. How to write errors a model can act on.',
+    'Jab tool fail hota hai, to uska error hi woh cheez hai jisse model seekhta hai. Aise errors kaise likhein jin par model kaam kar sake.'),
+  L('Reflection & self-critique', AGW('06.05'), AG + '06-planning-and-reasoning/05-reflection-self-critique/',
+    'Three critics measured on one task: none, the model judging itself, and a rubric in code. Only the rubric met every rule.',
+    'Ek kaam par teen critics naape gaye: koi nahi, model khud apne ko jaanchta hua, aur code mein ek rubric. Sirf rubric ne har niyam poora kiya.'),
+  L('Memory poisoning & hygiene', AGW('04.11'), AG + '04-memory-and-context/11-memory-poisoning-hygiene/',
+    'Checks when a lesson is saved and when it is read that keep a planted instruction out of an agent’s notebook, and what each check costs.',
+    'Save karte waqt aur padhte waqt ki jaanch jo ek chhupi instruction ko agent ki notebook se bahar rakhti hai, aur har jaanch ki keemat.')
+];
+R.ch13u = [
+  C('People + AI Guidebook: Explainability + Trust', 'Google PAIR', 'https://pair.withgoogle.com/chapter/explainability-trust/',
+    'How to show what an AI did and how sure it is, so that people trust it as much as it deserves: no more, and no less.',
+    'AI ne kya kiya aur woh kitna pakka hai, yeh kaise dikhaayein, taaki log us par utna hi bharosa karein jitna woh laayak hai: na zyaada, na kam.'),
+  C('Human-in-the-loop', 'LangGraph documentation', 'https://langchain-ai.github.io/langgraph/concepts/human_in_the_loop/',
+    'How a real framework pauses an agent for a yes, saves where it stopped, and carries on after the answer, even hours later.',
+    'Ek asli framework agent ko haan ke liye kaise rokta hai, kahan ruka yeh save karta hai, aur jawaab ke baad aage chalta hai, ghanton baad bhi.'),
+  AMERSHI,
+  L('Showing the work: step views', AGW('14.02'), AG + '14-agent-ux/02-showing-the-work-step-views/',
+    'Rules for turning a raw trace into lines people read: group the reads, never group changes or failures, and escape every string.',
+    'Kachchi trace ko padhne laayak lines banaane ke niyam: reads ko ek saath rakhiye, badlaav ya failures ko kabhi nahi, aur har string ko escape kijiye.'),
+  L('Approvals & undo', AGW('14.03'), AG + '14-agent-ux/03-approvals-undo/',
+    'Three kinds of undo, put back, reversed and impossible, and an approval card that shows the real arguments. This chapter’s table, built in Python.',
+    'Undo ki teen kismein, waapas rakhna, palatna aur namumkin, aur ek approval card jo asli arguments dikhata hai. Is chapter ki table, Python mein bani.'),
+  L('Human-in-the-loop: propose-then-commit', AEW('15.15'), AE + 'autonomous-systems/propose-then-commit',
+    'The approval step done properly: save the proposal, show what it touches and how to roll it back, act only on a yes, then check that it happened.',
+    'Approval step sahi tareeke se: proposal save kijiye, dikhaaiye woh kya chhoota hai aur use kaise roll back karein, sirf haan par kijiye, phir jaanchiye ki woh hua.'),
+  L('Background agents & notifications', AGW('14.06'), AG + '14-agent-ux/06-background-agents-notifications/',
+    'Which states send a notice now and which wait for a digest, so that people neither miss a decision nor mute the agent.',
+    'Kaun si states abhi notice bhejti hain aur kaun si digest ka intezaar karti hain, taaki log na koi faisla chookein, na agent ko mute karein.'),
+  L('Generative UI', AGW('14.07'), AG + '14-agent-ux/07-generative-ui/',
+    'The model proposes a screen as JSON, and a catalogue of built parts decides what may appear. Escaping and checking, and why you need both.',
+    'Model JSON mein screen propose karta hai, aur bane hue hisson ka catalogue tay karta hai ki kya dikh sakta hai. Escaping aur jaanch, aur dono kyon chahiye.')
+];
+
+/* the chapters that already teach the idea get the lesson that builds it */
+R.ch13a.push(P('Why Do Multi-Agent LLM Systems Fail?', 'Cemri et al., NeurIPS 2025', 'https://arxiv.org/abs/2503.13657',
+  'Sorted 1,642 runs of seven multi-agent systems into unclear jobs, lost handovers and missing checks. The study behind this chapter’s three groups.',
+  'Saat multi-agent systems ke 1,642 runs ko saaf na likhe kaam, kho gaye handovers aur gaayab jaanch mein baanta. Is chapter ke teen groups ke peeche ki study.'));
+R.ch11r.push(P('Corrective Retrieval Augmented Generation', 'Yan et al., 2024', 'https://arxiv.org/abs/2401.15884',
+  'Grade the passages, then refine, search again or give up: the method behind this chapter’s retrieval that checks itself.',
+  'Passages grade kijiye, phir sudhaariye, dobara search kijiye ya chhod dijiye: is chapter ki khud ko jaanchne wali retrieval ke peeche ka tareeka.'));
+R.ch11r.push(L('Corrective RAG loops', AGW('05.08'), AG + '05-agentic-rag/08-corrective-rag-loops/',
+  'Grade what retrieval returned before you write from it, search again when it is weak, and stop with “not found” when every source fails.',
+  'Retrieval jo laaya use likhne se pehle grade kijiye, kamzor ho to dobara search kijiye, aur jab har source fail ho to “not found” ke saath rukiye.'));
+R.ch16e.push(L('Reward hacking and Goodhart’s law', AEW('18.02'), AE + 'ethics-safety-alignment/reward-hacking-goodhart',
+  'Any optimiser strong enough to push a proxy score will find the gap between the score and what you wanted. The measured shape of that gap.',
+  'Koi bhi optimiser jo proxy score ko kaafi zor se badhaaye, score aur aapki asli chaah ke beech ki khaai dhoondh lega. Us khaai ka naapa hua roop.'));
+R.ch20d.push(
+  L('Little’s law', GGW, GG + 'perf/littles-law',
+    'Concurrency = latency × throughput: the one rule behind sizing a GPU, a server or a launch, stated in one line.',
+    'Concurrency = latency × throughput: GPU, server ya launch ka size tay karne ke peeche ka ek niyam, ek line mein.'),
+  L('Load testing LLM APIs: k6, LLMPerf, GenAI-Perf', AEW('17.22'), AE + 'infrastructure-and-production/load-testing-llm-apis',
+    'Why ordinary load testers miss streaming answers and token-level timing, and how to test a model’s API before launch day.',
+    'Saadhaaran load testers streaming jawab aur token ke star ki timing kyon chook jaate hain, aur launch se pehle model ke API ko kaise test karein.'),
+  L('Managed LLM platforms: Bedrock, Azure OpenAI, Vertex AI', AEW('17.01'), AE + 'infrastructure-and-production/managed-llm-platforms',
+    'Three clouds, three strategies: what each managed platform offers, how it is priced, and what it promises about your data.',
+    'Teen clouds, teen raaste: har managed platform kya deta hai, uski keemat kaise lagti hai, aur woh aapke data ke baare mein kya vaada karta hai.'));
+R.ch165.push(L('Differential privacy for LLMs', AEW('18.22'), AE + 'ethics-safety-alignment/differential-privacy-for-llms',
+  'The careful noise behind differential privacy, added to training itself, and what it costs in accuracy and computing.',
+  'Differential privacy ke peeche ka soch-samajh kar milaaya shor, khud training mein, aur iski keemat accuracy aur computing mein.'));
+R.ch17.push(L('Frontier safety frameworks: RSP, PF, FSF', AEW('18.18'), AE + 'ethics-safety-alignment/frontier-safety-frameworks-rsp-pf-fsf',
+  'The three makers’ frameworks side by side: the abilities each one tests for, and what must be in place before release.',
+  'Teeno banane walon ke frameworks ek saath: har ek kin kaabiliyaton ki jaanch karta hai, aur release se pehle kya lagna chahiye.'));
+R.ch15mm.push(
+  L('Diffusion models: DDPM from scratch', AEW('08.06'), AE + 'generative-ai/diffusion-ddpm-from-scratch',
+    'The noise-and-clear loop behind nearly every image and video model today, built step by step.',
+    'Aaj lagbhag har image aur video model ke peeche ka noise-aur-saaf-karne wala loop, step dar step bana hua.'),
+  L('Video generation', AEW('08.10'), AE + 'generative-ai/video-generation',
+    'The same idea with time added, and why a video takes ten to a hundred times the computing of a picture.',
+    'Wahi idea, samay jodkar, aur kyon video mein ek tasveer se das se sau guna zyaada computing lagti hai.'),
+  L('Watermarking: SynthID, Stable Signature, C2PA', AEW('18.23'), AE + 'ethics-safety-alignment/watermarking-synthid-stable-signature-c2pa',
+    'Marks hidden in the pixels, and signed records kept beside the file: what each one survives, and what strips it.',
+    'Pixels mein chhupe nishaan, aur file ke saath rakhe signed records: har ek kis cheez ko jhel leta hai, aur kya use mita deta hai.'));
+R.ch9.push(L('Writing a tool dispatcher', AGW('02.03'), AG + '02-tool-use/03-writing-a-tool-dispatcher/',
+  'The six steps between “the model asked for a tool” and “the function ran”, written once so every tool gets them.',
+  '“Model ne tool maanga” aur “function chala” ke beech ke chhah steps, ek baar likhe hue taaki har tool ko mil jaayein.'));
+R.ch115.push(
+  L('Inference metrics: TTFT, TPOT, ITL, goodput, P99', AEW('17.08'), AE + 'infrastructure-and-production/inference-metrics-goodput',
+    'Five numbers that say whether serving works, and why goodput, the share of requests that meet every speed target, matters most for a product.',
+    'Paanch numbers jo batate hain ki serving kaam kar rahi hai ya nahi, aur product ke liye goodput, yaani speed ke har target ko poora karne wali requests ka hissa, sabse zaroori kyon hai.'),
+  L('What does it mean to be memory-bound?', GGW, GG + 'perf/memory-bound',
+    'Why the time per token has a floor: every new token reads every weight once. Chapter 22.5 builds on it.',
+    'Har token ke samay ki ek nichli seema kyon hai: har naya token har weight ek baar padhta hai. Chapter 22.5 isi par aage badhta hai.'));
+R.ch13.push(L('Prompt injection, direct & indirect', AGW('12.02'), AG + '12-safety-and-security/02-prompt-injection-direct-indirect/',
+  'Filters catch the attacks you already thought of. Limits on what the agent can do after reading untrusted text catch the rest.',
+  'Filters woh hamle pakadte hain jinke baare mein aap pehle se soch chuke. Bharose ke bina wala text padhne ke baad agent kya kar sakta hai, us par seemaayein baaki ko pakadti hain.'));
+R.ch14.push(L('LLM-as-judge, carefully', AGW('11.04'), AG + '11-evaluation-and-observability/04-llm-as-judge-carefully/',
+  'A judge can agree with people 67% of the time and still have almost no skill. Measure it against human labels before you trust it.',
+  'Ek judge 67% baar logon se sehmat ho sakta hai aur phir bhi lagbhag koi hunar na rakhe. Bharosa karne se pehle use insaani labels se naapiye.'));
+R.ch10c.push(L('Context is the program', AGW('04.01'), AG + '04-memory-and-context/01-context-is-the-program/',
+  'The model knows only what is in the window now. Choosing what goes in, in what order, and what gets dropped is the real program.',
+  'Model sirf wahi jaanta hai jo abhi window mein hai. Kya andar jaaye, kis kram mein, aur kya hataya jaaye, yahi asli program hai.'));
+R.ch12t.push(L('Human approval gates', AGW('02.08'), AG + '02-tool-use/08-human-approval-gates/',
+  'Decide, call by call, whether a tool runs, waits for a person, or is refused, with rules written from what the model really gets wrong.',
+  'Har call par tay kijiye ki tool chale, kisi insaan ka intezaar kare, ya mana ho, un niyamon se jo model ki asli galtiyon se likhe gaye.'));
+R.ch13a.push(
+  L('Stop conditions & max steps', AGW('03.03'), AG + '03-the-agent-loop/03-stop-conditions-max-steps/',
+    'Every run ends for a reason. Name each one, give it its own stop, and when the budget runs out, still ask for a best answer.',
+    'Har run kisi wajah se khatam hota hai. Har wajah ka naam rakhiye, use apna stop dijiye, aur budget khatam ho jaaye tab bhi sabse achha jawab maangiye.'),
+  L('Orchestrator–worker', AGW('08.02'), AG + '08-multi-agent-systems/02-orchestrator-worker/',
+    'One agent plans, several work in parallel, one writes the answer: the most useful multi-agent pattern, and the easiest to overuse.',
+    'Ek agent plan karta hai, kai saath-saath kaam karte hain, ek jawab likhta hai: sabse kaam ka multi-agent pattern, aur sabse aasaani se zaroorat se zyada use hone wala.'));
+R.ch14p.push(L('Build an MCP server from scratch', AGW('07.03'), AG + '07-model-context-protocol/03-build-an-mcp-server-from-scratch/',
+  'An MCP server is a dispatcher with a contract. Build the small framework once, and every server after it is a few functions.',
+  'MCP server ek contract wala dispatcher hai. Chhota framework ek baar banaiye, aur uske baad har server bas kuch functions hai.'));
+R.ch16e.push(
+  L('Golden tasks & datasets', AGW('11.02'), AG + '11-evaluation-and-observability/02-golden-tasks-datasets/',
+    'Most eval bugs are dataset bugs. Write each task with a reference answer and known wrong answers, and check the set like code.',
+    'Zyaadatar eval bugs dataset ke bugs hote hain. Har task ko ek reference jawab aur jaane-pehchaane galat jawabon ke saath likhiye, aur set ko code ki tarah jaanchiye.'),
+  L('Eval-driven agent development', AEW('14.30'), AE + 'agent-engineering/eval-driven-agent-development',
+    'Evaluation as the outer loop that drives every other choice, in layers that run all the time, not as the last step.',
+    'Evaluation ek bahari loop ki tarah jo har doosra faisla chalata hai, aisi parton mein jo hamesha chalti hain, aakhri step ki tarah nahi.'));
+R.ch17o.push(L('Tracing with OpenTelemetry', AGW('11.06'), AG + '11-evaluation-and-observability/06-tracing-with-opentelemetry/',
+  'An agent’s run as a tree of spans, one for each model call and tool call, with the standard names any tracing tool can read.',
+  'Agent ka run spans ke ek ped ki tarah, har model call aur tool call ke liye ek, un standard naamon ke saath jo koi bhi tracing tool padh sake.'));
 
 window.READING = R;
 })();

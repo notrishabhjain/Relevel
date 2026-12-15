@@ -281,8 +281,6 @@ Object.assign(window.HING = window.HING || {}, {
     'Control … evidence yeh hoga … woh hai / nahi hai kyunki …',
   'The gap between what is claimed and the evidence is your real risk. A risk register is there to track that gap.':
     'Jo kaha gaya hai aur evidence ke beech ka gap hi aapka asli risk hai. Risk register isi gap ko dekhne ke liye hota hai.',
-  'To sum up: the model trusts everything it reads, so the system around it has to build the fence. Retrieved content is untrusted input. Give every agent only the tools it needs. And write a test next to every control, so your register holds evidence, not just good intentions.':
-    'Toh seedhi baat: model jo bhi padhta hai us par bharosa karta hai, isliye uske aas-paas ke system ko baad banani padti hai. Retrieved content untrusted input hai. Har agent ko sirf utne tools dijiye jitne uski zaroorat hai. Aur har control ke saath ek test likhiye, taaki aapke register mein sirf achhi niyat nahi, evidence bhi ho.',
   'Next, in Chapter 32, you will turn this technical system into a product specification, a recipe card for the product.':
     'Agle Chapter 32 mein aap is technical system ko ek product specification mein badlenge, yaani product ke liye recipe card.',
 });
