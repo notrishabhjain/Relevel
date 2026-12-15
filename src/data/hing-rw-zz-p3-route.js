@@ -126,8 +126,8 @@ Object.assign(window.HING = window.HING || {}, {
     "Workflows, agents, standard plug, tasveerein aur awaaz",
   "A workflow, a bounded agent, a tool access policy, and the numbers you posted.":
     "Ek workflow, ek seemit agent, tool access policy, aur aapke post kiye numbers.",
-  "You chain tools into workflows and agents with limits, connect them the standard way, and add more kinds of input.":
-    "Aap tools ko seemaon ke saath workflows aur agents mein jodte hain, unhe standard tareeke se connect karte hain, aur zyada tarah ke input jodte hain.",
+  "You chain tools into workflows and agents with limits, design what people see while they work, connect them the standard way, and add more kinds of input.":
+    "Aap tools ko seemaon ke saath workflows aur agents mein jodte hain, design karte hain ki unke kaam karte waqt log kya dekhte hain, unhe standard tareeke se connect karte hain, aur zyada tarah ke input jodte hain.",
   "Built agents are the proof the hardest door asks for. You publish the numbers.":
     "Bane hue agents woh saboot hain jo sabse mushkil darwaza maangta hai. Aap numbers publish karte hain.",
   "Gates, traces, security and the spec":
