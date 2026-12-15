@@ -245,7 +245,7 @@ window.PROJECT = {
       ] },
     { id: 's10', title: 'Build it properly',
       chapters: ['ch8f', 'ch9t', 'ch9m', 'ch9g', 'ch10c', 'ch11r', 'ch12t', 'ch13a', 'ch13s', 'ch13u', 'ch14p', 'ch15mm', 'ch16e'],
-      plain: 'You move from experiments to engineering. You set up one test harness (a ready test rig) kept in Git, and choose a model with a back-up. You plan what the model sees and design the gateway. Then you build a workflow that can propose but not act alone, and compare it with an agent. After that you write an access policy for tools and plan for images and voice. Last, you build a release gate.',
+      plain: 'You move from experiments to engineering. You set up one test harness (a ready test rig) kept in Git, and choose a model with a back-up. You plan what the model sees and design the gateway. Then you build a workflow that can propose but not act alone, compare it with an agent, and design what people see while it works. After that you write an access policy for tools and plan for images and voice. Last, you build a release gate.',
       endWith: [
         'A test harness in Git that runs the answer key and prints the scoreboard',
         'A model choice with a named back-up',

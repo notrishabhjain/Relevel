@@ -1451,9 +1451,9 @@ export const WEEKS = [
    "small-publish"
   ],
   "light": false,
-  "why": "In Week 13 a model called one tool. This week you chain tools into workflows and agents. An agent is a helper with a list of errands and a step limit. You set limits on what they may do alone.",
+  "why": "In Week 13 a model called one tool. This week you chain tools into workflows and agents. An agent is a helper with a list of errands and a step limit. You set limits on what they may do alone, and design what people see while they work.",
   "job": "Built agents are the proof that the hardest door asks for. You build a workflow and an agent, and you publish the numbers.",
-  "mins": 310,
+  "mins": 312,
   "steps": [
    {
     "id": "b:36-workflows-agents-and-the-standard-plug.html",
@@ -1462,7 +1462,7 @@ export const WEEKS = [
     "n": 36,
     "title": "Workflows, Agents and the Standard Plug",
     "titleHi": "Workflows, Agents Aur Standard Plug",
-    "mins": 15,
+    "mins": 17,
     "what": "Read the story. The page ticks itself when you reach the end."
    },
    {
@@ -1529,7 +1529,7 @@ export const WEEKS = [
   "light": false,
   "why": "Last week’s agents need a standard way to reach tools. So this week starts with that plug. More kinds of input mean more ways to fail. So you also turn your answer keys into a release gate, and decide what to watch after launch.",
   "job": "Release gates and standard tool connections show you can run AI, not only specify it. Both are in this week.",
-  "mins": 319,
+  "mins": 321,
   "steps": [
    {
     "id": "c:ch14p",
@@ -1547,7 +1547,7 @@ export const WEEKS = [
     "n": 37,
     "title": "Pages, Pictures and Voices",
     "titleHi": "Pages, Tasveerein Aur Awaazein",
-    "mins": 8,
+    "mins": 10,
     "what": "Read the story. The page ticks itself when you reach the end."
    },
    {
@@ -2835,7 +2835,7 @@ export const EXP_WEEKS = [
   "ship": "A workflow, a bounded agent, a tool access policy, and the numbers you posted.",
   "how": [],
   "light": false,
-  "why": "You chain tools into workflows and agents with limits, connect them the standard way, and add more kinds of input.",
+  "why": "You chain tools into workflows and agents with limits, design what people see while they work, connect them the standard way, and add more kinds of input.",
   "job": "Built agents are the proof the hardest door asks for. You publish the numbers.",
   "mins": 480,
   "steps": [
