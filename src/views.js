@@ -563,7 +563,8 @@ function skillMap(rows, title){
   const data=rows.map(r=>{
     const sk=r.skills, tested=sk.filter(s=>eng.skillState(st,s.id).n>0);
     const m=sk.length?sk.reduce((a,s)=>a+eng.shown(st,s.id),0)/sk.length:0;
-    return {name:r.name, m, L:eng.levelOf(m), tested:tested.length, n:sk.length};
+    const L=Math.round(sk.reduce((a,s)=>a+eng.earned(st,s.id).level,0)/(sk.length||1));
+    return {name:r.name, m, L, tested:tested.length, n:sk.length};
   });
   const live=data.filter(d=>d.tested>0);
   const focus=live.length?live.reduce((a,d)=>d.m<a.m?d:a):null;
@@ -598,7 +599,7 @@ function skills(){
       h('a',{class:'t',href:'#/practice/domain/'+d.id,text:'drill →'})]));
     sec.appendChild(h('div',{class:'skrows'},sk.map(s=>{
       const m=eng.shown(st,s.id), stt=eng.skillState(st,s.id);
-      const L=eng.levelOf(m);
+      const EL=eng.earned(st,s.id), L=EL.level;
       const dueN=(eng.bySkill[s.id]||[]).filter(i=>{const c=st.srs[i.id];return c&&c.due&&c.due<=Date.now();}).length;
       return h('a',{class:'skrow',href:'#/skill/'+s.id},[
         h('span',{class:'skid',text:s.id}),
@@ -607,7 +608,7 @@ function skills(){
         dueN?h('span',{class:'pill red',text:dueN+' due'}):null,
         h('span',{class:'skm'},[meter(m,m>=70?'ok':m>=45?'':'low'),
           h('span',{class:'skpct',text:stt.n?pct(m):'—'})]),
-        h('span',{class:'pill lv'+L,text:'L'+L})]);
+        h('span',{class:'pill lv'+L,text:'L'+L,title:EL.why?TR(EL.why):''})]);
     })));
     w.appendChild(sec);
   });
@@ -618,7 +619,7 @@ function skillPage(id){
   const st=S(), eng=E(), s=eng.SK[id];
   const w=h('div',{class:'wrap'});
   if(!s){w.appendChild(h('p',{class:'empty',text:'Unknown skill.'}));return w;}
-  const m=eng.shown(st,id), stt=eng.skillState(st,id), L=eng.levelOf(m);
+  const m=eng.shown(st,id), stt=eng.skillState(st,id), EL=eng.earned(st,id), L=EL.level;
   const dom=window.DOMAINS.find(d=>d.id===s.d);
 
   w.appendChild(h('header',{class:'chead'},[
@@ -632,6 +633,8 @@ function skillPage(id){
     tile('answered',stt.n,''),
     tile('accuracy',stt.n?pct(stt.ok/stt.n*100):'—',stt.n&&stt.ok/stt.n>=0.75?'ok':''),
     tile('to next level',L>=4?'at ceiling':Math.max(0,Math.ceil(eng.nextBand(m)-m))+' pts','')]));
+  if(EL.why) w.appendChild(h('div',{class:'callout'},[h('span',{class:'lbl',text:TR('Level held back')}),
+    h('p',{text:TR('Your score would give L')+EL.raw+TR(', but a level has to be earned. ')+TR(EL.why)})]));
 
   if(stt.hist.length>1) w.appendChild(h('div',{class:'card'},[
     h('span',{class:'lbl',text:'Mastery over time'}),trendChart(stt.hist)]));

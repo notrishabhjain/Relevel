@@ -55,7 +55,9 @@ async function probe(){
     available = !!(r.ok && r.body && r.body.ok);
     if(available) available = { signIn: !!r.body.signIn,
       database: !!r.body.database, dbReady: !!r.body.dbReady, dbError: r.body.dbError || null,
-      deviceSignIn: !!r.body.deviceSignIn, llm: r.body.llm || null };
+      deviceSignIn: !!r.body.deviceSignIn,
+      /* the model relay is not reachable from the app's own address (src/apishim.js sends only account calls), so the app calls providers directly */
+      llm: isApp() ? null : (r.body.llm || null) };
   }catch(e){ available = false; }
   return available;
 }

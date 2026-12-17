@@ -2740,6 +2740,75 @@ console.log('\n— phones and tablets: nothing wider than the screen, controls a
   ok(!wide.length, 'no page scrolls sideways on a phone, a tablet held upright or a tablet held sideways', wide.join(', '));
 }
 
+console.log('\n— tutoring by questions: earned levels, a narrower question, a question from earlier, and the AI tutor —');
+{
+  const ctx = await browser.newContext({ viewport: { width: 1100, height: 900 }, serviceWorkers: 'block' });
+  /* a model that plays the tutor: it asks, then reports levels, trying to jump straight to 5 */
+  let calls = [];
+  await ctx.route('https://generativelanguage.googleapis.com/**', async r => {
+    const body = JSON.parse(r.request().postData() || '{}'); calls.push(body);
+    const last = body.messages[body.messages.length - 1].content;
+    const reply = /quick answer/i.test(body.messages[0].content) ? 'A token is a small piece of text.' : 'What is a token?\nSTATE: {"levels":[5,5,5]}';
+    r.fulfill({ contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify({ choices: [{ message: { content: reply } }] }) });
+  });
+  await ctx.route('**/*', r => { const u = r.request().url(); return u.startsWith(B) || u.startsWith('https://generativelanguage.googleapis.com') ? r.fallback() : r.abort(); });
+  const pg = await ctx.newPage(); const errs = []; pg.on('pageerror', e => errs.push(e.message));
+  await pg.goto(B + '/app/#/skills'); await pg.waitForFunction(() => window.STORE && window.ENG);
+  /* earned levels: a high score alone is not a level */
+  const lv = await pg.evaluate(() => {
+    const E = window.ENG, st = window.STORE.S, id = window.SKILLS[0].id, items = E.bySkill[id].filter(i => i.type === 'mcq');
+    const out = {}; const day = 86400000;
+    const rec = (it, ago) => { st.att.push({ t: Date.now() - ago, i: it.id, sk: id, k: 1, c: .75, ms: 1000, d: it.diff }); };
+    st.sk[id] = { m: 90, n: 4, ok: 4, last: Date.now(), hist: [], peak: 90 };
+    out.none = E.earned(st, id).level;
+    rec(items[0], 0); out.one = E.earned(st, id).level;
+    rec(items[1], 0); out.two = E.earned(st, id).level;
+    rec(items[0], 2 * day); st.att.sort((a, b) => a.t - b.t); rec(items[0], 0);   // the first item again, after a gap
+    out.spaced = E.earned(st, id).level; out.why = E.earned(st, id).why; out.raw = E.earned(st, id).raw;
+    return out;
+  });
+  ok(lv.none === 0 && lv.one === 1 && lv.two === 2 && lv.spaced === 3 && lv.raw === 4 && /Authoritative/.test(lv.why || ''), 'a level is earned: held at Aware, Working, then Proficient until the evidence is there', JSON.stringify(lv));
+  /* the narrower question */
+  await boot(pg, '#/ch/ch13a'); { const a = await pg.$('.lsall'); if (a) { await a.click(); await pg.waitForTimeout(500); } }
+  await pg.evaluate(() => window.CHAPTERS.find(c => c.id === 'ch26-replan') || 0);
+  const lad = await pg.evaluate(() => { const c = window.CHAPTERS.find(x => x.id === 'ch13a'); const b = (c.story || []).find(x => Array.isArray(x) && x[0] === 'pred' && x[1].id === 'ch26-replan'); return b && b[1].ladder ? b[1].ladder.length : 0; });
+  ok(lad === 1, 'a prediction carries a narrower follow-up question', String(lad));
+  await pg.locator('.cp-pred input, .cp-pred textarea').first().fill('replan'); await pg.locator('.cp-pred button.primary').first().click();
+  await pg.waitForSelector('.ladder');
+  ok(await pg.locator('.ladder button:has-text("Show a strong answer")').isDisabled(), 'the answer waits until you have tried');
+  await pg.fill('.ladder textarea', 'It wastes calls and acts on a false fact.'); await pg.locator('.ladder button:has-text("Show a strong answer")').click();
+  ok(await pg.locator('.ladder .why').count() === 1, 'and then shows a strong answer');
+  /* a question from earlier: once a day, never from the chapter you are in */
+  const pop = await pg.evaluate(() => { const E = window.ENG, st = window.STORE.S;
+    const sk = window.SKILLS.find(s => !(s.ch || []).some(x => String(x) === '1' || String(x) === '1.5') && E.bySkill[s.id].some(i => i.type === 'mcq'));
+    const it = E.bySkill[sk.id].find(i => i.type === 'mcq'); E.submit(st, it, it.ans, 0.75, 1000, null); delete st.pop; window.STORE.save(); return { sk: sk.id, id: it.id }; });
+  await boot(pg, '#/ch/ch1'); { const a = await pg.$('.lsall'); if (a) { await a.click(); await pg.waitForTimeout(500); } }
+  await pg.waitForSelector('.popquiz', { timeout: 8000 });
+  ok(await pg.locator('.popquiz').count() === 1 && /earlier/i.test(await pg.locator('.popquiz .cplbl').textContent()), 'a question from an earlier chapter turns up at the end of a lesson, with no warning');
+  await pg.locator('.popquiz .opt').first().click(); await pg.locator('.popquiz .conf').nth(1).click(); await pg.locator('.popquiz .primary.big').click();
+  await boot(pg, '#/ch/ch1'); { const a = await pg.$('.lsall'); if (a) { await a.click(); await pg.waitForTimeout(500); } }
+  ok(await pg.locator('.popquiz').count() === 0, 'and only one a day');
+  /* the tutor: guard first, then a model that overreaches */
+  await pg.evaluate(() => localStorage.setItem('aifz.llm', JSON.stringify({ provider: 'gemini', keys: { gemini: 'k' }, route: 'direct' })));
+  await boot(pg, '#/ch/ch1'); { const a = await pg.$('.lsall'); if (a) { await a.click(); await pg.waitForTimeout(500); } }
+  await pg.locator('details.tutorfold > summary').click();
+  ok(await pg.locator('.tutor button:has-text("Quick answer")').count() === 1 && await pg.locator('.tutor button:has-text("Teach me properly")').count() === 1, 'the tutor asks whether you want a quick answer or to be taught before it starts');
+  ok(calls.length === 0, 'and spends nothing until you choose');
+  await pg.locator('.tutor button:has-text("Teach me properly")').click();
+  await pg.waitForSelector('.tutor .tmsg.a', { timeout: 10000 });
+  ok(calls.length === 1 && /ONE question at a time/.test(calls[0].messages[0].content) && /STATE:/.test(calls[0].messages[0].content), 'teaching mode sends the Socratic rules and the chapter’s goals');
+  ok(!/STATE:/.test(await pg.locator('.tutor .tmsg.a').first().textContent()), 'the level report is taken off the message and not shown');
+  const lvl = await pg.evaluate(() => { const s = window.STORE.S.tutor.ch1; return s.lv.slice(); });
+  ok(lvl.every(v => v <= 1), 'levels rise one step at a time, however much the model claims', JSON.stringify(lvl));
+  await pg.fill('.tutor textarea', 'A token is a piece of text.'); await pg.click('.tutor button.primary');
+  await pg.waitForFunction(() => document.querySelectorAll('.tutor .tmsg').length >= 3, null, { timeout: 10000 });
+  ok(await pg.evaluate(() => window.STORE.S.tutor.ch1.msgs.length >= 3), 'the session is kept in your progress, so it follows you to other devices');
+  ok(await pg.locator('.tutor pre.tmap').isVisible(), 'a skill map shows where you stand');
+  await pg.locator('.tutor button:has-text("Start over")').click().catch(() => {}); 
+  ok(!errs.length, 'no page errors while tutoring', errs.join(' | '));
+  await ctx.close();
+}
+
 console.log('\n— the Android app signs in with a code and syncs with the website —');
 {
   /* The app's own address has no server, so its account calls go to the real site (src/apishim.js).
@@ -2760,6 +2829,7 @@ console.log('\n— the Android app signs in with a code and syncs with the websi
   const pg = await ctx.newPage(); const errs = []; pg.on('pageerror', e => errs.push(e.message));
   await pg.goto(B + '/app/#/data'); await pg.waitForFunction(() => window.STORE && window.AIFZ_API);
   ok(await pg.evaluate(() => window.AIFZ_API.base === 'https://relevel-ai.vercel.app'), 'in the app, account calls are pointed at the real site');
+  ok(await pg.evaluate(async () => { const a = await window.REMOTE.probe(); return a && a.llm === null; }), 'but the model relay is not used from the app, which calls providers directly');
   await pg.waitForSelector('button:has-text("Sign in with GitHub")', { timeout: 15000 });
   ok(true, 'the data page offers GitHub sign-in in the app');
   await pg.click('button:has-text("Sign in with GitHub")');

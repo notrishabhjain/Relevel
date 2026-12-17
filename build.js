@@ -121,6 +121,7 @@ const js = [
   'src/atlas.js',
   'src/play.js',
   'src/views.js',
+  'src/tutor.js',
   'src/app.js'
 ];
 /* The reading edition (book/) is built beside the app. The app only needs to

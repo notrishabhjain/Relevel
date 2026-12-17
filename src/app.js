@@ -88,7 +88,9 @@ const defaults=()=>({done:{},notes:{},grades:{},marks:{},later:{},pred:[],card:{
      chapter's code, the cells you have run (so Restore can rebuild the session
      after a reload), your own cells per chapter, and the playground's runs.
      The API key is never in here: it stays in this browser (src/llm.js). */
-  py:{}, play:{}
+  py:{}, play:{},
+  tutor:{},   // the AI tutor's sessions, per chapter (src/tutor.js)
+  pop:{}      // the day of the last question from earlier, shown without warning
 });
 let S=defaults();
 let raw0=null;
@@ -651,6 +653,23 @@ function cpPredict(o){
       box.appendChild(h('div',{class:'why'},[
         h('span',{class:'lbl',text:'What actually happens'}),h('p',{html:T(o.reveal)})]));
       if(o.then)box.appendChild(h('p',{class:'prose cpthen',html:T(o.then)}));
+      /* A narrower question, from the reveal. A tutor asks the next, smaller
+         question rather than a bigger one; the answer comes after you try. */
+      if(o.ladder&&o.ladder.length){
+        const lad=h('div',{class:'ladder'},[h('span',{class:'lbl',text:T('A narrower question')})]);
+        const step=i=>{
+          if(i>=o.ladder.length) return;
+          const q=o.ladder[i];
+          const ta=h('textarea',{rows:2,placeholder:T('Your answer in a sentence')});
+          const show=h('button',{class:'sm',type:'button',disabled:'true'},T('Show a strong answer'));
+          ta.addEventListener('input',()=>{show.disabled=ta.value.trim().length<8;});
+          show.addEventListener('click',()=>{ta.disabled=true;show.remove();
+            lad.appendChild(h('div',{class:'why'},[h('p',{html:T(q[1])})]));step(i+1);});
+          lad.append(h('p',{class:'prose cpq',html:T(q[0])}),ta,show);
+        };
+        step(0);
+        box.appendChild(lad);
+      }
       box.appendChild(h('button',{class:'sm',onclick:()=>{delete S.cp[o.id];save();draw();refreshCpBars();}},
         'Predict again'));
       return;
@@ -666,6 +685,32 @@ function cpPredict(o){
   }
   draw();
   return box;
+}
+
+/* One question from earlier in the course, at the end of a lesson, with no
+   notice beforehand: what you can still do cold is what you know. At most one
+   a day. It is never from the chapter you are in, and a miss lowers the score
+   (and so the level) like any other answer. */
+function popQuiz(c){
+  const eng=window.ENG, V=window.VIEWS;
+  if(!eng||!V||!V.questionCard) return null;
+  S.pop=S.pop||{};
+  const day=new Date().toISOString().slice(0,10);
+  if(S.pop.day===day) return null;
+  const here=new Set((window.SKILLS||[]).filter(s=>(s.ch||[]).some(x=>String(x)===String(c.num))).map(s=>s.id));
+  const mcq=i=>i.type==='mcq'&&!here.has(i.sk);
+  let pool=eng.dueList(S).filter(mcq);
+  if(!pool.length){
+    const tested=(window.SKILLS||[]).filter(s=>!here.has(s.id)&&eng.skillState(S,s.id).n>0)
+      .sort((a,b)=>eng.shown(S,a.id)-eng.shown(S,b.id));
+    for(const s of tested){ const its=(eng.bySkill[s.id]||[]).filter(mcq); if(its.length){ pool=[its[Math.floor(Math.random()*its.length)]]; break; } }
+  }
+  if(!pool.length) return null;
+  pool.sort((a,b)=>((S.srs[a.id]||{}).due||0)-((S.srs[b.id]||{}).due||0));
+  return h('section',{class:'popquiz'},[
+    h('span',{class:'cplbl',text:T('A question from earlier')}),
+    h('p',{class:'dim small',text:T('No warning, on purpose. What you can still do cold is what you know.')}),
+    V.questionCard(pool[0],{inline:true,showSkill:false,onAnswered:()=>{S.pop={day};save();}})]);
 }
 
 /* A small piece of work, done here, kept. Not graded — the point is that you
@@ -1673,6 +1718,9 @@ function renderChapter(c){
   else if(next)doneRow.appendChild(h('a',{class:'chip',href:'#/ch/'+next.id,
     text:T('Next')+': '+next.num+'. '+T(next.title)+' →'}));
   cs.appendChild(doneRow);
+  /* a question from earlier, without warning; then the optional AI tutor */
+  try{ if(window.TUTOR) cs.insertBefore(window.TUTOR.card(c),cs.firstChild); }catch(e){}
+  try{ const pq=popQuiz(c); if(pq) cs.insertBefore(pq,cs.firstChild); }catch(e){}
   const guard=h('div',{style:'margin-top:.8rem',html:sittingGuard()});
   further.appendChild(guard);
   cs.appendChild(further);

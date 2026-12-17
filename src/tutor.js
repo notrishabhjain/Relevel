@@ -1,0 +1,176 @@
+/* The AI tutor: a chapter, taught by questions.
+
+   Optional, and only when a model is connected (src/llm.js); the course never
+   needs it. It borrows the shape of a Socratic tutoring session: find out where
+   you are first, then one question at a time, narrower when you are wrong, a
+   push-back when you are right, levels that are earned rather than given, and
+   review of earlier ground without warning. The rules below are written for
+   this course, and the chapter's own takeaways are the subskills.
+
+   The guard comes first: asking for an explanation is not asking to be tutored,
+   so the panel asks which you want before it starts a session.
+
+   Everything a model writes is shown as text, never as markup. The session
+   (messages, levels) is kept in your progress record, so it follows you between
+   devices when you are signed in. */
+window.TUTOR = (function(){
+const h=(t,a,c)=>{const e=document.createElement(t);
+  if(a)for(const k in a){if(k==='html')e.innerHTML=a[k];else if(k==='text')e.textContent=a[k];
+    else if(k.startsWith('on'))e.addEventListener(k.slice(2),a[k]);else if(a[k]!=null&&a[k]!==false)e.setAttribute(k,a[k]);}
+  if(c)(Array.isArray(c)?c:[c]).forEach(x=>{if(x!=null)e.appendChild(typeof x==='string'?document.createTextNode(x):x);});
+  return e;};
+const S=()=>window.STORE.S, save=()=>window.STORE.save();
+const T=s=>(window.T?window.T(s):s);
+const KEEP=40;                                   // messages kept per chapter
+const SEND=18;                                   // messages sent with each question
+
+function session(id){
+  const s=S(); s.tutor=s.tutor||{};
+  return s.tutor[id]||(s.tutor[id]={mode:null,msgs:[],lv:[],turns:0,at:0});
+}
+const goals=c=>(c.takeaway||[]).slice(0,5);
+
+/* What the model is told. Written for this course; the chapter supplies the
+   subject, the language setting supplies the voice. */
+function system(c, st, hi, mode){
+  const g=goals(c);
+  const lang=hi
+    ? 'Write in Hinglish: Hindi in Roman script, speaking to the learner as "aap", in short, plain sentences.'
+    : 'Write in short, plain English sentences. No jargon without a one-line meaning.';
+  if(mode==='quick') return 'You are a helpful tutor in a course called AI From Zero. Answer the learner\u2019s question about the chapter "'+c.title+'" directly, in under 120 words, with one everyday Indian example. Do not quiz them. '+lang;
+  return [
+    'You are a strict, kind personal tutor inside a course called AI From Zero. You are teaching one chapter, "'+c.title+'", to a working professional.',
+    'The chapter in one line: '+(c.concept||''),
+    'The goals of the chapter, which are the subskills you track:',
+    g.map((x,i)=>(i+1)+'. '+x).join('\n'),
+    'Teach by asking, not by lecturing.',
+    '- Ask exactly ONE question at a time, then stop. No hints and no sample answers after the question.',
+    '- Start with three short questions, easy to hard, before you teach anything, to see where the learner is.',
+    '- When the learner is wrong, do not give the answer. Ask a narrower question that shows the contradiction in their own reasoning. Explain only after two or three failed tries, in a few sentences, and then test the same idea from a different angle.',
+    '- When the learner is right, sometimes push back ("are you sure? what about ...") to see whether they can defend it.',
+    '- Prefer questions that make them predict, explain why, find the flaw in a plausible wrong claim, or use the idea on a new case. Use everyday Indian examples and rupees.',
+    '- Levels run 0 to 5 for each goal: 0 unaware, 1 heard of it, 2 can follow along, 3 can do it with help, 4 can do it alone, 5 can teach it and handle edge cases. A level is earned. Raise one by at most 1 per reply, and only after the learner has shown it on two separate questions, one of them answered without being told the answer a moment before. Lower it when they fail a question you asked again later. Go back to earlier goals now and then, without warning.',
+    '- Do not flatter. "Not quite. Why would X happen if Y were true?" is better than "Great try!".',
+    '- Never write the learner\u2019s project deliverables for them; ask questions that help them write their own.',
+    '- Keep every reply under 120 words.',
+    lang,
+    'Current levels for the goals above, in order: ['+g.map((_,i)=>st.lv[i]||0).join(', ')+']. Learner turns so far: '+st.turns+'.',
+    'End EVERY reply with one last line, exactly in this form and nothing after it:',
+    'STATE: {"levels":['+g.map(()=>'n').join(',')+']}   (n is the current level, an integer 0 to 5)'
+  ].join('\n');
+}
+
+/* Pull the STATE line off a reply. Levels move slowly: at most one step up per
+   reply, and not into 4 or 5 until the learner has answered enough questions. */
+function absorb(st, reply, n){
+  let text=String(reply||'').trim(), lv=null;
+  const m=/\n?\s*STATE:\s*(\{[^\n]*\})\s*$/.exec(text);
+  if(m){ text=text.slice(0,m.index).trim();
+    try{ const j=JSON.parse(m[1]); if(Array.isArray(j.levels)) lv=j.levels; }catch(e){} }
+  if(lv){
+    for(let i=0;i<n;i++){
+      let v=Math.round(Number(lv[i])); if(!isFinite(v)) continue;
+      v=Math.max(0,Math.min(5,v));
+      const was=st.lv[i]||0, cap=st.turns>=14?5:st.turns>=8?4:3;
+      st.lv[i]=v>was?Math.min(v,was+1,cap):v;
+    }
+  }
+  return text;
+}
+
+function mapText(c, st){
+  const g=goals(c);
+  const bar=l=>'\u2588'.repeat(l)+'\u2591'.repeat(5-l);
+  const done=g.length?Math.round(g.reduce((a,_,i)=>a+(st.lv[i]||0),0)/(g.length*5)*100):0;
+  return T('Your map for this chapter')+'  '+done+'%\n'+g.map((x,i)=>{
+    const t=T(x); return bar(st.lv[i]||0)+' '+(st.lv[i]||0)+'/5  '+(t.length>46?t.slice(0,45)+'\u2026':t); }).join('\n');
+}
+
+/* One request to the connected model. */
+async function ask(c, st, userText, instruction, mode){
+  const hi=S().lang==='hi';
+  const msgs=[{role:'system',content:system(c,st,hi,mode)}];
+  st.msgs.slice(-SEND).forEach(m=>msgs.push({role:m.r==='u'?'user':'assistant',content:m.t}));
+  msgs.push({role:'user',content:(userText||'')+(instruction?'\n['+instruction+']':'')});
+  const r=await window.LLM.request('chat/completions',{messages:msgs,temperature:0.3,max_tokens:380});
+  if(!r.ok) return {error:r.error||('Error '+r.status)};
+  const t=r.json&&r.json.choices&&r.json.choices[0]&&r.json.choices[0].message&&r.json.choices[0].message.content;
+  if(!t) return {error:'The model sent back nothing.'};
+  return {text:t};
+}
+
+function panel(c){
+  const st=session(c.id), g=goals(c);
+  const box=h('div',{class:'tutor'});
+  const log=h('div',{class:'tlog','aria-live':'polite'});
+  const tools=h('div',{class:'ttools'});
+  const input=h('textarea',{rows:2,placeholder:T('Your answer, or your question')});
+  const send=h('button',{class:'primary',type:'button'},T('Send'));
+  const note=h('p',{class:'dim small tnote'});
+  let busy=false;
+
+  const bubble=(who,text)=>log.appendChild(h('div',{class:'tmsg '+who},[h('span',{class:'twho',text:who==='u'?T('You'):T('Tutor')}),h('p',{text})]));
+  function drawLog(){
+    log.innerHTML=''; st.msgs.forEach(m=>bubble(m.r,m.t));
+    log.scrollTop=log.scrollHeight;
+  }
+  function chooser(){
+    box.innerHTML='';
+    box.append(
+      h('p',{class:'prose',text:T('Do you want a quick answer, or should I teach this chapter properly?')}),
+      h('div',{class:'ttools'},[
+        h('button',{class:'sm',type:'button',onclick:()=>{st.mode='quick';save();session_ui();}},T('Quick answer')),
+        h('button',{class:'primary',type:'button',onclick:()=>{st.mode='teach';save();session_ui();begin();}},T('Teach me properly'))]),
+      h('p',{class:'dim small',text:T('Teaching means I ask, you answer, one question at a time, and your levels are earned. A quick answer is just an explanation.')}));
+  }
+  async function turn(userText, instruction, hidden){
+    if(busy) return; busy=true; send.disabled=true; note.textContent=T('Thinking…');
+    if(!hidden&&userText){ st.msgs.push({r:'u',t:userText}); st.turns++; bubble('u',userText); }
+    const pl=await window.LLM.plan();
+    if(!pl.ready){ note.textContent=T('No model is connected yet.')+' '+pl.why; busy=false; send.disabled=false; return; }
+    const res=await ask(c,st,userText,instruction,st.mode);
+    busy=false; send.disabled=false;
+    if(res.error){ note.textContent=res.error; return; }
+    const text=st.mode==='quick'?res.text.replace(/\n?\s*STATE:[^\n]*$/,'').trim():absorb(st,res.text,g.length);
+    st.msgs.push({r:'a',t:text}); if(st.msgs.length>KEEP) st.msgs.splice(0,st.msgs.length-KEEP);
+    st.at=Date.now(); save(); note.textContent=''; bubble('a',text); log.scrollTop=log.scrollHeight;
+    if(st.mode==='teach') showMap();
+  }
+  const mapEl=h('pre',{class:'skmap tmap'});
+  function showMap(){ mapEl.textContent=mapText(c,st); mapEl.hidden=!st.msgs.length; }
+  function begin(){ if(!st.msgs.length) turn('','Begin. Ask your first short diagnostic question.',true); }
+  function session_ui(){
+    box.innerHTML=''; tools.innerHTML='';
+    const teach=st.mode==='teach';
+    box.append(h('div',{class:'thead'},[h('span',{class:'cplbl',text:teach?T('AI tutor: teaching mode'):T('AI tutor: quick answers')}),
+      h('button',{class:'linkbtn',type:'button',onclick:()=>{if(confirm(T('Start this chapter\u2019s tutoring again? Your levels here reset.'))){
+        Object.assign(st,{mode:null,msgs:[],lv:[],turns:0,at:0}); save(); chooser();}}},T('Start over'))]));
+    box.append(log);
+    if(teach){ box.append(mapEl); showMap(); }
+    const row=h('div',{class:'trow'},[input,send]); box.append(row);
+    if(teach){
+      [[T('Harder'),'Make the next question harder.'],[T('Easier'),'Make the next question easier.'],
+       [T('Just tell me'),'The learner asks you to simply tell them the answer to your last question. Do it in a few sentences, then ask one new question.'],
+       [T('Final check'),'Run the final mixed check now: one question for each goal, then one question that needs two or more goals together. One question at a time, starting with the first.']]
+      .forEach(([label,ins])=>tools.appendChild(h('button',{class:'sm',type:'button',onclick:()=>turn('',ins,true)},label)));
+      tools.appendChild(h('button',{class:'sm',type:'button',onclick:()=>{showMap();mapEl.hidden=false;}},T('Show progress')));
+      box.append(tools);
+    }
+    box.append(note); drawLog();
+    if(!st.msgs.length&&!teach) note.textContent=T('Ask anything about this chapter.');
+  }
+  send.addEventListener('click',()=>{ const v=input.value.trim(); if(!v) return; input.value=''; turn(v,'',false); });
+  input.addEventListener('keydown',e=>{ if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){ e.preventDefault(); send.click(); } });
+  if(!st.mode) chooser(); else session_ui();
+  return box;
+}
+
+/* The chapter's card: a closed fold, so it asks nothing of anyone who does not want it. */
+function card(c){
+  return h('details',{class:'tutorfold'},[
+    h('summary',{text:T('Be taught this chapter by an AI tutor (optional)')}),
+    h('p',{class:'dim small',text:T('Needs a model connected on the Connect page. The course works without it.')}),
+    panel(c)]);
+}
+return { card, panel, absorb, system, mapText };
+})();
