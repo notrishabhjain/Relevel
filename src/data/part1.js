@@ -263,7 +263,7 @@ window.PART1 = [
        ph:'One line: what do you think it does?',
        ask:'You saw this in the book. Now guess what your own model sends back. Ask it about the refund policy of a company you made up. It has never seen anything about that company. What comes back?',
        reveal:'Usually a confident, well-written, made-up policy. It is like a parrot saying a made-up thing with a straight face. The model guesses likely text. “I have no information about this” is often not the most likely next piece. Saying <em>I don’t know</em> is a habit that has to be added and tested. It does not always hold.',
-       then:'So you cannot judge an answer by how sure it sounds. A correct answer and a made-up one read the same. In Chapter 2 you make a model invent an answer on purpose.'}
+       then:'So you cannot judge an answer by how sure it sounds. A correct answer and a made-up one read the same. In Chapter 2 you make a model invent an answer on purpose.', "ladder": [["The model sounds sure. Name one habit you would build into your product so that a made-up answer is caught before a customer sees it.", "Give it the company’s real documents and require it to quote the passage it used; if it cannot quote one, it must say it does not know. Then test that with questions you know have no answer."]]}
     ],
     ['h','What you send, and what you pay for'],
     ['p','You have seen what comes back. Now look at what goes out. Your request is sent as <strong>JSON</strong>. That is a form written as labels and values inside curly braces, like a form with fixed boxes.'],
@@ -484,7 +484,7 @@ window.PART1 = [
        ph:'Up or down, and what you give up',
        ask:'Your product answers questions about a refund policy. Should the temperature be high or low? What do you give up?',
        reveal:'Low, near zero. You give up variety, which you do not need here. You gain the same answer each time, which you do need. The same question should not get a different policy on Tuesday.',
-       then:'Watch out: a low temperature makes answers <em>the same each time</em>, not <em>right</em>. A wrong answer at temperature zero is wrong in the same way every time.'}
+       then:'Watch out: a low temperature makes answers <em>the same each time</em>, not <em>right</em>. A wrong answer at temperature zero is wrong in the same way every time.', "ladder": [["A marketing team wants ten different taglines from the same prompt. Which way do you move the temperature, and what do you now risk?", "Up. You gain variety, and you risk the odd line that is off-brand or wrong, so a person should pick from the ten before anything goes out."]]}
     ],
     ['q','I015'],
     ['h','Hallucination: confident, made-up answers'],
@@ -603,7 +603,7 @@ window.PART1 = [
        ph:'Better, worse or no change, and why',
        ask:'Make a guess. You add a second example, and you make it an awkward case on purpose, such as a document where the notice period is missing. What happens to the answers for <em>normal</em> documents?',
        reveal:'They usually get better. The awkward example shows the model what to do when a box is empty. The tidy example cannot teach that.',
-       then:'So choosing the examples matters more than how many you have. Two well-chosen examples, one typical and one awkward, usually beat six that look alike. They also cost much less to send, because you pay for every token.'}
+       then:'So choosing the examples matters more than how many you have. Two well-chosen examples, one typical and one awkward, usually beat six that look alike. They also cost much less to send, because you pay for every token.', "ladder": [["You add the awkward example and one normal document gets worse. What does that tell you, and what do you do?", "The example may be pulling the model towards the awkward case. Add a second normal example beside it so the model sees both, then run the same test set again."]]}
     ],
     ['h','Technique 2: Name the job and the reader'],
     ['p','Imagine asking a colleague to “summarise this”. They would probably ask, “For whom? What for?” A model will not ask. It just guesses. So you have to tell it.'],
@@ -718,7 +718,7 @@ window.PART1 = [
        ph:'What goes wrong',
        ask:'Make a guess. In one go, you change the job description, add a third example, and drop one “never do this” rule. The score goes up. What have you learned?',
        reveal:'Only that the whole bundle is better. You do not know which change helped. One of the three may even hurt, while the other two cover for it. It is like taking three medicines at once and not knowing which one worked.',
-       then:'So change one thing. Run again. Write down the score. It is slower, but it is the only way to know what helped. When someone says they “tuned the prompt”, ask how many things they changed at once.'}
+       then:'So change one thing. Run again. Write down the score. It is slower, but it is the only way to know what helped. When someone says they “tuned the prompt”, ask how many things they changed at once.', "ladder": [["How do you find out which of the three changes did the work?", "Go back to the start and change one thing at a time, scoring after each, or run the three in pairs. It takes longer, but then you know what to keep."]]}
     ],
     ['do','Make one change and score again',[
       ['p','Take the best version. Make exactly one change, such as swapping one example for a better one. Run all ten inputs again. Write the new score next to the old one.'],
@@ -814,7 +814,7 @@ window.PART1 = [
        ph:'Which type, and what changes',
        ask:'A colleague asks for “an AI that reviews contracts and flags risky clauses.” Which task type is that?',
        reveal:'Mostly classify, with extract underneath. Each clause goes into a group, such as standard, unusual or missing. For the risky ones, you pull out the text to show. Very little of it is writing something new.',
-       then:'That changes how you build it. Classifying has right answers. So you can make an answer key from a hundred clauses a lawyer already checked. You can measure quality before you ship. If you had built something that writes new text, you would have nothing to measure against.'}
+       then:'That changes how you build it. Classifying has right answers. So you can make an answer key from a hundred clauses a lawyer already checked. You can measure quality before you ship. If you had built something that writes new text, you would have nothing to measure against.', "ladder": [["The colleague also wants a short summary of each risky clause. Which task type is that part, and does it change how you check it?", "That part is write, so there is no single right answer to match. You check it by reading a sample against the clause, for things the summary dropped or added."]]}
     ],
     ['h','Summary'],
     ['p','So keep one habit. Before you ask which model to use, ask which task type you have.'],
@@ -1076,7 +1076,7 @@ window.PART1 = [
        ph:'Your rule, and what it will get wrong',
        ask:'Think of a document you know well, like a policy, a contract or a spec. Write the rule you would give a helper for cutting it. Then name one question your rule will answer badly.',
        reveal:'Most sensible rules fail in the same place. Think of cutting at paragraphs, headings or numbered clauses. A rule and its exception land in different pieces. If only the rule is picked, the answer sounds sure but is incomplete. That is worse than no answer.',
-       then:'No rule is free of failures. So know which questions your rule handles badly, and test those questions on purpose.'}
+       then:'No rule is free of failures. So know which questions your rule handles badly, and test those questions on purpose.', "ladder": [["Your rule cuts at every heading. A clause under one heading says “except as set out under Termination”. What do you do so the answer does not drop the exception?", "Keep the heading and the cross-reference with each piece, or let search bring in the neighbouring piece too. The aim is that a rule and its exception travel together."]]}
     ],
     ['q','I022','I023'],
     ['h','Orphaned chunks lose their meaning'],
@@ -1205,7 +1205,7 @@ window.PART1 = [
        ph:'One line',
        ask:'The book showed this once. Guess what your own search returns when you ask something your documents do not cover at all. Then run it.',
        reveal:'Twenty chunks, ranked, with one on top. Search has no idea of “nothing here”. It scores everything and sorts the list, like a teacher who must give every student a rank, even in an exam nobody took. For a question with no answer, the top result is just the least bad one.',
-       then:'Now join this with Chapter 2. The wrong chunk goes to the model as if it were proof. The model writes a smooth answer from it. No step shows an error. You get a sure-sounding wrong answer, and nothing in the system notices.'}
+       then:'Now join this with Chapter 2. The wrong chunk goes to the model as if it were proof. The model writes a smooth answer from it. No step shows an error. You get a sure-sounding wrong answer, and nothing in the system notices.', "ladder": [["Your system must not answer when nothing relevant exists. What could you check on the top result before you let the model write?", "Its similarity score against a limit you chose from your own test questions. Below the limit, say you found nothing and pass the question to a person."]]}
     ],
     ['q','I028'],
     ['p','This is why getting a result back never proves an answer exists. Remember that. One last small exercise ties the chapter together.'],
@@ -1275,7 +1275,7 @@ window.PART1 = [
        ph:'A number between 0 and 1',
        ask:'Guess before you check. <em>when do I get my money back?</em> and <em>disbursement of approved claim amounts</em> share no words. How similar will they score?',
        reveal:'High: usually above 0.6, and often near 0.8. The spot comes from meaning. So two texts with the same meaning land close, however they are worded.',
-       then:'Be careful with this scale. The score can go from −1 to 1, but real text rarely scores below about 0.1. So 0.5 does not mean “half similar”. It sits near the low end of the useful range. A similarity number tells you little until you know what clearly good and clearly bad matches score.'}
+       then:'Be careful with this scale. The score can go from −1 to 1, but real text rarely scores below about 0.1. So 0.5 does not mean “half similar”. It sits near the low end of the useful range. A similarity number tells you little until you know what clearly good and clearly bad matches score.', "ladder": [["Two texts score 0.8. Does that prove they say the same thing? Give one pair that would score high and still disagree.", "No. It only shows they are about the same thing. “Refunds take 5 days” and “Refunds take 50 days” sit very close, and they disagree on the one number that matters."]]}
     ],
     ['q','I032'],
     ['h','Build it in code'],
@@ -1395,7 +1395,7 @@ window.PART1 = [
        ph:'A fraction, like 6/10',
        ask:'The book shows one team\'s result. Now guess your own: of your ten honest questions, how many find the right chunk on the first try? Write it before you run.',
        reveal:'Six or seven out of ten is a normal, healthy first score for a system that works.',
-       then:'If you got nine or ten, you probably wrote the questions after reading the documents. Then search only has to match text to its own words. Real users do not do that.'}
+       then:'If you got nine or ten, you probably wrote the questions after reading the documents. Then search only has to match text to its own words. Real users do not do that.', "ladder": [["Four of your ten questions miss the right chunk. What is the first thing you look at, before changing anything?", "The four misses themselves: is the right page missing from the store, cut badly, or just ranked low? Each cause has a different fix, so look before you change."]]}
     ],
     ['c','Tip','A company says "our accuracy is 95%". Ask: <em>on which answer key, written by whom, and may I see the questions?</em> If they cannot show you, the number is not proof.'],
     ['q','I103'],
@@ -1553,7 +1553,7 @@ window.PART1 = [
        ph:'Your ranking, biggest help first',
        ask:'You have one quarter to improve answer quality. Before you read on, rank these: a pricier model, better chunking, a reranking step (a second pass that re-sorts the results), more work on the instructions, and cleaning up the documents.',
        reveal:'Cleaning the documents and fixing the chunking usually help most. A reranking step is usually the next cheap big gain. A pricier model usually costs the most and helps the least. The model could already read. The right evidence was not reaching it.',
-       then:'Here is a rule to keep. In a RAG system, bad quality is usually an evidence problem, not a model problem. Put your effort into getting the right evidence to the model.'}
+       then:'Here is a rule to keep. In a RAG system, bad quality is usually an evidence problem, not a model problem. Put your effort into getting the right evidence to the model.', "ladder": [["A teammate says: buy the pricier model first, it is the quickest. What do you ask them to show you before you agree?", "A failure that the pricier model fixes. If the right evidence never reached the model, a better reader will not help, so look at what was retrieved for the failing questions first."]]}
     ],
     ['q','I117'],
     ["c", "Adding this to an existing product?", "Most RAG work adds answers to a help centre or portal that already exists. Run it first beside the old search, with nobody seeing its answers, and keep the old search as the fallback until your scoreboard beats it; <a href=\"#/ch/c3\">C3</a> shows how."],

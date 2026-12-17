@@ -133,7 +133,7 @@ window.PART2 = [
        ph:'A percentage',
        ask:'Predict first: you ask for JSON in clear words, on a good model. Out of a thousand replies, how many come out well formed, as a percentage?',
        reveal:'Usually 95 to 99 percent. That sounds good. It is not good enough.',
-       then:'The failures hide well. A reply may start with “Sorry!”, sit inside a code block, end with a stray comma, or be well formed with a made-up value inside. Now work out what 97 percent means at ten thousand requests a day.'}
+       then:'The failures hide well. A reply may start with “Sorry!”, sit inside a code block, end with a stray comma, or be well formed with a made-up value inside. Now work out what 97 percent means at ten thousand requests a day.', "ladder": [["At 97 percent well formed, what does the other 3 percent do to a product that handles 10,000 requests a day?", "About 300 broken replies a day. So the product must check each reply, try again or repair it, and fall back to a person if it still fails, rather than trust the 97."]]}
     ],
     ['key','At 97 percent, a feature that handles ten thousand requests a day breaks three hundred times a day. It breaks quietly, in a box that another system trusts.'],
     ['q','I059'],
@@ -367,7 +367,7 @@ window.PART2 = [
        ph:'A multiple, like 4×',
        ask:'The book worked out one case. Now make your own guess. A single call sends about 1,200 tokens (small pieces of a word, like Lego bricks of text). A six-step agent sends the growing chat at every step. Roughly how many times a single call’s cost is the whole run?',
        reveal:'It depends on the messages, tool outputs, summaries, caching and pricing. If the loop sends a growing transcript each time, the input grows faster than the number of steps. So measure the real tokens in and out at each step. Do not trust a rule of thumb.',
-       then:'So an agent that “only” adds two more steps can double the bill. The number of steps is a product decision, and it has a price tag.'}
+       then:'So an agent that “only” adds two more steps can double the bill. The number of steps is a product decision, and it has a price tag.', "ladder": [["Which one change would cut the cost of the six-step run most, without changing the answers?", "Stop resending everything each step: keep a short summary of earlier steps, or cache the fixed part. The input grows with each step, so that is where most of the cost sits."]]}
     ],
     ['q','I068'],
     ['h','When a tool fails'],
@@ -438,7 +438,7 @@ window.PART2 = [
        ph:'True or not, and what you would ask',
        ask:'You met this claim in the book. Write your own answer before you test it. A company that sells models says a big desk makes your retrieval step unnecessary. Is that true for your documents? What would you ask to find out?',
        reveal:'No, for two reasons. First, cost. Sending a million tokens costs a million tokens on every query. Second, the model gets worse at using what you sent long before the desk is full. It is worst for facts in the middle.',
-       then:'This question settles it: <em>show me your accuracy on a fact placed halfway through a full context window, and on the same fact found by retrieval and put in a short one.</em>'}
+       then:'This question settles it: <em>show me your accuracy on a fact placed halfway through a full context window, and on the same fact found by retrieval and put in a short one.</em>', "ladder": [["You test your documents with a very long prompt and the answer is right. Why is that not enough to skip retrieval?", "One right answer shows little. Test with the key fact placed in the middle, then count the cost over a day of real traffic, since every query pays for all those tokens."]]}
     ],
     ['p','Let’s take the two reasons one by one. Then you will test the second one yourself.'],
     ['h','Reason 1: the cost does not go away'],
@@ -585,7 +585,7 @@ window.PART2 = [
        ph:'Two that gain, two that do not',
        ask:'Look at your own product. Name two tasks that would get better with reasoning. Name two that would only get slower and costlier.',
        reveal:'Reasoning helps with multi-step logic, and with sums where each step needs the last one. It helps with code, with planning, and with real confusion that needs sorting out. It is wasted on looking things up, pulling out fields, sorting into groups, changing the format, and sending to the right place. It is also wasted on summarising a passage you gave.',
-       then:'Here is the pattern. Reasoning helps when the answer has to be worked out. It does nothing when the answer is already in the input and only needs to be found or reshaped.'}
+       then:'Here is the pattern. Reasoning helps when the answer has to be worked out. It does nothing when the answer is already in the input and only needs to be found or reshaped.', "ladder": [["A task seems to need reasoning, but the answer is a lookup in your own table. What do you do instead of turning reasoning on?", "Look it up with ordinary code, and let the model only word the result. Reasoning would add cost and delay to something a table already knows."]]}
     ],
     ['q','I074'],
     ['p','Your own guesses help, but real requests are better. Let’s test the pattern on ten of them.'],
@@ -697,7 +697,7 @@ window.PART2 = [
        ph:'What you would change',
        ask:'Your feature takes nine seconds and cannot be made faster. You can stream the answer. Or you can run it in the background and tell the user later. Which one will you pick, and what does it depend on?',
        reveal:'It depends on whether a half-finished answer is useful. Say the first sentence lets the person start work, as with a draft, an explanation or a summary. Then stream it. Say the answer helps only when it is complete, as with a decision, a routed ticket or a filled form. Then streaming shows a half-answer that the person must not act on. Use the background.',
-       then:'This is why the schema chapter comes first. A half-finished reply is safe to show only when the part you can see is already final. A <em>decision</em> field shown half-way is a danger, not a decision.'}
+       then:'This is why the schema chapter comes first. A half-finished reply is safe to show only when the part you can see is already final. A <em>decision</em> field shown half-way is a danger, not a decision.', "ladder": [["You choose the background. What does the user see in the meantime, so they do not think it is broken?", "A clear note saying the work has started and when to expect it, and a way to come back to it later. A silent wait of nine seconds looks like a crash."]]}
     ],
     ['q','I005','I076'],
     ["h", "Two numbers for the wait: TTFT and TPOT"],
@@ -705,7 +705,7 @@ window.PART2 = [
     ["l", ["<strong>TTFT (time to first token).</strong> How long until the first word arrives. The model must first read your whole prompt. This reading step is called <em>prefill</em>. So a longer prompt means a longer TTFT.", "<strong>TPOT (time per output token).</strong> The average gap between one word and the next, once words start to flow. This writing step is called <em>decode</em>. Some tools call the same idea ITL (inter-token latency)."]],
     ["p", "The total time is TTFT plus the time to write the rest. Say a reply has 300 tokens, a TTFT of 0.8 seconds and a TPOT of 20 milliseconds. It takes about 0.8 + 6 = 6.8 seconds."],
     ["p", "A busy server also shares its time between many users. A new long prompt can make everyone else’s words pause while it is read. Many servers now cut long prompts into pieces and read them between other people’s words. This is called <em>chunked prefill</em>. Your first word may come a little later, but nobody’s reply freezes."],
-    ["pred", {"id": "ch115-ttft", "short": true, "ph": "Which number, and what you would change", "ask": "Users say your chat “takes ages to start”, but once it starts it reads fast. Last week you added a long policy document to every prompt. Which number got worse, TTFT or TPOT? What would you change first?", "reveal": "TTFT got worse. The model reads the whole policy before it writes the first word, so the longer prompt adds to the start. TPOT barely changes. Send fewer pages, or cache the fixed part of the prompt (prompt caching, Chapter 10). Then measure TTFT again.", "then": "Report both numbers at p50 and p95, not only the total. A fast TPOT cannot rescue a slow start."}],
+    ["pred", {"id": "ch115-ttft", "short": true, "ph": "Which number, and what you would change", "ask": "Users say your chat “takes ages to start”, but once it starts it reads fast. Last week you added a long policy document to every prompt. Which number got worse, TTFT or TPOT? What would you change first?", "reveal": "TTFT got worse. The model reads the whole policy before it writes the first word, so the longer prompt adds to the start. TPOT barely changes. Send fewer pages, or cache the fixed part of the prompt (prompt caching, Chapter 10). Then measure TTFT again.", "then": "Report both numbers at p50 and p95, not only the total. A fast TPOT cannot rescue a slow start.", "ladder": [["After you cache the policy, TTFT improves but one slow user still waits. What would you measure next?", "The slowest few percent, not the average: p95 or p99 TTFT. An average hides the users who wait longest, and they are the ones who complain."]]}],
     ["c", "Last verified: November 2026", "The names TTFT, TPOT and ITL follow the NVIDIA NIM and vLLM benchmarking guides. Chunked prefill comes from the Sarathi-Serve paper (Agrawal and others, 2024, arXiv:2403.02310). Tools average these numbers in slightly different ways, so read your own tool’s definition."],
     ['h','What you have learned'],
     ['p','Nothing in this chapter made anything faster. It only changed whether nine seconds is acceptable, and that is what your users really care about. Start early. Say what is happening. Move the wait away when it is long. And if a half-finished answer is not safe to act on, do not stream it.'],
@@ -815,7 +815,7 @@ window.PART2 = [
        ph:'How much does it move?',
        ask:'Predict: you add a reranking step to a system that already works. How much does the quality change?',
        reveal:'Usually it jumps up a lot, right away. Recall and precision both get better at once. You find more, because you grabbed fifty pieces, not five. And fewer wrong pieces stay, because the second model really read them.',
-       then:'The price is extra waiting time, and one more model call on the shortlist. That is why it works on fifty pieces, not on all your documents.'}
+       then:'The price is extra waiting time, and one more model call on the shortlist. That is why it works on fifty pieces, not on all your documents.', "ladder": [["Your reranker made quality jump. How would you check that it did not just get better on your own ten questions?", "Run it on questions it has never seen, from real users if you can, and compare against the same answer key before and after. A gain that holds on new questions is real."]]}
     ],
     ['q','I034','I036'],
     ['p','Let\'s watch it work. First you grab a wide shortlist. Then you cut it down.'],
@@ -992,7 +992,7 @@ window.PART2 = [
        ph:'What it changes, in one line',
        ask:'The book showed that a louder order helps a little. Predict what yours buys. You add a stern instruction. Successful attacks fall from eight in ten to two in ten. What did you buy?',
        reveal:'Only a lower success rate against the attacks you thought of. Nothing more. The system is harder to attack by chance, but it is not secure. An attacker can try as often as they like, for free. A message written against your defence can bring the rate back to eight in ten.',
-       then:'This difference matters in any talk about risk. A filter lowers a chance. A control takes a power away. Only a control holds against someone who keeps trying.'}
+       then:'This difference matters in any talk about risk. A filter lowers a chance. A control takes a power away. Only a control holds against someone who keeps trying.', "ladder": [["The stern instruction cut attacks from eight in ten to two in ten. What would you add next, outside the prompt?", "A limit the model cannot talk its way past: give it only the tools and data the task needs, and check what it sends out. Those still hold when the words fail."]]}
     ],
     ['q','I087','I088'],
     ['do','Take away one part of the trifecta',[

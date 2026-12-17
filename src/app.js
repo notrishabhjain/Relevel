@@ -90,7 +90,8 @@ const defaults=()=>({done:{},notes:{},grades:{},marks:{},later:{},pred:[],card:{
      The API key is never in here: it stays in this browser (src/llm.js). */
   py:{}, play:{},
   tutor:{},   // the AI tutor's sessions, per chapter (src/tutor.js)
-  pop:{}      // the day of the last question from earlier, shown without warning
+  pop:{},     // the day of the last question from earlier, shown without warning
+  seen:{}     // one-time notes already shown, such as the "new: learning by questions" card
 });
 let S=defaults();
 let raw0=null;
@@ -691,13 +692,13 @@ function cpPredict(o){
    notice beforehand: what you can still do cold is what you know. At most one
    a day. It is never from the chapter you are in, and a miss lowers the score
    (and so the level) like any other answer. */
-function popQuiz(c){
+function popQuiz(c,onDone){
   const eng=window.ENG, V=window.VIEWS;
   if(!eng||!V||!V.questionCard) return null;
   S.pop=S.pop||{};
   const day=new Date().toISOString().slice(0,10);
   if(S.pop.day===day) return null;
-  const here=new Set((window.SKILLS||[]).filter(s=>(s.ch||[]).some(x=>String(x)===String(c.num))).map(s=>s.id));
+  const here=new Set(!c?[]:(window.SKILLS||[]).filter(s=>(s.ch||[]).some(x=>String(x)===String(c.num))).map(s=>s.id));
   const mcq=i=>i.type==='mcq'&&!here.has(i.sk);
   let pool=eng.dueList(S).filter(mcq);
   if(!pool.length){
@@ -710,8 +711,10 @@ function popQuiz(c){
   return h('section',{class:'popquiz'},[
     h('span',{class:'cplbl',text:T('A question from earlier')}),
     h('p',{class:'dim small',text:T('No warning, on purpose. What you can still do cold is what you know.')}),
-    V.questionCard(pool[0],{inline:true,showSkill:false,onAnswered:()=>{S.pop={day};save();}})]);
+    V.questionCard(pool[0],{inline:true,showSkill:false,onAnswered:()=>{S.pop={day};save();if(onDone)onDone();}})]);
 }
+
+window.POPQ={ask:popQuiz, doneToday:()=>(S.pop||{}).day===new Date().toISOString().slice(0,10)};
 
 /* A small piece of work, done here, kept. Not graded — the point is that you
    produced something rather than recognised something. */
@@ -1273,7 +1276,8 @@ function renderChapter(c){
     h('div',{class:'chnum',text:String(c.num).padStart(2,'0')}),
     h('h1',{text:T(c.title)}),
     /* on a phone the summary shows three lines; a tap shows the rest */
-    h('p',{class:'concept',text:T(c.concept),onclick:e=>e.currentTarget.classList.toggle('open')})]));
+    h('p',{class:'concept',text:T(c.concept),onclick:e=>e.currentTarget.classList.toggle('open')}),
+    h('a',{class:'tutorchip',href:'#/tutor/'+c.id,text:T('Learn this chapter by questions, with an AI tutor')+' \u2192'})]));
   /* where you are in the machine: the hop, the pass, and why the idea exists.
      Useful context, so it waits in "More about this chapter" (Dec 2026 UX audit). */
   if(window.ATLASUI){ const ap=window.ATLASUI.pill(c); if(ap) w.appendChild(h('div',{class:'atlasline'},[ap])); }
@@ -3555,6 +3559,7 @@ function renderRail(){
   r.appendChild(sec('Practise',[
     ['#/practice','target','Practice questions'],
     ['#/interview','chat','Interview practice'],
+    ['#/tutor','bolt','AI tutor'],
     ['#/skills','chart','My skills'],
     ['#/setup','key','Connect a model']]));
 
@@ -4273,7 +4278,7 @@ const V=()=>window.VIEWS;
 /* the boss levels (src/play.js): #/scenarios, or #/scenarios/<id> to play one */
 function pageScenarios(){ const sub=(location.hash.match(/^#\/scenarios\/([\w-]+)/)||[])[1]; return window.PLAYUI?window.PLAYUI.scenarios(sub):h('div'); }
 const ROUTES={'':()=>V().dashboard(),'library':pageHome,'start':pageStart,'scenarios':pageScenarios,
-  'skills':()=>V().skills(),'analytics':()=>V().analytics(),
+  'skills':()=>V().skills(),'tutor':()=>window.TUTOR.page(location.hash.replace(/^#\/tutor\/?/,'').split(/[?#]/)[0]),'analytics':()=>V().analytics(),
   'exercises':()=>V().exercises(),'processes':()=>V().processes(),
   'setup':pageSetup,'install':pageInstall,'language':pageLanguage,
   'workbench':()=>window.PY.page(),'playground':()=>window.PLAYGROUND.page(),
@@ -4284,7 +4289,7 @@ const ROUTES={'':()=>V().dashboard(),'library':pageHome,'start':pageStart,'scena
   'decisions':pageDecisionLog,'failures':pageFailureLog,
   'progress':pageProgress,'labs':pageLabs,'paths':pagePaths,'placement':pagePlacement,'offline':pageOffline,'data':()=>V().data(),
   'studio':()=>window.STUDIO.studio([])};
-const CRUMB={'':'Today','scenarios':'Boss levels','interview':'Interview practice','library':'The course · by part','start':'The course · by week','skills':'My skills','analytics':'How I am doing over time',
+const CRUMB={'':'Today','tutor':'AI tutor','scenarios':'Boss levels','interview':'Interview practice','library':'The course · by part','start':'The course · by week','skills':'My skills','analytics':'How I am doing over time',
   'exercises':'Longer exercises','processes':'Repeatable work routines','practice':'Practice','skill':'Skill',
   'data':'My data and backups','studio':'Edit this course','install':'Install on iPad or phone',
   'language':'Language','setup':'Connect a model','workbench':'Workbench','playground':'Playground','sheets':'Sheets','appendix':'Worksheet, question bank, sources','project':'Your project',

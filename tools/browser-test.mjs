@@ -2796,8 +2796,11 @@ console.log('\n— tutoring by questions: earned levels, a narrower question, a 
   ok(await pg.locator('.tutor button:has-text("Quick answer")').count() === 1 && await pg.locator('.tutor button:has-text("Teach me properly")').count() === 1, 'the tutor asks whether you want a quick answer or to be taught before it starts');
   ok(calls.length === 0, 'and spends nothing until you choose');
   await pg.locator('.tutor button:has-text("Teach me properly")').click();
+  ok(await pg.locator('.tutor button:has-text("New to it")').count() === 1 && await pg.locator('.tutor button:has-text("Used it")').count() === 1 && calls.length === 0, 'before the first question it asks where you are with the chapter');
+  await pg.locator('.tutor button:has-text("Used it")').click();
   await pg.waitForSelector('.tutor .tmsg.a', { timeout: 10000 });
   ok(calls.length === 1 && /ONE question at a time/.test(calls[0].messages[0].content) && /STATE:/.test(calls[0].messages[0].content), 'teaching mode sends the Socratic rules and the chapter’s goals');
+  ok(/have used it/.test(calls[0].messages[0].content), 'and where the learner says they are, so the first question starts there');
   ok(!/STATE:/.test(await pg.locator('.tutor .tmsg.a').first().textContent()), 'the level report is taken off the message and not shown');
   const lvl = await pg.evaluate(() => { const s = window.STORE.S.tutor.ch1; return s.lv.slice(); });
   ok(lvl.every(v => v <= 1), 'levels rise one step at a time, however much the model claims', JSON.stringify(lvl));
@@ -2805,7 +2808,34 @@ console.log('\n— tutoring by questions: earned levels, a narrower question, a 
   await pg.waitForFunction(() => document.querySelectorAll('.tutor .tmsg').length >= 3, null, { timeout: 10000 });
   ok(await pg.evaluate(() => window.STORE.S.tutor.ch1.msgs.length >= 3), 'the session is kept in your progress, so it follows you to other devices');
   ok(await pg.locator('.tutor pre.tmap').isVisible(), 'a skill map shows where you stand');
-  await pg.locator('.tutor button:has-text("Start over")').click().catch(() => {}); 
+  /* made visible: the tutor's own page and sidebar entry, Today, and a note on every answer */
+  await boot(pg, '#/tutor/ch2');
+  ok(await pg.locator('.tutorpage select').inputValue() === 'ch2' && await pg.locator('.tutorpage .tutor').count() === 1, 'the AI tutor has its own page, opened on the chapter you pick');
+  ok(await pg.locator('#rail a[href="#/tutor"]').count() === 1, 'and its own place in the sidebar');
+  await pg.evaluate(() => localStorage.setItem('aifz.llm', JSON.stringify({ provider: 'gemini', keys: {}, route: 'direct' })));
+  await revisit(pg); await pg.waitForSelector('.tnomodel', { timeout: 8000 });
+  ok(await pg.locator('.tnomodel a[href="#/setup"]').count() === 1, 'with no model connected it says so and points to where to connect one');
+  await boot(pg, '#/ch/ch1'); { const a = await pg.$('.lsall'); if (a) { await a.click(); await pg.waitForTimeout(500); } }
+  ok(await pg.locator('a.tutorchip[href="#/tutor/ch1"]').count() === 1, 'every chapter opens with a link to the tutor');
+  await pg.evaluate(() => { const st = window.STORE.S; delete st.seen; delete st.pop; window.STORE.save(); window.STORE.flush(); });
+  await boot(pg, '#/'); await pg.waitForSelector('.learnhub', { timeout: 8000 });
+  ok(await pg.locator('.learnhub .lhnew').count() === 1, 'Today shows what is new');
+  ok(await pg.locator('.learnhub .popquiz .opt').count() >= 2, 'and the question from earlier, ready to answer');
+  ok(await pg.locator('.learnhub a[href="#/tutor"]').count() >= 1 && await pg.locator('.learnhub .lvbar').count() === 1, 'and the tutor, and your skills by level');
+  await pg.locator('.learnhub .lhnew button').click();
+  ok(await pg.locator('.learnhub .lhnew').count() === 0 && await pg.evaluate(() => !!window.STORE.S.seen.socratic), '“Got it” puts the note away for good');
+  await pg.locator('.learnhub .popquiz .opt').first().click(); await pg.locator('.learnhub .popquiz .conf').nth(1).click(); await pg.locator('.learnhub .popquiz .primary.big').click();
+  await pg.waitForFunction(() => window.STORE.S.pop && window.STORE.S.pop.day); await pg.evaluate(() => window.STORE.flush());
+  await revisit(pg); await pg.waitForSelector('.learnhub', { timeout: 8000 });
+  ok(await pg.locator('.learnhub .popquiz').count() === 0 && /done/i.test(await pg.locator('.learnhub').first().textContent()), 'once answered, Today says it is done until tomorrow');
+  const note = await pg.evaluate(() => { const E = window.ENG, st = window.STORE.S;
+    const sk = window.SKILLS.find(s => !(st.att || []).some(a => a.sk === s.id) && E.bySkill[s.id].some(i => i.type === 'mcq'));
+    const it = E.bySkill[sk.id].find(i => i.type === 'mcq'); st.sk[sk.id] = { m: 90, n: 4, ok: 4, last: Date.now(), hist: [], peak: 90 };   // a high score with no evidence behind it yet
+    const c = window.VIEWS.questionCard(it, { inline: true }); c.id = 'lvtest'; document.body.appendChild(c); return it.ans; });
+  await pg.locator('#lvtest .opt').nth(note).click(); await pg.locator('#lvtest .conf').nth(1).click(); await pg.locator('#lvtest .primary.big').click();
+  await pg.waitForSelector('#lvtest .lvnote', { timeout: 5000 });
+  ok(/\u2192/.test(await pg.locator('#lvtest .lvnote.up').textContent()) && await pg.locator('#lvtest .lvnote.up').count() === 1, 'after a right answer it says the level moved, from one level to the next');
+  await pg.locator('#rail').first().isVisible().catch(() => {});
   ok(!errs.length, 'no page errors while tutoring', errs.join(' | '));
   await ctx.close();
 }

@@ -112,6 +112,7 @@ function dashboard(){
   if(window.FOCUS_CARD && !window.HOME_ALL()){
     const f=h('div',{class:'wrap today'});
     const fc=window.FOCUS_CARD(); if(fc) f.appendChild(fc);
+    if(window.TUTOR&&window.TUTOR.today) f.appendChild(window.TUTOR.today());
     f.appendChild(h('p',{class:'fall'},[h('button',{class:'linkbtn showall',onclick:()=>window.HOME_ALL(true)},TR('See the whole course')+' \u203a')]));
     return f;
   }
@@ -119,6 +120,7 @@ function dashboard(){
   /* what this page is for, in one line (Phase 5.3) */
   w.appendChild(h('p',{class:'signpost home',text:TR('This is your home. It shows your next step, and one progress bar for the app, the book and the worksheet together.')}));
   w.appendChild(resumePanel(st, eng));
+  if(window.TUTOR&&window.TUTOR.today) w.appendChild(window.TUTOR.today());
   /* one progress bar across the app, the book and the worksheet (Phase 5.1) */
   if(window.PROGRESS_CARD){ const pc=window.PROGRESS_CARD(); if(pc) w.appendChild(pc); }
   /* which route fits you: the starting check and the picker (Phase 3c) */
@@ -268,7 +270,7 @@ function questionCard(it, o){
   card.appendChild(meta);
   card.appendChild(h('div',{class:'qstem',html:TR(it.stem)}));
 
-  let response=null, conf=null;
+  let response=null, conf=null, lv0=null;   // lv0: the earned level before this answer
   const body=h('div',{class:'qbody'});
 
   if(it.type==='mcq'){
@@ -340,6 +342,7 @@ function questionCard(it, o){
 
   function reveal(){
     const ms=Date.now()-qt0;
+    lv0=sk?eng.earned(st,it.sk):null;
     go.remove(); confRow.remove();
     card.querySelectorAll('button,input,textarea').forEach(x=>x.disabled=true);
 
@@ -378,6 +381,12 @@ function questionCard(it, o){
       it.type==='num'&&!ok?h('span',{class:'vs',text:'Answer: '+it.ans[0]+' (±'+it.ans[1]+'%)'}):null,
       conf>=0.75&&!ok?h('span',{class:'vs',text:'— and you were confident. Worth noting.'}):null,
       conf<=0.5&&ok?h('span',{class:'vs',text:'— correct but unsure. Also worth noting.'}):null]));
+    /* did the level move? say so, or say why it stayed */
+    if(lv0&&sk){
+      const lv1=eng.earned(st,it.sk), nm=LN()||[];
+      if(lv1.level>lv0.level) card.appendChild(h('p',{class:'lvnote up',text:TR(sk.n)+': '+TR(nm[lv0.level])+' \u2192 '+TR(nm[lv1.level])+'. '+TR('Level earned.')}));
+      if(lv1.raw>lv1.level) card.appendChild(h('p',{class:'lvnote held',text:TR('Level held back')+' ('+TR(nm[lv1.level])+'): '+TR(lv1.why||'')}));
+    }
     if(it.why) card.appendChild(h('div',{class:'why'},[
       h('span',{class:'lbl',text:'Why'}),h('p',{html:TR(it.why)})]));
     /* Right, and sure of it: a colleague disagrees. Not graded; the point is to

@@ -43,6 +43,7 @@ function system(c, st, hi, mode){
     'The chapter in one line: '+(c.concept||''),
     'The goals of the chapter, which are the subskills you track:',
     g.map((x,i)=>(i+1)+'. '+x).join('\n'),
+    'The learner says they are '+['new to this chapter','have heard of it','have used it'][Math.max(0,Math.min(2,st.start||0))]+'. Start your first question about one step above that.',
     'Teach by asking, not by lecturing.',
     '- Ask exactly ONE question at a time, then stop. No hints and no sample answers after the question.',
     '- Start with three short questions, easy to hard, before you teach anything, to see where the learner is.',
@@ -120,8 +121,18 @@ function panel(c){
       h('p',{class:'prose',text:T('Do you want a quick answer, or should I teach this chapter properly?')}),
       h('div',{class:'ttools'},[
         h('button',{class:'sm',type:'button',onclick:()=>{st.mode='quick';save();session_ui();}},T('Quick answer')),
-        h('button',{class:'primary',type:'button',onclick:()=>{st.mode='teach';save();session_ui();begin();}},T('Teach me properly'))]),
+        h('button',{class:'primary',type:'button',onclick:()=>startLevel()},T('Teach me properly'))]),
       h('p',{class:'dim small',text:T('Teaching means I ask, you answer, one question at a time, and your levels are earned. A quick answer is just an explanation.')}));
+  }
+  /* Before the first question: where does the learner think they are? It sets
+     where the questions start; the levels themselves are still earned. */
+  function startLevel(){
+    box.innerHTML='';
+    box.append(
+      h('p',{class:'prose',text:T('Where are you with this chapter?')}),
+      h('div',{class:'ttools'},[[T('New to it'),0],[T('Heard of it'),1],[T('Used it'),2]].map(([l,v])=>
+        h('button',{class:v===0?'primary':'sm',type:'button',onclick:()=>{st.mode='teach';st.start=v;save();session_ui();begin();}},l))),
+      h('p',{class:'dim small',text:T('This only decides where the first question starts. Your levels are earned from your answers.')}));
   }
   async function turn(userText, instruction, hidden){
     if(busy) return; busy=true; send.disabled=true; note.textContent=T('Thinking…');
@@ -162,7 +173,19 @@ function panel(c){
   send.addEventListener('click',()=>{ const v=input.value.trim(); if(!v) return; input.value=''; turn(v,'',false); });
   input.addEventListener('keydown',e=>{ if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){ e.preventDefault(); send.click(); } });
   if(!st.mode) chooser(); else session_ui();
+  modelNote(box);
   return box;
+}
+
+/* Say so, at the top of the tutor, when no model is connected, and where to fix it. */
+function modelNote(box){
+  if(!window.LLM||!window.LLM.plan) return;
+  window.LLM.plan().then(pl=>{
+    if(pl.ready) return;
+    box.insertBefore(h('div',{class:'tnomodel'},[
+      h('p',{class:'small',text:T('No model is connected yet.')+' '+T(pl.why||'')}),
+      h('a',{class:'primary',href:'#/setup',text:T('Connect a model')+' \u2192'})]),box.firstChild);
+  }).catch(()=>{});
 }
 
 /* The chapter's card: a closed fold, so it asks nothing of anyone who does not want it. */
@@ -172,5 +195,84 @@ function card(c){
     h('p',{class:'dim small',text:T('Needs a model connected on the Connect page. The course works without it.')}),
     panel(c)]);
 }
-return { card, panel, absorb, system, mapText };
+/* The tutor's own page: pick a chapter, then be taught it. */
+const teachable=()=>{ const all=window.CHAPTERS||[]; const t=all.filter(c=>(c.takeaway||[]).length); return t.length?t:all; };
+function pickChapter(sub){
+  const all=teachable();
+  let c=all.find(x=>x.id===sub);
+  if(!c){ const sess=S().tutor||{}, last=Object.keys(sess).filter(k=>(sess[k].msgs||[]).length).sort((a,b)=>(sess[b].at||0)-(sess[a].at||0))[0];
+    c=all.find(x=>x.id===last); }
+  if(!c){ const R=window.ROUTE, nx=R&&R.nextStep&&R.nextStep(S()); c=all.find(x=>nx&&x.id===nx.ch); }
+  return c||all[0];
+}
+function page(sub){
+  const w=h('div',{class:'wrap tutorpage'}), all=teachable(), c=pickChapter(sub);
+  w.appendChild(h('header',{class:'phead'},[
+    h('div',{class:'eyebrow'},[h('span',{text:T('Practise')})]),
+    h('h1',{text:T('AI tutor')}),
+    h('p',{text:T('Pick a chapter. The tutor asks one question at a time, goes narrower when you are wrong, pushes back when you are right, and your levels are earned.')})]));
+  if(!c){ w.appendChild(h('p',{text:T('No chapters are loaded yet.')})); return w; }
+  const sel=h('select',{'aria-label':T('Chapter'),onchange:e=>{location.hash='#/tutor/'+e.target.value;}},
+    all.map(x=>{ const o=h('option',{value:x.id,text:x.num+'. '+T(x.title)}); if(x.id===c.id) o.selected=true; return o; }));
+  w.appendChild(h('div',{class:'tpick'},[h('label',{text:T('Chapter')+' '}),sel]));
+  const sess=S().tutor||{}, mine=Object.keys(sess).filter(k=>(sess[k].msgs||[]).length&&k!==c.id);
+  if(mine.length) w.appendChild(h('p',{class:'dim small'},[T('Your other sessions')+': ',
+    ...mine.flatMap((k,i)=>{ const x=all.find(y=>y.id===k); return x?[i?' \u00b7 ':'',h('a',{href:'#/tutor/'+k,text:x.num+'. '+T(x.title)})]:[]; })]));
+  w.appendChild(h('h2',{text:c.num+'. '+T(c.title)}));
+  w.appendChild(panel(c));
+  w.appendChild(h('p',{class:'dim small'},[h('a',{href:'#/ch/'+c.id,text:T('Open the chapter')+' \u2192'})]));
+  return w;
+}
+
+/* Today: what is new, one question from earlier, the tutor, and the skills by level. */
+function today(){
+  const st=S(); st.seen=st.seen||{};
+  const box=h('section',{class:'learnhub','aria-label':T('Learning by questions')});
+  const card=(label,kids,cls)=>h('div',{class:'lhcard '+(cls||'')},[h('span',{class:'cplbl',text:label}),...kids]);
+  function whatsNew(){
+    return card(T('New'),[
+      h('h3',{text:T('Learning by questions')}),
+      h('ul',{class:'lhlist'},[
+        T('Each day, one question from an earlier chapter turns up here, without warning.'),
+        T('Levels are earned: a level waits until you show it again after a gap.'),
+        T('After each answer you see whether your level moved, or why it was held back.'),
+        T('An AI tutor can teach any chapter by asking, one question at a time.')].map(x=>h('li',{text:x}))),
+      h('button',{class:'sm',type:'button',onclick:()=>{st.seen.socratic=true;save();draw();}},T('Got it'))],'lhnew');
+  }
+  function testCard(){
+    if(window.POPQ&&window.POPQ.doneToday()) return card(T('Test yourself'),[h('p',{text:T('Today’s question is done. Another one turns up tomorrow.')})]);
+    const q=window.POPQ&&window.POPQ.ask(null);
+    if(!q) return card(T('Test yourself'),[h('p',{text:T('Answer a few practice questions first. After that, one question from earlier turns up here every day.')}),
+      h('a',{class:'sm',href:'#/practice',text:T('Go to practice questions')+' \u2192'})]);
+    return card(T('Test yourself'),[q]);
+  }
+  function tutorCard(){
+    const sess=st.tutor||{}, all=teachable();
+    const last=Object.keys(sess).filter(k=>(sess[k].msgs||[]).length).sort((a,b)=>(sess[b].at||0)-(sess[a].at||0))[0];
+    const lc=all.find(x=>x.id===last);
+    const kids=[h('p',{text:T('Be taught a chapter by questions: one at a time, narrower when you are wrong, harder when you are right.')})];
+    if(lc){ const g=goals(lc), ss=sess[last], pct=g.length?Math.round(g.reduce((a,_,i)=>a+((ss.lv||[])[i]||0),0)/(g.length*5)*100):0;
+      kids.push(h('a',{class:'primary',href:'#/tutor/'+last,text:T('Carry on')+': '+lc.num+'. '+T(lc.title)+' \u00b7 '+pct+'%'})); }
+    kids.push(h('a',{class:lc?'sm':'primary',href:'#/tutor',text:T('Open the AI tutor')+' \u2192'}));
+    kids.push(h('p',{class:'dim small',text:T('Needs a model connected on the Connect page. The course works without it.')}));
+    return card(T('AI tutor'),kids);
+  }
+  function levelCard(){
+    const E=window.ENG, names=window.LEVEL_NAMES||[]; if(!E||!window.SKILLS) return null;
+    const cnt=names.map(()=>0); window.SKILLS.forEach(k=>{ cnt[E.earned(st,k.id).level]++; });
+    return card(T('Your skills by level'),[
+      h('div',{class:'lvbar','aria-hidden':'true'},cnt.map((n,i)=>h('i',{class:'lv'+i,style:'flex:'+n+' 1 0',title:T(names[i])+': '+n}))),
+      h('p',{class:'dim small',text:cnt.map((n,i)=>T(names[i])+' '+n).join(' \u00b7 ')}),
+      h('a',{class:'sm',href:'#/skills',text:T('Open my skills')+' \u2192'})]);
+  }
+  function draw(){
+    box.innerHTML='';
+    if(!st.seen.socratic) box.appendChild(whatsNew());
+    box.appendChild(testCard()); box.appendChild(tutorCard());
+    const lc=levelCard(); if(lc) box.appendChild(lc);
+  }
+  draw();
+  return box;
+}
+return { card, panel, absorb, system, mapText, page, today };
 })();

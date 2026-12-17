@@ -140,7 +140,7 @@ window.PART4 = [
        ph:'Which one, and why',
        ask:'Predict: your assistant says, sounding sure, that the refund window is 30 days. The right number, published last month, is 45. Which of the four changes fixes it? And which will people in a meeting room usually suggest?',
        reveal:'Better evidence. The system does not have the current policy, so it makes up a likely number from its training, as Chapter 2 showed. A meeting often suggests fine-tuning, because “teach the model our policies” sounds right. But a fine-tuned model must be trained again each time the number changes. It also cannot show the user where 45 came from.',
-       then:'This is one of the most common wrong diagnoses in the field. It costs a lot because the wrong answer sounds so sensible.'}
+       then:'This is one of the most common wrong diagnoses in the field. It costs a lot because the wrong answer sounds so sensible.', "ladder": [["Better evidence is not ready for two weeks. What can you do for customers in the meantime?", "Show the source next to the number and let a person confirm it, or send that question type to a person. Do not let it answer alone until the evidence is fixed."]]}
     ],
     ['p','The table below puts all four changes side by side. Look at the last two columns. They show what each change cannot fix, and how hard it is to try and to undo.'],
     [
@@ -270,7 +270,7 @@ window.PART4 = [
        ph:'What you would do with it',
        ask:'Predict: your model gives a confidence score with every answer. What should the screen do with it?',
        reveal:'Use it to decide what the product does. Do not show it as a number. A percentage next to an answer asks the user to judge what they cannot judge. The model’s own sureness is often off, like a student who is sure and wrong. Kept inside, the score can pick the action: answer now, show evidence first, ask a question back, or pass the case to a person.',
-       then:'Turn confidence into screen choices. Use a box the user can edit instead of a fixed one. Use a draft instead of a sent message. Use a question instead of a guess.'}
+       then:'Turn confidence into screen choices. Use a box the user can edit instead of a fixed one. Use a draft instead of a sent message. Use a question instead of a guess.', "ladder": [["Which action do you choose for a score just under your limit, and why not the one for a score well below?", "Show the evidence first, or ask a question back. A near-miss may well be right, so a person is not needed yet; a score well below is where the case goes to a person."]]}
     ],
     ['q','I146'],
     ['p','Now try this on a feature of your own.'],
