@@ -68,8 +68,12 @@ try {
   ok(home.app && home.tabs.join() === 'today,course,story,worksheet,more' && await dockOn() === 'today', 'the app opens on Today, with one bar for every module', JSON.stringify(home));
   ok(home.token === TOKEN, 'the page carries the bridge token the app put in it');
   ok(!home.signIn, 'no sign-in offer: the app keeps your work on the phone');
-  const api = await page.evaluate(async () => { const r = await fetch('/api/health'); return [r.status, (await r.json()).app]; });
+  /* the app's own address has no backend: the course content and the model relay answer so at once */
+  const api = await page.evaluate(async () => { const r = await fetch('/api/content'); return [r.status, (await r.json()).app]; });
   ok(api[0] === 404 && api[1] === true, 'the backend’s addresses answer at once that there is none', JSON.stringify(api));
+  /* only the account calls leave for the real site (src/apishim.js); here every other address is cut off, so they fail fast and the app carries on */
+  const acct = await page.evaluate(async () => ({ shim: !!window.AIFZ_API, health: await fetch('/api/health').then(() => 'answered', () => 'failed fast') }));
+  ok(acct.shim && acct.health === 'failed fast', 'account calls go to the real site, and offline they fail fast without breaking the app', JSON.stringify(acct));
 
   await page.locator('.aifz-dock [data-tab="course"]').click();
   const course = await page.waitForFunction(() => /#\/start/.test(location.hash) && (document.querySelector('.aifz-dock .on') || {}).dataset?.tab === 'course', null, { timeout: 8000 }).then(() => true, () => false);

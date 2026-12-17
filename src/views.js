@@ -563,7 +563,8 @@ function skillMap(rows, title){
   const data=rows.map(r=>{
     const sk=r.skills, tested=sk.filter(s=>eng.skillState(st,s.id).n>0);
     const m=sk.length?sk.reduce((a,s)=>a+eng.shown(st,s.id),0)/sk.length:0;
-    return {name:r.name, m, L:eng.levelOf(m), tested:tested.length, n:sk.length};
+    const L=Math.round(sk.reduce((a,s)=>a+eng.earned(st,s.id).level,0)/(sk.length||1));
+    return {name:r.name, m, L, tested:tested.length, n:sk.length};
   });
   const live=data.filter(d=>d.tested>0);
   const focus=live.length?live.reduce((a,d)=>d.m<a.m?d:a):null;
@@ -598,7 +599,7 @@ function skills(){
       h('a',{class:'t',href:'#/practice/domain/'+d.id,text:'drill →'})]));
     sec.appendChild(h('div',{class:'skrows'},sk.map(s=>{
       const m=eng.shown(st,s.id), stt=eng.skillState(st,s.id);
-      const L=eng.levelOf(m);
+      const EL=eng.earned(st,s.id), L=EL.level;
       const dueN=(eng.bySkill[s.id]||[]).filter(i=>{const c=st.srs[i.id];return c&&c.due&&c.due<=Date.now();}).length;
       return h('a',{class:'skrow',href:'#/skill/'+s.id},[
         h('span',{class:'skid',text:s.id}),
@@ -607,7 +608,7 @@ function skills(){
         dueN?h('span',{class:'pill red',text:dueN+' due'}):null,
         h('span',{class:'skm'},[meter(m,m>=70?'ok':m>=45?'':'low'),
           h('span',{class:'skpct',text:stt.n?pct(m):'—'})]),
-        h('span',{class:'pill lv'+L,text:'L'+L})]);
+        h('span',{class:'pill lv'+L,text:'L'+L,title:EL.why?TR(EL.why):''})]);
     })));
     w.appendChild(sec);
   });
@@ -618,7 +619,7 @@ function skillPage(id){
   const st=S(), eng=E(), s=eng.SK[id];
   const w=h('div',{class:'wrap'});
   if(!s){w.appendChild(h('p',{class:'empty',text:'Unknown skill.'}));return w;}
-  const m=eng.shown(st,id), stt=eng.skillState(st,id), L=eng.levelOf(m);
+  const m=eng.shown(st,id), stt=eng.skillState(st,id), EL=eng.earned(st,id), L=EL.level;
   const dom=window.DOMAINS.find(d=>d.id===s.d);
 
   w.appendChild(h('header',{class:'chead'},[
@@ -632,6 +633,8 @@ function skillPage(id){
     tile('answered',stt.n,''),
     tile('accuracy',stt.n?pct(stt.ok/stt.n*100):'—',stt.n&&stt.ok/stt.n>=0.75?'ok':''),
     tile('to next level',L>=4?'at ceiling':Math.max(0,Math.ceil(eng.nextBand(m)-m))+' pts','')]));
+  if(EL.why) w.appendChild(h('div',{class:'callout'},[h('span',{class:'lbl',text:TR('Level held back')}),
+    h('p',{text:TR('Your score would give L')+EL.raw+TR(', but a level has to be earned. ')+TR(EL.why)})]));
 
   if(stt.hist.length>1) w.appendChild(h('div',{class:'card'},[
     h('span',{class:'lbl',text:'Mastery over time'}),trendChart(stt.hist)]));
@@ -1103,10 +1106,51 @@ function data(){
   return w;
 }
 
+/* The Android app's sign-in: a code to type at github.com/login/device. */
+function deviceSignIn(R){
+  const wrap=h('div',{style:'margin-top:1rem'});
+  const msg=h('p',{class:'dim',style:'font-size:.85rem;margin:.6rem 0 0'});
+  const start=h('button',{class:'primary',onclick:()=>run()},TR('Sign in with GitHub'));
+  const area=h('div');
+  wrap.append(start,area,msg);
+  async function run(){
+    start.disabled=true; area.innerHTML=''; msg.textContent=TR('Asking GitHub for a code…');
+    let d;
+    try{ d=await R.deviceStart(); }
+    catch(e){ msg.textContent=TR('Could not reach the server. Sign-in needs an internet connection; your progress stays on this phone meanwhile.'); start.disabled=false; return; }
+    msg.textContent=TR('Waiting for you to approve it on GitHub…');
+    const code=h('div',{style:'font:700 1.9rem/1.2 var(--mono,monospace);letter-spacing:.14em;margin:.7rem 0'},d.user_code);
+    const open=h('a',{class:'btnlink',href:d.verification_uri,target:'_blank',rel:'noopener'},TR('Open GitHub'));
+    const copy=h('button',{class:'sm',onclick:()=>{try{navigator.clipboard.writeText(d.user_code);copy.textContent=TR('Copied');}catch(e){}}},TR('Copy the code'));
+    area.append(
+      h('p',{class:'prose',style:'font-size:.95rem;margin:.8rem 0 0',text:TR('On GitHub, enter this code, then press Authorize. Come back here after.')}),
+      code,h('div',{style:'display:flex;gap:.5rem;flex-wrap:wrap'},[open,copy]));
+    let wait=Math.max(3,d.interval||5);
+    const until=Date.now()+(d.expires_in||900)*1000;
+    const tick=async()=>{
+      if(!wrap.isConnected) return;
+      if(Date.now()>until){ msg.textContent=TR('The code expired. Start again.'); area.innerHTML=''; start.disabled=false; return; }
+      let r; try{ r=await R.devicePoll(d.device_code); }catch(e){ r={status:'pending'}; }
+      if(r.status==='ok'){ msg.textContent=TR('Signed in. Opening your progress…'); setTimeout(()=>location.reload(),400); return; }
+      if(r.status==='expired'){ msg.textContent=TR('The code expired. Start again.'); area.innerHTML=''; start.disabled=false; return; }
+      if(r.status==='denied'){ msg.textContent=TR('You chose not to authorise this app. Start again if that was a mistake.'); area.innerHTML=''; start.disabled=false; return; }
+      if(r.status==='error'&&r.error==='not_allowed'){ msg.textContent=TR('That GitHub account is not on this app’s allow list.'); area.innerHTML=''; start.disabled=false; return; }
+      if(r.status==='slow_down') wait=Math.max(wait,r.interval||10);
+      setTimeout(tick,wait*1000);
+    };
+    setTimeout(tick,wait*1000);
+  }
+  return wrap;
+}
+
 function accountPanel(){
   const box=h('div');
   const A=window.ACCOUNT, R=window.REMOTE;
   if(!A || !R || A.state==='off'){
+    if(window.AIFZ_API){
+      box.appendChild(h('p',{class:'prose',style:'font-size:1rem',text:TR('Sign in with GitHub and your progress follows you between this app and the website. It needs an internet connection to sign in and to sync. Offline, everything still works and your progress is kept on this phone. Connect, then open this page again.')}));
+      return box;
+    }
     box.appendChild(h('p',{class:'prose',style:'font-size:1rem',
       html:'This copy is running without its backend — from a file, from the Claude artifact, or from a plain static host. '+
         'Progress is kept in this browser only. Deploy it with a database (the README walks through it, '+
@@ -1135,11 +1179,14 @@ function accountPanel(){
   }
   const u=A.user;
   if(A.state==='signedout' || !u){
-    const configured = R.available && R.available.signIn;
+    const native=!!(R.isApp&&R.isApp());
+    const configured = R.available && (native ? R.available.deviceSignIn : R.available.signIn);
     box.appendChild(h('p',{class:'prose',style:'font-size:1rem',
       html:'Sign in and your progress lives on the server instead of in this browser. '+
         'Open the site on any device, sign in, and it is simply there — no files, no tokens, no copying.'}));
-    if(configured){
+    if(configured && native){
+      box.appendChild(deviceSignIn(R));
+    } else if(configured){
       box.appendChild(h('div',{style:'display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;margin-top:1rem'},[
         h('a',{class:'btnlink',href:R.loginUrl(),target:window.self!==window.top?'_top':null},'Sign in with GitHub'),
         h('span',{class:'dim',style:'font-size:.82rem',

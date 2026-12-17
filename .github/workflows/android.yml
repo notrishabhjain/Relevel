@@ -50,6 +50,9 @@ jobs:
           aapt2 version
           apksigner --version
       - run: node build.js
+        env:
+          # the site the app signs in to and syncs with; leave unset for the default address
+          SITE_ORIGIN: ${{ vars.SITE_ORIGIN }}
       - name: Signing key
         env:
           KS_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}

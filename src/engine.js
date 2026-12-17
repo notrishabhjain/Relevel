@@ -52,6 +52,40 @@ function levelOf(m){
   let L=0; for(let i=1;i<B.length;i++) if(m>=B[i]) L=i;
   return L;
 }
+/* A level is earned, not given. The score says how well you are doing; the level
+   also needs evidence that it was not luck or recent coaching:
+     Aware        one correct answer
+     Working      correct answers on two different questions
+     Proficient   and one of them recalled after a day or more away, with nobody
+                  having just told you the answer
+     Authoritative  four different questions right, two of them recalled after a
+                  gap, one of them an analysis question
+   A level the score would give but the evidence does not is held back, and the
+   reason is returned so the page can say what would lift it. */
+const GAP = 20*3600000;
+function earned(S, id){
+  const m = shown(S, id), raw = levelOf(m);
+  const att = (S.att||[]).filter(a=>a.sk===id).sort((a,b)=>a.t-b.t);
+  const seen = {}, right = new Set(), spaced = new Set(); let hard = false;
+  att.forEach(a=>{
+    const prev = seen[a.i];
+    if(a.k){ right.add(a.i);
+      if(prev!=null && a.t-prev>=GAP){ spaced.add(a.i); if(a.d>=3) hard=true; } }
+    seen[a.i] = a.t;
+  });
+  const checks = right.size, rec = spaced.size;
+  const cap = checks>=4 && rec>=2 && hard ? 4 : checks>=2 && rec>=1 ? 3 : checks>=2 ? 2 : checks>=1 ? 1 : 0;
+  const level = Math.min(raw, cap);
+  let why = null;
+  if(raw>level){
+    why = cap===0 ? 'Answer one question correctly to earn Aware.'
+      : cap===1 ? 'Get a second, different question right to earn Working.'
+      : cap===2 ? 'Get a question right that you last saw a day or more ago, to earn Proficient.'
+      : checks<4||rec<2 ? 'Authoritative needs four different questions right, two of them after a gap.'
+      : 'Authoritative also needs one analysis question right after a gap.';
+  }
+  return {level, raw, why, checks, spaced:rec};
+}
 function nextBand(m){
   const B=window.LEVEL_BANDS;
   for(let i=1;i<B.length;i++) if(m<B[i]) return B[i];
@@ -464,7 +498,7 @@ function exScore(e, iter){
 }
 
 return {get ITEMS(){return ITEMS;}, byItem, bySkill, SK, DAY, reinit,
-  shown, levelOf, nextBand, skillState, decayFactor,
+  shown, levelOf, earned, nextBand, skillState, decayFactor,
   streakDetail, daysSinceActive, chapterProgress, currentChapter, resume, routeNext,
   partProgress,
   buildSession, grade, submit, scheduleItem, srs, dueList, dueForecast,

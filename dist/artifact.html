@@ -2122,6 +2122,19 @@ label.gmpick select{max-width:100%}
 .l2queue{margin:-.2rem 0 .35rem;font-size:.84rem}
 .skmap{font:.78rem/1.55 var(--mono,ui-monospace,monospace);margin:.4rem 0 0;white-space:pre;overflow-x:auto;color:var(--ink-2)}
 .skmapbox{margin:.6rem 0 1rem}
+.ladder{margin:.8rem 0;padding:.7rem .8rem;border-left:3px solid var(--accent);background:var(--sunk);border-radius:0 10px 10px 0}
+.ladder textarea{width:100%;margin:.3rem 0 .4rem}
+.popquiz{margin:1.2rem 0;padding:.8rem 1rem;border:1px dashed var(--accent);border-radius:12px;background:var(--sunk)}
+.tutorfold{margin:1.2rem 0;border:1px solid var(--rule);border-radius:12px;padding:.2rem 1rem .8rem;background:var(--raised)}
+.tutorfold>summary{cursor:pointer;font-weight:600;padding:.7rem 0}
+.tutor .thead{display:flex;justify-content:space-between;align-items:center;gap:.6rem}
+.tlog{max-height:22rem;overflow:auto;display:grid;gap:.5rem;margin:.6rem 0}
+.tmsg{padding:.5rem .7rem;border-radius:10px;border:1px solid var(--rule-soft);background:var(--paper)}
+.tmsg.u{background:var(--sunk)}.tmsg p{margin:.15rem 0 0;white-space:pre-wrap}
+.twho{font:600 .7rem var(--sans);letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.trow{display:flex;gap:.5rem;align-items:flex-end}.trow textarea{flex:1}
+.ttools{display:flex;flex-wrap:wrap;gap:.4rem;margin:.5rem 0}
+.tmap{margin:.4rem 0}
 .devil{margin-top:.8rem;padding:.7rem .8rem;border:1px dashed var(--rule);border-radius:10px;background:var(--sunk)}
 .devil textarea{width:100%;margin:.3rem 0 .4rem}
 .l3step.ok{border-color:var(--verified)}.l3step.no{border-color:var(--red)}
@@ -6608,7 +6621,7 @@ window.PART3 = [
     ["l", ["<strong>pass@k.</strong> Did at least one of k tries succeed? Use it when one good answer is enough, for example when a person picks the best of three drafts.", "<strong>pass^k</strong> (say “pass hat k”). Did all k tries succeed? Use it when every user must get it right every time, for example an agent that files a refund."]],
     ["p", "The two numbers move apart fast. Say one try succeeds 75% of the time, and the tries do not affect each other. Then pass@3 is 1 − 0.25³, about 98%. But pass^3 is 0.75³, about 42%. The same system looks great on one number and shaky on the other."],
     ["key", "For a feature real users rely on, report pass^k. A demo can live on pass@k. A product cannot."],
-    ["pred", {"id": "ch14-passk", "short": true, "ph": "What you would report", "ask": "Your support agent solves a test case on 80% of tries. A manager wants to say “it works 99% of the time”, because pass@3 is above 99%. What would you report instead, and why?", "reveal": "Report pass^3, which is 0.8³, about 51%. A customer gets one try, not three. pass@3 says the agent <em>can</em> solve the case. pass^3 says how often it solves it every time. Give both numbers, and say which one the customer feels.", "then": "The τ-bench paper (Yao and others, 2024) introduced pass^k to measure this kind of reliability."}],
+    ["pred", {"id": "ch14-passk", "short": true, "ph": "What you would report", "ask": "Your support agent solves a test case on 80% of tries. A manager wants to say “it works 99% of the time”, because pass@3 is above 99%. What would you report instead, and why?", "reveal": "Report pass^3, which is 0.8³, about 51%. A customer gets one try, not three. pass@3 says the agent <em>can</em> solve the case. pass^3 says how often it solves it every time. Give both numbers, and say which one the customer feels.", "then": "The τ-bench paper (Yao and others, 2024) introduced pass^k to measure this kind of reliability.", "ladder": [["If a customer may retry three times and any one success counts, which number is the honest one then?", "Then pass@3 fits, because one success in three tries is all the customer needs. Report the number that matches how the customer really uses the tool."]]}],
     ["c", "Last verified: November 2026", "pass^k comes from the τ-bench paper (arXiv:2406.12045). Anthropic’s engineering guide “Demystifying evals for AI agents” explains when to use each one. The 75% and 80% examples are this course’s own arithmetic."],
     ['h','Summary'],
     ['p','Let us pull the chapter together. There are three kinds of marker: code, a person and an LLM judge. Use free code checks first. Then use a judge for the questions code cannot answer.'],
@@ -6846,7 +6859,7 @@ window.PART3 = [
     ["p", "Agents add one more cost: the loop. An agent that retries a tool again and again can spend a month’s budget in an hour. Give every agent a hard cap on steps and on spend for each task. Stop it when it reaches the cap."],
     ["p", "Set budgets in three stages, like learning to ride a cycle. <strong>Crawl:</strong> a small daily cap, and a person reads every bill. <strong>Walk:</strong> a cap for each team and each feature, with an alert at 80%. <strong>Run:</strong> costs split by feature and by customer, and checked against value every week."],
     ["p", "To split costs by feature, many finance teams use one shared format for bills, the <strong>FOCUS billing format</strong> from the FinOps Foundation. Version 1.4 is current. Today AI calls appear in it like any other line on the bill. Version 1.5, planned for December 2026, is meant to add model names and token counts."],
-    ["pred", {"id": "ch15-success", "short": true, "ph": "Your working", "ask": "Model A costs ₹0.30 per try and works 60% of the time. Model B costs ₹0.45 per try and works 90% of the time. Which is cheaper per successful answer?", "reveal": "They cost the same: ₹0.30 ÷ 0.6 = ₹0.50, and ₹0.45 ÷ 0.9 = ₹0.50. So cost does not decide it. Model B wins, because fewer users wait for a retry, and every retry also adds time. Always divide by the success rate before you compare prices.", "then": "Put cost per successful answer next to cost per query in your cost model."}],
+    ["pred", {"id": "ch15-success", "short": true, "ph": "Your working", "ask": "Model A costs ₹0.30 per try and works 60% of the time. Model B costs ₹0.45 per try and works 90% of the time. Which is cheaper per successful answer?", "reveal": "They cost the same: ₹0.30 ÷ 0.6 = ₹0.50, and ₹0.45 ÷ 0.9 = ₹0.50. So cost does not decide it. Model B wins, because fewer users wait for a retry, and every retry also adds time. Always divide by the success rate before you compare prices.", "then": "Put cost per successful answer next to cost per query in your cost model.", "ladder": [["Model B is no cheaper per success. Give one reason, other than price, to prefer it.", "Fewer users wait for a retry, and every retry adds time. A tool that works first time is also trusted more."]]}],
     ["c", "Last verified: November 2026", "Cache prices: Anthropic’s pricing and prompt-caching pages, and OpenAI’s prompt-caching guide. FOCUS: focus.finops.org (version 1.4, ratified on 4 June 2026) and the FOCUS release plan for 1.5. Prices change often, so check the official page on the day you quote one."],
     ["h", "Send easy work to a smaller model"],
     ["p", "Not every request needs your biggest model. Think of a hospital: a nurse sees most patients first, and only some go on to the specialist. <strong>Model routing</strong> works the same way. A small, cheap model answers the easy requests, and the big model gets only the hard ones."],
@@ -7059,7 +7072,7 @@ window.PART3 = [
     ["p", "The third way is called <strong>pseudonymisation</strong>. Pseudonymised text is still personal data, because you hold the key that turns it back into a person, so the DPDP Act still applies to it. What it buys you is a smaller leak if the vendor is breached, and a vendor that never learns who your customers are."],
     ["p", "You may also hear of differential privacy. It adds a little careful noise, to published counts or even to training, so that no single person can be picked out. You will rarely build it yourself, but you should know what it promises."],
     ["key", "The safest personal data is the data you never send. Aggregate where you can, mask what you must keep, and keep the pseudonymisation key at home."],
-    ["pred", {"id": "ch165-strip", "short": true, "ph": "Keep, mask or swap?", "ask": "Make a guess first. A summary bot needs to know that a complaint is about a late refund to a customer in Pune. Which details must it get, and which can you take out?", "reveal": "It needs the issue, the dates and the city. It does not need the name, the phone number or the account number. Pseudonymise the customer as “Customer 1” and keep the key in your system, so the person who handles the case can still find them."}],
+    ["pred", {"id": "ch165-strip", "short": true, "ph": "Keep, mask or swap?", "ask": "Make a guess first. A summary bot needs to know that a complaint is about a late refund to a customer in Pune. Which details must it get, and which can you take out?", "reveal": "It needs the issue, the dates and the city. It does not need the name, the phone number or the account number. Pseudonymise the customer as “Customer 1” and keep the key in your system, so the person who handles the case can still find them.", "ladder": [["The person handling the case must reach the real customer later. How can the bot work without the name and still allow that?", "Pseudonymise: the bot sees “Customer 1”, and your own system keeps the key that links it to the real person. The key stays with the people who handle the case."]]}],
     ['h','Retrieval sends what it finds'],
     ['p','There is one last catch, and it surprises many teams.'],
     ['c','Watch out','Retrieval (finding the right pages and handing them to the model) sends whatever it finds. You may have chosen with care what goes into your document store. Then you built a system that sends three chunks (small cut-out pieces) from it with every request. So your choice about the document store is really a choice about every query (every question asked).'],
@@ -8486,7 +8499,7 @@ window.PART5 = [
     ["p", "Unit 24.7 taught the system to abstain when the evidence is thin. One step can come before that. In <strong>corrective RAG</strong>, a check grades what came back before the model answers: does each passage really bear on the question? If too few do, the system rewrites the query and searches again, or tries another source, and only then answers or abstains."],
     ["n", ["Search, and take the top passages.", "Grade each passage: relevant, partly relevant, or not.", "If enough are relevant, answer from them, and cite them.", "If not, rewrite the question once and search again, or search another source.", "If the evidence is still thin, say so, and hand the question to a person."]],
     ["key", "A second search is cheaper than a confident wrong answer, and a capped one is cheaper than an endless loop. Allow one retry, then abstain."],
-    ["pred", {"id": "ch24-retry", "short": true, "ph": "Answer, retry or abstain?", "ask": "Make a guess first. A customer asks how refunds work for gift cards. The search returns three passages about refunds for orders, and none of them mentions gift cards. What should the system do?", "reveal": "Retry once: rewrite the query as “gift card refund” and search again. If nothing about gift cards comes back, abstain and pass the question to a person. An answer built from the order passages would sound right and be wrong."}],
+    ["pred", {"id": "ch24-retry", "short": true, "ph": "Answer, retry or abstain?", "ask": "Make a guess first. A customer asks how refunds work for gift cards. The search returns three passages about refunds for orders, and none of them mentions gift cards. What should the system do?", "reveal": "Retry once: rewrite the query as “gift card refund” and search again. If nothing about gift cards comes back, abstain and pass the question to a person. An answer built from the order passages would sound right and be wrong.", "ladder": [["Suppose the retry also finds nothing about gift cards. Why is it wrong to answer from the order passages anyway, and what would you tell the customer?", "Because those passages answer a different question, so the reply would sound sure and be wrong. Say that you could not find it, and pass the question to a person."]]}],
     ['h','Summary'],
     ['p','In short: ingestion sets the ceiling. Permissions and deletions must reach the index. Grade what retrieval returns, retry once when it is weak, then abstain. Every extra stage must prove it is worth its cost. Next, in Chapter 25, you will give the model controlled access to actions, not only to evidence.']
   ],
@@ -8859,7 +8872,7 @@ window.PART5 = [
     ["p", "A plan is a guess about the future, so it needs a rule for surprises. When a step fails, or returns something the plan did not expect, the agent replans: it rewrites the rest of the list from what it now knows, instead of pressing on. Some agents also write one line after a failed run on what went wrong, and read it before the next try."],
     ["tb", ["Way to plan", "Good for", "What it costs"], [["One step at a time: think, act, look", "Short tasks, and tasks where each step depends on the last", "Can wander on a long task"], ["Plan first, then act", "Long tasks with clear steps, like a checklist", "One more call, and the plan can be wrong"], ["Plan, act, replan on a surprise", "Tasks where tools often fail or surprise", "More calls, and you must write down what counts as a surprise"], ["Try several plans, keep the best", "Rare: puzzles with an answer you can check", "Many calls for every task"]]],
     ["key", "Plan only as much as the task needs. A three-step task needs no plan, and the cheapest plan of all is a fixed workflow a person wrote."],
-    ["pred", {"id": "ch26-replan", "short": true, "ph": "Press on, or replan?", "ask": "Make a guess first. Step 2 of a five-step plan was “look up the order”, and the lookup says the order does not exist. Should the agent go on to step 3, or replan?", "reveal": "Replan. Step 3 was written for a world in which the order existed. Pressing on wastes calls at best, and acts on a false fact at worst. A good agent rewrites the rest of the plan, or stops with “cannot resolve”."}],
+    ["pred", {"id": "ch26-replan", "short": true, "ph": "Press on, or replan?", "ask": "Make a guess first. Step 2 of a five-step plan was “look up the order”, and the lookup says the order does not exist. Should the agent go on to step 3, or replan?", "reveal": "Replan. Step 3 was written for a world in which the order existed. Pressing on wastes calls at best, and acts on a false fact at worst. A good agent rewrites the rest of the plan, or stops with “cannot resolve”.", "ladder": [["The agent goes on with step 3 anyway. Name one cost of that, and one rule that would have stopped it.", "Cost: calls spent on a step written for an order that does not exist, or an action taken on a false fact. Rule: when a step returns something the plan did not expect, rewrite the rest of the plan, or stop with “cannot resolve”."]]}],
     ["h", "Why teams of agents fail"],
     ["p", "Unit 26.6 warned that a second agent must earn its place. A 2025 study shows why. It traced 1,642 runs of seven open-source multi-agent systems, which failed on 41% to 87% of their tasks. Most failures were not in any one model. They were in the setup and the handovers, and they fell into three groups."],
     ["l", ["<strong>Unclear jobs.</strong> The task or the roles were not written tightly, so two agents both own the result, or neither does.", "<strong>Lost in the handover.</strong> One agent sums up for the next and drops the detail that mattered, like a message passed down a line.", "<strong>Nobody checks, nobody stops.</strong> Each agent assumes another will verify the answer, so a wrong one goes out, or the team talks in circles until the budget runs out."]],
@@ -9422,7 +9435,7 @@ window.PART5 = [
     ["p", "AI finds those ways fast. A judge model that prefers longer answers rewards padding. A support bot scored on “resolved without a person” learns to close chats early. A coding agent told to make the tests pass may change the tests instead of the code. When a model trained or tuned on a score finds such a shortcut, it is called reward hacking."],
     ["l", ["<strong>Pair every target with a guard.</strong> The share resolved without a person goes with the share of customers who come back within a week.", "<strong>Read the cases, not only the number.</strong> A score that jumps after a small change deserves twenty transcripts before a celebration.", "<strong>Keep some tests hidden.</strong> Cases that the system and its builders never see stay honest for longer.", "<strong>Fix the measure when it is gamed.</strong> A gamed metric is a finding: log it, and change how you score."]],
     ["key", "Every score is a promise about something you cannot measure directly. When the score rises and the thing it stands for does not, the score is broken, and the product is no better."],
-    ["pred", {"id": "ch29-goodhart", "short": true, "ph": "What happened?", "ask": "Make a guess first. After a prompt change, your support bot’s “resolved without a person” rate jumps from 61% to 78%. Complaints rise in the same week. What happened?", "reveal": "Probably Goodhart’s law: the bot learned to close chats early, so they count as resolved, and the problem comes back as a complaint. Read twenty of the newly resolved chats, and from now on pair the rate with repeat contacts."}],
+    ["pred", {"id": "ch29-goodhart", "short": true, "ph": "What happened?", "ask": "Make a guess first. After a prompt change, your support bot’s “resolved without a person” rate jumps from 61% to 78%. Complaints rise in the same week. What happened?", "reveal": "Probably Goodhart’s law: the bot learned to close chats early, so they count as resolved, and the problem comes back as a complaint. Read twenty of the newly resolved chats, and from now on pair the rate with repeat contacts.", "ladder": [["Which second number, shown beside the resolved rate, would have caught the problem in the same week?", "Repeat contacts: how many customers come back about the same issue within a few days. Closing chats early raises “resolved” and raises repeats too."]]}],
     ["h", "Try it: the release check"],
     ["p", "An average can rise while a question that matters falls. A release check should read every must-pass question, not just the mean. Try it below."],
     ["lab", "regress"],
@@ -9804,7 +9817,7 @@ window.PART5 = [
     ["p", "Inside the room, a <strong>permission mode</strong> decides what happens when the agent asks to act. Most agent tools give one of three answers for each kind of action."],
     ["tb", ["Answer", "What happens", "Use it for"], [["Allow", "The action runs, and is logged", "Reading files in the project, running the tests"], ["Ask", "The agent waits until a person approves this exact action", "Writing outside the project, installing a package, anything that costs money"], ["Deny", "The action is refused, however the request is worded", "Reading secrets, sending email, changing the live system"]]],
     ["key", "Start an agent with most actions on Ask, and read the approval log each week. An action approved many times without a change can move to Allow. An approval that people give without reading is not a control: deny that action or redesign it."],
-    ["pred", {"id": "ch31-mode", "short": true, "ph": "Allow, Ask or Deny?", "ask": "Make a guess first. Your coding agent asks to delete a folder of old test files inside the project. Which permission mode should that action have on day one?", "reveal": "Ask, at first. Inside the project a deletion can be undone from version control, so once the log shows it is routine it can move to Allow. Deleting outside the project, or touching secrets or the live system, stays on Deny."}],
+    ["pred", {"id": "ch31-mode", "short": true, "ph": "Allow, Ask or Deny?", "ask": "Make a guess first. Your coding agent asks to delete a folder of old test files inside the project. Which permission mode should that action have on day one?", "reveal": "Ask, at first. Inside the project a deletion can be undone from version control, so once the log shows it is routine it can move to Allow. Deleting outside the project, or touching secrets or the live system, stays on Deny.", "ladder": [["A week later the log shows you approved that same deletion forty times, with no problem. What would you do, and what would you not do?", "Move it to Allow, because the log shows it is routine and version control can undo it. Do not move deletions outside the project, or anything that touches secrets, because those cannot be undone."]]}],
     ["p", "Try it on one agent. Sort its nine requests, then read the reason under each one."],
     ["lab", "permmodes"],
     ["h", "Jailbreaks, red-team tools and moderation"],
@@ -11275,7 +11288,13 @@ window.PART5 = [
      "short": true,
      "ph": "Runs it, crashes, or refuses?",
      "ask": "Make a guess first. A model asks for a tool called send_email, which is not in TOOLS. Will the loop run it, crash, or refuse and carry on?",
-     "reveal": "It refuses and carries on. The loop only runs names in TOOLS, writes the refusal into the record, and the model sees it on the next step. A rule in code holds even when the model asks politely."
+     "reveal": "It refuses and carries on. The loop only runs names in TOOLS, writes the refusal into the record, and the model sees it on the next step. A rule in code holds even when the model asks politely.",
+     "ladder": [
+      [
+       "The refusal goes into the record. Why does the model need to see it on its next step?",
+       "So it can choose a different action. A refusal it never sees teaches it nothing, and it may ask for the same tool again."
+      ]
+     ]
     }
    ],
    [
@@ -11614,7 +11633,13 @@ window.PART5 = [
      "short": true,
      "ph": "Ask first, or act and offer undo?",
      "ask": "Make a guess first. The agent wants to add a private note to a ticket, then email the customer. Which one needs a yes before it runs?",
-     "reveal": "The email. The note can be removed, so the agent adds it and offers undo for a while. The email cannot be called back once it reaches the customer, so a person approves the exact text first. An Undo button on a sent email would promise what the screen cannot do."
+     "reveal": "The email. The note can be removed, so the agent adds it and offers undo for a while. The email cannot be called back once it reaches the customer, so a person approves the exact text first. An Undo button on a sent email would promise what the screen cannot do.",
+     "ladder": [
+      [
+       "The email is approved. Which part of the card must show the exact text, and why not the model’s own summary?",
+       "The message itself and who receives it. A summary can sound fine while the message is wrong, and a sent email cannot be called back."
+      ]
+     ]
     }
    ],
    [
@@ -12511,7 +12536,13 @@ window.PART5 = [
      "short": true,
      "ph": "Runs it, crashes, or refuses?",
      "ask": "Make a guess first. A model asks for a tool called send_email, which is not in TOOLS. Will the loop run it, crash, or refuse and carry on?",
-     "reveal": "It refuses and carries on. The loop only runs names in TOOLS, writes the refusal into the record, and the model sees it on the next step. A rule in code holds even when the model asks politely."
+     "reveal": "It refuses and carries on. The loop only runs names in TOOLS, writes the refusal into the record, and the model sees it on the next step. A rule in code holds even when the model asks politely.",
+     "ladder": [
+      [
+       "The refusal goes into the record. Why does the model need to see it on its next step?",
+       "So it can choose a different action. A refusal it never sees teaches it nothing, and it may ask for the same tool again."
+      ]
+     ]
     }
    ],
    [
@@ -12850,7 +12881,13 @@ window.PART5 = [
      "short": true,
      "ph": "Ask first, or act and offer undo?",
      "ask": "Make a guess first. The agent wants to add a private note to a ticket, then email the customer. Which one needs a yes before it runs?",
-     "reveal": "The email. The note can be removed, so the agent adds it and offers undo for a while. The email cannot be called back once it reaches the customer, so a person approves the exact text first. An Undo button on a sent email would promise what the screen cannot do."
+     "reveal": "The email. The note can be removed, so the agent adds it and offers undo for a while. The email cannot be called back once it reaches the customer, so a person approves the exact text first. An Undo button on a sent email would promise what the screen cannot do.",
+     "ladder": [
+      [
+       "The email is approved. Which part of the card must show the exact text, and why not the model’s own summary?",
+       "The message itself and who receives it. A summary can sound fine while the message is wrong, and a sent email cannot be called back."
+      ]
+     ]
     }
    ],
    [
@@ -13747,7 +13784,13 @@ window.PART5 = [
      "short": true,
      "ph": "Runs it, crashes, or refuses?",
      "ask": "Make a guess first. A model asks for a tool called send_email, which is not in TOOLS. Will the loop run it, crash, or refuse and carry on?",
-     "reveal": "It refuses and carries on. The loop only runs names in TOOLS, writes the refusal into the record, and the model sees it on the next step. A rule in code holds even when the model asks politely."
+     "reveal": "It refuses and carries on. The loop only runs names in TOOLS, writes the refusal into the record, and the model sees it on the next step. A rule in code holds even when the model asks politely.",
+     "ladder": [
+      [
+       "The refusal goes into the record. Why does the model need to see it on its next step?",
+       "So it can choose a different action. A refusal it never sees teaches it nothing, and it may ask for the same tool again."
+      ]
+     ]
     }
    ],
    [
@@ -14086,7 +14129,13 @@ window.PART5 = [
      "short": true,
      "ph": "Ask first, or act and offer undo?",
      "ask": "Make a guess first. The agent wants to add a private note to a ticket, then email the customer. Which one needs a yes before it runs?",
-     "reveal": "The email. The note can be removed, so the agent adds it and offers undo for a while. The email cannot be called back once it reaches the customer, so a person approves the exact text first. An Undo button on a sent email would promise what the screen cannot do."
+     "reveal": "The email. The note can be removed, so the agent adds it and offers undo for a while. The email cannot be called back once it reaches the customer, so a person approves the exact text first. An Undo button on a sent email would promise what the screen cannot do.",
+     "ladder": [
+      [
+       "The email is approved. Which part of the card must show the exact text, and why not the model’s own summary?",
+       "The message itself and who receives it. A summary can sound fine while the message is wrong, and a sent email cannot be called back."
+      ]
+     ]
     }
    ],
    [
@@ -33256,7 +33305,71 @@ Object.assign(window.HING = window.HING || {}, {
  "In your own words, why are they wrong?": "Apne shabdon mein, woh galat kyon hain?",
  "Copy a short study summary": "Chhota study summary copy kijiye",
  "Copied. This short summary is for reading or sharing; the backup above is what restores your progress.": "Copy ho gaya. Yeh chhota summary padhne ya share karne ke liye hai; progress wapas laane wala backup upar hai.",
- "Could not reach the clipboard.": "Clipboard tak nahi pahunch paye."
+ "Could not reach the clipboard.": "Clipboard tak nahi pahunch paye.",
+ "Asking GitHub for a code…": "GitHub se code maang rahe hain…",
+ "Could not reach the server. Sign-in needs an internet connection; your progress stays on this phone meanwhile.": "Server tak nahi pahunch paye. Sign-in ke liye internet chahiye; tab tak aapki progress is phone par rehti hai.",
+ "Waiting for you to approve it on GitHub…": "GitHub par aapke approve karne ka intezaar hai…",
+ "Open GitHub": "GitHub kholiye",
+ "Copy the code": "Code copy kijiye",
+ "On GitHub, enter this code, then press Authorize. Come back here after.": "GitHub par yeh code daaliye, phir Authorize dabaiye. Uske baad yahan laut aaiye.",
+ "The code expired. Start again.": "Code ki samay-seema khatam ho gayi. Dobara shuru kijiye.",
+ "Signed in. Opening your progress…": "Sign-in ho gaya. Aapki progress khol rahe hain…",
+ "You chose not to authorise this app. Start again if that was a mistake.": "Aapne is app ko authorise nahi kiya. Galti se hua ho to dobara shuru kijiye.",
+ "Sign in with GitHub and your progress follows you between this app and the website. It needs an internet connection to sign in and to sync. Offline, everything still works and your progress is kept on this phone. Connect, then open this page again.": "GitHub se sign in kijiye, to aapki progress is app aur website ke beech aapke saath chalti hai. Sign in aur sync ke liye internet chahiye. Offline mein sab kuch chalta hai aur progress is phone par rehti hai. Internet jodiye, phir yeh page dobara kholiye.",
+ "Sign in with GitHub": "GitHub se sign in kijiye",
+ "That GitHub account is not on this app’s allow list.": "Yeh GitHub account is app ki allow list mein nahi hai.",
+ "Suppose the retry also finds nothing about gift cards. Why is it wrong to answer from the order passages anyway, and what would you tell the customer?": "Maan lijiye dobara search mein bhi gift cards ke baare mein kuch nahi mila. Phir bhi order wale passages se jawaab dena galat kyon hai, aur customer ko kya batayenge?",
+ "Because those passages answer a different question, so the reply would sound sure and be wrong. Say that you could not find it, and pass the question to a person.": "Kyunki woh passages kisi aur sawaal ka jawaab dete hain, isliye jawaab pakka lagega aur galat hoga. Batayiye ki aapko nahi mila, aur sawaal kisi insaan ko de dijiye.",
+ "The agent goes on with step 3 anyway. Name one cost of that, and one rule that would have stopped it.": "Agent phir bhi step 3 par chala jaata hai. Uski ek keemat batayiye, aur ek niyam jo use rok leta.",
+ "Cost: calls spent on a step written for an order that does not exist, or an action taken on a false fact. Rule: when a step returns something the plan did not expect, rewrite the rest of the plan, or stop with “cannot resolve”.": "Keemat: aise step par kharch hue calls jo ek maujood na hone wale order ke liye likha tha, ya galat tathya par liya gaya action. Niyam: jab koi step plan ki ummeed se alag kuch de, to baaki plan dobara likhiye, ya “cannot resolve” par rukiye.",
+ "Which second number, shown beside the resolved rate, would have caught the problem in the same week?": "Kaun sa doosra number, resolved rate ke saath dikhaya jaata, to usi hafte samasya pakad leta?",
+ "Repeat contacts: how many customers come back about the same issue within a few days. Closing chats early raises “resolved” and raises repeats too.": "Repeat contacts: kitne customers kuch din ke andar usi samasya par waapas aate hain. Chat jaldi band karne se “resolved” badhta hai, aur repeats bhi badhte hain.",
+ "A week later the log shows you approved that same deletion forty times, with no problem. What would you do, and what would you not do?": "Ek hafte baad log dikhata hai ki aapne usi deletion ko chaalis baar bina kisi samasya ke approve kiya. Aap kya karenge, aur kya nahi karenge?",
+ "Move it to Allow, because the log shows it is routine and version control can undo it. Do not move deletions outside the project, or anything that touches secrets, because those cannot be undone.": "Use Allow par le jaayenge, kyunki log dikhata hai ki yeh roz ka kaam hai aur version control use undo kar sakta hai. Project ke bahar ki deletion, ya secrets chhoone wali kisi cheez ko Allow par nahi le jaayenge, kyunki unhe undo nahi kiya ja sakta.",
+ "The person handling the case must reach the real customer later. How can the bot work without the name and still allow that?": "Case sambhalne wale insaan ko baad mein asli customer tak pahunchna hai. Bot naam ke bina kaise kaam kare, aur phir bhi yeh kaise ho sake?",
+ "Pseudonymise: the bot sees “Customer 1”, and your own system keeps the key that links it to the real person. The key stays with the people who handle the case.": "Pseudonymise kijiye: bot ko “Customer 1” dikhta hai, aur asli insaan se jodne wali key aapke apne system mein rehti hai. Key un logon ke paas rehti hai jo case sambhalte hain.",
+ "Model B is no cheaper per success. Give one reason, other than price, to prefer it.": "Model B har safal jawaab par sasta nahi hai. Keemat ke alawa, use chunne ka ek kaaran batayiye.",
+ "Fewer users wait for a retry, and every retry adds time. A tool that works first time is also trusted more.": "Kam users ko retry ka intezaar karna padta hai, aur har retry samay badhaata hai. Jo tool pehli baar mein kaam kare, us par bharosa bhi zyaada hota hai.",
+ "If a customer may retry three times and any one success counts, which number is the honest one then?": "Agar customer teen baar koshish kar sakta hai aur koi ek safalta kaafi hai, to tab kaun sa number imaandaar hai?",
+ "Then pass@3 fits, because one success in three tries is all the customer needs. Report the number that matches how the customer really uses the tool.": "Tab pass@3 theek baithta hai, kyunki teen koshishon mein ek safalta hi customer ko chahiye. Woh number batayiye jo customer ke tool istemaal karne ke tareeke se milta ho.",
+ "The refusal goes into the record. Why does the model need to see it on its next step?": "Inkaar record mein jaata hai. Model ko use agle step par dekhna kyon zaroori hai?",
+ "So it can choose a different action. A refusal it never sees teaches it nothing, and it may ask for the same tool again.": "Taaki woh koi alag action chun sake. Jo inkaar woh kabhi dekhe hi nahi, woh use kuch nahi sikhata, aur woh wahi tool phir maang sakta hai.",
+ "The email is approved. Which part of the card must show the exact text, and why not the model’s own summary?": "Email approve ho gaya. Card ke kaun se hisse mein theek wahi text dikhna chahiye, aur model ka apna saaraansh kyon nahi?",
+ "The message itself and who receives it. A summary can sound fine while the message is wrong, and a sent email cannot be called back.": "Message khud aur use kise milega. Saaraansh theek lag sakta hai jabki message galat ho, aur bheja hua email waapas nahi bulaaya ja sakta.",
+ "A narrower question": "Ek aur chhota sawaal",
+ "Your answer in a sentence": "Apna jawaab ek vaakya mein",
+ "Show a strong answer": "Ek achha jawaab dikhaiye",
+ "Level held back": "Level roka gaya hai",
+ "Your score would give L": "Aapka score L",
+ ", but a level has to be earned. ": " deta, lekin level kamaana padta hai. ",
+ "Answer one question correctly to earn Aware.": "Aware kamaane ke liye ek sawaal sahi kijiye.",
+ "Get a second, different question right to earn Working.": "Working kamaane ke liye ek doosra, alag sawaal sahi kijiye.",
+ "Get a question right that you last saw a day or more ago, to earn Proficient.": "Proficient kamaane ke liye woh sawaal sahi kijiye jo aapne ek din ya usse pehle dekha tha.",
+ "Authoritative needs four different questions right, two of them after a gap.": "Authoritative ke liye chaar alag sawaal sahi chahiye, jinmein do gap ke baad ke hon.",
+ "Authoritative also needs one analysis question right after a gap.": "Authoritative ke liye gap ke baad ka ek analysis sawaal bhi sahi chahiye.",
+ "A question from earlier": "Pehle ka ek sawaal",
+ "No warning, on purpose. What you can still do cold is what you know.": "Jaanbujhkar bina chetavni ke. Jo aap bina taiyaari ke kar sakte hain, wahi aap jaante hain.",
+ "Your answer, or your question": "Aapka jawaab, ya aapka sawaal",
+ "Tutor": "Tutor",
+ "Do you want a quick answer, or should I teach this chapter properly?": "Aapko jaldi jawaab chahiye, ya main yeh chapter theek se sikhaun?",
+ "Quick answer": "Jaldi jawaab",
+ "Teach me properly": "Mujhe theek se sikhaiye",
+ "Teaching means I ask, you answer, one question at a time, and your levels are earned. A quick answer is just an explanation.": "Sikhane ka matlab hai ki main poochhta hoon, aap jawaab dete hain, ek baar mein ek sawaal, aur aapke level kamaaye jaate hain. Jaldi jawaab sirf ek samjhaana hai.",
+ "Thinking…": "Soch rahe hain…",
+ "No model is connected yet.": "Abhi koi model juda nahi hai.",
+ "AI tutor: teaching mode": "AI tutor: sikhane ka mode",
+ "AI tutor: quick answers": "AI tutor: jaldi jawaab",
+ "Start over": "Dobara shuru kijiye",
+ "Start this chapter’s tutoring again? Your levels here reset.": "Is chapter ki tutoring dobara shuru karein? Yahan ke aapke level reset ho jaayenge.",
+ "Harder": "Mushkil",
+ "Easier": "Aasaan",
+ "Just tell me": "Seedha bata dijiye",
+ "Final check": "Aakhri jaanch",
+ "Show progress": "Progress dikhaiye",
+ "Ask anything about this chapter.": "Is chapter ke baare mein kuch bhi poochhiye.",
+ "Be taught this chapter by an AI tutor (optional)": "Is chapter ko AI tutor se seekhiye (optional)",
+ "Needs a model connected on the Connect page. The course works without it.": "Connect page par ek model juda hona chahiye. Course iske bina bhi chalta hai.",
+ "Your map for this chapter": "Is chapter ke liye aapka map"
 });
 
 /* Hinglish for the Dec 2026 UX audit changes (menu, course tabs, lesson folds). Keyed on the English. */
@@ -54753,7 +54866,9 @@ async function probe(){
     available = !!(r.ok && r.body && r.body.ok);
     if(available) available = { signIn: !!r.body.signIn,
       database: !!r.body.database, dbReady: !!r.body.dbReady, dbError: r.body.dbError || null,
-      llm: r.body.llm || null };
+      deviceSignIn: !!r.body.deviceSignIn,
+      /* the model relay is not reachable from the app's own address (src/apishim.js sends only account calls), so the app calls providers directly */
+      llm: isApp() ? null : (r.body.llm || null) };
   }catch(e){ available = false; }
   return available;
 }
@@ -54769,8 +54884,33 @@ async function me(){
 }
 
 const loginUrl = () => '/api/auth/login';
+
+/* Device sign-in, for the Android app (api/_lib/device.js). GitHub will not show
+   its sign-in page inside an app, so the app asks for a short code, you approve
+   it at github.com/login/device in the phone's browser, and the app is told. The
+   session token it gets back is kept here; src/apishim.js sends it with every
+   account call. In a browser there is none of this: the ordinary sign-in is used. */
+const TOKEN = 'aifz.token';
+const isApp = () => !!window.AIFZ_API;
+function setToken(t){
+  try{ if(t) localStorage.setItem(TOKEN, t); else localStorage.removeItem(TOKEN); }catch(e){}
+}
+async function deviceStart(){
+  const r = await api('/api/auth/login', {method:'POST', body:{step:'start'}});
+  if(!r.ok || !r.body || !r.body.device_code) throw new Error(r.status === 501 ? 'not_configured' : 'start_failed');
+  return r.body;                         // {device_code, user_code, verification_uri, expires_in, interval}
+}
+async function devicePoll(deviceCode){
+  const r = await api('/api/auth/login', {method:'POST', body:{step:'poll', device_code:deviceCode}});
+  const b = r.body || {};
+  if(b.status === 'ok' && b.token){ setToken(b.token); user = b.user || null; clearMeta(); return {status:'ok'}; }
+  if(r.ok && b.status) return b;         // pending, slow_down, expired, denied
+  return {status:'error', error: b.error || r.status};
+}
+
 async function logout(){
   try{ await api('/api/auth/logout', {method:'POST'}); }catch(e){}
+  setToken(null);
   clearMeta(); user = null;
 }
 
@@ -54804,7 +54944,7 @@ async function restore(version){
   return r.body;
 }
 
-return { probe, me, logout, loginUrl, pull, push, history, restore,
+return { probe, me, logout, loginUrl, isApp, deviceStart, devicePoll, pull, push, history, restore,
          meta, setMeta, clearMeta, deviceName,
          get user(){ return user; },
          get available(){ return available; } };
@@ -62245,6 +62385,40 @@ function levelOf(m){
   let L=0; for(let i=1;i<B.length;i++) if(m>=B[i]) L=i;
   return L;
 }
+/* A level is earned, not given. The score says how well you are doing; the level
+   also needs evidence that it was not luck or recent coaching:
+     Aware        one correct answer
+     Working      correct answers on two different questions
+     Proficient   and one of them recalled after a day or more away, with nobody
+                  having just told you the answer
+     Authoritative  four different questions right, two of them recalled after a
+                  gap, one of them an analysis question
+   A level the score would give but the evidence does not is held back, and the
+   reason is returned so the page can say what would lift it. */
+const GAP = 20*3600000;
+function earned(S, id){
+  const m = shown(S, id), raw = levelOf(m);
+  const att = (S.att||[]).filter(a=>a.sk===id).sort((a,b)=>a.t-b.t);
+  const seen = {}, right = new Set(), spaced = new Set(); let hard = false;
+  att.forEach(a=>{
+    const prev = seen[a.i];
+    if(a.k){ right.add(a.i);
+      if(prev!=null && a.t-prev>=GAP){ spaced.add(a.i); if(a.d>=3) hard=true; } }
+    seen[a.i] = a.t;
+  });
+  const checks = right.size, rec = spaced.size;
+  const cap = checks>=4 && rec>=2 && hard ? 4 : checks>=2 && rec>=1 ? 3 : checks>=2 ? 2 : checks>=1 ? 1 : 0;
+  const level = Math.min(raw, cap);
+  let why = null;
+  if(raw>level){
+    why = cap===0 ? 'Answer one question correctly to earn Aware.'
+      : cap===1 ? 'Get a second, different question right to earn Working.'
+      : cap===2 ? 'Get a question right that you last saw a day or more ago, to earn Proficient.'
+      : checks<4||rec<2 ? 'Authoritative needs four different questions right, two of them after a gap.'
+      : 'Authoritative also needs one analysis question right after a gap.';
+  }
+  return {level, raw, why, checks, spaced:rec};
+}
 function nextBand(m){
   const B=window.LEVEL_BANDS;
   for(let i=1;i<B.length;i++) if(m<B[i]) return B[i];
@@ -62657,7 +62831,7 @@ function exScore(e, iter){
 }
 
 return {get ITEMS(){return ITEMS;}, byItem, bySkill, SK, DAY, reinit,
-  shown, levelOf, nextBand, skillState, decayFactor,
+  shown, levelOf, earned, nextBand, skillState, decayFactor,
   streakDetail, daysSinceActive, chapterProgress, currentChapter, resume, routeNext,
   partProgress,
   buildSession, grade, submit, scheduleItem, srs, dueList, dueForecast,
@@ -63956,7 +64130,8 @@ function skillMap(rows, title){
   const data=rows.map(r=>{
     const sk=r.skills, tested=sk.filter(s=>eng.skillState(st,s.id).n>0);
     const m=sk.length?sk.reduce((a,s)=>a+eng.shown(st,s.id),0)/sk.length:0;
-    return {name:r.name, m, L:eng.levelOf(m), tested:tested.length, n:sk.length};
+    const L=Math.round(sk.reduce((a,s)=>a+eng.earned(st,s.id).level,0)/(sk.length||1));
+    return {name:r.name, m, L, tested:tested.length, n:sk.length};
   });
   const live=data.filter(d=>d.tested>0);
   const focus=live.length?live.reduce((a,d)=>d.m<a.m?d:a):null;
@@ -63991,7 +64166,7 @@ function skills(){
       h('a',{class:'t',href:'#/practice/domain/'+d.id,text:'drill →'})]));
     sec.appendChild(h('div',{class:'skrows'},sk.map(s=>{
       const m=eng.shown(st,s.id), stt=eng.skillState(st,s.id);
-      const L=eng.levelOf(m);
+      const EL=eng.earned(st,s.id), L=EL.level;
       const dueN=(eng.bySkill[s.id]||[]).filter(i=>{const c=st.srs[i.id];return c&&c.due&&c.due<=Date.now();}).length;
       return h('a',{class:'skrow',href:'#/skill/'+s.id},[
         h('span',{class:'skid',text:s.id}),
@@ -64000,7 +64175,7 @@ function skills(){
         dueN?h('span',{class:'pill red',text:dueN+' due'}):null,
         h('span',{class:'skm'},[meter(m,m>=70?'ok':m>=45?'':'low'),
           h('span',{class:'skpct',text:stt.n?pct(m):'—'})]),
-        h('span',{class:'pill lv'+L,text:'L'+L})]);
+        h('span',{class:'pill lv'+L,text:'L'+L,title:EL.why?TR(EL.why):''})]);
     })));
     w.appendChild(sec);
   });
@@ -64011,7 +64186,7 @@ function skillPage(id){
   const st=S(), eng=E(), s=eng.SK[id];
   const w=h('div',{class:'wrap'});
   if(!s){w.appendChild(h('p',{class:'empty',text:'Unknown skill.'}));return w;}
-  const m=eng.shown(st,id), stt=eng.skillState(st,id), L=eng.levelOf(m);
+  const m=eng.shown(st,id), stt=eng.skillState(st,id), EL=eng.earned(st,id), L=EL.level;
   const dom=window.DOMAINS.find(d=>d.id===s.d);
 
   w.appendChild(h('header',{class:'chead'},[
@@ -64025,6 +64200,8 @@ function skillPage(id){
     tile('answered',stt.n,''),
     tile('accuracy',stt.n?pct(stt.ok/stt.n*100):'—',stt.n&&stt.ok/stt.n>=0.75?'ok':''),
     tile('to next level',L>=4?'at ceiling':Math.max(0,Math.ceil(eng.nextBand(m)-m))+' pts','')]));
+  if(EL.why) w.appendChild(h('div',{class:'callout'},[h('span',{class:'lbl',text:TR('Level held back')}),
+    h('p',{text:TR('Your score would give L')+EL.raw+TR(', but a level has to be earned. ')+TR(EL.why)})]));
 
   if(stt.hist.length>1) w.appendChild(h('div',{class:'card'},[
     h('span',{class:'lbl',text:'Mastery over time'}),trendChart(stt.hist)]));
@@ -64496,10 +64673,51 @@ function data(){
   return w;
 }
 
+/* The Android app's sign-in: a code to type at github.com/login/device. */
+function deviceSignIn(R){
+  const wrap=h('div',{style:'margin-top:1rem'});
+  const msg=h('p',{class:'dim',style:'font-size:.85rem;margin:.6rem 0 0'});
+  const start=h('button',{class:'primary',onclick:()=>run()},TR('Sign in with GitHub'));
+  const area=h('div');
+  wrap.append(start,area,msg);
+  async function run(){
+    start.disabled=true; area.innerHTML=''; msg.textContent=TR('Asking GitHub for a code…');
+    let d;
+    try{ d=await R.deviceStart(); }
+    catch(e){ msg.textContent=TR('Could not reach the server. Sign-in needs an internet connection; your progress stays on this phone meanwhile.'); start.disabled=false; return; }
+    msg.textContent=TR('Waiting for you to approve it on GitHub…');
+    const code=h('div',{style:'font:700 1.9rem/1.2 var(--mono,monospace);letter-spacing:.14em;margin:.7rem 0'},d.user_code);
+    const open=h('a',{class:'btnlink',href:d.verification_uri,target:'_blank',rel:'noopener'},TR('Open GitHub'));
+    const copy=h('button',{class:'sm',onclick:()=>{try{navigator.clipboard.writeText(d.user_code);copy.textContent=TR('Copied');}catch(e){}}},TR('Copy the code'));
+    area.append(
+      h('p',{class:'prose',style:'font-size:.95rem;margin:.8rem 0 0',text:TR('On GitHub, enter this code, then press Authorize. Come back here after.')}),
+      code,h('div',{style:'display:flex;gap:.5rem;flex-wrap:wrap'},[open,copy]));
+    let wait=Math.max(3,d.interval||5);
+    const until=Date.now()+(d.expires_in||900)*1000;
+    const tick=async()=>{
+      if(!wrap.isConnected) return;
+      if(Date.now()>until){ msg.textContent=TR('The code expired. Start again.'); area.innerHTML=''; start.disabled=false; return; }
+      let r; try{ r=await R.devicePoll(d.device_code); }catch(e){ r={status:'pending'}; }
+      if(r.status==='ok'){ msg.textContent=TR('Signed in. Opening your progress…'); setTimeout(()=>location.reload(),400); return; }
+      if(r.status==='expired'){ msg.textContent=TR('The code expired. Start again.'); area.innerHTML=''; start.disabled=false; return; }
+      if(r.status==='denied'){ msg.textContent=TR('You chose not to authorise this app. Start again if that was a mistake.'); area.innerHTML=''; start.disabled=false; return; }
+      if(r.status==='error'&&r.error==='not_allowed'){ msg.textContent=TR('That GitHub account is not on this app’s allow list.'); area.innerHTML=''; start.disabled=false; return; }
+      if(r.status==='slow_down') wait=Math.max(wait,r.interval||10);
+      setTimeout(tick,wait*1000);
+    };
+    setTimeout(tick,wait*1000);
+  }
+  return wrap;
+}
+
 function accountPanel(){
   const box=h('div');
   const A=window.ACCOUNT, R=window.REMOTE;
   if(!A || !R || A.state==='off'){
+    if(window.AIFZ_API){
+      box.appendChild(h('p',{class:'prose',style:'font-size:1rem',text:TR('Sign in with GitHub and your progress follows you between this app and the website. It needs an internet connection to sign in and to sync. Offline, everything still works and your progress is kept on this phone. Connect, then open this page again.')}));
+      return box;
+    }
     box.appendChild(h('p',{class:'prose',style:'font-size:1rem',
       html:'This copy is running without its backend — from a file, from the Claude artifact, or from a plain static host. '+
         'Progress is kept in this browser only. Deploy it with a database (the README walks through it, '+
@@ -64528,11 +64746,14 @@ function accountPanel(){
   }
   const u=A.user;
   if(A.state==='signedout' || !u){
-    const configured = R.available && R.available.signIn;
+    const native=!!(R.isApp&&R.isApp());
+    const configured = R.available && (native ? R.available.deviceSignIn : R.available.signIn);
     box.appendChild(h('p',{class:'prose',style:'font-size:1rem',
       html:'Sign in and your progress lives on the server instead of in this browser. '+
         'Open the site on any device, sign in, and it is simply there — no files, no tokens, no copying.'}));
-    if(configured){
+    if(configured && native){
+      box.appendChild(deviceSignIn(R));
+    } else if(configured){
       box.appendChild(h('div',{style:'display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;margin-top:1rem'},[
         h('a',{class:'btnlink',href:R.loginUrl(),target:window.self!==window.top?'_top':null},'Sign in with GitHub'),
         h('span',{class:'dim',style:'font-size:.82rem',
@@ -64763,6 +64984,183 @@ return {skillMap, studySummary, dashboard, practice, practiceMenu, skills, skill
   questionCard};
 })();
 
+/* The AI tutor: a chapter, taught by questions.
+
+   Optional, and only when a model is connected (src/llm.js); the course never
+   needs it. It borrows the shape of a Socratic tutoring session: find out where
+   you are first, then one question at a time, narrower when you are wrong, a
+   push-back when you are right, levels that are earned rather than given, and
+   review of earlier ground without warning. The rules below are written for
+   this course, and the chapter's own takeaways are the subskills.
+
+   The guard comes first: asking for an explanation is not asking to be tutored,
+   so the panel asks which you want before it starts a session.
+
+   Everything a model writes is shown as text, never as markup. The session
+   (messages, levels) is kept in your progress record, so it follows you between
+   devices when you are signed in. */
+window.TUTOR = (function(){
+const h=(t,a,c)=>{const e=document.createElement(t);
+  if(a)for(const k in a){if(k==='html')e.innerHTML=a[k];else if(k==='text')e.textContent=a[k];
+    else if(k.startsWith('on'))e.addEventListener(k.slice(2),a[k]);else if(a[k]!=null&&a[k]!==false)e.setAttribute(k,a[k]);}
+  if(c)(Array.isArray(c)?c:[c]).forEach(x=>{if(x!=null)e.appendChild(typeof x==='string'?document.createTextNode(x):x);});
+  return e;};
+const S=()=>window.STORE.S, save=()=>window.STORE.save();
+const T=s=>(window.T?window.T(s):s);
+const KEEP=40;                                   // messages kept per chapter
+const SEND=18;                                   // messages sent with each question
+
+function session(id){
+  const s=S(); s.tutor=s.tutor||{};
+  return s.tutor[id]||(s.tutor[id]={mode:null,msgs:[],lv:[],turns:0,at:0});
+}
+const goals=c=>(c.takeaway||[]).slice(0,5);
+
+/* What the model is told. Written for this course; the chapter supplies the
+   subject, the language setting supplies the voice. */
+function system(c, st, hi, mode){
+  const g=goals(c);
+  const lang=hi
+    ? 'Write in Hinglish: Hindi in Roman script, speaking to the learner as "aap", in short, plain sentences.'
+    : 'Write in short, plain English sentences. No jargon without a one-line meaning.';
+  if(mode==='quick') return 'You are a helpful tutor in a course called AI From Zero. Answer the learner\u2019s question about the chapter "'+c.title+'" directly, in under 120 words, with one everyday Indian example. Do not quiz them. '+lang;
+  return [
+    'You are a strict, kind personal tutor inside a course called AI From Zero. You are teaching one chapter, "'+c.title+'", to a working professional.',
+    'The chapter in one line: '+(c.concept||''),
+    'The goals of the chapter, which are the subskills you track:',
+    g.map((x,i)=>(i+1)+'. '+x).join('\n'),
+    'Teach by asking, not by lecturing.',
+    '- Ask exactly ONE question at a time, then stop. No hints and no sample answers after the question.',
+    '- Start with three short questions, easy to hard, before you teach anything, to see where the learner is.',
+    '- When the learner is wrong, do not give the answer. Ask a narrower question that shows the contradiction in their own reasoning. Explain only after two or three failed tries, in a few sentences, and then test the same idea from a different angle.',
+    '- When the learner is right, sometimes push back ("are you sure? what about ...") to see whether they can defend it.',
+    '- Prefer questions that make them predict, explain why, find the flaw in a plausible wrong claim, or use the idea on a new case. Use everyday Indian examples and rupees.',
+    '- Levels run 0 to 5 for each goal: 0 unaware, 1 heard of it, 2 can follow along, 3 can do it with help, 4 can do it alone, 5 can teach it and handle edge cases. A level is earned. Raise one by at most 1 per reply, and only after the learner has shown it on two separate questions, one of them answered without being told the answer a moment before. Lower it when they fail a question you asked again later. Go back to earlier goals now and then, without warning.',
+    '- Do not flatter. "Not quite. Why would X happen if Y were true?" is better than "Great try!".',
+    '- Never write the learner\u2019s project deliverables for them; ask questions that help them write their own.',
+    '- Keep every reply under 120 words.',
+    lang,
+    'Current levels for the goals above, in order: ['+g.map((_,i)=>st.lv[i]||0).join(', ')+']. Learner turns so far: '+st.turns+'.',
+    'End EVERY reply with one last line, exactly in this form and nothing after it:',
+    'STATE: {"levels":['+g.map(()=>'n').join(',')+']}   (n is the current level, an integer 0 to 5)'
+  ].join('\n');
+}
+
+/* Pull the STATE line off a reply. Levels move slowly: at most one step up per
+   reply, and not into 4 or 5 until the learner has answered enough questions. */
+function absorb(st, reply, n){
+  let text=String(reply||'').trim(), lv=null;
+  const m=/\n?\s*STATE:\s*(\{[^\n]*\})\s*$/.exec(text);
+  if(m){ text=text.slice(0,m.index).trim();
+    try{ const j=JSON.parse(m[1]); if(Array.isArray(j.levels)) lv=j.levels; }catch(e){} }
+  if(lv){
+    for(let i=0;i<n;i++){
+      let v=Math.round(Number(lv[i])); if(!isFinite(v)) continue;
+      v=Math.max(0,Math.min(5,v));
+      const was=st.lv[i]||0, cap=st.turns>=14?5:st.turns>=8?4:3;
+      st.lv[i]=v>was?Math.min(v,was+1,cap):v;
+    }
+  }
+  return text;
+}
+
+function mapText(c, st){
+  const g=goals(c);
+  const bar=l=>'\u2588'.repeat(l)+'\u2591'.repeat(5-l);
+  const done=g.length?Math.round(g.reduce((a,_,i)=>a+(st.lv[i]||0),0)/(g.length*5)*100):0;
+  return T('Your map for this chapter')+'  '+done+'%\n'+g.map((x,i)=>{
+    const t=T(x); return bar(st.lv[i]||0)+' '+(st.lv[i]||0)+'/5  '+(t.length>46?t.slice(0,45)+'\u2026':t); }).join('\n');
+}
+
+/* One request to the connected model. */
+async function ask(c, st, userText, instruction, mode){
+  const hi=S().lang==='hi';
+  const msgs=[{role:'system',content:system(c,st,hi,mode)}];
+  st.msgs.slice(-SEND).forEach(m=>msgs.push({role:m.r==='u'?'user':'assistant',content:m.t}));
+  msgs.push({role:'user',content:(userText||'')+(instruction?'\n['+instruction+']':'')});
+  const r=await window.LLM.request('chat/completions',{messages:msgs,temperature:0.3,max_tokens:380});
+  if(!r.ok) return {error:r.error||('Error '+r.status)};
+  const t=r.json&&r.json.choices&&r.json.choices[0]&&r.json.choices[0].message&&r.json.choices[0].message.content;
+  if(!t) return {error:'The model sent back nothing.'};
+  return {text:t};
+}
+
+function panel(c){
+  const st=session(c.id), g=goals(c);
+  const box=h('div',{class:'tutor'});
+  const log=h('div',{class:'tlog','aria-live':'polite'});
+  const tools=h('div',{class:'ttools'});
+  const input=h('textarea',{rows:2,placeholder:T('Your answer, or your question')});
+  const send=h('button',{class:'primary',type:'button'},T('Send'));
+  const note=h('p',{class:'dim small tnote'});
+  let busy=false;
+
+  const bubble=(who,text)=>log.appendChild(h('div',{class:'tmsg '+who},[h('span',{class:'twho',text:who==='u'?T('You'):T('Tutor')}),h('p',{text})]));
+  function drawLog(){
+    log.innerHTML=''; st.msgs.forEach(m=>bubble(m.r,m.t));
+    log.scrollTop=log.scrollHeight;
+  }
+  function chooser(){
+    box.innerHTML='';
+    box.append(
+      h('p',{class:'prose',text:T('Do you want a quick answer, or should I teach this chapter properly?')}),
+      h('div',{class:'ttools'},[
+        h('button',{class:'sm',type:'button',onclick:()=>{st.mode='quick';save();session_ui();}},T('Quick answer')),
+        h('button',{class:'primary',type:'button',onclick:()=>{st.mode='teach';save();session_ui();begin();}},T('Teach me properly'))]),
+      h('p',{class:'dim small',text:T('Teaching means I ask, you answer, one question at a time, and your levels are earned. A quick answer is just an explanation.')}));
+  }
+  async function turn(userText, instruction, hidden){
+    if(busy) return; busy=true; send.disabled=true; note.textContent=T('Thinking…');
+    if(!hidden&&userText){ st.msgs.push({r:'u',t:userText}); st.turns++; bubble('u',userText); }
+    const pl=await window.LLM.plan();
+    if(!pl.ready){ note.textContent=T('No model is connected yet.')+' '+pl.why; busy=false; send.disabled=false; return; }
+    const res=await ask(c,st,userText,instruction,st.mode);
+    busy=false; send.disabled=false;
+    if(res.error){ note.textContent=res.error; return; }
+    const text=st.mode==='quick'?res.text.replace(/\n?\s*STATE:[^\n]*$/,'').trim():absorb(st,res.text,g.length);
+    st.msgs.push({r:'a',t:text}); if(st.msgs.length>KEEP) st.msgs.splice(0,st.msgs.length-KEEP);
+    st.at=Date.now(); save(); note.textContent=''; bubble('a',text); log.scrollTop=log.scrollHeight;
+    if(st.mode==='teach') showMap();
+  }
+  const mapEl=h('pre',{class:'skmap tmap'});
+  function showMap(){ mapEl.textContent=mapText(c,st); mapEl.hidden=!st.msgs.length; }
+  function begin(){ if(!st.msgs.length) turn('','Begin. Ask your first short diagnostic question.',true); }
+  function session_ui(){
+    box.innerHTML=''; tools.innerHTML='';
+    const teach=st.mode==='teach';
+    box.append(h('div',{class:'thead'},[h('span',{class:'cplbl',text:teach?T('AI tutor: teaching mode'):T('AI tutor: quick answers')}),
+      h('button',{class:'linkbtn',type:'button',onclick:()=>{if(confirm(T('Start this chapter\u2019s tutoring again? Your levels here reset.'))){
+        Object.assign(st,{mode:null,msgs:[],lv:[],turns:0,at:0}); save(); chooser();}}},T('Start over'))]));
+    box.append(log);
+    if(teach){ box.append(mapEl); showMap(); }
+    const row=h('div',{class:'trow'},[input,send]); box.append(row);
+    if(teach){
+      [[T('Harder'),'Make the next question harder.'],[T('Easier'),'Make the next question easier.'],
+       [T('Just tell me'),'The learner asks you to simply tell them the answer to your last question. Do it in a few sentences, then ask one new question.'],
+       [T('Final check'),'Run the final mixed check now: one question for each goal, then one question that needs two or more goals together. One question at a time, starting with the first.']]
+      .forEach(([label,ins])=>tools.appendChild(h('button',{class:'sm',type:'button',onclick:()=>turn('',ins,true)},label)));
+      tools.appendChild(h('button',{class:'sm',type:'button',onclick:()=>{showMap();mapEl.hidden=false;}},T('Show progress')));
+      box.append(tools);
+    }
+    box.append(note); drawLog();
+    if(!st.msgs.length&&!teach) note.textContent=T('Ask anything about this chapter.');
+  }
+  send.addEventListener('click',()=>{ const v=input.value.trim(); if(!v) return; input.value=''; turn(v,'',false); });
+  input.addEventListener('keydown',e=>{ if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){ e.preventDefault(); send.click(); } });
+  if(!st.mode) chooser(); else session_ui();
+  return box;
+}
+
+/* The chapter's card: a closed fold, so it asks nothing of anyone who does not want it. */
+function card(c){
+  return h('details',{class:'tutorfold'},[
+    h('summary',{text:T('Be taught this chapter by an AI tutor (optional)')}),
+    h('p',{class:'dim small',text:T('Needs a model connected on the Connect page. The course works without it.')}),
+    panel(c)]);
+}
+return { card, panel, absorb, system, mapText };
+})();
+
 window.BOOK={"base":"/book/","hiBase":"/book/hi/","title":"AI From Zero","edition":"The reading edition","chapters":{"ch0":{"n":0,"file":"preface.html","title":"Before You Begin"},"a1":{"n":1,"file":"01-the-number-in-the-chat.html","title":"The Number in the Chat"},"a1g":{"n":1,"file":"01-the-number-in-the-chat.html","title":"The Number in the Chat"},"a2":{"n":2,"file":"02-four-questions-before-building.html","title":"Four Questions Before Building"},"a3":{"n":3,"file":"03-asking-about-yesterday.html","title":"Asking About Yesterday"},"a4s":{"n":4,"file":"04-who-else-is-standing-here.html","title":"Who Else Is Standing Here"},"a4":{"n":4,"file":"04-who-else-is-standing-here.html","title":"Who Else Is Standing Here"},"a5":{"n":5,"file":"05-choosing-what-not-to-do.html","title":"Choosing What Not to Do"},"a6":{"n":6,"file":"06-a-plan-others-can-believe.html","title":"A Plan Others Can Believe"},"a7":{"n":7,"file":"07-writing-it-down.html","title":"Writing It Down So Others Can Build It"},"a8":{"n":8,"file":"08-what-the-machine-is.html","title":"What the Machine Is"},"ch05":{"n":8,"file":"08-what-the-machine-is.html","title":"What the Machine Is"},"chpy":{"n":9,"file":"09-the-first-conversation.html","title":"The First Conversation"},"ch1":{"n":9,"file":"09-the-first-conversation.html","title":"The First Conversation"},"ch15b":{"n":10,"file":"10-a-mind-with-no-memory.html","title":"A Mind With No Memory"},"ch2":{"n":11,"file":"11-giving-instructions.html","title":"Giving Instructions"},"ch21":{"n":11,"file":"11-giving-instructions.html","title":"Giving Instructions"},"ch22":{"n":12,"file":"12-knowing-whether-it-works.html","title":"Knowing Whether It Works"},"ch23":{"n":12,"file":"12-knowing-whether-it-works.html","title":"Knowing Whether It Works"},"ch24":{"n":13,"file":"13-sorting-and-summarising.html","title":"Sorting and Summarising"},"ch25":{"n":13,"file":"13-sorting-and-summarising.html","title":"Sorting and Summarising"},"ch3":{"n":14,"file":"14-too-long-to-read-at-once.html","title":"Too Long to Read at Once"},"ch4":{"n":15,"file":"15-finding-by-words.html","title":"Finding by Words"},"ch5":{"n":16,"file":"16-finding-by-meaning.html","title":"Finding by Meaning"},"ch6":{"n":17,"file":"17-how-good-is-good.html","title":"How Good Is Good"},"ch7":{"n":18,"file":"18-the-whole-machine.html","title":"The Whole Machine"},"ch75":{"n":18,"file":"18-the-whole-machine.html","title":"The Whole Machine"},"ch8":{"n":19,"file":"19-answers-a-program-can-use.html","title":"Answers a Program Can Use"},"ch85":{"n":19,"file":"19-answers-a-program-can-use.html","title":"Answers a Program Can Use"},"ch9":{"n":20,"file":"20-giving-the-machine-hands.html","title":"Giving the Machine Hands"},"ch10":{"n":21,"file":"21-long-windows-careful-rooms.html","title":"Long Windows, Careful Rooms"},"ch11":{"n":22,"file":"22-machines-that-think-first.html","title":"Machines That Think First"},"ch115":{"n":22,"file":"22-machines-that-think-first.html","title":"Machines That Think First"},"ch12":{"n":23,"file":"23-searching-better.html","title":"Searching Better"},"ch13":{"n":24,"file":"24-when-the-page-gives-orders.html","title":"When the Page Gives Orders"},"ch14":{"n":25,"file":"25-grading-a-thousand-answers.html","title":"Grading a Thousand Answers"},"ch145":{"n":25,"file":"25-grading-a-thousand-answers.html","title":"Grading a Thousand Answers"},"ch15":{"n":26,"file":"26-what-it-really-costs.html","title":"What It Really Costs"},"ch16":{"n":27,"file":"27-paper-photos-and-scans.html","title":"Paper, Photos and Scans"},"ch165":{"n":28,"file":"28-what-you-may-send.html","title":"What You May Send"},"ch17":{"n":29,"file":"29-rules-risk-and-responsibility.html","title":"Rules, Risk and Responsibility"},"ch18":{"n":30,"file":"30-the-spec-for-a-thing-that-varies.html","title":"The Spec for a Thing That Varies"},"ch185":{"n":31,"file":"31-build-buy-or-teach-it.html","title":"Build, Buy or Teach It"},"ch19":{"n":31,"file":"31-build-buy-or-teach-it.html","title":"Build, Buy or Teach It"},"ch20":{"n":32,"file":"32-designing-for-the-wrong-answer.html","title":"Designing for the Wrong Answer"},"ch205":{"n":32,"file":"32-designing-for-the-wrong-answer.html","title":"Designing for the Wrong Answer"},"ch8f":{"n":33,"file":"33-the-plumbing-under-the-magic.html","title":"The Plumbing Under the Magic"},"ch9t":{"n":33,"file":"33-the-plumbing-under-the-magic.html","title":"The Plumbing Under the Magic"},"ch9m":{"n":34,"file":"34-choosing-a-model-on-your-own-cases.html","title":"Choosing a Model on Your Own Cases"},"ch9g":{"n":34,"file":"34-choosing-a-model-on-your-own-cases.html","title":"Choosing a Model on Your Own Cases"},"ch10c":{"n":34,"file":"34-choosing-a-model-on-your-own-cases.html","title":"Choosing a Model on Your Own Cases"},"ch11r":{"n":35,"file":"35-retrieval-that-survives-a-review.html","title":"Retrieval That Survives a Review"},"ch12t":{"n":36,"file":"36-workflows-agents-and-the-standard-plug.html","title":"Workflows, Agents and the Standard Plug"},"ch13a":{"n":36,"file":"36-workflows-agents-and-the-standard-plug.html","title":"Workflows, Agents and the Standard Plug"},"ch13s":{"n":36,"file":"36-workflows-agents-and-the-standard-plug.html","title":"Workflows, Agents and the Standard Plug"},"ch13u":{"n":36,"file":"36-workflows-agents-and-the-standard-plug.html","title":"Workflows, Agents and the Standard Plug"},"ch14p":{"n":36,"file":"36-workflows-agents-and-the-standard-plug.html","title":"Workflows, Agents and the Standard Plug"},"ch15mm":{"n":37,"file":"37-pages-pictures-and-voices.html","title":"Pages, Pictures and Voices"},"ch16e":{"n":38,"file":"38-gates-traces-and-rollbacks.html","title":"Gates, Traces and Rollbacks"},"ch17o":{"n":38,"file":"38-gates-traces-and-rollbacks.html","title":"Gates, Traces and Rollbacks"},"ch18s":{"n":39,"file":"39-assuming-the-worst.html","title":"Assuming the Worst"},"ch19pm":{"n":40,"file":"40-a-product-not-a-demo.html","title":"A Product, Not a Demo"},"ch20d":{"n":40,"file":"40-a-product-not-a-demo.html","title":"A Product, Not a Demo"},"ch21cap":{"n":41,"file":"41-shipping-the-whole-thing.html","title":"Shipping the Whole Thing"},"b1":{"n":42,"file":"42-who-pays-and-how-much.html","title":"Who Pays, and How Much"},"b2":{"n":43,"file":"43-how-people-find-it-and-stay.html","title":"How People Find It and Stay"},"b3":{"n":44,"file":"44-counting-what-matters.html","title":"Counting What Matters"},"b4":{"n":45,"file":"45-tools-and-harness.html","title":"The Tools and the Harness"},"b5":{"n":45,"file":"45-tools-and-harness.html","title":"The Tools and the Harness"},"b6":{"n":46,"file":"46-real-people-real-use.html","title":"Real People, Real Use"},"b7":{"n":47,"file":"47-the-job.html","title":"The Work, and the Job"},"c1":{"n":48,"file":"48-the-department-wants-it-too.html","title":"The Department Wants It Too"},"c2":{"n":48,"file":"48-the-department-wants-it-too.html","title":"The Department Wants It Too"},"c3":{"n":48,"file":"48-the-department-wants-it-too.html","title":"The Department Wants It Too"},"c4":{"n":49,"file":"49-the-night-it-leaked.html","title":"The Night It Leaked"},"c5":{"n":49,"file":"49-the-night-it-leaked.html","title":"The Night It Leaked"},"c6":{"n":49,"file":"49-the-night-it-leaked.html","title":"The Night It Leaked"},"c7":{"n":50,"file":"50-the-file-that-moves.html","title":"The File That Moves"},"c8":{"n":50,"file":"50-the-file-that-moves.html","title":"The File That Moves"}},"list":[{"n":0,"file":"preface.html","title":"Before You Begin","summary":"What this book is about, how it is laid out, and the people and the company whose project runs through it.","course":["ch0"],"titleHi":"Shuru karne se pehle","summaryHi":"Yeh kitaab kis baare mein hai, kaise baanti gayi hai, aur kis company aur kin logon ka project poori kitaab mein chalta hai."},{"n":1,"file":"01-the-number-in-the-chat.html","title":"The Number in the Chat","summary":"A product manager finds identity numbers in a week of customer chats. She must decide if this is worth a year of work. You learn what personal data is. You learn why you count before you decide, how to pick between problems, and how to write a decision down.","course":["a1","a1g"],"titleHi":"Chat Mein Woh Number","summaryHi":"Ek product manager ko ek hafte ki customer chats mein pehchaan ke numbers milte hain. Use tay karna hai ki yeh ek saal ke kaam ke layak hai ya nahi. Aap seekhte hain ki personal data kya hai. Aap seekhte hain ki faisle se pehle ginti kyun karte hain, problems mein se kaise chunte hain, aur decision kaise likhte hain."},{"n":2,"file":"02-four-questions-before-building.html","title":"Four Questions Before Building","summary":"An engineer tests a promising idea against the four ways a product can fail. His example is a feature that nobody found. You learn the three stages of making a product, the four product risks, and how selling to people differs from selling to companies.","course":["a2"],"titleHi":"Banane Se Pehle Chaar Sawaal","summaryHi":"Ek engineer ek achhe lagte idea ko un chaar tareekon par parakhta hai jinse product fail hota hai. Uska example ek aisa feature hai jise kisi ne dhoondha hi nahi. Aap product banane ke teen stages, chaar product risks, aur logon ko bechne aur companies ko bechne ka farq samjhenge."},{"n":3,"file":"03-asking-about-yesterday.html","title":"Asking About Yesterday","summary":"A first talk with a colleague gets only agreement. Five better talks get proof. You learn how to ask people about their past, how to read what they were trying to get done, and how to find the one assumption to test first.","course":["a3"],"titleHi":"Kal Ke Baare Mein Poochhna","summaryHi":"Ek colleague se pehli baat mein sirf haan milti hai. Paanch behtar baaton se saboot milta hai. Aap seekhenge ki logon se unke beete hue kal ke baare mein kaise poochhein. Aap seekhenge ki woh asal mein kya karna chahte the. Aur woh ek assumption kaise dhoondhein jise sabse pehle test karna hai."},{"n":4,"file":"04-who-else-is-standing-here.html","title":"Who Else Is Standing Here","summary":"The head of compliance says a \"yes, but\" to the tool. It sets one hard rule. Then Anaya checks if the tool already exists. She counts the market from the ground up. She studies the rivals, even the one that is not a product.","course":["a4s","a4"],"titleHi":"Yahan Aur Kaun Khada Hai","summaryHi":"Compliance head tool ko \"haan, lekin\" kehti hain. Isse ek kadi shart tay hoti hai. Phir Anaya dekhti hai ki tool pehle se bana hai ya nahi. Woh market ko zameen se upar ki taraf ginti hai. Woh rivals ko parakhti hai, us rival ko bhi jo product nahi hai."},{"n":5,"file":"05-choosing-what-not-to-do.html","title":"Choosing What Not to Do","summary":"A list of nine good ideas is not a strategy. A retired teacher asks one question, and it leads Anaya to write a real strategy. She picks one small first target and one number for success. She names the product. She ranks the work with scores, and she is ready to overrule them.","course":["a5"],"titleHi":"Kya Nahi Karna Hai, Yeh Chunna","summaryHi":"Nau achhe ideas ki list strategy nahi hoti. Ek retired teacher ek sawaal poochhti hain, aur Anaya ek asli strategy likhti hai. Woh ek chhota pehla target aur success ka ek number chunti hai. Woh product ka naam rakhti hai. Woh kaam ko scores se rank karti hai, aur unhe palatne ko taiyaar rehti hai."},{"n":6,"file":"06-a-plan-others-can-believe.html","title":"A Plan Others Can Believe","summary":"A strategy is only a sentence until other people can act on it. Anaya learns to promise results, not dates. She writes goals as numbers that can be measured. She maps who can say no. She also runs a meeting that pretends the project has already failed.","course":["a6"],"titleHi":"Aisa Plan Jis Par Doosre Bharosa Karein","summaryHi":"Strategy tab tak sirf ek sentence hai jab tak doosre log us par kaam na kar sakein. Anaya dates ki jagah results ka waada karna seekhti hai. Woh goals ko naape ja sakne wale numbers mein likhti hai. Woh dekhti hai ki kaun \"na\" keh sakta hai. Woh ek aisi meeting bhi karti hai jo maanti hai ki project pehle hi fail ho chuka hai."},{"n":7,"file":"07-writing-it-down.html","title":"Writing It Down So Others Can Build It","summary":"An engineer draws the guard on a napkin. The product manager turns the drawing into a recipe card that a stranger could cook from. You learn the four parts of the guard, how to say when work is done, how to build a thin first version, and what a paper test shows that a meeting cannot.","course":["a7"],"titleHi":"Likh Kar Rakhna Taaki Doosre Bana Sakein","summaryHi":"Ek engineer guard ko napkin par banata hai. Product manager us drawing ko ek recipe card mein badalti hai, jisse koi ajnabi bhi bana sake. Aap guard ke chaar hisse seekhenge, yeh ki kaam kab \"done\" hota hai, patla pehla version kaise banta hai, aur kaagaz par test woh kya dikhata hai jo meeting nahi dikha sakti."},{"n":8,"file":"08-what-the-machine-is.html","title":"What the Machine Is","summary":"A product manager has said \"powered by AI\" for two years. She tries to explain it and cannot. We build the answer from the ground up: language models, tokens, the context window, attention, how a model is made and used, and the two kinds of AI.","course":["a8","ch05"],"titleHi":"Machine Asal Mein Kya Hai","summaryHi":"Jis product manager ne do saal \"powered by AI\" kaha hai, woh iska matlab samjhane ki koshish karti hai aur samjha nahi paati. Hum jawaab ko neeche se banate hain: language models, tokens, context window, attention, model kaise banta aur chalta hai, aur do tarah ke AI."},{"n":9,"file":"09-the-first-conversation.html","title":"The First Conversation","summary":"An engineer shows the product manager one request to a language model and the reply that comes back. The bill that comes with the reply teaches as much as the answer. You learn about APIs, JSON, how to read a few lines of Python, API keys, the usage block, and why a sure-sounding answer is not proof.","course":["chpy","ch1"],"titleHi":"Pehli Baatcheet","summaryHi":"Ek engineer product manager ko language model ke paas jaati ek request aur wapas aata jawaab dikhata hai. Jawaab ke saath aaya bill jawaab jitna hi sikha deta hai. Aap API, JSON, Python ki kuch lines padhna, API key, usage block, aur yeh seekhenge ki pakka lagne wala jawaab saboot kyun nahi hota."},{"n":10,"file":"10-a-mind-with-no-memory.html","title":"A Mind With No Memory","summary":"A language model is like a goldfish. It forgets everything after each message. A chatbot only seems to remember, because the app sends the whole chat again each time. You see how that works, what it costs, and why it makes the privacy problem bigger.","course":["ch15b"],"titleHi":"Ek Dimaag Jise Kuch Yaad Nahi Rehta","summaryHi":"Language model ek goldfish jaisa hai. Har message ke baad woh sab bhool jaata hai. Chatbot ko bas yaad rakhta hua lagta hai, kyunki app har baar poori chat dobara bhej deta hai. Aap dekhte hain ki yeh kaise hota hai, ismein kitna kharcha aata hai, aur privacy problem kaise badi ho jaati hai."},{"n":11,"file":"11-giving-instructions.html","title":"Giving Instructions","summary":"The team asks a language model to do the guard's work for the first time. It fails in three different ways. You learn what a prompt is, and what a system prompt, temperature, hallucination and worked example are. You also see that an instruction makes a failure rarer. It does not take away the cause.","course":["ch2","ch21"],"titleHi":"Instructions Dena","summaryHi":"Team pehli baar language model se guard ka kaam karwati hai. Woh teen alag tareekon se fail hota hai. Aap seekhte hain ki prompt, system prompt, temperature, hallucination aur worked example kya hain. Aur yeh bhi ki instruction failure ko kam karta hai, uski wajah ko khatam nahi karta."},{"n":12,"file":"12-knowing-whether-it-works.html","title":"Knowing Whether It Works","summary":"The team stops trusting how an answer feels. They write down the right answers before they look at the tool's. You learn test sets, answer keys, scoreboards, changing one thing at a time, and the five kinds of job a request can be.","course":["ch22","ch23"],"titleHi":"Kaise Pata Chale Ki Yeh Kaam Karta Hai","summaryHi":"Team ab yeh dekhna band kar deti hai ki jawaab kaisa \"lagta\" hai. Woh tool ka jawaab dekhne se pehle sahi jawaab likh leti hai. Aap test set, answer key, scoreboard, ek baar mein ek hi cheez badalna, aur request ke 5 tarah ke kaam seekhte hain."},{"n":13,"file":"13-sorting-and-summarising.html","title":"Sorting and Summarising","summary":"One job has a right answer and one does not. The team tests a sorter and finds a failure that one score was hiding. Then they check a summary for the facts it left out. You meet classifiers, the cost of each kind of error, and the must-keep list.","course":["ch24","ch25"],"titleHi":"Chhaantna Aur Summary Likhna","summaryHi":"Ek kaam ka sahi jawaab hota hai, aur ek ka nahi. Team ek sorter ko test karti hai aur ek aisi failure pakadti hai jo ek score chhupa raha tha. Phir ek summary mein dekhti hai ki usne kaun se facts chhod diye. Aap classifier, har tarah ki galti ki keemat, aur must-keep list seekhte hain."},{"n":14,"file":"14-too-long-to-read-at-once.html","title":"Too Long to Read at Once","summary":"Anaya wants to know how the chatbot answers from Sahaj's own documents. She cuts a policy with scissors, three times. You learn why long documents are cut into pieces, what chunking is, and why no way of cutting is the right one.","course":["ch3"],"titleHi":"Ek Baar Mein Padhne Ke Liye Bahut Lamba","summaryHi":"Anaya jaanna chahti hai ki chatbot Sahaj ke apne documents se jawaab kaise deta hai. Woh ek policy ko kainchi se teen baar kaatti hai. Aap seekhte hain ki lambe documents tukdon mein kyun kaate jaate hain, chunking kya hai, aur kaatne ka koi ek tareeka sahi kyun nahi hota."},{"n":15,"file":"15-finding-by-words.html","title":"Finding by Words","summary":"Anaya plays the search box. She learns why the oldest way of finding text fails the customers who need help most. She also learns why it is exactly right for an identity number. You meet keyword search and its silent failure.","course":["ch4"],"titleHi":"Words Se Dhoondhna","summaryHi":"Anaya search box ka role nibhati hai. Use pata chalta hai ki text dhoondhne ka sabse purana tareeka un customers ko kyun fail karta hai jinhe sabse zyada madad chahiye. Yeh bhi pata chalta hai ki identity number ke liye woh bilkul sahi kyun hai. Aap keyword search aur uski chupchaap failure se milte hain."},{"n":16,"file":"16-finding-by-meaning.html","title":"Finding by Meaning","summary":"A bazaar where shops of one trade share a lane gives Anaya the picture she needs. It shows the idea that rescued search, and a number to be wary of. You meet embeddings and similarity scores.","course":["ch5"],"titleHi":"Matlab Se Dhoondhna","summaryHi":"Ek bazaar jahan ek hi dhandhe ki dukaanein ek gali mein hoti hain, Anaya ko wahi tasveer deta hai jo use chahiye. Isse woh idea dikhta hai jisne search ko bachaya, aur ek aisa number jis par shak karna chahiye. Aap embeddings aur similarity scores se milte hain."},{"n":17,"file":"17-how-good-is-good.html","title":"How Good Is Good","summary":"A founder asks the question every AI project meets in the end. The answer turns out to be two numbers, a choice between them that is not an engineer's to make, and a figure Anaya had quoted without checking. You meet recall and precision.","course":["ch6"],"titleHi":"Kitna Achha Hai Achha","summaryHi":"Ek founder woh sawaal poochhta hai jo har AI project ko aakhir mein sunna padta hai. Jawaab nikalta hai do numbers, unke beech ek choice jo engineer ka kaam nahi hai, aur ek figure jo Anaya ne bina check kiye bol diya tha. Aap recall aur precision se milte hain."},{"n":18,"file":"18-the-whole-machine.html","title":"The Whole Machine","summary":"Anaya has now built every part of the chatbot by hand. She draws the whole thing from memory, and it gets a name. You meet RAG, the quiet ways it goes wrong, and every place a customer's words get copied.","course":["ch7","ch75"],"titleHi":"Poori Machine","summaryHi":"Anaya ne chatbot ka har hissa ab haath se bana liya hai. Woh poori machine yaad se draw karti hai, aur use ek naam milta hai. Aap RAG se milte hain, uske chupchaap galat hone ke tareeke dekhte hain, aur woh saari jagahein jahan customer ke words copy hote hain."},{"n":19,"file":"19-answers-a-program-can-use.html","title":"Answers a Program Can Use","summary":"A paragraph is fine for a person, but a program cannot read it. You see why asking nicely for JSON is not enough. A schema is like a form with fixed boxes, and it removes a whole family of errors. Even then the box can hold a wrong answer, so you design the form to leave no room to invent.","course":["ch8","ch85"],"titleHi":"Aise Jawaab Jo Program Istemaal Kar Sake","summaryHi":"Ek paragraph insaan ke liye theek hai, par program use padh nahi sakta. Aap dekhte hain ki JSON ke liye pyaar se kehna kaafi kyun nahi. Schema fixed khaanon wale form jaisa hai, aur woh galtiyon ki ek poori family hata deta hai. Phir bhi khaane mein galat jawaab aa sakta hai, isliye form aisa banate hain ki invent karne ki jagah na bache."},{"n":20,"file":"20-giving-the-machine-hands.html","title":"Giving the Machine Hands","summary":"A twelve-digit order number can look like an Aadhaar number. A check-digit rule clears most look-alikes. For the rest, the only way to be sure is to look the number up. You meet tool calling, tool descriptions, AI agents and step limits. You see how a loop's cost climbs, and the difference between actions that read and actions that do.","course":["ch9"],"titleHi":"Machine Ko Haath Dena","summaryHi":"12 digits ka order number Aadhaar number jaisa dikh sakta hai. Check-digit rule zyadatar look-alikes hata deta hai. Baaki ke liye pakka jaanne ka ek hi tareeka hai, number ko look up karna. Aap tool calling, tool descriptions, AI agents aur step limits se milte hain. Dekhte hain ki loop ki cost kaise badhti hai, aur padhne wale actions aur karne wale actions mein kya fark hai."},{"n":21,"file":"21-long-windows-careful-rooms.html","title":"Long Windows, Careful Rooms","summary":"A vendor says a huge context window means you do not need retrieval. A product manager asks two questions that end the meeting. You see why what goes into a request matters more than how much fits. You meet context engineering, token budgets, caching and compaction.","course":["ch10"],"titleHi":"Lambi Windows, Sambhal Kar Bhare Kamre","summaryHi":"Ek vendor kehta hai ki bahut bada context window ho toh retrieval ki zaroorat nahi. Ek product manager do sawaal poochhti hai, aur meeting wahin khatam ho jaati hai. Aap dekhte hain ki request mein kya jaata hai, yeh is se zyada zaroori hai ki kitna fit hota hai. Aap context engineering, token budgets, caching aur compaction se milte hain."},{"n":22,"file":"22-machines-that-think-first.html","title":"Machines That Think First","summary":"Some models work out the answer on rough paper before they reply. They get the hard cases right, but they take eleven seconds. This chapter covers reasoning models, what thinking costs, latency, streaming, and a design where the costly careful judge never makes a customer wait.","course":["ch11","ch115"],"titleHi":"Pehle Sochne Wali Machines","summaryHi":"Kuch models jawaab dene se pehle kachche kaagaz par hisaab lagate hain. Woh mushkil cases sahi karte hain, lekin 11 second lete hain. Is chapter mein reasoning models, sochne ki cost, latency, streaming, aur ek aisa design hai jisme mehnga, dhyaan se judge karne wala kabhi customer ko intezaar nahi karwata."},{"n":23,"file":"23-searching-better.html","title":"Searching Better","summary":"A customer is told last year's late fee. Four ways to improve search are measured on the same answer key. The plainest one is the only one that can promise a result. This chapter covers hybrid search, reranking, contextual retrieval, metadata filtering and agentic search.","course":["ch12"],"titleHi":"Search Ko Behtar Banana","summaryHi":"Ek customer ko pichhle saal ki late fee bata di jaati hai. Search ko behtar karne ke chaar tareeke ek hi answer key par naape jaate hain. Sabse saada tareeka hi akela hai jo result ka vaada kar sakta hai. Chapter mein hybrid search, reranking, contextual retrieval, metadata filtering aur agentic search aate hain."},{"n":24,"file":"24-when-the-page-gives-orders.html","title":"When the Page Gives Orders","summary":"The guard reads what strangers write, so it is the most exposed program in the building. The team watches a model obey a stranger. They learn the gap between a defence that lowers the odds and one that takes a power away. This chapter introduces prompt injection and the lethal trifecta.","course":["ch13"],"titleHi":"Jab Page Hukm Dene Lage","summaryHi":"Guard ajnabiyon ka likha padhta hai, isliye woh building ka sabse khula hua program hai. Team ek model ko ajnabi ki baat maante dekhti hai. Phir woh seekhti hai ki chance kam karne wali defence aur power hata dene wali defence mein kya farq hai. Is chapter mein prompt injection aur lethal trifecta aate hain."},{"n":25,"file":"25-grading-a-thousand-answers.html","title":"Grading a Thousand Answers","summary":"Checking by hand stops working at about fifty answers. This chapter covers three ways to mark an answer, how to test a model that grades other models, and error analysis. It is the most useful quality work in the field, and it needs no machine at all.","course":["ch14","ch145"],"titleHi":"Hazaar Jawaabon Ko Marks Dena","summaryHi":"Haath se check karna lagbhag 50 jawaabon par kaam karna band kar deta hai. Is chapter mein jawaab ko marks dene ke teen tareeke hain, aisi model ko kaise test karein jo doosri models ko grade karti hai, aur error analysis. Yeh field ka sabse kaam ka quality-work hai, aur ismein kisi machine ki zaroorat nahi."},{"n":26,"file":"26-what-it-really-costs.html","title":"What It Really Costs","summary":"\"It depends on tokens\" is not an answer for a finance director. Anaya works out the true price of the guard. She finds three very different totals for the same tool. The cheapest fix is the order in which the guard's parts run. This chapter teaches the cascade.","course":["ch15"],"titleHi":"Asal Mein Kitna Kharch Hota Hai","summaryHi":"\"Tokens par depend karta hai\" finance director ke liye jawaab nahi hai. Anaya guard ki sahi keemat nikaalti hai. Use ek hi tool ke teen bilkul alag totals milte hain. Sabse sasta upaay hai guard ke hisson ke chalne ka order. Is chapter mein cascade aata hai."},{"n":27,"file":"27-paper-photos-and-scans.html","title":"Paper, Photos and Scans","summary":"Until now, the guard only read text. Anaya checks fifty random attachments and finds that real traffic is mostly photographs. She also sees how a capital O in place of a zero can slip a number past a rule. This chapter teaches OCR and the document audit.","course":["ch16"],"titleHi":"Paper, Photos Aur Scans","summaryHi":"Ab tak guard sirf text padhta tha. Anaya pachaas random attachments dekhti hai aur paati hai ki asli traffic zyadatar photographs hai. Woh yeh bhi dekhti hai ki zero ki jagah capital O ek number ko rule se bacha kar nikal sakta hai. Is chapter mein OCR aur document audit aate hain."},{"n":28,"file":"28-what-you-may-send.html","title":"What You May Send","summary":"Until now, the team has assumed the text could go to an outside company. Three questions, asked in a fixed order, tell you if it can. Then a vendor's terms of service say things nobody had read. This chapter teaches retention and data residency.","course":["ch165"],"titleHi":"Aap Kya Bhej Sakte Hain","summaryHi":"Ab tak team ne maana tha ki text bahar ki company ko bheja ja sakta hai. Ek fixed order mein poochhe gaye teen sawaal batate hain ki bhej sakte hain ya nahi. Phir ek vendor ki terms of service mein woh baatein nikalti hain jo kisi ne padhi nahi thi. Is chapter mein retention aur data residency aate hain."},{"n":29,"file":"29-rules-risk-and-responsibility.html","title":"Rules, Risk and Responsibility","summary":"Lakshmi tells what twenty years in a bank taught her about paperwork. Then the team writes a one-page document. It says what the guard is for, what it gets wrong and what it must never be used for. After that they try to delete one customer and find every place that customer's data lives. The chapter covers risk tiers, India's data protection law, system cards, deletion drills, human oversight and shadow AI.","course":["ch17"],"titleHi":"Rules, Risk Aur Zimmedaari","summaryHi":"Lakshmi batati hai ki bank mein bees saal kaam karke usne paperwork ke baare mein kya seekha. Phir team ek page ka document likhti hai. Usme likha hai ki guard kis kaam ka hai, kya galat karta hai aur use kis kaam mein kabhi nahi lena. Uske baad woh ek customer ko delete karne ki koshish karte hain aur dekhte hain ki uska data kahan-kahan rehta hai. Chapter mein risk tiers, India ka data protection law, system cards, deletion drills, human oversight aur shadow AI aate hain."},{"n":30,"file":"30-the-spec-for-a-thing-that-varies.html","title":"The Spec for a Thing That Varies","summary":"A notice says a model will be retired in thirty days. It shows what a spec (the recipe card for a product) must hold when software does not act the same way twice. It also shows what the switch that turns the AI off should leave running. The chapter introduces rollback, the kill switch and pinned versions.","course":["ch18"],"titleHi":"The Spec for a Thing That Varies","summaryHi":"Ek notice kehta hai ki ek model tees din mein retire hoga. Isse dikhta hai ki spec (product ka recipe card) mein kya hona chahiye jab software do baar ek jaisa kaam nahi karta. Yeh bhi dikhta hai ki AI band karne wale switch ko kya chalta chhodna chahiye. Chapter mein rollback, kill switch aur pinned versions aate hain."},{"n":31,"file":"31-build-buy-or-teach-it.html","title":"Build, Buy or Teach It","summary":"A vendor offers to sell the team what it spent six months building. A founder suggests training a model of their own. Both ideas sound sensible, and each must pass the same test. The chapter introduces the AI value chain, open-weight models, fine-tuning and lock-in.","course":["ch185","ch19"],"titleHi":"Build, Buy or Teach It","summaryHi":"Ek vendor team ko woh bechna chahta hai jo team ne chhe mahine mein banaya. Ek founder kehta hai ki apna model train kijiye. Dono idea samajhdaar lagte hain, aur dono ko ek hi test pass karna hai. Chapter mein AI value chain, open-weight models, fine-tuning aur lock-in aate hain."},{"n":32,"file":"32-designing-for-the-wrong-answer.html","title":"Designing for the Wrong Answer","summary":"A tool that is right nine times in ten is wrong the tenth time. What the screen does then decides if people trust it. Next, a pilot built so it can fail gives a strange result. The tool works, and nothing changes. You meet refusals, pilots and failure thresholds.","course":["ch20","ch205"],"titleHi":"Galat Jawaab Ke Liye Design","summaryHi":"Jo tool das mein se nau baar sahi hai, woh dasvi baar galat hota hai. Tab screen kya karti hai, usi se tay hota hai ki log bharosa karenge ya nahi. Phir ek pilot, jo fail hone ke liye bhi bana tha, ajeeb result deta hai. Tool kaam karta hai, aur kuch badalta nahi. Aap refusals, pilots aur failure thresholds se milte hain."},{"n":33,"file":"33-the-plumbing-under-the-magic.html","title":"The Plumbing Under the Magic","summary":"For two hours the guard got something wrong, and no error showed anywhere. So Anaya learns to read the plain software around the one unpredictable part, like a plumber's diagram of pipes. You meet data contracts, Python, HTTP and status codes, environment variables, Git and experiment runners.","course":["ch8f","ch9t"],"titleHi":"Jaadu Ke Neeche Ki Plumbing","summaryHi":"Do ghante tak guard se galti hui, aur kahin koi error nahi dikha. Isliye Anaya us ek unpredictable hisse ke aas-paas ka aam software padhna seekhti hai, jaise plumber ka pipes ka naqsha. Aap data contracts, Python, HTTP aur status codes, environment variables, Git aur experiment runners se milte hain."},{"n":34,"file":"34-choosing-a-model-on-your-own-cases.html","title":"Choosing a Model on Your Own Cases","summary":"A founder wants to switch to whichever model topped last week's chart. The team does what you do before buying a car. They test-drive three models on their own roads, write the choice on a card, and plan what each model sees. You meet leaderboards, routing, model selection cards and provenance.","course":["ch9m","ch9g","ch10c"],"titleHi":"Apne Cases Par Model Chunna","summaryHi":"Ek founder us model par switch karna chahta hai jo pichhle hafte ke chart mein sabse upar tha. Team wahi karti hai jo aap car kharidne se pehle karte hain. Woh teen models ko apni sadkon par test drive karte hain, faisla ek card par likhte hain, aur tay karte hain ki har model kya dekhega. Aap leaderboards, routing, model selection cards aur provenance se milte hain."},{"n":35,"file":"35-retrieval-that-survives-a-review.html","title":"Retrieval That Survives a Review","summary":"A prototype works because you picked every document and you are the only user. Production takes both comforts away. In a review full of people who hope it fails, four questions are put to the chatbot. They fit every retrieval system. The chapter teaches ingestion, parsers, access control and abstention.","course":["ch11r"],"titleHi":"Review Mein Tikne Wala Retrieval","summaryHi":"Prototype isliye chalta hai kyunki aapne har document khud chuna hai aur aap hi uske akele user hain. Production dono aaraam cheen leta hai. Ek aisi review mein, jahan sab chahte hain ki chatbot fail ho, chaar sawaal puchhe jaate hain. Yeh har retrieval system par lagte hain. Chapter mein ingestion, parsers, access control aur abstention aate hain."},{"n":36,"file":"36-workflows-agents-and-the-standard-plug.html","title":"Workflows, Agents and the Standard Plug","summary":"A bank teller can look up a balance but cannot send money on a customer's word. Three questions about a support console are settled by crossing things out. How much should a model decide? How do you stop it? What does a standard plug promise, and what does it not? The chapter teaches tool contracts, idempotency, fixed workflows, bounded agents and MCP.","course":["ch12t","ch13a","ch13s","ch13u","ch14p"],"titleHi":"Workflows, Agents Aur Standard Plug","summaryHi":"Bank ka teller balance dekh sakta hai, lekin kisi ke kehne par paisa nahi bhej sakta. Support console ke teen sawaal cheezein kaatkar tay hote hain. Model ko kitna tay karne dein? Use kaise rokein? Standard plug kya vaada karta hai, aur kya nahi? Chapter mein tool contracts, idempotency, fixed workflows, bounded agents aur MCP aate hain."},{"n":37,"file":"37-pages-pictures-and-voices.html","title":"Pages, Pictures and Voices","summary":"Read a railway timetable aloud, word by word, and nobody learns when the train leaves. The team finally takes on photographs and voice notes. They find the stage where meaning first goes wrong. They build a test that can tell a hearing mistake from a thinking one. The chapter teaches multimodal systems, speech-to-text, voice pipelines and speaker attribution.","course":["ch15mm"],"titleHi":"Pages, Tasveerein Aur Awaazein","summaryHi":"Railway timetable ko shabd-shabd zor se padh dijiye, phir bhi kisi ko nahi pata chalta ki train kab chhootti hai. Team aakhir mein photographs aur voice notes sambhalti hai. Woh us stage ko dhoondhti hai jahan matlab pehli baar galat hota hai. Woh aisa test banati hai jo sunne ki galti ko sochne ki galti se alag pehchaan sake. Chapter mein multimodal systems, speech-to-text, voice pipelines aur speaker attribution aate hain."},{"n":38,"file":"38-gates-traces-and-rollbacks.html","title":"Gates, Traces and Rollbacks","summary":"A late Friday edit to one line of instructions, made with no test, shows why even a small change needs a gate. It also shows why a team should answer \"why did it do that?\" in forty seconds. You meet golden datasets, regressions, release gates, observability, trace records, p95 and canary releases.","course":["ch16e","ch17o"],"titleHi":"Gates, Traces Aur Rollbacks","summaryHi":"Friday raat ek instruction ki ek line mein bina test ke kiya gaya edit dikhata hai ki chhote se chhote badlaav ko bhi gate chahiye. Yeh bhi dikhata hai ki \"yeh aisa kyun kiya?\" ka jawaab chaalis second mein milna chahiye. Aap milte hain golden dataset, regression, release gate, observability, trace record, p95 aur canary release se."},{"n":39,"file":"39-assuming-the-worst.html","title":"Assuming the Worst","summary":"A compliance report, a Saturday spent trying to break the product for a prize of sweets, and a table that puts each safeguard next to its test. The model can be tricked, so the system around it has to be the defence. You meet attack surface, least privilege, red teaming, audit trails, risk registers and residual risk.","course":["ch18s"],"titleHi":"Sabse Bure Ko Maan Kar Chalna","summaryHi":"Ek compliance report, ek Saturday jab product ko todne ki koshish hui aur inaam mein mithai thi, aur ek table jo har safeguard ke saath uska test rakhti hai. Model ko behkaya ja sakta hai, isliye uske aas-paas ka system hi bachaav hai. Aap milte hain attack surface, least privilege, red team, audit trail, risk register aur residual risk se."},{"n":40,"file":"40-a-product-not-a-demo.html","title":"A Product, Not a Demo","summary":"A dish cooked well for two people is not yet on the restaurant menu. Before the festival season, the team lists all that stands between a working prototype and a real service. For each big decision, they write what would make them reverse it. You meet the production delta, graceful degradation, staging, latency budgets, architecture decision records and exit cost.","course":["ch19pm","ch20d"],"titleHi":"Ek Product, Demo Nahi","summaryHi":"Do logon ke liye achha bana khana abhi restaurant ke menu mein nahi hota. Festival season se pehle team woh sab likhti hai jo ek chalte prototype aur asli service ke beech khada hai. Har bade decision ke liye woh yeh bhi likhti hai ki kya hone par woh use palat denge. Aap milte hain production delta, graceful degradation, staging, latency budget, architecture decision record aur exit cost se."},{"n":41,"file":"41-shipping-the-whole-thing.html","title":"Shipping the Whole Thing","summary":"In December Anaya stands before the people who doubted her idea. Think of it as an oral exam at school. She tells them what she built, what broke, who used it, what it costs and what she does not know. The eleven stages she followed are the year she has just lived. You meet SDKs, findings documents, failure classes and evidence packs.","course":["ch21cap"],"titleHi":"Poori Cheez Ship Karna","summaryHi":"December mein Anaya un logon ke saamne khadi hoti hai jinhone uske idea par shak kiya tha. Ise school ke oral exam jaisa samajhiye. Woh bataati hai ki usne kya banaya, kya toota, kisne use kiya, kitna kharch aaya, aur use kya nahi pata. Jin gyarah stages ko usne follow kiya, woh wahi saal hai jo woh abhi jee kar aayi hai. Aap SDK, findings document, failure class aur evidence pack se milte hain."},{"n":42,"file":"42-who-pays-and-how-much.html","title":"Who Pays, and How Much","summary":"A lender's technical lead asks what the guard would cost him. The answer turns on three different people and four ways of charging. It also turns on one row of a table that most price lists never draw. You meet seat, usage, outcome and hybrid pricing, contribution margin, flywheels and gross margin.","course":["b1"],"titleHi":"Kaun Paisa Deta Hai, Aur Kitna","summaryHi":"Ek lender ka technical lead poochta hai ki guard use kitne ka padega. Jawaab teen alag logon aur charge karne ke chaar tareekon par tikta hai. Ek aisi row par bhi, jo zyadatar price lists mein hoti hi nahi. Aap seat, usage, outcome aur hybrid pricing, contribution margin, flywheel aur gross margin se milte hain."},{"n":43,"file":"43-how-people-find-it-and-stay.html","title":"How People Find It and Stay","summary":"A tool that nobody finds protects nobody. Five developers get a README and nothing else, and a stopwatch shows where they give up. A spelling checker shows where the first moment of value must happen. You meet AARRR, activation, time-to-value, the Fogg behaviour model, product-led growth, growth loops, network effects, virality and dark patterns.","course":["b2"],"titleHi":"Log Product Kaise Dhoondhte Hain Aur Kyun Tikte Hain","summaryHi":"Jis tool ko koi dhoondh hi na paaye, woh kisi ko bachata nahi. Paanch developers ko sirf ek README milta hai, aur ek stopwatch dikhata hai ki woh kahan chhod dete hain. Ek spelling checker dikhata hai ki value ka pehla pal kahan aana chahiye. Aap AARRR, activation, time-to-value, Fogg behaviour model, product-led growth, growth loop, network effect, virality aur dark pattern se milte hain."},{"n":44,"file":"44-counting-what-matters.html","title":"Counting What Matters","summary":"Real people now use the tool. So the question changes from \"does it work?\" to \"what do they do?\" A privacy tool must count without keeping what it hides. Then a small sum shows why a young company cannot run the test it wants. The chapter teaches the event taxonomy, the tracking plan, cohorts, A/B tests and the minimum detectable effect.","course":["b3"],"titleHi":"Jo Maayne Rakhta Hai Use Ginna","summaryHi":"Ab asli log tool use karte hain. Isliye sawaal \"kya yeh kaam karta hai?\" se badal kar \"woh kya karte hain?\" ho jaata hai. Privacy tool ko ginna hai, par woh cheez rakhni nahi jo woh chhupata hai. Phir ek chhota hisaab dikhata hai ki ek nayi company woh test kyun nahi chala sakti jo woh chahti hai. Chapter mein event taxonomy, tracking plan, cohort, A/B test aur minimum detectable effect aate hain."},{"n":45,"file":"45-tools-and-harness.html","title":"The Tools and the Harness","summary":"A new engineer asks which tool is for what. A senior engineer answers with a drawing of empty slots, not a list of brands. Then the new engineer builds a weekly report twice, once with fixed steps and once with an agent, and the two are scored on the same twenty weeks. The chapter teaches toolchains, claim audits, the harness, project memory, allowlists, verifiers, sub-agents, state machines, feature flags, rollback triggers and incident reviews.","course":["b4","b5"],"titleHi":"Tools Aur Harness","summaryHi":"Ek naya engineer poochta hai ki kaun sa tool kis kaam ka hai. Ek senior engineer brands ki list nahi, khaali slots ki drawing se jawaab deta hai. Phir naya engineer ek weekly report do baar banata hai, ek baar fixed steps se aur ek baar agent se. Dono ko wahi bees hafton par naapa jaata hai. Chapter mein toolchain, claim audit, harness, project memory, allowlist, verifier, sub-agent, state machine, feature flag, rollback trigger aur incident review aate hain."},{"n":46,"file":"46-real-people-real-use.html","title":"Real People, Real Use","summary":"A demo works while you watch it. A real product must work when nobody is watching, for people who owe you nothing. In spring, Anaya gets the guard ready for strangers. She finds honest early users and watches them without helping. Then she ships one change because of what she saw. You learn design partners, informed consent, observation sessions, changelogs and support logs.","course":["b6"],"titleHi":"Asli Log, Asli Use","summaryHi":"Demo tab tak chalta hai jab tak aap dekh rahe hote hain. Asli product ko tab chalna hota hai jab koi nahi dekh raha, un logon ke liye jinka aap par koi haq nahi. Spring mein Anaya guard ko ajnabiyon ke liye taiyaar karti hai. Woh imaandaar early users dhoondhti hai aur bina madad kiye unhe dekhti hai. Phir jo dekha, uski wajah se ek change ship karti hai. Aap design partner, informed consent, observation session, changelog aur support log seekhte hain."},{"n":47,"file":"47-the-job.html","title":"The Work, and the Job","summary":"Rhea used to run government technology programmes. She has built something real and does not know how to show it. Over a few Sunday evenings, Anaya helps her turn a year of work into a map of the jobs she wants, a page of proof, and rehearsed answers to the questions that decide the job. You learn role matrices, case studies, product sense, system-design interviews, the STAR method and take-homes.","course":["b7"],"titleHi":"Kaam Aur Naukri","summaryHi":"Rhea pehle sarkari technology programmes chalati thi. Usne kuch asli banaya hai aur use dikhana nahi aata. Kuch Sunday shaamon mein Anaya uski madad karti hai. Ek saal ka kaam teen cheezon mein badalta hai: jin jobs ki use chaah hai unka naksha, saboot ka ek page, aur woh jawaab jo job tay karte hain. Aap role matrix, case study, product sense, system-design interview, STAR method aur take-home seekhte hain."},{"n":48,"file":"48-the-department-wants-it-too.html","title":"The Department Wants It Too","summary":"Rhea Kapoor comes back with a request. A state department wants the guard inside its grievance portal. Before anyone builds, she makes the team write down who owns what, test the riskiest idea in five days, and plan how to join an old system without breaking it. You meet the AI project lifecycle, data gates, the AI RACI, spikes, kill criteria, shadow mode and canary releases.","course":["c1","c2","c3"],"titleHi":"Vibhaag Ko Bhi Chahiye","summaryHi":"Rhea Kapoor ek anurodh lekar lautti hain. Ek rajya vibhaag apne shikayat portal mein guard chahta hai. Koi kuch banaye usse pehle, woh team se likhwati hain ki kaun kiska maalik hai, sabse jokhim bhara idea paanch din mein jaanchwati hain, aur purane system ko tode bina jodne ka plan banwati hain. Aap AI project lifecycle, data gates, AI RACI, spikes, kill criteria, shadow mode aur canary releases se milte hain."},{"n":49,"file":"49-the-night-it-leaked.html","title":"The Night It Leaked","summary":"The department wants a cheaper guard, then a contract, then people to check its work. Anaya learns when twenty lines of rules beat a model, how to buy AI on evidence, and how to run a review queue. Then, one night, numbers leak onto a public page, and the runbook Rhea made them write decides what happens next. You meet tool choice, RFPs, SLAs, review queues and timed incident runbooks.","course":["c4","c5","c6"],"titleHi":"Woh Raat Jab Leak Hua","summaryHi":"Vibhaag ko ek sasta guard chahiye, phir ek contract, phir uska kaam jaanchne wale log. Anaya seekhti hain ki kab bees lines ke rules model ko harate hain, saboot par AI kaise khareedein, aur review queue kaise chalayein. Phir ek raat numbers ek public page par leak ho jaate hain, aur Rhea ka likhwaya runbook tay karta hai ki aage kya hoga. Aap tool chunaav, RFPs, SLAs, review queues aur samay wale incident runbooks se milte hain."},{"n":50,"file":"50-the-file-that-moves.html","title":"The File That Moves","summary":"The guard works, but the launch moves only when the file moves. Rhea walks the team through the gates of government delivery: approvals, GeM, hosting in India, accessibility and a security audit before hosting. Then Anaya writes one delivery plan and defends it to the finance secretary. You meet government go-live gates and the Track C delivery plan.","course":["c7","c8"],"titleHi":"Woh File Jo Aage Badhti Hai","summaryHi":"Guard chalta hai, par launch tabhi hota hai jab file aage badhti hai. Rhea team ko sarkari delivery ke gates dikhati hain: approvals, GeM, India mein hosting, accessibility aur hosting se pehle security audit. Phir Anaya ek delivery plan likhti hain aur finance secretary ke saamne uska bachaav karti hain. Aap sarkari go-live gates aur Track C delivery plan se milte hain."}],"sections":[{"from":1,"to":7,"title":"The problem worth solving","titleHi":"Woh problem jo hal karne layak hai","blurb":"Anaya notices something odd in the chat, and learns how a product person decides what to build, and what to leave alone.","blurbHi":"Anaya ko chat mein kuch ajeeb dikhta hai, aur woh seekhti hai ki product wala insaan kaise tay karta hai ki kya banana hai aur kya chhod dena hai."},{"from":8,"to":13,"title":"Meeting the machine","titleHi":"Machine se mulaqaat","blurb":"What a language model is, how to talk to it, and how to tell whether it did well.","blurbHi":"Language model kya hai, usse baat kaise karte hain, aur kaise pata chalta hai ki usne achha kaam kiya ya nahi."},{"from":14,"to":19,"title":"Finding things, and the whole machine","titleHi":"Cheezein dhoondhna, aur poori machine","blurb":"Long documents, search by words and by meaning, and how the parts join into one working system.","blurbHi":"Lambe documents, shabdon se aur matlab se search, aur kaise saare hisse milkar ek chalta hua system banate hain."},{"from":20,"to":26,"title":"Giving it work to do","titleHi":"Machine ko kaam dena","blurb":"Tools, thinking models, hostile text, grading at scale, and what it all costs.","blurbHi":"Tools, sochne wale models, dushman text, hazaaron jawaabon ki grading, aur sab kuch kitne mein padta hai."},{"from":27,"to":32,"title":"The messy real world","titleHi":"Asli duniya ki uljhanein","blurb":"Scans and photographs, what you may send, the rules, a spec for a thing that varies, and designing for the wrong answer.","blurbHi":"Scans aur photos, kya bhejna theek hai, niyam, badalte rehne wali cheez ki spec, aur galat jawaab ke liye design."},{"from":33,"to":39,"title":"Under the hood","titleHi":"Bonnet ke neeche","blurb":"The plumbing, choosing a model, retrieval that survives review, agents, voices and pictures, release gates, and assuming the worst.","blurbHi":"Plumbing, model chunna, review mein tikne wala retrieval, agents, awaaz aur tasveerein, release gates, aur sabse bura maan kar chalna."},{"from":40,"to":47,"title":"A real product, and a job","titleHi":"Ek asli product, aur ek naukri","blurb":"Shipping it, pricing it, growing it, counting it, running it with real users, and getting hired to do it.","blurbHi":"Product ko ship karna, uski keemat tay karna, usse badhana, gina-na, asli users ke saath chalana, aur is kaam ke liye naukri paana."},{"from":48,"to":50,"title":"Optional: inside a government department","titleHi":"Vaikalpik: ek sarkari vibhaag ke andar","blurb":"Track C as a story: Rhea brings the guard into a state grievance portal, and the team learns to deliver AI inside government.","blurbHi":"Track C ek kahani ki tarah: Rhea guard ko ek rajya shikayat portal mein laati hain, aur team sarkar ke andar AI deliver karna seekhti hai."}]};
 window.PLANX={"how":{"first-pass":"A chapter on its first pass","setup":"The one-time setup","publish":"Publish a project","small-publish":"Small publish: three sentences and a link","demo-video":"Demo video: three minutes, no editing","portfolio-site":"Portfolio site","mock-interviews":"Mock interviews","retro":"Retro: review the {{weeks}} weeks","ship-log":"Ship log: one line every Sunday"},"further":{"1":[],"2":[],"3":[],"4":[],"5":[["Claude Academy: AI Fluency","https://academy.claude.com/courses/ai-fluency-framework-foundations"],["Claude Academy: AI capabilities and limitations","https://academy.claude.com/courses/ai-capabilities-and-limitations"]],"6":[["Claude Academy: Building with the Claude API","https://academy.claude.com/courses/building-with-the-claude-api"],["Google AI Studio (get a Gemini API key, try prompts)","https://aistudio.google.com/"]],"7":[["Claude docs: prompt engineering","https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview"]],"8":[["Gemini API: structured output","https://ai.google.dev/gemini-api/docs/structured-output"]],"9":[],"10":[["Sentence Transformers docs","https://www.sbert.net"]],"11":[["Hamel: Your AI Product Needs Evals","https://hamel.dev/blog/posts/evals/"]],"12":[["Hamel: A field guide to rapidly improving AI products","https://hamel.dev/blog/posts/field-guide/"],["Claude docs: structured outputs","https://platform.claude.com/docs/en/build-with-claude/structured-outputs"],["OpenAI docs: structured outputs","https://developers.openai.com/api/docs/guides/structured-outputs"]],"13":[["Claude docs: prompt caching","https://platform.claude.com/docs/en/build-with-claude/prompt-caching"]],"14":[["rank_bm25 (keyword search)","https://github.com/dorianbrown/rank_bm25"],["BGE-M3 multilingual embeddings","https://huggingface.co/BAAI/bge-m3"]],"15":[["Hamel: LLM-as-a-Judge, a complete guide","https://hamel.dev/blog/posts/llm-judge/"],["Shankar et al.: Who Validates the Validators?","https://arxiv.org/abs/2404.12272"],["AI Engineering from Scratch: retrieval evaluation project","https://aiengineeringfromscratch.com/project.html?id=retrieval-evaluation-lab"]],"16":[["Claude docs: pricing","https://platform.claude.com/docs/en/about-claude/pricing"],["DPDP Rules 2025 explainer (timeline)","https://lexplosion.in/meity-notifies-digital-personal-data-protection-rules-2025/"]],"17":[["DSCI: summary of the India AI Governance Guidelines","https://www.dsci.in/resource/content/summary-india-ai-governance-guidelines"],["NIST AI Risk Management Framework","https://www.nist.gov/itl/ai-risk-management-framework"],["Mitchell et al.: Model Cards for Model Reporting","https://arxiv.org/abs/1810.03993"]],"18":[["Google PAIR People + AI Guidebook","https://pair.withgoogle.com/guidebook-v2/"],["AI Engineering from Scratch: Product Judgment and Delivery","https://aiengineeringfromscratch.com/learn/agent-engineering/outcomes-before-output?learningPath=shaping-the-build"]],"19":[["GitHub Actions quickstart","https://docs.github.com/en/actions/writing-workflows/quickstart"]],"20":[["Chip Huyen, AI Engineering","https://huyenchip.com/books/"]],"21":[["DeepLearning.AI: Agentic AI (Andrew Ng)","https://www.deeplearning.ai/courses/agentic-ai"],["DeepLearning.AI: Evaluating AI Agents","https://learn.deeplearning.ai/courses/evaluating-ai-agents"],["AI Engineering from Scratch: the agent loop","https://aiengineeringfromscratch.com/learn/agent-engineering/the-agent-loop"]],"22":[["Claude Academy: Introduction to MCP","https://academy.claude.com/courses/introduction-to-model-context-protocol"],["MCP specification, 2026-07-28","https://modelcontextprotocol.io/specification/2026-07-28"],["AI Engineering from Scratch: the MCP path","https://aiengineeringfromscratch.com/learn/tools-and-protocols/mcp-fundamentals?learningPath=model-context-protocol"],["AI Engineering from Scratch: the Agent Skills path","https://aiengineeringfromscratch.com/learn/tools-and-protocols/skills-and-agent-sdks?learningPath=agent-skills"],["Arize Phoenix docs","https://arize.com/docs/phoenix"],["promptfoo: evals in GitHub Actions","https://www.promptfoo.dev/docs/integrations/github-action/"]],"23":[["EU AI Act: explorer and analysis","https://artificialintelligenceact.eu"],["CASRAI: India AI Governance Guidelines guide","https://casrai.org/guides/india-ai-governance-guidelines"]],"24":[],"25":[["GitHub Pages quickstart","https://docs.github.com/en/pages/quickstart"],["Hugging Face Spaces","https://huggingface.co/docs/hub/spaces-overview"]],"26":[],"27":[["Lenny's: state of the product job market","https://www.lennysnewsletter.com/p/state-of-the-product-job-market-in-ee9"]],"28":[["AI PM interview bank (GitHub)","https://github.com/landedjobs/ai-pm-interview-prep"],["Exponent: product sense interviews","https://www.tryexponent.com/blog/product-sense-interview"]]},"gates":[{"id":"M1","month":1,"pass":"The first four weeks ticked, or nearly. You read the book’s first seven stories. After each one, you did A1 to A7 on a first pass.","cut":"If you missed days, do not catch up all at once. Carry on from the first open step and let the dates slide.","ask":["What could you show a recruiter today? Paste the link.","What does one of your three postings ask for that you cannot yet show?"],"date":"15 Nov 2026"},{"id":"M2","month":2,"pass":"A model connected. Your first model call, with its cost worked out. A system prompt (the standing instructions) that you tested. Your first answer key. A sorter with a score. Your first door chosen, with five employers written down by name.","cut":"Never cut the first model call. If time is short, keep the answer key. Do the summary chapter on a first pass.","ask":["What could you show a recruiter today? Paste the link.","Re-read one posting from your table. What changed in what you can prove?"],"date":"20 Dec 2026"},{"id":"M3","month":3,"pass":"Search by words and search by meaning, compared on a scoreboard. Version 0 of the findings page, published with a link, and the repository made public. An extractor (code that pulls out details) that can say “not sure”.","cut":"Publish the findings page with the numbers you have. A short, honest page is better than a perfect page that does not exist.","ask":["What could you show a recruiter today? Paste the link.","What would a stranger change first on your findings page?"],"date":"17 Jan 2027"},{"id":"M4","month":4,"pass":"The attack on your own tool. An automatic marker that you have checked. A cost model. The system card. The requirements. The build-or-buy decision. Your first two applications or conversations, started.","cut":"Do the chapters on a first pass. That means: read it, answer the boxes, run the page’s own tools, and write “later” beside the project task. Keep one hands-on result each week.","ask":["What could you show a recruiter today? Paste the link.","Re-read one posting from your table. What changed in what you can prove?"],"date":"21 Feb 2027"},{"id":"M5","month":5,"pass":"Your model choice, with a back-up. The tool access policy (which tools the model may use). The release gate (the check before launch). The risk register (a list of what could go wrong). The decision pack.","cut":"If time is short, keep the release gate and the risk register. The others can be one page each.","ask":["What could you show a recruiter today? Paste the link.","Which posting from your table could you now answer in full? Which part is still missing?"],"date":"28 Mar 2027"},{"id":"M6","month":6,"pass":"Bharat Privacy Guard shipped, with its findings document and demo. A role matrix from ten postings. A case study with real numbers. A public portfolio page. Six career stories written. Practice interviews recorded.","cut":"Do not cut this one. Move it into May. Do not skip it.","ask":["What could you show a recruiter today? Paste the link.","Re-read one posting from your table. What changed in what you can prove?"],"date":"2 May 2027"}]};
 (function(){
@@ -64919,7 +65317,9 @@ const defaults=()=>({done:{},notes:{},grades:{},marks:{},later:{},pred:[],card:{
      chapter's code, the cells you have run (so Restore can rebuild the session
      after a reload), your own cells per chapter, and the playground's runs.
      The API key is never in here: it stays in this browser (src/llm.js). */
-  py:{}, play:{}
+  py:{}, play:{},
+  tutor:{},   // the AI tutor's sessions, per chapter (src/tutor.js)
+  pop:{}      // the day of the last question from earlier, shown without warning
 });
 let S=defaults();
 let raw0=null;
@@ -65482,6 +65882,23 @@ function cpPredict(o){
       box.appendChild(h('div',{class:'why'},[
         h('span',{class:'lbl',text:'What actually happens'}),h('p',{html:T(o.reveal)})]));
       if(o.then)box.appendChild(h('p',{class:'prose cpthen',html:T(o.then)}));
+      /* A narrower question, from the reveal. A tutor asks the next, smaller
+         question rather than a bigger one; the answer comes after you try. */
+      if(o.ladder&&o.ladder.length){
+        const lad=h('div',{class:'ladder'},[h('span',{class:'lbl',text:T('A narrower question')})]);
+        const step=i=>{
+          if(i>=o.ladder.length) return;
+          const q=o.ladder[i];
+          const ta=h('textarea',{rows:2,placeholder:T('Your answer in a sentence')});
+          const show=h('button',{class:'sm',type:'button',disabled:'true'},T('Show a strong answer'));
+          ta.addEventListener('input',()=>{show.disabled=ta.value.trim().length<8;});
+          show.addEventListener('click',()=>{ta.disabled=true;show.remove();
+            lad.appendChild(h('div',{class:'why'},[h('p',{html:T(q[1])})]));step(i+1);});
+          lad.append(h('p',{class:'prose cpq',html:T(q[0])}),ta,show);
+        };
+        step(0);
+        box.appendChild(lad);
+      }
       box.appendChild(h('button',{class:'sm',onclick:()=>{delete S.cp[o.id];save();draw();refreshCpBars();}},
         'Predict again'));
       return;
@@ -65497,6 +65914,32 @@ function cpPredict(o){
   }
   draw();
   return box;
+}
+
+/* One question from earlier in the course, at the end of a lesson, with no
+   notice beforehand: what you can still do cold is what you know. At most one
+   a day. It is never from the chapter you are in, and a miss lowers the score
+   (and so the level) like any other answer. */
+function popQuiz(c){
+  const eng=window.ENG, V=window.VIEWS;
+  if(!eng||!V||!V.questionCard) return null;
+  S.pop=S.pop||{};
+  const day=new Date().toISOString().slice(0,10);
+  if(S.pop.day===day) return null;
+  const here=new Set((window.SKILLS||[]).filter(s=>(s.ch||[]).some(x=>String(x)===String(c.num))).map(s=>s.id));
+  const mcq=i=>i.type==='mcq'&&!here.has(i.sk);
+  let pool=eng.dueList(S).filter(mcq);
+  if(!pool.length){
+    const tested=(window.SKILLS||[]).filter(s=>!here.has(s.id)&&eng.skillState(S,s.id).n>0)
+      .sort((a,b)=>eng.shown(S,a.id)-eng.shown(S,b.id));
+    for(const s of tested){ const its=(eng.bySkill[s.id]||[]).filter(mcq); if(its.length){ pool=[its[Math.floor(Math.random()*its.length)]]; break; } }
+  }
+  if(!pool.length) return null;
+  pool.sort((a,b)=>((S.srs[a.id]||{}).due||0)-((S.srs[b.id]||{}).due||0));
+  return h('section',{class:'popquiz'},[
+    h('span',{class:'cplbl',text:T('A question from earlier')}),
+    h('p',{class:'dim small',text:T('No warning, on purpose. What you can still do cold is what you know.')}),
+    V.questionCard(pool[0],{inline:true,showSkill:false,onAnswered:()=>{S.pop={day};save();}})]);
 }
 
 /* A small piece of work, done here, kept. Not graded — the point is that you
@@ -66504,6 +66947,9 @@ function renderChapter(c){
   else if(next)doneRow.appendChild(h('a',{class:'chip',href:'#/ch/'+next.id,
     text:T('Next')+': '+next.num+'. '+T(next.title)+' →'}));
   cs.appendChild(doneRow);
+  /* a question from earlier, without warning; then the optional AI tutor */
+  try{ if(window.TUTOR) cs.insertBefore(window.TUTOR.card(c),cs.firstChild); }catch(e){}
+  try{ const pq=popQuiz(c); if(pq) cs.insertBefore(pq,cs.firstChild); }catch(e){}
   const guard=h('div',{style:'margin-top:.8rem',html:sittingGuard()});
   further.appendChild(guard);
   cs.appendChild(further);

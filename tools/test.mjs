@@ -6,6 +6,7 @@
    `node tools/test.mjs`  |  `node tools/test.mjs api`  |  `... browser` */
 
 import { spawn } from 'node:child_process';
+import { startFakeGithub } from './fake-github.mjs';
 import net from 'node:net';
 
 const freePort = () => new Promise(res => {
@@ -18,8 +19,13 @@ async function withServer(fn) {
   const base = 'http://127.0.0.1:' + port;
   /* the hands-on suite's fake model provider, which the relay may forward to */
   const fakePort = await freePort();
+  /* and a stand-in for GitHub's device sign-in (tools/fake-github.mjs) */
+  const ghPort = await freePort();
+  const fakeGh = await startFakeGithub(ghPort);
   const env = { ...process.env, PORT: String(port), CONTENT_EDITORS: 'localdev', BASE: base,
-    FAKE_LLM_PORT: String(fakePort), LLM_EXTRA_BASES: 'http://127.0.0.1:' + fakePort + '/v1' };
+    FAKE_LLM_PORT: String(fakePort), LLM_EXTRA_BASES: 'http://127.0.0.1:' + fakePort + '/v1',
+    GITHUB_CLIENT_ID: 'test-client', GITHUB_BASE: 'http://127.0.0.1:' + ghPort, GITHUB_API_BASE: 'http://127.0.0.1:' + ghPort };
+  delete env.GITHUB_CLIENT_SECRET;               // the device flow needs only the client id
   delete env.PGLITE_DIR;                       // always a fresh database
   const server = spawn(process.execPath, ['tools/dev-server.js'],
     { env, stdio: ['ignore', 'ignore', 'inherit'] });
@@ -35,7 +41,7 @@ async function withServer(fn) {
       }
     }
     return await fn(env);
-  } finally { server.kill('SIGKILL'); }
+  } finally { server.kill('SIGKILL'); fakeGh.close(); }
 }
 
 /* The curriculum is data, and its failures are silent — check it before

@@ -121,6 +121,7 @@ const js = [
   'src/atlas.js',
   'src/play.js',
   'src/views.js',
+  'src/tutor.js',
   'src/app.js'
 ];
 /* The reading edition (book/) is built beside the app. The app only needs to
@@ -354,6 +355,7 @@ out('dist/index.html', head('', 'data:image/png;base64,' + APPLE_180.toString('b
 const APP_DIR = 'app';
 const SITE_HEAD =
 `<link rel="manifest" href="../manifest.webmanifest">
+<script src="../apishim.js"></script>
 <script src="../dock.js" defer></script>
 <script>
 if('serviceWorker' in navigator&&!/AIFZApp\\//.test(navigator.userAgent))addEventListener('load',function(){
@@ -469,7 +471,7 @@ self.addEventListener('notificationclick', e => {
    of the app does not wipe, so a chapter read once stays readable offline. */
 const PAGES = 'aifz-pages-v1';
 const pageCache = u => u.pathname.startsWith('/book/') || u.pathname.startsWith('/plan/') || u.pathname.startsWith('/worksheet/') || u.pathname.startsWith('/fonts/') ||
-  ['/progress.js', '/install.js', '/reminder.js', '/figs.js', '/trail.js', '/dock.js'].includes(u.pathname);
+  ['/progress.js', '/install.js', '/reminder.js', '/figs.js', '/trail.js', '/dock.js', '/apishim.js'].includes(u.pathname);
 const fallback = u => u.pathname.startsWith('/book/hi/') ? '/book/hi/' : u.pathname.startsWith('/book/') ? '/book/'
   : u.pathname.startsWith('/plan/') ? '/plan/' : u.pathname.startsWith('/worksheet/hi/') ? '/worksheet/hi/'
   : u.pathname.startsWith('/worksheet/') ? '/worksheet/' : './${APP_DIR}/';
@@ -518,7 +520,7 @@ self.addEventListener('message', e => {
   const d = e.data || {};
   if (d.type !== 'cache-pages' || !Array.isArray(d.urls)) return;
   const urls = d.urls.filter(x => typeof x === 'string' && (x.startsWith('/book/') || x.startsWith('/plan/') ||
-    ['/progress.js', '/install.js', '/reminder.js', '/figs.js', '/trail.js', '/dock.js'].includes(x))).slice(0, 400);
+    ['/progress.js', '/install.js', '/reminder.js', '/figs.js', '/trail.js', '/dock.js', '/apishim.js'].includes(x))).slice(0, 400);
   e.waitUntil(caches.open(PAGES).then(c => Promise.all(urls.map(x => c.add(x).catch(() => null))))
     .then(done => { if (e.source) e.source.postMessage({ type: 'cached-pages', ok: done.filter(x => x !== null).length, of: urls.length }); }));
 });
@@ -611,6 +613,9 @@ const builtWs = buildWorksheet(R, p.join(R, 'dist/site/worksheet'), defaults);
 const SITE_ORIGIN = (process.env.SITE_ORIGIN
   || (process.env.VERCEL_PROJECT_PRODUCTION_URL && 'https://' + process.env.VERCEL_PROJECT_PRODUCTION_URL)
   || 'https://relevel-ai.vercel.app').replace(/\/+$/, '');
+/* the Android app's account calls (src/apishim.js): inert in a browser */
+out('dist/site/apishim.js', read('src/apishim.js').replace('__SITE_ORIGIN__', SITE_ORIGIN));
+try { new Function(read('dist/site/apishim.js')); } catch (e) { throw new Error('dist/site/apishim.js does not parse: ' + e.message); }
 /* ---- the book, the plan and the worksheet as installable apps ----
    Each has its own manifest, scope and icon, so a phone can keep them as
    three separate apps next to the playbook. They share the site's one

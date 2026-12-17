@@ -37,8 +37,8 @@ console.log('\n— tabs and anchors —');
   ok(await visible(page, 'build') && !(await visible(page, 'plan')), 'the How to build tab switches panels without a page load');
   await page.goto(B + '/plan/#publish'); await page.reload();
   ok(await visible(page, 'build'), 'a recipe anchor opens the build tab');
-  await sleep(1200);                       // smooth scrolling takes a moment
-  const inView = await page.evaluate(() => { const r = document.getElementById('publish').getBoundingClientRect(); return r.top >= 0 && r.top < innerHeight / 2; });
+  /* smooth scrolling takes a moment, longer on a slow machine: wait for it to arrive instead of for a fixed time */
+  const inView = await page.waitForFunction(() => { const r = document.getElementById('publish').getBoundingClientRect(); return r.top >= 0 && r.top < innerHeight / 2; }, null, { timeout: 10000 }).then(() => true, () => false);
   ok(inView, 'and scrolls to that recipe');
   await page.goto(B + '/plan/#w12'); await page.reload();
   const opened = await page.evaluate(() => document.getElementById('w12').closest('details').open && document.getElementById('w12').offsetParent !== null);

@@ -775,7 +775,13 @@
      "short": true,
      "ph": "Runs it, crashes, or refuses?",
      "ask": "Make a guess first. A model asks for a tool called send_email, which is not in TOOLS. Will the loop run it, crash, or refuse and carry on?",
-     "reveal": "It refuses and carries on. The loop only runs names in TOOLS, writes the refusal into the record, and the model sees it on the next step. A rule in code holds even when the model asks politely."
+     "reveal": "It refuses and carries on. The loop only runs names in TOOLS, writes the refusal into the record, and the model sees it on the next step. A rule in code holds even when the model asks politely.",
+     "ladder": [
+      [
+       "The refusal goes into the record. Why does the model need to see it on its next step?",
+       "So it can choose a different action. A refusal it never sees teaches it nothing, and it may ask for the same tool again."
+      ]
+     ]
     }
    ],
    [
@@ -1114,7 +1120,13 @@
      "short": true,
      "ph": "Ask first, or act and offer undo?",
      "ask": "Make a guess first. The agent wants to add a private note to a ticket, then email the customer. Which one needs a yes before it runs?",
-     "reveal": "The email. The note can be removed, so the agent adds it and offers undo for a while. The email cannot be called back once it reaches the customer, so a person approves the exact text first. An Undo button on a sent email would promise what the screen cannot do."
+     "reveal": "The email. The note can be removed, so the agent adds it and offers undo for a while. The email cannot be called back once it reaches the customer, so a person approves the exact text first. An Undo button on a sent email would promise what the screen cannot do.",
+     "ladder": [
+      [
+       "The email is approved. Which part of the card must show the exact text, and why not the model’s own summary?",
+       "The message itself and who receives it. A summary can sound fine while the message is wrong, and a sent email cannot be called back."
+      ]
+     ]
     }
    ],
    [

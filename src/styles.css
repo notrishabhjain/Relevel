@@ -2117,6 +2117,19 @@ label.gmpick select{max-width:100%}
 .l2queue{margin:-.2rem 0 .35rem;font-size:.84rem}
 .skmap{font:.78rem/1.55 var(--mono,ui-monospace,monospace);margin:.4rem 0 0;white-space:pre;overflow-x:auto;color:var(--ink-2)}
 .skmapbox{margin:.6rem 0 1rem}
+.ladder{margin:.8rem 0;padding:.7rem .8rem;border-left:3px solid var(--accent);background:var(--sunk);border-radius:0 10px 10px 0}
+.ladder textarea{width:100%;margin:.3rem 0 .4rem}
+.popquiz{margin:1.2rem 0;padding:.8rem 1rem;border:1px dashed var(--accent);border-radius:12px;background:var(--sunk)}
+.tutorfold{margin:1.2rem 0;border:1px solid var(--rule);border-radius:12px;padding:.2rem 1rem .8rem;background:var(--raised)}
+.tutorfold>summary{cursor:pointer;font-weight:600;padding:.7rem 0}
+.tutor .thead{display:flex;justify-content:space-between;align-items:center;gap:.6rem}
+.tlog{max-height:22rem;overflow:auto;display:grid;gap:.5rem;margin:.6rem 0}
+.tmsg{padding:.5rem .7rem;border-radius:10px;border:1px solid var(--rule-soft);background:var(--paper)}
+.tmsg.u{background:var(--sunk)}.tmsg p{margin:.15rem 0 0;white-space:pre-wrap}
+.twho{font:600 .7rem var(--sans);letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.trow{display:flex;gap:.5rem;align-items:flex-end}.trow textarea{flex:1}
+.ttools{display:flex;flex-wrap:wrap;gap:.4rem;margin:.5rem 0}
+.tmap{margin:.4rem 0}
 .devil{margin-top:.8rem;padding:.7rem .8rem;border:1px dashed var(--rule);border-radius:10px;background:var(--sunk)}
 .devil textarea{width:100%;margin:.3rem 0 .4rem}
 .l3step.ok{border-color:var(--verified)}.l3step.no{border-color:var(--red)}
