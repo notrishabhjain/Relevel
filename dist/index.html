@@ -2135,6 +2135,10 @@ label.gmpick select{max-width:100%}
 .l2meter{height:10px;border-radius:999px;background:var(--sunk);overflow:hidden;margin:.2rem 0 .5rem}.l2meter>i{display:block;height:100%;width:0;background:var(--verified);transition:width .3s}
 .l2meter.mid>i{background:var(--amber)}.l2meter.bad>i{background:var(--red)}
 .l2queue{margin:-.2rem 0 .35rem;font-size:.84rem}
+.skmap{font:.78rem/1.55 var(--mono,ui-monospace,monospace);margin:.4rem 0 0;white-space:pre;overflow-x:auto;color:var(--ink-2)}
+.skmapbox{margin:.6rem 0 1rem}
+.devil{margin-top:.8rem;padding:.7rem .8rem;border:1px dashed var(--rule);border-radius:10px;background:var(--sunk)}
+.devil textarea{width:100%;margin:.3rem 0 .4rem}
 .l3step.ok{border-color:var(--verified)}.l3step.no{border-color:var(--red)}
 /* three questions to ask your team (Dec 2026) */
 .askteam{margin:1.4rem 0 0;padding:1rem 1.1rem;border:1px solid var(--rule);border-radius:var(--r);background:var(--raised)}
@@ -33253,7 +33257,21 @@ Object.assign(window.HING = window.HING || {}, {
  "A person checks each image before it goes out: faces, hands and every word of text": "Har tasveer bahar jaane se pehle ek insaan jaanchta hai: chehre, haath aur text ka har shabd",
  "Making the picture is the easy part. Settle the rights, the consent, the label and the review before the first image ships.": "Tasveer banaana aasaan hissa hai. Pehli tasveer jaane se pehle rights, manzoori, label aur review tay kar lijiye.",
  "When the model makes the picture, a diffusion model does the drawing, and the spec settles the rights, the consent, the label and a person’s review.": "Jab model tasveer banaata hai, to drawing diffusion model karta hai, aur spec rights, manzoori, label aur ek insaan ka review tay karta hai.",
- "Think of tuning an old radio: static first, then the song a little clearer with each turn. A diffusion model makes an image or a video by starting from random noise and clearing it step by step, guided by the words it is given. The same prompt gives a different result each time.": "Purane radio ko tune karna sochiye: pehle khar-khar, phir har ghumaav ke saath gaana thoda aur saaf. Diffusion model random noise se shuru karke, diye gaye shabdon ke sahaare, use step dar step saaf karke tasveer ya video banata hai. Ek hi prompt har baar alag nateeja deta hai."
+ "Think of tuning an old radio: static first, then the song a little clearer with each turn. A diffusion model makes an image or a video by starting from random noise and clearing it step by step, guided by the words it is given. The same prompt gives a different result each time.": "Purane radio ko tune karna sochiye: pehle khar-khar, phir har ghumaav ke saath gaana thoda aur saaf. Diffusion model random noise se shuru karke, diye gaye shabdon ke sahaare, use step dar step saaf karke tasveer ya video banata hai. Ek hi prompt har baar alag nateeja deta hai.",
+ "Skill map, by area": "Skill map, area ke hisaab se",
+ "next focus": "agla focus",
+ "not started": "shuru nahi hua",
+ "Answer a few practice questions and this map fills in.": "Kuch practice sawaalon ke jawaab dijiye, to yeh map bharne lagta hai.",
+ "Skills this chapter builds": "Is chapter se bante skills",
+ "One sentence is enough": "Ek vaakya kaafi hai",
+ "Now read the Why above. If your sentence is missing its reason, that is the gap to close.": "Ab upar ka Why padhiye. Agar aapke vaakya mein kaaran nahi tha, to wahi khaai bharni hai.",
+ "Defend it": "Bachaav kijiye",
+ "Devil’s advocate": "Devil’s advocate",
+ "A colleague says the answer is": "Ek saathi kehta hai ki jawaab hai",
+ "In your own words, why are they wrong?": "Apne shabdon mein, woh galat kyon hain?",
+ "Copy a short study summary": "Chhota study summary copy kijiye",
+ "Copied. This short summary is for reading or sharing; the backup above is what restores your progress.": "Copy ho gaya. Yeh chhota summary padhne ya share karne ke liye hai; progress wapas laane wala backup upar hai.",
+ "Could not reach the clipboard.": "Clipboard tak nahi pahunch paye."
 });
 
 /* Hinglish for the Dec 2026 UX audit changes (menu, course tabs, lesson folds). Keyed on the English. */
@@ -63770,6 +63788,21 @@ function questionCard(it, o){
       conf<=0.5&&ok?h('span',{class:'vs',text:'— correct but unsure. Also worth noting.'}):null]));
     if(it.why) card.appendChild(h('div',{class:'why'},[
       h('span',{class:'lbl',text:'Why'}),h('p',{html:TR(it.why)})]));
+    /* Right, and sure of it: a colleague disagrees. Not graded; the point is to
+       defend a correct answer, not only to have picked it. */
+    if(ok&&conf>=0.75&&it.type==='mcq'&&o.devil!==false&&it.opts.length>1){
+      const d=(it.ans+1)%it.opts.length;
+      const ta=h('textarea',{rows:2,placeholder:TR('One sentence is enough')});
+      const msg=h('p',{class:'dim small'});
+      const defend=h('button',{type:'button',class:'sm',onclick:()=>{
+        if(ta.value.trim().length<8)return;
+        ta.disabled=true;defend.remove();
+        msg.textContent=TR('Now read the Why above. If your sentence is missing its reason, that is the gap to close.');}},TR('Defend it'));
+      card.appendChild(h('div',{class:'devil'},[
+        h('span',{class:'lbl',text:TR('Devil\u2019s advocate')}),
+        h('p',{},[TR('A colleague says the answer is')+' \u201c',h('span',{html:TR(it.opts[d])}),'\u201d. '+TR('In your own words, why are they wrong?')]),
+        ta,defend,msg]));
+    }
     if(o.onNext) card.appendChild(h('button',{class:'primary big',onclick:o.onNext},
       o.nextLabel||'Next question'));
     if(o.scrollOnReveal) card.scrollIntoView({block:'start'});
@@ -63910,6 +63943,49 @@ function practiceMenu(){
   return w;
 }
 
+/* A short, readable account of where you are: what is done, what is strong,
+   what is weak, what is due. Not a backup (that restores everything); this is
+   for a mentor, a note, or telling yourself where you left off. */
+function studySummary(){
+  const st=S(), eng=E(), chs=window.CHAPTERS||[];
+  const done=chs.filter(c=>st.done&&st.done[c.id]).length;
+  const rows=window.SKILLS.map(s=>({s,m:eng.shown(st,s.id),n:eng.skillState(st,s.id).n})).filter(x=>x.n>0).sort((a,b)=>b.m-a.m);
+  const fmt=x=>'  '+x.s.n+' \u2014 '+Math.round(x.m)+'%, L'+eng.levelOf(x.m);
+  const due=Object.keys(st.srs||{}).filter(k=>st.srs[k].due&&st.srs[k].due<=Date.now()).length;
+  const lp=st.lpos||{}, at=Object.keys(lp)[0], ch=at&&chs.find(c=>c.id===at);
+  return ['AI From Zero: study summary, '+new Date().toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}),
+    'Chapters finished: '+done+' of '+chs.length,
+    ch?'Stopped part-way in: '+ch.num+' '+ch.title:'',
+    'Questions due for review: '+due,
+    'Skills practised: '+rows.length+' of '+window.SKILLS.length,
+    rows.length?'Strongest:\n'+rows.slice(0,5).map(fmt).join('\n'):'',
+    rows.length>5?'Weakest:\n'+rows.slice(-5).reverse().map(fmt).join('\n'):''].filter(Boolean).join('\n');
+}
+
+/* ================= SKILL MAP =================
+   A plain-text picture of where you stand: one bar per row, filled by today's
+   (decayed) mastery, with the level beside it and an arrow on the row to work
+   on next. Text, so it copies cleanly and reads aloud on a screen reader. */
+function skillMap(rows, title){
+  const eng=E(), st=S(), W=22;
+  const data=rows.map(r=>{
+    const sk=r.skills, tested=sk.filter(s=>eng.skillState(st,s.id).n>0);
+    const m=sk.length?sk.reduce((a,s)=>a+eng.shown(st,s.id),0)/sk.length:0;
+    return {name:r.name, m, L:eng.levelOf(m), tested:tested.length, n:sk.length};
+  });
+  const live=data.filter(d=>d.tested>0);
+  const focus=live.length?live.reduce((a,d)=>d.m<a.m?d:a):null;
+  const bar=m=>{const k=Math.round(Math.max(0,Math.min(100,m))/10);return '\u2588'.repeat(k)+'\u2591'.repeat(10-k);};
+  const lines=data.map(d=>{
+    const nm=d.name.length>W?d.name.slice(0,W-1)+'\u2026':d.name.padEnd(W);
+    return nm+' '+bar(d.m)+' '+(d.tested?String(Math.round(d.m)).padStart(3)+'%  L'+d.L:'  \u2014    ')+(d===focus?'  \u2190 '+TR('next focus'):'');
+  });
+  const box=h('div',{class:'card skmapbox'},[h('span',{class:'lbl',text:TR(title)}),
+    h('pre',{class:'skmap',role:'img','aria-label':data.map(d=>d.name+': '+(d.tested?Math.round(d.m)+'%, L'+d.L:TR('not started'))).join('. ')},lines.join('\n'))]);
+  if(!live.length) box.appendChild(h('p',{class:'dim small',text:TR('Answer a few practice questions and this map fills in.')}));
+  return box;
+}
+
 /* ================= SKILL MATRIX ================= */
 function skills(){
   const st=S(), eng=E();
@@ -63919,6 +63995,7 @@ function skills(){
   const legend=h('div',{class:'legend'},LN().map((n,i)=>
     h('span',{class:'lgi'},[h('span',{class:'spark l'+i}),h('span',{text:n})])));
   w.appendChild(legend);
+  w.appendChild(skillMap(window.DOMAINS.map(d=>({name:d.name,skills:window.SKILLS.filter(s=>s.d===d.id)})),'Skill map, by area'));
 
   window.DOMAINS.forEach(d=>{
     const sec=h('section',{class:'part',id:d.id});
@@ -64378,6 +64455,10 @@ function data(){
         textBox.focus();textBox.select();}else{textBox.hidden=true;}
     }},'Show as text'),
     h('button',{onclick:()=>fileIn.click()},'Import a backup file'),
+    h('button',{onclick:async()=>{
+      const ok=await SY.copyText(studySummary());
+      copyMsg.textContent=ok?TR('Copied. This short summary is for reading or sharing; the backup above is what restores your progress.'):TR('Could not reach the clipboard.');
+    }},TR('Copy a short study summary')),
     fileIn, copyMsg]));
   sec1.appendChild(textBox);
   if(!dl) sec1.appendChild(h('p',{class:'labnote',html:
@@ -64693,7 +64774,7 @@ function ghPanel(){
   return box;
 }
 
-return {dashboard, practice, practiceMenu, skills, skillPage, analytics, exercises, processes, data,
+return {skillMap, studySummary, dashboard, practice, practiceMenu, skills, skillPage, analytics, exercises, processes, data,
   questionCard};
 })();
 
@@ -66384,6 +66465,12 @@ function renderChapter(c){
      row to finish it. The extras (questions for your team, rating yourself,
      the note about sittings) fold into one line under it. */
   const further=h('details',{class:'further'},[h('summary',{text:T('Take it further: questions for your team, and rate yourself')})]);
+  /* where this chapter's skills stand: a plain-text map, in the same style as My skills */
+  try{
+    const sks=(window.SKILLS||[]).filter(s=>(s.ch||[]).some(x=>String(x)===String(c.num)));
+    if(sks.length&&window.VIEWS&&window.VIEWS.skillMap)
+      further.appendChild(window.VIEWS.skillMap(sks.map(s=>({name:s.n,skills:[s]})),'Skills this chapter builds'));
+  }catch(e){}
   const askQs=c.ask||(window.ASK||{})[c.id];
   if(askQs&&askQs.length){
     S.asked=S.asked||{};

@@ -2115,6 +2115,10 @@ label.gmpick select{max-width:100%}
 .l2meter{height:10px;border-radius:999px;background:var(--sunk);overflow:hidden;margin:.2rem 0 .5rem}.l2meter>i{display:block;height:100%;width:0;background:var(--verified);transition:width .3s}
 .l2meter.mid>i{background:var(--amber)}.l2meter.bad>i{background:var(--red)}
 .l2queue{margin:-.2rem 0 .35rem;font-size:.84rem}
+.skmap{font:.78rem/1.55 var(--mono,ui-monospace,monospace);margin:.4rem 0 0;white-space:pre;overflow-x:auto;color:var(--ink-2)}
+.skmapbox{margin:.6rem 0 1rem}
+.devil{margin-top:.8rem;padding:.7rem .8rem;border:1px dashed var(--rule);border-radius:10px;background:var(--sunk)}
+.devil textarea{width:100%;margin:.3rem 0 .4rem}
 .l3step.ok{border-color:var(--verified)}.l3step.no{border-color:var(--red)}
 /* three questions to ask your team (Dec 2026) */
 .askteam{margin:1.4rem 0 0;padding:1rem 1.1rem;border:1px solid var(--rule);border-radius:var(--r);background:var(--raised)}
