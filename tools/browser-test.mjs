@@ -2663,6 +2663,21 @@ console.log('\n— the outside audit, Dec 2026: current MCP, three labs, questio
   ok(/= 80 in flight[\s\S]*3 servers, plus one spare[\s\S]*Goodput: 100%/.test(await lv()), 'the launch-day lab sizes the chapter’s peak: 80 in flight, 3 servers and a spare', await lv());
   await d.page.locator('#lab-launchday input[type=range]').nth(4).fill('2');
   ok(/Goodput: 20%/.test(await lv()) && await d.page.locator('#lab-launchday .qd').count() > 0, 'and twice the crowd leaves a queue and drops goodput to 20%', await lv());
+  /* the Socratic-tutor ideas (Dec 2026): a skill map, a challenge to a confident right answer, a readable summary */
+  await boot(d.page, '#/skills');
+  await d.page.waitForSelector('.skmap');
+  ok(await d.page.evaluate(() => document.querySelector('.skmap').textContent.trim().split('\n').length === window.DOMAINS.length), 'My skills opens with a text skill map, one row for each area');
+  await d.page.evaluate(() => { const it = window.ENG.bySkill[window.SKILLS[0].id].find(i => i.type === 'mcq'); window.__it = it;
+    const host = document.createElement('div'); host.id = 'tst'; document.body.appendChild(host); host.appendChild(window.VIEWS.questionCard(it, { inline: true })); });
+  await d.page.locator('#tst .opt').nth(await d.page.evaluate(() => window.__it.ans)).click();
+  await d.page.locator('#tst .conf').nth(3).click(); await d.page.locator('#tst .primary.big').click();
+  ok(await d.page.locator('#tst .devil').count() === 1, 'a right answer given with confidence gets a devil’s advocate to defend it against');
+  await d.page.evaluate(() => { const h = document.getElementById('tst'); h.innerHTML = ''; h.appendChild(window.VIEWS.questionCard(window.__it, { inline: true })); });
+  await d.page.locator('#tst .opt').nth(await d.page.evaluate(() => window.__it.ans)).click();
+  await d.page.locator('#tst .conf').nth(0).click(); await d.page.locator('#tst .primary.big').click();
+  ok(await d.page.locator('#tst .devil').count() === 0, 'and an unsure answer does not');
+  await d.page.evaluate(() => document.getElementById('tst').remove());
+  ok(await d.page.evaluate(() => /^AI From Zero: study summary[\s\S]*Chapters finished: \d+ of \d+/.test(window.VIEWS.studySummary())), 'the study summary is short and readable');
   /* paths and placement */
   await boot(d.page, '#/paths');
   const paths = await d.page.evaluate(() => ({ n: document.querySelectorAll('.pathcard').length, stops: document.querySelectorAll('#path-agents .pathtrail li').length }));

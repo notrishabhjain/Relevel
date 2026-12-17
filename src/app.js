@@ -1619,6 +1619,12 @@ function renderChapter(c){
      row to finish it. The extras (questions for your team, rating yourself,
      the note about sittings) fold into one line under it. */
   const further=h('details',{class:'further'},[h('summary',{text:T('Take it further: questions for your team, and rate yourself')})]);
+  /* where this chapter's skills stand: a plain-text map, in the same style as My skills */
+  try{
+    const sks=(window.SKILLS||[]).filter(s=>(s.ch||[]).some(x=>String(x)===String(c.num)));
+    if(sks.length&&window.VIEWS&&window.VIEWS.skillMap)
+      further.appendChild(window.VIEWS.skillMap(sks.map(s=>({name:s.n,skills:[s]})),'Skills this chapter builds'));
+  }catch(e){}
   const askQs=c.ask||(window.ASK||{})[c.id];
   if(askQs&&askQs.length){
     S.asked=S.asked||{};

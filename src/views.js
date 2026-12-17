@@ -380,6 +380,21 @@ function questionCard(it, o){
       conf<=0.5&&ok?h('span',{class:'vs',text:'— correct but unsure. Also worth noting.'}):null]));
     if(it.why) card.appendChild(h('div',{class:'why'},[
       h('span',{class:'lbl',text:'Why'}),h('p',{html:TR(it.why)})]));
+    /* Right, and sure of it: a colleague disagrees. Not graded; the point is to
+       defend a correct answer, not only to have picked it. */
+    if(ok&&conf>=0.75&&it.type==='mcq'&&o.devil!==false&&it.opts.length>1){
+      const d=(it.ans+1)%it.opts.length;
+      const ta=h('textarea',{rows:2,placeholder:TR('One sentence is enough')});
+      const msg=h('p',{class:'dim small'});
+      const defend=h('button',{type:'button',class:'sm',onclick:()=>{
+        if(ta.value.trim().length<8)return;
+        ta.disabled=true;defend.remove();
+        msg.textContent=TR('Now read the Why above. If your sentence is missing its reason, that is the gap to close.');}},TR('Defend it'));
+      card.appendChild(h('div',{class:'devil'},[
+        h('span',{class:'lbl',text:TR('Devil\u2019s advocate')}),
+        h('p',{},[TR('A colleague says the answer is')+' \u201c',h('span',{html:TR(it.opts[d])}),'\u201d. '+TR('In your own words, why are they wrong?')]),
+        ta,defend,msg]));
+    }
     if(o.onNext) card.appendChild(h('button',{class:'primary big',onclick:o.onNext},
       o.nextLabel||'Next question'));
     if(o.scrollOnReveal) card.scrollIntoView({block:'start'});
@@ -520,6 +535,49 @@ function practiceMenu(){
   return w;
 }
 
+/* A short, readable account of where you are: what is done, what is strong,
+   what is weak, what is due. Not a backup (that restores everything); this is
+   for a mentor, a note, or telling yourself where you left off. */
+function studySummary(){
+  const st=S(), eng=E(), chs=window.CHAPTERS||[];
+  const done=chs.filter(c=>st.done&&st.done[c.id]).length;
+  const rows=window.SKILLS.map(s=>({s,m:eng.shown(st,s.id),n:eng.skillState(st,s.id).n})).filter(x=>x.n>0).sort((a,b)=>b.m-a.m);
+  const fmt=x=>'  '+x.s.n+' \u2014 '+Math.round(x.m)+'%, L'+eng.levelOf(x.m);
+  const due=Object.keys(st.srs||{}).filter(k=>st.srs[k].due&&st.srs[k].due<=Date.now()).length;
+  const lp=st.lpos||{}, at=Object.keys(lp)[0], ch=at&&chs.find(c=>c.id===at);
+  return ['AI From Zero: study summary, '+new Date().toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}),
+    'Chapters finished: '+done+' of '+chs.length,
+    ch?'Stopped part-way in: '+ch.num+' '+ch.title:'',
+    'Questions due for review: '+due,
+    'Skills practised: '+rows.length+' of '+window.SKILLS.length,
+    rows.length?'Strongest:\n'+rows.slice(0,5).map(fmt).join('\n'):'',
+    rows.length>5?'Weakest:\n'+rows.slice(-5).reverse().map(fmt).join('\n'):''].filter(Boolean).join('\n');
+}
+
+/* ================= SKILL MAP =================
+   A plain-text picture of where you stand: one bar per row, filled by today's
+   (decayed) mastery, with the level beside it and an arrow on the row to work
+   on next. Text, so it copies cleanly and reads aloud on a screen reader. */
+function skillMap(rows, title){
+  const eng=E(), st=S(), W=22;
+  const data=rows.map(r=>{
+    const sk=r.skills, tested=sk.filter(s=>eng.skillState(st,s.id).n>0);
+    const m=sk.length?sk.reduce((a,s)=>a+eng.shown(st,s.id),0)/sk.length:0;
+    return {name:r.name, m, L:eng.levelOf(m), tested:tested.length, n:sk.length};
+  });
+  const live=data.filter(d=>d.tested>0);
+  const focus=live.length?live.reduce((a,d)=>d.m<a.m?d:a):null;
+  const bar=m=>{const k=Math.round(Math.max(0,Math.min(100,m))/10);return '\u2588'.repeat(k)+'\u2591'.repeat(10-k);};
+  const lines=data.map(d=>{
+    const nm=d.name.length>W?d.name.slice(0,W-1)+'\u2026':d.name.padEnd(W);
+    return nm+' '+bar(d.m)+' '+(d.tested?String(Math.round(d.m)).padStart(3)+'%  L'+d.L:'  \u2014    ')+(d===focus?'  \u2190 '+TR('next focus'):'');
+  });
+  const box=h('div',{class:'card skmapbox'},[h('span',{class:'lbl',text:TR(title)}),
+    h('pre',{class:'skmap',role:'img','aria-label':data.map(d=>d.name+': '+(d.tested?Math.round(d.m)+'%, L'+d.L:TR('not started'))).join('. ')},lines.join('\n'))]);
+  if(!live.length) box.appendChild(h('p',{class:'dim small',text:TR('Answer a few practice questions and this map fills in.')}));
+  return box;
+}
+
 /* ================= SKILL MATRIX ================= */
 function skills(){
   const st=S(), eng=E();
@@ -529,6 +587,7 @@ function skills(){
   const legend=h('div',{class:'legend'},LN().map((n,i)=>
     h('span',{class:'lgi'},[h('span',{class:'spark l'+i}),h('span',{text:n})])));
   w.appendChild(legend);
+  w.appendChild(skillMap(window.DOMAINS.map(d=>({name:d.name,skills:window.SKILLS.filter(s=>s.d===d.id)})),'Skill map, by area'));
 
   window.DOMAINS.forEach(d=>{
     const sec=h('section',{class:'part',id:d.id});
@@ -988,6 +1047,10 @@ function data(){
         textBox.focus();textBox.select();}else{textBox.hidden=true;}
     }},'Show as text'),
     h('button',{onclick:()=>fileIn.click()},'Import a backup file'),
+    h('button',{onclick:async()=>{
+      const ok=await SY.copyText(studySummary());
+      copyMsg.textContent=ok?TR('Copied. This short summary is for reading or sharing; the backup above is what restores your progress.'):TR('Could not reach the clipboard.');
+    }},TR('Copy a short study summary')),
     fileIn, copyMsg]));
   sec1.appendChild(textBox);
   if(!dl) sec1.appendChild(h('p',{class:'labnote',html:
@@ -1303,6 +1366,6 @@ function ghPanel(){
   return box;
 }
 
-return {dashboard, practice, practiceMenu, skills, skillPage, analytics, exercises, processes, data,
+return {skillMap, studySummary, dashboard, practice, practiceMenu, skills, skillPage, analytics, exercises, processes, data,
   questionCard};
 })();

@@ -179,5 +179,19 @@ Object.assign(window.HING = window.HING || {}, {
  "A person checks each image before it goes out: faces, hands and every word of text": "Har tasveer bahar jaane se pehle ek insaan jaanchta hai: chehre, haath aur text ka har shabd",
  "Making the picture is the easy part. Settle the rights, the consent, the label and the review before the first image ships.": "Tasveer banaana aasaan hissa hai. Pehli tasveer jaane se pehle rights, manzoori, label aur review tay kar lijiye.",
  "When the model makes the picture, a diffusion model does the drawing, and the spec settles the rights, the consent, the label and a person’s review.": "Jab model tasveer banaata hai, to drawing diffusion model karta hai, aur spec rights, manzoori, label aur ek insaan ka review tay karta hai.",
- "Think of tuning an old radio: static first, then the song a little clearer with each turn. A diffusion model makes an image or a video by starting from random noise and clearing it step by step, guided by the words it is given. The same prompt gives a different result each time.": "Purane radio ko tune karna sochiye: pehle khar-khar, phir har ghumaav ke saath gaana thoda aur saaf. Diffusion model random noise se shuru karke, diye gaye shabdon ke sahaare, use step dar step saaf karke tasveer ya video banata hai. Ek hi prompt har baar alag nateeja deta hai."
+ "Think of tuning an old radio: static first, then the song a little clearer with each turn. A diffusion model makes an image or a video by starting from random noise and clearing it step by step, guided by the words it is given. The same prompt gives a different result each time.": "Purane radio ko tune karna sochiye: pehle khar-khar, phir har ghumaav ke saath gaana thoda aur saaf. Diffusion model random noise se shuru karke, diye gaye shabdon ke sahaare, use step dar step saaf karke tasveer ya video banata hai. Ek hi prompt har baar alag nateeja deta hai.",
+ "Skill map, by area": "Skill map, area ke hisaab se",
+ "next focus": "agla focus",
+ "not started": "shuru nahi hua",
+ "Answer a few practice questions and this map fills in.": "Kuch practice sawaalon ke jawaab dijiye, to yeh map bharne lagta hai.",
+ "Skills this chapter builds": "Is chapter se bante skills",
+ "One sentence is enough": "Ek vaakya kaafi hai",
+ "Now read the Why above. If your sentence is missing its reason, that is the gap to close.": "Ab upar ka Why padhiye. Agar aapke vaakya mein kaaran nahi tha, to wahi khaai bharni hai.",
+ "Defend it": "Bachaav kijiye",
+ "Devil’s advocate": "Devil’s advocate",
+ "A colleague says the answer is": "Ek saathi kehta hai ki jawaab hai",
+ "In your own words, why are they wrong?": "Apne shabdon mein, woh galat kyon hain?",
+ "Copy a short study summary": "Chhota study summary copy kijiye",
+ "Copied. This short summary is for reading or sharing; the backup above is what restores your progress.": "Copy ho gaya. Yeh chhota summary padhne ya share karne ke liye hai; progress wapas laane wala backup upar hai.",
+ "Could not reach the clipboard.": "Clipboard tak nahi pahunch paye."
 });
