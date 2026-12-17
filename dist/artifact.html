@@ -33256,7 +33256,19 @@ Object.assign(window.HING = window.HING || {}, {
  "In your own words, why are they wrong?": "Apne shabdon mein, woh galat kyon hain?",
  "Copy a short study summary": "Chhota study summary copy kijiye",
  "Copied. This short summary is for reading or sharing; the backup above is what restores your progress.": "Copy ho gaya. Yeh chhota summary padhne ya share karne ke liye hai; progress wapas laane wala backup upar hai.",
- "Could not reach the clipboard.": "Clipboard tak nahi pahunch paye."
+ "Could not reach the clipboard.": "Clipboard tak nahi pahunch paye.",
+ "Asking GitHub for a code…": "GitHub se code maang rahe hain…",
+ "Could not reach the server. Sign-in needs an internet connection; your progress stays on this phone meanwhile.": "Server tak nahi pahunch paye. Sign-in ke liye internet chahiye; tab tak aapki progress is phone par rehti hai.",
+ "Waiting for you to approve it on GitHub…": "GitHub par aapke approve karne ka intezaar hai…",
+ "Open GitHub": "GitHub kholiye",
+ "Copy the code": "Code copy kijiye",
+ "On GitHub, enter this code, then press Authorize. Come back here after.": "GitHub par yeh code daaliye, phir Authorize dabaiye. Uske baad yahan laut aaiye.",
+ "The code expired. Start again.": "Code ki samay-seema khatam ho gayi. Dobara shuru kijiye.",
+ "Signed in. Opening your progress…": "Sign-in ho gaya. Aapki progress khol rahe hain…",
+ "You chose not to authorise this app. Start again if that was a mistake.": "Aapne is app ko authorise nahi kiya. Galti se hua ho to dobara shuru kijiye.",
+ "Sign in with GitHub and your progress follows you between this app and the website. It needs an internet connection to sign in and to sync. Offline, everything still works and your progress is kept on this phone. Connect, then open this page again.": "GitHub se sign in kijiye, to aapki progress is app aur website ke beech aapke saath chalti hai. Sign in aur sync ke liye internet chahiye. Offline mein sab kuch chalta hai aur progress is phone par rehti hai. Internet jodiye, phir yeh page dobara kholiye.",
+ "Sign in with GitHub": "GitHub se sign in kijiye",
+ "That GitHub account is not on this app’s allow list.": "Yeh GitHub account is app ki allow list mein nahi hai."
 });
 
 /* Hinglish for the Dec 2026 UX audit changes (menu, course tabs, lesson folds). Keyed on the English. */
@@ -54753,7 +54765,7 @@ async function probe(){
     available = !!(r.ok && r.body && r.body.ok);
     if(available) available = { signIn: !!r.body.signIn,
       database: !!r.body.database, dbReady: !!r.body.dbReady, dbError: r.body.dbError || null,
-      llm: r.body.llm || null };
+      deviceSignIn: !!r.body.deviceSignIn, llm: r.body.llm || null };
   }catch(e){ available = false; }
   return available;
 }
@@ -54769,8 +54781,33 @@ async function me(){
 }
 
 const loginUrl = () => '/api/auth/login';
+
+/* Device sign-in, for the Android app (api/_lib/device.js). GitHub will not show
+   its sign-in page inside an app, so the app asks for a short code, you approve
+   it at github.com/login/device in the phone's browser, and the app is told. The
+   session token it gets back is kept here; src/apishim.js sends it with every
+   account call. In a browser there is none of this: the ordinary sign-in is used. */
+const TOKEN = 'aifz.token';
+const isApp = () => !!window.AIFZ_API;
+function setToken(t){
+  try{ if(t) localStorage.setItem(TOKEN, t); else localStorage.removeItem(TOKEN); }catch(e){}
+}
+async function deviceStart(){
+  const r = await api('/api/auth/login', {method:'POST', body:{step:'start'}});
+  if(!r.ok || !r.body || !r.body.device_code) throw new Error(r.status === 501 ? 'not_configured' : 'start_failed');
+  return r.body;                         // {device_code, user_code, verification_uri, expires_in, interval}
+}
+async function devicePoll(deviceCode){
+  const r = await api('/api/auth/login', {method:'POST', body:{step:'poll', device_code:deviceCode}});
+  const b = r.body || {};
+  if(b.status === 'ok' && b.token){ setToken(b.token); user = b.user || null; clearMeta(); return {status:'ok'}; }
+  if(r.ok && b.status) return b;         // pending, slow_down, expired, denied
+  return {status:'error', error: b.error || r.status};
+}
+
 async function logout(){
   try{ await api('/api/auth/logout', {method:'POST'}); }catch(e){}
+  setToken(null);
   clearMeta(); user = null;
 }
 
@@ -54804,7 +54841,7 @@ async function restore(version){
   return r.body;
 }
 
-return { probe, me, logout, loginUrl, pull, push, history, restore,
+return { probe, me, logout, loginUrl, isApp, deviceStart, devicePoll, pull, push, history, restore,
          meta, setMeta, clearMeta, deviceName,
          get user(){ return user; },
          get available(){ return available; } };
@@ -64496,10 +64533,51 @@ function data(){
   return w;
 }
 
+/* The Android app's sign-in: a code to type at github.com/login/device. */
+function deviceSignIn(R){
+  const wrap=h('div',{style:'margin-top:1rem'});
+  const msg=h('p',{class:'dim',style:'font-size:.85rem;margin:.6rem 0 0'});
+  const start=h('button',{class:'primary',onclick:()=>run()},TR('Sign in with GitHub'));
+  const area=h('div');
+  wrap.append(start,area,msg);
+  async function run(){
+    start.disabled=true; area.innerHTML=''; msg.textContent=TR('Asking GitHub for a code…');
+    let d;
+    try{ d=await R.deviceStart(); }
+    catch(e){ msg.textContent=TR('Could not reach the server. Sign-in needs an internet connection; your progress stays on this phone meanwhile.'); start.disabled=false; return; }
+    msg.textContent=TR('Waiting for you to approve it on GitHub…');
+    const code=h('div',{style:'font:700 1.9rem/1.2 var(--mono,monospace);letter-spacing:.14em;margin:.7rem 0'},d.user_code);
+    const open=h('a',{class:'btnlink',href:d.verification_uri,target:'_blank',rel:'noopener'},TR('Open GitHub'));
+    const copy=h('button',{class:'sm',onclick:()=>{try{navigator.clipboard.writeText(d.user_code);copy.textContent=TR('Copied');}catch(e){}}},TR('Copy the code'));
+    area.append(
+      h('p',{class:'prose',style:'font-size:.95rem;margin:.8rem 0 0',text:TR('On GitHub, enter this code, then press Authorize. Come back here after.')}),
+      code,h('div',{style:'display:flex;gap:.5rem;flex-wrap:wrap'},[open,copy]));
+    let wait=Math.max(3,d.interval||5);
+    const until=Date.now()+(d.expires_in||900)*1000;
+    const tick=async()=>{
+      if(!wrap.isConnected) return;
+      if(Date.now()>until){ msg.textContent=TR('The code expired. Start again.'); area.innerHTML=''; start.disabled=false; return; }
+      let r; try{ r=await R.devicePoll(d.device_code); }catch(e){ r={status:'pending'}; }
+      if(r.status==='ok'){ msg.textContent=TR('Signed in. Opening your progress…'); setTimeout(()=>location.reload(),400); return; }
+      if(r.status==='expired'){ msg.textContent=TR('The code expired. Start again.'); area.innerHTML=''; start.disabled=false; return; }
+      if(r.status==='denied'){ msg.textContent=TR('You chose not to authorise this app. Start again if that was a mistake.'); area.innerHTML=''; start.disabled=false; return; }
+      if(r.status==='error'&&r.error==='not_allowed'){ msg.textContent=TR('That GitHub account is not on this app’s allow list.'); area.innerHTML=''; start.disabled=false; return; }
+      if(r.status==='slow_down') wait=Math.max(wait,r.interval||10);
+      setTimeout(tick,wait*1000);
+    };
+    setTimeout(tick,wait*1000);
+  }
+  return wrap;
+}
+
 function accountPanel(){
   const box=h('div');
   const A=window.ACCOUNT, R=window.REMOTE;
   if(!A || !R || A.state==='off'){
+    if(window.AIFZ_API){
+      box.appendChild(h('p',{class:'prose',style:'font-size:1rem',text:TR('Sign in with GitHub and your progress follows you between this app and the website. It needs an internet connection to sign in and to sync. Offline, everything still works and your progress is kept on this phone. Connect, then open this page again.')}));
+      return box;
+    }
     box.appendChild(h('p',{class:'prose',style:'font-size:1rem',
       html:'This copy is running without its backend — from a file, from the Claude artifact, or from a plain static host. '+
         'Progress is kept in this browser only. Deploy it with a database (the README walks through it, '+
@@ -64528,11 +64606,14 @@ function accountPanel(){
   }
   const u=A.user;
   if(A.state==='signedout' || !u){
-    const configured = R.available && R.available.signIn;
+    const native=!!(R.isApp&&R.isApp());
+    const configured = R.available && (native ? R.available.deviceSignIn : R.available.signIn);
     box.appendChild(h('p',{class:'prose',style:'font-size:1rem',
       html:'Sign in and your progress lives on the server instead of in this browser. '+
         'Open the site on any device, sign in, and it is simply there — no files, no tokens, no copying.'}));
-    if(configured){
+    if(configured && native){
+      box.appendChild(deviceSignIn(R));
+    } else if(configured){
       box.appendChild(h('div',{style:'display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;margin-top:1rem'},[
         h('a',{class:'btnlink',href:R.loginUrl(),target:window.self!==window.top?'_top':null},'Sign in with GitHub'),
         h('span',{class:'dim',style:'font-size:.82rem',

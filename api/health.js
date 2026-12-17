@@ -1,5 +1,6 @@
 import { createHash } from 'node:crypto';
 import { send, configured, ready, query, role, defaults } from './_lib/db.js';
+import { cors } from './_lib/cors.js';
 
 /* What this deployment is actually serving.
 
@@ -9,6 +10,7 @@ import { send, configured, ready, query, role, defaults } from './_lib/db.js';
    outside, so this reports the shape of what the database currently holds for
    chapter 1 — openable in a browser, no sign-in, no guessing. */
 export default async function handler(req, res) {
+  if (cors(req, res)) return;
   /* /api/llm arrives here through a rewrite (see api/_lib/llm.js for why). */
   if (/[?&]relay=1\b/.test(req.url || '') || /^\/api\/llm\b/.test(req.url || ''))
     return (await import('./_lib/llm.js')).default(req, res);
@@ -24,6 +26,8 @@ export default async function handler(req, res) {
   send(res, 200, {
     ok: true, deployment: role(), database: hasDb, dbReady: dbOk, dbError: why,
     signIn: !!(process.env.GITHUB_CLIENT_ID && process.env.GITHUB_CLIENT_SECRET),
+    /* The Android app signs in with GitHub's device flow, which needs only the client id. */
+    deviceSignIn: !!process.env.GITHUB_CLIENT_ID,
     /* The notebook and playground relay (api/_lib/llm.js): always here when the API
        is, and whether this deployment holds a key of its own for signed-in readers. */
     llm: { relay: true, siteKey: !!process.env.LLM_API_KEY,

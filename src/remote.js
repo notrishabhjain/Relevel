@@ -55,7 +55,7 @@ async function probe(){
     available = !!(r.ok && r.body && r.body.ok);
     if(available) available = { signIn: !!r.body.signIn,
       database: !!r.body.database, dbReady: !!r.body.dbReady, dbError: r.body.dbError || null,
-      llm: r.body.llm || null };
+      deviceSignIn: !!r.body.deviceSignIn, llm: r.body.llm || null };
   }catch(e){ available = false; }
   return available;
 }
@@ -71,8 +71,33 @@ async function me(){
 }
 
 const loginUrl = () => '/api/auth/login';
+
+/* Device sign-in, for the Android app (api/_lib/device.js). GitHub will not show
+   its sign-in page inside an app, so the app asks for a short code, you approve
+   it at github.com/login/device in the phone's browser, and the app is told. The
+   session token it gets back is kept here; src/apishim.js sends it with every
+   account call. In a browser there is none of this: the ordinary sign-in is used. */
+const TOKEN = 'aifz.token';
+const isApp = () => !!window.AIFZ_API;
+function setToken(t){
+  try{ if(t) localStorage.setItem(TOKEN, t); else localStorage.removeItem(TOKEN); }catch(e){}
+}
+async function deviceStart(){
+  const r = await api('/api/auth/login', {method:'POST', body:{step:'start'}});
+  if(!r.ok || !r.body || !r.body.device_code) throw new Error(r.status === 501 ? 'not_configured' : 'start_failed');
+  return r.body;                         // {device_code, user_code, verification_uri, expires_in, interval}
+}
+async function devicePoll(deviceCode){
+  const r = await api('/api/auth/login', {method:'POST', body:{step:'poll', device_code:deviceCode}});
+  const b = r.body || {};
+  if(b.status === 'ok' && b.token){ setToken(b.token); user = b.user || null; clearMeta(); return {status:'ok'}; }
+  if(r.ok && b.status) return b;         // pending, slow_down, expired, denied
+  return {status:'error', error: b.error || r.status};
+}
+
 async function logout(){
   try{ await api('/api/auth/logout', {method:'POST'}); }catch(e){}
+  setToken(null);
   clearMeta(); user = null;
 }
 
@@ -106,7 +131,7 @@ async function restore(version){
   return r.body;
 }
 
-return { probe, me, logout, loginUrl, pull, push, history, restore,
+return { probe, me, logout, loginUrl, isApp, deviceStart, devicePoll, pull, push, history, restore,
          meta, setMeta, clearMeta, deviceName,
          get user(){ return user; },
          get available(){ return available; } };

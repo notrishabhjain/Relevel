@@ -807,6 +807,7 @@ function page(lang, body, steps, M, jobs) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script src="/apishim.js"></script>
 <title>${esc(L.title)} | AI From Zero</title>
 <meta name="description" content="${esc(L.desc)}">
 <meta name="robots" content="noindex">

@@ -3,6 +3,7 @@ import { OAUTH_COOKIE, cookieHeader, randomToken, origin } from '../_lib/auth.js
 /* Only same-site paths: a sign-in link must not become an open redirect. */
 const safeNext = n => (typeof n === 'string' && /^\/[A-Za-z0-9\/_.-]*$/.test(n) && !n.startsWith('//') ? n : '');
 export default async function handler(req, res) {
+  if (req.method === 'POST' || req.method === 'OPTIONS') return (await import('../_lib/device.js')).default(req, res);
   if (!process.env.GITHUB_CLIENT_ID || !process.env.GITHUB_CLIENT_SECRET)
     return send(res, 501, { error: 'sign_in_not_configured' });
   const state = randomToken();

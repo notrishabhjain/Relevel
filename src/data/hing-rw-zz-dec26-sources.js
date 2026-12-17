@@ -193,5 +193,17 @@ Object.assign(window.HING = window.HING || {}, {
  "In your own words, why are they wrong?": "Apne shabdon mein, woh galat kyon hain?",
  "Copy a short study summary": "Chhota study summary copy kijiye",
  "Copied. This short summary is for reading or sharing; the backup above is what restores your progress.": "Copy ho gaya. Yeh chhota summary padhne ya share karne ke liye hai; progress wapas laane wala backup upar hai.",
- "Could not reach the clipboard.": "Clipboard tak nahi pahunch paye."
+ "Could not reach the clipboard.": "Clipboard tak nahi pahunch paye.",
+ "Asking GitHub for a code…": "GitHub se code maang rahe hain…",
+ "Could not reach the server. Sign-in needs an internet connection; your progress stays on this phone meanwhile.": "Server tak nahi pahunch paye. Sign-in ke liye internet chahiye; tab tak aapki progress is phone par rehti hai.",
+ "Waiting for you to approve it on GitHub…": "GitHub par aapke approve karne ka intezaar hai…",
+ "Open GitHub": "GitHub kholiye",
+ "Copy the code": "Code copy kijiye",
+ "On GitHub, enter this code, then press Authorize. Come back here after.": "GitHub par yeh code daaliye, phir Authorize dabaiye. Uske baad yahan laut aaiye.",
+ "The code expired. Start again.": "Code ki samay-seema khatam ho gayi. Dobara shuru kijiye.",
+ "Signed in. Opening your progress…": "Sign-in ho gaya. Aapki progress khol rahe hain…",
+ "You chose not to authorise this app. Start again if that was a mistake.": "Aapne is app ko authorise nahi kiya. Galti se hua ho to dobara shuru kijiye.",
+ "Sign in with GitHub and your progress follows you between this app and the website. It needs an internet connection to sign in and to sync. Offline, everything still works and your progress is kept on this phone. Connect, then open this page again.": "GitHub se sign in kijiye, to aapki progress is app aur website ke beech aapke saath chalti hai. Sign in aur sync ke liye internet chahiye. Offline mein sab kuch chalta hai aur progress is phone par rehti hai. Internet jodiye, phir yeh page dobara kholiye.",
+ "Sign in with GitHub": "GitHub se sign in kijiye",
+ "That GitHub account is not on this app’s allow list.": "Yeh GitHub account is app ki allow list mein nahi hai."
 });

@@ -296,7 +296,8 @@
         (url ? '<p class="small">Link for the check-in: <code>' + esc(url) + '</code> It shows week numbers and step counts only, never your links or notes. Untick to turn it off.</p>' : '');
     }
     var who = api.user ? 'Synced to your account as @' + esc(api.user.login) + '.' :
-      api.ok ? '<a href="../api/auth/login?next=/plan/">Sign in with GitHub</a> to keep your route and notes on every device.' : '';
+      api.ok ? (window.AIFZ_API ? 'To keep your route and notes on every device, sign in with GitHub from the app\u2019s <a href="../app/#/data">My data and backups</a> page.'
+        : '<a href="../api/auth/login?next=/plan/">Sign in with GitHub</a> to keep your route and notes on every device.') : '';
     bar.innerHTML = '<div class="row"><span id="sync-text">' + (api.user ? 'Saved.' : 'Saved in this browser only.') + '</span> <span>' + who + '</span></div>' + share +
       '<div class="row small"><button type="button" class="quiet" id="exp">Download backup</button> <label class="quiet filebtn">Restore backup<input type="file" id="imp" accept="application/json" hidden></label></div>';
   }

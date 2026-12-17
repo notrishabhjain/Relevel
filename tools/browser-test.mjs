@@ -2740,6 +2740,47 @@ console.log('\n— phones and tablets: nothing wider than the screen, controls a
   ok(!wide.length, 'no page scrolls sideways on a phone, a tablet held upright or a tablet held sideways', wide.join(', '));
 }
 
+console.log('\n— the Android app signs in with a code and syncs with the website —');
+{
+  /* The app's own address has no server, so its account calls go to the real site (src/apishim.js).
+     Here that site is the test server, reached through a route, and the app is a browser that says it is the app. */
+  const SITE = 'https://relevel-ai.vercel.app';
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, serviceWorkers: 'block',
+    userAgent: 'Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Mobile Safari/537.36 AIFZApp/1.0' });
+  await ctx.route('**/*', async r => {
+    const u = new URL(r.request().url());
+    if (u.origin === SITE) {
+      const cors = { 'access-control-allow-origin': B, 'access-control-allow-headers': 'authorization, content-type, x-aifz', 'access-control-allow-methods': 'GET, POST, PUT, OPTIONS' };
+      if (r.request().method() === 'OPTIONS') return r.fulfill({ status: 204, headers: cors });
+      const res = await r.fetch({ url: B + u.pathname + u.search });
+      return r.fulfill({ response: res, headers: Object.assign({}, res.headers(), cors) });
+    }
+    return u.href.startsWith(B) ? r.continue() : r.abort();
+  });
+  const pg = await ctx.newPage(); const errs = []; pg.on('pageerror', e => errs.push(e.message));
+  await pg.goto(B + '/app/#/data'); await pg.waitForFunction(() => window.STORE && window.AIFZ_API);
+  ok(await pg.evaluate(() => window.AIFZ_API.base === 'https://relevel-ai.vercel.app'), 'in the app, account calls are pointed at the real site');
+  await pg.waitForSelector('button:has-text("Sign in with GitHub")', { timeout: 15000 });
+  ok(true, 'the data page offers GitHub sign-in in the app');
+  await pg.click('button:has-text("Sign in with GitHub")');
+  await pg.waitForFunction(() => /ABCD-1234/.test(document.body.innerText), null, { timeout: 15000 });
+  ok(await pg.evaluate(() => !!document.querySelector('a[href="https://github.com/login/device"]')), 'it shows the code and a link to enter it on GitHub');
+  await pg.waitForFunction(() => !!localStorage.getItem('aifz.token'), null, { timeout: 30000 });
+  ok(true, 'once the code is approved the app keeps a session token');
+  await pg.waitForFunction(() => window.ACCOUNT && window.ACCOUNT.user && window.ACCOUNT.user.login === 'devflow' && /@devflow/.test(document.body.textContent), null, { timeout: 20000 });
+  ok(true, 'and the account page knows who is signed in');
+  const token = await pg.evaluate(() => localStorage.getItem('aifz.token'));
+  await pg.evaluate(() => { window.STORE.S.done = Object.assign({}, window.STORE.S.done, { ch1: true }); window.STORE.S.updatedAt = Date.now(); window.STORE.save(); window.STORE.flush && window.STORE.flush(); });
+  let srv = null;
+  for (let i = 0; i < 20 && !(srv && srv.data && srv.data.done && srv.data.done.ch1); i++) {
+    await new Promise(r => setTimeout(r, 700));
+    srv = await (await fetch(B + '/api/state', { headers: { authorization: 'Bearer ' + token, 'x-aifz': '1' } })).json().catch(() => null);
+  }
+  ok(!!(srv && srv.data && srv.data.done && srv.data.done.ch1), 'progress made in the app reaches the account, ready for any other device', JSON.stringify(srv).slice(0, 120));
+  ok(!errs.length, 'no page errors while signing in', errs.join(' | '));
+  await ctx.close();
+}
+
 console.log('\n— the whole course in airplane mode —');
 {
   /* this one needs the service worker, which the other devices block */

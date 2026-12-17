@@ -254,6 +254,59 @@ console.log('\n— daily reminder —');
 }
 
 console.log('\n— signing out —');
+/* ---- the Android app: a bearer token, CORS for its address only, and device sign-in ---- */
+console.log('\n— the Android app: device sign-in, bearer sessions and CORS —');
+{
+  const APP = 'https://appassets.androidplatform.net';
+  const raw = async (p, o = {}) => {
+    const h = Object.assign({ 'x-aifz': '1' }, o.headers || {});
+    if (o.body && typeof o.body !== 'string') { h['content-type'] = 'application/json'; o.body = JSON.stringify(o.body); }
+    const r = await fetch(B + p, Object.assign({ redirect: 'manual' }, o, { headers: h }));
+    let body = null; try { body = await r.json(); } catch { }
+    return { status: r.status, body, headers: r.headers };
+  };
+  const dev = body => raw('/api/auth/login', { method: 'POST', body, headers: { origin: APP } });
+  let q = await raw('/api/health');
+  ok(q.body.deviceSignIn === true && q.body.signIn === false, 'health says device sign-in is available with only a client id', q.body);
+  const pre = await fetch(B + '/api/state', { method: 'OPTIONS', headers: { origin: APP, 'access-control-request-method': 'PUT', 'access-control-request-headers': 'authorization,x-aifz,content-type' } });
+  ok(pre.status === 204 && pre.headers.get('access-control-allow-origin') === APP && /authorization/.test(pre.headers.get('access-control-allow-headers')), 'the app’s address may call the API across origins', pre.status);
+  const pre2 = await fetch(B + '/api/state', { method: 'OPTIONS', headers: { origin: 'https://evil.example', 'access-control-request-method': 'PUT' } });
+  ok(!pre2.headers.get('access-control-allow-origin'), 'no other address gets that permission');
+  q = await dev({ step: 'start' });
+  ok(q.status === 200 && q.body.user_code === 'ABCD-1234' && q.body.device_code && q.body.interval >= 1, 'start returns a code to type at GitHub', q.body);
+  ok(q.headers.get('access-control-allow-origin') === APP, 'and answers the app across origins');
+  q = await dev({ step: 'poll', device_code: 'fake-device-code-waiting' });
+  ok(q.status === 200 && q.body.status === 'pending', 'polling before approval says pending', q.body);
+  q = await dev({ step: 'poll', device_code: 'fake-device-code-denied' });
+  ok(q.body.status === 'denied', 'a refused code is reported as denied', q.body);
+  q = await dev({ step: 'poll', device_code: 'fake-device-code-expired' });
+  ok(q.body.status === 'expired', 'an old code is reported as expired', q.body);
+  q = await dev({ step: 'poll', device_code: 'x' });
+  ok(q.status === 400, 'a malformed code is refused', q.status);
+  q = await dev({ step: 'poll', device_code: 'fake-device-code-approved' });
+  const token = q.body && q.body.token;
+  ok(q.status === 200 && q.body.status === 'ok' && /^[a-f0-9]{64}$/.test(token || '') && q.body.user.login === 'devflow', 'an approved code returns a session token and who signed in', q.body);
+  const bearer = { authorization: 'Bearer ' + token, origin: APP };
+  q = await raw('/api/me', { headers: bearer });
+  ok(q.body.user && q.body.user.login === 'devflow', 'the token signs the app in, with no cookie', q.body);
+  q = await raw('/api/state', { headers: bearer });
+  ok(q.status === 200 && q.body.version === 0, 'a new account starts at version 0');
+  q = await raw('/api/state', { method: 'PUT', headers: bearer, body: { baseVersion: 0, data: { done: { ch1: 1 } }, device: 'Android · app' } });
+  ok(q.status === 200 && q.body.version === 1, 'the app can save progress from its own address', q.body);
+  q = await raw('/api/state', { method: 'PUT', headers: { authorization: 'Bearer ' + token, origin: APP, 'x-aifz': '' }, body: { baseVersion: 1, data: { done: {} } } });
+  ok(q.status === 403, 'a write without the app’s header is refused');
+  q = await raw('/api/state', { headers: { authorization: 'Bearer ' + 'a'.repeat(64) } });
+  ok(q.status === 401, 'a made-up token is not a session');
+  /* a browser cookie is still tied to its own site: a write from another address is refused */
+  await api('/api/dev/login?login=localdev');
+  q = await api('/api/state', { method: 'PUT', headers: { origin: 'https://evil.example' }, body: { baseVersion: 0, data: { done: {} } } });
+  ok(q.status === 403, 'cookie sessions are still refused from another site');
+  q = await raw('/api/auth/logout', { method: 'POST', headers: bearer });
+  ok(q.status === 200, 'the app can sign out');
+  q = await raw('/api/me', { headers: bearer });
+  ok(q.body.user === null, 'and the token stops working at once', q.body);
+}
+
 await api('/api/auth/logout', { method: 'POST' });
 r = await api('/api/me');
 ok(r.body.user === null, 'the session is gone after logout', r.body);

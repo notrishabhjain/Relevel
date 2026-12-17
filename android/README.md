@@ -23,8 +23,10 @@ opens the release page.
   local content, so nothing leaves the phone.
 - `AssetServer.java` answers every request from the files packed in the APK, by
   the rules in `Paths.java`: `/app/` is `assets/site/app/index.html`, Python is
-  `assets/site/pyodide/`, and `/api/...` answers at once that there is no backend
-  (the site then keeps your work on the phone, as on GitHub Pages).
+  `assets/site/pyodide/`, and `/api/...` on the app's own address answers at once that
+  there is no backend. The account calls (sign-in and sync) are the exception: `src/apishim.js`
+  sends them to the real site, with a bearer token, so progress follows you between the
+  app and the website. See *Signing in* below.
 - Links to other websites open in the phone's browser. Back walks back through
   the course, after closing the app bar's sheet.
 - The pages add the app's own bottom bar (Today, Course, Story, Worksheet, More)
@@ -57,6 +59,30 @@ packed files through the same rules (`test/SimServer.java`) to a browser that
 says it is the app, with every other address cut off. Every module has to open,
 the bar has to join them, downloads and printing have to reach the app, and a
 Python cell has to run.
+
+## Signing in
+
+GitHub will not show its sign-in page inside an app, so the app uses GitHub's *device
+flow*: *More → My data and backups → Sign in with GitHub* shows a short code, you type it at
+github.com/login/device in the phone's browser and press Authorize, and the app is told.
+The server (`api/_lib/device.js`, reached as a POST to `/api/auth/login`) then makes the
+same session the website makes and the app keeps its token. Progress syncs through the
+same `/api/state` the website uses, so a tick on the phone shows on the web and the other
+way round.
+
+It needs three things on your side, none of them in this repository:
+
+1. **The OAuth app on GitHub** must have *Enable Device Flow* ticked
+   (*Settings → Developer settings → OAuth Apps → your app*). Without it, GitHub refuses
+   the code and the app says it could not get one.
+2. **`GITHUB_CLIENT_ID`** set in the Vercel project (the client secret is not used by the
+   device flow). It is the same variable the website sign-in uses.
+3. **The site's address.** The app is built to call `https://relevel-ai.vercel.app`. If your
+   production address differs, set the repository variable `SITE_ORIGIN` (*Settings →
+   Secrets and variables → Actions → Variables*) to it, and re-run the *Android app* workflow.
+
+Signing in needs the internet; offline, everything still works and progress stays on the phone.
+Because the pages carry their own copy of the course, only the account calls leave the app.
 
 ## Releases
 

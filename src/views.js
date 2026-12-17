@@ -1103,10 +1103,51 @@ function data(){
   return w;
 }
 
+/* The Android app's sign-in: a code to type at github.com/login/device. */
+function deviceSignIn(R){
+  const wrap=h('div',{style:'margin-top:1rem'});
+  const msg=h('p',{class:'dim',style:'font-size:.85rem;margin:.6rem 0 0'});
+  const start=h('button',{class:'primary',onclick:()=>run()},TR('Sign in with GitHub'));
+  const area=h('div');
+  wrap.append(start,area,msg);
+  async function run(){
+    start.disabled=true; area.innerHTML=''; msg.textContent=TR('Asking GitHub for a code…');
+    let d;
+    try{ d=await R.deviceStart(); }
+    catch(e){ msg.textContent=TR('Could not reach the server. Sign-in needs an internet connection; your progress stays on this phone meanwhile.'); start.disabled=false; return; }
+    msg.textContent=TR('Waiting for you to approve it on GitHub…');
+    const code=h('div',{style:'font:700 1.9rem/1.2 var(--mono,monospace);letter-spacing:.14em;margin:.7rem 0'},d.user_code);
+    const open=h('a',{class:'btnlink',href:d.verification_uri,target:'_blank',rel:'noopener'},TR('Open GitHub'));
+    const copy=h('button',{class:'sm',onclick:()=>{try{navigator.clipboard.writeText(d.user_code);copy.textContent=TR('Copied');}catch(e){}}},TR('Copy the code'));
+    area.append(
+      h('p',{class:'prose',style:'font-size:.95rem;margin:.8rem 0 0',text:TR('On GitHub, enter this code, then press Authorize. Come back here after.')}),
+      code,h('div',{style:'display:flex;gap:.5rem;flex-wrap:wrap'},[open,copy]));
+    let wait=Math.max(3,d.interval||5);
+    const until=Date.now()+(d.expires_in||900)*1000;
+    const tick=async()=>{
+      if(!wrap.isConnected) return;
+      if(Date.now()>until){ msg.textContent=TR('The code expired. Start again.'); area.innerHTML=''; start.disabled=false; return; }
+      let r; try{ r=await R.devicePoll(d.device_code); }catch(e){ r={status:'pending'}; }
+      if(r.status==='ok'){ msg.textContent=TR('Signed in. Opening your progress…'); setTimeout(()=>location.reload(),400); return; }
+      if(r.status==='expired'){ msg.textContent=TR('The code expired. Start again.'); area.innerHTML=''; start.disabled=false; return; }
+      if(r.status==='denied'){ msg.textContent=TR('You chose not to authorise this app. Start again if that was a mistake.'); area.innerHTML=''; start.disabled=false; return; }
+      if(r.status==='error'&&r.error==='not_allowed'){ msg.textContent=TR('That GitHub account is not on this app’s allow list.'); area.innerHTML=''; start.disabled=false; return; }
+      if(r.status==='slow_down') wait=Math.max(wait,r.interval||10);
+      setTimeout(tick,wait*1000);
+    };
+    setTimeout(tick,wait*1000);
+  }
+  return wrap;
+}
+
 function accountPanel(){
   const box=h('div');
   const A=window.ACCOUNT, R=window.REMOTE;
   if(!A || !R || A.state==='off'){
+    if(window.AIFZ_API){
+      box.appendChild(h('p',{class:'prose',style:'font-size:1rem',text:TR('Sign in with GitHub and your progress follows you between this app and the website. It needs an internet connection to sign in and to sync. Offline, everything still works and your progress is kept on this phone. Connect, then open this page again.')}));
+      return box;
+    }
     box.appendChild(h('p',{class:'prose',style:'font-size:1rem',
       html:'This copy is running without its backend — from a file, from the Claude artifact, or from a plain static host. '+
         'Progress is kept in this browser only. Deploy it with a database (the README walks through it, '+
@@ -1135,11 +1176,14 @@ function accountPanel(){
   }
   const u=A.user;
   if(A.state==='signedout' || !u){
-    const configured = R.available && R.available.signIn;
+    const native=!!(R.isApp&&R.isApp());
+    const configured = R.available && (native ? R.available.deviceSignIn : R.available.signIn);
     box.appendChild(h('p',{class:'prose',style:'font-size:1rem',
       html:'Sign in and your progress lives on the server instead of in this browser. '+
         'Open the site on any device, sign in, and it is simply there — no files, no tokens, no copying.'}));
-    if(configured){
+    if(configured && native){
+      box.appendChild(deviceSignIn(R));
+    } else if(configured){
       box.appendChild(h('div',{style:'display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;margin-top:1rem'},[
         h('a',{class:'btnlink',href:R.loginUrl(),target:window.self!==window.top?'_top':null},'Sign in with GitHub'),
         h('span',{class:'dim',style:'font-size:.82rem',

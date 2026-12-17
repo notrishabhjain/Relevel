@@ -7,6 +7,7 @@
 
 import crypto from 'node:crypto';
 import { query, send } from './db.js';
+import { cors } from './cors.js';
 
 export const COOKIE = 'aifz_sess';
 export const OAUTH_COOKIE = 'aifz_oauth';
@@ -38,8 +39,17 @@ export function origin(req) {
   return `${proto}://${host}`;
 }
 
+/* The app sends its session as "Authorization: Bearer <token>", because a
+   cookie cannot cross from its own address to this server. */
+export function bearerToken(req) {
+  const m = /^Bearer ([A-Za-z0-9]{20,200})$/.exec(req.headers.authorization || '');
+  return m ? m[1] : null;
+}
+/* The token this request is signed in with, from the header or the cookie. */
+export const sessionToken = req => bearerToken(req) || readCookie(req, COOKIE);
+
 export async function currentUser(req) {
-  const token = readCookie(req, COOKIE);
+  const token = sessionToken(req);
   if (!token) return null;
   const rows = await query(
     `SELECT u.id, u.gh_id, u.login, u.name, u.avatar, s.expires_at
@@ -74,6 +84,9 @@ export function isEditor(login) {
 
 export function sameOriginWrite(req) {
   if (req.headers['x-aifz'] !== '1') return false;
+  /* A bearer token is not sent by the browser on its own, so a page on another
+     site cannot ride it: the origin check below is only for cookies. */
+  if (bearerToken(req)) return true;
   const o = req.headers.origin;
   if (!o) return true;
   try {
@@ -86,6 +99,7 @@ export function sameOriginWrite(req) {
    unexpected throw into a 500 without leaking internals to the page. */
 export function guard(handler, opts = {}) {
   return async (req, res) => {
+    if (cors(req, res)) return;
     try {
       const { ready, configured } = await import('./db.js');
       if (!configured()) return send(res, 503, { error: 'no_database' });
