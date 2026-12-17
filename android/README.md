@@ -77,7 +77,7 @@ It needs three things on your side, none of them in this repository:
    the code and the app says it could not get one.
 2. **`GITHUB_CLIENT_ID`** set in the Vercel project (the client secret is not used by the
    device flow). It is the same variable the website sign-in uses.
-3. **The site's address.** The app is built to call `https://relevel-ai.vercel.app`. If your
+3. **The site's address.** The app is built to call `https://aifromzero.vercel.app`. If your
    production address differs, set the repository variable `SITE_ORIGIN` (*Settings →
    Secrets and variables → Actions → Variables*) to it, and re-run the *Android app* workflow.
 

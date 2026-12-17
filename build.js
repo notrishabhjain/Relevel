@@ -612,7 +612,7 @@ const builtWs = buildWorksheet(R, p.join(R, 'dist/site/worksheet'), defaults);
    change it; on Vercel the production domain is picked up by itself. */
 const SITE_ORIGIN = (process.env.SITE_ORIGIN
   || (process.env.VERCEL_PROJECT_PRODUCTION_URL && 'https://' + process.env.VERCEL_PROJECT_PRODUCTION_URL)
-  || 'https://relevel-ai.vercel.app').replace(/\/+$/, '');
+  || 'https://aifromzero.vercel.app').replace(/\/+$/, '');
 /* the Android app's account calls (src/apishim.js): inert in a browser */
 out('dist/site/apishim.js', read('src/apishim.js').replace('__SITE_ORIGIN__', SITE_ORIGIN));
 try { new Function(read('dist/site/apishim.js')); } catch (e) { throw new Error('dist/site/apishim.js does not parse: ' + e.message); }

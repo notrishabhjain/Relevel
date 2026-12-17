@@ -112,6 +112,7 @@ function dashboard(){
   if(window.FOCUS_CARD && !window.HOME_ALL()){
     const f=h('div',{class:'wrap today'});
     const fc=window.FOCUS_CARD(); if(fc) f.appendChild(fc);
+    if(window.TUTOR&&window.TUTOR.today) f.appendChild(window.TUTOR.today());
     f.appendChild(h('p',{class:'fall'},[h('button',{class:'linkbtn showall',onclick:()=>window.HOME_ALL(true)},TR('See the whole course')+' \u203a')]));
     return f;
   }
@@ -119,6 +120,7 @@ function dashboard(){
   /* what this page is for, in one line (Phase 5.3) */
   w.appendChild(h('p',{class:'signpost home',text:TR('This is your home. It shows your next step, and one progress bar for the app, the book and the worksheet together.')}));
   w.appendChild(resumePanel(st, eng));
+  if(window.TUTOR&&window.TUTOR.today) w.appendChild(window.TUTOR.today());
   /* one progress bar across the app, the book and the worksheet (Phase 5.1) */
   if(window.PROGRESS_CARD){ const pc=window.PROGRESS_CARD(); if(pc) w.appendChild(pc); }
   /* which route fits you: the starting check and the picker (Phase 3c) */
@@ -268,7 +270,7 @@ function questionCard(it, o){
   card.appendChild(meta);
   card.appendChild(h('div',{class:'qstem',html:TR(it.stem)}));
 
-  let response=null, conf=null;
+  let response=null, conf=null, lv0=null;   // lv0: the earned level before this answer
   const body=h('div',{class:'qbody'});
 
   if(it.type==='mcq'){
@@ -340,6 +342,7 @@ function questionCard(it, o){
 
   function reveal(){
     const ms=Date.now()-qt0;
+    lv0=sk?eng.earned(st,it.sk):null;
     go.remove(); confRow.remove();
     card.querySelectorAll('button,input,textarea').forEach(x=>x.disabled=true);
 
@@ -378,6 +381,12 @@ function questionCard(it, o){
       it.type==='num'&&!ok?h('span',{class:'vs',text:'Answer: '+it.ans[0]+' (±'+it.ans[1]+'%)'}):null,
       conf>=0.75&&!ok?h('span',{class:'vs',text:'— and you were confident. Worth noting.'}):null,
       conf<=0.5&&ok?h('span',{class:'vs',text:'— correct but unsure. Also worth noting.'}):null]));
+    /* did the level move? say so, or say why it stayed */
+    if(lv0&&sk){
+      const lv1=eng.earned(st,it.sk), nm=LN()||[];
+      if(lv1.level>lv0.level) card.appendChild(h('p',{class:'lvnote up',text:TR(sk.n)+': '+TR(nm[lv0.level])+' \u2192 '+TR(nm[lv1.level])+'. '+TR('Level earned.')}));
+      if(lv1.raw>lv1.level) card.appendChild(h('p',{class:'lvnote held',text:TR('Level held back')+' ('+TR(nm[lv1.level])+'): '+TR(lv1.why||'')}));
+    }
     if(it.why) card.appendChild(h('div',{class:'why'},[
       h('span',{class:'lbl',text:'Why'}),h('p',{html:TR(it.why)})]));
     /* Right, and sure of it: a colleague disagrees. Not graded; the point is to
@@ -1117,7 +1126,13 @@ function deviceSignIn(R){
     start.disabled=true; area.innerHTML=''; msg.textContent=TR('Asking GitHub for a code…');
     let d;
     try{ d=await R.deviceStart(); }
-    catch(e){ msg.textContent=TR('Could not reach the server. Sign-in needs an internet connection; your progress stays on this phone meanwhile.'); start.disabled=false; return; }
+    catch(e){
+      const m=String((e&&e.message)||''), site=(window.AIFZ_API&&window.AIFZ_API.base)||'';
+      msg.textContent=m==='not_configured'?TR('The site has no GitHub sign-in set up yet. Its owner needs to add the GitHub client ID in the hosting settings.')
+        :m.indexOf('github_refused')===0?TR('GitHub refused the request. In the GitHub app’s settings, tick “Enable Device Flow”.')+(m.length>15?' ('+m.slice(15)+')':'')
+        :m==='unreachable'||!m?TR('Could not reach the server. Sign-in needs an internet connection; your progress stays on this phone meanwhile.')+(site?' ('+site+')':'')
+        :TR('Sign-in could not start.')+' ('+m+')';
+      start.disabled=false; return; }
     msg.textContent=TR('Waiting for you to approve it on GitHub…');
     const code=h('div',{style:'font:700 1.9rem/1.2 var(--mono,monospace);letter-spacing:.14em;margin:.7rem 0'},d.user_code);
     const open=h('a',{class:'btnlink',href:d.verification_uri,target:'_blank',rel:'noopener'},TR('Open GitHub'));
@@ -1149,6 +1164,8 @@ function accountPanel(){
   if(!A || !R || A.state==='off'){
     if(window.AIFZ_API){
       box.appendChild(h('p',{class:'prose',style:'font-size:1rem',text:TR('Sign in with GitHub and your progress follows you between this app and the website. It needs an internet connection to sign in and to sync. Offline, everything still works and your progress is kept on this phone. Connect, then open this page again.')}));
+      box.appendChild(h('p',{class:'dim small',text:TR('The app could not reach the site at')+' '+window.AIFZ_API.base+'. '+TR('If you are online, the address may be wrong or the site may be down.')}));
+      box.appendChild(h('button',{class:'primary',type:'button',onclick:()=>location.reload()},TR('Try again')));
       return box;
     }
     box.appendChild(h('p',{class:'prose',style:'font-size:1rem',
@@ -1194,6 +1211,7 @@ function accountPanel(){
     } else {
       box.appendChild(h('div',{class:'callout',style:'border-left-color:var(--red)'},[
         h('span',{class:'lbl',text:'Sign-in is not configured on this deployment'}),
+        native?h('p',{text:TR('The site at')+' '+((window.AIFZ_API&&window.AIFZ_API.base)||'')+' '+TR('is running, but GitHub sign-in is not set up there. Its owner needs to add the GitHub client ID in the hosting settings and redeploy.')}):
         h('p',{html:'The backend and its database are running, but no GitHub OAuth app is set, so there is '+
           'nothing to sign in with. Create one at <code>github.com/settings/developers</code> with a callback '+
           'of <code>'+esc2(location.origin)+'/api/auth/callback</code>, then add '+

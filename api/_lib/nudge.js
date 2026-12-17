@@ -22,7 +22,7 @@ const IST = 330 * 60 * 1000;
 /* Named in the push "sub" claim. Follows the production domain on Vercel. */
 const SITE = process.env.SITE_ORIGIN
   || (process.env.VERCEL_PROJECT_PRODUCTION_URL && 'https://' + process.env.VERCEL_PROJECT_PRODUCTION_URL)
-  || 'https://relevel-ai.vercel.app';
+  || 'https://aifromzero.vercel.app';
 
 /* Only real browser push services may be written to. */
 const PUSH_HOSTS = [/(^|\.)fcm\.googleapis\.com$/, /(^|\.)push\.services\.mozilla\.com$/,

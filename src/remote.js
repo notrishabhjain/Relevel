@@ -85,8 +85,15 @@ function setToken(t){
   try{ if(t) localStorage.setItem(TOKEN, t); else localStorage.removeItem(TOKEN); }catch(e){}
 }
 async function deviceStart(){
-  const r = await api('/api/auth/login', {method:'POST', body:{step:'start'}});
-  if(!r.ok || !r.body || !r.body.device_code) throw new Error(r.status === 501 ? 'not_configured' : 'start_failed');
+  let r;
+  try{ r = await api('/api/auth/login', {method:'POST', body:{step:'start'}}); }
+  catch(e){ throw new Error('unreachable'); }
+  if(!r.ok || !r.body || !r.body.device_code){
+    const b = r.body || {};
+    throw new Error(r.status === 501 || r.status === 503 ? 'not_configured'
+      : b.error === 'github_refused' ? 'github_refused:' + (b.detail || '')
+      : 'start_failed:' + r.status);
+  }
   return r.body;                         // {device_code, user_code, verification_uri, expires_in, interval}
 }
 async function devicePoll(deviceCode){
