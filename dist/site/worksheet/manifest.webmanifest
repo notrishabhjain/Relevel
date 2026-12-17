@@ -10,7 +10,7 @@
   "related_applications": [
     {
       "platform": "webapp",
-      "url": "https://relevel-ai.vercel.app/worksheet/manifest.webmanifest"
+      "url": "https://aifromzero.vercel.app/worksheet/manifest.webmanifest"
     }
   ],
   "prefer_related_applications": false,

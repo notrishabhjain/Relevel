@@ -10,7 +10,7 @@
 (function () {
   'use strict';
   if (!/AIFZApp\//.test(navigator.userAgent || '') || window.__aifzApi) return;
-  var BASE = 'https://relevel-ai.vercel.app', TOKEN = 'aifz.token';
+  var BASE = 'https://aifromzero.vercel.app', TOKEN = 'aifz.token';
   if (BASE.indexOf('__') >= 0) return;                 // not built with an address: leave fetch alone
   window.__aifzApi = true;
   window.AIFZ_API = { base: BASE, tokenKey: TOKEN };

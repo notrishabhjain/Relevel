@@ -336,5 +336,12 @@ Object.assign(window.HING = window.HING || {}, {
  "Your skills by level": "Level ke hisaab se aapke skills",
  "Open my skills": "Mere skills kholiye",
  "Learn this chapter by questions, with an AI tutor": "Is chapter ko AI tutor ke saath sawaalon se seekhiye",
- "Level earned.": "Level kamaaya."
+ "Level earned.": "Level kamaaya.",
+ "The site has no GitHub sign-in set up yet. Its owner needs to add the GitHub client ID in the hosting settings.": "Site par abhi GitHub sign-in set up nahi hai. Uske maalik ko hosting settings mein GitHub client ID jodni hogi.",
+ "GitHub refused the request. In the GitHub app’s settings, tick “Enable Device Flow”.": "GitHub ne request mana kar di. GitHub app ki settings mein “Enable Device Flow” par tick kijiye.",
+ "Sign-in could not start.": "Sign-in shuru nahi ho paaya.",
+ "The app could not reach the site at": "App is site tak nahi pahunch paaya:",
+ "If you are online, the address may be wrong or the site may be down.": "Agar aap online hain, to ho sakta hai address galat ho ya site band ho.",
+ "The site at": "Yeh site:",
+ "is running, but GitHub sign-in is not set up there. Its owner needs to add the GitHub client ID in the hosting settings and redeploy.": "chal rahi hai, par wahan GitHub sign-in set up nahi hai. Uske maalik ko hosting settings mein GitHub client ID jodkar dobara deploy karna hoga."
 });

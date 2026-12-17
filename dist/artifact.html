@@ -33468,7 +33468,14 @@ Object.assign(window.HING = window.HING || {}, {
  "Your skills by level": "Level ke hisaab se aapke skills",
  "Open my skills": "Mere skills kholiye",
  "Learn this chapter by questions, with an AI tutor": "Is chapter ko AI tutor ke saath sawaalon se seekhiye",
- "Level earned.": "Level kamaaya."
+ "Level earned.": "Level kamaaya.",
+ "The site has no GitHub sign-in set up yet. Its owner needs to add the GitHub client ID in the hosting settings.": "Site par abhi GitHub sign-in set up nahi hai. Uske maalik ko hosting settings mein GitHub client ID jodni hogi.",
+ "GitHub refused the request. In the GitHub app’s settings, tick “Enable Device Flow”.": "GitHub ne request mana kar di. GitHub app ki settings mein “Enable Device Flow” par tick kijiye.",
+ "Sign-in could not start.": "Sign-in shuru nahi ho paaya.",
+ "The app could not reach the site at": "App is site tak nahi pahunch paaya:",
+ "If you are online, the address may be wrong or the site may be down.": "Agar aap online hain, to ho sakta hai address galat ho ya site band ho.",
+ "The site at": "Yeh site:",
+ "is running, but GitHub sign-in is not set up there. Its owner needs to add the GitHub client ID in the hosting settings and redeploy.": "chal rahi hai, par wahan GitHub sign-in set up nahi hai. Uske maalik ko hosting settings mein GitHub client ID jodkar dobara deploy karna hoga."
 });
 
 /* Hinglish for the Dec 2026 UX audit changes (menu, course tabs, lesson folds). Keyed on the English. */
@@ -54995,8 +55002,15 @@ function setToken(t){
   try{ if(t) localStorage.setItem(TOKEN, t); else localStorage.removeItem(TOKEN); }catch(e){}
 }
 async function deviceStart(){
-  const r = await api('/api/auth/login', {method:'POST', body:{step:'start'}});
-  if(!r.ok || !r.body || !r.body.device_code) throw new Error(r.status === 501 ? 'not_configured' : 'start_failed');
+  let r;
+  try{ r = await api('/api/auth/login', {method:'POST', body:{step:'start'}}); }
+  catch(e){ throw new Error('unreachable'); }
+  if(!r.ok || !r.body || !r.body.device_code){
+    const b = r.body || {};
+    throw new Error(r.status === 501 || r.status === 503 ? 'not_configured'
+      : b.error === 'github_refused' ? 'github_refused:' + (b.detail || '')
+      : 'start_failed:' + r.status);
+  }
   return r.body;                         // {device_code, user_code, verification_uri, expires_in, interval}
 }
 async function devicePoll(deviceCode){
@@ -64792,7 +64806,13 @@ function deviceSignIn(R){
     start.disabled=true; area.innerHTML=''; msg.textContent=TR('Asking GitHub for a code…');
     let d;
     try{ d=await R.deviceStart(); }
-    catch(e){ msg.textContent=TR('Could not reach the server. Sign-in needs an internet connection; your progress stays on this phone meanwhile.'); start.disabled=false; return; }
+    catch(e){
+      const m=String((e&&e.message)||''), site=(window.AIFZ_API&&window.AIFZ_API.base)||'';
+      msg.textContent=m==='not_configured'?TR('The site has no GitHub sign-in set up yet. Its owner needs to add the GitHub client ID in the hosting settings.')
+        :m.indexOf('github_refused')===0?TR('GitHub refused the request. In the GitHub app’s settings, tick “Enable Device Flow”.')+(m.length>15?' ('+m.slice(15)+')':'')
+        :m==='unreachable'||!m?TR('Could not reach the server. Sign-in needs an internet connection; your progress stays on this phone meanwhile.')+(site?' ('+site+')':'')
+        :TR('Sign-in could not start.')+' ('+m+')';
+      start.disabled=false; return; }
     msg.textContent=TR('Waiting for you to approve it on GitHub…');
     const code=h('div',{style:'font:700 1.9rem/1.2 var(--mono,monospace);letter-spacing:.14em;margin:.7rem 0'},d.user_code);
     const open=h('a',{class:'btnlink',href:d.verification_uri,target:'_blank',rel:'noopener'},TR('Open GitHub'));
@@ -64824,6 +64844,8 @@ function accountPanel(){
   if(!A || !R || A.state==='off'){
     if(window.AIFZ_API){
       box.appendChild(h('p',{class:'prose',style:'font-size:1rem',text:TR('Sign in with GitHub and your progress follows you between this app and the website. It needs an internet connection to sign in and to sync. Offline, everything still works and your progress is kept on this phone. Connect, then open this page again.')}));
+      box.appendChild(h('p',{class:'dim small',text:TR('The app could not reach the site at')+' '+window.AIFZ_API.base+'. '+TR('If you are online, the address may be wrong or the site may be down.')}));
+      box.appendChild(h('button',{class:'primary',type:'button',onclick:()=>location.reload()},TR('Try again')));
       return box;
     }
     box.appendChild(h('p',{class:'prose',style:'font-size:1rem',
@@ -64869,6 +64891,7 @@ function accountPanel(){
     } else {
       box.appendChild(h('div',{class:'callout',style:'border-left-color:var(--red)'},[
         h('span',{class:'lbl',text:'Sign-in is not configured on this deployment'}),
+        native?h('p',{text:TR('The site at')+' '+((window.AIFZ_API&&window.AIFZ_API.base)||'')+' '+TR('is running, but GitHub sign-in is not set up there. Its owner needs to add the GitHub client ID in the hosting settings and redeploy.')}):
         h('p',{html:'The backend and its database are running, but no GitHub OAuth app is set, so there is '+
           'nothing to sign in with. Create one at <code>github.com/settings/developers</code> with a callback '+
           'of <code>'+esc2(location.origin)+'/api/auth/callback</code>, then add '+

@@ -2844,7 +2844,7 @@ console.log('\n— the Android app signs in with a code and syncs with the websi
 {
   /* The app's own address has no server, so its account calls go to the real site (src/apishim.js).
      Here that site is the test server, reached through a route, and the app is a browser that says it is the app. */
-  const SITE = 'https://relevel-ai.vercel.app';
+  const SITE = 'https://aifromzero.vercel.app';
   const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, serviceWorkers: 'block',
     userAgent: 'Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Mobile Safari/537.36 AIFZApp/1.0' });
   await ctx.route('**/*', async r => {
@@ -2859,7 +2859,7 @@ console.log('\n— the Android app signs in with a code and syncs with the websi
   });
   const pg = await ctx.newPage(); const errs = []; pg.on('pageerror', e => errs.push(e.message));
   await pg.goto(B + '/app/#/data'); await pg.waitForFunction(() => window.STORE && window.AIFZ_API);
-  ok(await pg.evaluate(() => window.AIFZ_API.base === 'https://relevel-ai.vercel.app'), 'in the app, account calls are pointed at the real site');
+  ok(await pg.evaluate(() => window.AIFZ_API.base === 'https://aifromzero.vercel.app'), 'in the app, account calls are pointed at the real site');
   ok(await pg.evaluate(async () => { const a = await window.REMOTE.probe(); return a && a.llm === null; }), 'but the model relay is not used from the app, which calls providers directly');
   await pg.waitForSelector('button:has-text("Sign in with GitHub")', { timeout: 15000 });
   ok(true, 'the data page offers GitHub sign-in in the app');
@@ -2879,6 +2879,20 @@ console.log('\n— the Android app signs in with a code and syncs with the websi
   }
   ok(!!(srv && srv.data && srv.data.done && srv.data.done.ch1), 'progress made in the app reaches the account, ready for any other device', JSON.stringify(srv).slice(0, 120));
   ok(!errs.length, 'no page errors while signing in', errs.join(' | '));
+  await ctx.close();
+}
+
+console.log('\n— the app says what is wrong when it cannot sign in —');
+{
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, serviceWorkers: 'block',
+    userAgent: 'Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Mobile Safari/537.36 AIFZApp/1.0' });
+  await ctx.route('**/*', r => r.request().url().startsWith(B) ? r.continue() : r.abort());   // the site cannot be reached
+  const pg = await ctx.newPage();
+  await pg.goto(B + '/app/#/data'); await pg.waitForFunction(() => window.STORE && window.AIFZ_API);
+  await pg.waitForSelector('button:has-text("Try again")', { timeout: 15000 });
+  const t = await pg.locator('#main').textContent();
+  ok(/could not reach the site at https:\/\/aifromzero\.vercel\.app/.test(t), 'when the site cannot be reached, the app names the address it tried', t.slice(0, 120));
+  ok(await pg.locator('button:has-text("Try again")').count() === 1, 'and offers to try again');
   await ctx.close();
 }
 
