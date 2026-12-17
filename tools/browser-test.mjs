@@ -2786,6 +2786,7 @@ console.log('\n— tutoring by questions: earned levels, a narrower question, a 
   await pg.waitForSelector('.popquiz', { timeout: 8000 });
   ok(await pg.locator('.popquiz').count() === 1 && /earlier/i.test(await pg.locator('.popquiz .cplbl').textContent()), 'a question from an earlier chapter turns up at the end of a lesson, with no warning');
   await pg.locator('.popquiz .opt').first().click(); await pg.locator('.popquiz .conf').nth(1).click(); await pg.locator('.popquiz .primary.big').click();
+  await pg.waitForFunction(() => window.STORE.S.pop && window.STORE.S.pop.day); await pg.evaluate(() => window.STORE.flush());   // a page leaving does this on its own
   await boot(pg, '#/ch/ch1'); { const a = await pg.$('.lsall'); if (a) { await a.click(); await pg.waitForTimeout(500); } }
   ok(await pg.locator('.popquiz').count() === 0, 'and only one a day');
   /* the tutor: guard first, then a model that overreaches */
