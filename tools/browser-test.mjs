@@ -2676,6 +2676,16 @@ console.log('\n— the outside audit, Dec 2026: current MCP, three labs, questio
   await d.page.locator('#tst .opt').nth(await d.page.evaluate(() => window.__it.ans)).click();
   await d.page.locator('#tst .conf').nth(0).click(); await d.page.locator('#tst .primary.big').click();
   ok(await d.page.locator('#tst .devil').count() === 0, 'and an unsure answer does not');
+  await d.page.evaluate(() => { const h = document.getElementById('tst'); h.innerHTML = ''; h.appendChild(window.VIEWS.questionCard(window.__it, { inline: true })); });
+  await d.page.locator('#tst .opt').nth(await d.page.evaluate(() => window.__it.ans)).click();
+  await d.page.locator('#tst .conf').nth(1).click(); await d.page.locator('#tst .primary.big').click();
+  ok(await d.page.locator('#tst .devil').count() === 1, 'leaning is enough to be pushed back on');
+  await d.page.evaluate(() => { const h = document.getElementById('tst'); h.innerHTML = ''; h.appendChild(window.VIEWS.questionCard(window.__it, { inline: true })); });
+  await d.page.locator('#tst .opt').nth(await d.page.evaluate(() => (window.__it.ans + 1) % window.__it.opts.length)).click();
+  await d.page.locator('#tst .conf').nth(1).click(); await d.page.locator('#tst .primary.big').click();
+  ok(await d.page.locator('#tst .devil.narrow textarea').count() === 1, 'a wrong answer asks what made you pick it, before you move on');
+  await d.page.fill('#tst .devil.narrow textarea', 'I thought it was the other one.'); await d.page.locator('#tst .devil.narrow button').click();
+  ok(await d.page.locator('#tst .why.flash').count() === 1, 'and then points you to the Why to compare');
   await d.page.evaluate(() => document.getElementById('tst').remove());
   ok(await d.page.evaluate(() => /^AI From Zero: study summary[\s\S]*Chapters finished: \d+ of \d+/.test(window.VIEWS.studySummary())), 'the study summary is short and readable');
   /* paths and placement */
@@ -2800,7 +2810,11 @@ console.log('\n— tutoring by questions: earned levels, a narrower question, a 
   await pg.locator('.tutor button:has-text("Used it")').click();
   await pg.waitForSelector('.tutor .tmsg.a', { timeout: 10000 });
   ok(calls.length === 1 && /ONE question at a time/.test(calls[0].messages[0].content) && /STATE:/.test(calls[0].messages[0].content), 'teaching mode sends the Socratic rules and the chapter’s goals');
-  ok(/have used it/.test(calls[0].messages[0].content), 'and where the learner says they are, so the first question starts there');
+  ok(/someone who has used it/.test(calls[0].messages[0].content), 'and where the learner says they are, so the first question starts there');
+  const sys0 = calls[0].messages[0].content;
+  ok(/What this chapter teaches/.test(sys0) && sys0.length > 3000, 'the tutor is given the chapter’s own text, not just a one-line summary', String(sys0.length));
+  ok(/Right answer:/.test(sys0) && /Why:/.test(sys0), 'and the course’s own questions on it, with the right answers and the reasons');
+  ok((calls[0].max_tokens || 0) >= 1000, 'and room to answer in, so a model that thinks first is not cut off', String(calls[0].max_tokens));
   ok(!/STATE:/.test(await pg.locator('.tutor .tmsg.a').first().textContent()), 'the level report is taken off the message and not shown');
   const lvl = await pg.evaluate(() => { const s = window.STORE.S.tutor.ch1; return s.lv.slice(); });
   ok(lvl.every(v => v <= 1), 'levels rise one step at a time, however much the model claims', JSON.stringify(lvl));
@@ -2811,6 +2825,7 @@ console.log('\n— tutoring by questions: earned levels, a narrower question, a 
   /* made visible: the tutor's own page and sidebar entry, Today, and a note on every answer */
   await boot(pg, '#/tutor/ch2');
   ok(await pg.locator('.tutorpage select').inputValue() === 'ch2' && await pg.locator('.tutorpage .tutor').count() === 1, 'the AI tutor has its own page, opened on the chapter you pick');
+  ok(await pg.locator('.tutorpage .tguide li').count() === 6, 'and a short guide to how learning by questions works here, with where each part lives');
   ok(await pg.locator('#rail a[href="#/tutor"]').count() === 1, 'and its own place in the sidebar');
   await pg.evaluate(() => localStorage.setItem('aifz.llm', JSON.stringify({ provider: 'gemini', keys: {}, route: 'direct' })));
   await revisit(pg); await pg.waitForSelector('.tnomodel', { timeout: 8000 });
@@ -2822,6 +2837,7 @@ console.log('\n— tutoring by questions: earned levels, a narrower question, a 
   ok(await pg.locator('.learnhub .lhnew').count() === 1, 'Today shows what is new');
   ok(await pg.locator('.learnhub .popquiz .opt').count() >= 2, 'and the question from earlier, ready to answer');
   ok(await pg.locator('.learnhub a[href="#/tutor"]').count() >= 1 && await pg.locator('.learnhub .lvbar').count() === 1, 'and the tutor, and your skills by level');
+  ok(await pg.locator('.learnhub .tmapfold .skmap').count() === 1 && await pg.locator('.learnhub button:has-text("Copy my study state")').count() === 1, 'with the skill map and a way to copy your study state');
   await pg.locator('.learnhub .lhnew button').click();
   ok(await pg.locator('.learnhub .lhnew').count() === 0 && await pg.evaluate(() => !!window.STORE.S.seen.socratic), '“Got it” puts the note away for good');
   await pg.locator('.learnhub .popquiz .opt').first().click(); await pg.locator('.learnhub .popquiz .conf').nth(1).click(); await pg.locator('.learnhub .popquiz .primary.big').click();

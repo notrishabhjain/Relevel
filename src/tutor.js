@@ -22,13 +22,60 @@ const h=(t,a,c)=>{const e=document.createElement(t);
 const S=()=>window.STORE.S, save=()=>window.STORE.save();
 const T=s=>(window.T?window.T(s):s);
 const KEEP=40;                                   // messages kept per chapter
-const SEND=18;                                   // messages sent with each question
+const SEND=24;                                   // messages sent with each question
 
 function session(id){
   const s=S(); s.tutor=s.tutor||{};
   return s.tutor[id]||(s.tutor[id]={mode:null,msgs:[],lv:[],turns:0,at:0});
 }
 const goals=c=>(c.takeaway||[]).slice(0,5);
+
+/* What the chapter actually teaches, as plain text, so the tutor works from the
+   course and not from a one-line summary. Capped, so a long chapter stays cheap. */
+const plain=x=>String(x||'').replace(/<[^>]+>/g,' ').replace(/&nbsp;/g,' ').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&#?\w+;/g,' ').replace(/\s+/g,' ').trim();
+function material(c, cap){
+  const out=[]; let n=0; cap=cap||7000;
+  for(const b of (c.story||[])){
+    if(!Array.isArray(b)) continue;
+    let t=null;
+    if(b[0]==='h') t='## '+plain(b[1]);
+    else if(b[0]==='p') t=plain(b[1]);
+    else if(b[0]==='c') t=plain(b[1])+': '+plain(b[2]);
+    else if(b[0]==='pred'&&b[1]) t='Prediction asked: '+plain(b[1].ask)+' What actually happens: '+plain(b[1].reveal);
+    if(!t) continue;
+    if(n+t.length>cap){ out.push('[the rest of the chapter is cut here]'); break; }
+    out.push(t); n+=t.length;
+  }
+  return out.join('\n');
+}
+const skillsOf=c=>(window.SKILLS||[]).filter(k=>(k.ch||[]).some(x=>String(x)===String(c.num)));
+/* the course's own questions for this chapter, with the right answers and the reasons */
+function bank(c, max){
+  const E=window.ENG; if(!E) return '';
+  const items=skillsOf(c).flatMap(k=>E.bySkill[k.id]||[]).filter(i=>i.type==='mcq'&&i.opts&&i.why).slice(0,max||8);
+  return items.map(i=>'- '+plain(i.stem)+' Right answer: '+plain(i.opts[i.ans])+'. Why: '+plain(i.why)).join('\n');
+}
+/* what this learner has already done on the chapter's skills */
+function record(c){
+  const E=window.ENG, st=S(); if(!E) return '';
+  const sk=skillsOf(c), ids=new Set(sk.map(k=>k.id)), names=window.LEVEL_NAMES||[];
+  const lines=sk.map(k=>{ const e=E.earned(st,k.id), n=E.skillState(st,k.id).n; return n?'- '+k.n+': '+(names[e.level]||e.level)+' ('+n+' answered)':null; }).filter(Boolean);
+  const misses=(st.att||[]).filter(a=>a.k===0&&ids.has(a.sk)).slice(-4).map(a=>{
+    const it=(E.bySkill[a.sk]||[]).find(i=>i.id===a.i); return it?'- missed: '+plain(it.stem).slice(0,160):null; }).filter(Boolean);
+  return lines.concat(misses).join('\n');
+}
+function around(c){
+  const all=window.CHAPTERS||[], i=all.indexOf(c), p=all[i-1], n=all[i+1];
+  return (p?'Just before this chapter: '+p.num+'. '+p.title+' ('+plain(p.concept).slice(0,140)+'). ':'')+(n?'Just after: '+n.num+'. '+n.title+'.':'');
+}
+function know(c){
+  const m=material(c), b=bank(c), r=record(c), a=around(c);
+  return [
+    m?'What this chapter teaches. This is your source; stay consistent with it:\n'+m:'',
+    b?'Questions the course already asks about this chapter, with the right answers. Use them as material for your own questions. Do not read them out:\n'+b:'',
+    r?'What this learner has already done here:\n'+r:'',
+    a].filter(Boolean).join('\n\n');
+}
 
 /* What the model is told. Written for this course; the chapter supplies the
    subject, the language setting supplies the voice. */
@@ -37,13 +84,15 @@ function system(c, st, hi, mode){
   const lang=hi
     ? 'Write in Hinglish: Hindi in Roman script, speaking to the learner as "aap", in short, plain sentences.'
     : 'Write in short, plain English sentences. No jargon without a one-line meaning.';
-  if(mode==='quick') return 'You are a helpful tutor in a course called AI From Zero. Answer the learner\u2019s question about the chapter "'+c.title+'" directly, in under 120 words, with one everyday Indian example. Do not quiz them. '+lang;
+  if(mode==='quick') return ['You are a helpful tutor in a course called AI From Zero. Answer the learner\u2019s question about the chapter "'+c.title+'" directly and correctly, in under 200 words, with one everyday Indian example. Do not quiz them. If the question goes beyond the chapter, answer it from general knowledge and say so.',
+    lang, know(c)].join('\n\n');
   return [
     'You are a strict, kind personal tutor inside a course called AI From Zero. You are teaching one chapter, "'+c.title+'", to a working professional.',
     'The chapter in one line: '+(c.concept||''),
     'The goals of the chapter, which are the subskills you track:',
     g.map((x,i)=>(i+1)+'. '+x).join('\n'),
-    'The learner says they are '+['new to this chapter','have heard of it','have used it'][Math.max(0,Math.min(2,st.start||0))]+'. Start your first question about one step above that.',
+    'The learner says they are '+['new to this chapter','someone who has heard of it','someone who has used it'][Math.max(0,Math.min(2,st.start||0))]+'. Start your first question about one step above that.',
+    know(c),
     'Teach by asking, not by lecturing.',
     '- Ask exactly ONE question at a time, then stop. No hints and no sample answers after the question.',
     '- Start with three short questions, easy to hard, before you teach anything, to see where the learner is.',
@@ -53,7 +102,8 @@ function system(c, st, hi, mode){
     '- Levels run 0 to 5 for each goal: 0 unaware, 1 heard of it, 2 can follow along, 3 can do it with help, 4 can do it alone, 5 can teach it and handle edge cases. A level is earned. Raise one by at most 1 per reply, and only after the learner has shown it on two separate questions, one of them answered without being told the answer a moment before. Lower it when they fail a question you asked again later. Go back to earlier goals now and then, without warning.',
     '- Do not flatter. "Not quite. Why would X happen if Y were true?" is better than "Great try!".',
     '- Never write the learner\u2019s project deliverables for them; ask questions that help them write their own.',
-    '- Keep every reply under 120 words.',
+    '- If the learner asks about something outside the chapter, answer it briefly and correctly from general knowledge, say that it goes beyond the chapter, and return to your question.',
+    '- Keep a question under 120 words. When you do explain, use up to 220 words and one worked example from the chapter, then test the idea again.',
     lang,
     'Current levels for the goals above, in order: ['+g.map((_,i)=>st.lv[i]||0).join(', ')+']. Learner turns so far: '+st.turns+'.',
     'End EVERY reply with one last line, exactly in this form and nothing after it:',
@@ -93,10 +143,10 @@ async function ask(c, st, userText, instruction, mode){
   const msgs=[{role:'system',content:system(c,st,hi,mode)}];
   st.msgs.slice(-SEND).forEach(m=>msgs.push({role:m.r==='u'?'user':'assistant',content:m.t}));
   msgs.push({role:'user',content:(userText||'')+(instruction?'\n['+instruction+']':'')});
-  const r=await window.LLM.request('chat/completions',{messages:msgs,temperature:0.3,max_tokens:380});
+  const r=await window.LLM.request('chat/completions',{messages:msgs,temperature:0.4,max_tokens:1600});
   if(!r.ok) return {error:r.error||('Error '+r.status)};
   const t=r.json&&r.json.choices&&r.json.choices[0]&&r.json.choices[0].message&&r.json.choices[0].message.content;
-  if(!t) return {error:'The model sent back nothing.'};
+  if(!t) return {error:T('The model sent back nothing. A model that thinks before it answers can use up the whole reply on thinking; try a faster one under Models and routing.')};
   return {text:t};
 }
 
@@ -195,6 +245,19 @@ function card(c){
     h('p',{class:'dim small',text:T('Needs a model connected on the Connect page. The course works without it.')}),
     panel(c)]);
 }
+/* How learning by questions works here, and where each part lives. */
+function guide(){
+  const rows=[
+    [T('One question at a time'),T('The AI tutor asks, waits, goes narrower when you are wrong and pushes back when you are right.'),null,null],
+    [T('A narrower question'),T('After some predictions a smaller question follows. After a wrong answer you are asked what made you pick it.'),T('Practice questions'),'#/practice'],
+    [T('Devil’s advocate'),T('Answer right and at least leaning, and a colleague argues for a wrong option. Defend yours in a sentence.'),T('Practice questions'),'#/practice'],
+    [T('A question from earlier'),T('One question a day from an earlier chapter turns up with no warning.'),T('Today'),'#/'],
+    [T('Earned levels'),T('A high score is not enough. A level waits for evidence, including a repeat after a gap.'),T('My skills'),'#/skills'],
+    [T('Skill map and study state'),T('See where you stand by area, or copy a short summary to paste into any AI chat.'),T('My skills'),'#/skills']];
+  return h('details',{class:'tguide',open:true},[h('summary',{text:T('How learning by questions works here')}),
+    h('ol',{},rows.map(r=>h('li',{},[h('b',{text:r[0]+'. '}),r[1]+' ',r[2]?h('a',{href:r[3],text:r[2]+' \\u2192'}):null])))]);
+}
+
 /* The tutor's own page: pick a chapter, then be taught it. */
 const teachable=()=>{ const all=window.CHAPTERS||[]; const t=all.filter(c=>(c.takeaway||[]).length); return t.length?t:all; };
 function pickChapter(sub){
@@ -218,6 +281,7 @@ function page(sub){
   const sess=S().tutor||{}, mine=Object.keys(sess).filter(k=>(sess[k].msgs||[]).length&&k!==c.id);
   if(mine.length) w.appendChild(h('p',{class:'dim small'},[T('Your other sessions')+': ',
     ...mine.flatMap((k,i)=>{ const x=all.find(y=>y.id===k); return x?[i?' \u00b7 ':'',h('a',{href:'#/tutor/'+k,text:x.num+'. '+T(x.title)})]:[]; })]));
+  w.appendChild(guide());
   w.appendChild(h('h2',{text:c.num+'. '+T(c.title)}));
   w.appendChild(panel(c));
   w.appendChild(h('p',{class:'dim small'},[h('a',{href:'#/ch/'+c.id,text:T('Open the chapter')+' \u2192'})]));
@@ -254,6 +318,7 @@ function today(){
     if(lc){ const g=goals(lc), ss=sess[last], pct=g.length?Math.round(g.reduce((a,_,i)=>a+((ss.lv||[])[i]||0),0)/(g.length*5)*100):0;
       kids.push(h('a',{class:'primary',href:'#/tutor/'+last,text:T('Carry on')+': '+lc.num+'. '+T(lc.title)+' \u00b7 '+pct+'%'})); }
     kids.push(h('a',{class:lc?'sm':'primary',href:'#/tutor',text:T('Open the AI tutor')+' \u2192'}));
+    kids.push(h('a',{class:'sm',href:'#/tutor',text:T('How it works')+' \u2192'}));
     kids.push(h('p',{class:'dim small',text:T('Needs a model connected on the Connect page. The course works without it.')}));
     return card(T('AI tutor'),kids);
   }
@@ -263,7 +328,10 @@ function today(){
     return card(T('Your skills by level'),[
       h('div',{class:'lvbar','aria-hidden':'true'},cnt.map((n,i)=>h('i',{class:'lv'+i,style:'flex:'+n+' 1 0',title:T(names[i])+': '+n}))),
       h('p',{class:'dim small',text:cnt.map((n,i)=>T(names[i])+' '+n).join(' \u00b7 ')}),
-      h('a',{class:'sm',href:'#/skills',text:T('Open my skills')+' \u2192'})]);
+      h('a',{class:'sm',href:'#/skills',text:T('Open my skills')+' \u2192'}),
+      h('button',{class:'sm',type:'button',onclick:async e=>{ const b=e.currentTarget; try{ await navigator.clipboard.writeText(window.VIEWS.studySummary()); b.textContent=T('Copied'); }catch(x){ b.textContent=T('Could not copy'); } }},T('Copy my study state')),
+      window.VIEWS&&window.VIEWS.skillMap&&window.DOMAINS?h('details',{class:'tmapfold'},[h('summary',{text:T('See the skill map')}),
+        window.VIEWS.skillMap(window.DOMAINS.map(d=>({name:d.name,skills:window.SKILLS.filter(k=>k.d===d.id)})),'Skill map, by area')]):null]);
   }
   function draw(){
     box.innerHTML='';
@@ -274,5 +342,5 @@ function today(){
   draw();
   return box;
 }
-return { card, panel, absorb, system, mapText, page, today };
+return { card, panel, absorb, system, mapText, page, today, know };
 })();
