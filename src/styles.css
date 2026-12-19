@@ -2130,7 +2130,13 @@ label.gmpick select{max-width:100%}
 .trow{display:flex;gap:.5rem;align-items:flex-end}.trow textarea{flex:1}
 .ttools{display:flex;flex-wrap:wrap;gap:.4rem;margin:.5rem 0}
 .tmap{margin:.4rem 0}
-.devil{margin-top:.8rem;padding:.7rem .8rem;border:1px dashed var(--rule);border-radius:10px;background:var(--sunk)}
+.devil{margin-top:.8rem;padding:.7rem .8rem;border:1px solid var(--accent);border-left-width:4px;border-radius:10px;background:var(--sunk)}
+.devil .lbl{color:var(--accent);font-weight:700}
+.why.flash{outline:2px solid var(--accent);outline-offset:2px;border-radius:8px}
+.tguide{margin:1rem 0;padding:.3rem 1rem .8rem;border:1px solid var(--rule);border-radius:12px;background:var(--raised)}
+.tguide summary{cursor:pointer;font-weight:600;padding:.6rem 0}
+.tguide ol{margin:.2rem 0 0;padding-left:1.2rem;display:grid;gap:.45rem}
+.tmapfold{margin-top:.6rem}.tmapfold summary{cursor:pointer;font-size:.9rem}
 .devil textarea{width:100%;margin:.3rem 0 .4rem}
 /* learning by questions, made visible: Today cards, the tutor page, level notes (Dec 2026) */
 .learnhub{display:grid;gap:.8rem;margin:1rem 0}

@@ -142,6 +142,10 @@ Yehi *exit cost* hai. Bank badalna kitna mushkil hota hai, yeh sochiye. Sheet ke
 
 Lakshmi ka doosri row ke baare mein ek sawaal tha. Kya model India mein chal sakta hai? Do vikalp chal sakte the. Ek managed cloud platform, jaisa bade cloud companies bechti hain, model ko Sahaj ke apne cloud account ke andar, ek Indian region mein chalaata. Model banane wale ki apni service text ko videsh bhejti thi, apne niyamon ke tahat. Khud chalaane par sab kuch ghar par rehta, aur khaali baithe sabse zyada kharch hota. Anaya ne har vikalp ke bagal mein region aur data residency likhi, us taareekh ke saath jab usne inhe jaancha tha. Region ki lists badalti rehti hain, Imran ne kaha.
 
+Spec ko Lakshmi ko bhejne se pehle Anaya ne use khud paanch rekhaon par todne ki koshish ki. Saboot: kin vaakyon ka koi strot nahi tha, aur kaun se “tathya” andaaze the? Himmat: kya usne faisla liya, ya “hum vichaar kar sakte hain” kaha? Daayra: usmein aisa kya tha jo kisi ne nahi maanga tha? Khaas hona: kya woh kisi doosre product ke liye bhi wahi padhta? Imaandaari: buri khabar kahan thi? Sabse bada jokhim chautha page par tha, isliye usne use pehle page par laya.
+
+Usne do tarah ke comment alag rakhe. Ek finding spec ke apne shabdon se aati thi. Ek hypothesis ek kamzori thi jiska use shak tha par abhi saabit nahi kar sakti thi, aur unke liye usne “parakhne ke liye kaafi saboot nahi” likha aur koi tark nahi gadha. Phir usne wahi review kai kursiyon se maangi: engineering, design, leadership, legal, ek customer, sales, aur ek insaan jiska ek hi kaam tha yeh poochhna ki agar woh galat hui to kya hoga.
+
 ## Ek Won't, palta hua
 
 Log ki ek entry ulti disha mein gayi. November ke beech mein lending partner ke technical lead ne ek sawaal poochha. Kya unki team guard ko apne chat system par try kar sakti hai? Isse March ki Won't list ke do items chhue gaye. Ek browser version tha. Doosra Sahaj ke bahar kisi ko bhi bechna tha.

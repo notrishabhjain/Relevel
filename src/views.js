@@ -391,7 +391,7 @@ function questionCard(it, o){
       h('span',{class:'lbl',text:'Why'}),h('p',{html:TR(it.why)})]));
     /* Right, and sure of it: a colleague disagrees. Not graded; the point is to
        defend a correct answer, not only to have picked it. */
-    if(ok&&conf>=0.75&&it.type==='mcq'&&o.devil!==false&&it.opts.length>1){
+    if(ok&&conf>=0.5&&it.type==='mcq'&&o.devil!==false&&it.opts.length>1){
       const d=(it.ans+1)%it.opts.length;
       const ta=h('textarea',{rows:2,placeholder:TR('One sentence is enough')});
       const msg=h('p',{class:'dim small'});
@@ -403,6 +403,20 @@ function questionCard(it, o){
         h('span',{class:'lbl',text:TR('Devil\u2019s advocate')}),
         h('p',{},[TR('A colleague says the answer is')+' \u201c',h('span',{html:TR(it.opts[d])}),'\u201d. '+TR('In your own words, why are they wrong?')]),
         ta,defend,msg]));
+    }
+    /* Wrong: before moving on, say why you picked it. The gap between that and the Why is the lesson. */
+    if(!ok&&(it.type==='mcq'||it.type==='multi')&&o.devil!==false){
+      const ta=h('textarea',{rows:2,placeholder:TR('One sentence is enough')});
+      const msg=h('p',{class:'dim small'});
+      const cmp=h('button',{type:'button',class:'sm',onclick:()=>{
+        if(ta.value.trim().length<8)return;
+        ta.disabled=true;cmp.remove();
+        const w=card.querySelector('.why'); if(w){w.classList.add('flash');}
+        msg.textContent=TR('Now read the Why above. Does your reason match it? The gap between the two is what to work on.');}},TR('Compare with the Why'));
+      card.appendChild(h('div',{class:'devil narrow'},[
+        h('span',{class:'lbl',text:TR('Think it through')}),
+        h('p',{text:TR('Before you move on: in your own words, what made you pick that option?')}),
+        ta,cmp,msg]));
     }
     if(o.onNext) card.appendChild(h('button',{class:'primary big',onclick:o.onNext},
       o.nextLabel||'Next question'));

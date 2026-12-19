@@ -17,6 +17,7 @@ terms:
   - network effect | phone book jaisa jo zyada logon ke judne se zyada kaam ka ho jaata hai. Jaise-jaise zyada log product use karte hain, woh sabke liye behtar hota hai. Yeh users ka doosre users ko laana nahi hai | network effects
   - virality | muh-zubaani phailne wali khabar jaisa. Users ka doosre users ko laana | viral
   - dark pattern | aisi dukaan jaisa jisme exit chhupa diya gaya ho. Aisa design jo users ko apne hi khilaaf kaam karne par dhokhe se majboor kare, jaise pehle se tick kiya box, banaayi hui kami, ya chhupa hua cancel button | dark patterns
+  - retention curve | match ke baad stadium ki batiyaan ek-ek karke bujhne jaisa: yeh dikhata hai ki kitni seats roshan rehti hain. Jo curve sapaat ho jaata hai uska matlab hai ki ek mool samooh ko product kaam ka laga | 
 ---
 
 January ke teesre hafte mein paanch developers ek table ke ek taraf ek line mein baithe the. Har ek ke saamne laptop tha. Har kisi ke chehre par halka sa doshi bhaav tha. Jaise kisi experiment mein hissa lene wale ko hota hai, jise pata nahi ki kya naapa ja raha hai.
@@ -93,6 +94,10 @@ Iska rule kaam ka hai. Jab koi behaviour nahi ho raha, toh in teeno ko ulte orde
 Ek compliance buyer ke liye (jo rules ka jawaab deta hai) prompt dekhna aasaan tha. Woh Monday ka ek email tha jisme ek line hoti: "Is hafte guard ne 87,000 messages mein 1,204 details hide kiye. Do ko review ke liye flag kiya gaya." Ise kholne mein koi mehnat nahi lagti. Yeh buyer ko yaad dilata ki unke paas yeh tool kyun hai. Ek developer ke liye prompt ab tak ka sabse achha README tha. Ability yeh thi ki karne ko kitna kam bacha tha.
 
 Team ne har hafte ke naye users ka retention curve bhi dekha. Jo line girti hai aur phir chapti ho jaati hai, uska matlab kisi ko tikne wala use mil gaya hai. Jo line girkar zero ho jaati hai, uska matlab nahi mila.
+
+Sab nahi ruke. Anaya ne jo customers chale gaye unhe dekha aur poochha ki unke aakhri tees din kaise the. Phir usne yahi unse poochha jo ruke. Dono ke fark ne use apne teen chetavni ke sanket diye: do hafte se use girna, setup karne wale insaan ka chale jaana, aur ek ticket ka bina jawaab ke padhe rehna.
+
+Uske playbook ki chaar parten thi. Roki: ek jaldi pehli jeet aur laut kar aane ki wajah. Beech mein aaiye: jab chetavni dikhe, chhoot nahi, madad ke saath sampark. Bachaiye: cancel button par, ek sawaal aur sahi hal, jaise pause ya chhota plan. Waapas laaiye: jaane walon ko ek sandesh, jis din Sahaj ne woh bheja jo unhone maanga tha. Usne dekha ki zyaadatar kaam cancel button se pehle hota hai.
 
 ## Customer kaise aata hai
 

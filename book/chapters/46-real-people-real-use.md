@@ -102,6 +102,10 @@ Table: Problems scored by frequency, severity and cost
 
 The table was a cold splash of water. One problem that fully blocks one customer is not always above a problem that quietly bothers four. How often and how bad pull in different directions. The cost decides how soon either one gets an answer.
 
+The messages kept coming: chats, app reviews, emails, two phone calls. A pile is not a plan, so Anaya triaged it in four steps. A register first, with one row per message: the source, the date, the kind of user and the exact words. Then clusters, rows that described the same problem, each named for the problem and not for the fix. Then labels: a bug, a usability problem, a request, praise, or a sign that someone might leave. She kept the praise, since it said what not to break.
+
+Last came a score: how many people, how bad, and whether they paid, with a paying customer counted double. "Export fails" came out first by a long way, ahead of the louder message about dark mode. She ended with one page: three actions, what she would not do this time and why, and a note to everyone who had written in.
+
 ## One change, and what she expected from it
 
 The top row was easy to say and hard to do well. Four of six teams had asked, in one way or another, why a detail was hidden. The guard knew the reason and had never said. Anaya wrote the plan on one card. It is like a recipe card. It says what we make, for whom, and how we know it came out right. She used the form Imran had taught her for all plans.

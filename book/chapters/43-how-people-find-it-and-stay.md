@@ -17,6 +17,7 @@ terms:
   - network effect | like a phone book that gets more useful as more people are in it. The product gets better for everyone as more people use it. This is not the same as users bringing in other users | network effects
   - virality | like news that spreads by word of mouth. Users bring in other users | viral
   - dark pattern | like a shop with the exit hidden. It is a design that tricks users into acting against their own interest, such as a pre-ticked box, a made-up shortage or a hidden cancel button | dark patterns
+  - retention curve | like the lights in a stadium going off one by one after a match: it shows how many seats stay lit. A curve that goes flat means a core group found the product useful | 
 ---
 
 In the third week of January, five developers sat in a row on one side of a table. Each had a laptop. Each wore the faintly guilty look of someone in an experiment, who is not sure what is being measured.
@@ -93,6 +94,10 @@ Its rule is useful. When a behaviour is not happening, check the three in revers
 For a compliance buyer (the person who answers for the rules), the prompt was easy to see. It was a Monday email with one line: "This week the guard hid 1,204 details across 87,000 messages. Two were flagged for review." It took no effort to open. It reminded the buyer why they had the tool. For a developer, the prompt was the best README they had ever read. The ability was how little was left to do.
 
 The team also watched the retention curve for each week's new users. A line that falls and then flattens means someone has found a lasting use. A line that falls to nothing means they have not.
+
+Not everyone stayed. Anaya looked at the customers who had left and asked what their last thirty days had looked like. Then she asked the same of those who stayed. The difference gave her three warning signs of her own: usage falling for two weeks, the person who set it up leaving, and a ticket sitting unanswered.
+
+Her playbook had four layers. Prevent: a quick first win and a reason to come back. Intervene: when a warning sign showed, reach out with help and not a discount. Save: at the cancel button, one question and the right fix, such as a pause or a smaller plan. Recover: a message to those who had left, the day Sahaj shipped what they had asked for. Most of the work, she noticed, happened before the cancel button.
 
 ## How a customer arrives
 

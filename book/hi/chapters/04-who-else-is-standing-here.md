@@ -16,6 +16,9 @@ terms:
   - competitor teardown | jaise do phone mez par saath-saath rakhna: har rival ke liye, woh kiske liye hai, kitne ka hai, kahan achha hai, aur customers kis baat ki shikayat karte hain | teardown
   - positioning statement | jaise dukaan ke board par ek line jo batati hai ki dukaan kiske liye hai aur alag kyun hai; aapke product ke baare mein ek sentence | positioning
   - opportunity tree | jaise ideas ka khaandaan-ka-ped: yeh us result se shuru hota hai jo aap chahte hain, logon ki batayi zaroorton ki branches banata hai, aur possible fix par khatam hota hai | opportunity solution tree
+  - battlecard | cricket captain ki pratidwandi batsman par ek page ki cheat sheet jaisa: woh kahan run banata hai aur kahan out hota hai. Battlecard competitor ke liye yahi karta hai, strot aur tareekh ke saath | 
+  - SWOT | almaari ko is baat se baantne jaisa ki aapke paas kya hai aur bahar kya hai. Strengths aur weaknesses aapki company ke andar hain; opportunities aur threats bahar. Yeh tabhi madad karta hai jab har dabba ek choice tak le jaaye | 
+  - PESTEL | lambi drive se pehle mausam, sadak aur khabar dekhne jaisa. Chhe bahari takatein: political, economic, social, technological, environmental aur legal | 
 ---
 
 Thursday ko Anaya apna saboot lekar Lakshmi Iyer ke paas gayi. Lakshmi Sahaj ki compliance head hain. Unka kaam hai dekhna ki company niyam maan rahi hai. Unhone bees saal ek bank mein kaam kiya tha. Unhone printout, 37 flags aur numbered notes padhe. Woh aise padh rahi thi jaise woh insaan padhta hai jise kaagazon ne pehle dhokha diya ho. Woh dekh rahi thi ki kya chhoot gaya hai.
@@ -106,6 +109,10 @@ In tools ke baare mein teen shikayatein baar-baar aayi.
 - Woh ordinary product codes aur order numbers ko aise flag karte the jaise woh raaz hon.
 - Weekend mein unhe set up karna mushkil tha.
 
+Imran ne teardown se chhoti cheez maangi. Ek salesperson ke paas call se pehle do minute the, aur notes ka ek page madad nahi karta. Isliye Anaya ne har tool ke liye ek *battlecard* banaya. Usmein likha tha ki tool kinke saath jeeta aur kinke saath haara. Usmein tool ka sabse mazboot daava tha aur usmein kya sach tha. Usmein bataya tha ki tool kahan kamzor tha, strot aur tareekh ke saath. Usmein buyer ke naam lene par kehne ke do saaf vaakya the, aur buyer se poochhne ka ek sawaal.
+
+Usne ek cheez chhod di jo woh maanti thi par dikha nahi sakti thi. Card mein sirf wahi hota hai jiski taraf aap ishaara kar sakein. Aur har card par tareekh thi, kyunki ek quarter ke baad woh andaaza ban jaata.
+
 ## Apni jagah batana
 
 Teardown se Anaya ko ek sentence ka maal mil gaya. Yeh sentence product ko doosre options ke beech rakhta hai. Ise *positioning statement* kehte hain. Yeh dukaan ke board ki us line jaisa hai jo batati hai ki dukaan kiske liye hai aur alag kyun hai. Ise likhne mein discipline lagti hai. Dhundhla sentence likhna aasaan hai. Saaf sentence mushkil hai.
@@ -115,6 +122,10 @@ Un companies ke liye jo India mein customer chat chalati hain aur chahti hain ki
 :::
 
 Ek test hai. Kya yeh sentence kisi rival par bhi utna hi achha baithta hai? Toh woh abhi position nahi hai. Anaya ne apna sentence zor se padha. Use khushi hui ki woh un tools mein se kisi par bhi fit nahi hota tha jo usne dekhe the.
+
+Lakshmi ne yojana se pehle ek aur page maanga: do purani checklists. Pehle ek *SWOT*, jismein Sahaj ki strengths aur weaknesses andar ke dabbe mein aur opportunities aur threats bahar ke dabbe mein. Anaya ne ise bees minute mein bhara aur phir har dabbe se poochha ki woh kaun si choice tak le jaata hai. “Bharosemand support team” ban gaya “pehle unse shuru kijiye jinhe haath pakadkar chalna chahiye”.
+
+Phir ek *PESTEL*, chhe bahari takatein: political, economic, social, technological, environmental aur legal. Zyaadatar rows shaant thi. Do nahi thi: legal row mein personal data par naya kanoon, aur economic row mein chatbot ke ek jawaab ki girti rupaye ki keemat. Usne woh row chuni jis par use sabse kam yakeen tha aur use test karne wale andaazon ki list mein daal diya.
 
 ## Baatcheeton se rank kiye hue ideas tak
 

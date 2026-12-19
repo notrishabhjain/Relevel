@@ -16,6 +16,9 @@ terms:
   - RICE | like marks in an exam: a score for each option, Reach times Impact times Confidence, divided by Effort | 
   - MoSCoW | like packing a bag for a trip, sorting things into Must, Should, Could and Won't take | 
   - cost of delay | like milk going sour on the shelf; what you lose for every week an option waits | 
+  - beachhead | like an army taking one stretch of shore, holding it, and only then moving inland. The first small group of customers you can win completely, so well that they tell others | 
+  - ideal customer profile | like the guest list for a wedding you actually want to fill. The customer who gets the most value, buys fastest and is easiest to serve: who they are, what makes them look, what they use today, where to reach them | ICP
+  - Kano sorting | like a train journey: a seat is expected (basic), a faster train is better the faster it goes (performance), free tea you did not expect is a delight. It sorts features by how a customer feels with and without them | Kano analysis
 ---
 
 On Sunday mornings, Anaya phoned Dr. Meenakshi Rao. Meenakshi had taught her linguistics, the study of language. She was now retired in Bengaluru. In the last week of March, Anaya read out her list of work.
@@ -79,6 +82,10 @@ The wedge was paired with a *North Star*. Sailors steer by one star. A team stee
 
 Here the sentence was this: messages leave the chat with nothing personal left in them. The number was the share of messages that do. If the number rose, the work was succeeding. If Anaya ever caught herself arguing about some other number, she would stop and ask why.
 
+Farah put it plainly. "Start where we can win all of them." Anaya wrote it down as a *beachhead*: the first small group of customers you can win completely, so well that they tell others. Then she described that group as an *ideal customer profile*. It was a lender with twenty to two hundred staff in a big city, a customer chat that handled identity numbers, a recent audit finding or a festival peak that made them look, and a weekend's worth of engineers to set it up.
+
+She tested it. Could she name ten real companies? Could she reach them this month? Did they feel the problem without being told? She could say yes to the first two and maybe to the third, and that was enough to begin. On the back of the page she wrote the next group, so that the beachhead would not become a cage.
+
 ## Naming the product
 
 Farah heard about the project and stopped at Anaya's desk. Everyone, she said, was calling it "the privacy thing". If it did not get a proper name, it would take whatever name was said first in a meeting. Think of a baby who gets called by the first nickname anyone uses.
@@ -119,6 +126,10 @@ A second method is better for agreeing scope with other people. Scope is how muc
 Anaya's Musts were the greeting and the finder of fixed-shape numbers. Her Shoulds were names and addresses. Her Coulds were photographs. Her Won'ts for the year were other Indian languages, voice notes, a browser version, and selling to anyone outside Sahaj. Imran read the last column twice. He said it was the first Won't list he had seen that was not embarrassed.
 
 One more idea came from a friend in finance. The *cost of delay* is what you lose for each week an option waits. It is like milk going sour on the shelf. For most items the answer was "a little". For the greeting it was another week of customers being asked for their details. That put it at the front, with no more arithmetic.
+
+Imran had one more worry about the ranking. The animated warning scored higher than the fix for the greeting that asked customers for "details". Anaya asked ten customers two questions about each feature: how would you feel if it were there, and how would you feel if it were missing?
+
+The greeting fix was a *basic*, something nobody thanks you for and nobody forgives you for missing. The animation was a *delighter*. This was *Kano sorting*, and it changed her order. She fixed the missing basic first, then the feature customers could compare, and kept one delighter for the end.
 
 ## Summary
 
