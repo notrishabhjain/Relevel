@@ -533,6 +533,11 @@ window.PART6 = [
     ['q','I506'],
     ['q','I507'],
 
+    ["h", "Finding people to ask, and a form to send before the call"],
+    ["p", "Two helpers sit beside the interview. A <strong>workflow questionnaire</strong> is a short form you send before the call. It asks the person to list the steps they follow today, the tools they use, and where they get stuck. You arrive knowing their world, so the live hour goes on “why”, not on “what do you do?”."],
+    ["p", "A <strong>customer advisory board</strong> is a small group of customers who agree to meet you every quarter, for example five operations leads from five companies. They see early drafts and tell you which problems keep coming back. Use them as a source of patterns, not as a vote. Five friendly customers can sound like the whole market, and they are not."],
+    ["key", "Ask for a person’s steps before you ask for their opinions."],
+    ["q", "I638"],
     ['h','Idea 2: Describe the job users are trying to get done'],
     ['p','Think why someone orders food on an app at ten at night after a long day. They do not want the app. They want a hot meal without cooking.'],
     ['p','Your users are the same. They want to get something done in their life, and a product is one way to do it. The <strong>jobs to be done</strong> idea says it like this. People “hire” a product to do a job for them.'],
@@ -585,6 +590,13 @@ window.PART6 = [
     ]],
     ['q','I508'],
 
+    ["h", "Label every line: finding or hypothesis"],
+    ["p", "Your interview notes now hold two kinds of lines. A <strong>finding</strong> is something a person said or did, with a name and a date. A <strong>hypothesis</strong> is your explanation of it. “Meena cancelled twice in March after her call dropped” is a finding. “Customers want offline mode” is a hypothesis."],
+    ["p", "The trouble starts when a summary mixes them. A guess dressed as a finding becomes a roadmap item, and nobody remembers where it came from. So tag each line, and write the evidence beside it: who said it, when, and how many of how many people."],
+    ["l", ["<strong>No quote, no finding.</strong> If you cannot point to a note, leave a visible gap and call it a hypothesis.", "<strong>Count, do not say “many”.</strong> “Two of seven mentioned poor signal” is a finding. “Many users have signal problems” is not.", "<strong>Say what would change your mind.</strong> For each hypothesis, name the one next question that could show it wrong."]],
+    ["pred", {"id": "a3-finding", "short": false, "ph": "One part is a finding, one is a hypothesis", "ask": "Guess first. Your notes say: “Customers want offline mode.” In your seven interviews, two people each mentioned a dropped call once. Which part of that sentence is a finding, and which is a hypothesis?", "reveal": "Finding: two of seven people mentioned a dropped call. Hypothesis: that they want offline mode. Offline mode is one possible fix, not something anyone asked for. The next interview should ask what the person did when the call dropped."}],
+    ["key", "A finding can be checked by someone else. A hypothesis stays your idea until someone else’s evidence agrees with it."],
+    ["q", "I636", "I637"],
     ['h','Idea 5: Write the problem, list your guesses, test the scariest'],
     ['p','When your interviews are done, you can say clearly what the problem is. Write it as a <strong>problem statement</strong>, in this form:'],
     ['code','[User] needs a way to [job] because [evidence of pain].\nToday they [workaround], which costs [measure].'],
@@ -785,6 +797,12 @@ window.PART6 = [
       ['x','You should have two repeated complaints and one positioning statement. Its “unlike” line should link to one of the complaints you found.']
     ]],
 
+    ["h", "Turn competitor notes into a battlecard"],
+    ["p", "By Idea 3 you have notes on each rival. A <strong>battlecard</strong> turns them into one page that someone in a hurry can use. It is what a salesperson, or you in a meeting, reads two minutes before the call."],
+    ["l", ["<strong>Who they win with</strong> and who they lose with, in one line each.", "<strong>Their strongest claim</strong>, and what is true about it.", "<strong>Where they are weak</strong>, with the source and the date.", "<strong>What to say</strong> when a buyer names them, in two plain sentences.", "<strong>One trap question</strong> to ask the buyer, such as “How long did their last change request take?”"]],
+    ["p", "Date every card. A battlecard older than a quarter is a guess. And write only what you can show: a claim about a rival with no source stays off the card."],
+    ["key", "A battlecard is a tool for a decision, not a research report. If nobody can use it in two minutes, shorten it."],
+    ["q", "I639"],
     ['h','Idea 4: Know where you sit in the AI value chain'],
     ['p','Until now you looked at competitors from the customer’s side. Now look at where your own product sits. AI products are built in layers, like a cake. Each layer stands on the one below.'],
     ['tb',['Layer','Examples','Where the strength comes from'],[
@@ -802,6 +820,12 @@ window.PART6 = [
     ]],
     ['q','I511'],
 
+    ["h", "Two old checklists, used lightly: SWOT and PESTEL"],
+    ["p", "<strong>SWOT</strong> sorts what you know into four boxes. Strengths and weaknesses are inside your company. Opportunities and threats are outside it. The box is easy to fill and easy to ignore, so the test of a good SWOT is the next step: every box must lead to a choice. “Strong support team” means nothing until it becomes “sell first to customers who need hand-holding”."],
+    ["p", "<strong>PESTEL</strong> scans the world around you, six forces at a time: political, economic, social, technological, environmental and legal. For an AI product in India, “legal” may be the DPDP Act, “economic” may be the rupee price of a model call, and “technological” may be a new model that makes your feature cheap overnight."],
+    ["p", "Use both once, early, and keep them short. Mark the row you are least sure of, and put it on your list of guesses to test, as you did in A3."],
+    ["key", "A checklist finds what you forgot. It never decides for you."],
+    ["q", "I640"],
     ['h','Idea 5: Put opportunities in a tree'],
     ['p','You now know the market size, the alternatives, and where your product sits. It is tempting to jump straight from a problem to a fix. An <strong>opportunity solution tree</strong>, an idea from Teresa Torres, slows you down in a helpful way.'],
     ['p','The tree has four levels, like a family tree. It has a goal, the chances under it, fixes for each chance, and a test for each fix. Here is one for the ticket example:'],
@@ -916,6 +940,13 @@ window.PART6 = [
       ['x','You should have two sentences. If your wedge uses the words “all”, “any” or “platform”, it is probably not narrow enough yet.']
     ]],
 
+    ["h", "Pick a beachhead: the first customers you can win completely"],
+    ["p", "Idea 3 asked where you will start. A <strong>beachhead</strong> is the first small group of customers you can win completely, so well that they tell others. The name comes from an army taking one stretch of shore before moving inland."],
+    ["p", "Describe that group as an <strong>ideal customer profile</strong>, or ICP: the kind of customer who gets the most value, buys fastest and is easiest to serve. Write a few lines. Who are they, for example a lender with 20 to 200 staff in a big city? What event makes them look, such as a failed audit or a festival peak? What do they use today? Where can you reach them?"],
+    ["l", ["Can you name ten real companies that fit?", "Can you reach them this month?", "Do they feel the problem today, without being told about it?", "Would a win here help you win the next group?"]],
+    ["p", "A wide profile such as “any company that uses AI” feels safe and is not. You cannot say anything specific to it, so you win no one. Pick the narrower group, and write down the next group you will move to."],
+    ["key", "Win a small place completely, then grow from it. A thin spread over everyone wins no one."],
+    ["q", "I641"],
     ['h','Idea 4: Use ranking methods, and know their limits'],
     ['p','By now you have more good ideas than time. How do you compare them fairly? A framework (a fixed way of scoring) helps you judge every option the same way. The most common is <strong>RICE</strong>. It turns four judgements into one score, like marks adding up to a grade.'],
     ['code','RICE score = (Reach × Impact × Confidence) ÷ Effort\n\nReach       users affected per quarter        e.g. 400\nImpact      3 = massive, 2 = high, 1 = medium, 0.5 = low\nConfidence  100% = high, 80% = medium, 50% = low\nEffort      person-months of work'],
@@ -934,6 +965,13 @@ window.PART6 = [
     ['q','I513'],
     ['q','I514'],
 
+    ["h", "Not every feature earns love the same way: the Kano model"],
+    ["p", "Scores such as RICE rank features, but they treat every feature as the same kind of thing. The <strong>Kano model</strong> adds the missing question: how does the customer feel about it? Features fall into three groups."],
+    ["l", ["<strong>Basic.</strong> Expected, so nobody thanks you for it, but its absence ends the deal. A login that works. For an AI feature: a wrong answer must never be shown as a right one.", "<strong>Performance.</strong> The more, the better, and customers can compare it: speed, accuracy, price.", "<strong>Delighters.</strong> Not expected, so they surprise people. Today’s delighter becomes tomorrow’s basic."]],
+    ["p", "To place a feature, ask each customer two questions: “How would you feel if it were there?” and “How would you feel if it were missing?” The pair of answers sorts it. Do this with about ten customers before you rank."],
+    ["p", "Then use it with the score. Fix every missing basic first, spend on performance where you can win, and add one delighter, no more."],
+    ["key", "Rank by group first, then by score within the group. A high score on a delighter should not push a missing basic off the list."],
+    ["q", "I642"],
     ['h','Idea 5: Build, buy or team up for the AI layer'],
     ['p','There is one more choice before you can plan the work. Where will the AI part of your product come from? You have three options, like getting a cake: bake it, buy it, or ask a bakery to do it with you.'],
     ['p','The table gives each option in plain words, then says when it makes sense. Read the last column first, because that is where the decision is.'],
@@ -1184,6 +1222,12 @@ window.PART6 = [
     ['q','I518'],
 
     ["c", "If an agent will build it", "More teams now hand the PRD to a coding agent to build. Chapter 18 shows how to write it as a spec the agent can follow and a test can check."],
+    ["h", "Write the announcement first: Working Backwards"],
+    ["p", "One way to start sits before the PRD: write the news first. <strong>Working Backwards</strong> means writing the customer’s announcement before you build anything. It is a short press release, about half a page, as if the product had already launched."],
+    ["p", "It has a headline a customer would understand, one paragraph on the problem, one on how it works, and a quote from a customer. The quote is the catch: you do not have one yet. Write it as a made-up line, mark it “imagined”, and then go and get a real one. If the page reads well with the imagined quote and badly with the real one, that has told you something."],
+    ["p", "Add two lists of questions. Customer questions are what a buyer asks on day one, such as “What does it cost?” Internal questions are the hard ones from your own team: “Who maintains it?” and “What if it is wrong?” Only then write the requirements, and let each one trace back to a line of the announcement."],
+    ["key", "If you cannot write a clear announcement, you are not ready to write requirements. Write it first, and let it fail early."],
+    ["q", "I643"],
     ['h','Idea 2: Break the work into stories, including the odd cases'],
     ['p','A PRD describes the whole feature. To build it, the team needs smaller pieces, like cutting a big roti into bites. The usual piece is a <strong>user story</strong>. It describes one bit of value from the user’s point of view.'],
     ['code','As a [role], I want [action], so that [benefit].\n\nAs a support lead, I want to see the five biggest themes from last week,\nso that I can tell the product team what to fix first.'],
@@ -1202,6 +1246,12 @@ window.PART6 = [
       ['x','You should have one story, two criteria and three edge cases. The AI one is usually about doubt, wrong answers or the model saying no.']
     ]],
 
+    ["h", "What does “done” mean?"],
+    ["p", "A story is not done when the code is written. A <strong>definition of done</strong> is a short checklist the whole team agrees on, and the same list applies to every story. Without it, “done” means “done on my side”."],
+    ["l", ["The acceptance criteria are met, and the product owner has seen it work.", "Tests are written and passing.", "For an AI feature, the evaluation set was run and the score did not drop.", "A real wrong-answer case was tried, and the fallback works.", "The release note and the support note are written.", "The metric events are switched on, so you can see it working."]],
+    ["p", "Keep the list to six or seven lines, and agree it before the sprint starts, not at the review. One difference from classic software: for an AI feature, “tests pass” is not enough. The evaluation score and the fallback for a wrong answer belong on the list too."],
+    ["key", "“Done” is a team promise, written down, and checked the same way each time."],
+    ["q", "I644"],
     ['h','Idea 3: Build a thin slice that works from start to end'],
     ['p','You have stories. Which one do you build first? The answer is an <strong>MVP</strong>, a minimum viable product. It is the smallest thing that tests your riskiest guess with real users. It is not a small copy of the whole product.'],
     ['p','How you cut the work makes a big difference. There are two ways.'],
@@ -1233,6 +1283,11 @@ window.PART6 = [
       ['x','You should have one time-box with a length of time, a pass mark and a fallback (what you do instead). The fallback matters most, because it turns a failed try into a decision.']
     ]],
 
+    ["h", "A retrospective that changes something"],
+    ["p", "Idea 4 said to look back after each sprint. A good retrospective has a shape, so that it ends in a change and not only a mood."],
+    ["l", ["<strong>Check last time first.</strong> Were the actions from the last retro done? Start there.", "<strong>Gather facts.</strong> Each person writes what went well, what did not, and what surprised them. Do it silently, so the loudest voice does not set the topic.", "<strong>Group and vote.</strong> Pick the one or two themes that matter most.", "<strong>Look for causes, not names.</strong> Ask “why”, as in A3, but about the process.", "<strong>Leave with two actions at most.</strong> Each has an owner and a date."]],
+    ["p", "The last step matters most. Ten actions mean none get done. Two actions with names get checked next time."],
+    ["key", "A retro that ends without an owner and a date was a chat."],
     ['h','Idea 5: Make the prototype as polished as you need, and test without helping'],
     ['p','Before the team builds anything real, it helps to show people a rough version, like a paper model of a house. How rough? That depends on what you want to learn. <strong>Fidelity</strong> is how close a prototype is to the real thing. Match it to your question.'],
     ['tb',['Fidelity (how close to real)','Tool (what you make it with)','Good for testing'],[

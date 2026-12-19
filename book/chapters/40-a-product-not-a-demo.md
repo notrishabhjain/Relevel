@@ -140,6 +140,10 @@ The last row is the one most sheets leave out. A provider might win on quality a
 
 Lakshmi had one question about the second row. Could the model run in India? Two of the options could. A managed cloud platform, the kind the big cloud companies sell, would run the model inside Sahaj's own cloud account, in an Indian region. The model maker's own service sent text abroad, under its own terms. Running it themselves kept everything at home and cost the most when idle. Anaya wrote the region and the data residency beside each option, with the date she had checked them. Region lists change, Imran said.
 
+Before she sent the spec to Lakshmi, Anaya tried to break it herself along five lines. Evidence: which sentences had no source, and which "facts" were guesses? Courage: did it make the decision, or say "we could consider"? Scope: what was in it that nobody had asked for? Specificity: would it read the same for a different product? Honesty: where was the bad news? The biggest risk was on page four, so she moved it to page one.
+
+She kept two kinds of comment apart. A finding came from the spec's own words. A hypothesis was a weakness she suspected and could not yet prove, and for those she wrote "not enough evidence to assess" and did not invent an argument. Then she asked for the same review from several seats: engineering, design, leadership, legal, a customer, sales, and one person whose only job was to ask what happened if she was wrong.
+
 ## A Won't, reversed
 
 One entry in the log went the other way. In the middle of November, the lending partner's technical lead asked a question. Could his team try the guard on their own chat system? That touched two items on the Won't list from March. One was a browser version. The other was selling to anyone outside Sahaj.

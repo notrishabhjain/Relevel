@@ -102,6 +102,10 @@ Table: Problems ka score: kitni baar, kitni buri, kitna kharch
 
 Table ne ek thanda paani ka chheenta diya. Jo problem ek customer ko poori tarah rokti hai, woh hamesha us problem se upar nahi hoti jo chupke se chaar ko pareshaan karti hai. Kitni baar aur kitni buri, alag-alag taraf kheenchte hain. Kharch tay karta hai ki kisi ka jawaab kitni jaldi milega.
 
+Sandesh aate rahe: chats, app reviews, emails, do phone calls. Ek dher yojana nahi hota, isliye Anaya ne use chaar kadamon mein triage kiya. Pehle ek register, har sandesh ki ek row: strot, tareekh, user ki kism aur sahi shabd. Phir clusters, woh rows jo ek hi samasya batati thi, har ek ka naam samasya se, hal se nahi. Phir labels: ek bug, upyogita ki samasya, ek maang, tareef, ya is baat ka sanket ki koi chala jaa sakta hai. Usne tareef rakhi, kyunki woh batati thi ki kya nahi todna hai.
+
+Aakhir mein score aaya: kitne log, kitna bura, aur unhone paisa diya ya nahi, paying customer ko double ginkar. “Export fail hota hai” dark mode ke oonche sandesh se bahut aage pehle aaya. Usne ek page ke saath khatam kiya: teen actions, is baar woh kya nahi karegi aur kyon, aur har us insaan ke liye ek note jisne likha tha.
+
 ## Ek change, aur usse kya ummeed thi
 
 Sabse upar wali row kehni aasaan thi aur theek se karni mushkil. Chhe mein se chaar teams ne kisi na kisi tarah poocha tha ki detail kyun chhupayi gayi. Guard ko wajah pata thi aur usne kabhi batayi nahi. Anaya ne plan ek card par likha. Yeh recipe card jaisa hai. Woh batata hai ki kya banayenge, kiske liye, aur kaise pata chalega ki theek bana. Usne wahi form use kiya jo Imran ne use sabhi plans ke liye sikhaya tha.

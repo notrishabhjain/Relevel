@@ -13,6 +13,10 @@ terms:
   - cohort | a school batch: users who started in the same period, followed together over time | cohorts
   - A/B test | two chai stalls run side by side: you show a change to a random half of users and compare them with the other half; the random split lets you say the change caused the difference | A/B tests
   - minimum detectable effect | the smallest change worth catching; it sets how many users a test needs | MDE
+  - net revenue retention | what a group of customers pays this year compared with last year, after upgrades, extra use, downgrades and cancellations. Above 100% means you grow with no new customers | NRR
+  - sample ratio mismatch | like dealing a pack of cards to two players and finding one has far more. A test whose groups are far more uneven than chance allows, so something in the set-up is broken | SRM
+  - novelty effect | like a new shop that is busy the first week simply because it is new. A lift in a test that fades as the newness wears off | 
+  - multiple comparisons | like tossing a coin twenty times and finding one lucky run. Look at twenty metrics and one will seem to win by luck, so name one primary metric first | 
 ---
 
 Karan was the first analyst to join the project. He arrived in February. On his first morning he said to Anaya: "Please tell me you haven't been tracking message text." She was nearly offended. Of course she hadn't, she said. He said that was good. He would have to ask her every week. He wanted to start with someone who agreed.
@@ -88,6 +92,10 @@ He asked her to read it two ways. Across a row, the first line flattened at fift
 
 Anaya asked if she believed it. He pointed at the Teams column. With eight teams, one team is more than twelve points. A swing of twelve points is not an effect. Both readings need many more users before anyone can trust them. He suggested pinning the table to the wall and saying nothing about it.
 
+Two more numbers came out of the cohorts. The first was the retention curve. For the users who joined in one week, it showed the share still active after a day, a week and a month. Hers fell for a fortnight and then went flat, which meant a core group had found the guard useful.
+
+The second was money. *Net revenue retention* asked how much last year's customers paid now, counting upgrades and extra use, and after cancellations and downgrades. A group had paid ten lakh a year ago. Cancellations and downgrades took away two lakh and extra use added three, so (10 − 2 + 3) ÷ 10 was 110 per cent. Above 100 meant Sahaj would grow even with no new customer. She read it beside the share of customers who had stayed, because one large customer could hide many small losses.
+
 ## The test she could not run
 
 Anaya had been waiting to use one idea. In the new onboarding, the kit could show a developer a preview of what would be hidden. It would show this before setup was finished. She thought more developers would finish. She wanted to test the idea properly.
@@ -113,6 +121,10 @@ One more caution came in March, as a pleasing pattern. Teams that reviewed the u
 Karan said it might. Or the teams who care enough to review are the teams who would have stayed anyway. Engaged teams do both. Think of people who carry umbrellas and also check the sky. The umbrella does not bring the rain. Only a randomised test shows cause. Everything else is a pattern worth testing. He gave her the sentence to use: teams that do X also tend to do Y. Never "because".
 
 He also kept two records apart that people often join. Product events record what people did. Records of how the models behaved record what the system did. These are the traces, timings and scores. He linked them with a shared request number. Anyone could then move from one to the other without mixing them up.
+
+Before she believed any result, Imran gave her four checks. First, the split. They had planned half and half, and the groups came out 52.3 and 47.7, far more uneven than chance allowed. A *sample ratio mismatch* meant something in the set-up was broken, so the result could not be trusted. They found the bug, a page that loaded slowly for one group, and ran the test again.
+
+Second, the *novelty effect*. A new screen often wins at first because it is new, so she looked at the lift day by day and ran whole weeks. Third, *multiple comparisons*. With twenty metrics, one would look like a win by luck, so she named one primary metric beforehand. Fourth, she stopped on the planned date and not when the number looked good.
 
 ## Summary
 

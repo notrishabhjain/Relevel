@@ -16,6 +16,9 @@ terms:
   - competitor teardown | like laying two phones side by side on a table: for each rival, who it is for, what it costs, where it is good, and what customers complain about | teardown
   - positioning statement | like the one line on a shop board that says who the shop is for and why it is different; one sentence about your product | positioning
   - opportunity tree | like a family tree for ideas: it starts at the result you want, grows branches for the needs people told you about, and ends in possible fixes | opportunity solution tree
+  - battlecard | like the one-page crib sheet a cricket captain keeps on a rival batter: where he scores and where he gets out. A battlecard does that for a competitor, with the source and the date | 
+  - SWOT | like sorting a cupboard into what you hold and what is outside. Strengths and weaknesses are inside your company; opportunities and threats are outside. It helps only when each box leads to a choice | 
+  - PESTEL | like checking the weather, the roads and the news before a long drive. Six outside forces: political, economic, social, technological, environmental and legal | 
 ---
 
 On Thursday, Anaya took her proof to Lakshmi Iyer. Lakshmi is Sahaj's head of compliance. Her job is to make sure the company follows the rules. She had spent twenty years in a bank. She read the printout, the thirty-seven flags and the numbered notes. She read like a person who has been fooled by papers before. She looked for what had been left out.
@@ -106,6 +109,10 @@ For these tools, three complaints kept coming back.
 - They flagged ordinary product codes and order numbers as if they were secrets.
 - They were hard to set up over a weekend.
 
+Imran asked for something shorter than a teardown. A salesperson had two minutes before a call, and a page of notes would not help. So Anaya made a *battlecard* for each tool. It named who the tool won with and who it lost with. It gave the tool's strongest claim and what was true about it. It said where the tool was weak, with the source and the date. It had two plain sentences to say when a buyer named it, and one question to ask the buyer.
+
+She left out one thing she believed and could not show. A card holds only what you can point to. And every card carried a date, because after a quarter it would be a guess.
+
 ## Saying where it fits
 
 The teardown gave her the material for one sentence. The sentence places the product among the other choices. It is called a *positioning statement*. It is like the line on a shop board that says who the shop is for and why it is different. Writing one takes discipline. A vague sentence is easy to write. A sharp one is hard.
@@ -115,6 +122,10 @@ For companies that run customer chat in India and need to stop identity numbers 
 :::
 
 There is a test. Could the sentence describe a rival just as well? Then it is not a position yet. Anaya read hers aloud. She was glad that it fit none of the tools she had studied.
+
+Lakshmi asked for one more page before the plan: two old checklists. First a *SWOT*, with Sahaj's strengths and weaknesses inside the box and the opportunities and threats outside it. Anaya filled it in twenty minutes and then asked of each box what choice it led to. "A trusted support team" became "start with customers who need hand-holding".
+
+Then a *PESTEL*, six outside forces: political, economic, social, technological, environmental and legal. Most rows were quiet. Two were not: the new law on personal data in the legal row, and the falling rupee price of a chatbot's reply in the economic one. She marked the row she was least sure of and put it on her list of guesses to test.
 
 ## From conversations to ranked ideas
 

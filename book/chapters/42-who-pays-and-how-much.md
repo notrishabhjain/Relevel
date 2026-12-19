@@ -15,6 +15,9 @@ terms:
   - contribution margin | what is left from each rupee a customer pays, after the costs that grow with that customer. Think of a plate of food after you pay for the ingredients | 
   - flywheel | like a heavy wheel that keeps spinning once pushed. Using the product makes it better, and that brings more use. The kind built on workflow is usually the strongest | flywheels
   - gross margin | like a shopkeeper's profit after paying for the stock. It is income minus the direct cost of delivering the product. For AI products, much of that cost is a model or hosting bill | 
+  - value metric | like whether a tailor charges per shirt, per hour or per metre of cloth. The unit the price is built on. It should grow when value grows, be predictable, be measurable by both sides, and follow your costs | 
+  - business model canvas | like one sheet showing how a tea stall earns: who buys, what they get, how you reach them, what you pay for. Nine boxes for the whole business, evidence in one colour and guesses in another | 
+  - lean canvas | like the same one-page map rewritten for a product with no customers yet. It swaps partners and resources for the problem, the solution, the key metrics and an unfair advantage | 
 ---
 
 The partner's technical lead, Mr. Menon, spoke on the stairs after the defence. He had one hand on the rail. He asked, "What would the guard cost me?" Since the defence, three weeks ago, he had come back twice to see the demo page. Once he had brought two colleagues. He asked like a man who had held the question all afternoon.
@@ -46,6 +49,10 @@ He paid a vendor (a company that sells him a service) about thirty-five thousand
 
 The head of compliance had signed the approval for the vendor. That person makes sure the rules are followed. All of this was fact. Past spending is evidence. A future wish is not.
 
+That night she drew the whole business on one page, a *business model canvas* with nine boxes. She filled the boxes she had evidence for in blue pen and the guesses in pencil. There was a lot of pencil. Imran, who preferred something shorter for so young a product, redrew it as a *lean canvas*, which swaps partners and resources for the problem, the solution, the key metrics and an unfair advantage.
+
+The pencil boxes became her test list. The cost box she wrote in blue, because model calls, hosting and the people who review wrong answers were already on the bills.
+
 ## The ceiling and the floor
 
 Think of haggling in a market. The seller will not go below what the goods cost him. The buyer will not pay more than the next shop charges. Anaya's price had to sit between those two.
@@ -68,6 +75,10 @@ Table: Four ways to charge
 | *Outcome pricing* | A charge for each successful result | Price follows value | Buyer and seller must agree what counts as success, and measure it without argument. A price per verified clean message might one day be possible, and was not yet |
 | *Hybrid pricing* | A platform fee with some use included, then a rate beyond it | The buyer has a number to budget for, and the seller keeps a margin | The price is harder to explain |
 
+Under each of the four ways sat one more choice: what, exactly, to count. Anaya called it the *value metric*, the unit the price is built on. She tested each candidate with four questions. Does it grow when the value grows? Can the customer predict it? Can both sides measure it? Does it follow Sahaj's costs?
+
+Per seat failed the last one, because a heavy user cost ten times more to serve. Per message failed the second, because Mr. Menon could not guess his month. "Per resolved case" passed more of them, but only if the two sides wrote down what "resolved" meant.
+
 ## The row that most price lists omit
 
 Think of a tea stall. The tea leaves are only part of the cost. There is also milk, gas, the cups and the boy who serves. Anaya counted all of it. She had Imran's cost figures. She set out the full cost of serving one customer for one month, not only the model bill. It included the model and hosting (the computers that run the product). It included storage for records and traces (the logs of each step). It also included the time of a person to onboard the customer (set them up) and answer questions. She was learning that support often costs more than the machine. She did the sum three times, at low, base and high usage.
@@ -84,6 +95,8 @@ The margin she was working out is called the *contribution margin*. It is what a
 Imran's rule was to model low, base and high every time. Most margin problems only show up in the last row.
 
 So she rebuilt the price as a hybrid. Twenty-four thousand rupees a month would include a hundred thousand messages. Each further hundred thousand would cost nine thousand. At a million messages, a customer would pay a little over a lakh. Her margin would be forty-four percent. The bill now followed the value the customer got. Her margin stopped sliding as the customer grew.
+
+Imran suggested testing the number before she sent it. A price is a guess until a customer meets it. Anaya planned a small test on new prospects only, with two price pages shown to randomly chosen groups. She decided in advance what would settle it: revenue per visitor and the number still paying after a month, not sign-ups, because a lower price nearly always wins sign-ups. And she set a floor. No test price would sit below what it cost to serve a customer.
 
 ## The buyer who writes a tender
 

@@ -25,6 +25,8 @@ terms:
   - quasi-identifier | a clue that is harmless alone but can point to one person when added to others, such as age, village and a rare illness | quasi-identifiers
   - redact | to remove a detail completely, for example by replacing it with the word [PAN] | redaction
   - mask | to hide part of a detail but keep its shape, for example 98******12 | masking, masked
+  - Working Backwards | like writing the invitation before you plan the party: if the invitation sounds dull, so will the party. A half-page announcement of the finished product, with a customer quote, written before the requirements | 
+  - definition of done | like the checklist a mechanic ticks before handing back your scooter: brakes, lights, oil. One short list a team agrees on for every story | 
 ---
 
 When the founders said yes to the project, Imran Qureshi drew the guard on a napkin. The napkin came from the sweet shop below the office. The drawing took four minutes. A long box on the left said "message". A long box on the right said "safe message". Between them stood four small boxes in a row. Each had three words under it.
@@ -74,6 +76,10 @@ After that she described what the user would see in four situations. The tool wo
 
 One question tested the whole document. Could a stranger build this, and know when they were done? The answer depended almost entirely on one part.
 
+Before the requirements, Anaya wrote the news. This is called *Working Backwards*. It is a half-page announcement, written as if the guard had already launched, with a headline a customer would understand, a paragraph on the problem, a paragraph on how it works, and a quote from a customer.
+
+She did not have the quote yet. She wrote one and marked it "imagined". Then she asked Farah's team for a real one. The real sentence was plainer than hers, and she rewrote the headline to match. Two lists of questions followed: the ones a buyer would ask on the first day, and the hard ones from her own team. Only then did she write requirements, and each one pointed back to a line of the announcement.
+
 ## Done, in a way that can be checked
 
 Think of a teacher's marking rules. "Good handwriting" is a feeling. "Eight out of ten sums right" can be checked. The part of a PRD that does the most work is the set of "done" conditions. These are the *acceptance criteria*. Each one must be something you can test. The most common mistake is a condition that cannot be tested.
@@ -90,6 +96,8 @@ Table: Acceptance criteria that cannot be tested, and the same ones rewritten
 Look at the first rewrite. It does not say every number will be found. That would not be true. It says how many, out of what, measured against what.
 
 Some tools read and write text. For them, "done" is not a promise of one right answer. It is a rate. The rate is measured on examples that someone has already marked. And a limit is written down. The marked examples give the rate its meaning. Anaya did not have them yet. So she put that on the open-questions list, in capital letters.
+
+For the team as a whole she added a *definition of done*: one short checklist, the same for every story. The acceptance criteria were met and Farah had seen it work. The tests passed. The evaluation set had been run and the score had not dropped. A real wrong-answer case had been tried, and the fallback worked. The release note was written and the metric events were switched on. She agreed the list with Imran before the sprint, not at the review.
 
 ## Stories and odd cases
 
@@ -135,6 +143,8 @@ Think of a school with a unit test every two weeks. Imran's team worked in *spri
 Estimates (guesses of how long a job takes) were harder. Imran could say how long a rule for twelve digits would take. He could not say how long it would take to find names in Hinglish. He did not know if it could be done.
 
 So the team used a *time-box*. Think of giving a cook three days to try a new dish, and deciding at the end. A time-box is a fixed amount of time, with a decision at the end. Here it was three days. If fewer than seventy of every hundred names in the real conversations were found by then, they would stop and rethink. A time-box turns a guess about time into a moment to decide.
+
+At the end of the first fortnight they held a retrospective, and Anaya gave it a shape. First, had last time's actions been done? Then each person wrote, in silence, what went well, what did not, and what surprised them. They grouped the notes and voted for two themes. For each theme they asked "why" about the process and not about a person. They left with two actions, each with an owner and a date. A longer list, Imran said, was only a way of choosing none.
 
 ## Paper first
 

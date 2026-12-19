@@ -13,6 +13,10 @@ terms:
   - cohort | school ka ek batch: woh users jinhone ek hi period mein shuru kiya, aur jinhe saath-saath time ke saath follow kiya jaata hai | cohorts
   - A/B test | do chai ke stall saath-saath: aap badlaav ko users ke ek random aadhe hisse ko dikhate hain aur baaki aadhe se compare karte hain; random baant se hi aap keh paate hain ki badlaav ne farq paida kiya | A/B tests
   - minimum detectable effect | sabse chhota badlaav jise pakadna kaam ka hai; yeh tay karta hai ki test ko kitne users chahiye | MDE
+  - net revenue retention | customers ka ek samooh is saal kitna deta hai, pichhle saal ke mukable, upgrades, extra use, downgrades aur cancellations ke baad. 100% se upar ka matlab hai ki naye customers ke bina bhi aap badhte hain | NRR
+  - sample ratio mismatch | do khiladiyon ko taash baantte hue ek ke paas bahut zyaada patte nikalne jaisa. Aisa test jiske samooh sanyog ke hisaab se kahin zyaada asamaan hain, yaani set-up mein kuch toota hai | SRM
+  - novelty effect | ek nayi dukaan jaisa jo pehle hafte bas naye hone ki wajah se bhari rehti hai. Test mein woh lift jo navinta ghatne ke saath gayab ho jaata hai | 
+  - multiple comparisons | sikka bees baar uchhaalne par ek bhaagyashaali silsila milne jaisa. Bees metrics dekhiye to ek sanyog se jeet jaisa dikhega, isliye pehle ek mukhya metric tay kijiye | 
 ---
 
 Karan project se judne wala pehla analyst tha. Woh February mein aaya. Pehli subah usne Anaya se kaha: "Please bataiye ki aap message text track nahi kar rahi hain." Anaya ko lagbhag bura laga. Bilkul nahi, usne kaha. Karan ne kaha ki yeh achha hai. Use yeh har hafte poochhna padega. Woh shuru ek aise insaan se karna chahta tha jo sahmat ho.
@@ -88,6 +92,10 @@ Usne Anaya se ise do tareekon se padhne ko kaha. Row ke aar-paar, pehli line 50 
 
 Anaya ne poocha ki kya woh ise maanta hai. Karan ne Teams column ki taraf ishara kiya. 8 teams ke saath, ek team 12 points se zyada hai. 12 points ka jhoola effect nahi hota. Dono readings par bharosa karne se pehle kaafi zyada users chahiye. Usne suggest kiya ki table ko deewar par laga dijiye aur uske baare mein kuch mat kahiye.
 
+Cohorts se do aur number nikle. Pehla retention curve tha. Ek hafte mein judne wale users ke liye, usne ek din, ek hafte aur ek mahine baad ab bhi active hissa dikhaya. Uska curve do hafte tak gira aur phir sapaat ho gaya, jiska matlab tha ki ek mool samooh ko guard kaam ka laga.
+
+Doosra paisa tha. *Net revenue retention* ne poochha ki pichhle saal ke customers ab kitna dete hain, upgrades aur extra use ginkar, aur cancellations aur downgrades ke baad. Ek samooh ne ek saal pehle das lakh diye the. Cancellations aur downgrades ne do lakh ghataye aur extra use ne teen jode, isliye (10 − 2 + 3) ÷ 10 yaani 110 pratishat. 100 se upar ka matlab tha ki koi naya customer na ho tab bhi Sahaj badhega. Usne ise un customers ke hisse ke saath padha jo ruke, kyunki ek bada customer kai chhote nuksaan chhupa sakta tha.
+
 ## Woh test jo woh chala nahi sakti thi
 
 Anaya ek idea use karne ka intezaar kar rahi thi. Naye onboarding mein kit developer ko dikha sakta tha ki kya hide hoga. Yeh woh setup khatam hone se pehle dikhata. Use laga ki isse zyada developers setup poora karenge. Woh is idea ko theek se test karna chahti thi.
@@ -113,6 +121,10 @@ March mein ek aur chetavni aayi, ek achhe lagne wale pattern ke roop mein. Jin t
 Karan ne kaha ki shayad. Ya shayad jo teams review ki parwaah karti hain, woh waise bhi tik jaati. Engaged teams dono karti hain. Sochiye jo log chhatri lekar chalte hain aur aasmaan bhi dekhte hain. Chhatri baarish nahi laati. Cause sirf ek randomised test dikhata hai. Baaki sab ek pattern hai jise test karna chahiye. Usne use woh sentence diya jo use bolna chahiye: jo teams X karti hain, woh Y bhi karti hain. "Kyunki" kabhi nahi.
 
 Usne do records ko bhi alag rakha jinhe log aksar jod dete hain. Product events record karte hain ki logon ne kya kiya. Models ne kaise behave kiya, iske records record karte hain ki system ne kya kiya. Yeh traces, timings aur scores hain. Usne unhe ek shared request number se joda. Koi bhi ek se doosre par ja sakta tha, bina unhe mila diye.
+
+Kisi bhi natije par bharosa karne se pehle Imran ne use chaar jaanchein deen. Pehli, baantwara. Unhone aadha-aadha socha tha, aur samooh 52.3 aur 47.7 aaye, sanyog ke hisaab se kahin zyaada asamaan. *Sample ratio mismatch* ka matlab tha ki set-up mein kuch toota hai, isliye natije par bharosa nahi ho sakta tha. Unhone bug dhoondha, ek page jo ek samooh ke liye dheere khulta tha, aur test dobara chalaya.
+
+Doosri, *novelty effect*. Ek naya screen aksar shuru mein bas isliye jeetta hai ki woh naya hai, isliye usne lift ko din-ba-din dekha aur poore hafte chalaye. Teesri, *multiple comparisons*. Bees metrics ke saath, ek sanyog se jeet jaisa dikhega, isliye usne pehle se ek mukhya metric tay kiya. Chauthi, woh tay tareekh par ruki, tab nahi jab number achha dikha.
 
 ## Saar
 
