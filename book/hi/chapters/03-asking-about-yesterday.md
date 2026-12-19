@@ -15,6 +15,7 @@ terms:
   - persona | ek tarah ke user ka passport page. Us user ka chhota sa description, jo sirf interviews mein jo dikha usi se banaya gaya ho | personas
   - problem statement | ek chhota note jo batata hai ki kise dikkat hai, kya hai, aur aaj usse kitna kharch hota hai. Yeh ek ya do sentence ka hota hai | problem statements
   - riskiest assumption | pul ka sabse kamzor takhta. Woh baat jo sach honi hi chahiye taaki aapka idea chale, aur jis par aapko sabse kam yakeen hai, isliye jise sabse pehle test karna hai | riskiest unknown
+  - customer advisory board | school ki parents committee jaisa: niyamit customers ka ek chhota samooh jo har quarter aapse milta hai, shuruaati drafts dekhta hai, aur dikhata hai ki kaun si samasyaayein dohrati hain. Patterns ka strot, vote nahi | 
 ---
 
 Anaya ki users se seekhne ki pehli koshish se do page ke notes mile. Jaankari lagbhag koi nahi mili. Usne support lead Farah Sheikh se aadha ghanta maanga. Support lead woh hai jo customers ko jawaab dene wali team chalati hai. Anaya ne unse do sawaal poochhe.
@@ -72,6 +73,10 @@ Table: Paanch baatcheeton ne kya dikhaya
 Inmein se do baatein khamoshi se nikli. Jab Pooja ne kaha ki bot ne verify karne ko kaha, toh Anaya ne beech mein follow-up nahi poochha. Usne intezaar kiya. Teeno rules mein se yeh sabse mushkil tha. Phir Pooja ne wahi shabd dohraya.
 
 Anaya ne chatbot ka opening message dhoondha. Usmein likha tha: "Verification ke liye kripya apni details share karein." Kisi ne socha hi nahi tha ki yeh sentence kya nyauta deta hai. Woh bas tameez se likh diya gaya tha.
+
+Har call se pehle usne ek chhota form bheja tha, ek *workflow questionnaire*. Usne teen cheezein poochhi thi: chat mein number dikhne par insaan kaun se steps follow karta hai, kaun se tools istemaal karta hai, aur kahan atakta hai. Isse calls "aap kya karte hain?" se nahi, "kyon" se shuru ho sakti thi.
+
+Farah ne baad ke liye ek sujhaav diya: ek *customer advisory board*, chand customers jo har quarter milne ko raazi hon. Anaya ko yeh pasand aaya, ek shart ke saath. Paanch dost jaise customers poora bazaar lag sakte hain, isliye unki raay jaanchne wale patterns hongi, vote nahi.
 
 ## Chat ke peeche ka kaam
 
@@ -148,6 +153,10 @@ Doosra assumption uncertain tha. Lekin 37 flags ko chhaantne mein ek dopahar lag
 Ek pul ke baare mein sochiye. Sabse kamzor takhte ko pehle parakhte hain. Jo assumption serious bhi ho aur uncertain bhi, use *riskiest assumption* kehte hain. Rule chhota hai: pehle usi ko test karo.
 
 Use ek email se test kiya ja sakta tha. Email mein Lakshmi se 30 minute maange gaye, saboot par baat karne ke liye. Usmein yeh bhi poochha gaya ki Anaya ko us par kaam karne ki permission hai ya nahi. Jawaab chaar minute mein aa gaya: Thursday, 3 baje, aur saboot lana, josh nahi.
+
+Farah ne Anaya ke kandhe ke upar se notes padhe aur ek line par ruk gayi. "Yeh kisne kaha?" Line thi "Customers number paste karne se pehle saaf chetavni chahte hain." Anaya ne jaancha. Kisi ne nahi kaha tha. Yeh uski apni vyakhya thi un teen baatcheet ki, jinmein ek insaan ne number paste kiya aur phir maafi maangi.
+
+Isliye usne apne notes do tarah mein baant diye. *Finding* woh hai jo kisi insaan ne kaha ya kiya, baatcheet ka number saath mein. *Hypothesis* us par uski vyakhya hai. Usne har line par F ya H likha. Chaar lines finding ka kapda pehne andaaze nikli, aur woh uski assumptions ki list mein chali gayi. Jo niyam usne rakha woh chhota tha: baatcheet ka number nahi, to finding nahi.
 
 ## Saaraansh
 

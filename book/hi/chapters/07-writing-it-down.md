@@ -25,6 +25,8 @@ terms:
   - quasi-identifier | aisa ishaara jo akela nirdosh hai par doosron ke saath milkar ek insaan ko pehchaan sakta hai, jaise umar, gaon aur ek rare bimari | quasi-identifiers
   - redact | kisi detail ko poori tarah hata dena, jaise use [PAN] shabd se badal kar | redaction
   - mask | kisi detail ka ek hissa chhupana par uski shape rakhna, jaise 98******12 | masking, masked
+  - Working Backwards | party plan karne se pehle nimantran likhne jaisa: agar nimantran feeka lage to party bhi feeki hogi. Poore product ki aadhe page ki ghoshna, customer quote ke saath, requirements se pehle likhi hui | 
+  - definition of done | scooter waapas dene se pehle mechanic ki tick ki hui checklist jaisa: brakes, lights, oil. Ek chhoti list jis par team har story ke liye sahmat hoti hai | 
 ---
 
 Founders ne project ke liye haan kaha, toh Imran Qureshi ne guard ko ek napkin par bana diya. Napkin office ke neeche wali mithai ki dukaan ka tha. Drawing mein chaar minute lage. Baayein taraf ek lamba dabba tha, jis par likha tha "message". Daayein taraf ek lamba dabba, "safe message". Beech mein chaar chhote dabbe ek line mein the. Har dabbe ke neeche teen shabd the.
@@ -74,6 +76,10 @@ Uske baad usne likha ki user chaar situations mein kya dekhega. Tool kaam kare. 
 
 Poore document ko ek sawaal se jaanchte the. Kya koi ajnabi ise bana sakta hai, aur jaan sakta hai ki woh kab khatam kar chuka? Iska jawaab lagbhag poori tarah ek hisse par tika tha.
 
+Requirements se pehle Anaya ne khabar likhi. Ise *Working Backwards* kehte hain. Yeh aadhe page ki ghoshna hai, jaise guard launch ho chuka ho, ek headline jo customer samjhe, samasya par ek paragraph, yeh kaise kaam karta hai us par ek paragraph, aur ek customer ka quote.
+
+Abhi uske paas quote nahi tha. Usne ek likha aur use “imagined” likha. Phir usne Farah ki team se ek asli quote maanga. Asli vaakya uske vaakya se saada tha, aur usne headline ko uske hisaab se dobara likha. Sawaalon ki do lists aayi: ek jo buyer pehle din poochhta, aur doosri apni team ke kathin sawaal. Uske baad hi usne requirements likhe, aur har ek ghoshna ki kisi line ki taraf lautta tha.
+
 ## "Done", jise check kiya ja sake
 
 Teacher ke number dene ke niyam sochiye. "Achhi handwriting" ek ehsaas hai. "Das mein se aath sawaal sahi" jaanchna possible hai. PRD ka sabse zyada kaam karne wala hissa "done" ki shartein hain. Inhe *acceptance criteria* kehte hain. Har shart aisi honi chahiye jise test kiya ja sake. Sabse aam galti hai aisi shart likhna jo test hi nahi ho sakti.
@@ -90,6 +96,8 @@ Table: Acceptance criteria jinhe test nahi kiya ja sakta, aur wahi dobara likhe 
 Pehla dobara likha hua criterion dekhiye. Woh yeh nahi kehta ki har number mil jaayega. Woh sach nahi hota. Woh batata hai ki kitne, kis mein se, aur kis ke saamne naape gaye.
 
 Kuch tools text padhte aur likhte hain. Unke liye "done" ka matlab ek sahi jawaab ka waada nahi hai. Woh ek rate hai. Rate aise examples par naapi jaati hai jinhe kisi ne pehle se mark kar rakha ho. Aur ek limit likhi jaati hai. Rate ko matlab yehi marked examples dete hain. Anaya ke paas abhi woh nahi the. Toh usne ise open-questions list mein capital letters mein likh diya.
+
+Poori team ke liye usne ek *definition of done* jodi: ek chhoti checklist, har story ke liye wahi. Acceptance criteria poore hue the aur Farah ne ise chalte dekha tha. Tests pass hue the. Evaluation set chalaya gaya tha aur score gira nahi tha. Ek asli galat-jawaab wala case aazmaya gaya tha, aur fallback kaam karta tha. Release note likha gaya tha aur metric events chalu the. Usne list Imran ke saath sprint se pehle tay ki, review par nahi.
 
 ## Stories aur ajeeb cases
 
@@ -135,6 +143,8 @@ School mein har do hafte par unit test hota hai, yeh sochiye. Imran ki team *spr
 Estimates (kaam mein kitna time lagega, iska andaaza) zyada mushkil the. Imran bata sakta tha ki 12 digits ke rule mein kitna time lagega. Lekin woh yeh nahi bata sakta tha ki Hinglish mein naam dhoondhne mein kitna lagega. Use khud nahi pata tha ki yeh ho bhi sakta hai ya nahi.
 
 Isliye team ne *time-box* use kiya. Ek cook ko naya pakwaan aazmane ke liye teen din dena, aur ant mein decide karna, aisa sochiye. Time-box ek tay time hota hai, jiske ant mein ek decision hota hai. Yahan woh teen din tha. Agar tab tak asli conversations ke 100 mein se 70 se kam naam mile, toh ruko aur dobara sochiye. Time-box time ke andaaze ko decision ke pal mein badal deta hai.
+
+Pehle pakhwaade ke ant mein unhone ek retrospective kiya, aur Anaya ne use ek dhaancha diya. Pehle, kya pichhli baar ke actions hue the? Phir har insaan ne chupchaap likha ki kya achha gaya, kya nahi, aur kya chaunkaya. Unhone notes ko samoohon mein baanta aur do vishayon par vote kiya. Har vishay ke liye unhone process ke baare mein “kyon” poochha, kisi insaan ke baare mein nahi. Woh do actions ke saath nikle, har ek ka ek owner aur ek tareekh. Imran ne kaha ki lambi list ka matlab bas kuch bhi na chunna hai.
 
 ## Pehle kaagaz
 

@@ -15,6 +15,7 @@ terms:
   - persona | a passport page for one kind of user. A short description of one type of user, built only from what interviews showed | personas
   - problem statement | one short note saying who is hurt, how, and what it costs them today. It is one or two sentences | problem statements
   - riskiest assumption | the weakest plank in a bridge. The thing that must be true for your idea to work, and that you are least sure of, so you test it first | riskiest unknown
+  - customer advisory board | like the parents' committee of a school: a small group of regular customers who meet you every quarter, see early drafts, and show which problems repeat. A source of patterns, not a vote | 
 ---
 
 Anaya's first try at learning from users gave her two pages of notes and almost no facts. She had asked Farah Sheikh, the support lead (the person who runs the team that answers customers), for half an hour. She put two questions to her.
@@ -70,6 +71,10 @@ Table: What the five conversations showed
 Two of these details came out of silences. When Pooja said the bot had asked to verify her, Anaya did not jump in with a follow-up. She waited. That was the hardest of the three rules to follow. Pooja then repeated the exact word.
 
 Anaya went and found the chatbot's opening message. It read: "For verification, please share your details." Nobody had thought about what that sentence invited. It had simply been written to be polite.
+
+Before each call she had sent a short form, a *workflow questionnaire*. It asked three things: the steps the person followed when a number appeared in a chat, the tools they used, and the place where they got stuck. The calls could then start from "why" and not from "what do you do?".
+
+Farah suggested something for later: a *customer advisory board*, a handful of customers who would agree to meet every quarter. Anaya liked it, with one condition. Five friendly customers can sound like the whole market, so their views would be patterns to check and not a vote.
 
 ## The job behind the chat
 
@@ -146,6 +151,10 @@ The second assumption was uncertain. But an afternoon of sorting the thirty-seve
 Think of a bridge. You test the weakest plank first. An assumption that is both severe and uncertain is the *riskiest assumption*. The rule is short: test that one first.
 
 It could be tested with a single email. It asked Lakshmi for thirty minutes to go through the evidence. It also asked whether Anaya was allowed to act on it. The reply came four minutes later: Thursday at 3 p.m., and bring the evidence, not the enthusiasm.
+
+Farah read the notes over Anaya's shoulder and stopped at one line. "Who said this?" The line was "Customers want a clear warning before they paste a number." Anaya checked. Nobody had said it. It was her own explanation of three conversations in which a person had pasted a number and then apologised.
+
+So she split her notes into two kinds. A *finding* is something a person said or did, with the conversation number beside it. A *hypothesis* is her explanation of it. She marked each line F or H. Four lines turned out to be guesses dressed as findings, and they moved to her list of assumptions. The rule she kept was short: no conversation number, no finding.
 
 ## Summary
 

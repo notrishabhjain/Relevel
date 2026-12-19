@@ -16,6 +16,9 @@ terms:
   - RICE | jaise exam ke marks: har option ka ek score, Reach guna Impact guna Confidence, bhaag Effort | 
   - MoSCoW | jaise safar ke liye bag pack karna, cheezon ko Must, Should, Could aur Won't (nahi lenge) mein baantna | 
   - cost of delay | jaise shelf par rakha doodh phat jaata hai; har us hafte ka nuksaan jab tak koi option intezaar karta hai | 
+  - beachhead | ek sena jaisa jo kinare ka ek hissa leti hai, use sambhaalti hai, aur tabhi andar badhti hai. Customers ka pehla chhota samooh jise aap poori tarah jeet sakein, itni achhi tarah ki woh doosron ko batayein | 
+  - ideal customer profile | us shaadi ki guest list jaisa jise aap sach mein bharna chahte hain. Woh customer jo sabse zyaada value paata hai, sabse tezi se khareedta hai aur jise sambhaalna sabse aasaan hai: woh kaun hain, kya unhe dhoondhne par majboor karta hai, woh aaj kya istemaal karte hain, unse kahan mila ja sakta hai | ICP
+  - Kano sorting | train ke safar jaisa: seat ki ummeed hoti hai (basic), tez train jitni tez utni behtar (performance), muft chai jiski ummeed nahi thi woh khushi hai. Yeh features ko is aadhar par baantta hai ki customer unke saath aur unke bina kaisa mehsoos karta hai | Kano analysis
 ---
 
 Har Sunday subah Anaya Dr. Meenakshi Rao ko phone karti thi. Meenakshi ne Anaya ko linguistics padhayi thi, yaani bhasha ka vigyaan. Ab woh Bengaluru mein retire ho chuki thi. March ke aakhri hafte mein Anaya ne apne kaam ki list unhe padhkar sunayi.
@@ -79,6 +82,10 @@ Wedge ke saath ek *North Star* joda gaya. Naav chalane wale ek taare ke sahare c
 
 Yahan sentence yeh tha: messages chat se is tarah nikalte hain ki unmein kuch personal nahi bachta. Number tha aise messages ka share. Number badhta, toh kaam safal ho raha tha. Agar Anaya kabhi khud ko kisi doosre number par behas karte paati, toh woh ruk kar poochhti ki aisa kyun.
 
+Farah ne seedhe kaha. "Wahan se shuru kijiye jahan hum un sabko jeet sakein." Anaya ne ise *beachhead* ke roop mein likha: customers ka pehla chhota samooh jise aap poori tarah jeet sakein, itni achhi tarah ki woh doosron ko batayein. Phir usne us samooh ko *ideal customer profile* ke roop mein likha. Woh ek lender tha jismein bade shehar mein bees se do sau staff the, ek customer chat jo identity numbers sambhaalti thi, haal ka audit finding ya tyohaar ka peak jo unhe dhoondhne par majboor karta, aur ek weekend ke engineers use set up karne ke liye.
+
+Usne ise parakha. Kya woh das asli companies ke naam bata sakti thi? Kya woh is mahine unse mil sakti thi? Kya unhe bina bataye samasya mehsoos hoti thi? Pehle do ka jawaab haan tha aur teesre ka shaayad, aur shuru karne ke liye itna kaafi tha. Page ke peechhe usne agla samooh likha, taaki beachhead ek pinjra na ban jaaye.
+
 ## Product ka naam
 
 Farah ne project ke baare mein suna, aur Anaya ke desk par ruki. Usne kaha, sab ise "privacy wali cheez" keh rahe hain. Agar ise ek sahi naam nahi mila, toh woh wahi naam pa legi jo meeting mein sabse pehle bola jaayega. Jaise bachche ko wahi nickname mil jaata hai jo sabse pehle koi bol de.
@@ -119,6 +126,10 @@ Doosre logon ke saath scope par sahmati banane ke liye ek doosra tareeka behtar 
 Anaya ke Must the greeting aur fixed-shape numbers dhoondhne wala hissa. Should the naam aur pate. Could the photos. Saal ke Won't the: India ki doosri languages, voice notes, browser version, aur Sahaj ke bahar kisi ko bechna. Imran ne aakhri column do baar padha. Usne kaha ki yeh pehli Won't list hai jo sharmaati nahi.
 
 Ek aur idea ek finance wale dost se aaya. *Cost of delay* woh hai jo aap har us hafte khote hain jab tak koi option intezaar karta hai. Yeh shelf par rakhe doodh ke phatne jaisa hai. Zyadatar items ke liye jawaab tha "thoda". Greeting ke liye jawaab tha: customers se unki details maangne ka ek aur hafta. Bas isi se greeting sabse aage aa gayi, bina aur hisaab ke.
+
+Imran ko ranking ke baare mein ek aur chinta thi. Animated warning ka score us greeting ke fix se zyaada tha jo customers se "details" maangti thi. Anaya ne das customers se har feature ke baare mein do sawaal poochhe: agar yeh ho to aap kaisa mehsoos karenge, aur agar yeh na ho to kaisa mehsoos karenge?
+
+Greeting ka fix ek *basic* tha, jiske liye koi shukriya nahi kehta aur jiske chhootne par koi maaf nahi karta. Animation ek *delighter* tha. Yeh *Kano sorting* tha, aur isne uska kram badal diya. Usne pehle chhuta hua basic theek kiya, phir woh feature jise customers tulna kar sakte the, aur ek delighter aakhir ke liye rakha.
 
 ## Saaraansh
 

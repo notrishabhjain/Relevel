@@ -175,6 +175,24 @@ for (const [id, want] of [
   ok(rd.heads.join('|') === 'In the real world|Research|Learn it hands-on' && rd.learn >= 3, id + ': goes deeper with the real world, the research and three or more hands-on lessons', JSON.stringify(rd));
 }
 
+/* The product chapters' new hands-on cells (Dec 2026): each is found by its own first line, run on its own, and must print what its box promises. */
+console.log('\n— the product chapters’ new cells run, and print what they promise —');
+{
+  await page.goto(BASE + '/app/'); await page.evaluate(() => { window.STORE.S.lessonAll = true; window.STORE.flush(); });
+  for (const [id, mark, re] of [
+    ['b3', 'planned_share', /split: 52\.3% \/ 47\.7%[\s\S]*chi-square: 21\.2[\s\S]*p-value: 0\.000004[\s\S]*sample ratio mismatch: do not trust this test/],
+    ['b6', 'weight = {"paid"', /20\.0 points from\s+4 reports: export fails[\s\S]*7\.0 points from\s+3 reports: slow first answer[\s\S]*6\.0 points from\s+1 reports: wrong refund date/],
+    ['ch19pm', 'vague = [', /line 1: vague[\s\S]*line 3: specific[\s\S]*line 4: vague/]]) {
+    await page.goto(BASE + '/app/#/ch/' + id);
+    await page.waitForSelector('.prose .pycell');
+    const at = await page.evaluate(m => [...document.querySelectorAll('.prose .pycell')].findIndex(c => [...c.querySelectorAll('textarea')].some(t => t.value.includes(m))), mark);
+    ok(at >= 0, id + ': the new cell is in the chapter');
+    const cell = page.locator('.prose .pycell').nth(Math.max(0, at));
+    const out = await runCell(cell);
+    ok(re.test(out) && !/Traceback/.test(out), id + ': the new cell runs and prints what the chapter says', out.slice(0, 300));
+  }
+}
+
 console.log('\n— the course’s code runs unchanged —');
 await page.goto(BASE + '/app/#/workbench');
 await page.waitForSelector('.pyscratch textarea');

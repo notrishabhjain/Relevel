@@ -15,6 +15,9 @@ terms:
   - contribution margin | customer ke diye har rupaye mein se, customer ke saath badhne wale costs ke baad, jo bachta hai. Samajhiye khane ki plate, saamaan ka paisa dene ke baad | 
   - flywheel | ek bhaari pahiye jaisa jo ek baar dhakka dene par ghoomta rehta hai. Product use karne se behtar hota hai, aur isse aur use aata hai. Workflow wala kisam aksar sabse mazboot hota hai | flywheels
   - gross margin | dukaandaar ke munafe jaisa, maal ka paisa dene ke baad. Yeh kamayi minus product deliver karne ka seedha cost hai. AI products mein is cost ka bada hissa aksar model ya hosting ka bill hota hai | 
+  - value metric | is baat jaisa ki darzi har shirt, har ghante ya har meter kapde ke hisaab se paisa leta hai. Woh unit jis par keemat bani hai. Yeh value badhne par badhna chahiye, pehle se samajh aane layak ho, dono taraf se naapi ja sake, aur aapke costs ke saath chale | 
+  - business model canvas | ek panna jo dikhata hai ki chai ki dukaan kaise kamaati hai: kaun khareedta hai, unhe kya milta hai, aap untak kaise pahunchte hain, aap kis cheez ka paisa dete hain. Poore business ke liye nau dabbe, saboot ek rang mein aur andaaze doosre mein | 
+  - lean canvas | wahi ek page ka naksha, ek aise product ke liye dobara likha hua jiske abhi customers nahi hain. Yeh partners aur resources ki jagah problem, solution, key metrics aur unfair advantage rakhta hai | 
 ---
 
 Defence ke baad partner ka technical lead, Mr. Menon, seedhiyon par bola. Uska ek haath railing par tha. Usne poochha, "Guard mujhe kitne ka padega?" Defence ke baad ke teen hafton mein woh do baar demo page dekhne wapas aaya tha. Ek baar apne do colleagues ko bhi laaya tha. Usne woh sawaal aise poocha jaise koi poori dopahar use dabaye baitha ho.
@@ -46,6 +49,10 @@ Woh ek vendor ko lagbhag 35,000 rupaye mahine deta tha. Vendor woh company hai j
 
 Vendor ka approval head of compliance ne sign kiya tha. Yeh woh insaan hai jo dekhta hai ki rules maane jaa rahe hain. Yeh sab facts the. Pichhla kharch saboot hai. Aage ki chaah saboot nahi hai.
 
+Us raat usne poora business ek page par banaya, nau dabbon wala ek *business model canvas*. Jin dabbon ke liye uske paas saboot tha unhe usne neele pen se bhara aur andaazon ko pencil se. Bahut saara pencil tha. Imran ne, jise itne naye product ke liye chhota roop pasand tha, ise ek *lean canvas* ke roop mein dobara banaya, jo partners aur resources ki jagah problem, solution, key metrics aur ek unfair advantage rakhta hai.
+
+Pencil wale dabbe uski test list ban gaye. Cost ka dabba usne neele mein likha, kyunki model calls, hosting aur galat jawaab jaanchne wale log pehle se bills par the.
+
 ## Ceiling aur floor
 
 Bazaar mein mol-bhaav ko sochiye. Dukaandaar apne maal ki laagat se neeche nahi jaayega. Grahak agli dukaan se zyada nahi dega. Anaya ki price in dono ke beech honi thi.
@@ -68,6 +75,10 @@ Table: Charge karne ke chaar tareeke
 | *Outcome pricing* | Har successful result ka ek charge | Price value ke saath chalta hai | Buyer aur seller ko tay karna padta hai ki success kya hai, aur use bina behes ke naapna padta hai. Har verified clean message par price kisi din mumkin ho sakti thi, abhi nahi thi |
 | *Hybrid pricing* | Ek platform fee jisme kuch use shamil hai, phir uske upar ek rate | Buyer ke paas budget ke liye ek number hota hai, aur seller ka margin bacha rehta hai | Price samjhana zyada mushkil hai |
 
+Chaaron tareekon ke neeche ek aur choice thi: theek-theek kya ginna hai. Anaya ne ise *value metric* kaha, woh unit jis par keemat bani hai. Usne har ummeedwaar ko chaar sawaalon se parakha. Kya value badhne par yeh badhta hai? Kya customer ise pehle se samajh sakta hai? Kya dono taraf ise naap sakti hain? Kya yeh Sahaj ke costs ke saath chalta hai?
+
+Per seat aakhri sawaal mein fail hua, kyunki ek heavy user ko sambhaalna das guna mehnga tha. Per message doosre mein fail hua, kyunki Mr. Menon apna mahina nahi bata sakte the. “Per resolved case” zyaada mein pass hua, par tabhi jab dono taraf likh lein ki “resolved” ka matlab kya hai.
+
 ## Woh row jo zyadatar price lists mein nahi hoti
 
 Chai ki tapri ko sochiye. Chai-patti laagat ka sirf ek hissa hai. Doodh, gas, cups aur chai dene wala ladka bhi hai. Anaya ne sab ginaa. Uske paas Imran ke cost figures the. Usne ek customer ko ek mahine serve karne ka poora cost likha, sirf model ka bill nahi. Usmein model aur hosting thi (woh computers jo product chalate hain). Records aur traces ki storage thi (har step ke logs). Aur customer ko onboard karne (set up karne) aur sawaalon ka jawaab dene wale insaan ka time bhi tha. Use samajh aa raha tha ki support ka cost aksar machine se zyada hota hai. Usne hisaab teen baar kiya, low, base aur high usage par.
@@ -84,6 +95,8 @@ Jis margin ko woh nikaal rahi thi, use *contribution margin* kehte hain. Custome
 Imran ka rule tha ki har baar low, base aur high teeno model kijiye. Margin ki zyadatar problems sirf aakhri row mein dikhti hain.
 
 Isliye usne price ko hybrid mein dobara banaya. 24,000 rupaye mahine mein 100,000 messages shamil honge. Uske baad har 100,000 ke 9,000 lagenge. 10 lakh messages par customer ek lakh se thoda zyada deta. Uska margin 44 percent hota. Ab bill us value ke saath chalta tha jo customer ko mil rahi thi. Customer ke badhne par uska margin phisalna band ho gaya.
+
+Imran ne sujhaya ki number bhejne se pehle use test kar lein. Keemat tab tak andaaza hai jab tak koi customer usse na mile. Anaya ne sirf naye prospects par ek chhota test plan kiya, jismein do price pages random chune gaye samoohon ko dikhaye gaye. Usne pehle se tay kiya ki kya faisla karega: har visitor se revenue aur ek mahine baad bhi pay karne walon ki sankhya, sign-ups nahi, kyunki kam keemat lagbhag hamesha sign-ups jeetati hai. Aur usne ek farsh tay kiya. Koi bhi test keemat ek customer ko sambhaalne ke cost se neeche nahi hogi.
 
 ## Woh buyer jo tender likhta hai
 
