@@ -259,7 +259,7 @@
       lang: document.body.getAttribute('data-lang') === 'hi' ? 'hi' : 'en', week: wk, stops: stops, compact: true, extras: true,
       /* the same "Up next" card as the app's Today page: the stop in its own words, one button,
          the warm-up one tap away; goals and pictures wait in the lesson and the topics below */
-      info: function (s) { var o = TR.info[s.id] || {}; return { blurb: o.b || o.s, quiz: o.q, pred: o.p, keep: o.k, ask: o.a }; },
+      info: function (s) { var o = TR.info[s.id] || {}; return { blurb: o.b || o.s, quiz: o.q, pred: o.p, keep: o.k, ask: o.a, fresh: o.fresh }; },
       onDone: P ? function (s, on) { doStep(s.step, on); } : null
     });
   }

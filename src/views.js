@@ -111,6 +111,7 @@ function dashboard(){
      home is the step they are on, and a way to see the rest. */
   if(window.FOCUS_CARD && !window.HOME_ALL()){
     const f=h('div',{class:'wrap today'});
+    if(window.TUTOR&&window.TUTOR.banner){ const bn=window.TUTOR.banner(); if(bn) f.appendChild(bn); }
     const fc=window.FOCUS_CARD(); if(fc) f.appendChild(fc);
     if(window.TUTOR&&window.TUTOR.today) f.appendChild(window.TUTOR.today());
     f.appendChild(h('p',{class:'fall'},[h('button',{class:'linkbtn showall',onclick:()=>window.HOME_ALL(true)},TR('See the whole course')+' \u203a')]));
@@ -119,6 +120,7 @@ function dashboard(){
   if(window.HOME_ALL) w.appendChild(h('p',{class:'fall'},[h('button',{class:'linkbtn onestep',onclick:()=>window.HOME_ALL(false)},'\u2039 '+TR('Back to one step at a time'))]));
   /* what this page is for, in one line (Phase 5.3) */
   w.appendChild(h('p',{class:'signpost home',text:TR('This is your home. It shows your next step, and one progress bar for the app, the book and the worksheet together.')}));
+  if(window.TUTOR&&window.TUTOR.banner){ const bn=window.TUTOR.banner(); if(bn) w.appendChild(bn); }
   w.appendChild(resumePanel(st, eng));
   if(window.TUTOR&&window.TUTOR.today) w.appendChild(window.TUTOR.today());
   /* one progress bar across the app, the book and the worksheet (Phase 5.1) */

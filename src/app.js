@@ -301,6 +301,15 @@ window.T=T;
    that remembers its edits and its place in the course. Null outside a page
    that runs code. */
 let CTX=null;
+/* A section added in Dec 2026 (src/data/whatsnew.mjs) is marked, and says what to do with it. */
+const newSection=hd=>CTX&&window.WHATSNEW?window.WHATSNEW.sections.find(s=>s.ch===CTX.ch&&s.head===hd):null;
+function newBar(ns){
+  return h('div',{class:'newbar'},[
+    h('p',{class:'nbdo'},[h('b',{text:T('Try it')+': '}),T(ns.do)]),
+    h('p',{class:'nbact'},[
+      h('a',{class:'sm',href:'#/tutor/'+ns.ch+'?topic='+encodeURIComponent(ns.head),text:T('Ask the tutor about this')+' \u2192'}),
+      h('a',{class:'sm',href:'#/skill/'+ns.skill,text:T('Practise this')+' \u2192'})])]);
+}
 const hashOf=s=>{ let x=5381; for(let i=0;i<s.length;i++) x=((x<<5)+x+s.charCodeAt(i))|0; return (x>>>0).toString(36); };
 function blocks(list){
   const f=document.createDocumentFragment();
@@ -310,7 +319,11 @@ function blocks(list){
     /* A section heading inside the story. Chapters were one unbroken stream of
        paragraphs; a reader who stops halfway finds their place by scanning
        headings, which is how every technical book is laid out. */
-    else if(k==='h')f.appendChild(h('h3',{class:'sh','data-sec':String(r[0]).replace(/<[^>]+>/g,''),html:T(r[0])}));
+    else if(k==='h'){
+      const hd=String(r[0]).replace(/<[^>]+>/g,''), ns=newSection(hd);
+      f.appendChild(h('h3',{class:'sh'+(ns?' isnew':''),id:ns?window.WN.id(ns):null,'data-new':ns?T('New'):null,'data-sec':hd,html:T(r[0])}));
+      if(ns) f.appendChild(newBar(ns));
+    }
     else if(k==='key')f.appendChild(h('div',{class:'keyline',html:T(r[0])}));
     else if(k==='c')f.appendChild(h('div',{class:'callout'},[h('span',{class:'lbl',text:T(r[0])}),h('p',{html:T(r[1])})]));
     else if(k==='l')f.appendChild(h('ul',{class:'bul'},Tl(r[0]).map(i=>h('li',{html:i}))));
@@ -1164,6 +1177,7 @@ function trailInfo(st){
   const keep=(c.plan&&c.plan.artifact)||(c.capstone&&c.capstone.title); if(keep) o.keep=T(keep);
   const ask=c.ask||(window.ASK||{})[c.id]; if(ask) o.ask=ask.map(q=>T(q));
   if((c.takeaway||[]).length) o.goals=c.takeaway.slice(0,4).map(t=>T(t));
+  { const nw=window.WN?window.WN.of(c.id):[]; if(nw.length) o.fresh=nw.map(s=>({h:T(s.head),d:T(s.do),href:'#/ch/'+c.id+'#'+window.WN.id(s)})); }
   const f=((window.FIGPLACE||{})[c.id]||[])[0]; if(f) o.fig=f[0];
   const all=(window.ENG&&window.ENG.ITEMS)||[], ids=(c.story||[]).filter(b=>Array.isArray(b)&&b[0]==='q').flatMap(b=>b.slice(1).flat());
   const mcq=ids.map(id=>all.find(i=>i.id===id)).filter(i=>i&&i.type==='mcq'&&typeof i.ans==='number'&&Array.isArray(i.opts)).sort((x,y)=>x.diff-y.diff);
@@ -1278,6 +1292,10 @@ function renderChapter(c){
     /* on a phone the summary shows three lines; a tap shows the rest */
     h('p',{class:'concept',text:T(c.concept),onclick:e=>e.currentTarget.classList.toggle('open')}),
     h('a',{class:'tutorchip',href:'#/tutor/'+c.id,text:T('Learn this chapter by questions, with an AI tutor')+' \u2192'})]));
+  { const nw=window.WN?window.WN.of(c.id):[];
+    if(nw.length) w.appendChild(h('section',{class:'newhere','aria-label':T('New in this chapter')},[
+      h('span',{class:'cplbl',text:T('New in this chapter')}),
+      h('ul',{},nw.map(s=>h('li',{},[h('a',{href:'#/ch/'+c.id+'#'+window.WN.id(s),text:T(s.head)}),h('span',{class:'dim small',text:' \u00b7 '+T(s.do)})])))])); }
   /* where you are in the machine: the hop, the pass, and why the idea exists.
      Useful context, so it waits in "More about this chapter" (Dec 2026 UX audit). */
   if(window.ATLASUI){ const ap=window.ATLASUI.pill(c); if(ap) w.appendChild(h('div',{class:'atlasline'},[ap])); }
@@ -1834,7 +1852,7 @@ function leanTop(w,c){
   const pre=[]; for(const n of [...w.children]){ if(n===story) break; pre.push(n); }
   const has=(n,k)=>n.classList&&n.classList.contains(k);
   /* the head, the goals, what you keep, and the one-line "Already know this?" test-out stay in view */
-  const keep=new Set(pre.filter(n=>['chead','learn','keepline','synth','lessonswitch','selfcheck'].some(k=>has(n,k))));
+  const keep=new Set(pre.filter(n=>['chead','learn','keepline','synth','lessonswitch','selfcheck','newhere'].some(k=>has(n,k))));
   const opener=pre.find(n=>has(n,'opener'));
   const info=h('details',{class:'chinfo'},[h('summary',{text:T('More about this chapter: the story, a quick refresher, where it fits')})]);
   const body=h('div',{class:'chinfobody'}); info.appendChild(body);
@@ -3530,6 +3548,10 @@ function renderRail(){
     h('a',{href:'#/',style:'text-decoration:none;color:inherit'},[h('h1',{text:'AI From Zero'})]),
     h('a',{class:'prog',href:'#/',style:'display:block;text-decoration:none;color:inherit'},[h('div',{class:'bar'},[h('i',{style:'width:'+(pr?pr.pct:0)+'%'})]),
       h('span',{class:'pct',text:pr?progressText(pr):''})])]));
+  /* what is new, one tap from anywhere (Dec 2026) */
+  if(window.WHATSNEW) r.appendChild(h('a',{class:'railnewpill',href:'#/new'},[
+    h('span',{class:'rnstar',html:window.FIGS&&window.FIGS.iconSvg?window.FIGS.iconSvg('star','rnsvg'):''}),
+    h('span',{text:T('What’s new')}),h('b',{text:String(window.WHATSNEW.sections.length)})]));
   /* line icons in the menu, not text symbols (Dec 2026, "make it welcoming") */
   const ico=n=>window.FIGS&&window.FIGS.iconSvg?window.FIGS.iconSvg(n,'navsvg'):'';
   const here0='#'+(location.hash.split('#')[1]||'/');
@@ -4275,10 +4297,35 @@ function pageEvidence(){
 
 
 const V=()=>window.VIEWS;
+/* What's new (Dec 2026): every recent addition, grouped by chapter, with one thing to do with each. */
+function pageNew(){
+  const W=window.WHATSNEW, w=h('div',{class:'wrap newpage'});
+  w.appendChild(h('header',{class:'phead'},[
+    h('div',{class:'eyebrow'},[h('span',{text:T('Learn')}),h('span',{class:'dot'}),h('span',{text:T(W.date)})]),
+    h('h1',{text:T('What’s new')}),
+    h('p',{text:T('Everything added to the course lately, with one thing to do with each. Tap a title to open the section.')})]));
+  const byCh=[]; W.sections.forEach(s=>{ let g=byCh.find(x=>x.ch===s.ch); if(!g){g={ch:s.ch,items:[]};byCh.push(g);} g.items.push(s); });
+  w.appendChild(h('h2',{text:T('New sections in the chapters')+' ('+W.sections.length+')'}));
+  byCh.forEach(g=>{ const c=byId[g.ch]; if(!c) return;
+    w.appendChild(h('div',{class:'nwchap'},[
+      h('h3',{},[h('a',{href:'#/ch/'+c.id,text:c.num+'. '+T(c.title)})]),
+      h('ul',{class:'nwlist'},g.items.map(s=>h('li',{},[
+        h('a',{class:'nwhead',href:'#/ch/'+c.id+'#'+window.WN.id(s),text:T(s.head)}),
+        h('p',{class:'dim small',text:T('Try it')+': '+T(s.do)}),
+        h('p',{class:'nbact'},[
+          h('a',{class:'sm',href:'#/ch/'+c.id+'#'+window.WN.id(s),text:T('Open the section')+' \u2192'}),
+          h('a',{class:'sm',href:'#/tutor/'+c.id+'?topic='+encodeURIComponent(s.head),text:T('Ask the tutor about this')+' \u2192'}),
+          h('a',{class:'sm',href:'#/skill/'+s.skill,text:T('Practise this')+' \u2192'})])])))]));});
+  w.appendChild(h('h2',{text:T('Study tools')}));
+  w.appendChild(h('div',{class:'nwtools'},W.tools.map(t=>h('div',{class:'lhcard'},[
+    h('h3',{text:T(t.title)}),h('p',{text:T(t.body)}),h('a',{class:'sm',href:t.href,text:T(t.cta)+' \u2192'})]))));
+  w.appendChild(h('p',{class:'dim small'},[T('The worksheet shows the same new sections under each topic.')+' ',h('a',{href:(S.lang==='hi'?'/worksheet/hi/':'/worksheet/'),text:T('Open the worksheet')+' \u2192'})]));
+  return w;
+}
 /* the boss levels (src/play.js): #/scenarios, or #/scenarios/<id> to play one */
 function pageScenarios(){ const sub=(location.hash.match(/^#\/scenarios\/([\w-]+)/)||[])[1]; return window.PLAYUI?window.PLAYUI.scenarios(sub):h('div'); }
 const ROUTES={'':()=>V().dashboard(),'library':pageHome,'start':pageStart,'scenarios':pageScenarios,
-  'skills':()=>V().skills(),'tutor':()=>window.TUTOR.page(location.hash.replace(/^#\/tutor\/?/,'').split(/[?#]/)[0]),'analytics':()=>V().analytics(),
+  'skills':()=>V().skills(),'tutor':()=>window.TUTOR.page(location.hash.replace(/^#\/tutor\/?/,'').split('#')[0]),'new':pageNew,'analytics':()=>V().analytics(),
   'exercises':()=>V().exercises(),'processes':()=>V().processes(),
   'setup':pageSetup,'install':pageInstall,'language':pageLanguage,
   'workbench':()=>window.PY.page(),'playground':()=>window.PLAYGROUND.page(),
@@ -4289,7 +4336,7 @@ const ROUTES={'':()=>V().dashboard(),'library':pageHome,'start':pageStart,'scena
   'decisions':pageDecisionLog,'failures':pageFailureLog,
   'progress':pageProgress,'labs':pageLabs,'paths':pagePaths,'placement':pagePlacement,'offline':pageOffline,'data':()=>V().data(),
   'studio':()=>window.STUDIO.studio([])};
-const CRUMB={'':'Today','tutor':'AI tutor','scenarios':'Boss levels','interview':'Interview practice','library':'The course · by part','start':'The course · by week','skills':'My skills','analytics':'How I am doing over time',
+const CRUMB={'':'Today','tutor':'AI tutor','new':'What’s new','scenarios':'Boss levels','interview':'Interview practice','library':'The course · by part','start':'The course · by week','skills':'My skills','analytics':'How I am doing over time',
   'exercises':'Longer exercises','processes':'Repeatable work routines','practice':'Practice','skill':'Skill',
   'data':'My data and backups','studio':'Edit this course','install':'Install on iPad or phone',
   'language':'Language','setup':'Connect a model','workbench':'Workbench','playground':'Playground','sheets':'Sheets','appendix':'Worksheet, question bank, sources','project':'Your project',
@@ -4369,7 +4416,7 @@ function route(){
   /* a secondary hash (#/exercises#E01) targets an element on the rendered page */
   const anchor=location.hash.split('#')[2];
   if(anchor){const el=document.getElementById(anchor);
-    if(el){if(window.LESSON_REVEAL)window.LESSON_REVEAL(el);for(let a=el;a;a=a.parentElement){if(a.tagName==='DETAILS')a.open=true;}el.scrollIntoView({block:'start'});return;}}
+    if(el){if(window.LESSON_REVEAL)window.LESSON_REVEAL(el);for(let a=el;a;a=a.parentElement){if(a.tagName==='DETAILS')a.open=true;}el.scrollIntoView({block:'start'});const h0=location.hash;[500,1500].forEach(ms=>setTimeout(()=>{if(location.hash===h0&&el.isConnected)el.scrollIntoView({block:'start'});},ms));return;}}
   window.scrollTo(0,0);
   try{renderNextBar();}catch(e){}
 }

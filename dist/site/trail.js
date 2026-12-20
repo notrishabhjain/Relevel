@@ -49,7 +49,7 @@
       ship: 'By the end of this week you will have', progress: '{d} of {n} stops done',
       weekDone: 'Week {n} is done. Well done.', weekDoneTip: 'Your next week opens as soon as you start its first stop.',
       marked: 'Marked as done:', undo: 'Undo', prev: 'Previous stop', next: 'Next stop', min: 'min', h: 'h', trail: 'The stops of this week',
-      keep: 'You keep', ask: 'Take it to work: three questions for your team',
+      keep: 'You keep', fresh: 'New in this topic', freshGo: 'Open in the app', ask: 'Take it to work: three questions for your team',
       upNext: 'Up next', later: 'Later this week', lookUp: 'Write your three lines here', warmUp: 'Warm up with one question first', predUp: 'Before you start, make a guess', optional: 'optional'
     },
     hi: {
@@ -66,7 +66,7 @@
       ship: 'Is hafte ke end tak aapke paas hoga', progress: '{n} mein se {d} stop ho gaye',
       weekDone: 'Hafta {n} poora hua. Shabaash.', weekDoneTip: 'Agla hafta uska pehla stop shuru karte hi khul jaata hai.',
       marked: 'Ho gaya mark kiya:', undo: 'Undo', prev: 'Pichhla stop', next: 'Agla stop', min: 'min', h: 'ghante', trail: 'Is hafte ke stop',
-      keep: 'Aapke paas rahega', ask: 'Kaam par le jaaiye: team ke liye teen sawaal',
+      keep: 'Aapke paas rahega', fresh: 'Is topic mein naya', freshGo: 'App mein kholiye', ask: 'Kaam par le jaaiye: team ke liye teen sawaal',
       upNext: 'Aage yeh', later: 'Is hafte baad mein', lookUp: 'Apni teen lines yahan likhiye', warmUp: 'Pehle ek sawaal se warm-up kijiye', predUp: 'Shuru karne se pehle ek guess lagaiye', optional: 'optional'
     }
   };
@@ -286,6 +286,7 @@
     if (duo.childNodes.length) { if (duo.childNodes.length > 1) duo.classList.add('two'); card.appendChild(duo); }
 
     /* what you keep, and three questions to take to work (Dec 2026) */
+    if (inf.fresh && inf.fresh.length) card.appendChild(freshBox(inf.fresh, L));
     if (inf.keep) card.appendChild(el('p', 'tr-keep', icon('doc', 'tr-ksvg') + '<span><b>' + esc(L.keep) + ':</b> ' + rich(inf.keep) + '</span>'));
     if (inf.ask && inf.ask.length) card.appendChild(el('details', 'tr-ask', '<summary>' + icon('chat', 'tr-ksvg') + '<span>' + esc(L.ask) + '</span></summary><ol>' + inf.ask.map(function (q) { return '<li>' + esc(q) + '</li>'; }).join('') + '</ol>'));
 
@@ -349,6 +350,7 @@
     }
     /* the worksheet is the page you print and take to work: it keeps what you keep, and the team questions, one line each */
     if (cfg.extras) {
+      if (inf.fresh && inf.fresh.length) card.appendChild(freshBox(inf.fresh, L));
       if (inf.keep) card.appendChild(el('p', 'tr-keep', icon('doc', 'tr-ksvg') + '<span><b>' + esc(L.keep) + ':</b> ' + rich(inf.keep) + '</span>'));
       if (inf.ask && inf.ask.length) card.appendChild(el('details', 'tr-ask', '<summary>' + icon('chat', 'tr-ksvg') + '<span>' + esc(L.ask) + '</span></summary><ol>' + inf.ask.map(function (q) { return '<li>' + esc(q) + '</li>'; }).join('') + '</ol>'));
     }
@@ -362,6 +364,12 @@
   }
 
   /* a warm-up question that answers back at once */
+  /* what was added to this chapter lately, each with one thing to do (Dec 2026) */
+  function freshBox(items, L) {
+    var box = el('div', 'tr-fresh', '<b class="tr-fh">' + icon('bolt', 'tr-ksvg') + '<span>' + esc(L.fresh) + '</span></b>');
+    var ul = el('ul'); items.forEach(function (x) { ul.appendChild(el('li', null, '<a href="' + esc(x.href) + '"><b>' + esc(x.h) + '</b></a><span> ' + esc(x.d) + '</span>')); });
+    box.appendChild(ul); return box;
+  }
   function quiz(s, q, mem, L) {
     var box = el('div', 'tr-quiz');
     box.appendChild(el('div', 'tr-sh', '<b>' + esc(L.warm) + '</b>'));
@@ -498,6 +506,7 @@
     '.tr-nav{margin-left:auto;display:flex;gap:.35rem}.tr-nav button{width:2.3rem;height:2.3rem;border-radius:50%;border:1px solid var(--tl);background:var(--tb);color:var(--ti);font-size:1.2rem;line-height:1;cursor:pointer;padding:0}.tr-nav button:disabled{opacity:.35;cursor:default}' +
     '@media (max-width:560px){.tr-ch{grid-template-columns:1fr}.tr-blob{width:3.2rem;height:3.2rem}.tr-act{gap:.5rem}.tr-go,.tr-done{flex:1 1 100%;text-align:center}.tr-nav{margin:0 auto}}' +
     '.tr-ship{display:flex;gap:.55rem;align-items:flex-start;margin:.9rem 0 0;font-size:.88rem;line-height:1.5;color:var(--ti2)}.tr-ship-svg{flex:none;width:20px;height:20px;fill:none;stroke:var(--ta);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;margin-top:.1rem}' +
+    '.tr-fresh{margin:.9rem 0 0;padding:.6rem .8rem;border:1px solid var(--ta,#c2410c);border-left-width:4px;border-radius:10px;background:var(--tsunk,rgba(194,65,12,.06));font-size:.88rem}.tr-fh{display:flex;gap:.4rem;align-items:center;margin-bottom:.3rem}.tr-fresh ul{margin:0;padding-left:1.1rem;display:grid;gap:.3rem}.tr-fresh a{color:inherit}' +
     '.tr-keep{display:flex;gap:.5rem;align-items:flex-start;margin:.9rem 0 0;font-size:.88rem;color:var(--ti2)}' +
     '.tr-ksvg{flex:none;width:18px;height:18px;fill:none;stroke:var(--ta);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;margin-top:.1rem}' +
     '.tr-ask{margin:.6rem 0 0;font-size:.88rem}.tr-ask summary{display:flex;gap:.5rem;align-items:center;cursor:pointer;color:var(--ti2);list-style:none}.tr-ask summary::-webkit-details-marker{display:none}' +

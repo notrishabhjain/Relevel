@@ -93,6 +93,7 @@ function system(c, st, hi, mode){
     g.map((x,i)=>(i+1)+'. '+x).join('\n'),
     'The learner says they are '+['new to this chapter','someone who has heard of it','someone who has used it'][Math.max(0,Math.min(2,st.start||0))]+'. Start your first question about one step above that.',
     know(c),
+    st.focus?'The learner opened this from one part of the chapter: "'+st.focus+'". Start your questions there.':'',
     'Teach by asking, not by lecturing.',
     '- Ask exactly ONE question at a time, then stop. No hints and no sample answers after the question.',
     '- Start with three short questions, easy to hard, before you teach anything, to see where the learner is.',
@@ -108,7 +109,7 @@ function system(c, st, hi, mode){
     'Current levels for the goals above, in order: ['+g.map((_,i)=>st.lv[i]||0).join(', ')+']. Learner turns so far: '+st.turns+'.',
     'End EVERY reply with one last line, exactly in this form and nothing after it:',
     'STATE: {"levels":['+g.map(()=>'n').join(',')+']}   (n is the current level, an integer 0 to 5)'
-  ].join('\n');
+  ].filter(Boolean).join('\n');
 }
 
 /* Pull the STATE line off a reply. Levels move slowly: at most one step up per
@@ -150,8 +151,8 @@ async function ask(c, st, userText, instruction, mode){
   return {text:t};
 }
 
-function panel(c){
-  const st=session(c.id), g=goals(c);
+function panel(c, opts){
+  const st=session(c.id), g=goals(c), topic=opts&&opts.topic;
   const box=h('div',{class:'tutor'});
   const log=h('div',{class:'tlog','aria-live':'polite'});
   const tools=h('div',{class:'ttools'});
@@ -168,10 +169,11 @@ function panel(c){
   function chooser(){
     box.innerHTML='';
     box.append(
+      topic?h('p',{class:'tfocus'},[h('b',{text:T('Focus')+': '}),T(topic)]):null,
       h('p',{class:'prose',text:T('Do you want a quick answer, or should I teach this chapter properly?')}),
       h('div',{class:'ttools'},[
-        h('button',{class:'sm',type:'button',onclick:()=>{st.mode='quick';save();session_ui();}},T('Quick answer')),
-        h('button',{class:'primary',type:'button',onclick:()=>startLevel()},T('Teach me properly'))]),
+        h('button',{class:'sm',type:'button',onclick:()=>{st.mode='quick';if(topic)st.focus=topic;save();session_ui();}},T('Quick answer')),
+        h('button',{class:'primary',type:'button',onclick:()=>{if(topic)st.focus=topic;startLevel();}},T('Teach me properly'))]),
       h('p',{class:'dim small',text:T('Teaching means I ask, you answer, one question at a time, and your levels are earned. A quick answer is just an explanation.')}));
   }
   /* Before the first question: where does the learner think they are? It sets
@@ -217,6 +219,8 @@ function panel(c){
       tools.appendChild(h('button',{class:'sm',type:'button',onclick:()=>{showMap();mapEl.hidden=false;}},T('Show progress')));
       box.append(tools);
     }
+    if(topic&&st.focus!==topic&&teach) tools.appendChild(h('button',{class:'primary',type:'button',onclick:()=>{st.focus=topic;save();session_ui();turn('','Now focus on this part of the chapter: "'+topic+'". Ask one short question about it.',true);}},T('Switch to this part')+': '+T(topic)));
+    if(topic&&teach&&!tools.parentNode) box.append(tools);
     box.append(note); drawLog();
     if(!st.msgs.length&&!teach) note.textContent=T('Ask anything about this chapter.');
   }
@@ -255,7 +259,7 @@ function guide(){
     [T('Earned levels'),T('A high score is not enough. A level waits for evidence, including a repeat after a gap.'),T('My skills'),'#/skills'],
     [T('Skill map and study state'),T('See where you stand by area, or copy a short summary to paste into any AI chat.'),T('My skills'),'#/skills']];
   return h('details',{class:'tguide',open:true},[h('summary',{text:T('How learning by questions works here')}),
-    h('ol',{},rows.map(r=>h('li',{},[h('b',{text:r[0]+'. '}),r[1]+' ',r[2]?h('a',{href:r[3],text:r[2]+' \\u2192'}):null])))]);
+    h('ol',{},rows.map(r=>h('li',{},[h('b',{text:r[0]+'. '}),r[1]+' ',r[2]?h('a',{href:r[3],text:r[2]+' \u2192'}):null])))]);
 }
 
 /* The tutor's own page: pick a chapter, then be taught it. */
@@ -268,7 +272,8 @@ function pickChapter(sub){
   if(!c){ const R=window.ROUTE, nx=R&&R.nextStep&&R.nextStep(S()); c=all.find(x=>nx&&x.id===nx.ch); }
   return c||all[0];
 }
-function page(sub){
+function page(sub0){
+  const parts=String(sub0||'').split('?'), sub=parts[0], topic=new URLSearchParams(parts[1]||'').get('topic')||null;
   const w=h('div',{class:'wrap tutorpage'}), all=teachable(), c=pickChapter(sub);
   w.appendChild(h('header',{class:'phead'},[
     h('div',{class:'eyebrow'},[h('span',{text:T('Practise')})]),
@@ -283,9 +288,22 @@ function page(sub){
     ...mine.flatMap((k,i)=>{ const x=all.find(y=>y.id===k); return x?[i?' \u00b7 ':'',h('a',{href:'#/tutor/'+k,text:x.num+'. '+T(x.title)})]:[]; })]));
   w.appendChild(guide());
   w.appendChild(h('h2',{text:c.num+'. '+T(c.title)}));
-  w.appendChild(panel(c));
-  w.appendChild(h('p',{class:'dim small'},[h('a',{href:'#/ch/'+c.id,text:T('Open the chapter')+' \u2192'})]));
+  w.appendChild(panel(c,{topic}));
+  w.appendChild(h('p',{class:'dim small'},[h('a',{href:'#/ch/'+c.id,text:T('Open the chapter')+' \u2192'}),topic?' \u00b7 ':null,topic?h('a',{href:'#/ch/'+c.id+'#'+(window.WN?window.WN.id({head:topic}):''),text:T('Open the section')+' \u2192'}):null]));
   return w;
+}
+
+/* The banner at the very top of Today: what was added to the chapters, with links straight to it. */
+function banner(){
+  const st=S(); st.seen=st.seen||{}; const W=window.WHATSNEW;
+  if(st.seen.pm1||!W||!W.sections.length||!window.WN) return null;
+  const pick=[0,2,4,6,14,16].map(i=>W.sections[i]).filter(Boolean);
+  const box=h('details',{class:'lhtop','aria-label':T('New in the course')},[
+    h('summary',{},[h('span',{class:'lhtag',text:T('New')}),h('b',{text:T('{n} new sections across the product and business tracks').replace('{n}',W.sections.length)}),h('span',{class:'lhgo',text:T('See what is new')})]),
+    h('ul',{class:'lhlist'},pick.map(x=>h('li',{},[h('a',{href:'#/ch/'+x.ch+'#'+window.WN.id(x),text:T(x.head)}),h('span',{class:'dim small',text:' \u00b7 '+T(x.do)})]))),
+    h('div',{class:'lhrow'},[h('a',{class:'primary',href:'#/new',text:T('See everything new')+' \u2192'}),
+      h('button',{class:'sm',type:'button',onclick:()=>{st.seen.pm1=true;save();box.remove();}},T('Got it'))])]);
+  return box;
 }
 
 /* Today: what is new, one question from earlier, the tutor, and the skills by level. */
@@ -342,5 +360,5 @@ function today(){
   draw();
   return box;
 }
-return { card, panel, absorb, system, mapText, page, today, know };
+return { card, panel, absorb, system, mapText, page, today, banner, know };
 })();
