@@ -95,7 +95,7 @@ public final class MainActivity extends Activity {
         if (Build.VERSION.SDK_INT >= 33 && checkSelfPermission(POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
             return shouldShowRequestPermissionRationale(POST_NOTIFICATIONS) || !askedNotify() ? "ask" : "off";
         }
-        return FocusNotice.enabled(this) ? "on" : "off";
+        return FocusNotice.enabled(this) && !FocusNotice.channelBlocked(this) ? "on" : "off";
     }
 
     private boolean askedNotify() {
@@ -108,11 +108,14 @@ public final class MainActivity extends Activity {
             requestPermissions(new String[] { POST_NOTIFICATIONS }, REQ_NOTIFY);
             return;
         }
-        if (!FocusNotice.enabled(this)) {
-            /* blocked in settings: open this app's notification settings */
+        boolean app = !FocusNotice.enabled(this), channel = !app && FocusNotice.channelBlocked(this);
+        if (app || channel) {
+            /* blocked in settings: open this app's notification settings, or the focus card's own channel */
             try {
-                startActivity(new Intent("android.settings.APP_NOTIFICATION_SETTINGS")
-                    .putExtra("android.provider.extra.APP_PACKAGE", getPackageName()));
+                Intent i = new Intent(channel ? "android.settings.CHANNEL_NOTIFICATION_SETTINGS" : "android.settings.APP_NOTIFICATION_SETTINGS")
+                    .putExtra("android.provider.extra.APP_PACKAGE", getPackageName());
+                if (channel) i.putExtra("android.provider.extra.CHANNEL_ID", FocusNotice.CHANNEL);
+                startActivity(i);
             } catch (ActivityNotFoundException e) {
                 Toast.makeText(this, "Turn on notifications for AI From Zero in the phone's settings.", Toast.LENGTH_LONG).show();
             }
@@ -387,6 +390,8 @@ public final class MainActivity extends Activity {
     protected void onResume() {
         super.onResume();
         web.onResume();
+        /* back from the phone's settings: the focus card's switch shows the new state */
+        tellPage(notifyState());
     }
 
     @Override

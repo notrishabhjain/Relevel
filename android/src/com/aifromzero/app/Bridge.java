@@ -56,6 +56,12 @@ final class Bridge {
         return activity.notifyState();
     }
 
+    /** True when the focus card is in the notification shade right now. */
+    @JavascriptInterface
+    public boolean focusShown() {
+        return FocusNotice.shown(activity);
+    }
+
     @JavascriptInterface
     public void askNotify(String tok) {
         if (!token.equals(tok)) return;

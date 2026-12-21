@@ -54,7 +54,7 @@ try {
   await ctx.addInitScript(() => {
     window.__saved = []; window.__printed = null;
     window.AIFZAndroid = { version: () => 'test', saveFile: (t, n, m, b) => window.__saved.push({ t, n, m, len: b.length }), print: (t, title) => { window.__printed = [t, title]; },
-      focus: (t, a, b, c) => { (window.__focus = window.__focus || []).push({ t, a, b, c }); }, focusOff: () => {}, notifyState: () => 'on', askNotify: () => {} };
+      focus: (t, a, b, c) => { (window.__focus = window.__focus || []).push({ t, a, b, c }); }, focusOff: () => {}, notifyState: () => 'on', askNotify: () => {}, focusShown: () => (window.__focus || []).length > 0 };
   });
   const page = await ctx.newPage();
   const errors = [];
@@ -140,11 +140,15 @@ try {
     ok(r.ok && /dot 25 pin ####/.test(r.o), 'numpy and regex load from inside the app too', r.o.slice(0, 200));
   } else console.log('  --   this build has core Python only (no --python=full), so numpy is not checked');
 
-  /* the focus card (Dec 2026): turned on from the Focus page, it names the next step and opens it */
-  await page.evaluate(() => { location.hash = '#/focus'; }); await page.waitForSelector('.focuspage');
-  await page.locator('button:has-text("Turn on the focus card")').click(); await page.waitForTimeout(800);
+  /* the focus card (Dec 2026): one tap on Today turns it on, before any start; it names the next step and opens it */
+  await page.evaluate(() => { location.hash = '#/'; }); await page.waitForSelector('.focusstrip .fnotify.compact button', { timeout: 8000 });
+  ok(/Keep your next step in your notifications/.test(await page.locator('.focusstrip').textContent()), 'Today offers the focus card in the app, even before the first start');
+  await page.locator('.focusstrip button:has-text("Turn on the focus card")').click(); await page.waitForTimeout(1500);
   const fc = await page.evaluate(() => (window.__focus || []).slice(-1)[0] || null);
   ok(!!fc && fc.t === TOKEN && /Next 5 minutes/.test(fc.a) && /^#\//.test(fc.c), 'the focus card names the next five-minute step and the address it opens', JSON.stringify(fc));
+  ok(await page.locator('.focusstrip .fnotify.compact button').count() === 0, 'once it is on, Today stops asking');
+  await page.evaluate(() => { location.hash = '#/focus'; }); await page.waitForSelector('.focuspage');
+  ok(/In your notifications/.test(await page.locator('.focuspage').textContent()), 'the Focus page says the card is showing');
   await page.locator('.fstart button').click(); await page.waitForTimeout(800);
   ok(await page.evaluate(() => !!document.getElementById('focusbar') && window.FOCUS.streak() === 1), 'five minutes start with one tap, and the start counts at once');
   const cdn = outside.filter(u => /cdn\.jsdelivr\.net|fonts\.(googleapis|gstatic)\.com/.test(u));

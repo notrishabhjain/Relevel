@@ -2556,6 +2556,76 @@ body.oncode .tbar #viewbtn{display:inline-flex!important}
 .focus .shero .sh-cta.fopen:hover{background:#F49A52;filter:none}
 .focus .shero .sh-chip.fstreak{display:inline-flex;margin:0;gap:.35rem;font-size:.86rem;color:#FDF8F1}
 .focus{gap:1.25rem}
+/* the focus card's switch, on Today (compact) and the Focus page */
+.fnotify{display:grid;gap:.4rem}.fnotify .ok{color:var(--verified,#1F6F5C);font-weight:600}.fnotify .warn{color:var(--bad,#B3261E)}
+.fnotify .fnbtns{display:flex;flex-wrap:wrap;gap:.5rem}
+.fnotify.compact{flex:1 1 100%;display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .8rem;padding-top:.6rem;border-top:1px dashed var(--rule)}
+.fnotify.compact:empty{display:none}.fnotify .fnx{flex:1 1 14rem;display:grid}
+/* ============ Achievements (Dec 2026, src/rewards.js) ============ */
+.railrw{border-color:#C8962E}.railrw b{background:#8A6416}
+.rwline{display:flex;flex-wrap:wrap;align-items:center;gap:.3rem .7rem;margin:0 0 .8rem;padding:.55rem .9rem;border:1px solid var(--rule);border-left:4px solid #C8962E;border-radius:12px;background:var(--raised);color:var(--ink);text-decoration:none;font-size:.92rem}
+.rwline .rwlic{font-size:1.15rem}.rwline>span:nth-child(2){flex:1 1 14rem}.rwlcert{font-weight:600;color:#8A6416}
+.rewards .rwhero{display:flex;align-items:center;gap:1rem;margin:1rem 0;padding:1rem 1.1rem;border-radius:16px;color:#F4E3B5;background:linear-gradient(135deg,#0F2A4A,#1D3F66)}
+.rwlv{display:grid;place-items:center;width:4.4rem;height:4.4rem;border-radius:50%;border:3px solid #E9C46A;background:#0B2038;flex:none}
+.rwlv .rwlvn{font:700 1.7rem/1 var(--serif,Georgia,serif);color:#E9C46A}.rwlv .dim{color:#C9B98A}
+.rwmain{flex:1;display:grid;gap:.25rem;min-width:0}.rwname{font:600 1.35rem/1.2 var(--serif,Georgia,serif);color:#fff}.rwxp{font:600 .95rem var(--mono,monospace);color:#E9C46A}
+.rwhero .bar{height:8px;background:rgba(255,255,255,.15)}.rwhero .bar i{background:#E9C46A}.rwhero .dim{color:#C9B98A}
+.rwtiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(9.5rem,1fr));gap:.6rem;margin:0 0 1rem}
+.rwtile{display:grid;gap:.15rem;padding:.7rem .8rem;border:1px solid var(--rule);border-radius:12px;background:var(--raised);color:var(--ink);text-decoration:none}
+.rwtile b{font:600 1.3rem/1.1 var(--serif,Georgia,serif)}.rwtile span{font-size:.8rem;color:var(--ink-2)}
+.rwcert{display:grid;gap:.45rem;margin:1rem 0;padding:1rem 1.1rem;border:2px solid #C8962E;border-radius:16px;background:var(--raised)}
+.rwchead{display:flex;align-items:center;gap:.8rem}.rwchead>div{display:grid;gap:.1rem}.rwchead b{font:600 1.05rem/1.3 var(--serif,Georgia,serif)}
+.rwcrow{display:grid;grid-template-columns:1.4rem 1fr auto;align-items:center;gap:.2rem .5rem;color:var(--ink);text-decoration:none;font-size:.92rem}
+.rwcrow .bar{grid-column:2 / 4}.rwck{display:grid;place-items:center;width:1.2rem;height:1.2rem;border-radius:50%;border:1.5px solid var(--rule);font-size:.75rem}
+.rwcrow.ok .rwck{background:var(--verified,#1F6F5C);border-color:var(--verified,#1F6F5C);color:#fff}
+.rwcert>a.primary{justify-self:start;margin-top:.3rem;text-decoration:none}
+.bar.thin{height:5px}
+.rwbadges{display:grid;grid-template-columns:repeat(auto-fill,minmax(10.5rem,1fr));gap:.6rem;margin:.4rem 0 1rem}
+.rwbadge{display:grid;gap:.25rem;align-content:start;padding:.75rem .8rem;border:1px solid var(--rule);border-radius:12px;background:var(--sunk);color:var(--ink-2);text-decoration:none}
+.rwbadge .rwbic{font-size:1.6rem;filter:grayscale(1);opacity:.55}.rwbadge b{color:var(--ink);font-size:.92rem}
+.rwbadge.won{background:var(--raised);border-color:#C8962E;box-shadow:0 1px 0 #C8962E}.rwbadge.won .rwbic{filter:none;opacity:1}.rwok{color:var(--verified,#1F6F5C);font-weight:600}
+.rwtable{width:100%;border-collapse:collapse;font-size:.88rem;margin:.3rem 0 .8rem}.rwtable td{padding:.35rem .4rem;border-bottom:1px solid var(--rule)}.rwtable td:nth-child(n+2){text-align:right}
+.achtoast{position:fixed;left:50%;bottom:5.5rem;z-index:60;display:flex;align-items:center;gap:.7rem;padding:.7rem 1rem;border-radius:14px;background:#0F2A4A;color:#F4E3B5;text-decoration:none;box-shadow:0 8px 28px rgba(0,0,0,.25);transform:translate(-50%,1.5rem);opacity:0;transition:all .35s ease}
+.achtoast.on{transform:translate(-50%,0);opacity:1}.achtoast .achic{font-size:1.6rem}.achtoast>span:last-child{display:grid}.achtoast b{color:#E9C46A}
+/* the certificate */
+.certacts{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:.6rem 0}
+.certclaim .certname{width:100%;font:500 1.1rem var(--serif,Georgia,serif);padding:.6rem .7rem;margin:.4rem 0 .6rem;border:1px solid var(--rule);border-radius:8px;background:var(--paper);color:var(--ink)}
+.certpage .fcard{margin:1rem 0;padding:.9rem 1rem;border:1px solid var(--rule);border-radius:14px;background:var(--raised)}
+.certsheet{position:relative;margin:1rem auto;max-width:1060px;aspect-ratio:297/210;container-type:inline-size;background:#FFFDF7;color:#1B2433;font-family:Newsreader,Georgia,'Times New Roman',serif;box-shadow:0 6px 30px rgba(15,42,74,.18);overflow:hidden}
+.cs-frame{position:absolute;inset:0;padding:1.6cqw;background:
+  repeating-linear-gradient(45deg,rgba(15,42,74,.07) 0 1px,transparent 1px 6px),repeating-linear-gradient(-45deg,rgba(200,150,46,.10) 0 1px,transparent 1px 6px),#F7F0DD}
+.cs-inner{position:relative;height:100%;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;text-align:center;padding:2.2cqw 4cqw 1.3cqw;background:#FFFDF7;border:.35cqw solid #0F2A4A;outline:.12cqw solid #C8962E;outline-offset:-.9cqw}
+.cs-top{width:100%;display:flex;justify-content:space-between;align-items:center;gap:1rem}
+.cs-issuer{display:flex;align-items:center;gap:1cqw;text-align:left}.cs-issuer b{display:block;font-size:1.55cqw;letter-spacing:.03em;color:#0F2A4A}.cs-issuer small{display:block;font:italic 1.1cqw Newsreader,Georgia,serif;color:#6B5A2E}
+.cs-mark{display:grid;place-items:center;width:4.2cqw;height:4.2cqw;border-radius:.6cqw;background:#0F2A4A;color:#E9C46A;font:700 1.25cqw Georgia,serif;letter-spacing:.05em}
+.cs-level{font:600 1cqw 'IBM Plex Sans',sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#8A6416;border:1px solid #C8962E;padding:.4cqw .9cqw;border-radius:99px}
+.cs-kicker{margin:1.2cqw 0 0;font:italic 1.6cqw Newsreader,Georgia,serif;color:#4A5568}
+.cs-name{margin:.3cqw 0 .2cqw;font:500 3.9cqw/1.1 Newsreader,Georgia,serif;color:#0F2A4A;border-bottom:.12cqw solid #C8962E;padding:0 3cqw .4cqw}
+.cs-body{margin:.4cqw 0;font-size:1.25cqw;color:#2D3748;max-width:70cqw}
+.cs-title{margin:.3cqw 0;font:600 2.15cqw/1.2 Newsreader,Georgia,serif;color:#8A6416;letter-spacing:.01em}
+.cs-cols{display:grid;grid-template-columns:1.25fr 1fr;gap:3cqw;width:100%;margin:.9cqw 0 .2cqw;text-align:left}
+.cs-cols h4{margin:.5cqw 0 .25cqw;font:600 .95cqw 'IBM Plex Sans',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#0F2A4A}
+.cs-cols ul{margin:0;padding-left:1.3cqw;font-size:.98cqw;line-height:1.32}.cs-cols p{margin:0;font-size:.98cqw;line-height:1.32}
+.cs-foot{display:grid;grid-template-columns:1fr auto 1fr;align-items:end;width:100%;margin-top:auto}
+.cs-sig{display:grid;justify-items:center;gap:.2cqw;font:600 .95cqw 'IBM Plex Sans',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#4A5568}
+.cs-sig svg{width:11cqw;height:auto;border-bottom:.1cqw solid #1B2433}
+.cs-seal svg{width:8.6cqw;height:auto;filter:drop-shadow(0 .3cqw .5cqw rgba(0,0,0,.2))}
+.cs-meta{display:flex;justify-content:center;flex-wrap:wrap;gap:.3cqw 2.6cqw;margin:.6cqw 0 .1cqw;font-size:.95cqw}
+.cs-meta div{display:flex;gap:.6cqw}.cs-meta dt{font:600 .85cqw 'IBM Plex Sans',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#8A6416}.cs-meta dd{margin:0;font-family:'IBM Plex Mono',monospace;font-size:.92cqw;white-space:nowrap}
+.cs-verify{margin:0;font:.9cqw 'IBM Plex Mono',monospace;color:#6B7280}
+.cs-wm{position:absolute;inset:0;display:grid;place-items:center;font:700 13cqw Georgia,serif;color:rgba(15,42,74,.07);transform:rotate(-18deg);pointer-events:none;letter-spacing:.1em}
+.verifypage .vform{display:flex;gap:.5rem;margin:.6rem 0}.verifypage .vform input{flex:1;font:1rem var(--mono,monospace);padding:.5rem .6rem;border:1px solid var(--rule);border-radius:8px;background:var(--paper);color:var(--ink)}
+.vcard{margin:1rem 0;padding:1rem;border:1px solid var(--rule);border-radius:14px;background:var(--raised)}.vcard.good{border:2px solid var(--verified,#1F6F5C)}.vcard.bad{border:2px solid var(--red,#B3261E)}
+.vhead{display:flex;align-items:center;gap:.8rem}.vhead h2{margin:0}.vlist{display:grid;gap:.3rem;margin:.8rem 0 0}.vlist div{display:grid;grid-template-columns:9rem 1fr;gap:.5rem}.vlist dt{color:var(--ink-2)}.vlist dd{margin:0;font-weight:500}
+@media (max-width:640px){.rewards .rwhero{padding:.8rem}.vlist div{grid-template-columns:1fr}}
+@media print{
+  @page{size:A4 landscape;margin:0}
+  .achtoast{display:none!important}
+  body.certprint .rail,body.certprint .tbar,body.certprint header,body.certprint .noprint,body.certprint .focusbar,body.certprint .nextbar,body.certprint #dock,body.certprint .dock{display:none!important}
+  body.certprint .certsheet{width:297mm;height:210mm;max-width:none;margin:0;box-shadow:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body.certprint .wrap-wide{padding:0;margin:0;max-width:none}
+  body.certprint main,body.certprint .main{padding:0!important;margin:0!important}
+}
 
 </style>
 <script>
@@ -34033,7 +34103,6 @@ Object.assign(window.HING = window.HING || {}, {
  "A quiet card in your notifications": "Aapke notifications mein ek shaant card",
  "Not a reminder at set times. One silent card that always shows your next five-minute step. Tap it and the step opens.": "Tay samay par reminder nahi. Ek chup card jo hamesha aapka agla paanch minute ka kadam dikhata hai. Tap kijiye aur kadam khul jaata hai.",
  "This works in the Android app. In a browser, keep this page or Today open.": "Yeh Android app mein chalta hai. Browser mein yeh page ya Aaj khula rakhiye.",
- "On. It updates each time you finish a step.": "Chalu hai. Har kadam poora karne par yeh badal jaata hai.",
  "Turn it off": "Band kijiye",
  "Notifications are off for this app in the phone’s settings. The button opens them.": "Phone ki settings mein is app ke notifications band hain. Button unhe kholta hai.",
  "Turn on the focus card": "Focus card chalu kijiye",
@@ -34045,7 +34114,110 @@ Object.assign(window.HING = window.HING || {}, {
  "Streak": "Streak",
  "Copied. Send it to your partner.": "Copy ho gaya. Ise apne saathi ko bhejiye.",
  "Copy a message for my partner": "Mere saathi ke liye sandesh copy kijiye",
- "Done today. Your streak has started.": "Aaj ho gaya. Aapki streak shuru ho gayi."
+ "Done today. Your streak has started.": "Aaj ho gaya. Aapki streak shuru ho gayi.",
+ "Notifications are allowed, but the card is not showing. Tap Show it again. If it still does not appear, check that battery saving is not blocking the app.": "Notifications chalu hain, par card nahi dikh raha. Phir se dikhaiye dabaiye. Agar phir bhi na dikhe, to dekhiye ki battery saving app ko rok to nahi rahi.",
+ "In your notifications. Pull down from the top of the screen to see it.": "Aapke notifications mein hai. Dekhne ke liye screen ke upar se neeche kheenchiye.",
+ "Show it again": "Phir se dikhaiye",
+ "Keep your next step in your notifications": "Apna agla kadam notifications mein rakhiye",
+ "One silent card. Tap it and the step opens.": "Ek chupchaap card. Dabaiye aur kadam khul jaata hai.",
+ "Open notification settings": "Notification settings kholiye",
+ "Chapters finished": "Poore kiye chapters",
+ "Route steps ticked": "Tick kiye route ke kadam",
+ "Chapter quizzes passed": "Paas kiye chapter quiz",
+ "Skill levels earned": "Kamaaye skill levels",
+ "Boss levels won": "Jeete boss levels",
+ "Exit test abilities": "Exit test ki kaabiliyatein",
+ "Days you started": "Din jab aapne shuru kiya",
+ "Glossary terms held": "Yaad glossary shabd",
+ "Capstone shipped": "Capstone ship hua",
+ "Certificate earned": "Certificate mila",
+ "badges": "badges",
+ "Certified": "Certified",
+ "Certificate": "Certificate",
+ "Achievements": "Uplabdhiyaan",
+ "Every point here comes from real work: chapters, quizzes, skill levels you earned and projects you shipped. Nothing is given for just opening the app.": "Yahan har point asli kaam se aata hai: chapters, quiz, aapke kamaaye skill levels aur ship kiye projects. Sirf app kholne ke liye kuch nahi milta.",
+ "to": "tak",
+ "Top of the ladder.": "Seedhi ka sabse ooncha paaydaan.",
+ "Earned": "Mila",
+ "Badges": "Badges",
+ "Where your XP comes from": "Aapke XP kahan se aate hain",
+ "The ladder": "Seedhi",
+ "Your certificate": "Aapka certificate",
+ "View my certificate": "Mera certificate dekhiye",
+ "Claim your certificate": "Apna certificate lijiye",
+ "Preview the certificate": "Certificate ki jhalak dekhiye",
+ "This is what you will earn. It unlocks when all three parts below are done.": "Yahi aap kamaayenge. Neeche ke teeno hisse poore hote hi yeh khul jaata hai.",
+ "Your full name, as it should appear": "Aapka poora naam, jaise chhapna chahiye",
+ "Issue my certificate": "Mera certificate jaari kijiye",
+ "Type your full name first.": "Pehle apna poora naam likhiye.",
+ "Issuing…": "Jaari ho raha hai…",
+ "Your account does not have your latest progress yet. Wait a minute for it to save, then try again.": "Aapke account mein abhi aapki nayi pragati nahi pahunchi. Save hone ke liye ek minute rukiye, phir dobara koshish kijiye.",
+ "You have earned it": "Aapne ise kamaaya hai",
+ "Type your name exactly as it should be printed. Signed in, the certificate is registered so anyone can check it with its ID.": "Apna naam bilkul waise likhiye jaise chhapna chahiye. Sign in hone par certificate register hota hai, taaki koi bhi uski ID se use jaanch sake.",
+ "You are not signed in, so it will not be registered for online checking yet. Sign in from My data and backups to register it.": "Aap sign in nahi hain, isliye yeh abhi online jaanch ke liye register nahi hoga. Register karne ke liye My data and backups se sign in kijiye.",
+ "Save as PDF": "PDF ke roop mein save kijiye",
+ "Add to LinkedIn": "LinkedIn par jodiye",
+ "Link copied.": "Link copy ho gaya.",
+ "Copy the verification link": "Jaanch ka link copy kijiye",
+ "Registering…": "Register ho raha hai…",
+ "Could not register it yet. Your account needs your latest progress; try again in a minute.": "Abhi register nahi ho saka. Account ko aapki nayi pragati chahiye; ek minute mein dobara koshish kijiye.",
+ "Register for online checking": "Online jaanch ke liye register kijiye",
+ "Check a credential": "Credential jaanchiye",
+ "Checking…": "Jaanch ho rahi hai…",
+ "Type the credential ID printed on the certificate.": "Certificate par chhapi credential ID likhiye.",
+ "No credential with this ID": "Is ID ka koi credential nahi hai",
+ "Check the ID for typing mistakes. IDs look like AIFZ-AGP-2026-7K4Q-M2XP.": "ID mein typing ki galti dekhiye. ID aisi dikhti hai: AIFZ-AGP-2026-7K4Q-M2XP.",
+ "Valid credential": "Maanya credential",
+ "This credential has expired": "Is credential ki avadhi khatam ho gayi hai",
+ "Could not reach the server. Checking needs an internet connection.": "Server tak nahi pahunch sake. Jaanch ke liye internet chahiye.",
+ "of your route": "aapke route ka",
+ "skills at Proficient or above": "Proficient ya usse upar ke skills",
+ "boss levels": "boss levels",
+ "best streak (days)": "sabse lambi streak (din)",
+ "Every step on your route": "Aapke route ka har kadam",
+ "The final exit test": "Aakhri exit test",
+ "The capstone: Bharat Privacy Guard": "Capstone: Bharat Privacy Guard",
+ "First step": "Pehla kadam",
+ "Tick any step on your route.": "Apne route ka koi bhi kadam tick kijiye.",
+ "First chapter": "Pehla chapter",
+ "Finish one chapter.": "Ek chapter poora kijiye.",
+ "Ten chapters": "Das chapters",
+ "Finish ten chapters.": "Das chapters poore kijiye.",
+ "Halfway": "Aadha raasta",
+ "Reach half of your route.": "Apne route ke aadhe tak pahunchiye.",
+ "Quiz regular": "Quiz ke niyamit",
+ "Pass five chapter quizzes.": "Paanch chapter quiz paas kijiye.",
+ "Quiz expert": "Quiz expert",
+ "Pass twenty chapter quizzes.": "Bees chapter quiz paas kijiye.",
+ "Working level": "Working level",
+ "Earn the Working level in any skill.": "Kisi bhi skill mein Working level kamaaiye.",
+ "Proficient in five": "Paanch mein Proficient",
+ "Earn Proficient in five skills.": "Paanch skills mein Proficient kamaaiye.",
+ "Earn the top level in any skill.": "Kisi bhi skill mein sabse ooncha level kamaaiye.",
+ "First boss level": "Pehla boss level",
+ "Win any boss level.": "Koi bhi boss level jeetiye.",
+ "Win every boss level.": "Har boss level jeetiye.",
+ "Three in a row": "Lagaataar teen",
+ "Start on three days in a row.": "Lagaataar teen din shuru kijiye.",
+ "A full week": "Poora hafta",
+ "Start on seven days in a row.": "Lagaataar saat din shuru kijiye.",
+ "Thirty days": "Tees din",
+ "Start on thirty days in a row.": "Lagaataar tees din shuru kijiye.",
+ "Fluent": "Dhaarapravaah",
+ "Hold fifty glossary terms.": "Pachaas glossary shabd yaad rakhiye.",
+ "Finish the Bharat Privacy Guard capstone.": "Bharat Privacy Guard capstone poora kijiye.",
+ "Exit test passed": "Exit test paas",
+ "Tick all thirteen abilities in the exit test.": "Exit test ki saari terah kaabiliyatein tick kijiye.",
+ "Earn the professional certificate.": "Professional certificate kamaaiye.",
+ "Finish every chapter in this part.": "Is hisse ka har chapter poora kijiye.",
+ "Explorer": "Explorer",
+ "AI-Literate": "AI-Literate",
+ "Prompt Practitioner": "Prompt Practitioner",
+ "RAG Builder": "RAG Builder",
+ "Evaluation Lead": "Evaluation Lead",
+ "Agent Architect": "Agent Architect",
+ "AI Product Lead": "AI Product Lead",
+ "Applied GenAI Leader": "Applied GenAI Leader"
 });
 
 /* Hinglish for the Dec 2026 UX audit changes (menu, course tabs, lesson folds). Keyed on the English. */
@@ -64371,6 +64543,7 @@ function dashboard(){
   if(window.FOCUS_CARD && !window.HOME_ALL()){
     const f=h('div',{class:'wrap today'});
     if(window.FOCUS){ const fs=window.FOCUS.strip(); if(fs) f.appendChild(fs); }
+    if(window.REWARDS){ const rl=window.REWARDS.todayLine(); if(rl) f.appendChild(rl); }
     if(window.TUTOR&&window.TUTOR.banner){ const bn=window.TUTOR.banner(); if(bn) f.appendChild(bn); }
     const fc=window.FOCUS_CARD(); if(fc) f.appendChild(fc);
     if(window.TUTOR&&window.TUTOR.today) f.appendChild(window.TUTOR.today());
@@ -64381,6 +64554,7 @@ function dashboard(){
   /* what this page is for, in one line (Phase 5.3) */
   w.appendChild(h('p',{class:'signpost home',text:TR('This is your home. It shows your next step, and one progress bar for the app, the book and the worksheet together.')}));
   if(window.FOCUS){ const fs=window.FOCUS.strip(); if(fs) w.appendChild(fs); }
+  if(window.REWARDS){ const rl=window.REWARDS.todayLine(); if(rl) w.appendChild(rl); }
   if(window.TUTOR&&window.TUTOR.banner){ const bn=window.TUTOR.banner(); if(bn) w.appendChild(bn); }
   w.appendChild(resumePanel(st, eng));
   if(window.TUTOR&&window.TUTOR.today) w.appendChild(window.TUTOR.today());
@@ -66161,11 +66335,48 @@ function sync(){
     if(f.notify===false){ if(last!=='off'){ window.AIFZAndroid.focusOff(window.__AIFZ_TOKEN); last='off'; } return; }
     if(!f.notify) return;                         // not turned on yet
     const w=words(), key=w.title+'|'+w.text+'|'+w.hash;
-    if(key===last) return;
+    /* the same words are posted again only if the card is gone: swiped away, or
+       dropped while notifications were still off */
+    if(key===last&&shown()!==false) return;
     last=key; window.AIFZAndroid.focus(window.__AIFZ_TOKEN, w.title, w.text, w.hash);
   }catch(e){}
 }
+function shown(){ try{ return native()&&window.AIFZAndroid.focusShown?!!window.AIFZAndroid.focusShown():null; }catch(e){ return null; } }
 function notifyState(){ try{ return native()?window.AIFZAndroid.notifyState():'web'; }catch(e){ return 'web'; } }
+
+/* Turning the card on, from Today or the Focus page: ask Android if needed,
+   post the card, then look whether it really is in the shade and say so. */
+function turnOn(redraw){
+  const f=F(); f.notify=true; save();
+  window.__aifzNotify=st=>{ if(st==='on'){ last=''; sync(); } setTimeout(()=>redraw(st),400); };
+  try{ window.AIFZAndroid.askNotify(window.__AIFZ_TOKEN); }catch(e){}
+  setTimeout(()=>{ const st=notifyState(); if(st==='on'){ last=''; sync(); } setTimeout(()=>redraw(st),400); },600);
+}
+function notifyBox(compact){
+  const box=h('div',{class:'fnotify'+(compact?' compact':'')});
+  const draw=st=>{
+    st=st||notifyState(); box.innerHTML='';
+    const f=F();
+    if(st==='web'){ if(!compact) box.append(h('p',{class:'dim small',text:T('This works in the Android app. In a browser, keep this page or Today open.')})); return; }
+    if(f.notify&&st==='on'){
+      if(compact) return;               // on and working: Today stays quiet
+      const ok=shown();
+      box.append(ok===false
+        ?h('p',{class:'small warn',text:T('Notifications are allowed, but the card is not showing. Tap Show it again. If it still does not appear, check that battery saving is not blocking the app.')})
+        :h('p',{class:'small ok',text:'\u2713 '+T('In your notifications. Pull down from the top of the screen to see it.')}),
+        h('div',{class:'fnbtns'},[
+          ok===false?h('button',{class:'primary',type:'button',onclick:()=>{ last=''; sync(); setTimeout(()=>draw(),500); }},T('Show it again')):null,
+          h('button',{class:'sm',type:'button',onclick:()=>{F().notify=false;save();sync();draw();}},T('Turn it off'))]));
+      return;
+    }
+    if(compact) box.append(h('span',{class:'fnx'},[h('b',{text:T('Keep your next step in your notifications')}),
+      h('span',{class:'dim small',text:T('One silent card. Tap it and the step opens.')})]));
+    if(st==='off') box.append(h('p',{class:'dim small',text:T('Notifications are off for this app in the phone’s settings. The button opens them.')}));
+    box.append(h('button',{class:'primary',type:'button',onclick:()=>turnOn(draw)},T(st==='off'?'Open notification settings':'Turn on the focus card')));
+  };
+  draw();
+  return box;
+}
 
 /* five minutes: the start is recorded the moment you press, and a small bar keeps time on every page */
 function start(go){
@@ -66193,8 +66404,8 @@ function bar(){
       const inp=h('input',{type:'text',placeholder:T('Next time, start by…'),value:f.note||''});
       el.classList.add('done');
       el.append(h('span',{class:'fbl',text:T('Five minutes done. Keep going, or stop here and leave yourself a note.')}),inp,
-        h('button',{class:'primary',type:'button',onclick:()=>{f.note=inp.value.trim();delete f.run;save();sync();bar();}},T('Save and stop')),
-        h('button',{class:'sm',type:'button',onclick:()=>{delete f.run;save();bar();}},T('Keep going')));
+        h('button',{class:'primary',type:'button',onclick:()=>{const g=F();g.note=inp.value.trim();delete g.run;save();sync();bar();}},T('Save and stop')),
+        h('button',{class:'sm',type:'button',onclick:()=>{delete F().run;save();bar();}},T('Keep going')));
     }
   };
   draw(); clearInterval(tick); if(f.run.until>Date.now()) tick=setInterval(draw,1000);
@@ -66205,12 +66416,14 @@ function stop(){ const f=F(); f.run={until:Date.now()-1}; save(); bar(); }
 function strip(){
   const s=S(), f=F(), R=window.ROUTE;
   const begun=Object.keys(f.starts).length||(R&&R.progressOf&&R.progressOf(s,R.STEPS).done>0);
-  if(!begun) return null;
+  if(!begun&&!native()) return null;
   const nx=next();
-  return h('section',{class:'focusstrip','aria-label':T('Your next five minutes')},[
+  const sec=h('section',{class:'focusstrip','aria-label':T('Your next five minutes')},[
     h('button',{class:'primary big',type:'button',onclick:()=>start()},'\u25B6 '+T('Just 5 minutes')),
     h('div',{class:'fsx'},[h('b',{text:nx?nx.title:T('Open the course')}),h('span',{class:'dim small',text:(f.note?T('Start with')+': '+f.note+' \u00b7 ':'')+mood()})]),
     h('a',{class:'fslink',href:'#/focus',text:T('Focus')+' \u2192'})]);
+  if(native()) sec.appendChild(notifyBox(true));
+  return sec;
 }
 
 /* the Focus page */
@@ -66238,7 +66451,7 @@ function page(){
     monday()?h('p',{class:'small',text:T('Monday is a fresh start. Last week does not carry over.')}):null]));
   /* the cue */
   const cue=h('input',{type:'text',value:f.cue||'',placeholder:T('After my morning tea')});
-  const saveCue=()=>{ f.cue=cue.value.trim(); save(); sync(); };
+  const saveCue=()=>{ F().cue=cue.value.trim(); save(); sync(); };
   cue.addEventListener('change',saveCue);
   w.appendChild(h('section',{class:'fcard'},[
     h('span',{class:'cplbl',text:T('Your cue')}),
@@ -66248,35 +66461,22 @@ function page(){
       h('button',{class:'sm',type:'button',onclick:()=>{cue.value=x;saveCue();}},x)))]));
   /* where to start next time */
   const note=h('input',{type:'text',value:f.note||'',placeholder:T('Next time, start by…')});
-  note.addEventListener('change',()=>{ f.note=note.value.trim(); save(); sync(); });
+  note.addEventListener('change',()=>{ F().note=note.value.trim(); save(); sync(); });
   w.appendChild(h('section',{class:'fcard'},[
     h('span',{class:'cplbl',text:T('Where to start next time')}),
     h('p',{text:T('Stop in the middle of a step and write the next small move. An unfinished step pulls you back; a blank page pushes you away.')}),
     note]));
   /* the notification */
-  const st=notifyState(), nbox=h('section',{class:'fcard'});
-  const drawN=state=>{
-    nbox.innerHTML='';
-    nbox.append(h('span',{class:'cplbl',text:T('A quiet card in your notifications')}),
-      h('p',{text:T('Not a reminder at set times. One silent card that always shows your next five-minute step. Tap it and the step opens.')}));
-    if(state==='web'){ nbox.append(h('p',{class:'dim small',text:T('This works in the Android app. In a browser, keep this page or Today open.')})); return; }
-    if(f.notify&&state==='on'){
-      nbox.append(h('p',{class:'small',text:T('On. It updates each time you finish a step.')}),
-        h('button',{class:'sm',type:'button',onclick:()=>{f.notify=false;save();sync();drawN(notifyState());}},T('Turn it off')));
-    } else {
-      if(state==='off') nbox.append(h('p',{class:'dim small',text:T('Notifications are off for this app in the phone’s settings. The button opens them.')}));
-      nbox.append(h('button',{class:'primary',type:'button',onclick:()=>{f.notify=true;save();
-        window.__aifzNotify=s=>{ if(s==='on'){ last=''; sync(); } drawN(s); };
-        try{ window.AIFZAndroid.askNotify(window.__AIFZ_TOKEN); }catch(e){}
-        setTimeout(()=>{ const s=notifyState(); if(s==='on'){ last=''; sync(); } drawN(s); },600);}},T('Turn on the focus card')));
-    }
-  };
-  drawN(st); w.appendChild(nbox);
+  w.appendChild(h('section',{class:'fcard'},[
+    h('span',{class:'cplbl',text:T('A quiet card in your notifications')}),
+    h('p',{text:T('Not a reminder at set times. One silent card that always shows your next five-minute step. Tap it and the step opens.')}),
+    notifyBox(false)]));
+
   /* the stake */
   const stake=h('textarea',{rows:2,placeholder:T('By 31 January I will have finished Part 1. If I do not, I will …')});
   stake.value=f.stake||'';
   const partner=h('input',{type:'text',value:f.partner||'',placeholder:T('A friend who will ask how it is going')});
-  const keep=()=>{ f.stake=stake.value.trim(); f.partner=partner.value.trim(); save(); };
+  const keep=()=>{ const g=F(); g.stake=stake.value.trim(); g.partner=partner.value.trim(); save(); };
   stake.addEventListener('change',keep); partner.addEventListener('change',keep);
   const msg=h('p',{class:'dim small'});
   w.appendChild(h('section',{class:'fcard'},[
@@ -66284,7 +66484,7 @@ function page(){
     h('p',{text:T('Write a promise with a date and a cost you would rather not pay, and tell one person. Saying it to someone makes it real.')}),
     stake,partner,
     h('button',{class:'sm',type:'button',onclick:async()=>{ keep();
-      const txt=[T('My AI From Zero promise')+': '+(f.stake||'-'), T('Streak')+': '+streak()+' \u00b7 '+T('starts this week')+': '+weekStarts()+'/'+f.target, T('Next')+': '+(nx?nx.title:'-')].join('\n');
+      const txt=[T('My AI From Zero promise')+': '+(F().stake||'-'), T('Streak')+': '+streak()+' \u00b7 '+T('starts this week')+': '+weekStarts()+'/'+F().target, T('Next')+': '+(nx?nx.title:'-')].join('\n');
       try{ await navigator.clipboard.writeText(txt); msg.textContent=T('Copied. Send it to your partner.'); }catch(e){ msg.textContent=txt; } }},T('Copy a message for my partner')),msg]));
   return w;
 }
@@ -66292,6 +66492,318 @@ function page(){
 /* the bar survives a reload */
 function boot(){ try{ if(F().run) bar(); sync(); }catch(e){} }
 return { page, strip, start, sync, boot, streak, gap, mood, words, F };
+})();
+
+/* Achievements and the certificate (Dec 2026).
+
+   #/rewards      XP, a level on a ladder named after the job, badges with what
+                  is left for each, and how far the certificate is.
+   #/certificate  the Professional Certificate in Applied Generative AI for
+                  Product Leaders: a preview until it is earned, then the real one,
+                  registered with the account so anyone can check it.
+   #/verify/<id>  what an employer sees when they check a credential id.
+
+   Nothing here is stored except which badges you have already been shown
+   (S.ach) and the certificate you were issued (S.cert). XP is worked out from
+   the work itself every time, so it cannot drift from it. The rules of the
+   certificate are in src/data/cert.mjs, shared with the server. */
+window.REWARDS = (function(){
+const h=(t,a,c)=>{const e=document.createElement(t);
+  if(a)for(const k in a){if(k==='html')e.innerHTML=a[k];else if(k==='text')e.textContent=a[k];
+    else if(k.startsWith('on'))e.addEventListener(k.slice(2),a[k]);else if(a[k]!=null&&a[k]!==false)e.setAttribute(k,a[k]);}
+  if(c)(Array.isArray(c)?c:[c]).forEach(x=>{if(x!=null)e.appendChild(typeof x==='string'?document.createTextNode(x):x);});
+  return e;};
+const S=()=>window.STORE.S, save=()=>window.STORE.save();
+const T=s=>(window.T?window.T(s):s);
+const C=()=>window.CERT;
+const SITE='https://aifromzero.vercel.app';
+const fmt=n=>Number(n).toLocaleString('en-IN');
+const day=t=>new Date(t).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
+
+/* ---------- the evidence, counted ---------- */
+function facts(){
+  const s=S(), R=window.ROUTE, E=window.ENG, CH=(window.CHAPTERS||[]);
+  const done=CH.filter(c=>s.done&&s.done[c.id]).length;
+  const steps=Object.keys(s.steps||{}).filter(k=>s.steps[k]).length+Object.keys(s.read||{}).filter(k=>s.read[k]).length;
+  const quizzes=Object.keys(s.known||{}).length;
+  const lv=(window.SKILLS||[]).map(k=>{ try{ return E&&E.earned?E.earned(s,k.id).level:0; }catch(e){ return 0; } });
+  const boss=Object.keys(s.boss||{}).filter(k=>s.boss[k]).length, bossN=(window.SCENARIOS||[]).length;
+  const exit=Object.keys(s.exit||{}).filter(k=>s.exit[k]).length;
+  const held=Object.values(s.drill||{}).filter(v=>v==='y').length;
+  const starts=Object.keys((s.focus&&s.focus.starts)||{}).sort();
+  let best=0, run=0, prev=null;
+  starts.forEach(d=>{ const t=Date.parse(d+'T12:00:00Z'); run=prev!=null&&Math.round((t-prev)/864e5)===1?run+1:1; prev=t; if(run>best) best=run; });
+  const pr=R&&R.progressOf?R.progressOf(s):{done:0,total:0,pct:0};
+  const st=C()&&R?window.CERT_STATUS(s,R):{ok:false};
+  const parts=(window.PARTS||[]).map(p=>{ const cs=CH.filter(c=>c.part===p.n); return {p,n:cs.length,d:cs.filter(c=>s.done&&s.done[c.id]).length}; }).filter(x=>x.n);
+  return {done,chN:CH.length,steps,quizzes,lv,boss,bossN,exit,held,starts:starts.length,best,pr,st,parts,cert:s.cert||null};
+}
+
+/* XP: a fixed price for each piece of work, so the number means something */
+const PRICE={chapter:100,step:15,quiz:50,level:40,boss:150,exit:60,start:10,held:5,capstone:500,cert:1000};
+function xpOf(f){
+  const lvSum=f.lv.reduce((a,b)=>a+b,0);
+  const parts=[
+    [T('Chapters finished'),f.done,PRICE.chapter],
+    [T('Route steps ticked'),f.steps,PRICE.step],
+    [T('Chapter quizzes passed'),f.quizzes,PRICE.quiz],
+    [T('Skill levels earned'),lvSum,PRICE.level],
+    [T('Boss levels won'),f.boss,PRICE.boss],
+    [T('Exit test abilities'),f.exit,PRICE.exit],
+    [T('Days you started'),Math.min(f.starts,365),PRICE.start],
+    [T('Glossary terms held'),f.held,PRICE.held],
+    [T('Capstone shipped'),f.st.capstone&&f.st.capstone.ok?1:0,PRICE.capstone],
+    [T('Certificate earned'),f.cert?1:0,PRICE.cert]];
+  return {total:parts.reduce((a,p)=>a+p[1]*p[2],0),parts};
+}
+/* the ladder, named after the job it leads to */
+const LADDER=[[0,'Explorer'],[500,'AI-Literate'],[1500,'Prompt Practitioner'],[3500,'RAG Builder'],[6000,'Evaluation Lead'],
+  [9000,'Agent Architect'],[12500,'AI Product Lead'],[16000,'Applied GenAI Leader']];
+function levelOf(xp){
+  let i=0; for(let k=0;k<LADDER.length;k++) if(xp>=LADDER[k][0]) i=k;
+  const cur=LADDER[i], nx=LADDER[i+1]||null;
+  return {n:i+1,name:cur[1],from:cur[0],to:nx?nx[0]:null,next:nx?nx[1]:null,
+    pct:nx?Math.round((xp-cur[0])*100/(nx[0]-cur[0])):100};
+}
+
+/* badges: each says what it takes, and how far you are */
+function badges(f){
+  const working=f.lv.filter(x=>x>=2).length, prof=f.lv.filter(x=>x>=3).length, auth=f.lv.filter(x=>x>=4).length;
+  const B=[
+    ['first','\u{1F331}','First step','Tick any step on your route.',Math.min(f.steps+f.done,1),1,'#/start'],
+    ['ch1','\u{1F4D6}','First chapter','Finish one chapter.',f.done,1,'#/start'],
+    ['ch10','\u{1F4DA}','Ten chapters','Finish ten chapters.',f.done,10,'#/start'],
+    ['half','\u{1F3D4}','Halfway','Reach half of your route.',f.pr.pct,50,'#/start'],
+    ['quiz5','\u2705','Quiz regular','Pass five chapter quizzes.',f.quizzes,5,'#/start'],
+    ['quiz20','\u{1F3AF}','Quiz expert','Pass twenty chapter quizzes.',f.quizzes,20,'#/start'],
+    ['work1','\u{1F9E9}','Working level','Earn the Working level in any skill.',working,1,'#/skills'],
+    ['prof5','\u{1F527}','Proficient in five','Earn Proficient in five skills.',prof,5,'#/skills'],
+    ['auth1','\u{1F393}','Authoritative','Earn the top level in any skill.',auth,1,'#/skills'],
+    ['boss1','\u2B50','First boss level','Win any boss level.',f.boss,1,'#/scenarios'],
+    ['bossall','\u{1F3C6}','All boss levels','Win every boss level.',f.boss,f.bossN||1,'#/scenarios'],
+    ['streak3','\u{1F525}','Three in a row','Start on three days in a row.',f.best,3,'#/focus'],
+    ['streak7','\u26A1','A full week','Start on seven days in a row.',f.best,7,'#/focus'],
+    ['streak30','\u{1F48E}','Thirty days','Start on thirty days in a row.',f.best,30,'#/focus'],
+    ['gloss50','\u{1F5E3}','Fluent','Hold fifty glossary terms.',f.held,50,'#/glossary'],
+    ['capstone','\u{1F6E1}','Capstone shipped','Finish the Bharat Privacy Guard capstone.',f.st.capstone?f.st.capstone.d:0,1,'#/ch/'+(C()?C().capstone:'')],
+    ['exit','\u{1F9ED}','Exit test passed','Tick all thirteen abilities in the exit test.',f.exit,C()?C().exitN:13,'#/evidence'],
+    ['cert','\u{1F396}','Certified','Earn the professional certificate.',f.cert?1:0,1,'#/certificate']];
+  f.parts.forEach(x=>B.splice(B.length-3,0,['part'+x.p.n,'\u{1F4D8}',T('Finished')+': '+T(x.p.title),'Finish every chapter in this part.',x.d,x.n,'#/library']));
+  return B.map(([id,ic,name,how,have,need,href])=>({id,ic,name,how,have:Math.min(have,need),need,href,won:have>=need}));
+}
+
+/* new badges since last time: a short toast, once each */
+function check(){
+  try{
+    const s=S(); if(!window.CERT||!window.ROUTE) return;
+    const won=badges(facts()).filter(b=>b.won);
+    if(!won.length) return;
+    if(!s.ach){ s.ach={}; won.forEach(b=>s.ach[b.id]=Date.now()); save(); return; }   // first look: no flood of toasts
+    const fresh=won.filter(b=>!s.ach[b.id]);
+    if(!fresh.length) return;
+    fresh.forEach(b=>s.ach[b.id]=Date.now()); save();
+    const b=fresh[0], el=h('a',{class:'achtoast',href:'#/rewards',role:'status'},[h('span',{class:'achic',text:b.ic}),
+      h('span',{},[h('b',{text:T('Badge earned')}),h('span',{text:T(b.name)+(fresh.length>1?' +'+(fresh.length-1):'')})])]);
+    document.body.appendChild(el); setTimeout(()=>el.classList.add('on'),30); setTimeout(()=>{el.classList.remove('on');setTimeout(()=>el.remove(),400);},4200);
+  }catch(e){}
+}
+
+/* the rail pill and the Today line */
+function summary(){ const f=facts(), x=xpOf(f).total, l=levelOf(x); return {xp:x,level:l,f}; }
+
+/* Today: one line, level, XP, badges and how close the certificate is */
+function todayLine(){
+  const f=facts(), X=xpOf(f), L=levelOf(X.total), won=badges(f).filter(b=>b.won).length, st=f.st;
+  if(!X.total) return null;
+  const pct=st.route?Math.round((st.route.d/(st.route.n||1)*0.7+st.exit.d/st.exit.n*0.2+st.capstone.d*0.1)*100):0;
+  return h('a',{class:'rwline',href:'#/rewards'},[h('span',{class:'rwlic',text:'\u{1F3C6}'}),
+    h('span',{},[h('b',{text:T('Level')+' '+L.n+' \u00b7 '+T(L.name)}),' \u00b7 '+fmt(X.total)+' XP \u00b7 '+won+' '+T('badges')]),
+    h('span',{class:'rwlcert',text:f.cert?T('Certified')+' \u2713':T('Certificate')+': '+pct+'%'}),
+    h('span',{class:'fslink',text:T('Achievements')+' \u2192'})]);
+}
+
+/* ---------- #/rewards ---------- */
+function page(){
+  const f=facts(), X=xpOf(f), L=levelOf(X.total), B=badges(f), won=B.filter(b=>b.won).length;
+  const w=h('div',{class:'wrap rewards'});
+  w.appendChild(h('header',{class:'phead'},[h('div',{class:'eyebrow'},[h('span',{text:T('Your progress')})]),
+    h('h1',{text:T('Achievements')}),
+    h('p',{text:T('Every point here comes from real work: chapters, quizzes, skill levels you earned and projects you shipped. Nothing is given for just opening the app.')})]));
+  /* the level */
+  w.appendChild(h('section',{class:'rwhero'},[
+    h('div',{class:'rwlv'},[h('span',{class:'rwlvn',text:String(L.n)}),h('span',{class:'dim small',text:T('Level')})]),
+    h('div',{class:'rwmain'},[h('b',{class:'rwname',text:T(L.name)}),
+      h('span',{class:'rwxp',text:fmt(X.total)+' XP'}),
+      h('div',{class:'bar'},[h('i',{style:'width:'+L.pct+'%'})]),
+      h('span',{class:'dim small',text:L.next?fmt(L.to-X.total)+' XP '+T('to')+' '+T(L.next):T('Top of the ladder.')})])]));
+  /* stats */
+  const tile=(v,k,href)=>h('a',{class:'rwtile',href},[h('b',{text:v}),h('span',{text:T(k)})]);
+  w.appendChild(h('div',{class:'rwtiles'},[
+    tile(f.pr.pct+'%','of your route','#/start'),tile(f.done+' / '+f.chN,'chapters','#/library'),
+    tile(String(f.lv.filter(x=>x>=3).length),'skills at Proficient or above','#/skills'),
+    tile(f.boss+' / '+f.bossN,'boss levels','#/scenarios'),tile(String(f.best),'best streak (days)','#/focus'),
+    tile(won+' / '+B.length,'badges','#rwbadges')]));
+  /* the certificate */
+  w.appendChild(certCard(f));
+  /* badges */
+  const grid=h('div',{class:'rwbadges',id:'rwbadges'});
+  B.forEach(b=>grid.appendChild(h('a',{class:'rwbadge'+(b.won?' won':''),href:b.href},[
+    h('span',{class:'rwbic',text:b.won?b.ic:'\u{1F512}'}),h('b',{text:T(b.name)}),h('span',{class:'small dim',text:T(b.how)}),
+    b.won?h('span',{class:'small rwok',text:'\u2713 '+T('Earned')}):h('div',{class:'bar thin'},[h('i',{style:'width:'+Math.round(b.have*100/b.need)+'%'})]),
+    b.won?null:h('span',{class:'small dim',text:fmt(b.have)+' / '+fmt(b.need)})])));
+  w.appendChild(h('h2',{text:T('Badges')})); w.appendChild(grid);
+  /* where XP comes from */
+  w.appendChild(h('h2',{text:T('Where your XP comes from')}));
+  w.appendChild(h('table',{class:'rwtable'},[h('tbody',{},X.parts.map(p=>h('tr',{},[h('td',{text:p[0]}),h('td',{class:'mono',text:fmt(p[1])+' \u00d7 '+p[2]}),h('td',{class:'mono',text:fmt(p[1]*p[2])})])))]));
+  w.appendChild(h('p',{class:'dim small',text:T('The ladder')+': '+LADDER.map((l,i)=>(i+1)+'. '+T(l[1])+' ('+fmt(l[0])+')').join(' \u00b7 ')}));
+  return w;
+}
+
+function certCard(f){
+  const st=f.st, c=C(), box=h('section',{class:'rwcert'});
+  const row=(ok,label,d,n,href)=>h('a',{class:'rwcrow'+(ok?' ok':''),href},[h('span',{class:'rwck',text:ok?'\u2713':''}),
+    h('span',{class:'rwcl',text:T(label)}),h('span',{class:'mono small',text:d+' / '+n}),
+    h('div',{class:'bar thin'},[h('i',{style:'width:'+(n?Math.round(d*100/n):0)+'%'})])]);
+  box.append(h('div',{class:'rwchead'},[h('span',{class:'rwseal',html:seal(56)}),h('div',{},[
+      h('span',{class:'cplbl',text:T('Your certificate')}),h('b',{text:c.title}),h('span',{class:'dim small',text:c.issuer})])]),
+    row(st.route.ok,'Every step on your route',st.route.d,st.route.n,'#/start'),
+    row(st.exit.ok,'The final exit test',st.exit.d,st.exit.n,'#/evidence'),
+    row(st.capstone.ok,'The capstone: Bharat Privacy Guard',st.capstone.d,1,'#/ch/'+c.capstone),
+    h('a',{class:'primary',href:'#/certificate',text:f.cert?T('View my certificate')+' \u2192':st.ok?T('Claim your certificate')+' \u2192':T('Preview the certificate')+' \u2192'}));
+  return box;
+}
+
+/* ---------- the seal: an SVG, so it prints sharp ---------- */
+function seal(size,year){
+  const y=year||new Date().getFullYear(), r=46;
+  const teeth=Array.from({length:36},(_,i)=>{const a=i*Math.PI/18, b=a+Math.PI/36;
+    return (i?'L':'M')+(60+58*Math.cos(a)).toFixed(1)+' '+(60+58*Math.sin(a)).toFixed(1)+'L'+(60+53*Math.cos(b)).toFixed(1)+' '+(60+53*Math.sin(b)).toFixed(1);}).join('')+'Z';
+  return '<svg viewBox="0 0 120 120" width="'+size+'" height="'+size+'" role="img" aria-label="AIFZ Institute seal"><defs>'+
+    '<radialGradient id="sg" cx="40%" cy="35%"><stop offset="0" stop-color="#E9C46A"/><stop offset=".6" stop-color="#C8962E"/><stop offset="1" stop-color="#8A6416"/></radialGradient>'+
+    '<path id="sc" d="M60 60m-'+(r-7)+' 0a'+(r-7)+' '+(r-7)+' 0 1 1 '+2*(r-7)+' 0a'+(r-7)+' '+(r-7)+' 0 1 1 -'+2*(r-7)+' 0"/></defs>'+
+    '<path d="'+teeth+'" fill="url(#sg)"/><circle cx="60" cy="60" r="'+r+'" fill="#0F2A4A"/>'+
+    '<circle cx="60" cy="60" r="'+(r-2)+'" fill="none" stroke="#E9C46A" stroke-width="1"/><circle cx="60" cy="60" r="'+(r-13)+'" fill="none" stroke="#E9C46A" stroke-width=".6"/>'+
+    '<text font-family="Georgia,serif" font-size="7.6" letter-spacing="1.6" fill="#E9C46A"><textPath href="#sc">AIFZ INSTITUTE \u2022 AI PRODUCT LEADERSHIP \u2022</textPath></text>'+
+    '<text x="60" y="58" text-anchor="middle" font-family="Georgia,serif" font-size="13" font-weight="700" fill="#F4E3B5">AIFZ</text>'+
+    '<text x="60" y="69" text-anchor="middle" font-family="Georgia,serif" font-size="6" letter-spacing="1" fill="#E9C46A">CERTIFIED</text>'+
+    '<text x="60" y="78" text-anchor="middle" font-family="Georgia,serif" font-size="6" fill="#E9C46A">'+y+'</text></svg>';
+}
+
+/* ---------- the certificate itself ---------- */
+function sheet(o){
+  const c=C(), sample=!!o.sample;
+  const comp=c.competencies.map(x=>'<li>'+x[1]+'</li>').join('');
+  const esc=v=>String(v==null?'':v).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+  const sig='<svg viewBox="0 0 160 40" width="150" height="38" aria-hidden="true"><path d="M5 30c12-22 20-24 22-10s6 14 14-4 10-14 12 0 8 10 18-8 14-10 16 4 10 8 22-10 12-6 30 6" fill="none" stroke="#0F2A4A" stroke-width="1.6" stroke-linecap="round"/></svg>';
+  return h('div',{class:'certsheet'+(sample?' sample':''),html:
+    '<div class="cs-frame"><div class="cs-inner">'+
+    '<div class="cs-top"><div class="cs-issuer"><span class="cs-mark">AIFZ</span><span><b>'+esc(c.issuer)+'</b><small>Professional credentials in applied AI</small></span></div>'+
+    '<div class="cs-level">'+esc(c.level)+'</div></div>'+
+    '<p class="cs-kicker">This is to certify that</p>'+
+    '<h2 class="cs-name">'+esc(o.name||'Your Name')+'</h2>'+
+    '<p class="cs-body">has successfully completed all requirements of the</p>'+
+    '<h3 class="cs-title">'+esc(c.title)+'</h3>'+
+    '<p class="cs-body">demonstrating, through assessed work and a shipped capstone, the competencies of an <b>'+esc(c.role.split(' · ')[0])+'</b> across the full lifecycle of generative AI products.</p>'+
+    '<div class="cs-cols"><div><h4>Competencies assessed</h4><ul>'+comp+'</ul></div>'+
+    '<div><h4>Capstone project</h4><p><b>'+esc(c.project.name)+'</b><br>'+esc(c.project.line)+'</p>'+
+    '<h4>Roles</h4><p>'+esc(c.role)+'</p><h4>Industry relevance</h4><p>'+esc(c.industry)+'</p></div></div>'+
+    '<div class="cs-foot"><div class="cs-sig">'+sig+'<span>Programme Director</span></div>'+
+    '<div class="cs-seal">'+seal(112,o.issued?new Date(o.issued).getFullYear():null)+'</div>'+
+    '<div class="cs-sig">'+sig.replace('M5 30','M5 26')+'<span>Chair, Assessment Board</span></div></div>'+
+    '<dl class="cs-meta"><div><dt>Credential ID</dt><dd>'+esc(o.id||'AIFZ-AGP-0000-XXXX-XXXX')+'</dd></div>'+
+    '<div><dt>Issued</dt><dd>'+esc(o.issued?day(o.issued):'—')+'</dd></div>'+
+    '<div><dt>Valid until</dt><dd>'+esc(o.expires?day(o.expires):c.validMonths+' months from issue')+'</dd></div>'+
+    '<div><dt>Learning hours</dt><dd>'+esc(o.hours?o.hours+' hours':'—')+'</dd></div></dl>'+
+    '<p class="cs-verify">'+(o.verified?'Verify at '+esc(SITE+'/app/#/verify/'+o.id):o.id?'Not yet registered for online verification':'Specimen')+'</p>'+
+    '</div></div>'+(sample?'<div class="cs-wm">SPECIMEN</div>':'')});
+}
+
+function hoursOf(){ return Math.round((window.CHAPTERS||[]).reduce((a,c)=>a+(c.minutes||0),0)/60); }
+async function call(method,body){
+  const r=await fetch('/api/plan-status?cert=mine',{method,credentials:'same-origin',headers:Object.assign({'x-aifz':'1'},body?{'content-type':'application/json'}:{}),body:body?JSON.stringify(body):undefined});
+  let b=null; try{ b=await r.json(); }catch(e){}
+  return {status:r.status,body:b};
+}
+function localId(){ const a=new Uint8Array(8); (window.crypto||{}).getRandomValues?crypto.getRandomValues(a):a.forEach((_,i)=>a[i]=Math.random()*256|0);
+  return window.CERT_ID(new Date().getFullYear(),a); }
+
+/* ---------- #/certificate ---------- */
+function certPage(){
+  const s=S(), f=facts(), c=C(), w=h('div',{class:'wrap-wide certpage'});
+  w.appendChild(h('header',{class:'phead noprint'},[h('div',{class:'eyebrow'},[h('span',{text:T('Certificate')})]),
+    h('h1',{text:c.title}),h('p',{class:'dim',text:c.issuer})]));
+  const msg=h('p',{class:'small noprint',role:'status'});
+  const user=window.REMOTE&&window.REMOTE.user;
+  if(!s.cert&&!f.st.ok){
+    w.appendChild(h('div',{class:'noprint'},[h('p',{text:T('This is what you will earn. It unlocks when all three parts below are done.')}),certCard(f)]));
+    w.appendChild(sheet({sample:true}));
+    return w;
+  }
+  if(!s.cert){
+    const name=h('input',{type:'text',class:'certname',maxlength:'80',value:s.certName||(user&&(user.name||user.login))||'',placeholder:T('Your full name, as it should appear')});
+    const go=h('button',{class:'primary big',type:'button'},T('Issue my certificate'));
+    go.onclick=async()=>{
+      const n=name.value.trim(); if(n.length<2){ msg.textContent=T('Type your full name first.'); return; }
+      s.certName=n; go.disabled=true; msg.textContent=T('Issuing…');
+      let cert=null;
+      if(user){
+        try{ if(window.ACCOUNT&&window.ACCOUNT.flush) await window.ACCOUNT.flush(); }catch(e){}
+        const r=await call('POST',{name:n}).catch(()=>({status:0}));
+        if(r.status===200&&r.body&&r.body.cert){ const x=r.body.cert; cert={id:x.id,name:x.name,issued:x.issued,expires:x.expires,hours:x.hours||hoursOf(),verified:true}; }
+        else if(r.status===403&&r.body&&r.body.error==='not_yet'){ go.disabled=false; msg.textContent=T('Your account does not have your latest progress yet. Wait a minute for it to save, then try again.'); return; }
+      }
+      if(!cert){ const t=Date.now(), e=new Date(t); e.setMonth(e.getMonth()+c.validMonths);
+        cert={id:localId(),name:n,issued:t,expires:e.getTime(),hours:hoursOf(),verified:false}; }
+      s.cert=cert; save(); check(); location.hash='#/certificate'; window.dispatchEvent(new HashChangeEvent('hashchange'));
+    };
+    w.appendChild(h('section',{class:'fcard certclaim noprint'},[h('span',{class:'cplbl',text:T('You have earned it')}),
+      h('p',{text:T('Type your name exactly as it should be printed. Signed in, the certificate is registered so anyone can check it with its ID.')}),
+      name,go,msg,user?null:h('p',{class:'dim small',text:T('You are not signed in, so it will not be registered for online checking yet. Sign in from My data and backups to register it.')})]));
+    w.appendChild(sheet({sample:true,name:name.value}));
+    name.addEventListener('input',()=>{ const n=w.querySelector('.cs-name'); if(n) n.textContent=name.value||'Your Name'; });
+    return w;
+  }
+  const x=s.cert, verifyUrl=SITE+'/app/#/verify/'+x.id;
+  const li='https://www.linkedin.com/profile/add?startTask=CERTIFICATION_NAME&name='+encodeURIComponent(c.title)+'&organizationName='+encodeURIComponent(c.issuer)+
+    '&issueYear='+new Date(x.issued).getFullYear()+'&issueMonth='+(new Date(x.issued).getMonth()+1)+'&expirationYear='+new Date(x.expires).getFullYear()+'&expirationMonth='+(new Date(x.expires).getMonth()+1)+
+    (x.verified?'&certUrl='+encodeURIComponent(verifyUrl):'')+'&certId='+encodeURIComponent(x.id);
+  const acts=h('div',{class:'certacts noprint'},[
+    h('button',{class:'primary',type:'button',onclick:()=>{ const t0=document.title; document.title=c.short+' - '+x.name; document.body.classList.add('certprint'); window.print();
+      /* Android prints later, from its own dialog: keep the print layout until the page changes */
+      const done=()=>{ document.title=t0; document.body.classList.remove('certprint'); window.removeEventListener('hashchange',done); }; window.addEventListener('hashchange',done); window.addEventListener('afterprint',()=>{ if(!/AIFZApp\//.test(navigator.userAgent)) done(); },{once:true}); }},T('Save as PDF')),
+    h('a',{class:'sm',href:li,target:'_blank',rel:'noopener',text:T('Add to LinkedIn')}),
+    x.verified?h('button',{class:'sm',type:'button',onclick:async()=>{ try{ await navigator.clipboard.writeText(verifyUrl); msg.textContent=T('Link copied.'); }catch(e){ msg.textContent=verifyUrl; } }},T('Copy the verification link')):null,
+    !x.verified&&user?h('button',{class:'sm',type:'button',onclick:async()=>{
+      msg.textContent=T('Registering…'); const r=await call('POST',{name:x.name}).catch(()=>({status:0}));
+      if(r.status===200&&r.body&&r.body.cert){ const y=r.body.cert; s.cert={id:y.id,name:y.name,issued:y.issued,expires:y.expires,hours:y.hours||x.hours,verified:true}; save(); location.reload(); }
+      else msg.textContent=T('Could not register it yet. Your account needs your latest progress; try again in a minute.'); }},T('Register for online checking')):null]);
+  w.appendChild(acts); w.appendChild(msg);
+  w.appendChild(sheet(x));
+  return w;
+}
+
+/* ---------- #/verify/<id> ---------- */
+function verifyPage(id){
+  const c=C(), w=h('div',{class:'wrap verifypage'});
+  w.appendChild(h('header',{class:'phead'},[h('div',{class:'eyebrow'},[h('span',{text:c.issuer})]),h('h1',{text:T('Check a credential')})]));
+  const out=h('section',{class:'fcard vcard'},[h('p',{class:'dim',text:T('Checking…')})]);
+  const form=h('form',{class:'vform'},[h('input',{type:'text',name:'cid',value:id||'',placeholder:'AIFZ-AGP-2026-XXXX-XXXX'}),h('button',{class:'primary',type:'submit'},T('Check'))]);
+  form.onsubmit=e=>{ e.preventDefault(); location.hash='#/verify/'+form.elements.cid.value.trim().toUpperCase(); };
+  w.appendChild(form); w.appendChild(out);
+  if(!id){ out.innerHTML=''; out.appendChild(h('p',{text:T('Type the credential ID printed on the certificate.')})); return w; }
+  fetch('/api/plan-status?cert='+encodeURIComponent(id),{headers:{'x-aifz':'1'}}).then(r=>r.json().then(b=>({s:r.status,b}))).then(({s:st,b})=>{
+    out.innerHTML='';
+    if(st!==200||!b||!b.id){ out.classList.add('bad'); out.append(h('h2',{text:'\u2717 '+T('No credential with this ID')}),h('p',{text:T('Check the ID for typing mistakes. IDs look like AIFZ-AGP-2026-7K4Q-M2XP.')})); return; }
+    const ok=b.status==='valid'; out.classList.add(ok?'good':'bad');
+    out.append(h('div',{class:'vhead'},[h('span',{html:seal(64,new Date(b.issued).getFullYear())}),h('div',{},[
+        h('h2',{text:(ok?'\u2713 '+T('Valid credential'):'\u26A0 '+T('This credential has expired'))}),h('span',{class:'dim',text:b.issuer})])]),
+      h('dl',{class:'vlist'},[['Holder',b.name],['Credential',b.title],['Capstone project',b.project],['Credential ID',b.id],['Issued',day(b.issued)],['Valid until',day(b.expires)],
+        ['Learning hours',b.hours?b.hours+' hours':'—']].map(([k,v])=>h('div',{},[h('dt',{text:k}),h('dd',{text:String(v)})]))));
+  }).catch(()=>{ out.innerHTML=''; out.append(h('p',{text:T('Could not reach the server. Checking needs an internet connection.')})); });
+  return w;
+}
+
+return { page, certPage, verifyPage, check, summary, todayLine, facts, xpOf, levelOf, badges, sheet, seal, LADDER, PRICE };
 })();
 
 window.BOOK={"base":"/book/","hiBase":"/book/hi/","title":"AI From Zero","edition":"The reading edition","chapters":{"ch0":{"n":0,"file":"preface.html","title":"Before You Begin"},"a1":{"n":1,"file":"01-the-number-in-the-chat.html","title":"The Number in the Chat"},"a1g":{"n":1,"file":"01-the-number-in-the-chat.html","title":"The Number in the Chat"},"a2":{"n":2,"file":"02-four-questions-before-building.html","title":"Four Questions Before Building"},"a3":{"n":3,"file":"03-asking-about-yesterday.html","title":"Asking About Yesterday"},"a4s":{"n":4,"file":"04-who-else-is-standing-here.html","title":"Who Else Is Standing Here"},"a4":{"n":4,"file":"04-who-else-is-standing-here.html","title":"Who Else Is Standing Here"},"a5":{"n":5,"file":"05-choosing-what-not-to-do.html","title":"Choosing What Not to Do"},"a6":{"n":6,"file":"06-a-plan-others-can-believe.html","title":"A Plan Others Can Believe"},"a7":{"n":7,"file":"07-writing-it-down.html","title":"Writing It Down So Others Can Build It"},"a8":{"n":8,"file":"08-what-the-machine-is.html","title":"What the Machine Is"},"ch05":{"n":8,"file":"08-what-the-machine-is.html","title":"What the Machine Is"},"chpy":{"n":9,"file":"09-the-first-conversation.html","title":"The First Conversation"},"ch1":{"n":9,"file":"09-the-first-conversation.html","title":"The First Conversation"},"ch15b":{"n":10,"file":"10-a-mind-with-no-memory.html","title":"A Mind With No Memory"},"ch2":{"n":11,"file":"11-giving-instructions.html","title":"Giving Instructions"},"ch21":{"n":11,"file":"11-giving-instructions.html","title":"Giving Instructions"},"ch22":{"n":12,"file":"12-knowing-whether-it-works.html","title":"Knowing Whether It Works"},"ch23":{"n":12,"file":"12-knowing-whether-it-works.html","title":"Knowing Whether It Works"},"ch24":{"n":13,"file":"13-sorting-and-summarising.html","title":"Sorting and Summarising"},"ch25":{"n":13,"file":"13-sorting-and-summarising.html","title":"Sorting and Summarising"},"ch3":{"n":14,"file":"14-too-long-to-read-at-once.html","title":"Too Long to Read at Once"},"ch4":{"n":15,"file":"15-finding-by-words.html","title":"Finding by Words"},"ch5":{"n":16,"file":"16-finding-by-meaning.html","title":"Finding by Meaning"},"ch6":{"n":17,"file":"17-how-good-is-good.html","title":"How Good Is Good"},"ch7":{"n":18,"file":"18-the-whole-machine.html","title":"The Whole Machine"},"ch75":{"n":18,"file":"18-the-whole-machine.html","title":"The Whole Machine"},"ch8":{"n":19,"file":"19-answers-a-program-can-use.html","title":"Answers a Program Can Use"},"ch85":{"n":19,"file":"19-answers-a-program-can-use.html","title":"Answers a Program Can Use"},"ch9":{"n":20,"file":"20-giving-the-machine-hands.html","title":"Giving the Machine Hands"},"ch10":{"n":21,"file":"21-long-windows-careful-rooms.html","title":"Long Windows, Careful Rooms"},"ch11":{"n":22,"file":"22-machines-that-think-first.html","title":"Machines That Think First"},"ch115":{"n":22,"file":"22-machines-that-think-first.html","title":"Machines That Think First"},"ch12":{"n":23,"file":"23-searching-better.html","title":"Searching Better"},"ch13":{"n":24,"file":"24-when-the-page-gives-orders.html","title":"When the Page Gives Orders"},"ch14":{"n":25,"file":"25-grading-a-thousand-answers.html","title":"Grading a Thousand Answers"},"ch145":{"n":25,"file":"25-grading-a-thousand-answers.html","title":"Grading a Thousand Answers"},"ch15":{"n":26,"file":"26-what-it-really-costs.html","title":"What It Really Costs"},"ch16":{"n":27,"file":"27-paper-photos-and-scans.html","title":"Paper, Photos and Scans"},"ch165":{"n":28,"file":"28-what-you-may-send.html","title":"What You May Send"},"ch17":{"n":29,"file":"29-rules-risk-and-responsibility.html","title":"Rules, Risk and Responsibility"},"ch18":{"n":30,"file":"30-the-spec-for-a-thing-that-varies.html","title":"The Spec for a Thing That Varies"},"ch185":{"n":31,"file":"31-build-buy-or-teach-it.html","title":"Build, Buy or Teach It"},"ch19":{"n":31,"file":"31-build-buy-or-teach-it.html","title":"Build, Buy or Teach It"},"ch20":{"n":32,"file":"32-designing-for-the-wrong-answer.html","title":"Designing for the Wrong Answer"},"ch205":{"n":32,"file":"32-designing-for-the-wrong-answer.html","title":"Designing for the Wrong Answer"},"ch8f":{"n":33,"file":"33-the-plumbing-under-the-magic.html","title":"The Plumbing Under the Magic"},"ch9t":{"n":33,"file":"33-the-plumbing-under-the-magic.html","title":"The Plumbing Under the Magic"},"ch9m":{"n":34,"file":"34-choosing-a-model-on-your-own-cases.html","title":"Choosing a Model on Your Own Cases"},"ch9g":{"n":34,"file":"34-choosing-a-model-on-your-own-cases.html","title":"Choosing a Model on Your Own Cases"},"ch10c":{"n":34,"file":"34-choosing-a-model-on-your-own-cases.html","title":"Choosing a Model on Your Own Cases"},"ch11r":{"n":35,"file":"35-retrieval-that-survives-a-review.html","title":"Retrieval That Survives a Review"},"ch12t":{"n":36,"file":"36-workflows-agents-and-the-standard-plug.html","title":"Workflows, Agents and the Standard Plug"},"ch13a":{"n":36,"file":"36-workflows-agents-and-the-standard-plug.html","title":"Workflows, Agents and the Standard Plug"},"ch13s":{"n":36,"file":"36-workflows-agents-and-the-standard-plug.html","title":"Workflows, Agents and the Standard Plug"},"ch13u":{"n":36,"file":"36-workflows-agents-and-the-standard-plug.html","title":"Workflows, Agents and the Standard Plug"},"ch14p":{"n":36,"file":"36-workflows-agents-and-the-standard-plug.html","title":"Workflows, Agents and the Standard Plug"},"ch15mm":{"n":37,"file":"37-pages-pictures-and-voices.html","title":"Pages, Pictures and Voices"},"ch16e":{"n":38,"file":"38-gates-traces-and-rollbacks.html","title":"Gates, Traces and Rollbacks"},"ch17o":{"n":38,"file":"38-gates-traces-and-rollbacks.html","title":"Gates, Traces and Rollbacks"},"ch18s":{"n":39,"file":"39-assuming-the-worst.html","title":"Assuming the Worst"},"ch19pm":{"n":40,"file":"40-a-product-not-a-demo.html","title":"A Product, Not a Demo"},"ch20d":{"n":40,"file":"40-a-product-not-a-demo.html","title":"A Product, Not a Demo"},"ch21cap":{"n":41,"file":"41-shipping-the-whole-thing.html","title":"Shipping the Whole Thing"},"b1":{"n":42,"file":"42-who-pays-and-how-much.html","title":"Who Pays, and How Much"},"b2":{"n":43,"file":"43-how-people-find-it-and-stay.html","title":"How People Find It and Stay"},"b3":{"n":44,"file":"44-counting-what-matters.html","title":"Counting What Matters"},"b4":{"n":45,"file":"45-tools-and-harness.html","title":"The Tools and the Harness"},"b5":{"n":45,"file":"45-tools-and-harness.html","title":"The Tools and the Harness"},"b6":{"n":46,"file":"46-real-people-real-use.html","title":"Real People, Real Use"},"b7":{"n":47,"file":"47-the-job.html","title":"The Work, and the Job"},"c1":{"n":48,"file":"48-the-department-wants-it-too.html","title":"The Department Wants It Too"},"c2":{"n":48,"file":"48-the-department-wants-it-too.html","title":"The Department Wants It Too"},"c3":{"n":48,"file":"48-the-department-wants-it-too.html","title":"The Department Wants It Too"},"c4":{"n":49,"file":"49-the-night-it-leaked.html","title":"The Night It Leaked"},"c5":{"n":49,"file":"49-the-night-it-leaked.html","title":"The Night It Leaked"},"c6":{"n":49,"file":"49-the-night-it-leaked.html","title":"The Night It Leaked"},"c7":{"n":50,"file":"50-the-file-that-moves.html","title":"The File That Moves"},"c8":{"n":50,"file":"50-the-file-that-moves.html","title":"The File That Moves"}},"list":[{"n":0,"file":"preface.html","title":"Before You Begin","summary":"What this book is about, how it is laid out, and the people and the company whose project runs through it.","course":["ch0"],"titleHi":"Shuru karne se pehle","summaryHi":"Yeh kitaab kis baare mein hai, kaise baanti gayi hai, aur kis company aur kin logon ka project poori kitaab mein chalta hai."},{"n":1,"file":"01-the-number-in-the-chat.html","title":"The Number in the Chat","summary":"A product manager finds identity numbers in a week of customer chats. She must decide if this is worth a year of work. You learn what personal data is. You learn why you count before you decide, how to pick between problems, and how to write a decision down.","course":["a1","a1g"],"titleHi":"Chat Mein Woh Number","summaryHi":"Ek product manager ko ek hafte ki customer chats mein pehchaan ke numbers milte hain. Use tay karna hai ki yeh ek saal ke kaam ke layak hai ya nahi. Aap seekhte hain ki personal data kya hai. Aap seekhte hain ki faisle se pehle ginti kyun karte hain, problems mein se kaise chunte hain, aur decision kaise likhte hain."},{"n":2,"file":"02-four-questions-before-building.html","title":"Four Questions Before Building","summary":"An engineer tests a promising idea against the four ways a product can fail. His example is a feature that nobody found. You learn the three stages of making a product, the four product risks, and how selling to people differs from selling to companies.","course":["a2"],"titleHi":"Banane Se Pehle Chaar Sawaal","summaryHi":"Ek engineer ek achhe lagte idea ko un chaar tareekon par parakhta hai jinse product fail hota hai. Uska example ek aisa feature hai jise kisi ne dhoondha hi nahi. Aap product banane ke teen stages, chaar product risks, aur logon ko bechne aur companies ko bechne ka farq samjhenge."},{"n":3,"file":"03-asking-about-yesterday.html","title":"Asking About Yesterday","summary":"A first talk with a colleague gets only agreement. Five better talks get proof. You learn how to ask people about their past, how to read what they were trying to get done, and how to find the one assumption to test first.","course":["a3"],"titleHi":"Kal Ke Baare Mein Poochhna","summaryHi":"Ek colleague se pehli baat mein sirf haan milti hai. Paanch behtar baaton se saboot milta hai. Aap seekhenge ki logon se unke beete hue kal ke baare mein kaise poochhein. Aap seekhenge ki woh asal mein kya karna chahte the. Aur woh ek assumption kaise dhoondhein jise sabse pehle test karna hai."},{"n":4,"file":"04-who-else-is-standing-here.html","title":"Who Else Is Standing Here","summary":"The head of compliance says a \"yes, but\" to the tool. It sets one hard rule. Then Anaya checks if the tool already exists. She counts the market from the ground up. She studies the rivals, even the one that is not a product.","course":["a4s","a4"],"titleHi":"Yahan Aur Kaun Khada Hai","summaryHi":"Compliance head tool ko \"haan, lekin\" kehti hain. Isse ek kadi shart tay hoti hai. Phir Anaya dekhti hai ki tool pehle se bana hai ya nahi. Woh market ko zameen se upar ki taraf ginti hai. Woh rivals ko parakhti hai, us rival ko bhi jo product nahi hai."},{"n":5,"file":"05-choosing-what-not-to-do.html","title":"Choosing What Not to Do","summary":"A list of nine good ideas is not a strategy. A retired teacher asks one question, and it leads Anaya to write a real strategy. She picks one small first target and one number for success. She names the product. She ranks the work with scores, and she is ready to overrule them.","course":["a5"],"titleHi":"Kya Nahi Karna Hai, Yeh Chunna","summaryHi":"Nau achhe ideas ki list strategy nahi hoti. Ek retired teacher ek sawaal poochhti hain, aur Anaya ek asli strategy likhti hai. Woh ek chhota pehla target aur success ka ek number chunti hai. Woh product ka naam rakhti hai. Woh kaam ko scores se rank karti hai, aur unhe palatne ko taiyaar rehti hai."},{"n":6,"file":"06-a-plan-others-can-believe.html","title":"A Plan Others Can Believe","summary":"A strategy is only a sentence until other people can act on it. Anaya learns to promise results, not dates. She writes goals as numbers that can be measured. She maps who can say no. She also runs a meeting that pretends the project has already failed.","course":["a6"],"titleHi":"Aisa Plan Jis Par Doosre Bharosa Karein","summaryHi":"Strategy tab tak sirf ek sentence hai jab tak doosre log us par kaam na kar sakein. Anaya dates ki jagah results ka waada karna seekhti hai. Woh goals ko naape ja sakne wale numbers mein likhti hai. Woh dekhti hai ki kaun \"na\" keh sakta hai. Woh ek aisi meeting bhi karti hai jo maanti hai ki project pehle hi fail ho chuka hai."},{"n":7,"file":"07-writing-it-down.html","title":"Writing It Down So Others Can Build It","summary":"An engineer draws the guard on a napkin. The product manager turns the drawing into a recipe card that a stranger could cook from. You learn the four parts of the guard, how to say when work is done, how to build a thin first version, and what a paper test shows that a meeting cannot.","course":["a7"],"titleHi":"Likh Kar Rakhna Taaki Doosre Bana Sakein","summaryHi":"Ek engineer guard ko napkin par banata hai. Product manager us drawing ko ek recipe card mein badalti hai, jisse koi ajnabi bhi bana sake. Aap guard ke chaar hisse seekhenge, yeh ki kaam kab \"done\" hota hai, patla pehla version kaise banta hai, aur kaagaz par test woh kya dikhata hai jo meeting nahi dikha sakti."},{"n":8,"file":"08-what-the-machine-is.html","title":"What the Machine Is","summary":"A product manager has said \"powered by AI\" for two years. She tries to explain it and cannot. We build the answer from the ground up: language models, tokens, the context window, attention, how a model is made and used, and the two kinds of AI.","course":["a8","ch05"],"titleHi":"Machine Asal Mein Kya Hai","summaryHi":"Jis product manager ne do saal \"powered by AI\" kaha hai, woh iska matlab samjhane ki koshish karti hai aur samjha nahi paati. Hum jawaab ko neeche se banate hain: language models, tokens, context window, attention, model kaise banta aur chalta hai, aur do tarah ke AI."},{"n":9,"file":"09-the-first-conversation.html","title":"The First Conversation","summary":"An engineer shows the product manager one request to a language model and the reply that comes back. The bill that comes with the reply teaches as much as the answer. You learn about APIs, JSON, how to read a few lines of Python, API keys, the usage block, and why a sure-sounding answer is not proof.","course":["chpy","ch1"],"titleHi":"Pehli Baatcheet","summaryHi":"Ek engineer product manager ko language model ke paas jaati ek request aur wapas aata jawaab dikhata hai. Jawaab ke saath aaya bill jawaab jitna hi sikha deta hai. Aap API, JSON, Python ki kuch lines padhna, API key, usage block, aur yeh seekhenge ki pakka lagne wala jawaab saboot kyun nahi hota."},{"n":10,"file":"10-a-mind-with-no-memory.html","title":"A Mind With No Memory","summary":"A language model is like a goldfish. It forgets everything after each message. A chatbot only seems to remember, because the app sends the whole chat again each time. You see how that works, what it costs, and why it makes the privacy problem bigger.","course":["ch15b"],"titleHi":"Ek Dimaag Jise Kuch Yaad Nahi Rehta","summaryHi":"Language model ek goldfish jaisa hai. Har message ke baad woh sab bhool jaata hai. Chatbot ko bas yaad rakhta hua lagta hai, kyunki app har baar poori chat dobara bhej deta hai. Aap dekhte hain ki yeh kaise hota hai, ismein kitna kharcha aata hai, aur privacy problem kaise badi ho jaati hai."},{"n":11,"file":"11-giving-instructions.html","title":"Giving Instructions","summary":"The team asks a language model to do the guard's work for the first time. It fails in three different ways. You learn what a prompt is, and what a system prompt, temperature, hallucination and worked example are. You also see that an instruction makes a failure rarer. It does not take away the cause.","course":["ch2","ch21"],"titleHi":"Instructions Dena","summaryHi":"Team pehli baar language model se guard ka kaam karwati hai. Woh teen alag tareekon se fail hota hai. Aap seekhte hain ki prompt, system prompt, temperature, hallucination aur worked example kya hain. Aur yeh bhi ki instruction failure ko kam karta hai, uski wajah ko khatam nahi karta."},{"n":12,"file":"12-knowing-whether-it-works.html","title":"Knowing Whether It Works","summary":"The team stops trusting how an answer feels. They write down the right answers before they look at the tool's. You learn test sets, answer keys, scoreboards, changing one thing at a time, and the five kinds of job a request can be.","course":["ch22","ch23"],"titleHi":"Kaise Pata Chale Ki Yeh Kaam Karta Hai","summaryHi":"Team ab yeh dekhna band kar deti hai ki jawaab kaisa \"lagta\" hai. Woh tool ka jawaab dekhne se pehle sahi jawaab likh leti hai. Aap test set, answer key, scoreboard, ek baar mein ek hi cheez badalna, aur request ke 5 tarah ke kaam seekhte hain."},{"n":13,"file":"13-sorting-and-summarising.html","title":"Sorting and Summarising","summary":"One job has a right answer and one does not. The team tests a sorter and finds a failure that one score was hiding. Then they check a summary for the facts it left out. You meet classifiers, the cost of each kind of error, and the must-keep list.","course":["ch24","ch25"],"titleHi":"Chhaantna Aur Summary Likhna","summaryHi":"Ek kaam ka sahi jawaab hota hai, aur ek ka nahi. Team ek sorter ko test karti hai aur ek aisi failure pakadti hai jo ek score chhupa raha tha. Phir ek summary mein dekhti hai ki usne kaun se facts chhod diye. Aap classifier, har tarah ki galti ki keemat, aur must-keep list seekhte hain."},{"n":14,"file":"14-too-long-to-read-at-once.html","title":"Too Long to Read at Once","summary":"Anaya wants to know how the chatbot answers from Sahaj's own documents. She cuts a policy with scissors, three times. You learn why long documents are cut into pieces, what chunking is, and why no way of cutting is the right one.","course":["ch3"],"titleHi":"Ek Baar Mein Padhne Ke Liye Bahut Lamba","summaryHi":"Anaya jaanna chahti hai ki chatbot Sahaj ke apne documents se jawaab kaise deta hai. Woh ek policy ko kainchi se teen baar kaatti hai. Aap seekhte hain ki lambe documents tukdon mein kyun kaate jaate hain, chunking kya hai, aur kaatne ka koi ek tareeka sahi kyun nahi hota."},{"n":15,"file":"15-finding-by-words.html","title":"Finding by Words","summary":"Anaya plays the search box. She learns why the oldest way of finding text fails the customers who need help most. She also learns why it is exactly right for an identity number. You meet keyword search and its silent failure.","course":["ch4"],"titleHi":"Words Se Dhoondhna","summaryHi":"Anaya search box ka role nibhati hai. Use pata chalta hai ki text dhoondhne ka sabse purana tareeka un customers ko kyun fail karta hai jinhe sabse zyada madad chahiye. Yeh bhi pata chalta hai ki identity number ke liye woh bilkul sahi kyun hai. Aap keyword search aur uski chupchaap failure se milte hain."},{"n":16,"file":"16-finding-by-meaning.html","title":"Finding by Meaning","summary":"A bazaar where shops of one trade share a lane gives Anaya the picture she needs. It shows the idea that rescued search, and a number to be wary of. You meet embeddings and similarity scores.","course":["ch5"],"titleHi":"Matlab Se Dhoondhna","summaryHi":"Ek bazaar jahan ek hi dhandhe ki dukaanein ek gali mein hoti hain, Anaya ko wahi tasveer deta hai jo use chahiye. Isse woh idea dikhta hai jisne search ko bachaya, aur ek aisa number jis par shak karna chahiye. Aap embeddings aur similarity scores se milte hain."},{"n":17,"file":"17-how-good-is-good.html","title":"How Good Is Good","summary":"A founder asks the question every AI project meets in the end. The answer turns out to be two numbers, a choice between them that is not an engineer's to make, and a figure Anaya had quoted without checking. You meet recall and precision.","course":["ch6"],"titleHi":"Kitna Achha Hai Achha","summaryHi":"Ek founder woh sawaal poochhta hai jo har AI project ko aakhir mein sunna padta hai. Jawaab nikalta hai do numbers, unke beech ek choice jo engineer ka kaam nahi hai, aur ek figure jo Anaya ne bina check kiye bol diya tha. Aap recall aur precision se milte hain."},{"n":18,"file":"18-the-whole-machine.html","title":"The Whole Machine","summary":"Anaya has now built every part of the chatbot by hand. She draws the whole thing from memory, and it gets a name. You meet RAG, the quiet ways it goes wrong, and every place a customer's words get copied.","course":["ch7","ch75"],"titleHi":"Poori Machine","summaryHi":"Anaya ne chatbot ka har hissa ab haath se bana liya hai. Woh poori machine yaad se draw karti hai, aur use ek naam milta hai. Aap RAG se milte hain, uske chupchaap galat hone ke tareeke dekhte hain, aur woh saari jagahein jahan customer ke words copy hote hain."},{"n":19,"file":"19-answers-a-program-can-use.html","title":"Answers a Program Can Use","summary":"A paragraph is fine for a person, but a program cannot read it. You see why asking nicely for JSON is not enough. A schema is like a form with fixed boxes, and it removes a whole family of errors. Even then the box can hold a wrong answer, so you design the form to leave no room to invent.","course":["ch8","ch85"],"titleHi":"Aise Jawaab Jo Program Istemaal Kar Sake","summaryHi":"Ek paragraph insaan ke liye theek hai, par program use padh nahi sakta. Aap dekhte hain ki JSON ke liye pyaar se kehna kaafi kyun nahi. Schema fixed khaanon wale form jaisa hai, aur woh galtiyon ki ek poori family hata deta hai. Phir bhi khaane mein galat jawaab aa sakta hai, isliye form aisa banate hain ki invent karne ki jagah na bache."},{"n":20,"file":"20-giving-the-machine-hands.html","title":"Giving the Machine Hands","summary":"A twelve-digit order number can look like an Aadhaar number. A check-digit rule clears most look-alikes. For the rest, the only way to be sure is to look the number up. You meet tool calling, tool descriptions, AI agents and step limits. You see how a loop's cost climbs, and the difference between actions that read and actions that do.","course":["ch9"],"titleHi":"Machine Ko Haath Dena","summaryHi":"12 digits ka order number Aadhaar number jaisa dikh sakta hai. Check-digit rule zyadatar look-alikes hata deta hai. Baaki ke liye pakka jaanne ka ek hi tareeka hai, number ko look up karna. Aap tool calling, tool descriptions, AI agents aur step limits se milte hain. Dekhte hain ki loop ki cost kaise badhti hai, aur padhne wale actions aur karne wale actions mein kya fark hai."},{"n":21,"file":"21-long-windows-careful-rooms.html","title":"Long Windows, Careful Rooms","summary":"A vendor says a huge context window means you do not need retrieval. A product manager asks two questions that end the meeting. You see why what goes into a request matters more than how much fits. You meet context engineering, token budgets, caching and compaction.","course":["ch10"],"titleHi":"Lambi Windows, Sambhal Kar Bhare Kamre","summaryHi":"Ek vendor kehta hai ki bahut bada context window ho toh retrieval ki zaroorat nahi. Ek product manager do sawaal poochhti hai, aur meeting wahin khatam ho jaati hai. Aap dekhte hain ki request mein kya jaata hai, yeh is se zyada zaroori hai ki kitna fit hota hai. Aap context engineering, token budgets, caching aur compaction se milte hain."},{"n":22,"file":"22-machines-that-think-first.html","title":"Machines That Think First","summary":"Some models work out the answer on rough paper before they reply. They get the hard cases right, but they take eleven seconds. This chapter covers reasoning models, what thinking costs, latency, streaming, and a design where the costly careful judge never makes a customer wait.","course":["ch11","ch115"],"titleHi":"Pehle Sochne Wali Machines","summaryHi":"Kuch models jawaab dene se pehle kachche kaagaz par hisaab lagate hain. Woh mushkil cases sahi karte hain, lekin 11 second lete hain. Is chapter mein reasoning models, sochne ki cost, latency, streaming, aur ek aisa design hai jisme mehnga, dhyaan se judge karne wala kabhi customer ko intezaar nahi karwata."},{"n":23,"file":"23-searching-better.html","title":"Searching Better","summary":"A customer is told last year's late fee. Four ways to improve search are measured on the same answer key. The plainest one is the only one that can promise a result. This chapter covers hybrid search, reranking, contextual retrieval, metadata filtering and agentic search.","course":["ch12"],"titleHi":"Search Ko Behtar Banana","summaryHi":"Ek customer ko pichhle saal ki late fee bata di jaati hai. Search ko behtar karne ke chaar tareeke ek hi answer key par naape jaate hain. Sabse saada tareeka hi akela hai jo result ka vaada kar sakta hai. Chapter mein hybrid search, reranking, contextual retrieval, metadata filtering aur agentic search aate hain."},{"n":24,"file":"24-when-the-page-gives-orders.html","title":"When the Page Gives Orders","summary":"The guard reads what strangers write, so it is the most exposed program in the building. The team watches a model obey a stranger. They learn the gap between a defence that lowers the odds and one that takes a power away. This chapter introduces prompt injection and the lethal trifecta.","course":["ch13"],"titleHi":"Jab Page Hukm Dene Lage","summaryHi":"Guard ajnabiyon ka likha padhta hai, isliye woh building ka sabse khula hua program hai. Team ek model ko ajnabi ki baat maante dekhti hai. Phir woh seekhti hai ki chance kam karne wali defence aur power hata dene wali defence mein kya farq hai. Is chapter mein prompt injection aur lethal trifecta aate hain."},{"n":25,"file":"25-grading-a-thousand-answers.html","title":"Grading a Thousand Answers","summary":"Checking by hand stops working at about fifty answers. This chapter covers three ways to mark an answer, how to test a model that grades other models, and error analysis. It is the most useful quality work in the field, and it needs no machine at all.","course":["ch14","ch145"],"titleHi":"Hazaar Jawaabon Ko Marks Dena","summaryHi":"Haath se check karna lagbhag 50 jawaabon par kaam karna band kar deta hai. Is chapter mein jawaab ko marks dene ke teen tareeke hain, aisi model ko kaise test karein jo doosri models ko grade karti hai, aur error analysis. Yeh field ka sabse kaam ka quality-work hai, aur ismein kisi machine ki zaroorat nahi."},{"n":26,"file":"26-what-it-really-costs.html","title":"What It Really Costs","summary":"\"It depends on tokens\" is not an answer for a finance director. Anaya works out the true price of the guard. She finds three very different totals for the same tool. The cheapest fix is the order in which the guard's parts run. This chapter teaches the cascade.","course":["ch15"],"titleHi":"Asal Mein Kitna Kharch Hota Hai","summaryHi":"\"Tokens par depend karta hai\" finance director ke liye jawaab nahi hai. Anaya guard ki sahi keemat nikaalti hai. Use ek hi tool ke teen bilkul alag totals milte hain. Sabse sasta upaay hai guard ke hisson ke chalne ka order. Is chapter mein cascade aata hai."},{"n":27,"file":"27-paper-photos-and-scans.html","title":"Paper, Photos and Scans","summary":"Until now, the guard only read text. Anaya checks fifty random attachments and finds that real traffic is mostly photographs. She also sees how a capital O in place of a zero can slip a number past a rule. This chapter teaches OCR and the document audit.","course":["ch16"],"titleHi":"Paper, Photos Aur Scans","summaryHi":"Ab tak guard sirf text padhta tha. Anaya pachaas random attachments dekhti hai aur paati hai ki asli traffic zyadatar photographs hai. Woh yeh bhi dekhti hai ki zero ki jagah capital O ek number ko rule se bacha kar nikal sakta hai. Is chapter mein OCR aur document audit aate hain."},{"n":28,"file":"28-what-you-may-send.html","title":"What You May Send","summary":"Until now, the team has assumed the text could go to an outside company. Three questions, asked in a fixed order, tell you if it can. Then a vendor's terms of service say things nobody had read. This chapter teaches retention and data residency.","course":["ch165"],"titleHi":"Aap Kya Bhej Sakte Hain","summaryHi":"Ab tak team ne maana tha ki text bahar ki company ko bheja ja sakta hai. Ek fixed order mein poochhe gaye teen sawaal batate hain ki bhej sakte hain ya nahi. Phir ek vendor ki terms of service mein woh baatein nikalti hain jo kisi ne padhi nahi thi. Is chapter mein retention aur data residency aate hain."},{"n":29,"file":"29-rules-risk-and-responsibility.html","title":"Rules, Risk and Responsibility","summary":"Lakshmi tells what twenty years in a bank taught her about paperwork. Then the team writes a one-page document. It says what the guard is for, what it gets wrong and what it must never be used for. After that they try to delete one customer and find every place that customer's data lives. The chapter covers risk tiers, India's data protection law, system cards, deletion drills, human oversight and shadow AI.","course":["ch17"],"titleHi":"Rules, Risk Aur Zimmedaari","summaryHi":"Lakshmi batati hai ki bank mein bees saal kaam karke usne paperwork ke baare mein kya seekha. Phir team ek page ka document likhti hai. Usme likha hai ki guard kis kaam ka hai, kya galat karta hai aur use kis kaam mein kabhi nahi lena. Uske baad woh ek customer ko delete karne ki koshish karte hain aur dekhte hain ki uska data kahan-kahan rehta hai. Chapter mein risk tiers, India ka data protection law, system cards, deletion drills, human oversight aur shadow AI aate hain."},{"n":30,"file":"30-the-spec-for-a-thing-that-varies.html","title":"The Spec for a Thing That Varies","summary":"A notice says a model will be retired in thirty days. It shows what a spec (the recipe card for a product) must hold when software does not act the same way twice. It also shows what the switch that turns the AI off should leave running. The chapter introduces rollback, the kill switch and pinned versions.","course":["ch18"],"titleHi":"The Spec for a Thing That Varies","summaryHi":"Ek notice kehta hai ki ek model tees din mein retire hoga. Isse dikhta hai ki spec (product ka recipe card) mein kya hona chahiye jab software do baar ek jaisa kaam nahi karta. Yeh bhi dikhta hai ki AI band karne wale switch ko kya chalta chhodna chahiye. Chapter mein rollback, kill switch aur pinned versions aate hain."},{"n":31,"file":"31-build-buy-or-teach-it.html","title":"Build, Buy or Teach It","summary":"A vendor offers to sell the team what it spent six months building. A founder suggests training a model of their own. Both ideas sound sensible, and each must pass the same test. The chapter introduces the AI value chain, open-weight models, fine-tuning and lock-in.","course":["ch185","ch19"],"titleHi":"Build, Buy or Teach It","summaryHi":"Ek vendor team ko woh bechna chahta hai jo team ne chhe mahine mein banaya. Ek founder kehta hai ki apna model train kijiye. Dono idea samajhdaar lagte hain, aur dono ko ek hi test pass karna hai. Chapter mein AI value chain, open-weight models, fine-tuning aur lock-in aate hain."},{"n":32,"file":"32-designing-for-the-wrong-answer.html","title":"Designing for the Wrong Answer","summary":"A tool that is right nine times in ten is wrong the tenth time. What the screen does then decides if people trust it. Next, a pilot built so it can fail gives a strange result. The tool works, and nothing changes. You meet refusals, pilots and failure thresholds.","course":["ch20","ch205"],"titleHi":"Galat Jawaab Ke Liye Design","summaryHi":"Jo tool das mein se nau baar sahi hai, woh dasvi baar galat hota hai. Tab screen kya karti hai, usi se tay hota hai ki log bharosa karenge ya nahi. Phir ek pilot, jo fail hone ke liye bhi bana tha, ajeeb result deta hai. Tool kaam karta hai, aur kuch badalta nahi. Aap refusals, pilots aur failure thresholds se milte hain."},{"n":33,"file":"33-the-plumbing-under-the-magic.html","title":"The Plumbing Under the Magic","summary":"For two hours the guard got something wrong, and no error showed anywhere. So Anaya learns to read the plain software around the one unpredictable part, like a plumber's diagram of pipes. You meet data contracts, Python, HTTP and status codes, environment variables, Git and experiment runners.","course":["ch8f","ch9t"],"titleHi":"Jaadu Ke Neeche Ki Plumbing","summaryHi":"Do ghante tak guard se galti hui, aur kahin koi error nahi dikha. Isliye Anaya us ek unpredictable hisse ke aas-paas ka aam software padhna seekhti hai, jaise plumber ka pipes ka naqsha. Aap data contracts, Python, HTTP aur status codes, environment variables, Git aur experiment runners se milte hain."},{"n":34,"file":"34-choosing-a-model-on-your-own-cases.html","title":"Choosing a Model on Your Own Cases","summary":"A founder wants to switch to whichever model topped last week's chart. The team does what you do before buying a car. They test-drive three models on their own roads, write the choice on a card, and plan what each model sees. You meet leaderboards, routing, model selection cards and provenance.","course":["ch9m","ch9g","ch10c"],"titleHi":"Apne Cases Par Model Chunna","summaryHi":"Ek founder us model par switch karna chahta hai jo pichhle hafte ke chart mein sabse upar tha. Team wahi karti hai jo aap car kharidne se pehle karte hain. Woh teen models ko apni sadkon par test drive karte hain, faisla ek card par likhte hain, aur tay karte hain ki har model kya dekhega. Aap leaderboards, routing, model selection cards aur provenance se milte hain."},{"n":35,"file":"35-retrieval-that-survives-a-review.html","title":"Retrieval That Survives a Review","summary":"A prototype works because you picked every document and you are the only user. Production takes both comforts away. In a review full of people who hope it fails, four questions are put to the chatbot. They fit every retrieval system. The chapter teaches ingestion, parsers, access control and abstention.","course":["ch11r"],"titleHi":"Review Mein Tikne Wala Retrieval","summaryHi":"Prototype isliye chalta hai kyunki aapne har document khud chuna hai aur aap hi uske akele user hain. Production dono aaraam cheen leta hai. Ek aisi review mein, jahan sab chahte hain ki chatbot fail ho, chaar sawaal puchhe jaate hain. Yeh har retrieval system par lagte hain. Chapter mein ingestion, parsers, access control aur abstention aate hain."},{"n":36,"file":"36-workflows-agents-and-the-standard-plug.html","title":"Workflows, Agents and the Standard Plug","summary":"A bank teller can look up a balance but cannot send money on a customer's word. Three questions about a support console are settled by crossing things out. How much should a model decide? How do you stop it? What does a standard plug promise, and what does it not? The chapter teaches tool contracts, idempotency, fixed workflows, bounded agents and MCP.","course":["ch12t","ch13a","ch13s","ch13u","ch14p"],"titleHi":"Workflows, Agents Aur Standard Plug","summaryHi":"Bank ka teller balance dekh sakta hai, lekin kisi ke kehne par paisa nahi bhej sakta. Support console ke teen sawaal cheezein kaatkar tay hote hain. Model ko kitna tay karne dein? Use kaise rokein? Standard plug kya vaada karta hai, aur kya nahi? Chapter mein tool contracts, idempotency, fixed workflows, bounded agents aur MCP aate hain."},{"n":37,"file":"37-pages-pictures-and-voices.html","title":"Pages, Pictures and Voices","summary":"Read a railway timetable aloud, word by word, and nobody learns when the train leaves. The team finally takes on photographs and voice notes. They find the stage where meaning first goes wrong. They build a test that can tell a hearing mistake from a thinking one. The chapter teaches multimodal systems, speech-to-text, voice pipelines and speaker attribution.","course":["ch15mm"],"titleHi":"Pages, Tasveerein Aur Awaazein","summaryHi":"Railway timetable ko shabd-shabd zor se padh dijiye, phir bhi kisi ko nahi pata chalta ki train kab chhootti hai. Team aakhir mein photographs aur voice notes sambhalti hai. Woh us stage ko dhoondhti hai jahan matlab pehli baar galat hota hai. Woh aisa test banati hai jo sunne ki galti ko sochne ki galti se alag pehchaan sake. Chapter mein multimodal systems, speech-to-text, voice pipelines aur speaker attribution aate hain."},{"n":38,"file":"38-gates-traces-and-rollbacks.html","title":"Gates, Traces and Rollbacks","summary":"A late Friday edit to one line of instructions, made with no test, shows why even a small change needs a gate. It also shows why a team should answer \"why did it do that?\" in forty seconds. You meet golden datasets, regressions, release gates, observability, trace records, p95 and canary releases.","course":["ch16e","ch17o"],"titleHi":"Gates, Traces Aur Rollbacks","summaryHi":"Friday raat ek instruction ki ek line mein bina test ke kiya gaya edit dikhata hai ki chhote se chhote badlaav ko bhi gate chahiye. Yeh bhi dikhata hai ki \"yeh aisa kyun kiya?\" ka jawaab chaalis second mein milna chahiye. Aap milte hain golden dataset, regression, release gate, observability, trace record, p95 aur canary release se."},{"n":39,"file":"39-assuming-the-worst.html","title":"Assuming the Worst","summary":"A compliance report, a Saturday spent trying to break the product for a prize of sweets, and a table that puts each safeguard next to its test. The model can be tricked, so the system around it has to be the defence. You meet attack surface, least privilege, red teaming, audit trails, risk registers and residual risk.","course":["ch18s"],"titleHi":"Sabse Bure Ko Maan Kar Chalna","summaryHi":"Ek compliance report, ek Saturday jab product ko todne ki koshish hui aur inaam mein mithai thi, aur ek table jo har safeguard ke saath uska test rakhti hai. Model ko behkaya ja sakta hai, isliye uske aas-paas ka system hi bachaav hai. Aap milte hain attack surface, least privilege, red team, audit trail, risk register aur residual risk se."},{"n":40,"file":"40-a-product-not-a-demo.html","title":"A Product, Not a Demo","summary":"A dish cooked well for two people is not yet on the restaurant menu. Before the festival season, the team lists all that stands between a working prototype and a real service. For each big decision, they write what would make them reverse it. You meet the production delta, graceful degradation, staging, latency budgets, architecture decision records and exit cost.","course":["ch19pm","ch20d"],"titleHi":"Ek Product, Demo Nahi","summaryHi":"Do logon ke liye achha bana khana abhi restaurant ke menu mein nahi hota. Festival season se pehle team woh sab likhti hai jo ek chalte prototype aur asli service ke beech khada hai. Har bade decision ke liye woh yeh bhi likhti hai ki kya hone par woh use palat denge. Aap milte hain production delta, graceful degradation, staging, latency budget, architecture decision record aur exit cost se."},{"n":41,"file":"41-shipping-the-whole-thing.html","title":"Shipping the Whole Thing","summary":"In December Anaya stands before the people who doubted her idea. Think of it as an oral exam at school. She tells them what she built, what broke, who used it, what it costs and what she does not know. The eleven stages she followed are the year she has just lived. You meet SDKs, findings documents, failure classes and evidence packs.","course":["ch21cap"],"titleHi":"Poori Cheez Ship Karna","summaryHi":"December mein Anaya un logon ke saamne khadi hoti hai jinhone uske idea par shak kiya tha. Ise school ke oral exam jaisa samajhiye. Woh bataati hai ki usne kya banaya, kya toota, kisne use kiya, kitna kharch aaya, aur use kya nahi pata. Jin gyarah stages ko usne follow kiya, woh wahi saal hai jo woh abhi jee kar aayi hai. Aap SDK, findings document, failure class aur evidence pack se milte hain."},{"n":42,"file":"42-who-pays-and-how-much.html","title":"Who Pays, and How Much","summary":"A lender's technical lead asks what the guard would cost him. The answer turns on three different people and four ways of charging. It also turns on one row of a table that most price lists never draw. You meet seat, usage, outcome and hybrid pricing, contribution margin, flywheels and gross margin.","course":["b1"],"titleHi":"Kaun Paisa Deta Hai, Aur Kitna","summaryHi":"Ek lender ka technical lead poochta hai ki guard use kitne ka padega. Jawaab teen alag logon aur charge karne ke chaar tareekon par tikta hai. Ek aisi row par bhi, jo zyadatar price lists mein hoti hi nahi. Aap seat, usage, outcome aur hybrid pricing, contribution margin, flywheel aur gross margin se milte hain."},{"n":43,"file":"43-how-people-find-it-and-stay.html","title":"How People Find It and Stay","summary":"A tool that nobody finds protects nobody. Five developers get a README and nothing else, and a stopwatch shows where they give up. A spelling checker shows where the first moment of value must happen. You meet AARRR, activation, time-to-value, the Fogg behaviour model, product-led growth, growth loops, network effects, virality and dark patterns.","course":["b2"],"titleHi":"Log Product Kaise Dhoondhte Hain Aur Kyun Tikte Hain","summaryHi":"Jis tool ko koi dhoondh hi na paaye, woh kisi ko bachata nahi. Paanch developers ko sirf ek README milta hai, aur ek stopwatch dikhata hai ki woh kahan chhod dete hain. Ek spelling checker dikhata hai ki value ka pehla pal kahan aana chahiye. Aap AARRR, activation, time-to-value, Fogg behaviour model, product-led growth, growth loop, network effect, virality aur dark pattern se milte hain."},{"n":44,"file":"44-counting-what-matters.html","title":"Counting What Matters","summary":"Real people now use the tool. So the question changes from \"does it work?\" to \"what do they do?\" A privacy tool must count without keeping what it hides. Then a small sum shows why a young company cannot run the test it wants. The chapter teaches the event taxonomy, the tracking plan, cohorts, A/B tests and the minimum detectable effect.","course":["b3"],"titleHi":"Jo Maayne Rakhta Hai Use Ginna","summaryHi":"Ab asli log tool use karte hain. Isliye sawaal \"kya yeh kaam karta hai?\" se badal kar \"woh kya karte hain?\" ho jaata hai. Privacy tool ko ginna hai, par woh cheez rakhni nahi jo woh chhupata hai. Phir ek chhota hisaab dikhata hai ki ek nayi company woh test kyun nahi chala sakti jo woh chahti hai. Chapter mein event taxonomy, tracking plan, cohort, A/B test aur minimum detectable effect aate hain."},{"n":45,"file":"45-tools-and-harness.html","title":"The Tools and the Harness","summary":"A new engineer asks which tool is for what. A senior engineer answers with a drawing of empty slots, not a list of brands. Then the new engineer builds a weekly report twice, once with fixed steps and once with an agent, and the two are scored on the same twenty weeks. The chapter teaches toolchains, claim audits, the harness, project memory, allowlists, verifiers, sub-agents, state machines, feature flags, rollback triggers and incident reviews.","course":["b4","b5"],"titleHi":"Tools Aur Harness","summaryHi":"Ek naya engineer poochta hai ki kaun sa tool kis kaam ka hai. Ek senior engineer brands ki list nahi, khaali slots ki drawing se jawaab deta hai. Phir naya engineer ek weekly report do baar banata hai, ek baar fixed steps se aur ek baar agent se. Dono ko wahi bees hafton par naapa jaata hai. Chapter mein toolchain, claim audit, harness, project memory, allowlist, verifier, sub-agent, state machine, feature flag, rollback trigger aur incident review aate hain."},{"n":46,"file":"46-real-people-real-use.html","title":"Real People, Real Use","summary":"A demo works while you watch it. A real product must work when nobody is watching, for people who owe you nothing. In spring, Anaya gets the guard ready for strangers. She finds honest early users and watches them without helping. Then she ships one change because of what she saw. You learn design partners, informed consent, observation sessions, changelogs and support logs.","course":["b6"],"titleHi":"Asli Log, Asli Use","summaryHi":"Demo tab tak chalta hai jab tak aap dekh rahe hote hain. Asli product ko tab chalna hota hai jab koi nahi dekh raha, un logon ke liye jinka aap par koi haq nahi. Spring mein Anaya guard ko ajnabiyon ke liye taiyaar karti hai. Woh imaandaar early users dhoondhti hai aur bina madad kiye unhe dekhti hai. Phir jo dekha, uski wajah se ek change ship karti hai. Aap design partner, informed consent, observation session, changelog aur support log seekhte hain."},{"n":47,"file":"47-the-job.html","title":"The Work, and the Job","summary":"Rhea used to run government technology programmes. She has built something real and does not know how to show it. Over a few Sunday evenings, Anaya helps her turn a year of work into a map of the jobs she wants, a page of proof, and rehearsed answers to the questions that decide the job. You learn role matrices, case studies, product sense, system-design interviews, the STAR method and take-homes.","course":["b7"],"titleHi":"Kaam Aur Naukri","summaryHi":"Rhea pehle sarkari technology programmes chalati thi. Usne kuch asli banaya hai aur use dikhana nahi aata. Kuch Sunday shaamon mein Anaya uski madad karti hai. Ek saal ka kaam teen cheezon mein badalta hai: jin jobs ki use chaah hai unka naksha, saboot ka ek page, aur woh jawaab jo job tay karte hain. Aap role matrix, case study, product sense, system-design interview, STAR method aur take-home seekhte hain."},{"n":48,"file":"48-the-department-wants-it-too.html","title":"The Department Wants It Too","summary":"Rhea Kapoor comes back with a request. A state department wants the guard inside its grievance portal. Before anyone builds, she makes the team write down who owns what, test the riskiest idea in five days, and plan how to join an old system without breaking it. You meet the AI project lifecycle, data gates, the AI RACI, spikes, kill criteria, shadow mode and canary releases.","course":["c1","c2","c3"],"titleHi":"Vibhaag Ko Bhi Chahiye","summaryHi":"Rhea Kapoor ek anurodh lekar lautti hain. Ek rajya vibhaag apne shikayat portal mein guard chahta hai. Koi kuch banaye usse pehle, woh team se likhwati hain ki kaun kiska maalik hai, sabse jokhim bhara idea paanch din mein jaanchwati hain, aur purane system ko tode bina jodne ka plan banwati hain. Aap AI project lifecycle, data gates, AI RACI, spikes, kill criteria, shadow mode aur canary releases se milte hain."},{"n":49,"file":"49-the-night-it-leaked.html","title":"The Night It Leaked","summary":"The department wants a cheaper guard, then a contract, then people to check its work. Anaya learns when twenty lines of rules beat a model, how to buy AI on evidence, and how to run a review queue. Then, one night, numbers leak onto a public page, and the runbook Rhea made them write decides what happens next. You meet tool choice, RFPs, SLAs, review queues and timed incident runbooks.","course":["c4","c5","c6"],"titleHi":"Woh Raat Jab Leak Hua","summaryHi":"Vibhaag ko ek sasta guard chahiye, phir ek contract, phir uska kaam jaanchne wale log. Anaya seekhti hain ki kab bees lines ke rules model ko harate hain, saboot par AI kaise khareedein, aur review queue kaise chalayein. Phir ek raat numbers ek public page par leak ho jaate hain, aur Rhea ka likhwaya runbook tay karta hai ki aage kya hoga. Aap tool chunaav, RFPs, SLAs, review queues aur samay wale incident runbooks se milte hain."},{"n":50,"file":"50-the-file-that-moves.html","title":"The File That Moves","summary":"The guard works, but the launch moves only when the file moves. Rhea walks the team through the gates of government delivery: approvals, GeM, hosting in India, accessibility and a security audit before hosting. Then Anaya writes one delivery plan and defends it to the finance secretary. You meet government go-live gates and the Track C delivery plan.","course":["c7","c8"],"titleHi":"Woh File Jo Aage Badhti Hai","summaryHi":"Guard chalta hai, par launch tabhi hota hai jab file aage badhti hai. Rhea team ko sarkari delivery ke gates dikhati hain: approvals, GeM, India mein hosting, accessibility aur hosting se pehle security audit. Phir Anaya ek delivery plan likhti hain aur finance secretary ke saamne uska bachaav karti hain. Aap sarkari go-live gates aur Track C delivery plan se milte hain."}],"sections":[{"from":1,"to":7,"title":"The problem worth solving","titleHi":"Woh problem jo hal karne layak hai","blurb":"Anaya notices something odd in the chat, and learns how a product person decides what to build, and what to leave alone.","blurbHi":"Anaya ko chat mein kuch ajeeb dikhta hai, aur woh seekhti hai ki product wala insaan kaise tay karta hai ki kya banana hai aur kya chhod dena hai."},{"from":8,"to":13,"title":"Meeting the machine","titleHi":"Machine se mulaqaat","blurb":"What a language model is, how to talk to it, and how to tell whether it did well.","blurbHi":"Language model kya hai, usse baat kaise karte hain, aur kaise pata chalta hai ki usne achha kaam kiya ya nahi."},{"from":14,"to":19,"title":"Finding things, and the whole machine","titleHi":"Cheezein dhoondhna, aur poori machine","blurb":"Long documents, search by words and by meaning, and how the parts join into one working system.","blurbHi":"Lambe documents, shabdon se aur matlab se search, aur kaise saare hisse milkar ek chalta hua system banate hain."},{"from":20,"to":26,"title":"Giving it work to do","titleHi":"Machine ko kaam dena","blurb":"Tools, thinking models, hostile text, grading at scale, and what it all costs.","blurbHi":"Tools, sochne wale models, dushman text, hazaaron jawaabon ki grading, aur sab kuch kitne mein padta hai."},{"from":27,"to":32,"title":"The messy real world","titleHi":"Asli duniya ki uljhanein","blurb":"Scans and photographs, what you may send, the rules, a spec for a thing that varies, and designing for the wrong answer.","blurbHi":"Scans aur photos, kya bhejna theek hai, niyam, badalte rehne wali cheez ki spec, aur galat jawaab ke liye design."},{"from":33,"to":39,"title":"Under the hood","titleHi":"Bonnet ke neeche","blurb":"The plumbing, choosing a model, retrieval that survives review, agents, voices and pictures, release gates, and assuming the worst.","blurbHi":"Plumbing, model chunna, review mein tikne wala retrieval, agents, awaaz aur tasveerein, release gates, aur sabse bura maan kar chalna."},{"from":40,"to":47,"title":"A real product, and a job","titleHi":"Ek asli product, aur ek naukri","blurb":"Shipping it, pricing it, growing it, counting it, running it with real users, and getting hired to do it.","blurbHi":"Product ko ship karna, uski keemat tay karna, usse badhana, gina-na, asli users ke saath chalana, aur is kaam ke liye naukri paana."},{"from":48,"to":50,"title":"Optional: inside a government department","titleHi":"Vaikalpik: ek sarkari vibhaag ke andar","blurb":"Track C as a story: Rhea brings the guard into a state grievance portal, and the team learns to deliver AI inside government.","blurbHi":"Track C ek kahani ki tarah: Rhea guard ko ek rajya shikayat portal mein laati hain, aur team sarkar ke andar AI deliver karna seekhti hai."}]};
@@ -66362,6 +66874,21 @@ window.ROUTE={START,COUNTS,WEEKS,MONTHS,STEPS,EXP_WEEKS,EXP_MONTHS,EXP_STEPS,TRA
 })();
 window.WHATSNEW={"date":"Dec 2026","sections":[{"ch":"a3","head":"Label every line: finding or hypothesis","skill":"S34","do":"Take your last interview notes and mark each line F for finding or H for hypothesis."},{"ch":"a3","head":"Finding people to ask, and a form to send before the call","skill":"S34","do":"Send a three-question workflow form before your next call."},{"ch":"a4","head":"Turn competitor notes into a battlecard","skill":"S35","do":"Write a one-page battlecard for your closest rival, with a date on it."},{"ch":"a4","head":"Two old checklists, used lightly: SWOT and PESTEL","skill":"S35","do":"Fill a SWOT in twenty minutes, then turn each box into one choice."},{"ch":"a5","head":"Pick a beachhead: the first customers you can win completely","skill":"S36","do":"Write your ideal customer profile in five lines and name ten real companies that fit."},{"ch":"a5","head":"Not every feature earns love the same way: the Kano model","skill":"S36","do":"Sort your top five features into basic, performance and delighter."},{"ch":"a7","head":"Write the announcement first: Working Backwards","skill":"S38","do":"Write the half-page announcement for your product, with an imagined customer quote."},{"ch":"a7","head":"What does “done” mean?","skill":"S38","do":"Agree a definition of done with six or seven lines, including the AI checks."},{"ch":"a7","head":"A retrospective that changes something","skill":"S38","do":"Run a retro that ends with two actions, each with an owner and a date."},{"ch":"b1","head":"Choose what you count: the value metric","skill":"S39","do":"Test your value metric against the four questions."},{"ch":"b1","head":"One page for the whole model","skill":"S39","do":"Fill a business model canvas: evidence in one colour, guesses in another."},{"ch":"b1","head":"Test the price before you set it","skill":"S39","do":"Plan a price test: the groups, the deciding measure and a floor."},{"ch":"b2","head":"A retention playbook in four layers","skill":"S40","do":"List three warning signs from your own customers who left."},{"ch":"b3","head":"Retention in rupees: the curve and net revenue retention","skill":"S41","do":"Draw a retention curve for one week’s new users and work out your NRR."},{"ch":"b3","head":"Before you trust a result: four checks","skill":"S41","do":"Run the split check on your last test before you read its result."},{"ch":"b6","head":"Triage a pile of feedback","skill":"S42","do":"Triage twenty real messages into a register, clusters and a score."},{"ch":"ch19pm","head":"Challenge your own spec before anyone else does","skill":"S28","do":"Attack your spec on the five lines and move the biggest risk to page one."}],"tools":[{"title":"The AI tutor teaches from the chapter","body":"It reads the chapter, the course questions and your record, and asks one question at a time.","cta":"Open the AI tutor","href":"#/tutor"},{"title":"A question from earlier, every day","body":"One question from an earlier chapter turns up with no warning. Answer it on Today.","cta":"Go to Today","href":"#/"},{"title":"Devil’s advocate","body":"Answer right and at least leaning, and a colleague argues for a wrong option. Defend yours.","cta":"Try a practice question","href":"#/practice"},{"title":"Think it through","body":"After a wrong answer, say in a sentence why you picked it, then compare with the Why.","cta":"Try a practice question","href":"#/practice"},{"title":"Levels you earn","body":"Every answer tells you if your level moved, or why it is held back.","cta":"Open my skills","href":"#/skills"},{"title":"Skill map and study state","body":"See where you stand by area, or copy a short summary to paste into any AI chat.","cta":"Open my skills","href":"#/skills"}]};
 window.WN={slug:s => String(s).toLowerCase().replace(/<[^>]+>/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''),id:function(s){return "sec-"+this.slug(s.head);},of:function(ch){return window.WHATSNEW.sections.filter(function(s){return s.ch===ch;});}};
+window.CERT={"issuer":"AIFZ Institute for AI Product Leadership","issuerShort":"AIFZ Institute","title":"Professional Certificate in Applied Generative AI for Product Leaders","short":"Applied Generative AI for Product Leaders","code":"AGP","level":"Professional · Advanced","role":"AI Product Manager · Product Lead · AI Programme Owner","industry":"Technology, financial services, government and enterprise software","validMonths":24,"exitN":13,"capstone":"ch21cap","project":{"name":"Bharat Privacy Guard","line":"An AI system that finds and masks Aadhaar, PAN and other personal details in English, Hindi and Hinglish text: discovered with real users, built, red-teamed, measured with its own evaluation set, shipped and defended."},"competencies":[["pm","Product discovery, strategy and prioritisation for AI products"],["mech","Model mechanics: tokens, context, cost per query and latency"],["ret","Retrieval-augmented generation: chunking, embeddings, hybrid search"],["eval","Evaluation design: ground truth, precision and recall, LLM judges"],["sys","Agents and systems: tools, structured output, context engineering"],["risk","AI risk and governance: prompt injection, guardrails, human oversight"],["prod","Product judgement: unit economics, vendor choice, AI PRDs"],["del","Delivery and operations: rollout, Day-2 operations, adoption"]]};
+window.CERT_STATUS=(function(){const CERT=window.CERT;return function certStatus(S, R) {
+  S = S || {};
+  const p = R.progressOf(S);
+  const ex = Object.keys(S.exit || {}).filter(k => S.exit[k]).length;
+  const route = { d: p.done, n: p.total, ok: p.total > 0 && p.done >= p.total };
+  const exit = { d: Math.min(ex, CERT.exitN), n: CERT.exitN, ok: ex >= CERT.exitN };
+  const capstone = { d: S.done && S.done[CERT.capstone] ? 1 : 0, n: 1, ok: !!(S.done && S.done[CERT.capstone]) };
+  return { route, exit, capstone, ok: route.ok && exit.ok && capstone.ok };
+};})();
+window.CERT_ID=(function(){const CERT=window.CERT;return function makeId(year, bytes) {
+  const A = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';
+  const s = Array.from(bytes.slice(0, 8), b => A[b % 32]).join('');
+  return 'AIFZ-' + CERT.code + '-' + year + '-' + s.slice(0, 4) + '-' + s.slice(4, 8);
+};})();
 /* Engine: routing, rendering, persistence, and the stateful instruments
    (notebook, prediction ledger, red-mark map, glossary drill, system card). */
 (function(){
@@ -69919,6 +70446,10 @@ function renderRail(){
     h('span',{text:T('What’s new')}),h('b',{text:String(window.WHATSNEW.sections.length)})]));
   if(window.FOCUS) r.appendChild(h('a',{class:'railnewpill railfocus',href:'#/focus'},[
     h('span',{class:'rnstar',text:'\u25B6'}),h('span',{text:T('Just 5 minutes')}),h('b',{text:String(window.FOCUS.streak())})]));
+  /* achievements: level and XP, one tap to the badges and the certificate */
+  if(window.REWARDS){ try{ const sm=window.REWARDS.summary();
+    r.appendChild(h('a',{class:'railnewpill railrw',href:'#/rewards'},[
+      h('span',{class:'rnstar',text:'\u{1F3C6}'}),h('span',{text:T('Level')+' '+sm.level.n+' \u00b7 '+T(sm.level.name)}),h('b',{text:(sm.xp>=1000?(sm.xp/1000).toFixed(1)+'k':String(sm.xp))})])); }catch(e){} }
   /* line icons in the menu, not text symbols (Dec 2026, "make it welcoming") */
   const ico=n=>window.FIGS&&window.FIGS.iconSvg?window.FIGS.iconSvg(n,'navsvg'):'';
   const here0='#'+(location.hash.split('#')[1]||'/');
@@ -70692,7 +71223,8 @@ function pageNew(){
 /* the boss levels (src/play.js): #/scenarios, or #/scenarios/<id> to play one */
 function pageScenarios(){ const sub=(location.hash.match(/^#\/scenarios\/([\w-]+)/)||[])[1]; return window.PLAYUI?window.PLAYUI.scenarios(sub):h('div'); }
 const ROUTES={'':()=>V().dashboard(),'library':pageHome,'start':pageStart,'scenarios':pageScenarios,
-  'skills':()=>V().skills(),'tutor':()=>window.TUTOR.page(location.hash.replace(/^#\/tutor\/?/,'').split('#')[0]),'new':pageNew,'focus':()=>window.FOCUS.page(),'analytics':()=>V().analytics(),
+  'skills':()=>V().skills(),'tutor':()=>window.TUTOR.page(location.hash.replace(/^#\/tutor\/?/,'').split('#')[0]),'new':pageNew,'focus':()=>window.FOCUS.page(),'rewards':()=>window.REWARDS.page(),'certificate':()=>window.REWARDS.certPage(),
+  'verify':()=>window.REWARDS.verifyPage((location.hash.match(/^#\/verify\/([A-Za-z0-9-]+)/)||[])[1]||''),'analytics':()=>V().analytics(),
   'exercises':()=>V().exercises(),'processes':()=>V().processes(),
   'setup':pageSetup,'install':pageInstall,'language':pageLanguage,
   'workbench':()=>window.PY.page(),'playground':()=>window.PLAYGROUND.page(),
@@ -70703,7 +71235,7 @@ const ROUTES={'':()=>V().dashboard(),'library':pageHome,'start':pageStart,'scena
   'decisions':pageDecisionLog,'failures':pageFailureLog,
   'progress':pageProgress,'labs':pageLabs,'paths':pagePaths,'placement':pagePlacement,'offline':pageOffline,'data':()=>V().data(),
   'studio':()=>window.STUDIO.studio([])};
-const CRUMB={'':'Today','tutor':'AI tutor','new':'What’s new','focus':'Focus','scenarios':'Boss levels','interview':'Interview practice','library':'The course · by part','start':'The course · by week','skills':'My skills','analytics':'How I am doing over time',
+const CRUMB={'':'Today','tutor':'AI tutor','new':'What’s new','focus':'Focus','rewards':'Achievements','certificate':'Certificate','verify':'Check a credential','scenarios':'Boss levels','interview':'Interview practice','library':'The course · by part','start':'The course · by week','skills':'My skills','analytics':'How I am doing over time',
   'exercises':'Longer exercises','processes':'Repeatable work routines','practice':'Practice','skill':'Skill',
   'data':'My data and backups','studio':'Edit this course','install':'Install on iPad or phone',
   'language':'Language','setup':'Connect a model','workbench':'Workbench','playground':'Playground','sheets':'Sheets','appendix':'Worksheet, question bank, sources','project':'Your project',
@@ -70786,6 +71318,7 @@ function route(){
     if(el){if(window.LESSON_REVEAL)window.LESSON_REVEAL(el);for(let a=el;a;a=a.parentElement){if(a.tagName==='DETAILS')a.open=true;}el.scrollIntoView({block:'start'});const h0=location.hash;[500,1500].forEach(ms=>setTimeout(()=>{if(location.hash===h0&&el.isConnected)el.scrollIntoView({block:'start'});},ms));return;}}
   window.scrollTo(0,0);
   try{if(window.FOCUS)window.FOCUS.sync();}catch(e){}
+  try{if(window.REWARDS)window.REWARDS.check();}catch(e){}
   try{renderNextBar();}catch(e){}
 }
 

@@ -56,6 +56,33 @@ final class FocusNotice {
         return true;
     }
 
+    /** The person turned off just this card's channel (Android 8+), while the app's other notifications stay on. */
+    static boolean channelBlocked(Context c) {
+        if (Build.VERSION.SDK_INT < 26) return false;
+        NotificationManager nm = (NotificationManager) c.getSystemService(Context.NOTIFICATION_SERVICE);
+        if (nm == null) return false;
+        try {
+            Object ch = NotificationManager.class.getMethod("getNotificationChannel", String.class).invoke(nm, CHANNEL);
+            return ch != null && (Integer) ch.getClass().getMethod("getImportance").invoke(ch) == 0;
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
+    /** Is the card in the shade right now? The page asks after turning it on, so it can say so, or say why not. */
+    static boolean shown(Context c) {
+        NotificationManager nm = (NotificationManager) c.getSystemService(Context.NOTIFICATION_SERVICE);
+        if (nm == null) return false;
+        try {
+            for (android.service.notification.StatusBarNotification n : nm.getActiveNotifications()) {
+                if (n.getId() == ID) return true;
+            }
+        } catch (Exception e) {
+            return false;
+        }
+        return false;
+    }
+
     private static void post(Context c, String title, String text, String hash) {
         NotificationManager nm = (NotificationManager) c.getSystemService(Context.NOTIFICATION_SERVICE);
         if (nm == null) return;

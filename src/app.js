@@ -3555,6 +3555,10 @@ function renderRail(){
     h('span',{text:T('What’s new')}),h('b',{text:String(window.WHATSNEW.sections.length)})]));
   if(window.FOCUS) r.appendChild(h('a',{class:'railnewpill railfocus',href:'#/focus'},[
     h('span',{class:'rnstar',text:'\u25B6'}),h('span',{text:T('Just 5 minutes')}),h('b',{text:String(window.FOCUS.streak())})]));
+  /* achievements: level and XP, one tap to the badges and the certificate */
+  if(window.REWARDS){ try{ const sm=window.REWARDS.summary();
+    r.appendChild(h('a',{class:'railnewpill railrw',href:'#/rewards'},[
+      h('span',{class:'rnstar',text:'\u{1F3C6}'}),h('span',{text:T('Level')+' '+sm.level.n+' \u00b7 '+T(sm.level.name)}),h('b',{text:(sm.xp>=1000?(sm.xp/1000).toFixed(1)+'k':String(sm.xp))})])); }catch(e){} }
   /* line icons in the menu, not text symbols (Dec 2026, "make it welcoming") */
   const ico=n=>window.FIGS&&window.FIGS.iconSvg?window.FIGS.iconSvg(n,'navsvg'):'';
   const here0='#'+(location.hash.split('#')[1]||'/');
@@ -4328,7 +4332,8 @@ function pageNew(){
 /* the boss levels (src/play.js): #/scenarios, or #/scenarios/<id> to play one */
 function pageScenarios(){ const sub=(location.hash.match(/^#\/scenarios\/([\w-]+)/)||[])[1]; return window.PLAYUI?window.PLAYUI.scenarios(sub):h('div'); }
 const ROUTES={'':()=>V().dashboard(),'library':pageHome,'start':pageStart,'scenarios':pageScenarios,
-  'skills':()=>V().skills(),'tutor':()=>window.TUTOR.page(location.hash.replace(/^#\/tutor\/?/,'').split('#')[0]),'new':pageNew,'focus':()=>window.FOCUS.page(),'analytics':()=>V().analytics(),
+  'skills':()=>V().skills(),'tutor':()=>window.TUTOR.page(location.hash.replace(/^#\/tutor\/?/,'').split('#')[0]),'new':pageNew,'focus':()=>window.FOCUS.page(),'rewards':()=>window.REWARDS.page(),'certificate':()=>window.REWARDS.certPage(),
+  'verify':()=>window.REWARDS.verifyPage((location.hash.match(/^#\/verify\/([A-Za-z0-9-]+)/)||[])[1]||''),'analytics':()=>V().analytics(),
   'exercises':()=>V().exercises(),'processes':()=>V().processes(),
   'setup':pageSetup,'install':pageInstall,'language':pageLanguage,
   'workbench':()=>window.PY.page(),'playground':()=>window.PLAYGROUND.page(),
@@ -4339,7 +4344,7 @@ const ROUTES={'':()=>V().dashboard(),'library':pageHome,'start':pageStart,'scena
   'decisions':pageDecisionLog,'failures':pageFailureLog,
   'progress':pageProgress,'labs':pageLabs,'paths':pagePaths,'placement':pagePlacement,'offline':pageOffline,'data':()=>V().data(),
   'studio':()=>window.STUDIO.studio([])};
-const CRUMB={'':'Today','tutor':'AI tutor','new':'What’s new','focus':'Focus','scenarios':'Boss levels','interview':'Interview practice','library':'The course · by part','start':'The course · by week','skills':'My skills','analytics':'How I am doing over time',
+const CRUMB={'':'Today','tutor':'AI tutor','new':'What’s new','focus':'Focus','rewards':'Achievements','certificate':'Certificate','verify':'Check a credential','scenarios':'Boss levels','interview':'Interview practice','library':'The course · by part','start':'The course · by week','skills':'My skills','analytics':'How I am doing over time',
   'exercises':'Longer exercises','processes':'Repeatable work routines','practice':'Practice','skill':'Skill',
   'data':'My data and backups','studio':'Edit this course','install':'Install on iPad or phone',
   'language':'Language','setup':'Connect a model','workbench':'Workbench','playground':'Playground','sheets':'Sheets','appendix':'Worksheet, question bank, sources','project':'Your project',
@@ -4422,6 +4427,7 @@ function route(){
     if(el){if(window.LESSON_REVEAL)window.LESSON_REVEAL(el);for(let a=el;a;a=a.parentElement){if(a.tagName==='DETAILS')a.open=true;}el.scrollIntoView({block:'start'});const h0=location.hash;[500,1500].forEach(ms=>setTimeout(()=>{if(location.hash===h0&&el.isConnected)el.scrollIntoView({block:'start'});},ms));return;}}
   window.scrollTo(0,0);
   try{if(window.FOCUS)window.FOCUS.sync();}catch(e){}
+  try{if(window.REWARDS)window.REWARDS.check();}catch(e){}
   try{renderNextBar();}catch(e){}
 }
 

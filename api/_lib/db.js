@@ -137,6 +137,16 @@ CREATE TABLE IF NOT EXISTS push_subs (
   user_id     INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
   created_at  BIGINT NOT NULL
 );
+/* Course certificates (src/data/cert.mjs): one per person, issued only when
+   the synced progress record meets the bar; the id is public, for checking. */
+CREATE TABLE IF NOT EXISTS certs (
+  id          TEXT PRIMARY KEY,
+  user_id     INTEGER NOT NULL UNIQUE REFERENCES users(id) ON DELETE CASCADE,
+  name        TEXT NOT NULL,
+  issued_at   BIGINT NOT NULL,
+  expires_at  BIGINT NOT NULL,
+  data        JSONB NOT NULL
+);
 CREATE TABLE IF NOT EXISTS kv (
   k           TEXT PRIMARY KEY,
   v           JSONB NOT NULL

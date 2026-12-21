@@ -4,6 +4,8 @@ import crypto from 'node:crypto';
 import { messageFor, weekdaysSince, istParts, allowedEndpoint, makeKeys, vapidHeader, START, SEND_FROM_MINUTE, SEND_UNTIL_MINUTE } from '../api/_lib/nudge.js';
 import { MESSAGES } from '../api/_lib/nudge-messages.js';
 import { STEPS, WEEKS, stepDone } from '../src/data/route.mjs';
+import * as ROUTE from '../src/data/route.mjs';
+import { CERT, ID_RE, certStatus } from '../src/data/cert.mjs';
 const EXPECT = JSON.parse(readFileSync(new URL('../content/defaults.json', import.meta.url), 'utf8'));
 const B = process.env.BASE || 'http://127.0.0.1:8788';
 let pass = 0, fail = 0;
@@ -305,6 +307,46 @@ console.log('\n— the Android app: device sign-in, bearer sessions and CORS —
   ok(q.status === 200, 'the app can sign out');
   q = await raw('/api/me', { headers: bearer });
   ok(q.body.user === null, 'and the token stops working at once', q.body);
+}
+
+console.log('\n— the certificate —');
+{
+  cookie = '';
+  r = await api('/api/plan-status?cert=mine');
+  ok(r.status === 401, 'my certificate needs a session', r.status);
+  r = await api('/api/plan-status?cert=AIFZ-AGP-2026-0000-0000');
+  ok(r.status === 404, 'an unknown credential id is not found', r.status);
+  r = await api('/api/plan-status?cert=' + encodeURIComponent("x' OR 1=1"));
+  ok(r.status === 404, 'a malformed id is refused before the database', r.status);
+  await api('/api/dev/login?login=certtest');
+  r = await api('/api/plan-status?cert=mine');
+  ok(r.status === 200 && r.body.cert === null && r.body.status.ok === false, 'a new account has no certificate and has not met the bar', r.body);
+  r = await api('/api/plan-status?cert=mine', { method: 'POST', body: { name: 'Asha Rao' } });
+  ok(r.status === 403 && r.body.error === 'not_yet', 'it is refused before the bar is met', r.body);
+  /* everything on the route, the exit test, and the capstone, synced to the account */
+  const full = { done: {}, read: {}, steps: {}, exit: {} };
+  ROUTE.STEPS.forEach(st => { if (st.kind === 'chapter') full.done[st.ch] = 1; else if (st.kind === 'read') full.read[st.book] = 1; else full.steps[st.id] = 1; });
+  for (let i = 0; i < CERT.exitN - 1; i++) full.exit[i] = 1;
+  ok(certStatus(full, ROUTE).ok === false && certStatus(full, ROUTE).route.ok, 'one exit-test ability short is still short');
+  full.exit[CERT.exitN - 1] = 1; full.done[CERT.capstone] = 1;
+  r = await api('/api/state');
+  r = await api('/api/state', { method: 'PUT', body: { baseVersion: r.body.version, data: full, device: 'test' } });
+  ok(r.status === 200, 'the finished record syncs');
+  r = await api('/api/plan-status?cert=mine', { method: 'POST', headers: { origin: 'https://evil.example' }, body: { name: 'Asha Rao' } });
+  ok(r.status === 403 && r.body.error === 'forbidden', 'issuing is refused from another site', r.body);
+  r = await api('/api/plan-status?cert=mine', { method: 'POST', body: { name: '  Asha   <b>Rao</b> ' } });
+  const cid = r.body && r.body.cert && r.body.cert.id;
+  ok(r.status === 200 && ID_RE.test(cid) && r.body.cert.name === 'Asha bRao/b' && r.body.cert.status === 'valid', 'once the bar is met it issues a credential, with the name cleaned', r.body);
+  const yrs = (r.body.cert.expires - r.body.cert.issued) / (365.25 * 864e5);
+  ok(yrs > 1.9 && yrs < 2.1 && r.body.cert.hours > 100, 'valid for two years, with the course hours', r.body.cert);
+  r = await api('/api/plan-status?cert=mine', { method: 'POST', body: { name: 'Asha Rao' } });
+  ok(r.status === 200 && r.body.cert.id === cid && r.body.cert.name === 'Asha Rao', 'a name fix keeps the same id', r.body);
+  cookie = '';
+  r = await api('/api/plan-status?cert=' + cid);
+  ok(r.status === 200 && r.body.name === 'Asha Rao' && r.body.title === CERT.title && r.body.issuer === CERT.issuer && r.body.status === 'valid' && !('user_id' in r.body),
+    'anyone can check it by id, and sees no account details', r.body);
+  r = await api('/api/plan-status?cert=' + cid, { method: 'POST', body: {} });
+  ok(r.status === 405, 'a credential cannot be changed through its public id', r.status);
 }
 
 await api('/api/auth/logout', { method: 'POST' });

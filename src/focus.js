@@ -82,11 +82,48 @@ function sync(){
     if(f.notify===false){ if(last!=='off'){ window.AIFZAndroid.focusOff(window.__AIFZ_TOKEN); last='off'; } return; }
     if(!f.notify) return;                         // not turned on yet
     const w=words(), key=w.title+'|'+w.text+'|'+w.hash;
-    if(key===last) return;
+    /* the same words are posted again only if the card is gone: swiped away, or
+       dropped while notifications were still off */
+    if(key===last&&shown()!==false) return;
     last=key; window.AIFZAndroid.focus(window.__AIFZ_TOKEN, w.title, w.text, w.hash);
   }catch(e){}
 }
+function shown(){ try{ return native()&&window.AIFZAndroid.focusShown?!!window.AIFZAndroid.focusShown():null; }catch(e){ return null; } }
 function notifyState(){ try{ return native()?window.AIFZAndroid.notifyState():'web'; }catch(e){ return 'web'; } }
+
+/* Turning the card on, from Today or the Focus page: ask Android if needed,
+   post the card, then look whether it really is in the shade and say so. */
+function turnOn(redraw){
+  const f=F(); f.notify=true; save();
+  window.__aifzNotify=st=>{ if(st==='on'){ last=''; sync(); } setTimeout(()=>redraw(st),400); };
+  try{ window.AIFZAndroid.askNotify(window.__AIFZ_TOKEN); }catch(e){}
+  setTimeout(()=>{ const st=notifyState(); if(st==='on'){ last=''; sync(); } setTimeout(()=>redraw(st),400); },600);
+}
+function notifyBox(compact){
+  const box=h('div',{class:'fnotify'+(compact?' compact':'')});
+  const draw=st=>{
+    st=st||notifyState(); box.innerHTML='';
+    const f=F();
+    if(st==='web'){ if(!compact) box.append(h('p',{class:'dim small',text:T('This works in the Android app. In a browser, keep this page or Today open.')})); return; }
+    if(f.notify&&st==='on'){
+      if(compact) return;               // on and working: Today stays quiet
+      const ok=shown();
+      box.append(ok===false
+        ?h('p',{class:'small warn',text:T('Notifications are allowed, but the card is not showing. Tap Show it again. If it still does not appear, check that battery saving is not blocking the app.')})
+        :h('p',{class:'small ok',text:'\u2713 '+T('In your notifications. Pull down from the top of the screen to see it.')}),
+        h('div',{class:'fnbtns'},[
+          ok===false?h('button',{class:'primary',type:'button',onclick:()=>{ last=''; sync(); setTimeout(()=>draw(),500); }},T('Show it again')):null,
+          h('button',{class:'sm',type:'button',onclick:()=>{F().notify=false;save();sync();draw();}},T('Turn it off'))]));
+      return;
+    }
+    if(compact) box.append(h('span',{class:'fnx'},[h('b',{text:T('Keep your next step in your notifications')}),
+      h('span',{class:'dim small',text:T('One silent card. Tap it and the step opens.')})]));
+    if(st==='off') box.append(h('p',{class:'dim small',text:T('Notifications are off for this app in the phone’s settings. The button opens them.')}));
+    box.append(h('button',{class:'primary',type:'button',onclick:()=>turnOn(draw)},T(st==='off'?'Open notification settings':'Turn on the focus card')));
+  };
+  draw();
+  return box;
+}
 
 /* five minutes: the start is recorded the moment you press, and a small bar keeps time on every page */
 function start(go){
@@ -114,8 +151,8 @@ function bar(){
       const inp=h('input',{type:'text',placeholder:T('Next time, start by…'),value:f.note||''});
       el.classList.add('done');
       el.append(h('span',{class:'fbl',text:T('Five minutes done. Keep going, or stop here and leave yourself a note.')}),inp,
-        h('button',{class:'primary',type:'button',onclick:()=>{f.note=inp.value.trim();delete f.run;save();sync();bar();}},T('Save and stop')),
-        h('button',{class:'sm',type:'button',onclick:()=>{delete f.run;save();bar();}},T('Keep going')));
+        h('button',{class:'primary',type:'button',onclick:()=>{const g=F();g.note=inp.value.trim();delete g.run;save();sync();bar();}},T('Save and stop')),
+        h('button',{class:'sm',type:'button',onclick:()=>{delete F().run;save();bar();}},T('Keep going')));
     }
   };
   draw(); clearInterval(tick); if(f.run.until>Date.now()) tick=setInterval(draw,1000);
@@ -126,12 +163,14 @@ function stop(){ const f=F(); f.run={until:Date.now()-1}; save(); bar(); }
 function strip(){
   const s=S(), f=F(), R=window.ROUTE;
   const begun=Object.keys(f.starts).length||(R&&R.progressOf&&R.progressOf(s,R.STEPS).done>0);
-  if(!begun) return null;
+  if(!begun&&!native()) return null;
   const nx=next();
-  return h('section',{class:'focusstrip','aria-label':T('Your next five minutes')},[
+  const sec=h('section',{class:'focusstrip','aria-label':T('Your next five minutes')},[
     h('button',{class:'primary big',type:'button',onclick:()=>start()},'\u25B6 '+T('Just 5 minutes')),
     h('div',{class:'fsx'},[h('b',{text:nx?nx.title:T('Open the course')}),h('span',{class:'dim small',text:(f.note?T('Start with')+': '+f.note+' \u00b7 ':'')+mood()})]),
     h('a',{class:'fslink',href:'#/focus',text:T('Focus')+' \u2192'})]);
+  if(native()) sec.appendChild(notifyBox(true));
+  return sec;
 }
 
 /* the Focus page */
@@ -159,7 +198,7 @@ function page(){
     monday()?h('p',{class:'small',text:T('Monday is a fresh start. Last week does not carry over.')}):null]));
   /* the cue */
   const cue=h('input',{type:'text',value:f.cue||'',placeholder:T('After my morning tea')});
-  const saveCue=()=>{ f.cue=cue.value.trim(); save(); sync(); };
+  const saveCue=()=>{ F().cue=cue.value.trim(); save(); sync(); };
   cue.addEventListener('change',saveCue);
   w.appendChild(h('section',{class:'fcard'},[
     h('span',{class:'cplbl',text:T('Your cue')}),
@@ -169,35 +208,22 @@ function page(){
       h('button',{class:'sm',type:'button',onclick:()=>{cue.value=x;saveCue();}},x)))]));
   /* where to start next time */
   const note=h('input',{type:'text',value:f.note||'',placeholder:T('Next time, start by…')});
-  note.addEventListener('change',()=>{ f.note=note.value.trim(); save(); sync(); });
+  note.addEventListener('change',()=>{ F().note=note.value.trim(); save(); sync(); });
   w.appendChild(h('section',{class:'fcard'},[
     h('span',{class:'cplbl',text:T('Where to start next time')}),
     h('p',{text:T('Stop in the middle of a step and write the next small move. An unfinished step pulls you back; a blank page pushes you away.')}),
     note]));
   /* the notification */
-  const st=notifyState(), nbox=h('section',{class:'fcard'});
-  const drawN=state=>{
-    nbox.innerHTML='';
-    nbox.append(h('span',{class:'cplbl',text:T('A quiet card in your notifications')}),
-      h('p',{text:T('Not a reminder at set times. One silent card that always shows your next five-minute step. Tap it and the step opens.')}));
-    if(state==='web'){ nbox.append(h('p',{class:'dim small',text:T('This works in the Android app. In a browser, keep this page or Today open.')})); return; }
-    if(f.notify&&state==='on'){
-      nbox.append(h('p',{class:'small',text:T('On. It updates each time you finish a step.')}),
-        h('button',{class:'sm',type:'button',onclick:()=>{f.notify=false;save();sync();drawN(notifyState());}},T('Turn it off')));
-    } else {
-      if(state==='off') nbox.append(h('p',{class:'dim small',text:T('Notifications are off for this app in the phone’s settings. The button opens them.')}));
-      nbox.append(h('button',{class:'primary',type:'button',onclick:()=>{f.notify=true;save();
-        window.__aifzNotify=s=>{ if(s==='on'){ last=''; sync(); } drawN(s); };
-        try{ window.AIFZAndroid.askNotify(window.__AIFZ_TOKEN); }catch(e){}
-        setTimeout(()=>{ const s=notifyState(); if(s==='on'){ last=''; sync(); } drawN(s); },600);}},T('Turn on the focus card')));
-    }
-  };
-  drawN(st); w.appendChild(nbox);
+  w.appendChild(h('section',{class:'fcard'},[
+    h('span',{class:'cplbl',text:T('A quiet card in your notifications')}),
+    h('p',{text:T('Not a reminder at set times. One silent card that always shows your next five-minute step. Tap it and the step opens.')}),
+    notifyBox(false)]));
+
   /* the stake */
   const stake=h('textarea',{rows:2,placeholder:T('By 31 January I will have finished Part 1. If I do not, I will …')});
   stake.value=f.stake||'';
   const partner=h('input',{type:'text',value:f.partner||'',placeholder:T('A friend who will ask how it is going')});
-  const keep=()=>{ f.stake=stake.value.trim(); f.partner=partner.value.trim(); save(); };
+  const keep=()=>{ const g=F(); g.stake=stake.value.trim(); g.partner=partner.value.trim(); save(); };
   stake.addEventListener('change',keep); partner.addEventListener('change',keep);
   const msg=h('p',{class:'dim small'});
   w.appendChild(h('section',{class:'fcard'},[
@@ -205,7 +231,7 @@ function page(){
     h('p',{text:T('Write a promise with a date and a cost you would rather not pay, and tell one person. Saying it to someone makes it real.')}),
     stake,partner,
     h('button',{class:'sm',type:'button',onclick:async()=>{ keep();
-      const txt=[T('My AI From Zero promise')+': '+(f.stake||'-'), T('Streak')+': '+streak()+' \u00b7 '+T('starts this week')+': '+weekStarts()+'/'+f.target, T('Next')+': '+(nx?nx.title:'-')].join('\n');
+      const txt=[T('My AI From Zero promise')+': '+(F().stake||'-'), T('Streak')+': '+streak()+' \u00b7 '+T('starts this week')+': '+weekStarts()+'/'+F().target, T('Next')+': '+(nx?nx.title:'-')].join('\n');
       try{ await navigator.clipboard.writeText(txt); msg.textContent=T('Copied. Send it to your partner.'); }catch(e){ msg.textContent=txt; } }},T('Copy a message for my partner')),msg]));
   return w;
 }
