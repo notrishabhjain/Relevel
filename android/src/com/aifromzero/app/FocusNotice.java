@@ -1,0 +1,96 @@
+package com.aifromzero.app;
+
+import android.app.Notification;
+import android.app.NotificationManager;
+import android.app.PendingIntent;
+import android.content.Context;
+import android.content.Intent;
+import android.content.SharedPreferences;
+import android.os.Build;
+
+/**
+ * The quiet card in the notification shade (Dec 2026): always the one next
+ * five-minute step, never a buzz. The page sends its words through the Bridge;
+ * they are kept here so the card comes back after a restart (BootReceiver) or
+ * when the app opens after the card was swiped away.
+ *
+ * The app is compiled against API 23, so the notification channel (API 26) is
+ * made by reflection.
+ */
+final class FocusNotice {
+    static final String CHANNEL = "focus";
+    static final int ID = 7;
+    private static final String PREFS = "focus";
+
+    private FocusNotice() { }
+
+    static void show(Context c, String title, String text, String hash) {
+        c.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()
+            .putString("title", title).putString("text", text).putString("hash", hash).apply();
+        post(c, title, text, hash);
+    }
+
+    static void clear(Context c) {
+        c.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().clear().apply();
+        NotificationManager nm = (NotificationManager) c.getSystemService(Context.NOTIFICATION_SERVICE);
+        if (nm != null) nm.cancel(ID);
+    }
+
+    /** Show the last card again, if there was one. */
+    static void restore(Context c) {
+        SharedPreferences p = c.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
+        String title = p.getString("title", null);
+        if (title != null) post(c, title, p.getString("text", ""), p.getString("hash", "#/focus"));
+    }
+
+    static boolean enabled(Context c) {
+        NotificationManager nm = (NotificationManager) c.getSystemService(Context.NOTIFICATION_SERVICE);
+        if (nm == null) return false;
+        if (Build.VERSION.SDK_INT >= 24) {
+            try {
+                return (Boolean) NotificationManager.class.getMethod("areNotificationsEnabled").invoke(nm);
+            } catch (Exception e) {
+                return true;
+            }
+        }
+        return true;
+    }
+
+    private static void post(Context c, String title, String text, String hash) {
+        NotificationManager nm = (NotificationManager) c.getSystemService(Context.NOTIFICATION_SERVICE);
+        if (nm == null) return;
+        Notification.Builder b = new Notification.Builder(c);
+        if (Build.VERSION.SDK_INT >= 26) {
+            try {
+                Class<?> ch = Class.forName("android.app.NotificationChannel");
+                Object o = ch.getConstructor(String.class, CharSequence.class, int.class)
+                    .newInstance(CHANNEL, "Your next five minutes", 2 /* IMPORTANCE_LOW: no sound, no pop-up */);
+                ch.getMethod("setShowBadge", boolean.class).invoke(o, false);
+                NotificationManager.class.getMethod("createNotificationChannel", ch).invoke(nm, o);
+                Notification.Builder.class.getMethod("setChannelId", String.class).invoke(b, CHANNEL);
+            } catch (Exception e) {
+                return;
+            }
+        }
+        Intent i = new Intent(c, MainActivity.class)
+            .setAction("com.aifromzero.app.FOCUS")
+            .putExtra("hash", hash)
+            .addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP);
+        int flags = PendingIntent.FLAG_UPDATE_CURRENT | (Build.VERSION.SDK_INT >= 23 ? 0x04000000 /* FLAG_IMMUTABLE */ : 0);
+        PendingIntent pi = PendingIntent.getActivity(c, ID, i, flags);
+        b.setSmallIcon(android.R.drawable.ic_media_play)
+            .setContentTitle(title)
+            .setContentText(text)
+            .setStyle(new Notification.BigTextStyle().bigText(text))
+            .setContentIntent(pi)
+            .setOngoing(true)
+            .setOnlyAlertOnce(true)
+            .setShowWhen(false)
+            .setPriority(Notification.PRIORITY_LOW);
+        try {
+            nm.notify(ID, b.build());
+        } catch (SecurityException e) {
+            /* notifications are off for this app: the page says how to turn them on */
+        }
+    }
+}

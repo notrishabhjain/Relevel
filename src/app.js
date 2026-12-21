@@ -308,7 +308,7 @@ function newBar(ns){
     h('p',{class:'nbdo'},[h('b',{text:T('Try it')+': '}),T(ns.do)]),
     h('p',{class:'nbact'},[
       h('a',{class:'sm',href:'#/tutor/'+ns.ch+'?topic='+encodeURIComponent(ns.head),text:T('Ask the tutor about this')+' \u2192'}),
-      h('a',{class:'sm',href:'#/skill/'+ns.skill,text:T('Practise this')+' \u2192'})])]);
+      h('a',{class:'sm',href:'#/practice/skill/'+ns.skill,text:T('Practise this')+' \u2192'})])]);
 }
 const hashOf=s=>{ let x=5381; for(let i=0;i<s.length;i++) x=((x<<5)+x+s.charCodeAt(i))|0; return (x>>>0).toString(36); };
 function blocks(list){
@@ -1163,6 +1163,7 @@ window.PROGRESS_CARD=progressCard;
 let focusUndo=null;
 function stepKey(x){ return x.kind==='chapter'?['done',x.ch]:x.kind==='read'?['read',x.book]:['steps',x.id]; }
 function stepTitle(x){ const hi=S.lang==='hi'; return x.kind==='chapter'?x.num+'. '+T(x.title):(hi&&x.titleHi?x.titleHi:T(x.title)); }
+window.STEP_TITLE=stepTitle;
 /* The home is this week as a trail (Dec 2026, src/trail.js): one stop per step
    of the week your next step is in, each worked in place (what you will be
    able to do, the chapter's picture, a warm-up question or your guess first),
@@ -3552,6 +3553,8 @@ function renderRail(){
   if(window.WHATSNEW) r.appendChild(h('a',{class:'railnewpill',href:'#/new'},[
     h('span',{class:'rnstar',html:window.FIGS&&window.FIGS.iconSvg?window.FIGS.iconSvg('star','rnsvg'):''}),
     h('span',{text:T('What’s new')}),h('b',{text:String(window.WHATSNEW.sections.length)})]));
+  if(window.FOCUS) r.appendChild(h('a',{class:'railnewpill railfocus',href:'#/focus'},[
+    h('span',{class:'rnstar',text:'\u25B6'}),h('span',{text:T('Just 5 minutes')}),h('b',{text:String(window.FOCUS.streak())})]));
   /* line icons in the menu, not text symbols (Dec 2026, "make it welcoming") */
   const ico=n=>window.FIGS&&window.FIGS.iconSvg?window.FIGS.iconSvg(n,'navsvg'):'';
   const here0='#'+(location.hash.split('#')[1]||'/');
@@ -4315,7 +4318,7 @@ function pageNew(){
         h('p',{class:'nbact'},[
           h('a',{class:'sm',href:'#/ch/'+c.id+'#'+window.WN.id(s),text:T('Open the section')+' \u2192'}),
           h('a',{class:'sm',href:'#/tutor/'+c.id+'?topic='+encodeURIComponent(s.head),text:T('Ask the tutor about this')+' \u2192'}),
-          h('a',{class:'sm',href:'#/skill/'+s.skill,text:T('Practise this')+' \u2192'})])])))]));});
+          h('a',{class:'sm',href:'#/practice/skill/'+s.skill,text:T('Practise this')+' \u2192'})])])))]));});
   w.appendChild(h('h2',{text:T('Study tools')}));
   w.appendChild(h('div',{class:'nwtools'},W.tools.map(t=>h('div',{class:'lhcard'},[
     h('h3',{text:T(t.title)}),h('p',{text:T(t.body)}),h('a',{class:'sm',href:t.href,text:T(t.cta)+' \u2192'})]))));
@@ -4325,7 +4328,7 @@ function pageNew(){
 /* the boss levels (src/play.js): #/scenarios, or #/scenarios/<id> to play one */
 function pageScenarios(){ const sub=(location.hash.match(/^#\/scenarios\/([\w-]+)/)||[])[1]; return window.PLAYUI?window.PLAYUI.scenarios(sub):h('div'); }
 const ROUTES={'':()=>V().dashboard(),'library':pageHome,'start':pageStart,'scenarios':pageScenarios,
-  'skills':()=>V().skills(),'tutor':()=>window.TUTOR.page(location.hash.replace(/^#\/tutor\/?/,'').split('#')[0]),'new':pageNew,'analytics':()=>V().analytics(),
+  'skills':()=>V().skills(),'tutor':()=>window.TUTOR.page(location.hash.replace(/^#\/tutor\/?/,'').split('#')[0]),'new':pageNew,'focus':()=>window.FOCUS.page(),'analytics':()=>V().analytics(),
   'exercises':()=>V().exercises(),'processes':()=>V().processes(),
   'setup':pageSetup,'install':pageInstall,'language':pageLanguage,
   'workbench':()=>window.PY.page(),'playground':()=>window.PLAYGROUND.page(),
@@ -4336,7 +4339,7 @@ const ROUTES={'':()=>V().dashboard(),'library':pageHome,'start':pageStart,'scena
   'decisions':pageDecisionLog,'failures':pageFailureLog,
   'progress':pageProgress,'labs':pageLabs,'paths':pagePaths,'placement':pagePlacement,'offline':pageOffline,'data':()=>V().data(),
   'studio':()=>window.STUDIO.studio([])};
-const CRUMB={'':'Today','tutor':'AI tutor','new':'What’s new','scenarios':'Boss levels','interview':'Interview practice','library':'The course · by part','start':'The course · by week','skills':'My skills','analytics':'How I am doing over time',
+const CRUMB={'':'Today','tutor':'AI tutor','new':'What’s new','focus':'Focus','scenarios':'Boss levels','interview':'Interview practice','library':'The course · by part','start':'The course · by week','skills':'My skills','analytics':'How I am doing over time',
   'exercises':'Longer exercises','processes':'Repeatable work routines','practice':'Practice','skill':'Skill',
   'data':'My data and backups','studio':'Edit this course','install':'Install on iPad or phone',
   'language':'Language','setup':'Connect a model','workbench':'Workbench','playground':'Playground','sheets':'Sheets','appendix':'Worksheet, question bank, sources','project':'Your project',
@@ -4418,6 +4421,7 @@ function route(){
   if(anchor){const el=document.getElementById(anchor);
     if(el){if(window.LESSON_REVEAL)window.LESSON_REVEAL(el);for(let a=el;a;a=a.parentElement){if(a.tagName==='DETAILS')a.open=true;}el.scrollIntoView({block:'start'});const h0=location.hash;[500,1500].forEach(ms=>setTimeout(()=>{if(location.hash===h0&&el.isConnected)el.scrollIntoView({block:'start'});},ms));return;}}
   window.scrollTo(0,0);
+  try{if(window.FOCUS)window.FOCUS.sync();}catch(e){}
   try{renderNextBar();}catch(e){}
 }
 
@@ -4943,3 +4947,4 @@ function start(){
 }
 start();
 })();
+try{ if(window.FOCUS) window.FOCUS.boot(); }catch(e){}

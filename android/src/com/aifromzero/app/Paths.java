@@ -97,6 +97,12 @@ final class Paths {
     }
 
     /** The token goes into every page of ours, so only our pages can use the app's bridge. */
+    /** The focus card opens an in-app address such as #/ch/a3#sec-x, never anything that could load another page. */
+    static String safeHash(String h) {
+        if (h == null || !h.matches("#/[A-Za-z0-9_#/?=&%.\\-]{0,200}")) return "#/focus";
+        return h;
+    }
+
     static String withToken(String html, String token) {
         String tag = "<script>window.__AIFZ_TOKEN=" + quote(token) + ";</script>";
         int i = html.toLowerCase(Locale.ROOT).indexOf("<head>");

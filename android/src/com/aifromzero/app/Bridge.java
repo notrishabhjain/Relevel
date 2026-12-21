@@ -37,6 +37,36 @@ final class Bridge {
         activity.saveFile(Paths.fileName(name), mime == null || mime.isEmpty() ? "application/octet-stream" : mime, data);
     }
 
+    /** The focus card in the notification shade: set it, or take it away. */
+    @JavascriptInterface
+    public void focus(String tok, String title, String text, String hash) {
+        if (!token.equals(tok) || title == null) return;
+        FocusNotice.show(activity, title, text == null ? "" : text, Paths.safeHash(hash));
+    }
+
+    @JavascriptInterface
+    public void focusOff(String tok) {
+        if (!token.equals(tok)) return;
+        FocusNotice.clear(activity);
+    }
+
+    /** "on", "off" (blocked in the phone's settings) or "ask" (Android 13+, not asked yet). */
+    @JavascriptInterface
+    public String notifyState() {
+        return activity.notifyState();
+    }
+
+    @JavascriptInterface
+    public void askNotify(String tok) {
+        if (!token.equals(tok)) return;
+        activity.runOnUiThread(new Runnable() {
+            @Override
+            public void run() {
+                activity.askNotify();
+            }
+        });
+    }
+
     /** "Save as PDF": Android's print service, which can also print to a PDF file. */
     @JavascriptInterface
     public void print(String tok, final String title) {

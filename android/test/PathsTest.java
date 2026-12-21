@@ -27,6 +27,8 @@ public final class PathsTest {
         ok(Paths.candidates("example.com", "/app/") == null, "another website is not answered from the app");
         ok(j(Paths.candidates("cdn.jsdelivr.net", "/pyodide/v0.27.7/full/pyodide.asm.wasm")).equals("[site/pyodide/pyodide.asm.wasm]"), "Python from the CDN comes from the app's copy");
         ok(Paths.candidates("cdn.jsdelivr.net", "/npm/some-lib@1/x.js") == null, "other CDN files are left to the network");
+        ok(Paths.safeHash("#/ch/a3#sec-label-every-line").equals("#/ch/a3#sec-label-every-line"), "the focus card may open a chapter section");
+        ok(Paths.safeHash("https://evil.example/").equals("#/focus") && Paths.safeHash("#/x\"><script>").equals("#/focus") && Paths.safeHash(null).equals("#/focus"), "but nothing outside the app, and nothing with markup");
         ok(Paths.candidates("APPASSETS.ANDROIDPLATFORM.NET", "/app/") != null, "the host is matched without regard to case");
         ok(Paths.mime("site/pyodide/pyodide.asm.wasm").equals("application/wasm"), "WebAssembly is sent as application/wasm, so it can stream");
         ok(Paths.mime("site/fonts/newsreader-latin-opsz-normal.woff2").equals("font/woff2"), "fonts are sent as fonts");
