@@ -2900,6 +2900,26 @@ console.log('\n— tutoring by questions: earned levels, a narrower question, a 
   ok(/never|not miss twice/i.test(moods.two) && /Welcome back/.test(moods.long) && /2-day streak/.test(moods.one), 'it is firm about the second missed day and kind after a long gap', JSON.stringify(moods));
   await boot(pg, '#/'); await pg.waitForSelector('.focusstrip', { timeout: 8000 });
   ok(/Start with/.test(await pg.locator('.focusstrip').textContent()) && await pg.locator('#rail a.railfocus[href="#/focus"]').count() === 1, 'Today opens with the five-minute start and the note, and the sidebar has it too');
+  /* achievements and the certificate (Dec 2026) */
+  await boot(pg, '#/rewards'); await pg.waitForSelector('.rewards .rwhero');
+  { const xp = await pg.evaluate(() => { const R = window.REWARDS, f = R.facts(); return { x: R.xpOf(f).total, b: R.badges(f).length, won: R.badges(f).filter(b => b.won).map(b => b.id) }; });
+    ok(xp.x > 0 && xp.won.length >= 1 && !xp.won.includes('cert') && xp.b >= 20, 'XP and badges come from the work done', JSON.stringify(xp)); }
+  ok(await pg.locator('.rwbadge').count() >= 20 && await pg.locator('.rwcert .rwcrow').count() === 3 && await pg.locator('#rail a.railrw[href="#/rewards"]').count() === 1,
+    'the Achievements page shows the level, every badge, the three parts of the certificate, and the sidebar links to it');
+  await boot(pg, '#/'); await pg.waitForSelector('.rwline');
+  ok(/Level \d/.test(await pg.locator('.rwline').textContent()), 'Today shows the level and how close the certificate is');
+  await boot(pg, '#/certificate'); await pg.waitForSelector('.certsheet.sample');
+  ok(await pg.locator('.certpage .rwcert').count() === 1 && /SPECIMEN/.test(await pg.locator('.certsheet').textContent()), 'before it is earned, the certificate is a specimen with what is left');
+  await pg.evaluate(() => { const S = window.STORE.S, R = window.ROUTE; R.routeOf(S).STEPS.forEach(st => { if (st.kind === 'chapter') S.done[st.ch] = 1; else if (st.kind === 'read') S.read[st.book] = 1; else S.steps[st.id] = 1; });
+    for (let i = 0; i < window.CERT.exitN; i++) S.exit[i] = 1; S.done[window.CERT.capstone] = 1; window.STORE.save(); window.STORE.flush(); });
+  await revisit(pg); await pg.waitForSelector('.certclaim');
+  await pg.fill('.certname', 'Asha Rao'); await pg.locator('.certclaim button').click(); await pg.waitForSelector('.certsheet:not(.sample)', { timeout: 8000 });
+  { const c = await pg.evaluate(() => window.STORE.S.cert), t = await pg.locator('.certsheet').textContent();
+    ok(c && /^AIFZ-AGP-\d{4}-/.test(c.id) && t.includes('Asha Rao') && t.includes('Applied Generative AI for Product Leaders') && t.includes('Bharat Privacy Guard') && t.includes(c.id) && /Valid until/.test(t),
+      'once earned it carries the name, the title, the capstone, the id and the validity', JSON.stringify(c)); }
+  ok(await pg.locator('.certacts a[href^="https://www.linkedin.com/profile/add?startTask=CERTIFICATION_NAME"]').count() === 1 && await pg.locator('.certacts button:has-text("Save as PDF")').count() === 1, 'it can be saved as a PDF and added to LinkedIn');
+  await boot(pg, '#/verify/AIFZ-AGP-2026-0000-0000'); await pg.waitForSelector('.vcard.bad', { timeout: 8000 });
+  ok(true, 'checking an id that was never issued says so');
   ok(!errs.length, 'no page errors while tutoring', errs.join(' | '));
   await ctx.close();
 }

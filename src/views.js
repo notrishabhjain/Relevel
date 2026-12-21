@@ -112,6 +112,7 @@ function dashboard(){
   if(window.FOCUS_CARD && !window.HOME_ALL()){
     const f=h('div',{class:'wrap today'});
     if(window.FOCUS){ const fs=window.FOCUS.strip(); if(fs) f.appendChild(fs); }
+    if(window.REWARDS){ const rl=window.REWARDS.todayLine(); if(rl) f.appendChild(rl); }
     if(window.TUTOR&&window.TUTOR.banner){ const bn=window.TUTOR.banner(); if(bn) f.appendChild(bn); }
     const fc=window.FOCUS_CARD(); if(fc) f.appendChild(fc);
     if(window.TUTOR&&window.TUTOR.today) f.appendChild(window.TUTOR.today());
@@ -122,6 +123,7 @@ function dashboard(){
   /* what this page is for, in one line (Phase 5.3) */
   w.appendChild(h('p',{class:'signpost home',text:TR('This is your home. It shows your next step, and one progress bar for the app, the book and the worksheet together.')}));
   if(window.FOCUS){ const fs=window.FOCUS.strip(); if(fs) w.appendChild(fs); }
+  if(window.REWARDS){ const rl=window.REWARDS.todayLine(); if(rl) w.appendChild(rl); }
   if(window.TUTOR&&window.TUTOR.banner){ const bn=window.TUTOR.banner(); if(bn) w.appendChild(bn); }
   w.appendChild(resumePanel(st, eng));
   if(window.TUTOR&&window.TUTOR.today) w.appendChild(window.TUTOR.today());

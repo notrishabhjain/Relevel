@@ -16,6 +16,7 @@ import { buildPlan } from './plan/build.mjs';
 import { buildWorksheet } from './worksheet/build.mjs';
 import * as ROUTE from './src/data/route.mjs';
 import * as WN from './src/data/whatsnew.mjs';
+import * as CERTM from './src/data/cert.mjs';
 import * as PLAN from './plan/data.mjs';
 
 const R = p.dirname(fileURLToPath(import.meta.url));
@@ -124,6 +125,7 @@ const js = [
   'src/views.js',
   'src/tutor.js',
   'src/focus.js',
+  'src/rewards.js',
   'src/app.js'
 ];
 /* The reading edition (book/) is built beside the app. The app only needs to
@@ -173,7 +175,9 @@ const routeJs = '(function(){\nconst START=' + JSON.stringify(ROUTE.START) + ', 
   '\nwindow.ROUTE={START,COUNTS,WEEKS,MONTHS,STEPS,EXP_WEEKS,EXP_MONTHS,EXP_STEPS,TRACKC_WEEKS,stepDone,routeOf,nextStep,progressOf,stepHref,startOf,weekOf,datesOf,todayIST,mondayOf,isFresh};\n})();';
 /* what is new (src/data/whatsnew.mjs): the same list the worksheet reads */
 const whatsnewJs = 'window.WHATSNEW=' + JSON.stringify(WN.WHATSNEW) + ';\nwindow.WN={slug:' + WN.slug.toString() + ',id:function(s){return "sec-"+this.slug(s.head);},of:function(ch){return window.WHATSNEW.sections.filter(function(s){return s.ch===ch;});}};';
-const jsSource = js.map(f => f === 'src/app.js' ? bookJs + '\n' + routeJs + '\n' + whatsnewJs + '\n' + read(f) : read(f)).join('\n');
+/* the certificate's rules (src/data/cert.mjs), the same ones the server checks */
+const certJs = 'window.CERT=' + JSON.stringify(CERTM.CERT) + ';\nwindow.CERT_STATUS=(function(){const CERT=window.CERT;return ' + CERTM.certStatus.toString() + ';})();\nwindow.CERT_ID=(function(){const CERT=window.CERT;return ' + CERTM.makeId.toString() + ';})();';
+const jsSource = js.map(f => f === 'src/app.js' ? bookJs + '\n' + routeJs + '\n' + whatsnewJs + '\n' + certJs + '\n' + read(f) : read(f)).join('\n');
 
 const TITLE = 'AI From Zero';
 const DESC = 'A skill tracker for AI product managers: measured competencies, ' +
