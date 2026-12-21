@@ -43,6 +43,8 @@ import java.security.SecureRandom;
 public final class MainActivity extends Activity {
     private static final int REQ_FILE = 41;
     private static final int REQ_MIC = 42;
+    private static final int REQ_NOTIFY = 43;
+    private static final String POST_NOTIFICATIONS = "android.permission.POST_NOTIFICATIONS";
 
     private WebView web;
     private ValueCallback<Uri[]> fileCallback;
@@ -73,7 +75,54 @@ public final class MainActivity extends Activity {
         setContentView(web);
 
         if (saved != null) web.restoreState(saved);
-        if (saved == null || web.getUrl() == null) web.loadUrl(Paths.HOME);
+        String hash = getIntent() == null ? null : getIntent().getStringExtra("hash");
+        if (hash != null) web.loadUrl(Paths.HOME + Paths.safeHash(hash));
+        else if (saved == null || web.getUrl() == null) web.loadUrl(Paths.HOME);
+        /* the focus card comes back if it was swiped away */
+        FocusNotice.restore(this);
+    }
+
+    /* A tap on the focus card while the app is open: go to the step it names. */
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        String hash = intent == null ? null : intent.getStringExtra("hash");
+        if (hash != null && web != null) web.loadUrl(Paths.HOME + Paths.safeHash(hash));
+    }
+
+
+    String notifyState() {
+        if (Build.VERSION.SDK_INT >= 33 && checkSelfPermission(POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
+            return shouldShowRequestPermissionRationale(POST_NOTIFICATIONS) || !askedNotify() ? "ask" : "off";
+        }
+        return FocusNotice.enabled(this) ? "on" : "off";
+    }
+
+    private boolean askedNotify() {
+        return getSharedPreferences("focus", MODE_PRIVATE).getBoolean("asked", false);
+    }
+
+    void askNotify() {
+        if (Build.VERSION.SDK_INT >= 33 && checkSelfPermission(POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
+            getSharedPreferences("focus", MODE_PRIVATE).edit().putBoolean("asked", true).apply();
+            requestPermissions(new String[] { POST_NOTIFICATIONS }, REQ_NOTIFY);
+            return;
+        }
+        if (!FocusNotice.enabled(this)) {
+            /* blocked in settings: open this app's notification settings */
+            try {
+                startActivity(new Intent("android.settings.APP_NOTIFICATION_SETTINGS")
+                    .putExtra("android.provider.extra.APP_PACKAGE", getPackageName()));
+            } catch (ActivityNotFoundException e) {
+                Toast.makeText(this, "Turn on notifications for AI From Zero in the phone's settings.", Toast.LENGTH_LONG).show();
+            }
+            return;
+        }
+        tellPage("on");
+    }
+
+    private void tellPage(String state) {
+        if (web != null) web.evaluateJavascript("window.__aifzNotify&&window.__aifzNotify('" + state + "')", null);
     }
 
     private static String newToken() {
@@ -223,6 +272,10 @@ public final class MainActivity extends Activity {
 
     @Override
     public void onRequestPermissionsResult(int requestCode, String[] permissions, int[] results) {
+        if (requestCode == REQ_NOTIFY) {
+            tellPage(results.length > 0 && results[0] == PackageManager.PERMISSION_GRANTED ? "on" : "off");
+            return;
+        }
         if (requestCode == REQ_MIC && pendingMic != null) {
             if (results.length > 0 && results[0] == PackageManager.PERMISSION_GRANTED) {
                 pendingMic.grant(new String[] { PermissionRequest.RESOURCE_AUDIO_CAPTURE });

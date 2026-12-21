@@ -2856,8 +2856,10 @@ console.log('\n— tutoring by questions: earned levels, a narrower question, a 
   await boot(pg, '#/ch/a3'); { const a = await pg.$('.lsall'); if (a) { await a.click(); await pg.waitForTimeout(500); } }
   ok(await pg.locator('.newhere a').count() === 2, 'a chapter with new sections says so at the top, and links to each');
   ok(await pg.locator('h3.sh.isnew').count() === 2 && await pg.locator('h3.sh.isnew').first().getAttribute('data-new') === 'New', 'each new section carries a New tag');
-  ok(await pg.locator('.newbar').count() === 2 && await pg.locator('.newbar a[href^="#/tutor/a3?topic="]').count() === 2 && await pg.locator('.newbar a[href="#/skill/S34"]').count() === 2,
+  ok(await pg.locator('.newbar').count() === 2 && await pg.locator('.newbar a[href^="#/tutor/a3?topic="]').count() === 2 && await pg.locator('.newbar a[href="#/practice/skill/S34"]').count() === 2,
      'with something to try, a way to ask the tutor about it, and a way to practise it');
+  await pg.locator('.newbar a[href="#/practice/skill/S34"]').first().click(); await pg.waitForSelector('.qcard', { timeout: 8000 });
+  ok(await pg.locator('.qcard').count() >= 1, '“Practise this” opens questions on that skill straight away');
   await pg.evaluate(() => { location.hash = '#/ch/b3#sec-before-you-trust-a-result-four-checks'; });
   await pg.waitForFunction(() => { const e = document.getElementById('sec-before-you-trust-a-result-four-checks'); if (!e || !e.offsetParent) return false; const r = e.getBoundingClientRect(); return r.top >= 0 && r.top < window.innerHeight * 0.6; }, null, { timeout: 8000 });
   ok(true, 'a link to a new section opens the right part and lands on its heading');
@@ -2881,6 +2883,23 @@ console.log('\n— tutoring by questions: earned levels, a narrower question, a 
   { const wsEn = await (await fetch(B + '/worksheet/')).text(), wsHi = await (await fetch(B + '/worksheet/hi/')).text();
     ok(/class="wsfresh"/.test(wsEn) && (wsEn.match(/class="wsni"/g) || []).length === 17 && (wsEn.match(/class="newpill"/g) || []).length >= 3, 'the worksheet shows the same new sections, at the top and under each topic');
     ok(/Course mein naya/.test(wsHi) && /Is chapter mein naya/.test(wsHi), 'and in Hinglish'); }
+  /* focus (Dec 2026): five minutes, a cue, a note for next time, a streak that counts starts, and kindness after a gap */
+  await boot(pg, '#/focus'); await pg.waitForSelector('.focuspage');
+  ok(await pg.locator('.focuspage .fstart button').count() === 1 && await pg.locator('.focuspage .fchips button').count() === 4, 'the Focus page has one start button and cue suggestions');
+  await pg.locator('.focuspage .fchips button').first().click();
+  ok(await pg.evaluate(() => window.STORE.S.focus.cue === 'After my morning tea'), 'a cue is one tap');
+  ok(/browser/.test(await pg.locator('.focuspage').textContent()), 'in a browser it says the notification card is in the app');
+  await pg.locator('.focuspage .fstart button').click(); await pg.waitForSelector('#focusbar');
+  ok(await pg.evaluate(() => window.FOCUS.streak() === 1 && !/focus/.test(location.hash)), 'one tap records a start and opens the next step, with the timer on screen');
+  await pg.evaluate(() => { window.STORE.S.focus.run.until = Date.now() - 1; window.STORE.save(); window.STORE.flush(); });
+  await revisit(pg); await pg.waitForSelector('#focusbar.done', { timeout: 8000 });
+  await pg.fill('#focusbar input', 'Write the F and H labels for interview 3'); await pg.locator('#focusbar .primary').click();
+  ok(await pg.evaluate(() => window.STORE.S.focus.note === 'Write the F and H labels for interview 3' && !document.getElementById('focusbar')), 'after five minutes it asks where to start next time, and keeps the answer');
+  const moods = await pg.evaluate(() => { const f = window.STORE.S.focus, keep = f.starts, d = n => { const x = new Date(); x.setDate(x.getDate() - n); return x.getFullYear() + '-' + String(x.getMonth() + 1).padStart(2, '0') + '-' + String(x.getDate()).padStart(2, '0'); };
+    const out = {}; f.starts = { [d(2)]: 1 }; out.two = window.FOCUS.mood(); f.starts = { [d(9)]: 1 }; out.long = window.FOCUS.mood(); f.starts = { [d(1)]: 1, [d(2)]: 1 }; out.one = window.FOCUS.mood(); f.starts = keep; return out; });
+  ok(/never|not miss twice/i.test(moods.two) && /Welcome back/.test(moods.long) && /2-day streak/.test(moods.one), 'it is firm about the second missed day and kind after a long gap', JSON.stringify(moods));
+  await boot(pg, '#/'); await pg.waitForSelector('.focusstrip', { timeout: 8000 });
+  ok(/Start with/.test(await pg.locator('.focusstrip').textContent()) && await pg.locator('#rail a.railfocus[href="#/focus"]').count() === 1, 'Today opens with the five-minute start and the note, and the sidebar has it too');
   ok(!errs.length, 'no page errors while tutoring', errs.join(' | '));
   await ctx.close();
 }
