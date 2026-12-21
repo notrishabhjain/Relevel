@@ -2852,6 +2852,35 @@ console.log('\n— tutoring by questions: earned levels, a narrower question, a 
   await pg.waitForSelector('#lvtest .lvnote', { timeout: 5000 });
   ok(/\u2192/.test(await pg.locator('#lvtest .lvnote.up').textContent()) && await pg.locator('#lvtest .lvnote.up').count() === 1, 'after a right answer it says the level moved, from one level to the next');
   await pg.locator('#rail').first().isVisible().catch(() => {});
+  /* what is new (Dec 2026): marked in the chapter, one tap from Today, a page of its own, a tutor that starts there, and the worksheet */
+  await boot(pg, '#/ch/a3'); { const a = await pg.$('.lsall'); if (a) { await a.click(); await pg.waitForTimeout(500); } }
+  ok(await pg.locator('.newhere a').count() === 2, 'a chapter with new sections says so at the top, and links to each');
+  ok(await pg.locator('h3.sh.isnew').count() === 2 && await pg.locator('h3.sh.isnew').first().getAttribute('data-new') === 'New', 'each new section carries a New tag');
+  ok(await pg.locator('.newbar').count() === 2 && await pg.locator('.newbar a[href^="#/tutor/a3?topic="]').count() === 2 && await pg.locator('.newbar a[href="#/skill/S34"]').count() === 2,
+     'with something to try, a way to ask the tutor about it, and a way to practise it');
+  await pg.evaluate(() => { location.hash = '#/ch/b3#sec-before-you-trust-a-result-four-checks'; });
+  await pg.waitForFunction(() => { const e = document.getElementById('sec-before-you-trust-a-result-four-checks'); if (!e || !e.offsetParent) return false; const r = e.getBoundingClientRect(); return r.top >= 0 && r.top < window.innerHeight * 0.6; }, null, { timeout: 8000 });
+  ok(true, 'a link to a new section opens the right part and lands on its heading');
+  await pg.evaluate(() => { delete window.STORE.S.seen; window.STORE.save(); window.STORE.flush(); });
+  await boot(pg, '#/'); await pg.waitForSelector('.lhtop', { timeout: 8000 });
+  ok(await pg.locator('.lhtop li a').count() === 6 && await pg.evaluate(() => { const t = document.querySelector('.lhtop'); const f = document.querySelector('.focus'); return !f || !!(t.compareDocumentPosition(f) & Node.DOCUMENT_POSITION_FOLLOWING); }), 'Today opens with what is new, above the story, with six links into the chapters');
+  await pg.locator('.lhtop > summary').click(); await pg.locator('.lhtop a.primary').click(); await pg.waitForSelector('.newpage');
+  ok(await pg.locator('.nwlist li').count() === 17 && await pg.locator('.nwlist .nbact a').count() === 51 && await pg.locator('.nwtools .lhcard').count() === 6, 'the What’s new page lists all seventeen sections, each with three ways to act, and the study tools');
+  ok(await pg.locator('#rail a.railnewpill[href="#/new"]').count() === 1, 'and it is one tap from anywhere, in the sidebar header');
+  await boot(pg, '#/'); await pg.waitForSelector('.lhtop'); await pg.locator('.lhtop > summary').click(); await pg.locator('.lhtop button').click();
+  ok(await pg.locator('.lhtop').count() === 0 && await pg.evaluate(() => !!window.STORE.S.seen.pm1), '“Got it” puts the banner away for good');
+  await pg.evaluate(() => localStorage.setItem('aifz.llm', JSON.stringify({ provider: 'gemini', keys: { gemini: 'k' }, route: 'direct' })));
+  const topic = 'Before you trust a result: four checks';
+  await boot(pg, '#/tutor/b3?topic=' + encodeURIComponent(topic));
+  await pg.waitForSelector('.tfocus', { timeout: 8000 });
+  ok((await pg.locator('.tfocus').textContent()).includes(topic), 'the tutor opens on the part you came from');
+  const before = calls.length;
+  await pg.locator('.tutor button:has-text("Teach me properly")').click(); await pg.locator('.tutor button:has-text("New to it")').click();
+  await pg.waitForSelector('.tutor .tmsg.a', { timeout: 10000 });
+  ok(calls.length === before + 1 && calls[calls.length - 1].messages[0].content.includes('"' + topic + '"'), 'and tells the model to start there');
+  { const wsEn = await (await fetch(B + '/worksheet/')).text(), wsHi = await (await fetch(B + '/worksheet/hi/')).text();
+    ok(/class="wsfresh"/.test(wsEn) && (wsEn.match(/class="wsni"/g) || []).length === 17 && (wsEn.match(/class="newpill"/g) || []).length >= 3, 'the worksheet shows the same new sections, at the top and under each topic');
+    ok(/Course mein naya/.test(wsHi) && /Is chapter mein naya/.test(wsHi), 'and in Hinglish'); }
   ok(!errs.length, 'no page errors while tutoring', errs.join(' | '));
   await ctx.close();
 }

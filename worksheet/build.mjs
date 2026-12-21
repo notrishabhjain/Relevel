@@ -23,6 +23,7 @@ import { fileURLToPath } from 'node:url';
 import { loadBook } from '../book/build.mjs';
 import { WEEKS, STEPS, START, COUNTS, EXP_WEEKS, MONTHS } from '../src/data/route.mjs';
 import { TOPICS, TRY_TOPIC, BEFORE, UI } from './data.mjs';
+import { WHATSNEW, sectionsOf, sectionId } from '../src/data/whatsnew.mjs';
 import { CSS as PLAN_CSS } from '../plan/build.mjs';
 
 const HERE = p.dirname(fileURLToPath(import.meta.url));
@@ -164,6 +165,7 @@ export function model(root, C) {
         const mins = st.reduce((a, s) => a + (s.mins || 0), 0);
         return { id: c.id, num: String(c.num), title: c.title, titleHi: H[c.title] || c.title, mins, full: c.minutes,
           steps: st.map(s => s.id), hands: (c.story || []).filter(b => Array.isArray(b) && b[0] === 'do').length,
+          fresh: sectionsOf(c.id).map(s => ({ id: sectionId(s), head: s.head, headHi: H[s.head] || s.head, do: s.do, doHi: H[s.do] || s.do })),
           cap: c.capstone && c.capstone.title ? { en: c.capstone.title, hi: H[c.capstone.title] || c.capstone.title } : null };
       }),
       reads: reads.map(b => {
@@ -217,6 +219,7 @@ export function trailData(M, lang) {
       const c = byId[s.ch];
       if (c.concept) o.b = tx(c.concept);
       if ((c.takeaway || []).length) o.g = c.takeaway.slice(0, 4).map(tx);
+      { const nw = sectionsOf(c.id); if (nw.length) o.fresh = nw.map(s => ({ h: tx(s.head), d: tx(s.do), href: '/app/#/ch/' + c.id + '#' + sectionId(s) })); }
       const keep = (c.plan && c.plan.artifact) || (c.capstone && c.capstone.title); if (keep) o.k = tx(keep);
       if ((c.ask || []).length) o.a = c.ask.map(tx);
       const f = (FIG.place[c.id] || [])[0]; if (f) o.f = f[0];
@@ -276,7 +279,8 @@ function render(M, lang) {
     if (c.cap) sub.push(`${L.capstone}: ${esc(pick(c.cap.en, c.cap.hi))}`);
     return `<li class="it k-chapter" data-k="chapter" data-ch="${c.id}" data-steps="${c.steps.join(' ')}">${status}<span class="ib">${chip('chapter')}` +
       `<a href="${base}app/#/ch/${c.id}"><b>${esc(c.num)}</b> ${esc(pick(c.title, c.titleHi))}</a> <span class="sm">${meta.join(' · ')}</span>` +
-      (sub.length ? `<span class="sw">${sub.join(' · ')}</span>` : '') + `</span></li>`;
+      (sub.length ? `<span class="sw">${sub.join(' · ')}</span>` : '') +
+      ((c.fresh || []).length ? `<span class="wsnew"><b class="wsnh">${esc(L.fresh)}</b>` + c.fresh.map(x => `<span class="wsni"><span class="box" aria-hidden="true"></span><a href="${base}app/#/ch/${c.id}#${x.id}"><b>${esc(pick(x.head, x.headHi))}</b></a> ${esc(pick(x.do, x.doHi))}</span>`).join('') + `</span>` : '') + `</span></li>`;
   };
   const readRow = b => `<li class="it k-read" data-k="read" data-book="${esc(b.file)}" data-steps="${b.steps.join(' ')}">${status}<span class="ib">${chip('read')}` +
     `<a href="${bookBase}${esc(b.file)}"><b>${b.n ? (hi ? 'Kahani ' : 'Story ') + b.n : (b.file === 'preface.html' ? (hi ? 'Bhumika' : 'Preface') : (hi ? 'Upsanhaar' : 'Afterword'))}</b> ${esc(pick(b.title, sc(b.titleHi)))}</a>` +
@@ -341,6 +345,7 @@ function render(M, lang) {
     return `<section class="topic" id="${t.id}" data-topic="${t.id}"><div class="thead">` +
       `<span class="tn">${t.n}</span><span class="tic" data-ic-for="${esc(pick(t.title, t.hi))}" aria-hidden="true"></span><span class="tof">${esc(fill(L.topicOf, { n: t.n, of: last }))}</span>` +
       `<h2 class="tt">${esc(pick(t.title, t.hi))}</h2>` +
+      (t.apps.some(c => (c.fresh || []).length) ? `<span class="newpill">${esc(L.newTag)}</span>` : '') +
       `<span class="tprog"><span class="pbar"><i></i></span><span class="tc"></span></span><span class="tcan" hidden>✓</span></div>` +
       `<div class="tbody">${parts.join('')}</div>` +
       (next && topicHook(next, hi) ? `<p class="tnextstory"><b>${esc(L.nextInStory)}</b> ${esc(L.topic)} ${next.n}, ${esc(pick(next.short, next.shortHi))}: <i>${esc(topicHook(next, hi))}</i></p>` : '') +
@@ -349,6 +354,13 @@ function render(M, lang) {
 
   const steps = M.steps.map(s => [s.id, s.k, s.ch || s.book || '', s.t, pick(s.title, s.k === 'read' ? sc(s.titleHi) : s.titleHi), s.href.replace(/^BOOK/, hi ? 'book/hi/' : 'book/'), s.mins, s.w]);
   const jobs = Object.fromEntries(WEEKS.map(w => [w.n, hi ? (M.H[w.job] || w.job) : w.job]));
+
+  /* what is new, at the top of the worksheet, with links into the app's sections (Dec 2026) */
+  const trH = s => hi ? (M.H[s] || s) : s;
+  const freshTop = `<section class="wsfresh" aria-label="${esc(L.freshTitle)}"><span class="wsnh">${esc(L.freshTitle)}</span>` +
+    `<b class="wsfh">${esc(L.freshHead.replace('{n}', WHATSNEW.sections.length))}</b><ul>` +
+    [0, 2, 4, 6, 14, 16].map(i => WHATSNEW.sections[i]).filter(Boolean).map(s => `<li><a href="${base}app/#/ch/${s.ch}#${sectionId(s)}"><b>${esc(trH(s.head))}</b></a> <span>${esc(trH(s.do))}</span></li>`).join('') +
+    `</ul><a class="wsfall" href="${base}app/#/new">${esc(L.freshAll)} &rarr;</a></section>`;
 
   const body = `
 <header class="bar">
@@ -365,6 +377,7 @@ function render(M, lang) {
 </header>
 <main>
 <section id="ws-now" class="wsnow" aria-label="${esc(L.nowLabel)}">
+  ${freshTop}
   <header class="shero" id="ws-hello" hidden></header>
   <section class="scast" id="ws-cast" hidden></section>
   <div id="ws-week"></div>
@@ -513,6 +526,12 @@ ol.items,ul.ticks,.builds ul,ul.rd{list-style:none;margin:0;padding:0}
 .ib a:hover{text-decoration:underline;color:var(--accent)}
 .ib a b{font:600 .8rem var(--mono);color:var(--accent);margin-right:.2rem}
 .sw{display:block;font-size:.84rem;color:var(--ink-2);margin-top:.1rem}
+.wsnew{display:block;margin:.45rem 0 .2rem;padding:.4rem .6rem;border-left:4px solid var(--accent);background:var(--accent-wash,rgba(194,65,12,.06));border-radius:0 8px 8px 0;font-size:.84rem}
+.wsfresh{margin:0 0 1rem;padding:.8rem 1rem;border:2px solid var(--accent);border-radius:14px;background:var(--accent-wash,rgba(194,65,12,.06))}
+.wsfresh .wsfh{display:block;margin:.2rem 0 .4rem;font-size:1.02rem}.wsfresh ul{margin:0 0 .6rem;padding-left:1.1rem;display:grid;gap:.4rem;font-size:.9rem}.wsfresh a{color:inherit}.wsfall{font-weight:600}
+.wsnh{display:block;font-size:.7rem;letter-spacing:.07em;text-transform:uppercase;color:var(--accent)}
+.wsni{display:block;margin-top:.25rem}.wsni .box{display:inline-block;width:.85em;height:.85em;border:1.5px solid currentColor;border-radius:2px;margin-right:.4rem;vertical-align:-.1em}
+.newpill{display:inline-block;margin-left:.6rem;font:700 .62rem var(--sans,sans-serif);letter-spacing:.07em;text-transform:uppercase;color:#fff;background:var(--accent);padding:.18rem .55rem;border-radius:99px;vertical-align:middle}
 .path{counter-reset:step}
 .it{counter-increment:step;position:relative}
 .st{flex:none;width:1.6rem;height:1.6rem;margin-top:.1rem;border:1.5px solid var(--rule);border-radius:50%;display:grid;place-items:center;font:600 .78rem var(--mono);color:var(--muted)}

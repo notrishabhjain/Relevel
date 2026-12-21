@@ -15,6 +15,7 @@ import { loadBook, buildBook } from './book/build.mjs';
 import { buildPlan } from './plan/build.mjs';
 import { buildWorksheet } from './worksheet/build.mjs';
 import * as ROUTE from './src/data/route.mjs';
+import * as WN from './src/data/whatsnew.mjs';
 import * as PLAN from './plan/data.mjs';
 
 const R = p.dirname(fileURLToPath(import.meta.url));
@@ -169,7 +170,9 @@ const routeJs = '(function(){\nconst START=' + JSON.stringify(ROUTE.START) + ', 
   ';\nconst STEPS=WEEKS.flatMap(w=>w.steps.map(s=>Object.assign({week:w.n},s)));\nconst EXP_STEPS=EXP_WEEKS.flatMap(w=>w.steps.map(s=>Object.assign({week:w.n},s)));\n' +
   [ROUTE.stepDone, ROUTE.routeOf, ROUTE.nextStep, ROUTE.progressOf, ROUTE.stepHref, ROUTE.startOf, ROUTE.weekOf, ROUTE.datesOf, ROUTE.todayIST, ROUTE.mondayOf, ROUTE.isFresh].map(f => f.toString()).join('\n') +
   '\nwindow.ROUTE={START,COUNTS,WEEKS,MONTHS,STEPS,EXP_WEEKS,EXP_MONTHS,EXP_STEPS,TRACKC_WEEKS,stepDone,routeOf,nextStep,progressOf,stepHref,startOf,weekOf,datesOf,todayIST,mondayOf,isFresh};\n})();';
-const jsSource = js.map(f => f === 'src/app.js' ? bookJs + '\n' + routeJs + '\n' + read(f) : read(f)).join('\n');
+/* what is new (src/data/whatsnew.mjs): the same list the worksheet reads */
+const whatsnewJs = 'window.WHATSNEW=' + JSON.stringify(WN.WHATSNEW) + ';\nwindow.WN={slug:' + WN.slug.toString() + ',id:function(s){return "sec-"+this.slug(s.head);},of:function(ch){return window.WHATSNEW.sections.filter(function(s){return s.ch===ch;});}};';
+const jsSource = js.map(f => f === 'src/app.js' ? bookJs + '\n' + routeJs + '\n' + whatsnewJs + '\n' + read(f) : read(f)).join('\n');
 
 const TITLE = 'AI From Zero';
 const DESC = 'A skill tracker for AI product managers: measured competencies, ' +
