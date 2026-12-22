@@ -216,7 +216,7 @@ function render(chapter, termsHere, glossHref, ui, num, say) {
         const label = num ? `${ui.table} ${num}.${tbl}` : `${ui.table} ${tbl}`;
         const heard = [sentence(label + (cap ? ': ' + cap : ''))].concat(b.rows.map(r =>
           [sentence(r[0])].concat(b.head.slice(1).map((h, i) => r[i + 1] ? sentence((spoken(h) ? spoken(h) + (/[?:]$/.test(spoken(h)) ? ' ' : ': ') : '') + r[i + 1]) : '').filter(Boolean)).join(' '))).join(' ');
-        out.push(`<figure class="tblfig"${S(heard)}${cap ? '' : ' aria-label="' + esc(label) + '"'}>${cap ? `<figcaption><b>${label}.</b> ${inline(cap)}</figcaption>` : ''}<div class="tblwrap"><table><thead><tr>${b.head.map(c => `<th>${inline(c)}</th>`).join('')}</tr></thead><tbody>${
+        out.push(`<figure class="tblfig"${S(heard)}${cap ? '' : ' aria-label="' + esc(label) + '"'}>${cap ? `<figcaption><b>${label}.</b> ${inline(cap)}</figcaption>` : ''}<div class="tblwrap" tabindex="0"><table><thead><tr>${b.head.map(c => `<th>${inline(c)}</th>`).join('')}</tr></thead><tbody>${
           b.rows.map(r => `<tr>${r.map(c => `<td>${inline(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div></figure>`);
         cap = null; break;
       }
@@ -288,7 +288,7 @@ const UI = {
   }
 };
 
-const SECTION_HUES = ['#b4492a', '#2f6f73', '#6b5ca5', '#9a7b1f', '#3f7a4a', '#a2455e', '#2d5d8f'];
+const SECTION_HUES = ['#a84224', '#2f6f73', '#6b5ca5', '#7d6314', '#386f43', '#a2455e', '#2d5d8f'];
 
 function cover(book, ui) {
   /* a chat message with the personal details covered, and a shield: the book in one picture */

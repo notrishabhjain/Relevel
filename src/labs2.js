@@ -384,14 +384,14 @@ L.raci = { title: 'The AI RACI as swimlanes: who hands what to whom', k: 'tool C
       ['2 a.m. kill switch', ['I', 'A', 'I', 'I', 'C']]];
     let pick = 0;
     const seg = h('div', { class: 'l2seg' });
-    const grid = h('div', { class: 'l2raci', role: 'table' });
+    const grid = h('div', { class: 'l2raci', role: 'table', tabindex: '0', 'aria-label': 'Who does what, job by job' });
     const say = h('p', { class: 'l2verdict', 'aria-live': 'polite' });
     function draw() {
       [...seg.children].forEach((b, i) => b.classList.toggle('on', i === pick));
       grid.innerHTML = '';
-      grid.appendChild(h('div', { class: 'rh', role: 'row' }, [h('span', { text: 'Job' })].concat(roles.map((r, i) => h('span', { class: i === pick ? 'me' : '', text: r })))));
+      grid.appendChild(h('div', { class: 'rh', role: 'row' }, [h('span', { role: 'columnheader', text: 'Job' })].concat(roles.map((r, i) => h('span', { role: 'columnheader', class: i === pick ? 'me' : '', text: r })))));
       jobs.forEach(([j, v]) => grid.appendChild(h('div', { class: 'rr' + (v[pick] === 'A' || v[pick] === 'R' ? ' mine' : ''), role: 'row' },
-        [h('span', { class: 'rj', text: j })].concat(v.map((x, i) => h('span', { class: 'l2c c' + x + (i === pick ? ' me' : ''), text: x }))))));
+        [h('span', { role: 'rowheader', class: 'rj', text: j })].concat(v.map((x, i) => h('span', { role: 'cell', class: 'l2c c' + x + (i === pick ? ' me' : ''), text: x }))))));
       const own = jobs.filter(([, v]) => v[pick] === 'A').map(([j]) => j.replace(' ★', ''));
       say.textContent = roles[pick] + ' answers for: ' + (own.length ? own.join(', ') : 'nothing alone') + '. ' + (own.some(j => /kill switch/.test(j)) ? 'Name a backup too: supposing is how it fails.' : '');
     }

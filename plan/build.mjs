@@ -122,7 +122,7 @@ export function md(src, expand = () => '') {
       i++;
       while (i < lines.length && !/^```\s*$/.test(lines[i])) { code.push(lines[i]); i++; }
       i++;
-      out.push(`<div class="code"><pre><code${m[1] ? ` data-lang="${esc(m[1])}"` : ''}>${esc(code.join('\n'))}</code></pre></div>`);
+      out.push(`<div class="code"><pre tabindex="0"><code${m[1] ? ` data-lang="${esc(m[1])}"` : ''}>${esc(code.join('\n'))}</code></pre></div>`);
       continue;
     }
     if ((m = l.match(/^<!--\s*(\S+)\s*(.*?)\s*-->\s*$/))) {
@@ -149,7 +149,7 @@ export function md(src, expand = () => '') {
       i += 2;
       const rows = [];
       while (i < lines.length && isTableRow(lines[i])) { rows.push(cells(lines[i])); i++; }
-      out.push('<div class="tw"><table><thead><tr>' + head.map(c => `<th>${inline(c)}</th>`).join('') +
+      out.push('<div class="tw" tabindex="0"><table><thead><tr>' + head.map(c => `<th>${inline(c)}</th>`).join('') +
         '</tr></thead><tbody>' + rows.map(r => '<tr>' + r.map((c, k) => `<td${k === 0 ? ' class="k"' : ''}>${inline(c)}</td>`).join('') + '</tr>').join('') +
         '</tbody></table></div>');
       continue;
@@ -488,7 +488,7 @@ function makeExpand(recipes, seen) {
     if (name === 'weeklinks') {
       const [a, b] = arg.split('-').map(Number);
       const ws = WEEKS.filter(w => w.n >= a && w.n <= b);
-      return { html: '<div class="tw"><table><thead><tr>' + U('<th>Week</th><th>Dates</th><th>Focus (opens the week on the Plan tab)</th><th>Chapters</th><th>Time</th>', '<th>Hafta</th><th>Tareekh</th><th>Vishay (Plan tab par hafta kholta hai)</th><th>Chapters</th><th>Samay</th>') + '</tr></thead><tbody>' +
+      return { html: '<div class="tw" tabindex="0"><table><thead><tr>' + U('<th>Week</th><th>Dates</th><th>Focus (opens the week on the Plan tab)</th><th>Chapters</th><th>Time</th>', '<th>Hafta</th><th>Tareekh</th><th>Vishay (Plan tab par hafta kholta hai)</th><th>Chapters</th><th>Samay</th>') + '</tr></thead><tbody>' +
         ws.map(w => `<tr><td class="k"><a href="#w${w.n}">W${w.n}</a></td><td><span data-w="${w.n}">${esc(w.dates)}</span>${w.light ? ' <span class="tag">' + U('light', 'halka') + '</span>' : ''}</td><td>${inline(T(w.title))}</td>` +
           `<td>${esc(w.steps.filter(x => x.kind === 'chapter').map(x => x.num).join(', ') || 'book ' + w.steps.filter(x => x.kind === 'read').map(x => x.n || 'preface').filter((v, i, a) => a.indexOf(v) === i).join(', '))}</td><td>${fmtMins(w.mins)}</td></tr>`).join('') + '</tbody></table></div>' };
     }

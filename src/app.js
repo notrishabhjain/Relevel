@@ -380,7 +380,7 @@ function blocks(list){
       const t=h('table');
       t.appendChild(h('thead',{},h('tr',{},Tl(r[0]).map(c=>h('th',{html:c})))));
       t.appendChild(h('tbody',{},r[1].map(row=>h('tr',{},Tl(row).map(c=>h('td',{html:c}))))));
-      f.appendChild(h('div',{class:'tblwrap'},t));
+      f.appendChild(h('div',{class:'tblwrap',tabindex:'0'},t));
     }
     /* The interactive blocks. A paragraph can teach a thing; only one of these
        can tell you whether you took it. They sit inline, where the idea was
@@ -1615,7 +1615,7 @@ function renderChapter(c){
     t.appendChild(h('thead',{},h('tr',{},[h('th',{text:'What you see'}),
       h('th',{text:'Most likely cause'}),h('th',{text:'Fix'})])));
     t.appendChild(h('tbody',{},c.wrong.map(r=>h('tr',{},Tl(r).map(x=>h('td',{html:x}))))));
-    sw.appendChild(h('div',{class:'tblwrap'},t));
+    sw.appendChild(h('div',{class:'tblwrap',tabindex:'0'},t));
     w.appendChild(sw);
   }
 
@@ -2122,7 +2122,7 @@ function redMapBlock(){
     marks.innerHTML='';
     const list=window.REDMARKS.filter(r=>!filter||r.node===filter);
     list.forEach(r=>{
-      const cb=h('input',{type:'checkbox'});
+      const cb=h('input',{type:'checkbox','aria-label':'Ch '+r.ch+': '+r.t});
       cb.checked=!!S.marks[r.id];
       cb.addEventListener('change',()=>{S.marks[r.id]=cb.checked?1:0;save();
         drawPipe();drawMarks();updateProgress();});
@@ -2239,7 +2239,7 @@ function pageSetup(){
   t.appendChild(h('tbody',{},S2.trouble.map(r=>h('tr',{},Tl(r).map(x=>h('td',{html:x}))))));
   const sec=h('section',{class:'part'});
   sec.appendChild(sectionHead('★','If something goes wrong'));
-  sec.appendChild(h('div',{class:'tblwrap'},t));
+  sec.appendChild(h('div',{class:'tblwrap',tabindex:'0'},t));
   w.appendChild(sec);
   w.appendChild(h('div',{class:'foot'},[h('a',{href:'#/playground',text:'← '+T('Playground')}),h('a',{href:'#/ch/ch1',text:T('Chapter')+' 1 →'})]));
   return w;
@@ -2348,7 +2348,7 @@ function pageLedger(){
       h('td',{},h('button',{class:'sm',onclick:()=>{S.pred.splice(i,1);save();route();}},'×'))]));
   });
   t.appendChild(tb);
-  w.appendChild(h('div',{class:'tblwrap',style:'margin-top:1.2rem'},t));
+  w.appendChild(h('div',{class:'tblwrap',tabindex:'0',style:'margin-top:1.2rem'},t));
   if(gaps.length){
     const over=gaps.filter(g=>g<0).length;
     const mean=gaps.reduce((a,b)=>a+b,0)/gaps.length;
@@ -2670,7 +2670,7 @@ function pageProject(){
     t.appendChild(h('thead',{},h('tr',{},head.map(x=>h('th',{text:T(x)})))));
     t.appendChild(h('tbody',{},rows.map(r=>h('tr',{},r.map((cell,i)=>
       tr[i]?h('td',{html:T(String(cell))}):h('td',{text:String(cell)}))))));
-    return h('div',{class:'tblwrap'},t);};
+    return h('div',{class:'tblwrap',tabindex:'0'},t);};
   const sec=(mark,title,id)=>{
     const s=h('section',{class:'part'});
     if(id)s.id=id;
@@ -2822,7 +2822,7 @@ function pageAppendix(){
       if(S.appx[key]) box.checked=true;
       return h('td',{class:'cmpcell'},box);
     }))))));
-  secA.appendChild(h('div',{class:'tblwrap'},t));
+  secA.appendChild(h('div',{class:'tblwrap',tabindex:'0'},t));
   w.appendChild(secA);
 
   /* Appendix D is thirty-one questions, and the fifteen that were here before
@@ -2921,7 +2921,7 @@ function pageGlossary(){
       t.appendChild(h('tbody',{},items.map(([term,d,ch])=>h('tr',{},[
         h('td',{},h('strong',{text:term})),h('td',{html:T(d)}),
         h('td',{},h('a',{class:'chip',href:chHref(ch)||'#/map',text:'Ch '+ch}))]))));
-      body.appendChild(h('div',{class:'tblwrap'},t));
+      body.appendChild(h('div',{class:'tblwrap',tabindex:'0'},t));
     }
   }
   q.addEventListener('input',render);
@@ -3759,7 +3759,7 @@ function pageInstall(){
     ['Installed app shows no progress','Installed apps get their own storage on iOS','Sign in inside the installed app on the <a href="#/data">Progress &amp; Backup</a> page. Your progress is on your account, not on the device'],
     ['No install option on desktop','Safari and Firefox do not install web apps','Use Chrome or Edge, or just bookmark it — everything works the same in a normal tab']
   ].map(r=>h('tr',{},r.map(x=>h('td',{html:x}))))));
-  sec.appendChild(h('div',{class:'tblwrap'},t));
+  sec.appendChild(h('div',{class:'tblwrap',tabindex:'0'},t));
   w.appendChild(sec);
 
   w.appendChild(h('div',{class:'foot'},[h('span'),h('a',{href:'#/setup',text:T('Connect a model')+' →'})]));

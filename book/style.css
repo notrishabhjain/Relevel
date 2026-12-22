@@ -75,7 +75,7 @@ a:hover{color:var(--accent2)}
 .toc .n{flex:none;min-width:1.55em;text-align:right;color:color-mix(in srgb,var(--hue,var(--muted)) var(--huemix,100%),#fff);font-variant-numeric:tabular-nums;font-weight:600;font-size:.78rem}
 .toc .n.dot{min-width:1.55em}
 .toc .n.dot::before{content:"";display:inline-block;width:.38rem;height:.38rem;border-radius:50%;background:var(--muted);opacity:.6;vertical-align:middle}
-.toc li.read>a .t::after{content:" ✓";color:var(--hue,var(--accent));font-size:.7rem}
+.toc li.read>a .t::after{content:" ✓";color:color-mix(in srgb,var(--hue,var(--accent)) var(--huemix,100%),#fff);font-size:.7rem}
 .toc li.top a{font-weight:600}
 .nomatch{padding:1rem;color:var(--muted);font-family:var(--sans);font-size:.85rem}
 .scrim{position:fixed;inset:0;background:rgb(0 0 0 / .4);z-index:54}
@@ -155,7 +155,7 @@ pre.transcript{margin:1.6rem 0;padding:1.1rem 1.3rem;background:var(--card);bord
 .box ul,.box ol{margin:.3rem 0 .9rem}
 .box .tblfig{margin:.8rem 0}
 .box-def{--bx:#2f6f73;background:color-mix(in srgb,#2f6f73 6%,var(--card))}
-.box-example{--bx:#84681a}
+.box-example{--bx:#7d6314}
 .box-case{--bx:#6b5ca5;background:color-mix(in srgb,#6b5ca5 6%,var(--card))}
 .box-watch{--bx:#a2455e;background:color-mix(in srgb,#a2455e 6%,var(--card))}
 .tblfig{margin:1.8rem 0}
@@ -335,7 +335,7 @@ body.listening #aifz-rem{bottom:calc(4.9rem + env(safe-area-inset-bottom,0px))}
 .deeper{margin:1.4rem 0 0;padding:1.3rem 1.5rem;border:1px solid var(--rule);border-radius:16px;background:var(--card);font-family:var(--sans)}
 .deeper h2{margin:0;font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600}
 .deeper .sub{margin:.2rem 0 .6rem;font-size:.8rem;color:var(--muted)}
-.deeper h3{margin:1rem 0 .3rem;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--hue,var(--accent));font-weight:600}
+.deeper h3{margin:1rem 0 .3rem;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:color-mix(in srgb,var(--hue,var(--accent)) var(--huemix,100%),#fff);font-weight:600}
 .deeper ul{list-style:none;margin:0;padding:0}
 .deeper li{padding:.5rem 0;border-top:1px solid var(--rule)}
 .deeper li a{font-weight:600;font-size:.9rem;line-height:1.45}

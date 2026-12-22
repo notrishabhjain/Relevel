@@ -1,0 +1,26 @@
+# Opens every outside link in the course once a week, so a reading list does not
+# quietly rot. It fails only when a page is really gone; a site that refuses
+# robots is listed in the run's summary instead. It is not part of the tests a
+# change must pass, except a change to the checker itself.
+name: Outside links
+
+on:
+  schedule:
+    - cron: '17 3 * * 1'
+  pull_request:
+    paths: ['tools/link-check.mjs', '.github/workflows/links.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: node tools/link-check.mjs
