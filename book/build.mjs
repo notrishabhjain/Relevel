@@ -503,7 +503,7 @@ ${parts.join('\n')}
 <header class="chead">
 <p class="eyebrow"><span class="num">${c.n}</span><span>${ui.story} ${c.n}${s ? ` <i>·</i> ${esc(s.title)}` : ''}</span></p>
 <h1 data-s="0">${esc(c.title)}</h1><p class="dek">${inline(c.summary)}</p>
-<p class="meta"><span>${mins(c)} ${ui.minRead}</span>${c.terms.length ? `<span>${c.terms.length} ${lang === 'hi' ? 'naye shabd' : 'new words'}</span>` : ''}${listenBtn}</p>
+<p class="meta"><span>${mins(c)} ${ui.minRead}</span>${c.terms.length ? `<span>${c.terms.length} ${lang === 'hi' ? (c.terms.length === 1 ? 'naya shabd' : 'naye shabd') : c.terms.length === 1 ? 'new word' : 'new words'}</span>` : ''}${listenBtn}</p>
 ${retellsLine(c.course)}
 </header>
 ${goalsBox(c.goals)}

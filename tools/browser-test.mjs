@@ -1140,7 +1140,7 @@ console.log('\n— one route: the playbook, the book and the plan agree —');
   await gs.page.waitForFunction(() => window.CONTENT && window.STORE);
   ok(await gs.page.evaluate(() => !!window.STORE.S.steps['t:review-2'] && !!window.STORE.S.read['01-the-number-in-the-chat.html']),
      'a step ticked on the plan, and a chapter read in the book, are in the playbook too');
-  const ch = await gs.page.evaluate(async () => { location.hash = '#/ch/a1'; await new Promise(r => setTimeout(r, 300)); return document.querySelector('.routeline') && document.querySelector('.routeline').textContent; });
+  const ch = await gs.page.evaluate(async () => { location.hash = '#/ch/a1'; for (let i = 0; i < 80 && !/first pass/.test((document.querySelector('.routeline') || {}).textContent || ''); i++) await new Promise(r => setTimeout(r, 100)); return document.querySelector('.routeline') && document.querySelector('.routeline').textContent; });
   ok(/Week 1/.test(ch || '') && /first pass/.test(ch || '') && /Why now/.test(ch || ''), 'a long chapter says it is a first pass on the route, in week 1, and why it comes now', ch);
   await gs.ctx.close();
 }
