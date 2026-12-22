@@ -101,10 +101,6 @@ Object.assign(window.HING = window.HING || {}, {
     'Tay kijiye ki kya aapka mann badal dega',
   'Decisions like this are rarely final. So before you decide, say which new facts would make you reverse it.':
     'Aise faisle shayad hi aakhri hote hain. Isliye faisle se pehle batayiye ki kaun se naye tathya use ulat denge.',
-  'Write what would make you change your mind, in both directions. What evidence would turn a build recommendation into a buy? What would turn a buy into a build?':
-    'Likhiye ki kya aapka mann badal dega, dono taraf. Kaun sa saboot build ki sifarish ko buy mein badal dega? Kya buy ko build mein badal dega?',
-  'I would switch to buying if … . I would switch to building if … .':
-    'Main kharidne par aa jaunga agar … . Main banane par aa jaunga agar … .',
   'Writing this before you decide keeps your mind open to the facts. Common reasons to switch to buying: one person ends up doing all the upkeep, or the thing turns out to be common to everyone. Common reasons to switch to building: the vendor’s plan moves away from what you need, the price rises at the next tier, or the “plumbing” is why customers choose you. Put a date on when you will look at it again.':
     'Faisle se pehle yeh likhne se aapka mann tathyon ke liye khula rehta hai. Kharidne par aane ke aam kaaran: saara upkeep ek hi insaan par aa jata hai, ya woh cheez sabke paas aam ho jati hai. Banane par aane ke aam kaaran: vendor ki yojana aapki zaroorat se door jaati hai, agle tier par daam badhta hai, ya “plumbing” hi wajah hai ki graahak aapko chunte hain. Ek tareekh rakhiye jab aap ise dobara dekhenge.',
   'A mix is often a good answer: buy the plumbing, and build the part that makes your product different. For example, use a vendor’s connectors and permissions, but keep your own search for the right page and your own testing.':

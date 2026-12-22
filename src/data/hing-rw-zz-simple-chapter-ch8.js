@@ -57,8 +57,6 @@ Object.assign(window.HING = window.HING || {}, {
     'Maan lijiye model ka jawaab kisi doosre system mein jaata hai. Shayad woh claim ko sahi desk par bhejta hai, record badalta hai ya ticket kholta hai. Tab aapko khaane chahiye: decision, amount, date, confidence. Har khaane ka ek naam aur type (number, text, haan ya na) hona chahiye. Har khaana hamesha bhara hona chahiye.',
   'The first try is to ask in words: <em>reply as JSON with the keys decision, amount and reason.</em> (JSON is a form written as labels and values inside curly brackets.) It works most of the time. That is exactly the problem. Let’s count how often it really works.':
     'Pehli koshish hai shabdon mein maangna: <em>reply as JSON with the keys decision, amount and reason.</em> (JSON curly brackets ke andar labels aur values mein likha form hai.) Yeh zyaadatar chalta hai. Dikkat yahi hai. Chaliye ginte hain ki asal mein kitni baar chalta hai.',
-  'Predict first: you ask for JSON in clear words, on a good model. Out of a thousand replies, how many come out well formed, as a percentage?':
-    'Pehle andaza lagaiye: aap achhe model se saaf shabdon mein JSON maangte hain. Hazaar replies mein se kitne sahi bante hain, percent mein?',
   'Usually 95 to 99 percent. That sounds good. It is not good enough.':
     'Aam taur par 95 se 99 percent. Sunne mein achha lagta hai. Par kaafi nahi hai.',
   'The failures hide well. A reply may start with “Sorry!”, sit inside a code block, end with a stray comma, or be well formed with a made-up value inside. Now work out what 97 percent means at ten thousand requests a day.':

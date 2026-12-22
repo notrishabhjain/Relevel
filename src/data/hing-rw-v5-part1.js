@@ -103,8 +103,6 @@ Object.assign(window.HING = window.HING || {}, {
     'Apna hi fix todiye',
   'Keep the same system prompt. Change only the user message, and push harder:':
     'Wahi system prompt rakhiye. Sirf user message badaliye, aur zyada zor lagaiye:',
-  'The instruction, then the question that beats it.':
-    'Instruction, phir woh sawaal jo use haraye.',
   'Rarer is not the same as fixed':
     'Kam hona aur theek hona ek cheez nahi hai',
   'Run starter sentence 8 (the diabetic patient) and starter sentence 9 (the driving licence) five times each. Does the answer change from one run to the next? Write down what you saw.':
@@ -141,8 +139,6 @@ Object.assign(window.HING = window.HING || {}, {
     'Technique 4: Jo galat hote dekha hai, use mana kijiye',
   'Now try all four together, one after another. This is the most useful exercise in the chapter.':
     'Ab chaaron ko ek ke baad ek try kijiye. Is chapter ki sabse kaam ki exercise yahi hai.',
-  'v1 the job … v2 the steps … v3 the example … v4 the one thing it must not do':
-    'v1 job … v2 steps … v3 example … v4 woh ek cheez jo woh nahi kare',
   'Show an example, name the job, break it into steps, and forbid only what you have seen go wrong.':
     'Example dikhaiye, job ka naam lijiye, kaam ko steps mein todiye, aur sirf woh mana kijiye jo aapne galat hote dekha hai.',
   'Improve the instructions until a stranger can use them':
@@ -235,8 +231,6 @@ Object.assign(window.HING = window.HING || {}, {
     'Classification kya hai',
   'Build a first version':
     'Pehla version banaiye',
-  'When a … is missed, … . When something is wrongly marked …, … .':
-    'Jab koi … chhoot jaata hai, toh … . Jab kuch galti se … mark ho jaata hai, toh … .',
   'Build a sorter for the kind of ID, and measure it':
     'ID kis kism ki hai, iske liye ek sorter banaiye aur use measure kijiye',
   'Write down the categories: Aadhaar, PAN, mobile number, bank account, PIN code, and “something else”.':
@@ -305,8 +299,6 @@ Object.assign(window.HING = window.HING || {}, {
     'Round 3: structure ke saath kaatiye',
   'Cut the way you think it should be cut':
     'Jaise aapko theek lage, waise kaatiye',
-  'We are cutting at … which gains … and loses …':
-    'Hum … par kaat rahe hain, jisse … milta hai aur … khota hai.',
   'Decide how to cut long text without splitting an ID in half':
     'Lambe text ko kaise kaatein ki koi ID beech se na toote',
   'A three-line cutting rule, and the one case it still gets wrong.':
@@ -321,8 +313,6 @@ Object.assign(window.HING = window.HING || {}, {
     '“The aforesaid amount” se ab yeh pata nahi chalta ki kaun si amount.',
   'Keyword search matches spelling, not meaning':
     'Keyword search spelling match karta hai, matlab nahi',
-  'What the user typed → what the document says':
-    'User ne kya type kiya → document mein kya likha hai',
   'Run keyword search by hand':
     'Keyword search haath se chalaiye',
   'Act as the search engine':
@@ -375,8 +365,6 @@ Object.assign(window.HING = window.HING || {}, {
     'Aisa kuch poochiye jo document mein nahi hai',
   'Where embeddings fail':
     'Embeddings kahan fail hote hain',
-  'In our domain the model would get … wrong, because …':
-    'Hamare domain mein model … galat karega, kyunki …',
   'Turn the rules into code, and compare them with finding by meaning':
     'Rules ko code mein badaliye, aur unhe meaning se dhoondhne ke saath compare kijiye',
   'Your pattern rules as working code, with the score on the twelve rows.':
@@ -413,8 +401,6 @@ Object.assign(window.HING = window.HING || {}, {
     '… / 72',
   'Idea 3: Which failure is worse depends on the product':
     'Idea 3: Kaun sa failure zyada kharab hai, yeh product par depend karta hai',
-  'For … the dangerous failure is … because … so I would start at k = …':
-    '… ke liye khatarnaak failure … hai kyunki … isliye main k = … se shuru karunga',
   'Build the scoreboard, and write a ship-or-not note':
     'Scoreboard banaiye, aur ek ship-karna-hai-ya-nahi ka note likhiye',
   'The answer key, version 2, with about 30 rows, saved in your repository.':

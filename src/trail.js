@@ -734,7 +734,7 @@
     injectCss();
     var k = lang === 'hi' ? 1 : 0, S2 = STORY[k ? 'hi' : 'en'];
     box.className = 'scast'; box.hidden = false;
-    box.innerHTML = '<div class="sc-h"><h2>' + esc(S2.cast) + '</h2><p class="sc-sub">' + esc(S2.castSub) + '</p></div><ul class="sc-row">' +
+    box.innerHTML = '<div class="sc-h"><h2>' + esc(S2.cast) + '</h2><p class="sc-sub">' + esc(S2.castSub) + '</p></div><ul class="sc-row" tabindex="0">' +
       CAST.map(function (p) { return '<li class="sc-p">' + face(p) + '<span class="sc-n">' + esc(p.name) + '</span><span class="sc-r">' + esc(p.role[k]) + '</span><span class="sc-l">' + esc(p.line[k]) + '</span></li>'; }).join('') + '</ul>';
   }
   /* the story map: one winding road through every stop. Wide: rows that snake, with the stop

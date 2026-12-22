@@ -24,8 +24,6 @@ Object.assign(window.HING = window.HING || {}, {
     "Jab ek hafta beet jaaye",
   "When one artifact scores 3":
     "Jab ek artifact 3 score kare",
-  "Why keep every artifact in one notebook and one repository?":
-    "Har artifact ek notebook aur ek repository mein kyun rakhein?",
   "One place that keeps history turns scattered work into evidence.":
     "History rakhne wali ek jagah bikhre kaam ko saboot bana deti hai.",
   "Because files are smaller there":

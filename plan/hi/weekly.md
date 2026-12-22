@@ -22,7 +22,7 @@ Hafta kuch steps ka hota hai. Zyaadatar das se bees minute lete hain, isliye zya
 | Chapter | Playbook mein padhiye, boxes ke jawaab dijiye, hands-on steps kijiye | Jab aap “Mark chapter complete” dabate hain |
 | First pass | Track A aur Track B ke liye: padhiye aur boxes ke jawaab dijiye. Lamba Build ruk sakta hai | Jab aap “Mark chapter complete” dabate hain |
 | Try | Page ke bahar ka ek chhota kaam | Jab aap ise yahan ya route page par tick karte hain |
-| Look back | Shukrawaar ko notepad mein teen lines | Jab aap ise tick karte hain |
+| Look back | Shukrawaar ko route page par teen chhote box | Jab aap ise tick karte hain |
 
 ### Hafte ki rows kaise padhein
 
@@ -61,13 +61,13 @@ Naye ideas, courses aur side projects pehle yahan aate hain. Inhe sirf monthly r
 
 ### Shukrawaar ka look back (5 minute)
 
-Notepad mein teen lines likhiye:
+Route page par step ke neeche teen box bhariye:
 
 - Is hafte kya samajh aaya.
 - Kya abhi nahi aaya.
 - Ek sawaal jo abhi baaki hai.
 
-Phir hafte ka look-back step tick kijiye. Agar aap photo log rakhte hain, to photo abhi lijiye.
+Phir hafte ka look-back step tick kijiye.
 
 ### Tripwires: agar yeh ho, to yeh kijiye
 

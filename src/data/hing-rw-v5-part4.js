@@ -25,8 +25,6 @@ Object.assign(window.HING = window.HING || {}, {
     'Dono options ki do saal ki cost nikaaliye',
   'Decide what would change your mind':
     'Tay kijiye ki kya aapka mann badal dega',
-  'I would switch to buying if … . I would switch to building if … .':
-    'Main buy karne par switch karunga agar … . Main build karne par switch karunga agar … .',
 
   /* ---- ch19: Fine-tuning or not: choosing what to change ---- */
   'Fine-tuning or not: choosing what to change':
@@ -55,8 +53,6 @@ Object.assign(window.HING = window.HING || {}, {
     'Alag model',
   'Sort real failures into the four kinds':
     'Asli failures ko chaar kinds mein baantiye',
-  'the user saw … kind of failure … the fix … I would know I was right if …':
-    'user ne dekha … failure ki kind … fix … mujhe pata chalega ki main sahi tha agar …',
   'What fine-tuning really costs':
     'Fine-tuning asal mein kitne mein padti hai',
   'Try a smaller model':
@@ -101,8 +97,6 @@ Object.assign(window.HING = window.HING || {}, {
     'Ek correction ko time kijiye',
   'Example':
     'Example',
-  'the user … we capture … it takes … versus … the test case would be …':
-    'user … hum pakadte hain … ismein lagta hai … jabki … test case hoga …',
   'Design the refusal':
     'Refusal design kijiye',
   'What happens when the AI is off':
@@ -133,8 +127,6 @@ Object.assign(window.HING = window.HING || {}, {
     'Agar pilot fail nahi ho sakta, toh woh asal mein ek launch hai.',
   'When the system works but the number does not move':
     'Jab system kaam kare lekin number na hile',
-  '1 … 2 … 3 …':
-    '1 … 2 … 3 …',
   'Design a pilot that could fail':
     'Aisa pilot design kijiye jo fail ho sakta hai',
   'A business number that was already being tracked before the pilot.':

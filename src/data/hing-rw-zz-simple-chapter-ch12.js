@@ -95,8 +95,6 @@ Object.assign(window.HING = window.HING || {}, {
     'Yeh aise kaam karta hai. Pehle aap tez aur sasta tareeke se bahut tukde uthate hain, jaise pachaas. Phir ek doosra model, dheema aur zyada dhyaan wala, sawaal aur har tukde ko saath padhta hai. Woh unhe dobara score karta hai. Aap sabse achhe paanch rakhte hain. Yeh aise hai jaise teacher top pachaas copies dobara jaanche.',
   'How much does it move?':
     'Kitna badalta hai?',
-  'Predict: you add a reranking step to a system that already works. How much does the quality change?':
-    'Andaaza lagaiye: ek chalte hue system mein aap reranking step jodte hain. Quality kitni badalti hai?',
   'Usually it jumps up a lot, right away. Recall and precision both get better at once. You find more, because you grabbed fifty pieces, not five. And fewer wrong pieces stay, because the second model really read them.':
     'Aam taur par turant bahut badhti hai. Recall aur precision dono ek saath behtar hote hain. Aapko zyada milta hai, kyunki aapne paanch ki jagah pachaas tukde uthaye. Aur galat tukde kam bachte hain, kyunki doosre model ne unhe sach mein padha.',
   'The price is extra waiting time, and one more model call on the shortlist. That is why it works on fifty pieces, not on all your documents.':
@@ -133,10 +131,6 @@ Object.assign(window.HING = window.HING || {}, {
     'Filtering is chapter ki akeli technique hai jo pakka vaada deti hai. Baaki sirf chance behtar karti hain.',
   'Filters need labels on each chunk. You must pick those labels before you save anything. So think about which labels are worth having.':
     'Filters ke liye har chunk par labels chahiye. Yeh labels aapko kuch bhi save karne se pehle chunne padte hain. Toh sochiye ki kaun se labels rakhne layak hain.',
-  'Before you save any document, list the labels you would require on every chunk. Next to each label, write the exact mistake it stops. Keep only the labels where you can name a mistake.':
-    'Koi bhi document save karne se pehle, un labels ki list banaiye jo aap har chunk par zaroori karenge. Har label ke saamne likhiye ki woh kaun si khaas galti rokta hai. Sirf wahi labels rakhiye jinki galti aap bata sakein.',
-  'label — the mistake it stops':
-    'label — woh galti jo woh rokta hai',
   'A good list is short. Each line stops a mistake that nothing else can. Document ID and version: better sorting cannot stop last year\'s policy from winning. Start and end dates: the same reason, but over time. Who may see it: filtering is the only wall between a user and a document they must not read. Source and date added: so you can remove a source you no longer trust. Filtering happens <em>before</em> scoring. That is why it makes these mistakes impossible, not just unlikely.':
     'Achhi list chhoti hoti hai. Uski har line aisi galti rokti hai jo aur koi nahi rok sakta. Document ID aur version: behtar sorting pichhle saal ki policy ko jeetne se nahi rok sakti. Shuru aur khatam hone ki dates: wahi wajah, par samay ke saath. Kaun ise dekh sakta hai: user aur aise document ke beech jo use nahi padhna chahiye, sirf filtering hi deewar hai. Source aur jodne ki date: taaki aap aisa source hata sakein jis par ab bharosa nahi. Filtering scoring se <em>pehle</em> hoti hai. Isliye yeh galtiyan mushkil nahi, impossible ho jaati hain.',
   'Now watch a filter do what no sorting can.':

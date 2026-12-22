@@ -216,7 +216,7 @@ function render(chapter, termsHere, glossHref, ui, num, say) {
         const label = num ? `${ui.table} ${num}.${tbl}` : `${ui.table} ${tbl}`;
         const heard = [sentence(label + (cap ? ': ' + cap : ''))].concat(b.rows.map(r =>
           [sentence(r[0])].concat(b.head.slice(1).map((h, i) => r[i + 1] ? sentence((spoken(h) ? spoken(h) + (/[?:]$/.test(spoken(h)) ? ' ' : ': ') : '') + r[i + 1]) : '').filter(Boolean)).join(' '))).join(' ');
-        out.push(`<figure class="tblfig"${S(heard)}${cap ? '' : ' aria-label="' + esc(label) + '"'}>${cap ? `<figcaption><b>${label}.</b> ${inline(cap)}</figcaption>` : ''}<div class="tblwrap"><table><thead><tr>${b.head.map(c => `<th>${inline(c)}</th>`).join('')}</tr></thead><tbody>${
+        out.push(`<figure class="tblfig"${S(heard)}${cap ? '' : ' aria-label="' + esc(label) + '"'}>${cap ? `<figcaption><b>${label}.</b> ${inline(cap)}</figcaption>` : ''}<div class="tblwrap" tabindex="0"><table><thead><tr>${b.head.map(c => `<th>${inline(c)}</th>`).join('')}</tr></thead><tbody>${
           b.rows.map(r => `<tr>${r.map(c => `<td>${inline(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div></figure>`);
         cap = null; break;
       }
@@ -257,7 +257,7 @@ const UI = {
     welcomeLine: 'The whole course as {n} short stories. Read one here, then practise it in the app.', wordsSub: 'Plain meanings, in the order you meet them.',
     askTitle: 'Three questions to ask your team', askSub: 'From app chapter {n}. Take them to work on Monday.', byGoal: 'Read by goal', byGoalSub: 'Short on time? Each path is a shorter way through the same chapters. The app has a placement quiz to help you choose.', byGoalApp: 'Paths and the placement quiz in the app',
     askTutor: 'Ask the AI tutor about this', fiveMin: 'Start with just 5 minutes', achieve: 'Your level and certificate',
-    inapp: 'The same ideas, with the work to do, in the course app', retells: 'Retells app chapter', retellsMany: 'Retells app chapters', and: 'and', before: 'Before', next: 'Next', search: 'Find a story or a word',
+    nowYou: 'Now you', inapp: 'That was the team. Next, you do it yourself, on the same project', retells: 'Retells app chapter', retellsMany: 'Retells app chapters', and: 'and', before: 'Before', next: 'Next', search: 'Find a story or a word',
     searchNone: 'Nothing matches that.', read: 'read', ofN: 'of', chaptersRead: 'stories read', preface: 'Preface', afterword: 'Afterword',
     glossary: 'Words, in plain language', glossaryDek: n => `Every word the book teaches, in alphabetical order, with the story that first explains it. ${n} words.`,
     glossaryShort: 'Every word the book teaches, with the story that explains it.', chapterWord: 'Chapter', chapters: 'chapters', approx: 'about', k: 'k words',
@@ -276,7 +276,7 @@ const UI = {
     welcomeLine: 'Poora course {n} chhoti kahaniyon mein. Yahan ek padhiye, phir app mein uski practice kijiye.', wordsSub: 'Saral matlab, usi kram mein jis kram mein aap inse milenge.',
     askTitle: 'Apni team se poochhne ke teen sawaal', askSub: 'App ke chapter {n} se. Somvaar ko inhe kaam par le jaaiye.', byGoal: 'Lakshya ke hisaab se padhiye', byGoalSub: 'Samay kam hai? Har path unhi chapters se guzarne ka chhota raasta hai. App mein chunne mein madad ke liye ek placement quiz hai.', byGoalApp: 'App mein paths aur placement quiz',
     askTutor: 'AI tutor se iske baare mein poochhiye', fiveMin: 'Bas 5 minute se shuru kijiye', achieve: 'Aapka level aur certificate',
-    inapp: 'Yahi ideas, kaam ke saath, course app mein', retells: 'App ka yeh chapter is kahani mein hai:', retellsMany: 'App ke yeh chapters is kahani mein hain:', and: 'aur', before: 'Pichhla', next: 'Agla', search: 'Kahani ya shabd dhoondhiye',
+    nowYou: 'Ab aap', inapp: 'Yeh team ka kaam tha. Ab aap khud kijiye, usi project par', retells: 'App ka yeh chapter is kahani mein hai:', retellsMany: 'App ke yeh chapters is kahani mein hain:', and: 'aur', before: 'Pichhla', next: 'Agla', search: 'Kahani ya shabd dhoondhiye',
     searchNone: 'Kuch nahi mila.', read: 'padha', ofN: 'mein se', chaptersRead: 'kahaniyan padhi gayi', preface: 'Shuruaat se pehle', afterword: 'Aakhri baat',
     glossary: 'Shabd, saral bhasha mein', glossaryDek: n => `Kitaab mein sikhaaye gaye har shabd ka matlab, alphabet ke kram mein, us kahani ke saath jahan woh pehli baar samjhaya gaya. Kul ${n} shabd.`,
     glossaryShort: 'Kitaab ke har shabd ka saral matlab, kahani ke saath.', chapterWord: 'Chapter', chapters: 'chapter', approx: 'lagbhag', k: ' hazaar shabd',
@@ -288,7 +288,7 @@ const UI = {
   }
 };
 
-const SECTION_HUES = ['#b4492a', '#2f6f73', '#6b5ca5', '#9a7b1f', '#3f7a4a', '#a2455e', '#2d5d8f'];
+const SECTION_HUES = ['#a84224', '#2f6f73', '#6b5ca5', '#7d6314', '#386f43', '#a2455e', '#2d5d8f'];
 
 function cover(book, ui) {
   /* a chat message with the personal details covered, and a shield: the book in one picture */
@@ -428,7 +428,7 @@ ${parts.join('\n')}
     return `<p class="retells">${ids.length === 1 ? ui.retells : ui.retellsMany} ${list}</p>`;
   };
   const courseLine = ids => ids && ids.length
-    ? `<aside class="inapp"><span class="lead">${ui.inapp}</span><span class="chips">${ids.map(id => `<a href="${appUrl}#/ch/${id}">${esc(opts.courseTitle ? (opts.courseTitle(id) || id) : id)}<span aria-hidden="true"> →</span></a>`).join('')}</span><span class="keep"><a href="${appUrl}#/tutor/${ids[0]}">${ui.askTutor}</a> · <a href="${appUrl}#/focus">${ui.fiveMin}</a> · <a href="${appUrl}#/rewards">${ui.achieve}</a></span></aside>` : '';
+    ? `<aside class="inapp"><span class="lead">${ui.inapp}</span>${opts.you && opts.you(ids[0]) ? `<span class="nowyou"><b>${ui.nowYou}:</b> ${esc(ids.map(opts.you).filter(Boolean).join(' '))}</span>` : ''}<span class="chips">${ids.map(id => `<a href="${appUrl}#/ch/${id}">${esc(opts.courseTitle ? (opts.courseTitle(id) || id) : id)}<span aria-hidden="true"> →</span></a>`).join('')}</span><span class="keep"><a href="${appUrl}#/tutor/${ids[0]}">${ui.askTutor}</a> · <a href="${appUrl}#/focus">${ui.fiveMin}</a> · <a href="${appUrl}#/rewards">${ui.achieve}</a></span></aside>` : '';
   const wordsBox = terms => terms.length ? `<aside class="wordsbox" aria-label="${ui.words}"><h2>${ui.words}</h2><p class="sub">${ui.wordsSub}</p><dl>${
     terms.map(t => `<div><dt id="w-${slugify(t.term)}">${esc(t.term)}</dt><dd>${inline(t.plain)}</dd></div>`).join('')}</dl></aside>` : '';
 
@@ -503,7 +503,7 @@ ${parts.join('\n')}
 <header class="chead">
 <p class="eyebrow"><span class="num">${c.n}</span><span>${ui.story} ${c.n}${s ? ` <i>·</i> ${esc(s.title)}` : ''}</span></p>
 <h1 data-s="0">${esc(c.title)}</h1><p class="dek">${inline(c.summary)}</p>
-<p class="meta"><span>${mins(c)} ${ui.minRead}</span>${c.terms.length ? `<span>${c.terms.length} ${lang === 'hi' ? 'naye shabd' : 'new words'}</span>` : ''}${listenBtn}</p>
+<p class="meta"><span>${mins(c)} ${ui.minRead}</span>${c.terms.length ? `<span>${c.terms.length} ${lang === 'hi' ? (c.terms.length === 1 ? 'naya shabd' : 'naye shabd') : c.terms.length === 1 ? 'new word' : 'new words'}</span>` : ''}${listenBtn}</p>
 ${retellsLine(c.course)}
 </header>
 ${goalsBox(c.goals)}

@@ -241,10 +241,6 @@ Object.assign(window.HING = window.HING || {}, {
     'Model ko tool tabhi dijiye jab uski choice se fayda ho. Har tool system par hamle ka ek raasta, extra intezaar, extra kharch aur fail hone ke naye tareeke jodta hai.',
   'The last idea in the checklist leads to a useful exercise. Look at your own list of tools, and count how many really need the model.':
     'Checklist ka aakhri idea ek kaam ki practice ki taraf le jaata hai. Apni tools ki list dekhiye, aur ginie kitno ko sach mein model chahiye.',
-  'List the tools you would give a support assistant. Then cross out every tool where a fixed rule would choose correctly more than 95% of the time.':
-    'Un tools ki list banaiye jo aap ek support assistant ko denge. Phir har woh tool kaat dijiye jahan ek fixed rule 95% se zyada baar sahi chunega.',
-  'Tools: … Crossed out: … Left: …':
-    'Tools: … Kaate: … Bache: …',
   'What is left is the set of tools where the model’s judgement is worth the risk. It is usually much shorter than the first list.':
     'Jo bachta hai, wahi tools ka set hai jahan model ke judgement ka risk uthana theek hai. Yeh aksar pehli list se bahut chhota hota hai.',
   'Let us pull it together. A tool lets a model act, so every tool needs a written contract that says what it may do. The checks belong in ordinary code, not in the model. And when you already know the steps, a fixed workflow beats an agent.':

@@ -380,7 +380,7 @@ function blocks(list){
       const t=h('table');
       t.appendChild(h('thead',{},h('tr',{},Tl(r[0]).map(c=>h('th',{html:c})))));
       t.appendChild(h('tbody',{},r[1].map(row=>h('tr',{},Tl(row).map(c=>h('td',{html:c}))))));
-      f.appendChild(h('div',{class:'tblwrap'},t));
+      f.appendChild(h('div',{class:'tblwrap',tabindex:'0'},t));
     }
     /* The interactive blocks. A paragraph can teach a thing; only one of these
        can tell you whether you took it. They sit inline, where the idea was
@@ -435,9 +435,13 @@ function blocks(list){
        the end that a reader meets four concepts too late. */
     else if(k==='do'){
       const d=h('section',{class:'dostep'},[
-        h('div',{class:'dohead'},[h('span',{class:'dotag',text:'do this'}),
+        h('div',{class:'dohead'},[h('span',{class:'dotag',text:T('Do this')}),
           h('h4',{html:T(r[0])})])]);
-      d.appendChild(h('div',{class:'dobody'},[blocks(r[1])]));
+      const dob=h('div',{class:'dobody'},[blocks(r[1])]); d.appendChild(dob);
+      /* a step that says "write" gets a place to write, right there */
+      const dt=JSON.stringify(r[1]);
+      if(CTX&&CTX.ch&&window.ANSWERS&&/\b[Ww]rite\b/.test(dt.replace(/<[^>]+>/g,''))&&!/\["(code|try|sheet)"/.test(dt))
+        dob.appendChild(window.ANSWERS.doBox(CTX.ch,hashOf(dt),((r[1].find(b=>b[0]==='p')||[])[1])||r[0]));
       f.appendChild(d);
     }
   });
@@ -568,15 +572,15 @@ function lastAttempt(id){
   return null;
 }
 function cpHead(kind, note){
-  return h('div',{class:'cphead'},[h('span',{class:'cpk',text:kind}),
-    note?h('span',{class:'cpn',text:note}):null]);
+  return h('div',{class:'cphead'},[h('span',{class:'cpk',text:T(kind)}),
+    note?h('span',{class:'cpn',text:T(note)}):null]);
 }
 
 /* A real question from the bank, asked here. Same engine as a drill: it moves
    mastery, schedules its own review, and records how sure you were. */
 function cpQuestion(ids){
   const box=h('div',{class:'cp'});
-  box.appendChild(cpHead('checkpoint', ids.length>1?ids.length+' questions':'counts towards your mastery'));
+  box.appendChild(cpHead('Quick question', 'scored: it moves your skill level'));
   ids.forEach(id=>box.appendChild(qSlot(id)));
   return box;
 }
@@ -658,14 +662,14 @@ function cpPredict(o){
   const box=h('div',{class:'cp cp-pred'});
   function draw(){
     box.innerHTML='';
-    box.appendChild(cpHead('predict','commit before you look'));
+    box.appendChild(cpHead('Guess first','not scored: a wrong guess is fine'));
     box.appendChild(h('div',{class:'prose cpq',html:T(o.ask)}));
     const cur=S.cp[o.id];
     if(cur&&cur.v!=null){
       box.appendChild(h('div',{class:'cpans'},[
-        h('span',{class:'lbl',text:'You predicted'}),h('p',{text:cur.v})]));
+        h('span',{class:'lbl',text:T('Your guess')}),h('p',{text:cur.v})]));
       box.appendChild(h('div',{class:'why'},[
-        h('span',{class:'lbl',text:'What actually happens'}),h('p',{html:T(o.reveal)})]));
+        h('span',{class:'lbl',text:T('The answer')}),h('p',{html:T(o.reveal)})]));
       if(o.then)box.appendChild(h('p',{class:'prose cpthen',html:T(o.then)}));
       /* A narrower question, from the reveal. A tutor asks the next, smaller
          question rather than a bigger one; the answer comes after you try. */
@@ -685,15 +689,15 @@ function cpPredict(o){
         box.appendChild(lad);
       }
       box.appendChild(h('button',{class:'sm',onclick:()=>{delete S.cp[o.id];save();draw();refreshCpBars();}},
-        'Predict again'));
+        T('Guess again')));
       return;
     }
     const inp=o.short
-      ? h('input',{type:'text',placeholder:T(o.ph)||'Your prediction'})
-      : h('textarea',{rows:3,placeholder:T(o.ph)||'Your prediction — one line is enough'});
+      ? h('input',{type:'text',placeholder:T(o.ph)||T('Your guess')})
+      : h('textarea',{rows:3,placeholder:T(o.ph)||T('Your guess. One line is enough.')});
     const go=h('button',{class:'primary',disabled:'true',onclick:()=>{
       S.cp[o.id]={v:inp.value.trim(),at:Date.now()};save();draw();updateProgress();refreshCpBars();}},
-      'Commit prediction');
+      T('See the answer'));
     inp.addEventListener('input',()=>{go.disabled=inp.value.trim().length<1;});
     box.append(inp,go);
   }
@@ -729,43 +733,10 @@ function popQuiz(c,onDone){
 
 window.POPQ={ask:popQuiz, doneToday:()=>(S.pop||{}).day===new Date().toISOString().slice(0,10)};
 
-/* A small piece of work, done here, kept. Not graded — the point is that you
-   produced something rather than recognised something. */
-function cpTry(o){
-  const box=h('div',{class:'cp cp-try'});
-  function draw(){
-    box.innerHTML='';
-    box.appendChild(cpHead('your turn', o.mins?('~'+o.mins+' min'):null));
-    box.appendChild(h('div',{class:'prose cpq',html:T(o.task)}));
-    const cur=S.cp[o.id]||{};
-    const ta=h('textarea',{rows:o.rows||4,placeholder:T(o.ph)||'Write it here'});
-    ta.value=cur.v||'';
-    const saved=h('span',{class:'saved',text:'saved'});
-    let t=null;
-    ta.addEventListener('input',()=>{
-      clearTimeout(t);
-      t=setTimeout(()=>{S.cp[o.id]={v:ta.value,at:Date.now()};save();flash(saved);
-        gate();updateProgress();refreshCpBars();},400);
-    });
-    box.appendChild(ta);
-    const row=h('div',{class:'cprow'});
-    const rev=h('button',{class:'sm',onclick:()=>{
-      rev.remove();
-      box.appendChild(h('div',{class:'why'},[
-        h('span',{class:'lbl',text:'What a strong answer contains'}),h('p',{html:T(o.after)})]));
-    }},'Show what a strong answer contains');
-    function gate(){
-      const enough=(ta.value||'').trim().length>=(o.min||15);
-      rev.disabled=!enough;
-      rev.title=enough?'':'Write your own answer first — that is the whole exercise.';
-    }
-    if(o.after){row.appendChild(rev);gate();}
-    row.appendChild(saved);
-    box.appendChild(row);
-  }
-  draw();
-  return box;
-}
+/* A small piece of work, done here, kept. Not graded: the point is that you
+   produced something rather than recognised something. The box itself, and
+   where its answer goes, live in src/answers.js. */
+function cpTry(o){ return window.ANSWERS.ask(o,()=>{updateProgress();refreshCpBars();}); }
 
 function relTime(t){
   const s=Math.floor((Date.now()-t)/1000);
@@ -1297,6 +1268,8 @@ function renderChapter(c){
     if(nw.length) w.appendChild(h('section',{class:'newhere','aria-label':T('New in this chapter')},[
       h('span',{class:'cplbl',text:T('New in this chapter')}),
       h('ul',{},nw.map(s=>h('li',{},[h('a',{href:'#/ch/'+c.id+'#'+window.WN.id(s),text:T(s.head)}),h('span',{class:'dim small',text:' \u00b7 '+T(s.do)})])))])); }
+  /* from the story to you: what the team did, then what you do (src/data/bridge.mjs) */
+  if(window.ANSWERS){ const br=window.ANSWERS.bridge(c); if(br) w.appendChild(br); }
   /* where you are in the machine: the hop, the pass, and why the idea exists.
      Useful context, so it waits in "More about this chapter" (Dec 2026 UX audit). */
   if(window.ATLASUI){ const ap=window.ATLASUI.pill(c); if(ap) w.appendChild(h('div',{class:'atlasline'},[ap])); }
@@ -1431,7 +1404,7 @@ function renderChapter(c){
       else if(k==='l'||k==='n')text.push((r[0]||[]).join(' '));
       else if(k==='c')text.push(String(r[1]||''));
       else if(k==='pred')text.push([r[0].ask,r[0].reveal,r[0].then].filter(Boolean).join(' '));
-      else if(k==='try')text.push([r[0].task,r[0].after].filter(Boolean).join(' ')); };
+      else if(k==='try')text.push([r[0].bg,r[0].task,r[0].after].filter(Boolean).join(' ')); };
     (c.story||[]).forEach(push);
     (c.handson||[]).forEach(st=>(st.b||[]).forEach(push));
     const joined=text.join(' ').replace(/<[^>]+>/g,' ');
@@ -1602,8 +1575,14 @@ function renderChapter(c){
     if(pst) cs2.appendChild(h('p',{class:'dim projfoot'},[
       document.createTextNode(T('This answer is part of Bharat Privacy Guard, stage')+' '+pst.n+': '),
       h('a',{href:'#/project#stage-'+pst.id,text:T(pst.title)})]));
-    cs2.appendChild(notebookBlock(c,'capstone',T('What you produced, and anything that surprised you'),
-      T('Rough notes. The artifact above, code or written, is the deliverable, not this box.')));
+    /* the box the steps call "the notes box below". A step that asks for a file
+       gets it from here, already named. */
+    const nb=notebookBlock(c,'capstone',T('Notes box: your answer to this task'),T('Write or paste what you made. Rough is fine.'));
+    nb.appendChild(h('p',{class:'askgo'},[document.createTextNode(T('Saves itself. You find it later in')+' '),h('a',{href:'#/notebook',text:T('My answers')})]));
+    const doc=(JSON.stringify(cp.steps||[]).match(/docs\/([\w-]+\.md)/)||[])[1];
+    if(doc) nb.appendChild(h('p',{class:'askgo'},[h('button',{class:'sm',type:'button',onclick:()=>download(doc,S.notes[c.id+':capstone']||'')},T('Download as')+' '+doc),
+      document.createTextNode(' '+T('Put it in the docs folder of your repository when you are ready.'))]));
+    cs2.appendChild(nb);
     w.appendChild(cs2);
   }
 
@@ -1615,7 +1594,7 @@ function renderChapter(c){
     t.appendChild(h('thead',{},h('tr',{},[h('th',{text:'What you see'}),
       h('th',{text:'Most likely cause'}),h('th',{text:'Fix'})])));
     t.appendChild(h('tbody',{},c.wrong.map(r=>h('tr',{},Tl(r).map(x=>h('td',{html:x}))))));
-    sw.appendChild(h('div',{class:'tblwrap'},t));
+    sw.appendChild(h('div',{class:'tblwrap',tabindex:'0'},t));
     w.appendChild(sw);
   }
 
@@ -1853,7 +1832,7 @@ function leanTop(w,c){
   const pre=[]; for(const n of [...w.children]){ if(n===story) break; pre.push(n); }
   const has=(n,k)=>n.classList&&n.classList.contains(k);
   /* the head, the goals, what you keep, and the one-line "Already know this?" test-out stay in view */
-  const keep=new Set(pre.filter(n=>['chead','learn','keepline','synth','lessonswitch','selfcheck','newhere'].some(k=>has(n,k))));
+  const keep=new Set(pre.filter(n=>['chead','learn','keepline','synth','lessonswitch','selfcheck','newhere','bridge'].some(k=>has(n,k))));
   const opener=pre.find(n=>has(n,'opener'));
   const info=h('details',{class:'chinfo'},[h('summary',{text:T('More about this chapter: the story, a quick refresher, where it fits')})]);
   const body=h('div',{class:'chinfobody'}); info.appendChild(body);
@@ -1995,8 +1974,8 @@ function routeAfter(chId){
   const x=R.STEPS[i+1]; if(!x) return null;
   const hi=S.lang==='hi';
   const kind={chapter:T('Lesson'),read:T('Story'),try:T('Try'),look:T('Look back')}[x.kind];
-  const title=x.kind==='chapter'?x.num+'. '+T(x.title):x.kind==='look'?T('three lines in your notepad'):(hi&&x.titleHi?x.titleHi:T(x.title));
-  const href=x.kind==='look'?'#/start#week-'+x.week:R.stepHref(x,hi).replace(/^\/app\/(#\/)/,'$1');
+  const title=x.kind==='chapter'?x.num+'. '+T(x.title):x.kind==='look'?T('three short lines'):(hi&&x.titleHi?x.titleHi:T(x.title));
+  const href=x.kind==='look'?'#/start#step-'+x.id.replace(/[^\w-]/g,'_'):R.stepHref(x,hi).replace(/^\/app\/(#\/)/,'$1');
   return {href, label:kind+' \u00b7 '+title};
 }
 function readingBlock(id){
@@ -2122,7 +2101,7 @@ function redMapBlock(){
     marks.innerHTML='';
     const list=window.REDMARKS.filter(r=>!filter||r.node===filter);
     list.forEach(r=>{
-      const cb=h('input',{type:'checkbox'});
+      const cb=h('input',{type:'checkbox','aria-label':'Ch '+r.ch+': '+r.t});
       cb.checked=!!S.marks[r.id];
       cb.addEventListener('change',()=>{S.marks[r.id]=cb.checked?1:0;save();
         drawPipe();drawMarks();updateProgress();});
@@ -2239,36 +2218,14 @@ function pageSetup(){
   t.appendChild(h('tbody',{},S2.trouble.map(r=>h('tr',{},Tl(r).map(x=>h('td',{html:x}))))));
   const sec=h('section',{class:'part'});
   sec.appendChild(sectionHead('★','If something goes wrong'));
-  sec.appendChild(h('div',{class:'tblwrap'},t));
+  sec.appendChild(h('div',{class:'tblwrap',tabindex:'0'},t));
   w.appendChild(sec);
   w.appendChild(h('div',{class:'foot'},[h('a',{href:'#/playground',text:'← '+T('Playground')}),h('a',{href:'#/ch/ch1',text:T('Chapter')+' 1 →'})]));
   return w;
 }
 
 function pageNotebook(){
-  const w=h('div',{class:'wrap'});
-  w.appendChild(h('header',{class:'phead'},[
-    h('div',{class:'eyebrow'},[h('span',{text:'One notebook of record'})]),
-    h('h1',{text:'My notes'}),
-    h('p',{html:'Everything you wrote, in one place. Chapter 18 will ask you to return to the first entry — the distance between what you wrote then and what you understand now is the honest measurement of this book.'})]));
-  const ex=h('button',{class:'primary',onclick:exportNotebook},'Export as Markdown');
-  w.appendChild(h('div',{style:'display:flex;gap:.5rem;margin-bottom:1.5rem;flex-wrap:wrap'},[ex,
-    h('button',{onclick:()=>{if(confirm('Clear every notebook entry? This cannot be undone.')){
-      S.notes={};save();route();}}},'Clear all entries')]));
-  let any=false;
-  CH.forEach(c=>{
-    const hw=S.notes[c.id+':hw'],cl=S.notes[c.id+':close'];
-    if(!hw&&!cl)return; any=true;
-    w.appendChild(h('div',{class:'nbentry'},[
-      h('h3',{},[h('a',{href:'#/ch/'+c.id,style:'text-decoration:none',
-        text:c.num+'. '+T(c.title)})]),
-      hw?h('div',{},[h('label',{text:'homework'}),
-        h('div',{class:'mono',style:'font-size:.82rem;white-space:pre-wrap;line-height:1.6;color:var(--ink-2)',text:hw})]):null,
-      cl?h('div',{style:'margin-top:.7rem'},[h('label',{text:'close the sitting'}),
-        h('div',{class:'mono',style:'font-size:.82rem;white-space:pre-wrap;line-height:1.6;color:var(--ink-2)',text:cl})]):null]));
-  });
-  if(!any)w.appendChild(h('p',{class:'empty',text:'Nothing written yet. Entries appear here as you complete each chapter\'s homework and three-line close.'}));
-  return w;
+  return window.ANSWERS.page(download,h('button',{class:'sm',type:'button',onclick:exportNotebook},T('Download my guesses and what breaks')));
 }
 
 function exportNotebook(){
@@ -2289,6 +2246,7 @@ function exportNotebook(){
     if(hw)md+='**Homework**\n\n'+hw+'\n\n';
     if(cl)md+='**Close the sitting**\n\n'+cl+'\n\n';
   });
+  md+='\n'+window.ANSWERS.markdown().replace(/^# /,'## ').replace(/\n## /g,'\n### ').replace(/\n### (?=.*\n\n_?\d{4})/g,'\n#### ')+'\n';
   if(marked.length){
     md+='---\n\n## What I know breaks\n\n';
     marked.forEach(r=>md+='- '+r.t+' _(Ch. '+r.ch+')_\n');
@@ -2348,7 +2306,7 @@ function pageLedger(){
       h('td',{},h('button',{class:'sm',onclick:()=>{S.pred.splice(i,1);save();route();}},'×'))]));
   });
   t.appendChild(tb);
-  w.appendChild(h('div',{class:'tblwrap',style:'margin-top:1.2rem'},t));
+  w.appendChild(h('div',{class:'tblwrap',tabindex:'0',style:'margin-top:1.2rem'},t));
   if(gaps.length){
     const over=gaps.filter(g=>g<0).length;
     const mean=gaps.reduce((a,b)=>a+b,0)/gaps.length;
@@ -2488,6 +2446,7 @@ function pageStart(){
           isNext?h('span',{class:'gtoday',text:T('next')}):null]),
         h('p',{text:T(x.what)}),
         about?h('p',{class:'gabout',text:about}):null,
+        x.f&&window.ANSWERS?window.ANSWERS.stepBox(x,{ok,next:isNext,done:()=>{S.steps[x.id]=S.steps[x.id]||Date.now();save();route();}}):null,
         h('div',{class:'chiprow gtwins'},[go].concat(twin).filter(Boolean))])]);
   };
 
@@ -2670,7 +2629,7 @@ function pageProject(){
     t.appendChild(h('thead',{},h('tr',{},head.map(x=>h('th',{text:T(x)})))));
     t.appendChild(h('tbody',{},rows.map(r=>h('tr',{},r.map((cell,i)=>
       tr[i]?h('td',{html:T(String(cell))}):h('td',{text:String(cell)}))))));
-    return h('div',{class:'tblwrap'},t);};
+    return h('div',{class:'tblwrap',tabindex:'0'},t);};
   const sec=(mark,title,id)=>{
     const s=h('section',{class:'part'});
     if(id)s.id=id;
@@ -2822,7 +2781,7 @@ function pageAppendix(){
       if(S.appx[key]) box.checked=true;
       return h('td',{class:'cmpcell'},box);
     }))))));
-  secA.appendChild(h('div',{class:'tblwrap'},t));
+  secA.appendChild(h('div',{class:'tblwrap',tabindex:'0'},t));
   w.appendChild(secA);
 
   /* Appendix D is thirty-one questions, and the fifteen that were here before
@@ -2921,7 +2880,7 @@ function pageGlossary(){
       t.appendChild(h('tbody',{},items.map(([term,d,ch])=>h('tr',{},[
         h('td',{},h('strong',{text:term})),h('td',{html:T(d)}),
         h('td',{},h('a',{class:'chip',href:chHref(ch)||'#/map',text:'Ch '+ch}))]))));
-      body.appendChild(h('div',{class:'tblwrap'},t));
+      body.appendChild(h('div',{class:'tblwrap',tabindex:'0'},t));
     }
   }
   q.addEventListener('input',render);
@@ -3628,7 +3587,7 @@ function renderRail(){
       ['#/vendor','⌗','Questions to ask vendors'],
       ['#/map','◆','Where AI systems break']]);
     group('My records',[
-      ['#/notebook','✏','My notes'],
+      ['#/notebook','✏','My answers'],
       ['#/analytics','◔','How I am doing over time'],
       ['#/ledger','∆','My predictions vs reality'],
       ['#/decisions','◈','Decision log'],
@@ -3759,7 +3718,7 @@ function pageInstall(){
     ['Installed app shows no progress','Installed apps get their own storage on iOS','Sign in inside the installed app on the <a href="#/data">Progress &amp; Backup</a> page. Your progress is on your account, not on the device'],
     ['No install option on desktop','Safari and Firefox do not install web apps','Use Chrome or Edge, or just bookmark it — everything works the same in a normal tab']
   ].map(r=>h('tr',{},r.map(x=>h('td',{html:x}))))));
-  sec.appendChild(h('div',{class:'tblwrap'},t));
+  sec.appendChild(h('div',{class:'tblwrap',tabindex:'0'},t));
   w.appendChild(sec);
 
   w.appendChild(h('div',{class:'foot'},[h('span'),h('a',{href:'#/setup',text:T('Connect a model')+' →'})]));
@@ -3876,6 +3835,13 @@ function zipBlob(files){
   const end=new Uint8Array([...u32(0x06054b50),...u16(0),...u16(0),...u16(files.length),...u16(files.length),...u32(csize),...u32(off),...u16(0)]);
   return new Blob([...parts,...central,end],{type:'application/zip'});
 }
+/* decision-log.md: the entries from the course boxes and the quick ones, then
+   the long records for the choices that are costly to undo */
+function decisionLogText(){
+  S.tpl=S.tpl||{};
+  const big=Object.keys(S.tpl).filter(id=>id.indexOf('adr:')===0&&tplFilled(id)>0).sort(), own=window.ANSWERS.decisionsMarkdown();
+  return '# Decision Log\n\n'+own+(big.length?'## Big decisions, in full\n\n'+big.map(id=>tplMarkdown(id).replace(/^# /,'### ')).join('\n---\n\n'):own?'':'_No entries yet._\n');
+}
 function portfolioFiles(){
   S.tpl=S.tpl||{};
   const day=new Date().toISOString().slice(0,10), files=[];
@@ -3885,7 +3851,8 @@ function portfolioFiles(){
     return '# '+title+'\n\n'+(ids.length?ids.map(id=>tplMarkdown(id).replace(/^# /,'## ')).join('\n---\n\n'):'_No entries yet._\n');
   };
   filled.forEach(id=>{ const [k,n]=id.split(':'); files.push({name:'templates/'+k+'-'+n+'.md',text:tplMarkdown(id)}); });
-  files.push({name:'decision-log.md',text:log('adr','Decision Log')});
+  files.push({name:'decision-log.md',text:decisionLogText()});
+  files.push({name:'my-answers.md',text:window.ANSWERS.markdown()});
   files.push({name:'failure-log.md',text:log('fail','Failure Log')});
   files.push({name:'track-c/delivery-plan.md',text:log('delivery','Track C delivery plan')});
   files.push({name:'interview-practice.md',text:interviewMarkdown()});
@@ -4177,9 +4144,15 @@ function pageLog(key,opts){
   return w;
 }
 function pageDecisionLog(){
+  return window.ANSWERS.decisionPage(()=>download('decision-log.md',decisionLogText()),()=>{
+    const p=bigDecisions(), h1=p.querySelector('h1'); p.className='decbig';
+    if(h1) h1.replaceWith(h('h2',{class:'sec',text:h1.textContent}));
+    return p; });
+}
+function bigDecisions(){
   return pageLog('adr',{
-    eyebrow:T('Decision Log'),
-    title:T('Every decision you would not want to re-argue'),
+    eyebrow:T('For choices that are costly to undo'),
+    title:T('Big decisions, in full'),
     blurb:T('One entry for each Architecture Decision Record you have written: a note of one big choice, and why you made it. For example: the model, the retrieval strategy, workflow or agent, build or buy, vendor risk, or anything costly to undo. It is the same form the workbench uses. This page shows it as a log, not a template.'),
     empty:T('No decisions logged yet. Write one the first time you hear yourself defending a choice out loud. That is the sign it belongs here.'),
     cta:T('+ Log a decision')
@@ -4504,7 +4477,7 @@ function buildIndex(){
     {k:'page',t:'Where You Are',h:'#/progress'},
     {k:'page',t:'Appendices',h:'#/appendix'},
     {k:'page',t:'The Artifact Vault \u2014 29 artifacts and the study map',h:'#/evidence'},
-    {k:'page',t:'Decision Log \u2014 every ADR I have written',h:'#/decisions'},
+    {k:'page',t:'Decision log',h:'#/decisions'},
     {k:'page',t:'Failure Log \u2014 what broke, and what I did about it',h:'#/failures'},
     {k:'page',t:'The Workbench \u2014 fill-in templates',h:'#/templates'});
   /* Each template and each artifact is findable by its own name \u2014 the point

@@ -243,10 +243,6 @@ Object.assign(window.HING = window.HING || {}, {
     '<strong>Kya hum dikha sakte hain ki jawaab kahan se aaya?</strong> Isme chunk IDs, citations, aur jawaab na hone par kya hota hai, yeh aata hai.',
   'Use these four questions whenever someone shows you a retrieval product. Then try them on a case of your own.':
     'Jab bhi koi aapko retrieval product dikhaye, yeh chaar sawaal poochiye. Phir inhe apne ek case par aazmaiye.',
-  'A document is deleted from the source system at 10am. Write what must happen so the assistant stops quoting it, and by when.':
-    'Source system se ek document subah 10 baje hata diya jaata hai. Likhiye ki assistant ko use quote karna band karne ke liye kya hona chahiye, aur kab tak.',
-  'At 10am … then … by …':
-    '10 baje … phir … tak …',
   'If your answer depends on a nightly rebuild, your system keeps quoting the deleted document from 10am until the rebuild. That gap is a decision, so make it on purpose.':
     'Agar aapka jawaab raat ke rebuild par tika hai, to aapka system 10 baje se rebuild tak hataye document ko quote karta rahega. Yeh gap ek faisla hai, isliye ise soch-samajhkar lijiye.',
 });

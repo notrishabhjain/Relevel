@@ -603,7 +603,7 @@ function skillMap(rows, title){
     return nm+' '+bar(d.m)+' '+(d.tested?String(Math.round(d.m)).padStart(3)+'%  L'+d.L:'  \u2014    ')+(d===focus?'  \u2190 '+TR('next focus'):'');
   });
   const box=h('div',{class:'card skmapbox'},[h('span',{class:'lbl',text:TR(title)}),
-    h('pre',{class:'skmap',role:'img','aria-label':data.map(d=>d.name+': '+(d.tested?Math.round(d.m)+'%, L'+d.L:TR('not started'))).join('. ')},lines.join('\n'))]);
+    h('pre',{class:'skmap',role:'img',tabindex:'0','aria-label':data.map(d=>d.name+': '+(d.tested?Math.round(d.m)+'%, L'+d.L:TR('not started'))).join('. ')},lines.join('\n'))]);
   if(!live.length) box.appendChild(h('p',{class:'dim small',text:TR('Answer a few practice questions and this map fills in.')}));
   return box;
 }

@@ -21,18 +21,8 @@ Object.assign(window.HING = window.HING || {}, {
     'Ek aise sentence par try kijiye jisme chaar aise words hain. Ek <strong>app</strong> (jo screens aur code log use karte hain) ek <strong>prompt</strong> (aapki chahat likhi parchi) ek <strong>model</strong> (jo program jawaab likhta hai) ko bhejta hai. Bill <strong>tokens</strong> (shabdon ke chhote tukde) mein aata hai. Abhi har ek par tap kijiye.',
   'Some notes say <em>you build this in Chapter 9</em>. That means the word comes early on purpose, like a trailer before the film. For now, the one-line note is all you need.':
     'Kuch notes mein likha hota hai <em>you build this in Chapter 9</em>. Iska matlab hai ki woh word jaan-boojhkar pehle laaya gaya hai, jaise film se pehle trailer. Abhi ke liye ek line ka note kaafi hai.',
-  'Now say it in your own words. How is the <em>app</em> different from the <em>model</em>? Two lines are enough. A partly wrong answer is fine. Write first, then read the answer. That is the whole point.':
-    'Ab ise apne words mein likhiye. <em>App</em> aur <em>model</em> mein kya farq hai? Do lines kaafi hain. Thoda galat bhi chalega. Pehle likhiye, phir jawaab padhiye. Yahi asli maksad hai.',
-  'The app is … the model is …':
-    'App ... hai, model ... hai',
   'The model is a program on someone else’s computers. Think of a parrot that has read a whole library. Words go in, words come out. It has no buttons. It does not remember you. It does not know a person is there. The app is your product: the screens and code that pick what goes to the model, and what happens to the reply. Think of the app as the shop, and the model as the cook in the back. People say “the AI”, but most of it is your app. The model has one narrow job. Keep the two apart when you talk about AI design.':
     'Model ek program hai jo kisi aur ke computers par chalta hai. Sochiye ek tota jisne poori library padh li ho. Shabd andar jaate hain, shabd bahar aate hain. Usme buttons nahi hain. Use aap yaad nahi rehte. Use pata nahi ki koi insaan hai. App aapka product hai: screens aur code jo tay karte hain ki model ko kya jaye, aur jawaab ka kya ho. App ko dukaan samjhiye, aur model ko peeche ka rasoiya. Log “the AI” kehte hain, par zyadatar hissa aapka app hai. Model ka kaam bas ek chhota sa hai. AI design ki baat mein dono ko alag rakhiye.',
-  'The course asks you questions':
-    'Course aapse sawaal poochta hai',
-  'The box you just used shows up again and again. You will find another every few paragraphs. It is like a teacher asking a question in class. Some boxes ask you to guess before you see the answer. Some ask you to write a few lines. Some have marks.':
-    'Jo box aapne abhi use kiya, woh baar baar aayega. Har kuch paragraphs ke baad aapko aisa ek aur box milega. Yeh class mein teacher ke sawaal jaisa hai. Kuch boxes jawaab dekhne se pehle andaaza lagane ko kehte hain. Kuch kuch lines likhne ko kehte hain. Kuch mein number milte hain.',
-  'Why so many? Reading and understanding feel the same while you do them. Only understanding stays with you. A wrong answer you were sure about helps too. It shows you an idea in your head that was not true. Nobody else sees your answers. There is no pass mark.':
-    'Itne saare kyun? Padhna aur samajhna karte waqt ek jaise lagte hain. Yaad sirf samjhi hui cheez rehti hai. Jis galat jawaab par aapko poora yakeen tha, woh bhi kaam ka hai. Woh dikhata hai ki aapke dimaag mein ek baat sach nahi thi. Aapke jawaab koi aur nahi dekhta. Koi pass mark nahi hai.',
   'How to use the course':
     'Course ko kaise use karein',
   'Four tips make the course smoother. Here they are, like four rules on a classroom wall.':
@@ -53,10 +43,6 @@ Object.assign(window.HING = window.HING || {}, {
     'Kuch chapters bahut mushkil lagenge. Yeh normal hai. Aisa ho toh sabse chhota step kijiye. Phir us din ke liye ruk jaiye. Har sawaal ke saath ek “Stuck?” button bhi hai. Woh jawaab dikha deta hai. Aapke khilaaf count nahi hota.',
   'The best time to decide what to do on a bad day is now, while it is easy. It is like keeping an umbrella by the door before the rain.':
     'Kharab din par kya karna hai, yeh tay karne ka sabse achha time abhi hai, jab sab aasaan hai. Jaise baarish se pehle chhatri darwaze ke paas rakh dena.',
-  'Decide now, while it is easy. What will you do on an evening when you do not want to open this? What is the smallest step you would still take? What will you tell yourself about a day you skip?':
-    'Abhi tay kijiye, jab yeh aasaan hai. Jis shaam aapka ise kholne ka mann na ho, tab aap kya karenge? Sabse chhota kaun sa step aap phir bhi lenge? Jo din aap chhod dein, uske baare mein khud se kya kahenge?',
-  'When I do not want to open this, I will …':
-    'Jab mera ise kholne ka mann nahi hoga, tab main ...',
   'Plans that work share three things. First, the smallest step is tiny: one question, two minutes, not a whole chapter. Second, you know where to restart without deciding. Deciding is hard when you are tired. Third, you have already decided that a missed day means nothing. It does not mean starting again. Everyone misses days. People who finish expected that.':
     'Jo plans kaam karte hain, unmein teen baatein ek jaisi hoti hain. Pehli, sabse chhota step sach mein chhota hota hai: ek sawaal, 2 minute, poora chapter nahi. Doosri, aapko pata hota hai ki dobara kahan se shuru karna hai. Thake hue mein tay karna mushkil hota hai. Teesri, aap pehle hi tay kar chuke hote hain ki chhoota hua din kuch nahi hai. Iska matlab dobara shuru se shuru karna nahi. Din sabke chhootte hain. Jo log khatam karte hain, unhe yeh pehle se pata hota hai.',
   'No setup yet':

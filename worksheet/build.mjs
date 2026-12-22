@@ -287,13 +287,13 @@ function render(M, lang) {
     `<a href="${bookBase}${esc(b.file)}"><b>${b.n ? (hi ? 'Kahani ' : 'Story ') + b.n : (b.file === 'preface.html' ? (hi ? 'Bhumika' : 'Preface') : (hi ? 'Upsanhaar' : 'Afterword'))}</b> ${esc(pick(b.title, sc(b.titleHi)))}</a>` +
     ` <span class="sm">~${fm(b.mins)}</span>` + (b.summary ? `<span class="sw">${esc(plain(pick(b.summary, b.summaryHi)))}</span>` : '') + `</span></li>`;
   const tryRow = s => `<li class="it k-try" data-k="try" data-steps="${esc(s.id)}">${status}<span class="ib">${chip('try')}` +
-    `<a href="${s.app ? base + 'app/' + esc(s.app) : base + 'plan/' + (hi ? 'hi/' : '')}"><b>Try</b> ${esc(pick(s.title, s.titleHi))}</a> <span class="sm">~${fm(s.mins)}</span>` +
+    `<a href="${s.f ? base + 'app/#/start#step-' + s.id.replace(/[^\w-]/g, '_') : s.app ? base + 'app/' + esc(s.app) : base + 'plan/' + (hi ? 'hi/' : '')}"><b>Try</b> ${esc(pick(s.title, s.titleHi))}</a> <span class="sm">~${fm(s.mins)}</span>` +
     `<span class="sw">${esc(plain(pick(s.what, s.whatHi)))}</span></span></li>`;
   const chip = k => `<span class="kind k-${k}">${esc(L['v_' + k])}</span>`;
   /* a week is one fold inside its topic: the week you are on opens, a finished week shows its tick (Dec 2026) */
   const weekHead = w => `<li class="wkh"><button type="button" class="wkt" aria-expanded="true"><span class="wkn">${L.week} ${w.n} · ${esc(pick(w.title, w.titleHi))}</span> <span class="sm" data-w="${w.n}">${esc(w.dates)}</span><span class="wkc"></span></button><a class="wkp" href="${base}plan/#w${w.n}">${esc(L.plan)} &rarr;</a></li>`;
   const lookRow = (w, ids) => `<li class="it k-look" data-k="look" data-steps="${ids.join(' ')}">${status}<span class="ib">${chip('look')}` +
-    `<a href="${base}plan/${hi ? 'hi/' : ''}#w${w.n}">${esc(L.lookBack)}: ${L.week} ${w.n}</a> <span class="sm">~5 ${L.min}</span><span class="sw">${esc(L.lookWhat)}</span></span></li>`;
+    `<a href="${base}app/#/start#step-${(ids.find(x => !/xreview/.test(x)) || ids[0]).replace(/[^\w-]/g, '_')}">${esc(L.lookBack)}: ${L.week} ${w.n}</a> <span class="sm">~5 ${L.min}</span><span class="sw">${esc(L.lookWhat)}</span></span></li>`;
 
   const before = () => BEFORE.map(g => `<div class="grp"><h4>${esc(pick(g.group, g.groupHi))}</h4><ul class="ticks">` +
     g.items.map(it => `<li><label class="chk"><input type="checkbox" data-tick="${it.id}"><span>${esc(pick(it.text, it.hi))}</span></label>` +

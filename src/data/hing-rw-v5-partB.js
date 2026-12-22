@@ -85,8 +85,6 @@ Object.assign(window.HING = window.HING || {}, {
     '$19.21',
   '61%':
     '61%',
-  'Model cost… support… total… margin… what I would change…':
-    'Model cost… support… total… margin… main kya badlunga…',
   'Idea 4: Data, workflow and platform flywheels':
     'Idea 4: Data, workflow aur platform flywheels',
   'The second is the workflow flywheel. The product becomes part of a weekly routine, and other work starts to depend on it. For Theme Finder, the Monday report feeds the product team’s planning meeting. This is usually the strongest kind.':
@@ -113,10 +111,6 @@ Object.assign(window.HING = window.HING || {}, {
     'Ek competing feature launch kar de',
   'Own the workflow and the customer relationship':
     'Workflow aur customer relationship ke maalik baniye',
-  'Write the first paragraph of your pricing recommendation. Include the price, the pricing model, the margin at high usage and the biggest risk.':
-    'Apni pricing recommendation ka pehla paragraph likhiye. Usmein price, pricing model, high usage par margin aur sabse bada risk shaamil kijiye.',
-  'I recommend… because… at high usage… the biggest risk is…':
-    'Main recommend karta hoon… kyunki… high usage par… sabse bada risk hai…',
   'What you have learned':
     'Aapne kya seekha',
   'Three pricing packages and a survey plan.':
@@ -223,8 +217,6 @@ Object.assign(window.HING = window.HING || {}, {
     'Apne capstone ka growth loop chaar ya paanch arrows mein draw kijiye. Us step ko mark kijiye jahan user share karne ka decision leta hai.',
   'One loop, and one sentence on why a user would choose to share. Counterexample: what would make your loop feel like spam?':
     'Ek loop, aur ek sentence ki user share karna kyun chunega. Counterexample: aapka loop kis wajah se spam jaisa lagega?',
-  'Acquisition… Activation… Retention… Monetisation…':
-    'Acquisition… Activation… Retention… Monetisation…',
   'Next, B3 looks at product analytics and experiments: how to turn these events into numbers you can trust, and how to test a change before you roll it out to everyone.':
     'Aage, B3 product analytics aur experiments dekhta hai: in events ko aise numbers mein kaise badlein jin par bharosa ho sake, aur kisi change ko sabke liye roll out karne se pehle uska test kaise karein.',
   'Plan how the tool grows, and test the first five minutes':
@@ -345,8 +337,6 @@ Object.assign(window.HING = window.HING || {}, {
     'Apne capstone ke ek change ke liye poora experiment design likhiye, upar ki saat lines use karke. Phir sample size nikaaliye.',
   'A complete design and a number. If the number is bigger than your user base, write what you will do instead.':
     'Ek poora design aur ek number. Agar number aapke user base se bada hai, toh likhiye ki aap uski jagah kya karenge.',
-  '16 × … × … ÷ … = … per group, so…':
-    '16 × … × … ÷ … = … per group, toh…',
   'Idea 5: Data quality, QA and causal humility':
     'Idea 5: Data quality, QA aur causal humility',
   'Here is an uncomfortable fact. Bad data looks exactly like good data on a chart. So check your tracking before you trust a single number:':
@@ -461,10 +451,6 @@ Object.assign(window.HING = window.HING || {}, {
     'Agar ek ya do se zyada fail hon, toh us workflow par decisions ke liye bharosa karna band kijiye, chahe use kisi bhi research tool ne banaya ho.',
   'Run the claim audit once, on any AI-summarised research you already have. Then list your own capstone’s stack and run the secrets-and-data audit on it.':
     'Claim audit ek baar chalaiye, kisi bhi AI-summarised research par jo aapke paas pehle se ho. Phir apne capstone ka stack list kijiye aur us par secrets-and-data audit chalaiye.',
-  'List every tool in your capstone stack. For each one, write what data it stores or receives, and where its secrets live.':
-    'Apne capstone stack ka har tool list kijiye. Har ek ke liye likhiye ki woh kaun sa data store ya receive karta hai, aur uske secrets kahan rehte hain.',
-  'GitHub: … Vercel: … Supabase: … PostHog: … Model provider: …':
-    'GitHub: … Vercel: … Supabase: … PostHog: … Model provider: …',
   'You now have a calm way to handle the tool noise. Name the job first. Pick one tool for it. Then check what that tool stores, where its keys live, and what its AI claims are really based on.':
     'Ab aapke paas tools ke shor se nipatne ka ek shaant tareeka hai. Pehle kaam ka naam lijiye. Uske liye ek tool chuniye. Phir check kijiye ki woh tool kya store karta hai, uski keys kahan rehti hain, aur uske AI claims asal mein kis par tike hain.',
   'Choose one tool for each job, and check what each one does with your data':
@@ -575,8 +561,6 @@ Object.assign(window.HING = window.HING || {}, {
     'Stop',
   'The report would go to 500 people instead of 5':
     'Report 5 ki jagah 500 logon ko chali jaati',
-  'Roll back if… Decided by… How… Time to roll back…':
-    'Roll back if… Decided by… How… Time to roll back…',
   'Here is a strong plan. <strong>Roll back if</strong> the share of themes marked useful drops more than 10 points below last week, or any report goes to the wrong recipient. <strong>Decided by</strong> the PM on call, who does not need anyone’s approval to roll back. <strong>How:</strong> switch the prompt version flag back to the previous version, because prompts are versioned in the repository. <strong>Time:</strong> under five minutes, and it was tested once before launch. Afterwards, the PM writes a one-page review within two days.':
     'Yeh ek mazboot plan hai. <strong>Roll back if</strong> useful mark ki gayi themes ka hissa pichhle hafte se 10 points se zyada gir jaye, ya koi report galat recipient ko chali jaye. <strong>Decided by</strong> on-call PM, jise roll back karne ke liye kisi ki approval nahi chahiye. <strong>How:</strong> prompt version flag ko pichhle version par wapas switch kijiye, kyunki prompts repository mein versioned hain. <strong>Time:</strong> paanch minute se kam, aur launch se pehle ise ek baar test kiya gaya tha. Uske baad PM do din ke andar ek page ka review likhta hai.',
 
@@ -665,8 +649,6 @@ Object.assign(window.HING = window.HING || {}, {
     'Baad mein',
   'Build your list with at least five problems from your sessions and data. Pick the top one.':
     'Apne sessions aur data se kam se kam paanch problems ki list banaiye. Sabse upar wali chuniye.',
-  'We saw… so we will… we expect… if it does not move…':
-    'We saw… so we will… we expect… if it does not move…',
   'Here is a strong answer. <strong>We saw</strong> 4 of 6 users question why a ticket was in a theme, and only 58% of themes were marked useful. <strong>We will</strong> add a “why this theme” link that shows the three phrases that matched. <strong>We expect</strong> useful themes to rise above 65% within two weeks, with no increase in time per report. <strong>If it does not move,</strong> the problem may be the grouping itself, not the explanation. We will then review 50 disputed tickets by hand before changing anything else.':
     'Yeh ek mazboot jawaab hai. <strong>We saw</strong> 6 mein se 4 users ne poocha ki ek ticket ek theme mein kyun tha, aur sirf 58% themes ko useful mark kiya gaya. <strong>We will</strong> ek “why this theme” link jodenge jo woh teen phrases dikhaye jo match hue. <strong>We expect</strong> ki useful themes do hafte mein 65% se upar jaayein, aur har report ka time na badhe. <strong>If it does not move,</strong> toh problem grouping mein ho sakti hai, explanation mein nahi. Tab hum kuch aur badalne se pehle 50 disputed tickets haath se review karenge.',
   'Idea 5: Release notes and support loops':
@@ -745,10 +727,6 @@ Object.assign(window.HING = window.HING || {}, {
     'Idea 5: Behavioural stories, take-homes, networking aur negotiation',
   'The last idea covers four things that come up around the interviews. The first is behavioural questions. These ask about your past, such as “tell me about a time you disagreed with an engineer”.':
     'Aakhri idea mein chaar cheezein hain jo interviews ke aas-paas aati hain. Pehli hain behavioural questions. Yeh aapke past ke baare mein poochhte hain, jaise “mujhe woh waqt bataiye jab aap kisi engineer se disagree hue the”.',
-  'Write one behavioural story about a decision you made in your capstone that turned out wrong. Use situation, task, action and result. Keep the focus on what you did.':
-    'Apne capstone mein liye gaye ek aise decision ki behavioural story likhiye jo galat nikla. Situation, task, action aur result use kijiye. Focus is par rakhiye ki aapne kya kiya.',
-  'Situation… Task… Action (what I decided and why)… Result and what I changed…':
-    'Situation… Task… Action (maine kya decide kiya aur kyun)… Result aur maine kya badla…',
   'A strong story: <strong>Situation:</strong> Theme Finder’s first version let an agent decide the steps for the weekly report. <strong>Task:</strong> I owned getting it reliable enough for ten design partners. <strong>Action:</strong> I expected the agent to handle unusual weeks better, so I kept it at first. When 3 of 20 test weeks failed, I built the same flow as a fixed workflow and ran both on the same cases. <strong>Result:</strong> the workflow failed once in 20 and was twice as fast, so I switched. I learned to measure both options before committing, and now I do that for every major design choice.':
     'Ek strong story: <strong>Situation:</strong> Theme Finder ke pehle version mein ek agent weekly report ke steps khud decide karta tha. <strong>Task:</strong> Use 10 design partners ke liye kaafi reliable banana mere zimme tha. <strong>Action:</strong> Mujhe lagta tha ki agent unusual weeks ko behtar sambhalega, isliye maine shuru mein use rakha. Jab 20 test weeks mein se 3 fail hue, toh maine wahi flow ek fixed workflow ke roop mein banaya aur dono ko same cases par chalaya. <strong>Result:</strong> workflow 20 mein sirf 1 baar fail hua aur 2 guna tez tha, isliye maine switch kar liya. Maine seekha ki commit karne se pehle dono options measure karne chahiye, aur ab main har bade design choice ke liye aisa hi karta hoon.',
   'Turn the project into evidence for your next job':
@@ -763,6 +741,4 @@ Object.assign(window.HING = window.HING || {}, {
     '34.3 Design',
   '34.8 Ship':
     '34.8 Ship',
-  'What we know… what we do not know yet… what we would do next…':
-    'Hum kya jaante hain… hum abhi kya nahi jaante… hum aage kya karenge…',
 });

@@ -187,10 +187,6 @@ Object.assign(window.HING = window.HING || {}, {
     'Agent-to-agent protocols ek aur layer jodte hain. Woh agents ko ek doosre ko dhoondhne aur tasks aur results badalne dete hain. Product decisions ke liye identity, delegation, trust, permissions, error handling aur observability dekhiye. Har message ke andar ke fields mat dekhiye.',
   'Now let us make this useful. You will take tools from a system you already know. You will sort them into groups by what each one may change.':
     'Ab ise kaam ki cheez banate hain. Aap ek jaane-pehchaane system ke tools lenge. Aap unhe groups mein sort karenge, is hisaab se ki har ek kya badal sakta hai.',
-  'Take five tools from a system you know. Put each in one class: read-only, reversible write (a change you can undo), irreversible write (a change you cannot undo), privileged (special power) or prohibited (not allowed at all).':
-    'Kisi jaane-pehchaane system ke paanch tools lijiye. Har ek ko ek class mein rakhiye: read-only, reversible write (aisa change jo undo ho sakta hai), irreversible write (aisa change jo undo nahi ho sakta), privileged (khaas taaqat) ya prohibited (bilkul allowed nahi).',
-  'Tool — class — why':
-    'Tool — class — kyun',
   'The line between reversible and irreversible is where a person should confirm. If a tool was hard to place, give it a smaller scope (a smaller area of power).':
     'Reversible aur irreversible ke beech ki line wahi hai jahan insaan ko confirm karna chahiye. Agar kisi tool ko rakhna mushkil tha, toh use chhota scope dijiye (taaqat ka chhota daayra).',
   'Next, Chapter 28 changes the kind of input: from text to documents, images and audio. The same context and evaluation design stay.':

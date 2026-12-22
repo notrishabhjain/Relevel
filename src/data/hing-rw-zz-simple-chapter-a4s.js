@@ -41,8 +41,6 @@ Object.assign(window.HING = window.HING || {}, {
     '<code>B4</code> mein <code>15600</code> dikhta hai. Ab <code>B2</code> ko <code>450</code> kar dijiye. <code>B4</code> khud <code>23400</code> ho jata hai.',
   'What goes wrong?':
     'Kya galat hota hai?',
-  'Guess first. Someone works out 300 × 52 on a calculator. They type <code>15600</code> into <code>B4</code> instead of the formula. What goes wrong later?':
-    'Pehle andaaza lagaiye. Koi calculator par 300 × 52 nikalta hai. Woh formula ki jagah <code>B4</code> mein <code>15600</code> type kar deta hai. Baad mein kya galat hota hai?',
   'Nothing, until a number changes. When tickets go up to 450, <code>B4</code> still says 15600. Every total built on it is quietly wrong.':
     'Kuch nahi, jab tak koi number na badle. Jab tickets 450 ho jaate hain, <code>B4</code> mein ab bhi 15600 rehta hai. Us par bana har total chupchaap galat ho jata hai.',
   'A total typed by hand is the most common spreadsheet mistake. If a number comes from other numbers, make it a formula.':
@@ -81,10 +79,6 @@ Object.assign(window.HING = window.HING || {}, {
     'Cell mein <em>#DIV/0</em> jaisi galti dikhti hai',
   'The formula divides by zero or by an empty cell. Or it adds a cell that holds words. Check that every cell it points at holds a number.':
     'Formula zero se ya khaali cell se bhaag de raha hai. Ya woh aise cell ko jod raha hai jisme shabd hain. Dekhiye ki jin cells ki taraf woh dikhata hai, un sab mein number hai.',
-  'A model call (one message sent to the model) reads 120 tokens (small pieces of text, like Lego bricks). The model costs ₹20 for every million tokens. Cell <code>B10</code> holds 120, <code>B11</code> holds 20 and <code>B12</code> holds 1000. Write one formula for the cost of 1,000 calls.':
-    'Ek model call (model ko bheja gaya ek message) 120 tokens padhta hai (text ke chhote tukde, Lego ki eent jaise). Model har das lakh tokens ka ₹20 leta hai. Cell <code>B10</code> mein 120 hai, <code>B11</code> mein 20 hai aur <code>B12</code> mein 1000 hai. 1,000 calls ke kharch ka ek formula likhiye.',
-  '=…':
-    '=…',
   '<code>=B10*B12*B11/1000000</code>, which gives <code>2.4</code>, so ₹2.40. Read it as: tokens per call, times the number of calls, times the price per million, divided by a million. Chapter 15 builds a full cost model from exactly this line.':
     '<code>=B10*B12*B11/1000000</code>, jo <code>2.4</code> deta hai, yaani ₹2.40. Ise aise padhiye: har call ke tokens, guna calls ki ginti, guna das lakh ka daam, bhaag das lakh. Chapter 15 bilkul isi line se poora kharch model banata hai.',
   'Now you can read and write the formulas this course uses: a cell address, a formula that starts with <code>=</code>, <code>SUM</code>, a percentage and <code>ROUND</code>. A4 uses them to size the market. Chapter 15 uses them to work out what a feature costs.':

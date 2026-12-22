@@ -203,10 +203,6 @@ Object.assign(window.HING = window.HING || {}, {
     'Do aur baatein jaanna achha hai, par unhe khud likhna zaroori nahi. Ek hai background jobs (woh kaam jo aap kuchh aur karte hue chupchap hota hai). Doosri hai queues, ticket khidki ki line jaisi: kaam tab tak rukta hai jab tak koi use karne ke liye khaali na ho.',
   'Let us test how much you already understand about a real feature.':
     'Chaliye dekhte hain ki aap ek asli feature ke baare mein pehle se kitna samajhte hain.',
-  'Think of the last AI feature you saw in a demo. In plain words, write what its request probably held and what its response probably looked like. Where are you guessing?':
-    'Aakhri AI feature sochiye jo aapne demo mein dekha. Saade shabdon mein likhiye ki uski request mein shayad kya tha aur response kaisa dikhta hoga. Aap kahan andaaza laga rahe hain?',
-  'The request probably contained … The response probably … I am guessing about …':
-    'Request mein shayad yeh tha … Response shayad … Mujhe andaaza lagana pada …',
   'The places where you had to guess are the questions to ask the team that built it. Being able to make that list is the main skill this chapter teaches.':
     'Jahan aapko andaaza lagana pada, wahi sawaal hain jo aapko us team se poochhne chahiye jisne yeh banaya. Yeh list bana paana hi is chapter ka sabse bada skill hai.',
   'A model API call is an ordinary software dependency (something your code leans on). The engineering risk sits in the interfaces, the error handling, the secrets, the retries, the monitoring and the contracts, at least as much as in the model.':

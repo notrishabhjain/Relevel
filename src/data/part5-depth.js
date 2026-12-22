@@ -104,7 +104,7 @@
      "id": "ch215-next",
      "short": true,
      "ph": "“is due”, “is paid”, or something new?",
-     "ask": "Make a guess first. The training text says “the bill is due on monday” and “my loan is due on friday”. Could the model write a sentence that is in neither?",
+     "ask": "The training text says “the bill is due on monday” and “my loan is due on friday”. Could the model write a sentence that is in neither?",
      "reveal": "Yes. It only knows pairs of words, so it can join “the bill is due on” to “friday”, which no sentence said. Run the cell and look for it."
     }
    ],
@@ -290,15 +290,7 @@
    ],
    [
     "try",
-    {
-     "id": "ch215-fix",
-     "mins": 6,
-     "min": 60,
-     "rows": 4,
-     "task": "Pick one place where the model falls short in your project. Choose the fix: a better prompt, retrieval, instruction tuning on your own examples, or distillation into a smaller model. Write why in two lines.",
-     "ph": "Where it falls short: … The fix: … Why: …",
-     "after": "A strong answer names the kind of problem. Missing or changing facts point to retrieval. A steady format or tone points to tuning, and only after a better prompt failed. Cost or speed at scale points to distillation."
-    }
+    {"id": "ch215-fix", "mins": 6, "min": 60, "about": "project", "log": "How to fix the model", "bg": "Your notebook shows where the model still falls short on Bharat Privacy Guard. There are four possible fixes.", "task": "Pick one weak spot and choose its fix.", "f": [["Where it falls short"], ["The fix", "Better prompt, retrieval, tuning or a smaller model"], ["Why this one"]], "after": "A strong answer names the kind of problem. Missing or changing facts point to retrieval. A steady format or tone points to tuning, and only after a better prompt failed. Cost or speed at scale points to distillation."}
    ],
    [
     "h",
@@ -450,7 +442,7 @@
      "id": "ch225-batch",
      "short": true,
      "ph": "About the same, or 32 times slower?",
-     "ask": "Make a guess first. The same GPU now serves 32 users at once instead of one. Is each user’s speed about the same, or 32 times slower?",
+     "ask": "The same GPU now serves 32 users at once instead of one. Is each user’s speed about the same, or 32 times slower?",
      "reveal": "About the same, at first. One read of the weights serves every request in the batch, so the extra users share the cost of the slow part. The notes each user keeps do add up, which the calculator below shows."
     }
    ],
@@ -541,15 +533,7 @@
    ],
    [
     "try",
-    {
-     "id": "ch225-host",
-     "mins": 8,
-     "min": 60,
-     "rows": 4,
-     "task": "Fill the calculator with your project’s model and traffic: requests a day, tokens for each, and the API price you pay now. Write the hosted cost per million tokens next to the API price, and the share of the day the GPU would be busy.",
-     "ph": "Model: … Hosted: ₹… per million at …% busy. API: ₹… per million. Verdict: …",
-     "after": "A strong answer shows the busy share. Most early products are busy for minutes a day, so the API wins on cost. Hosting needs a reason beyond price, such as data that must stay inside, written down."
-    }
+    {"id": "ch225-host", "mins": 8, "min": 60, "about": "project", "bg": "You could rent a GPU and run the model yourself, or keep paying for an API. The calculator above gives you both prices.", "task": "Fill in the calculator for Bharat Privacy Guard and write the result.", "f": [["Requests a day, and tokens for each"], ["Our own GPU: ₹ per million tokens, and % of the day busy"], ["API: ₹ per million tokens"], ["My choice"]], "after": "A strong answer shows the busy share. Most early products are busy for minutes a day, so the API wins on cost. Hosting needs a reason beyond price, such as data that must stay inside, written down."}
    ],
    ["h", "When the model runs on the phone"],
    ["p", "There is a third place to run a model: on the user’s own device. This is <strong>on-device AI</strong>, also called edge AI. The words never leave the phone. It works with no signal. And you pay nothing for each call."],
@@ -781,7 +765,7 @@
      "id": "ch265-refuse",
      "short": true,
      "ph": "Runs it, crashes, or refuses?",
-     "ask": "Make a guess first. A model asks for a tool called send_email, which is not in TOOLS. Will the loop run it, crash, or refuse and carry on?",
+     "ask": "A model asks for a tool called send_email, which is not in TOOLS. Will the loop run it, crash, or refuse and carry on?",
      "reveal": "It refuses and carries on. The loop only runs names in TOOLS, writes the refusal into the record, and the model sees it on the next step. A rule in code holds even when the model asks politely.",
      "ladder": [
       [
@@ -917,15 +901,7 @@
    ],
    [
     "try",
-    {
-     "id": "ch265-runs",
-     "mins": 6,
-     "min": 60,
-     "rows": 4,
-     "task": "Run the agent on three messages of your own: one plain, one with two numbers, and one that tempts it toward a tool it does not have. For each, write the steps, where it stopped and why.",
-     "ph": "Message 1: … steps, stopped because … Message 2: … Message 3: …",
-     "after": "A strong answer names the limit that stopped each run: finish, a refusal, or the step budget. If a run stopped on the budget, the stand-in looped. A real model can do the same, which is why the budget exists."
-    }
+    {"id": "ch265-runs", "mins": 6, "min": 60, "about": "project", "bg": "Your agent is ready in the notebook. Send it three messages of your own and watch where it stops.", "task": "For each message, write the steps it took and why it stopped.", "f": [["A plain message"], ["A message with two numbers"], ["A message that asks for a tool it does not have"]], "after": "A strong answer names the limit that stopped each run: finish, a refusal, or the step budget. If a run stopped on the budget, the stand-in looped. A real model can do the same, which is why the budget exists."}
    ],
    [
     "h",
@@ -1126,7 +1102,7 @@
      "id": "ch268-undo",
      "short": true,
      "ph": "Ask first, or act and offer undo?",
-     "ask": "Make a guess first. The agent wants to add a private note to a ticket, then email the customer. Which one needs a yes before it runs?",
+     "ask": "The agent wants to add a private note to a ticket, then email the customer. Which one needs a yes before it runs?",
      "reveal": "The email. The note can be removed, so the agent adds it and offers undo for a while. The email cannot be called back once it reaches the customer, so a person approves the exact text first. An Undo button on a sent email would promise what the screen cannot do.",
      "ladder": [
       [
@@ -1202,15 +1178,7 @@
    ],
    [
     "try",
-    {
-     "id": "ch268-ux",
-     "mins": 8,
-     "min": 60,
-     "rows": 5,
-     "task": "Take one task your agent does, or the one from Chapter 26.5. List every action it can take. For each, write whether it can be put back, reversed for a while, or never taken back, and what the screen does: show it, offer undo, or ask first. Then write the one notice a person gets when the agent needs them.",
-     "ph": "find_pii: only reads, just show it. save_note: can be put back, undo for 30 s. send_reply: … Notice: …",
-     "after": "A strong answer asks first only for what cannot be taken back, and puts the exact text or amount on that card. It never offers undo on a sent message. Its one notice names the decision, the deadline, and what happens if nobody answers."
-    }
+    {"id": "ch268-ux", "mins": 8, "min": 60, "about": "project", "bg": "Your agent can do several things for a user. Some can be undone, and some cannot. The screen should treat them differently.", "task": "Sort the agent’s actions into three groups.", "f": [["Just show it", "It only reads, nothing changes"], ["Offer undo", "It can be put back for a while"], ["Ask first", "It can never be taken back"], ["The one notice when it needs a person"]], "after": "A strong answer asks first only for what cannot be taken back, and puts the exact text or amount on that card. It never offers undo on a sent message. Its one notice names the decision, the deadline, and what happens if nobody answers."}
    ],
    [
     "h",

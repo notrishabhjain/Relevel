@@ -75,8 +75,6 @@ Object.assign(window.HING = window.HING || {}, {
     'Bees laakh tokens mein hamara corpus aayega hi nahi',
   'Retrieval is more accurate than long context in all cases':
     'Retrieval har haal mein long context se zyada sahi hai',
-  'Put these in order. Start with the spot where a model finds a fact most reliably in a long context.':
-    'Inhein kram mein lagaiye. Us jagah se shuru kijiye jahan model lambe context mein kisi fact ko sabse bharosemand tareeke se dhundta hai.',
   'Facts at the edges are found far more reliably than facts in the middle. The start and the end stay clear, and the middle sags. This is called the “lost in the middle” pattern. It gets worse as the total length grows.':
     'Kinaron ke facts beech ke facts se kahin zyada bharosemand tareeke se milte hain. Shuru aur ant saaf rehte hain, beech dhheela pad jaata hai. Ise “lost in the middle” pattern kehte hain. Kul lambai badhne par yeh aur bigadta hai.',
   'At 5% depth (near the start)':
@@ -211,8 +209,6 @@ Object.assign(window.HING = window.HING || {}, {
     'System prompt mein “never invent details” jodna',
   'Requiring a word-for-word supporting quote that can be checked against the source':
     'Ek word-for-word supporting quote maangna jise source ke saamne check kiya ja sake',
-  'Why can’t you put the whole corpus (all your documents) into every envelope? Pick the two independent reasons.':
-    'Poora corpus (aapke saare documents) har envelope mein kyon nahin daal sakte? Do alag kaaran chuniye.',
   'It comes down to space and money. Even the part that fits gives worse answers when most of it is irrelevant.':
     'Baat jagah aur paise ki hai. Jo hissa fit bhi ho jaaye, uska zyadatar bekaar hone par jawaab kharab aate hain.',
   'It would be slow, and users dislike waiting':
@@ -369,8 +365,6 @@ Object.assign(window.HING = window.HING || {}, {
     'Uske liye chunks pehle sort hone chahiye',
   'It can only process 50 items technically':
     'Woh technically sirf 50 items hi sambhal sakta hai',
-  'Which technique fixes the orphan chunk you counted during chunking?':
-    'Chunking ke dauraan jis orphan chunk ko aapne ginaa, use kaun si technique theek karti hai?',
   'The orphan becomes easy to find, because its address moves to the right neighbourhood. It costs one cheap call per chunk when you index. It costs nothing when a user asks.':
     'Orphan dhundhna aasaan ho jaata hai, kyunki uska pata sahi mohalle mein chala jaata hai. Index karte waqt har chunk par ek sasti call lagti hai. Jab user poochta hai tab kuch nahin lagta.',
   'Contextual retrieval: a generated situating sentence added before embedding':
@@ -387,8 +381,6 @@ Object.assign(window.HING = window.HING || {}, {
     'Reasoning on karna',
   'Increasing chunk size':
     'Chunk ka size badhana',
-  'Your corpus holds both the 2024 and the 2026 versions of a policy. Which technique saves you?':
-    'Aapke corpus mein ek policy ke 2024 aur 2026 dono versions hain. Kaun si technique aapko bachati hai?',
   'No embedding model can tell that a rule has been repealed (cancelled). Semantic similarity will happily return the old text with a high, confident score. This is ordinary database work, and it beats every clever technique here.':
     'Koi embedding model nahin bata sakta ki rule radd (cancel) ho chuka hai. Semantic similarity khushi se purana text ooche, pakke score ke saath lauta degi. Yeh aam database ka kaam hai, aur yeh yahan har chalaak technique ko harata hai.',
   'A better embedding model':
@@ -571,8 +563,6 @@ Object.assign(window.HING = window.HING || {}, {
     'Ek nishaana laga hua ilaaj',
   'Measured improvement':
     'Naapa hua sudhaar',
-  'Why does the book ask you to write down a prediction before every measurement?':
-    'Kitaab har naap se pehle ek andaza likhne ko kyon kehti hai?',
   'Most people guess too high, often by a lot. Having that gap on record stops a slick demo from deciding things while you are in the room.':
     'Zyadatar log bahut ooncha andaza lagaate hain, aksar kaafi. Us farq ko likh kar rakhne se ek chamakdaar demo aapke kamre mein rehte hue faisla nahin kar paata.',
   'To make the exercise take longer':
@@ -595,8 +585,6 @@ Object.assign(window.HING = window.HING || {}, {
     'Andaaza lagane ke liye aasaan cheezein chuniye',
   'Conclude the systems are underperforming':
     'Nateeja nikaaliye ki systems kharaab kaam kar rahe hain',
-  'You predicted 8 of 9 questions would retrieve a correct chunk at k=3. You measured 6. Write the one sentence this gap earns you.':
-    'Aapne andaza lagaya ki k=3 par 9 mein se 8 sawaal sahi chunk laayenge. Aapne 6 naape. Is farq se jo ek vaakya aapne kamaya, use likhiye.',
   'Something like: “I over-predicted retrieval quality by 22 percentage points on documents I know well. So my gut feel about whether a demo is working cannot be trusted. I will not accept a demo as evidence again.” Strong answers name the size of the gap, its direction, and a change in behaviour. They do not stop at “I was wrong.”':
     'Kuch is tarah: “Maine un documents par, jinhein main achhe se jaanta hoon, retrieval quality ka andaza 22 percentage points zyada lagaya. Isliye demo chal raha hai ya nahin, is par meri andaaz-bhari bhavna par bharosa nahin kiya ja sakta. Main ab demo ko saboot nahin maanunga.” Majboot jawaab farq ka size, uski disha aur vyavhaar mein badlaav batate hain. Woh sirf “main galat tha” par nahin rukte.',
 });

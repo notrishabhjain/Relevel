@@ -70,7 +70,7 @@ window.ITEMS4 = [
   'The onboarding tour'],2,
  'Every system looks good when it works. Trust depends on what happens when it cannot answer. A system that says “I don’t have that” and offers a route to a person earns more trust than one that always makes something up. Teams design this screen last, or not at all. That is why many AI features feel unreliable even with good average accuracy.'],
 
-['I149','S32',3,'judge','Write the interface contract for an AI feature you know. What does it show when it is confident, and when it is not? What can the user do when it is wrong? What does the feature still do when the AI is switched off?',
+['I149','S32',3,'judge','Plan the screen of Bharat Privacy Guard for four moments: it is sure, it is not sure, it is wrong, and the AI is switched off. What does the user see or do in each?',
  null,
  'A strong answer treats uncertainty as a design input, not an engineering embarrassment. Confident: show the answer with citations that open, and an action the user can take right there. Not confident: show the evidence first, with the answer as a draft. Or ask a clarifying question instead of guessing. Never give it the same look as a confident answer. Wrong: give an edit path that captures the expected answer and the evidence. It must be faster than doing the task by hand, and it feeds the failure taxonomy. Switched off: the feature falls back to something that still works. Examples are search without generated answers, a form without extraction, or a queue without routing. A kill switch (the off button) is usable only if a working product sits underneath it.']
 

@@ -31,8 +31,6 @@ Object.assign(window.HING = window.HING || {}, {
     'Iski jagah template ki tarah kholiye',
   'Decision Log':
     'Decision Log',
-  'Every decision you would not want to re-argue':
-    'Har woh faisla jis par aap dobara behas nahi karna chahenge',
   '+ Log a decision':
     '+ Ek decision likhiye',
   'Failure Log':

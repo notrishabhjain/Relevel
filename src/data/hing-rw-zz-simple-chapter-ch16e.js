@@ -273,10 +273,6 @@ Object.assign(window.HING = window.HING || {}, {
     'Wajah aapki screen ka font hai, code nahi. Hindi sentence sirf data hai, aur finding phir bhi kaam karti hai.',
   'Now try writing that third answer yourself.':
     'Ab woh teesra jawaab aap khud likhkar dekhiye.',
-  'Write the sentence that stops a release. Not a policy: the real sentence, with numbers, that you would say in the meeting.':
-    'Woh sentence likhiye jo release rokta hai. Policy nahi: asli sentence, numbers ke saath, jo aap meeting mein bolenge.',
-  'We are not shipping because …':
-    'Hum ship nahi kar rahe kyunki …',
   'If your sentence has the word "seems", it will not stop anything. Thresholds stop releases. Impressions do not.':
     'Agar aapke sentence mein "lagta hai" jaisa word hai, toh woh kuch nahi rokega. Release thresholds rokte hain. Impressions nahi.',
   'Next, in Chapter 30, you will see how to keep watching the system once it is live.':

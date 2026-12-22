@@ -275,10 +275,6 @@ Object.assign(window.HING = window.HING || {}, {
     'Jis safeguard ko kisi ne test nahi kiya, woh sirf kaagaz par hai, jaise woh aag-nikaas jise kisi ne kholkar nahi dekha. Har safeguard ke saath woh test likhiye jo saabit kare ki woh kaam karta hai, aur use chalaiye.',
   'Try this with something from your own workplace.':
     'Yeh apne hi workplace ki kisi cheez ke saath try kijiye.',
-  'Pick one control your organisation says it has. Write what evidence would prove it works, and whether that evidence exists.':
-    'Ek aisa control chuniye jo aapka organisation kehta hai ki uske paas hai. Likhiye ki kaun sa evidence saabit karega ki woh kaam karta hai, aur woh evidence hai ya nahi.',
-  'The control … the evidence would be … it exists / does not exist because …':
-    'Control … evidence yeh hoga … woh hai / nahi hai kyunki …',
   'The gap between what is claimed and the evidence is your real risk. A risk register is there to track that gap.':
     'Jo kaha gaya hai aur evidence ke beech ka gap hi aapka asli risk hai. Risk register isi gap ko dekhne ke liye hota hai.',
   'Next, in Chapter 32, you will turn this technical system into a product specification, a recipe card for the product.':

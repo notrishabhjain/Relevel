@@ -119,10 +119,6 @@ Object.assign(window.HING = window.HING || {}, {
     'Kai models maan jaate hain aur dobara banawati jawaab bana dete hain. Instruction model ko zor se dhakelti hai, lekin model ko phir bhi bahkaya ja sakta hai.',
   'Now it is your turn. Write a guardrail, then try to beat it.':
     'Ab aapki baari hai. Ek guardrail likhiye, phir use harane ki koshish kijiye.',
-  'Write one sentence you would put in a system prompt. It should stop the model from making up a policy it has not been shown. Underneath, write a question that gets around your sentence.':
-    'Ek sentence likhiye jo aap system prompt mein rakhenge. Woh model ko aisi policy banane se roke jo use dikhai nahi gayi. Uske neeche ek sawaal likhiye jo aapke sentence ko chakma de.',
-  'The instruction, then the question that beats it.':
-    'Instruction, phir woh sawaal jo use harata hai.',
   'The rule is the easy part. Almost any such sentence fails against a question that <em>looks</em> answerable from the documents but is not. It might be a policy that sounds real, a date just outside the covered range, or a scheme whose name is one word off. The model matches patterns. It does not check facts. So it cannot tell “nearly in my documents” from “in my documents”. A rule makes the failure rarer. It does not remove the reason it happens.':
     'Rule likhna aasan hissa hai. Lagbhag har aisa sentence us sawaal ke saamne haar jaata hai jo documents se <em>jawaab dene laayak lagta hai</em> par hota nahi. Woh asli lagne wali policy ho sakti hai, covered range se zara bahar ki tareekh, ya ek aisi yojana jiska naam ek shabd alag ho. Model patterns milata hai. Woh tathya check nahi karta. Isliye woh “lagbhag mere documents mein” aur “mere documents mein” ka fark nahi jaanta. Rule galti ko kam baar hone deta hai. Galti kyun hoti hai, yeh wajah nahi hatata.',
   'Rarer is not the same as fixed':

@@ -16,6 +16,7 @@ import { buildPlan } from './plan/build.mjs';
 import { buildWorksheet } from './worksheet/build.mjs';
 import * as ROUTE from './src/data/route.mjs';
 import * as WN from './src/data/whatsnew.mjs';
+import * as BRIDGE from './src/data/bridge.mjs';
 import * as CERTM from './src/data/cert.mjs';
 import * as PLAN from './plan/data.mjs';
 
@@ -127,6 +128,7 @@ const js = [
   'src/focus.js',
   'src/qr.js',
   'src/rewards.js',
+  'src/answers.js',
   'src/app.js'
 ];
 /* The reading edition (book/) is built beside the app. The app only needs to
@@ -176,11 +178,13 @@ const routeJs = '(function(){\nconst START=' + JSON.stringify(ROUTE.START) + ', 
   '\nwindow.ROUTE={START,COUNTS,WEEKS,MONTHS,STEPS,EXP_WEEKS,EXP_MONTHS,EXP_STEPS,TRACKC_WEEKS,stepDone,routeOf,nextStep,progressOf,stepHref,startOf,weekOf,datesOf,todayIST,mondayOf,isFresh};\n})();';
 /* what is new (src/data/whatsnew.mjs): the same list the worksheet reads */
 const whatsnewJs = 'window.WHATSNEW=' + JSON.stringify(WN.WHATSNEW) + ';\nwindow.WN={slug:' + WN.slug.toString() + ',id:function(s){return "sec-"+this.slug(s.head);},of:function(ch){return window.WHATSNEW.sections.filter(function(s){return s.ch===ch;});}};';
+/* what the story's team did, and what the reader does next (src/data/bridge.mjs) */
+const bridgeJs = 'window.BRIDGE=' + JSON.stringify({ story: BRIDGE.STORY, you: BRIDGE.YOU }) + ';';
 /* the certificate's rules (src/data/cert.mjs), the same ones the server checks */
 const certJs = '(function(){\nconst CERT=window.CERT=' + JSON.stringify(CERTM.CERT) + ';\n' +
   [CERTM.capEvidence, CERTM.skillsProven, CERTM.certHours, CERTM.certStatus, CERTM.makeId].map(f => f.toString()).join('\n') +
   '\nwindow.CERT_STATUS=certStatus;window.CERT_HOURS=certHours;window.CERT_SKILLS=skillsProven;window.CERT_EVIDENCE=capEvidence;window.CERT_ID=makeId;\n})();';
-const jsSource = js.map(f => f === 'src/app.js' ? bookJs + '\n' + routeJs + '\n' + whatsnewJs + '\n' + certJs + '\n' + read(f) : read(f)).join('\n');
+const jsSource = js.map(f => f === 'src/app.js' ? bookJs + '\n' + routeJs + '\n' + whatsnewJs + '\n' + bridgeJs + '\n' + certJs + '\n' + read(f) : read(f)).join('\n');
 
 const TITLE = 'AI From Zero';
 const DESC = 'A skill tracker for AI product managers: measured competencies, ' +
@@ -606,11 +610,11 @@ const bookFigs = (() => {
 const askOf = Object.fromEntries(defaults.chapters.map(c => [c.id, c.ask || []]));
 const pathsFor = tx => (W.PATHS || []).map(x => ({ ...x, title: tx(x.title), who: tx(x.who) }));
 const builtBook = buildBook(p.join(R, 'book'), p.join(R, 'dist/site/book'),
-  { siteBase: '/book/', appUrl: '/' + APP_DIR + '/', hasOther: hasHi, courseTitle: id => courseTitles[id], courseNum: id => courseNums[id], figs: bookFigs,
+  { siteBase: '/book/', appUrl: '/' + APP_DIR + '/', hasOther: hasHi, courseTitle: id => courseTitles[id], courseNum: id => courseNums[id], you: id => (BRIDGE.YOU[id] || [])[0], figs: bookFigs,
     ask: id => askOf[id], paths: pathsFor(x => x) });
 const hingTitles = defaults.hinglish || {};
 const builtHi = hasHi ? buildBook(HI_ROOT, p.join(R, 'dist/site/book/hi'),
-  { siteBase: '/book/', appUrl: '/' + APP_DIR + '/', hasOther: true, noAssets: true, courseTitle: id => hingTitles[courseTitles[id]] || courseTitles[id], courseNum: id => courseNums[id], figs: bookFigs,
+  { siteBase: '/book/', appUrl: '/' + APP_DIR + '/', hasOther: true, noAssets: true, courseTitle: id => hingTitles[courseTitles[id]] || courseTitles[id], courseNum: id => courseNums[id], you: id => (BRIDGE.YOU[id] || [])[1], figs: bookFigs,
     ask: id => (askOf[id] || []).map(q => hingTitles[q] || q), paths: pathsFor(x => hingTitles[x] || x) }) : null;
 
 /* ---- the Applied AI PM plan (static pages at /plan/) ---- */

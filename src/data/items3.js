@@ -31,7 +31,7 @@ window.ITEMS3 = [
  'You cannot add metadata cheaply later. Skipping it at ingestion (when you load the documents) means you will pay for a full re-index later. Usually that happens at the worst moment.'],
 
 /* ---- S14 Error analysis ---- */
-['I125','S14',2,'mcq','Why does the method tell you to write sentences before you assign categories?',
+['I125','S14',2,'mcq','In error analysis, you write a sentence about each failure before you sort them into categories. Why in that order?',
  ['Sentences are easier to store','Categories chosen too early squeeze new failures into old buckets and hide the pattern you haven’t named yet','It produces better documentation','Categories require approval'],1,
  'If you sort as you read, you can only find the kinds of failure you already believed in. The clusters (groups) that surprise you are the valuable ones.'],
 ['I126','S14',3,'mcq','You have a failure taxonomy (your sorted piles of failures) with counts. How should it drive the roadmap (the plan of what comes first, next and later)?',

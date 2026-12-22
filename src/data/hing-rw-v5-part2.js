@@ -77,8 +77,6 @@ Object.assign(window.HING = window.HING || {}, {
     'Bata paana ki aapka schema ab bhi kya nahi pakad sakta, aur use kya pakdega.',
   'Cause a hallucination, then remove it':
     'Hallucination karwaiye, phir use hataiye',
-  'amount: … , decision: … , quote: … , and what happens when the document says nothing':
-    'amount: … , decision: … , quote: … , aur jab document kuch na bole tab kya hoga',
   'Connect it to your RAG system':
     'Ise apne RAG system se jodiye',
   'Return a record from your RAG function':
@@ -103,8 +101,6 @@ Object.assign(window.HING = window.HING || {}, {
     'Loop likhiye',
   'Tool descriptions are code':
     'Tool descriptions bhi code hain',
-  'Description, then the one it gets confused with':
-    'Description, phir woh function jisse woh confuse hota hai',
   'Make a description vague':
     'Description ko vague kijiye',
   'Each step adds cost':
@@ -143,8 +139,6 @@ Object.assign(window.HING = window.HING || {}, {
     'Context engineering',
   'Compare sending everything with retrieval':
     'Sab kuch bhejne ko retrieval se compare kijiye',
-  'instruction … functions … retrieved … history … answer … total … cut first: … which breaks …':
-    'instruction … functions … retrieved … history … answer … total … sabse pehle kaatenge: … kya tootega …',
   'Test what compaction loses':
     'Dekhiye compaction kya kho deta hai',
   'Write the budget: tokens per request, cost per 1,000 requests, and what you would cut first if the bill doubled.':
@@ -187,8 +181,6 @@ Object.assign(window.HING = window.HING || {}, {
     'Teen cheezon par nazar rakhiye',
   'Give a reasoning model the wrong evidence':
     'Reasoning model ko galat evidence dijiye',
-  'Reasoning when … not when … I would know I was wrong if …':
-    'Reasoning tab jab … tab nahi jab … Mujhe pata chalega ki main galat tha agar …',
   'Use reasoning on a trivial task':
     'Ek trivial task par reasoning use kijiye',
   'Find one sentence in your data where reasoning changes nothing but costs several times more.':
@@ -281,8 +273,6 @@ Object.assign(window.HING = window.HING || {}, {
     'Stern instruction-hierarchy',
   'How data gets out':
     'Data bahar kaise nikalta hai',
-  'private data: … outside content: … outward: … remove: … cost: …':
-    'private data: … outside content: … outward: … remove: … cost: …',
   'What it changes, in one line':
     'Yeh kya badalta hai, ek line mein',
   'What helps':

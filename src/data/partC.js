@@ -216,15 +216,7 @@ window.PART8 = [
    ],
    [
     "try",
-    {
-     "id": "c1-raci",
-     "mins": 8,
-     "min": 60,
-     "rows": 5,
-     "task": "Fill in the four AI jobs for your own project. For each one, name the accountable person by role, and one person who is responsible.",
-     "ph": "Golden dataset: A = … , R = … . Eval sign-off: A = … . Upgrade regressions: … . Kill switch: …",
-     "after": "If one person is accountable for all four, the table is a wish, not a plan. If nobody is named for the kill switch, write that down as your biggest risk."
-    }
+    {"id": "c1-raci", "mins": 8, "min": 60, "about": "project", "bg": "In the story, a state department wants the guard in its portal. Rhea makes the team write down who owns what.", "task": "For each AI job, name the role that answers for it and the role that does it.", "f": [["The answer key", "Answers for it: … Does it: …"], ["Saying yes to a release"], ["Checking a new model version"], ["The off switch"]], "after": "If one person is accountable for all four, the table is a wish, not a plan. If nobody is named for the kill switch, write that down as your biggest risk."}
    ],
    [
     "h",
@@ -479,15 +471,7 @@ window.PART8 = [
    ],
    [
     "try",
-    {
-     "id": "c2-card",
-     "mins": 8,
-     "min": 60,
-     "rows": 5,
-     "task": "Write a spike card for the idea you brought: the question, the time box, the threshold, the kill criterion, and what happens in the grey zone.",
-     "ph": "Question: … ? Time box: … days. Yes if ≥ … . Stop if < … . Grey zone: …",
-     "after": "If your threshold has no number, the spike cannot end. If your kill criterion is “we will discuss”, it will never be used."
-    }
+    {"id": "c2-card", "mins": 8, "min": 60, "about": "project", "log": "Spikes and when to stop", "bg": "In the story, the team tests its riskiest idea in five days before it builds anything. Pick the riskiest idea in your project.", "task": "Fill in the spike card.", "f": [["The question"], ["Days allowed"], ["It is a yes if", "At least …"], ["We stop if", "Less than …"], ["What we do in between"]], "after": "If your threshold has no number, the spike cannot end. If your kill criterion is “we will discuss”, it will never be used."}
    ],
    [
     "h",
@@ -731,15 +715,7 @@ window.PART8 = [
    ],
    [
     "try",
-    {
-     "id": "c3-migrate",
-     "mins": 8,
-     "min": 60,
-     "rows": 5,
-     "task": "Your provider says your model will be retired in 90 days. Write the first five lines of your model-migration checklist.",
-     "ph": "1. Pick the candidate model … 2. Run the golden dataset … 3. …",
-     "after": "Good checklists include the prompt, not only the model: a new model often needs the prompt adjusted. They also set a date to switch that leaves time for a canary, well before the old model stops."
-    }
+    {"id": "c3-migrate", "mins": 8, "min": 60, "about": "case", "bg": "Your model provider writes: “We will retire your model in 90 days.” Your live product depends on it.", "task": "Write the first steps you would take, in order.", "f": [["The steps, in order", "1. Pick the new model … 2. Run the answer key …"], ["The date to switch"]], "after": "Good checklists include the prompt, not only the model: a new model often needs the prompt adjusted. They also set a date to switch that leaves time for a canary, well before the old model stops."}
    ],
    [
     "h",
@@ -963,15 +939,7 @@ window.PART8 = [
    ],
    [
     "try",
-    {
-     "id": "c4-record",
-     "mins": 6,
-     "min": 50,
-     "rows": 4,
-     "task": "Pick one job in your project. Write which of the three tools you would use, the number that decided it, and what would make you change your mind.",
-     "ph": "Job: … Tool: … Because: … on … cases. Revisit if: …",
-     "after": "If you could not name a number, you have not measured yet. Run the cheapest option on your golden dataset first: it sets the bar the others must beat."
-    }
+    {"id": "c4-record", "mins": 6, "min": 50, "about": "project", "log": "Which tool for which job", "bg": "In the story, twenty lines of rules beat a model on one job. Look at one job inside Bharat Privacy Guard the same way.", "task": "Choose the tool for that job: fixed rules, a classic model or a language model.", "f": [["The job"], ["The tool I choose"], ["The number that decided it"], ["What would change my mind"]], "after": "If you could not name a number, you have not measured yet. Run the cheapest option on your golden dataset first: it sets the bar the others must beat."}
    ],
    [
     "h",
@@ -1927,15 +1895,7 @@ window.PART8 = [
    ],
    [
     "try",
-    {
-     "id": "c8-weak",
-     "mins": 10,
-     "min": 80,
-     "rows": 5,
-     "task": "Read your plan as a sceptical finance secretary. Write the one question you are most afraid they will ask, and your answer with evidence.",
-     "ph": "Their question: … My answer: … The evidence: …",
-     "after": "If your answer has no number in it, the evidence is missing. Go back to the template that should hold it."
-    }
+    {"id": "c8-weak", "mins": 10, "min": 80, "about": "case", "bg": "You have just filled in a delivery plan for a state portal. The finance secretary reads it and looks for the weak spot.", "task": "Write the question you fear most, and answer it.", "f": [["Their question"], ["My answer"], ["The proof"]], "after": "If your answer has no number in it, the evidence is missing. Go back to the template that should hold it."}
    ],
    [
     "h",

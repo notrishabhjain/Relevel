@@ -77,10 +77,6 @@ Object.assign(window.HING = window.HING || {}, {
     'Conversation ek list hai jisme ek dictionary hai: user ka ek akela message.',
   'That is the whole of it. Every model call in this course has this shape. Only the words inside change.':
     'Bas itna hi hai. Is course ki har model call ka yahi shape hai. Sirf andar ke shabd badalte hain.',
-  'Write, in plain words, what this line would show: <code>print(response.usage.prompt_tokens)</code>':
-    'Saadhe shabdon mein likhiye ki yeh line kya dikhayegi: <code>print(response.usage.prompt_tokens)</code>',
-  'One sentence.':
-    'Ek sentence.',
   'Three shapes you will meet later':
     'Teen shapes jo aapko baad mein milenge',
   'A loop, a check and a recipe':
@@ -163,8 +159,6 @@ Object.assign(window.HING = window.HING || {}, {
     'Abhi kyun',
   'Next on your route':
     'Raaste par agla kadam',
-  'three lines in your notepad':
-    'notepad mein teen lines',
   'To read, not to run yet':
     'Padhne ke liye, abhi chalaane ke liye nahi',
   'Each week reads a story from the book, then does the lesson here that practises it, the same day or the next. Month 1 is the product half, with no code and nothing to install. On a day when ten minutes feels like too much, do one page and tick it anyway.':
@@ -217,8 +211,6 @@ Object.assign(window.HING = window.HING || {}, {
     'Nahi. Purani line abhi bhi history mein hai, pehle commit mein. Jo bhi repository khol sakta hai, use wahan dhoondh sakta hai.',
   'What never goes in':
     'Kya kabhi andar nahi jaata',
-  'One short line.':
-    'Ek chhoti line.',
   'Much later, Chapter 21 shows how engineers do the same thing from their own computer, with a tool called Git. Until then, the website is all you need.':
     'Kaafi baad mein, Chapter 21 dikhata hai ki engineers yahi kaam apne computer se Git naam ke tool se kaise karte hain. Tab tak aapko sirf website chahiye.',
   'Spreadsheet basics: the formulas this course uses':
@@ -247,8 +239,6 @@ Object.assign(window.HING = window.HING || {}, {
     '<code>F2</code> mein un firms ki ginti likhiye jinhe yeh problem hai, jaise <code>9000</code>.',
   'In <code>F3</code> type what one firm would pay in a year, in rupees, for example <code>120000</code>.':
     '<code>F3</code> mein likhiye ki ek firm saal mein kitne rupaye degi, jaise <code>120000</code>.',
-  '=…':
-    '=…',
 
   /* the worksheet, linked from the route page and the sidebar */
   'The worksheet':

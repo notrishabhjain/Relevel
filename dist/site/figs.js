@@ -12,7 +12,7 @@ window.FIGDATA = Object.assign(window.FIGDATA || {}, {
       { l: ['Do the chapter', 'Chapter kijiye'], ic: 'code', d: ['The app chapter makes you practise it, step by step.', 'App ka chapter aapse ise step by step practice karwata hai.'] },
       { l: ['Answer the boxes', 'Boxes ke jawaab dijiye'], ic: 'pen', d: ['Guess first, then check. Wrong guesses teach the most.', 'Pehle andaaza, phir jaanch. Galat andaaze sabse zyada sikhate hain.'] },
       { l: ['Build the project step', 'Project ka step banaiye'], ic: 'tool', d: ['Each chapter adds one piece to the one project you carry to the end.', 'Har chapter us ek project mein ek hissa jodta hai jo aap ant tak le jaate hain.'] },
-      { l: ['Look back', 'Peechhe dekhiye'], ic: 'loop', d: ['Three lines in your notepad: what made sense, what did not, one question.', 'Notepad mein teen lines: kya samajh aaya, kya nahi, ek sawaal.'] }
+      { l: ['Look back', 'Peechhe dekhiye'], ic: 'loop', d: ['Three short boxes: what made sense, what did not, one question.', 'Teen chhote box: kya samajh aaya, kya nahi, ek sawaal.'] }
     ],
     cap: ['Tap a step, or press Play to walk the week.', 'Kisi step par tap kijiye, ya hafta dekhne ke liye Play dabaiye.'] },
 
@@ -1421,7 +1421,7 @@ window.FIGPLACE = Object.assign(window.FIGPLACE || {}, {
       '<marker id="' + uid + 'b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fx-ah on"/></marker></defs>';
   }
   function svg(W, H, body, uid, label) {
-    return '<svg class="fx-svg" viewBox="0 0 ' + W + ' ' + Math.ceil(H) + '" width="' + W + '" height="' + Math.ceil(H) + '" role="img" aria-label="' + esc(label) + '">' + defs(uid) + body + '</svg>';
+    return '<svg class="fx-svg" viewBox="0 0 ' + W + ' ' + Math.ceil(H) + '" width="' + W + '" height="' + Math.ceil(H) + '" role="' + (/role="button"/.test(body) ? 'group' : 'img') + '" aria-label="' + esc(label) + '">' + defs(uid) + body + '</svg>';
   }
   /* Indian grouping for rupees, and the units the course talks in */
   function fmt(v, f) {
@@ -1980,7 +1980,7 @@ window.FIGPLACE = Object.assign(window.FIGPLACE || {}, {
   var CSS = '.fx{--fi:var(--ink,#1d2125);--fm:var(--muted,#6b7268);--fl:var(--rule,#cfd3cb);--fb:var(--fx-bg,var(--raised,var(--card,#f6f7f4)));--fs:var(--fx-sunk,var(--sunk,var(--panel,#e6e9e3)));' +
     '--fa:var(--fx-accent,var(--accent,#1F6F5C));--fa2:var(--fx-accent2,var(--accent2,var(--amber,#8a6212)));--fr:var(--red,#b33a2b);--fg:var(--good,var(--verified,#2c7a4b));' +
     'margin:1.6rem 0;padding:.9rem 1rem .8rem;border:1px solid var(--fl);border-radius:10px;background:var(--fb);color:var(--fi);font-family:var(--sans,system-ui,sans-serif);line-height:1.45}' +
-    '.fx-head{display:flex;gap:.6rem;align-items:baseline;margin:0 0 .6rem;font-size:.98rem}.fx-head .fx-k{white-space:nowrap;flex:none;font:600 .68rem/1 var(--mono,ui-monospace,monospace);text-transform:uppercase;letter-spacing:.08em;color:var(--fa)}' +
+    '.fx-head{display:flex;gap:.6rem;align-items:baseline;margin:0 0 .6rem;font-size:.98rem}.fx-head .fx-k{white-space:nowrap;flex:none;font:600 .68rem/1 var(--mono,ui-monospace,monospace);text-transform:uppercase;letter-spacing:.08em;color:color-mix(in srgb,var(--fa) var(--huemix,100%),#fff)}' +
     '.fx-stage{overflow:hidden}.fx-svg{display:block;max-width:100%;height:auto;margin:0 auto;overflow:visible;font-family:var(--sans,system-ui,sans-serif)}' +
     '.fx-svg text{fill:var(--fi)}.fx-svg .fx-mu{fill:var(--fm)}.fx-svg .fx-num{fill:var(--fm);font-family:var(--mono,monospace)}' +
     '.fx-ln{fill:none;stroke:var(--fm);stroke-width:1.6;opacity:.75;transition:stroke .25s,opacity .25s}.fx-ln.on{stroke:var(--fa);opacity:1;stroke-width:2.2}.fx-back{stroke-dasharray:5 5}.fx-ah{fill:var(--fm)}' +

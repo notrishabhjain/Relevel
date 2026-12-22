@@ -197,10 +197,6 @@ Object.assign(window.HING = window.HING || {}, {
     'Transcript ko quotation marks ke beech paste kijiye aur quotation marks rehne dijiye. Hindi akshar unke andar theek hain.',
   'Try speaker attribution yourself. It raises questions that are not only technical.':
     'Speaker attribution khud try kijiye. Isse aise sawaal uthte hain jo sirf technical nahi hain.',
-  'For a meeting assistant: who said what? How long is the transcript kept? What happens when two people talk at once?':
-    'Ek meeting assistant ke liye: kisne kya kaha? Transcript kitne time tak rakha jaata hai? Jab do log ek saath bolein toh kya hota hai?',
-  'Attribution (who said it) … retention (how long it is kept) … overlapping speech (two voices at once) …':
-    'Attribution (kisne kaha) … retention (kitne time tak rakha jaata hai) … overlapping speech (do awaazein ek saath) …',
   'Speaker attribution looks like a small technical detail, but it acts like a privacy decision.':
     'Speaker attribution chhoti technical baat lagti hai, lekin kaam privacy decision ki tarah karti hai.',
   'Let us pull it together. A PDF is a page with layout. So if you pull out only the words, things are lost without any warning.':

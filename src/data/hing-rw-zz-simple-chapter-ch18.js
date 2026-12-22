@@ -151,10 +151,6 @@ Object.assign(window.HING = window.HING || {}, {
     'Poora document ek baar padhiye. Isme har number aapne apne documents par khud naapa hai. Bahut kam AI PRD yeh keh sakte hain.',
   'The hardest part to write is the acceptance criteria, the rule that says the feature is good enough. Try it now, for a feature you own.':
     'Likhne mein sabse mushkil hissa acceptance criteria hai, woh niyam jo kehta hai feature kaafi accha hai. Ab ek aise feature ke liye try kijiye jo aapka hai.',
-  'Write the acceptance criteria for one feature you own, as numbers, not sentences. What do you measure? On which answer key? At what score? What happens if the number falls below it? Then add the line most specs leave out: what the kill switch turns off, and what the product still does afterwards.':
-    'Apne ek feature ke acceptance criteria numbers mein likhiye, vaakyon mein nahi. Aap kya naapte hain? Kaun si answer key par? Kitne score par? Number usse neeche gira to kya hoga? Phir woh line jodiye jo zyaadatar specs chhod dete hain: kill switch kya band karta hai, aur uske baad product phir bhi kya karta hai.',
-  'metric — answer key — threshold — what happens on breach … kill switch: …':
-    'metric — answer key — seema — seema tootne par kya hoga … kill switch: …',
   'A good answer can be checked by someone who doubts you. It names the answer key and who wrote it. It gives scores as numbers. It gives an action for each time the score falls short: stop the release, tell someone, or switch to a safe mode. The kill-switch line matters because a rollback only goes back to the old code. That does not help when both versions share the same bad behaviour.':
     'Accha jawaab woh hai jise shak karne wala bhi jaanch sake. Usme answer key ka naam aur use kisne likha woh hota hai. Score numbers mein hote hain. Score kam padne par har baar ek kaam likha hota hai: release rokiye, kisi ko batayiye, ya safe mode par jaiye. Kill switch ki line isliye zaroori hai kyunki rollback sirf purane code par jaata hai. Jab dono versions mein wahi bura vyavahaar ho, to isse madad nahi milti.',
   'Plan for the day your model is retired':

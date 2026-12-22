@@ -53,8 +53,6 @@ Object.assign(window.HING = window.HING || {}, {
     'Aap apne <strong>status codes</strong> jaante hain: 200 matlab kaam ho gaya, 4xx matlab request galat thi, aur 5xx matlab server fail hua.',
   'You can write a test that fails on purpose, so you know it really does check something.':
     'Aap aisa test likh sakte hain jo jaan-boojh kar fail ho, taaki aapko pata chale ki woh sach mein kuch check karta hai.',
-  'The request probably contained … The response probably … I am guessing about …':
-    'Request mein shayad yeh tha … Response shayad … Mujhe andaaza lagana pada …',
   'Summary':
     'Summary',
   'Build the test harness and keep it in Git':
@@ -127,8 +125,6 @@ Object.assign(window.HING = window.HING || {}, {
     'Reasoning level',
   'Context size':
     'Context size',
-  'Write the one sentence you would say if a stakeholder asked you to switch to the model that just topped a leaderboard.':
-    'Woh ek sentence likhiye jo aap tab kahenge jab koi stakeholder aapse us model par switch karne ko kahe jo abhi leaderboard par sabse upar aaya hai.',
   'Before we switch, …':
     'Switch karne se pehle, …',
   'Choose the model, with a back-up, and write it on one page':
@@ -185,8 +181,6 @@ Object.assign(window.HING = window.HING || {}, {
     'Context failure clinic',
   'Memory is an architecture choice':
     'Memory ek architecture choice hai',
-  'instructions … history … retrieved … tool output … remove first: …':
-    'instructions … history … retrieved … tool output … sabse pehle hataayenge: …',
   'Most people remove history first and evidence last. If your order is different, write down why. That reasoning is the design.':
     'Zyadatar log history pehle hataate hain aur evidence sabse aakhir mein. Agar aapka order alag hai, toh likhiye kyun. Wahi reasoning design hai.',
   'Plan exactly what the model gets to see':
@@ -267,8 +261,6 @@ Object.assign(window.HING = window.HING || {}, {
     '<strong>Kya hamne sahi chunk dhoondha?</strong> Isme keyword search, meaning search, query rewriting aur reranking aate hain.',
   '<strong>Can we show where the answer came from?</strong> This covers chunk IDs, citations, and what happens when there is no answer.':
     '<strong>Kya hum dikha sakte hain ki jawaab kahan se aaya?</strong> Isme chunk IDs, citations, aur yeh aata hai ki jawaab na ho toh kya hota hai.',
-  'At 10am … then … by …':
-    'Subah 10 baje … phir … tak …',
   'Draw the gateway on one page':
     'Gateway ko ek page par banaiye',
   'Add who may do what: who can change a rule, who can read the logs, and who can switch the gateway off. Mark where the permission check happens.':
@@ -329,10 +321,6 @@ Object.assign(window.HING = window.HING || {}, {
     'Tool jo bhi badalta hai, woh saaf likha hua hai.',
   'You have thought about idempotency, which means what happens if the call runs twice.':
     'Aapne idempotency ke baare mein socha hai, matlab yeh ki call do baar chale toh kya hoga.',
-  'List the tools you would give a support assistant. Then cross out every tool where a fixed rule would choose correctly more than 95% of the time.':
-    'Un tools ki list banaiye jo aap ek support assistant ko denge. Phir har woh tool kaat dijiye jahan ek fixed rule 95% se zyada baar sahi chunega.',
-  'Tools: … Crossed out: … Left: …':
-    'Tools: … Kaate: … Bache: …',
   'Build a workflow that proposes changes but cannot make risky ones alone':
     'Aisa workflow banaiye jo changes propose kare lekin risky changes akele na kar sake',
   'Decide which actions are risky enough to need approval. For example, letting any ID number through, or deleting a stored copy, always needs approval.':
@@ -407,10 +395,6 @@ Object.assign(window.HING = window.HING || {}, {
     'Router galat raasta chun leta hai',
   'A specialist should take over':
     'Koi specialist ko kaam sambhalna chahiye',
-  'Run the twenty tasks from your Chapter 25 workflow through the agent. Count how many it got right, how many tool calls it made, and what it cost.':
-    'Apne Chapter 25 workflow ke twenty tasks agent se chalaiye. Gin-iye ki usne kitne sahi kiye, kitni tool calls ki, aur cost kitna aaya.',
-  'Correct: … Tool calls: … Cost: … Compared with the workflow: …':
-    'Sahi: … Tool calls: … Cost: … Workflow ke saath compare karke: …',
   'Test a fixed workflow against an agent':
     'Ek fixed workflow ko agent ke saamne test kijiye',
   'Give the agent exactly two tools: the pattern checker and the model-based finder. Write an explicit list of what it may use, and nothing else.':
@@ -457,8 +441,6 @@ Object.assign(window.HING = window.HING || {}, {
     'Ek Agent Interoperability Trust Model.',
   'A standard does not make a tool safe':
     'Standard se tool safe nahi ban jaata',
-  'Tool — class — why':
-    'Tool — class — kyun',
   'Write the tool access policy':
     'Tool access policy likhiye',
   'List every tool or action the gateway or the browser extension would need: read a form field, read a request body, write to a log, call an outside model, replace text, block a request, send an alert.':
@@ -589,8 +571,6 @@ Object.assign(window.HING = window.HING || {}, {
     'Aapko bahut saare evaluation products milenge. Har ek teen sawaalon mein se kisi ek ka jawaab bech raha hota hai.',
   'Now try writing that third answer yourself.':
     'Ab woh teesra jawaab aap khud likhkar dekhiye.',
-  'We are not shipping because …':
-    'Hum ship nahi kar rahe kyunki …',
   'Build the release gate':
     'Release gate banaiye',
   'Scores at three levels.':
@@ -639,8 +619,6 @@ Object.assign(window.HING = window.HING || {}, {
     'Kaun se alerts ko kisi insaan ko jagana chahiye, aur kaun se sirf watch hone chahiye?',
   'Cost is an architecture metric':
     'Cost ek architecture metric hai',
-  '1 … 2 … 3 …':
-    '1 … 2 … 3 …',
 
   /* ---- ch18s: Security and governance: controls around an untrusted model ---- */
   'Security and governance: controls around an untrusted model':
@@ -721,10 +699,6 @@ Object.assign(window.HING = window.HING || {}, {
     'Har control ko test kijiye',
   'Try this with something from your own workplace.':
     'Yeh apne hi workplace ki kisi cheez ke saath try kijiye.',
-  'Pick one control your organisation says it has. Write what evidence would prove it works, and whether that evidence exists.':
-    'Ek aisa control chuniye jo aapka organisation kehta hai ki uske paas hai. Likhiye ki kaun sa evidence saabit karega ki woh kaam karta hai, aur woh evidence hai ya nahi.',
-  'The control … the evidence would be … it exists / does not exist because …':
-    'Control … evidence yeh hoga … woh hai / nahi hai kyunki …',
   'A test for every control, with the results of those you ran.':
     'Har control ke liye ek test, aur jo tests aapne chalaye unke results.',
 
@@ -809,8 +783,6 @@ Object.assign(window.HING = window.HING || {}, {
     'Human in the loop',
   'Now try writing one of the hardest lines in the spec.':
     'Ab spec ki sabse mushkil lines mein se ek likhkar dekhiye.',
-  'Roll back if …':
-    'Roll back kijiye agar …',
   'List the failures you have really seen in this course.':
     'Un failures ki list banaiye jo aapne is course mein asal mein dekhe.',
   'Design the three screens the tool needs: sure, unsure and error.':
@@ -921,10 +893,6 @@ Object.assign(window.HING = window.HING || {}, {
     '<strong>Pehle se jaaniye ki aap kya karenge</strong> agar provider kal apni terms badal de.',
   'The last habit is easy to say and hard to do. So try it now, on paper.':
     'Aakhri aadat kehna aasaan hai aur karna mushkil. Toh ab ise kaagaz par try kijiye.',
-  'Your provider doubles its price and gives you ninety days’ notice. Write what you would do in the first week.':
-    'Aapka provider apna price double kar deta hai aur aapko 90 din ka notice deta hai. Pehle hafte mein aap kya karenge, woh likhiye.',
-  'Day 1 … by the end of the week …':
-    'Day 1 … hafte ke end tak …',
   'Next, Chapter 34 brings the whole system together in one capstone project.':
     'Aage, Chapter 34 poore system ko ek capstone project mein jodta hai.',
   'Make a ten-slide decision pack':

@@ -331,15 +331,15 @@ await boot(r0.page, '#/ch/ch15b');
 await r0.page.waitForSelector('.chead');
 const tryb = r0.page.locator('.cp-try').first();
 await tryb.scrollIntoViewIfNeeded();
-const reveal = tryb.getByText('Show what a strong answer contains');
+const reveal = tryb.getByText('Compare with a strong answer');
 ok(await reveal.isDisabled(), 'the model answer is locked until you write your own');
-await tryb.locator('textarea').fill('It forgets everything between messages, so we resend the whole conversation each time and pay for it.');
+await tryb.locator('textarea').first().fill('It forgets everything between messages, so we resend the whole conversation each time and pay for it.');
 await r0.page.waitForTimeout(700);
 ok(!(await reveal.isDisabled()), 'writing something unlocks it');
 await reveal.click();
 ok(await tryb.locator('.why').count() === 1, 'and it appears');
 await revisit(r0.page);
-ok((await r0.page.locator('.cp-try').first().locator('textarea').inputValue()).length > 20,
+ok((await r0.page.locator('.cp-try').first().locator('textarea').first().inputValue()).length > 20,
    'what you wrote is still there next time');
 ok(/1 \/ \d+/.test(await text(r0.page, '.cpstrip')),
    'the written answer counts towards its own chapter', await text(r0.page, '.cpstrip'));
@@ -1140,7 +1140,7 @@ console.log('\n— one route: the playbook, the book and the plan agree —');
   await gs.page.waitForFunction(() => window.CONTENT && window.STORE);
   ok(await gs.page.evaluate(() => !!window.STORE.S.steps['t:review-2'] && !!window.STORE.S.read['01-the-number-in-the-chat.html']),
      'a step ticked on the plan, and a chapter read in the book, are in the playbook too');
-  const ch = await gs.page.evaluate(async () => { location.hash = '#/ch/a1'; await new Promise(r => setTimeout(r, 300)); return document.querySelector('.routeline') && document.querySelector('.routeline').textContent; });
+  const ch = await gs.page.evaluate(async () => { location.hash = '#/ch/a1'; for (let i = 0; i < 80 && !/first pass/.test((document.querySelector('.routeline') || {}).textContent || ''); i++) await new Promise(r => setTimeout(r, 100)); return document.querySelector('.routeline') && document.querySelector('.routeline').textContent; });
   ok(/Week 1/.test(ch || '') && /first pass/.test(ch || '') && /Why now/.test(ch || ''), 'a long chapter says it is a first pass on the route, in week 1, and why it comes now', ch);
   await gs.ctx.close();
 }
@@ -1186,6 +1186,47 @@ console.log('\n— one view: each week links the other views, and notes reach th
   const rl = await hv.page.evaluate(() => [...document.querySelectorAll('.routeline a')].map(a => a.getAttribute('href')));
   ok(rl.includes('#/start#week-3') && rl.includes('/plan/#w3') && rl.some(h => /\/book\/05-/.test(h)), 'a playbook chapter links its week, its book chapter and its plan week', JSON.stringify(rl));
   await hv.ctx.close();
+}
+
+console.log('\n— one clear path: the story, then you; every question says what it wants; every answer has one home —');
+{
+  const d = await newDevice(false); const g = d.page;
+  await boot(g, '#/ch/a1'); await g.waitForSelector('.bridge');
+  const br = await text(g, '.bridge');
+  ok(/In the story: Anaya/.test(br) && /Now you: You take the same project/.test(br) && await g.locator('.bridge a[href^="/book/01-"]').count() === 1, 'a chapter opens with what the team did, then what you do', br);
+  const shape = await g.evaluate(async () => { const bad = []; let n = 0; const host = document.createElement('div'); document.body.appendChild(host);
+    const walk = (b, c) => { if (!Array.isArray(b)) return; if (b[0] === 'try') { n++; const e = window.ANSWERS.ask(b[1]); host.appendChild(e);
+      const labels = [...e.querySelectorAll('.wrl .wrn')].map(x => x.textContent);
+      if (!e.querySelector('.askwho') || !e.querySelector('.askbg') || labels.length !== b[1].f.length || labels.some(x => !x) || !e.querySelector('.askgo a')) bad.push(c + ':' + b[1].id); }
+      else b.forEach(x => walk(x, c)); };
+    window.CHAPTERS.forEach(c => { (c.story || []).forEach(b => walk(b, c.id)); }); host.remove(); return { n, bad }; });
+  ok(shape.n >= 77 && !shape.bad.length, 'every writing box says who it is about, gives the background, labels each field and says where the answer goes', JSON.stringify(shape));
+  /* an answer from before the fields existed is not lost */
+  await g.evaluate(() => { window.STORE.S.cp['a1-owned'] = { v: 'My old answer, in one block', at: Date.now() }; window.STORE.flush(); });
+  await boot(g, '#/ch/a1#ask-a1-owned'); await g.waitForSelector('#ask-a1-owned', { state: 'visible' });
+  const box = g.locator('#ask-a1-owned');
+  ok(await box.locator('textarea').first().inputValue() === 'My old answer, in one block', 'an answer written before the fields existed is still there');
+  await box.locator('textarea').nth(0).fill('The payment step had failed two tests.'); await box.locator('textarea').nth(1).fill('I held the launch for two weeks.'); await box.locator('textarea').nth(2).fill('People would have paid twice.');
+  await g.waitForFunction(() => /People would have paid twice/.test((window.STORE.S.cp['a1-owned'] || {}).v || ''));
+  await box.locator('.askgo a[href="#/decisions"]').click(); await g.waitForSelector('.decgroup');
+  ok(/Decisions I owned before this course/.test(await text(g, '.decgroup h2')) && /I held the launch for two weeks/.test(await text(g, '.decentry summary')), 'a decision typed in a chapter is in the Decision log at once, under its heading', await text(g, '.decgroup'));
+  await g.locator('.decentry summary').first().click(); await g.locator('.decentry textarea').nth(1).fill('I held the launch for three weeks.');
+  await g.waitForFunction(() => /three weeks/.test(window.STORE.S.cp['a1-owned'].v));
+  await g.locator('.decnew summary').click(); await g.locator('.decnew textarea').nth(0).fill('We will start with chat messages only.'); await g.locator('.decnew button').click();
+  ok(await g.locator('.decentry').count() === 2 && /start with chat messages/.test(await text(g, 'main')), 'and a decision can be added on the page itself');
+  const [dl] = await Promise.all([g.waitForEvent('download'), g.getByText('Download decision-log.md').click()]);
+  const md = readFileSync(await dl.path(), 'utf8');
+  ok(dl.suggestedFilename() === 'decision-log.md' && /## Decisions I owned before this course/.test(md) && /\*\*What I decided:\*\* I held the launch for three weeks\./.test(md) && /start with chat messages/.test(md), 'the file for the repository holds the same entries', md.slice(0, 400));
+  await boot(g, '#/ch/a1#ask-a1-owned'); await g.waitForSelector('#ask-a1-owned', { state: 'visible' });
+  ok(await g.locator('#ask-a1-owned textarea').nth(1).inputValue() === 'I held the launch for three weeks.', 'an edit in the log is an edit in the chapter: one record');
+  await boot(g, '#/start#step-t_review-1'); await g.waitForSelector('#step-t_review-1 textarea', { state: 'visible' });
+  await g.locator('#step-t_review-1 textarea').first().fill('Counting before deciding.'); await g.waitForFunction(() => /Counting/.test((window.STORE.S.cp['t:review-1'] || {}).v || ''));
+  await g.locator('#step-t_review-1').getByText('Done: tick this step').click(); await g.waitForFunction(() => !!window.STORE.S.steps['t:review-1']);
+  await boot(g, '#/notebook'); const mine = await text(g, 'main');
+  ok(/Look back . Week 1/.test(mine) && /Describe one decision at work/.test(mine) && /2 answers saved/.test(mine), 'My answers lists what you wrote, chapters and weeks alike', mine.slice(0, 500));
+  await g.evaluate(() => { window.STORE.S.lang = 'hi'; window.STORE.flush(); }); await boot(g, '#/ch/a1'); await g.waitForSelector('.bridge');
+  ok(/Kahani mein/.test(await text(g, '.bridge')) && /Ab aap/.test(await text(g, '.bridge')), 'the same bridge in Hinglish');
+  await d.ctx.close();
 }
 
 console.log('\n— the book’s cover on a phone: the menu, the buttons, an app already installed —');
@@ -1783,7 +1824,7 @@ console.log('\n— one route, made-up data only, worked starter sheets —');
   await d.page.waitForTimeout(400);
   ok(await d.page.evaluate(() => location.hash) === '#/ch/ch21cap', 'an old link to B8 opens Chapter 34');
   ok(await d.page.evaluate(() => !window.CHAPTERS.some(c => c.id === 'b8')), 'B8 is in no chapter list');
-  ok(/hardest question you expect in the defence/.test(await mainText(d.page)), 'and its one exercise now lives in Chapter 34');
+  ok(/Answer that question for Bharat Privacy Guard/.test(await mainText(d.page)), 'and its one exercise now lives in Chapter 34');
   const st = await d.page.evaluate(() => { const R = window.ROUTE; return { start: window.STORE.S.routeStart, monday: R.mondayOf(R.todayIST()) }; });
   ok(st.start === st.monday, 'a first visit starts week 1 on the Monday of this week', JSON.stringify(st));
   await boot(d.page, '#/ch/ch1');

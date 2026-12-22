@@ -57,8 +57,6 @@ Object.assign(window.HING = window.HING || {}, {
     'Kya yeh sach hai? Aage padhne se pehle andaaza lagaiye.',
   'True or not, and what you would ask':
     'Sach hai ya nahi, aur aap kya poochhenge',
-  'You met this claim in the book. Write your own answer before you test it. A company that sells models says a big desk makes your retrieval step unnecessary. Is that true for your documents? What would you ask to find out?':
-    'Yeh daava aap book mein mil chuke hain. Test se pehle apna jawaab likhiye. Model bechne wali company kehti hai ki badi mez se aapka retrieval step bekaar ho jaata hai. Kya aapke documents ke liye yeh sach hai? Pata karne ke liye aap kya poochhenge?',
   'No, for two reasons. First, cost. Sending a million tokens costs a million tokens on every query. Second, the model gets worse at using what you sent long before the desk is full. It is worst for facts in the middle.':
     'Nahi, 2 wajah se. Pehli, cost. Ek million tokens bhejne ka matlab har query par ek million tokens ka paisa. Doosri, mez bharne se bahut pehle model bheje hue text ko kam achhe se use karne lagta hai. Beech ke facts par yeh sabse zyada hota hai.',
   'This question settles it: <em>show me your accuracy on a fact placed halfway through a full context window, and on the same fact found by retrieval and put in a short one.</em>':
@@ -107,10 +105,6 @@ Object.assign(window.HING = window.HING || {}, {
     'Aam result kuch aisa dikhta hai. Aasaan sawaalon par accuracy lagbhag barabar hoti hai. Jin sawaalon ko door-door ke kai sections chahiye, unpar poora document behtar chalta hai. Lekin woh 10 se 50 guna zyada tokens leta hai, aur reply bahut der se aate hain. Woh sentence likhiye jise aapke apne numbers sahi thehraate hain.',
   'Now think like the person who owns the budget, like the one who runs the household spending.':
     'Ab budget ke maalik ki tarah sochiye. Jaise ghar ka kharcha sambhalne wala sochta hai.',
-  'Write a token budget. Your feature sends a system prompt (the standing rules on the shop wall), tool descriptions (what each tool does), retrieved chunks (the cards you found), the chat so far, and the answer. Guess the size of each and the total. Then say what you would cut first if the bill doubled, and what would break.':
-    'Ek token budget likhiye. Aapka feature ek system prompt (deewar par lage niyam), tool descriptions (har tool kya karta hai), retrieved chunks (jo cards mile), ab tak ki chat, aur answer bhejta hai. Har ek ki size aur total ka andaaza lagaiye. Phir likhiye ki bill double ho jaye toh sabse pehle kya kaatenge, aur kya toot jaayega.',
-  'instruction … functions … retrieved … history … answer … total … cut first: … which breaks …':
-    'instruction … functions … retrieved … history … answer … total … sabse pehle kaatenge: … kya tootega …',
   'A strong answer treats the request like a household budget with one owner. Retrieved chunks are usually the biggest part, and the easiest to shrink. Fetch fewer, or add a step that re-sorts them so fewer chunks hold better content. But cutting them can break answers that need several sections. So measure again with your answer key. History comes next. Cutting it breaks follow-up questions. Removing tool descriptions removes abilities. Name what each cut puts at risk, then measure it.':
     'Ek achha jawaab request ko ghar ke budget ki tarah dekhta hai, jiska ek maalik hai. Retrieved chunks aksar sabse bada hissa hote hain, aur sabse aasaani se chhote hote hain. Kam laiye, ya ek aisa step jodiye jo unhe dobara sort kare, taaki kam chunks mein behtar content aaye. Lekin unhe kaatne se woh jawaab toot sakte hain jinhe kai sections chahiye. Isliye answer key se dobara naapiye. Phir history aati hai. Use kaatne se follow-up sawaal toot jaate hain. Tool descriptions hataane se kaam karne ki shakti ghat jaati hai. Likhiye ki har cut kya risk mein daalta hai, phir naapiye.',
   'Caching: put the text that never changes first':

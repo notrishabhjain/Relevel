@@ -109,10 +109,6 @@ Object.assign(window.HING = window.HING || {}, {
     'Aisa rule likhiye jise log follow kar sakein',
   'Knowing the answers is only half the job. The other half is making sure your colleagues act on them, even when you are not in the room. It is like a sign on the shop wall that works when the owner is out.':
     'Jawaab jaan lena sirf aadha kaam hai. Baaki aadha yeh hai ki colleagues unpar amal karein, tab bhi jab aap wahan nahi hote. Yeh dukaan ki deewar par lagi parchi jaisa hai, jo malik ke bahar hone par bhi kaam karti hai.',
-  'Write a rule a colleague could follow without asking you. Not a long policy: three or four lines that settle the common cases and say clearly what to do with the rest.':
-    'Aisa rule likhiye jise colleague aapse poochhe bina follow kar sake. Lambi policy nahi: teen ya chaar lines jo aam cases tay karein aur saaf bataein ki baaki ke saath kya karna hai.',
-  'You may send … . Never send … . If it came from a customer, … . If unsure, … .':
-    'Aap bhej sakte hain … . Kabhi mat bhejiye … . Agar customer se aaya ho, toh … . Agar unsure hon, toh … .',
   'Rules that work have the same shape. They settle the common cases straight away. They name one clear kind that is never sent. They give a set route for unsure cases, so nobody has to guess in the moment. Rules that say “use your judgement” fail. A person who is unsure and in a hurry reads that as permission. Name a person or a channel for the unsure cases.':
     'Kaam karne wale rules ek jaise dikhte hain. Woh aam cases seedhe tay kar dete hain. Woh ek saaf kism batate hain jo kabhi nahi bheji jaati. Unsure cases ke liye ek tay raasta dete hain, taaki us waqt kisi ko andaaza na lagana pade. “Apne hisaab se decide kijiye” jaise rules fail ho jaate hain. Jo insaan unsure hai aur jaldi mein hai, woh ise permission samajh leta hai. Unsure cases ke liye ek insaan ya channel ka naam likhiye.',
   'Retrieval sends what it finds':

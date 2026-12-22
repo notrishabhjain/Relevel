@@ -96,6 +96,15 @@ for (const c of C.chapters) {
       } else {
         if (!o.task) fail(`${o.id} sets no task`);
         if (!o.after) fail(`${o.id} has nothing to compare an answer against`);
+        /* One shape for every question, so nobody has to guess what is wanted:
+           who it is about, the background, one ask, a labelled field per part. */
+        const plain = String(o.task || '').replace(/<[^>]+>/g, ''), WHO = ['project', 'career', 'case', 'known', 'practice', 'course'];
+        if (!WHO.includes(o.about)) fail(`${o.id} does not say who it is about (one of ${WHO.join(', ')})`);
+        if (!o.bg) fail(`${o.id} gives no background`);
+        if (!Array.isArray(o.f) || !o.f.length || o.f.some(x => !x[0])) fail(`${o.id} has no labelled fields`);
+        else if (o.f.length > 6) fail(`${o.id} asks for ${o.f.length} things; six is the most`);
+        if (plain.length > 170) fail(`${o.id} asks in ${plain.length} characters; move the background into bg`);
+        if (/\b(save|write|add)\b[^.]*\b(\.md|notebook of record|notepad)\b/i.test(plain)) fail(`${o.id} sends the reader to a file; the box saves itself`);
       }
     } else if (k === 'lab') {
       if (!labIds.has(b[1])) fail(`${c.id} embeds an unknown lab: ${b[1]}`);
@@ -106,6 +115,13 @@ for (const c of C.chapters) {
 for (const it of C.items) if (!skillIds.has(it[1])) fail(`question ${it[0]} names a skill that does not exist: ${it[1]}`);
 for (const s of C.skills) if (!C.items.some(i => i[1] === s.id)) fail(`skill ${s.id} has no questions, so it can never be measured`);
 
+/* From the story to the reader: every chapter after the first says what the team
+   did and what the reader does now (src/data/bridge.mjs), in both languages. */
+{
+  const B = await import('../src/data/bridge.mjs');
+  for (const c of C.chapters) if (c.id !== 'ch0' && !((B.YOU[c.id] || []).filter(Boolean).length === 2)) fail(`${c.id} has no "Now you" line in src/data/bridge.mjs`);
+  for (let n = 1; n <= 50; n++) if (!((B.STORY[n] || []).filter(Boolean).length === 2)) fail(`story ${n} has no line in src/data/bridge.mjs`);
+}
 /* Every chapter should ask something. A chapter that only tells you things is
    the thing this whole design is meant to stop existing. */
 const silent = C.chapters.filter(c => !blocksOf(c).some(b => Array.isArray(b) && ['q','pred','try'].includes(b[0])));
@@ -243,7 +259,7 @@ const wantWalk = v => {
   if (typeof v === 'string') return wantAdd(v);
   if (Array.isArray(v)) return v.forEach(wantWalk);
   if (v && typeof v === 'object')
-    Object.keys(v).forEach(k => { if (k !== 'id') wantWalk(v[k]); });
+    Object.keys(v).forEach(k => { if (k !== 'id' && k !== 'about') wantWalk(v[k]); });
 };
 const prose = b => { if (!Array.isArray(b)) return;
   if (['code', 'lab', 'q', 'embed'].includes(b[0])) return;
@@ -602,7 +618,7 @@ if (tumForm.length)
    Hinglish too. Thirty labels and help texts once showed English inside the
    Hinglish view because nothing checked this side. */
 {
-  const UI = ['src/rewards.js', 'src/focus.js', 'src/tutor.js', 'src/app.js', 'src/atlas.js', 'src/play.js', 'src/views.js', 'src/sheets.js', 'src/labs.js', 'src/studio.js', 'src/engine.js', 'src/playground.js', 'src/install.js'];
+  const UI = ['src/answers.js', 'src/rewards.js', 'src/focus.js', 'src/tutor.js', 'src/app.js', 'src/atlas.js', 'src/play.js', 'src/views.js', 'src/sheets.js', 'src/labs.js', 'src/studio.js', 'src/engine.js', 'src/playground.js', 'src/install.js'];
   const missing = [];
   for (const f of UI) {
     if (!fs.existsSync(path.join(ROOT, f))) continue;
@@ -648,7 +664,7 @@ const unescapeU = s => s.replace(/\\u([0-9a-fA-F]{4})/g,
   (_, h) => String.fromCharCode(parseInt(h, 16)));
 /* views.js wraps T() as TR() and studio.js carries chrome of its own; leaving
    either out reports live translations as dead. */
-const chrome = ['src/labs.js', 'src/labs2.js', 'src/tutor.js', 'src/focus.js', 'src/rewards.js', 'src/data/whatsnew.mjs', 'src/app.js', 'src/atlas.js', 'src/play.js', 'src/views.js', 'src/studio.js', 'src/engine.js', 'src/pyrun.js', 'src/playground.js', 'src/llm.js', 'src/sheets.js', 'src/recorder.js', 'src/data/route.mjs', 'plan/data.mjs', 'plan/ship.md']
+const chrome = ['src/answers.js', 'src/labs.js', 'src/labs2.js', 'src/tutor.js', 'src/focus.js', 'src/rewards.js', 'src/data/whatsnew.mjs', 'src/app.js', 'src/atlas.js', 'src/play.js', 'src/views.js', 'src/studio.js', 'src/engine.js', 'src/pyrun.js', 'src/playground.js', 'src/llm.js', 'src/sheets.js', 'src/recorder.js', 'src/data/route.mjs', 'plan/data.mjs', 'plan/ship.md']
   /* the plan's Markdown writes the route length as {{weeks}}; the build fills it in */
   .map(f => unescapeU(fs.readFileSync(path.join(ROOT, f), 'utf8')).replace(/\{\{weeks\}\}/g, String(ROUTE_WEEKS))).join('');
 const stale = Object.keys(hing).filter(k => !need.has(k) && !chrome.includes(k));

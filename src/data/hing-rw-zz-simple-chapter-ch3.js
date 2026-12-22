@@ -103,8 +103,6 @@ Object.assign(window.HING = window.HING || {}, {
     'Dono problems aapko apne chune hue document mein bhi milengi. Yeh cards sambhaal kar rakhiye. Chapters 4 aur 5 mein yahi tukde kaam aayenge.',
   'Your rule, and what it will get wrong':
     'Aapka rule, aur woh kya galat karega',
-  'Think of a document you know well, like a policy, a contract or a spec. Write the rule you would give a helper for cutting it. Then name one question your rule will answer badly.':
-    'Ek document sochiye jise aap achhe se jaante hain, jaise policy, contract ya spec. Woh rule likhiye jo aap kisi madadgaar ko use kaatne ke liye denge. Phir ek aisa sawaal batayiye jisse aapka rule kharaab tareeke se sambhalega.',
   'Most sensible rules fail in the same place. Think of cutting at paragraphs, headings or numbered clauses. A rule and its exception land in different pieces. If only the rule is picked, the answer sounds sure but is incomplete. That is worse than no answer.':
     'Zyadatar samajhdaar rules ek hi jagah fail hote hain. Sochiye paragraph, headings ya numbered clauses par kaatna. Niyam aur uska apwaad alag tukdon mein pahunch jaate hain. Agar sirf niyam utha liya jaye, to jawaab pakka lagta hai par adhoora hota hai. Yeh bina jawaab se bhi bura hai.',
   'No rule is free of failures. So know which questions your rule handles badly, and test those questions on purpose.':
@@ -129,10 +127,6 @@ Object.assign(window.HING = window.HING || {}, {
     'Kisi bhi chunk size ko har document ke liye sahi nahi kaha ja sakta. Har size apne tareeke se fail hota hai. Isliye apne documents aur apne users ke sawaal dekhkar chuniye.',
   'In a design review, say which failure you picked and why. People keep asking for the one right chunk size. There is none.':
     'Design review mein batayiye ki aapne kaun si galti chuni aur kyun. Log ek sahi chunk size maangte rehte hain. Aisa koi size hai hi nahi.',
-  'Say your trade-off (what you give up to get something). For your document: how big are your pieces, what do you gain, and what do you lose? Write the sentence you would say in a meeting.':
-    'Apna trade-off batayiye (kuch paane ke liye kya chhodna padta hai). Apne document ke liye: tukde kitne bade hain, kya milta hai, aur kya jaata hai? Woh sentence likhiye jo aap meeting mein bolenge.',
-  'We are cutting at … which gains … and loses …':
-    'Hum … par kaat rahe hain, jisse … milta hai aur … khota hai.',
   'A strong answer names a real loss for your documents. For example: “Clause by clause, with a couple of sentences of overlap. That gives exact answers to questions about one clause. But it loses answers that need a clause and its exception together, so we test those on purpose.” If you cannot name the loss, you took a ready-made setting. You did not choose.':
     'Majboot jawaab mein aapke documents ka asli nuksaan hota hai. Jaise: “Clause by clause, with a couple of sentences of overlap. That gives exact answers to questions about one clause. But it loses answers that need a clause and its exception together, so we test those on purpose.” Agar aap nuksaan nahi bata paate, to aapne bana-banaya setting le liya. Aapne chuna nahi.',
   'You cannot send a model everything, because of the size limit and the cost. So you cut documents into chunks, like index cards from a book. Every way of cutting loses something. An answer may split in two, or a piece may mean nothing alone. So choose how to cut by naming the failure you accept.':

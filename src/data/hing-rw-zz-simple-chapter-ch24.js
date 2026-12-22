@@ -93,10 +93,6 @@ Object.assign(window.HING = window.HING || {}, {
     'Accuracy har category ki bataiye, sirf kul nahin. Jo system kul mein 92% sahi hai aur urgent category mein 40% sahi, woh urgent messages ke liye kaafi achha nahin.',
   'So you have found where the system is weakest. The next question is what that weakness costs. A product person has to decide that.':
     'To aapne dhoondh liya ki system sabse kamzor kahan hai. Agla sawaal hai ki us kamzori ka kharch kya hai. Yeh ek product wale ko tay karna hota hai.',
-  'Take your worst category. Write what happens to a real person when a message in that category goes to the wrong place. Then write what happens the other way round, when another message is wrongly put in that category.':
-    'Apni sabse kharab category lijiye. Likhiye ki us category ka message galat jagah jaane par ek asli insaan ke saath kya hota hai. Phir ulta likhiye, jab koi doosra message galti se us category mein daal diya jaaye.',
-  'When a … is missed, … . When something is wrongly marked …, … .':
-    'Jab koi … chhoot jaata hai, to … . Jab kuch galti se … maan liya jaata hai, to … .',
   'The two directions rarely cost the same. Missing an urgent complaint and wrongly flagging a routine one as urgent are both mistakes, but one is much cheaper. Once you know which, tune the system to lean the cheaper way. Then borderline cases land in the safer box. That is a product decision, based on numbers, and it is yours to make.':
     'Dono disha ka kharch shayad hi barabar hota hai. Urgent shikayat chhoot jaana aur aam shikayat ko galti se urgent maan lena dono galtiyan hain, par ek bahut sasti hai. Jab aap jaan lein ki kaunsi, system ko sasti taraf jhukne ke liye tune kijiye. Tab sandeh wale cases surakshit dibbe mein jaayenge. Yeh numbers par aadharit product faisla hai, aur yeh aapka hai.',
   'Most of this chapter was not really about AI. An answer key, counts for each box, and a view on which mistake is cheaper are tools you would also use to check a hiring process or a triage desk.':

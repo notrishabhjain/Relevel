@@ -12,7 +12,12 @@ const $=(s,r)=>(r||document).querySelector(s);
 const fmt=(n,d)=>Number(n).toFixed(d===undefined?2:d);
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 
-function ctl(label,node){return h('div',{},[h('label',{text:label}),node]);}
+let ctlN=0;
+function ctl(label,node){
+  /* the label belongs to its control, for screen readers and for a tap on the words */
+  const f=node.matches&&node.matches('input,select,textarea')?node:node.querySelector&&node.querySelector('input,select,textarea'), l=h('label',{text:label});
+  if(f){ f.id=f.id||'ctl'+(++ctlN); l.htmlFor=f.id; }
+  return h('div',{},[l,node]);}
 function slider(min,max,val,step,oninput){
   const i=h('input',{type:'range',min,max,step:step||1,value:val});
   i.addEventListener('input',()=>oninput(parseFloat(i.value)));return i;}
@@ -45,7 +50,7 @@ const LABS={};
 LABS.tokenizer={title:'The receipt, read live',k:'lab 1.1',
   note:'A close approximation of how models split text. The exact boundaries vary by model; the ratio does not. Notice which words survive whole and which shatter — and try a sentence in a second language.',
   render(el){
-    const ta=h('textarea',{rows:3},'The reimbursement of approved claim amounts shall be effected within sixty days.');
+    const ta=h('textarea',{rows:3,'aria-label':'Text to count'},'The reimbursement of approved claim amounts shall be effected within sixty days.');
     const viz=h('div',{class:'toks'}), out=h('div');
     const rate=h('input',{type:'number',value:'0.20',step:'0.05',min:'0'});
     const rout=h('input',{type:'number',value:'0.60',step:'0.05',min:'0'});
@@ -168,7 +173,7 @@ LABS.chunker={title:'Scissors, with a damage report',k:'lab 3.1',
   note:'Paste your own document. The orphan test flags chunks opening with a back-reference; the boundary test flags chunks that begin or end mid-sentence. These are the two injuries Chapter 3 asks you to hunt by hand.',
   render(el){
     const DEF=`4.1 Reimbursement of Travel Expenses. Employees shall be reimbursed for expenses incurred during authorised business travel. The maximum claimable amount for domestic travel is INR 25,000 per trip.\n\n4.2 Exceptions. Notwithstanding the foregoing, the aforesaid limit shall not apply where prior written approval has been obtained from the Head of Department. In such cases the limit shall be INR 60,000.\n\n4.3 Timelines. Disbursement of approved claim amounts shall be effected within sixty days of submission of a complete claim. Incomplete claims shall be returned within ten working days.\n\n5.1 Equipment. Requests for equipment exceeding INR 40,000 require procurement review. Such requests shall be submitted through the standard requisition form.`;
-    const ta=h('textarea',{rows:6},DEF);
+    const ta=h('textarea',{rows:6,'aria-label':'Document to split'},DEF);
     const mode=h('select',{},[h('option',{value:'fixed'},'Fixed size'),
       h('option',{value:'semantic'},'Semantic (split on structure)')]);
     const sz=h('span',{class:'readout',text:'30'}), ov=h('span',{class:'readout',text:'0'});
@@ -314,7 +319,7 @@ LABS.prdial={title:'The trade-off, under your own hand',k:'lab 6.1',
         h('td',{class:'num',text:r[1]}),
         h('td',{html:r[2]==='✓'?'<span style="color:var(--verified)">✓</span>'
           :'<span style="color:var(--red)">—</span>'})])));
-      t.appendChild(tb); tbl.appendChild(h('div',{class:'tblwrap'},t));
+      t.appendChild(tb); tbl.appendChild(h('div',{class:'tblwrap',tabindex:'0'},t));
     }
     el.append(h('div',{class:'ctl'},[ctl('top-k',
       (()=>{const s=slider(1,10,3,1,v=>{K=v;kk.textContent=v;run();});return h('div',{},[s,kk]);})())]),
@@ -559,7 +564,7 @@ LABS.fusion={title:'Two scoreboards, one list',k:'lab 12.1',
       });
       t.appendChild(tb);
       out.innerHTML='';
-      out.appendChild(h('div',{class:'tblwrap'},t));
+      out.appendChild(h('div',{class:'tblwrap',tabindex:'0'},t));
       const win=fused[0].i;
       const notes={syn:'Semantic found it at rank 1; keyword had it last. Fusion keeps the win.',
         exact:'Keyword nailed clause 4.2 instantly; semantic ranked it third. Fusion recovers it — this is the case that keeps keyword search alive forever.',

@@ -187,6 +187,7 @@ if (base) {
   ok(page.url().endsWith(B.chapters[0].file), 'and Before comes back');
 
   await page.goto(base + '/book/' + B.chapters[8].file);          // chapter 9 retells ch1
+  ok(/Now you: .*You send your own first request/.test(await page.textContent('.inapp')), 'a story ends by saying what you do next', await page.textContent('.inapp'));
   await page.click('.inapp a');
   await page.waitForFunction(() => window.CONTENT && document.querySelector('#main'));
   ok(/#\/ch\//.test(page.url()), 'the link to the course app opens a chapter there', page.url());
@@ -288,6 +289,7 @@ if (base) {
     await rp.waitForSelector('#listen:not([hidden])');
     await rp.evaluate(() => localStorage.removeItem('aifz-listen-en-09-the-first-conversation'));
     await rp.click('#listen');
+    await rp.waitForTimeout(1500);           // the whole file has to be in before a jump inside it can work
     await rp.waitForFunction(() => +(document.querySelector('.speaking') || { getAttribute: () => -1 }).getAttribute('data-s') >= 2, null, { timeout: 10000 }).catch(() => {});
     const rec = await rp.evaluate(() => ({ src: document.querySelector('.player .psrc').textContent, time: document.querySelector('.ptime').textContent,
       at: +(document.querySelector('.speaking') || { getAttribute: () => -1 }).getAttribute('data-s'), said: window.__said.length }));

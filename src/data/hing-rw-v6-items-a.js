@@ -84,12 +84,8 @@ Object.assign(window.HING = window.HING || {}, {
     'Dono ranked lists mein one-over-rank jodta hai, isliye kisi bhi list mein achha rank karne par points milte hain',
   'It reads the question and each chunk together, so its cost grows in step with the number of candidates':
     'Woh question aur har chunk ko saath padhta hai, isliye uski cost candidates ki ginti ke saath badhti hai',
-  'Which technique fixes the orphan chunk you counted during chunking?':
-    'Chunking ke dauran aapne jo orphan chunk gina tha, use kaun si technique theek karti hai?',
   'Contextual retrieval: a generated situating sentence added before embedding':
     'Contextual retrieval: embedding se pehle ek generated situating sentence jodna',
-  'Your corpus holds both the 2024 and the 2026 versions of a policy. Which technique saves you?':
-    'Aapke corpus mein ek policy ke 2024 aur 2026 dono versions hain. Kaun si technique aapko bachati hai?',
   'Content from a department the user is not allowed to see':
     'Aise department ka content jise user dekh nahi sakta',
   'A question in the user’s own words failing to match':
@@ -138,8 +134,6 @@ Object.assign(window.HING = window.HING || {}, {
     'Unusable hai, kyunki random error ko correct nahi kiya ja sakta',
   'Benchmarks measure someone else’s failures, not your users, documents or corpus quirks':
     'Benchmarks kisi aur ki failures measure karte hain, aapke users, documents ya corpus ki quirks nahi',
-  'Why does the book ask you to write down a prediction before every measurement?':
-    'Book aapse har measurement se pehle prediction likhne ko kyun kehti hai?',
   'Because the gap between your guess and the measurement is the lesson; without the guess, a number is just a number':
     'Kyunki aapke andaaze aur measurement ka gap hi lesson hai; andaaze ke bina number bas ek number hai',
   'To compare yourself with other learners':
@@ -150,8 +144,6 @@ Object.assign(window.HING = window.HING || {}, {
     'Predict karna band kar do, kyunki isse dil toot jaata hai',
   'Adjust future estimates downward, and treat your own confidence as a known bias':
     'Aage ke estimates neeche adjust kijiye, aur apne confidence ko ek known bias maniye',
-  'You predicted 8 of 9 questions would retrieve a correct chunk at k=3. You measured 6. Write the one sentence this gap earns you.':
-    'Aapne predict kiya tha ki 9 mein se 8 sawaal k=3 par sahi chunk retrieve karenge. Aapne measure kiya toh 6 mile. Is gap se kamaya hua ek sentence likhiye.',
   'What does constrained decoding guarantee about the output?':
     'Constrained decoding output ke baare mein kya guarantee deta hai?',
   'It is factually correct':
@@ -374,8 +366,6 @@ Object.assign(window.HING = window.HING || {}, {
     'Sirf jab answer generate hota hai',
   'Adding metadata later means re-indexing everything, which gets expensive once the corpus is large':
     'Baad mein metadata jodne ka matlab sab kuch dobara index karna, jo corpus bada hone par mehnga ho jaata hai',
-  'Why does the method tell you to write sentences before you assign categories?':
-    'Method categories assign karne se pehle sentences likhne ko kyun kehta hai?',
   'Categories chosen too early squeeze new failures into old buckets and hide the pattern you haven’t named yet':
     'Bahut jaldi chuni gayi categories nayi failures ko purani buckets mein thoons deti hain aur woh pattern chhupa deti hain jiska aapne abhi naam nahi rakha',
   'Rank by frequency × severity, and fix one at a time so the next measurement can be traced to the fix':

@@ -43,8 +43,6 @@ Object.assign(window.HING = window.HING || {}, {
     'Zyada chunks laane par aise chunks bhi zyada aate hain jo kaam ke nahi',
   'A kill switch (an off button) is not a rollback (going back to the old version)':
     'Kill switch (band karne ka button) rollback (purane version par wapas jaana) nahi hai',
-  '1 … 2 … 3 …':
-    '1 … 2 … 3 …',
   'This cell sets up everything it uses. So run the whole cell, not a part of it.':
     'Yeh cell jo kuch use karta hai, sab khud set karta hai. Isliye poora cell chalaiye, uska ek hissa nahi.',
   'A score from 0 to 3 for each item above, using this chapter’s scale, like marking your own homework. Move on only when every score is 2 or more, and no safety, privacy or evidence item scores 0.':

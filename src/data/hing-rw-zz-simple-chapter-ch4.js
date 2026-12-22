@@ -63,10 +63,6 @@ Object.assign(window.HING = window.HING || {}, {
     'Keyword search spelling milati hai, matlab nahi',
   'Start with a small puzzle. A user wants their money back. Your document is a company policy. Do the two use the same words?':
     'Ek chhoti paheli se shuru kijiye. Ek user apne paise wapas chahta hai. Aapka document company policy hai. Kya dono ek hi shabd use karte hain?',
-  'First try it by hand. A user types: <em>when do I get my money back?</em> Your document is a company policy. Write down the words keyword search would look for. Then write down the words the policy probably uses instead.':
-    'Pehle haath se aazmaiye. Ek user type karta hai: <em>when do I get my money back?</em> Aapka document company policy hai. Woh shabd likhiye jo keyword search dhoondhegi. Phir woh shabd likhiye jo policy shaayad use karti hai.',
-  'What the user typed → what the document says':
-    'User ne kya type kiya → document kya kehta hai',
   'The user wrote <em>money</em>, <em>back</em> and <em>get</em>. The policy says <em>reimbursement</em>, <em>disbursement</em>, <em>credited to the registered account</em> and <em>the aforesaid amount</em>. The two lists share no word at all. Yet the question is clear, and the paragraph answers it.':
     'User ne likha <em>money</em>, <em>back</em> aur <em>get</em>. Policy kehti hai <em>reimbursement</em>, <em>disbursement</em>, <em>credited to the registered account</em> aur <em>the aforesaid amount</em>. Dono list mein ek bhi shabd common nahi. Phir bhi sawaal saaf hai, aur paragraph uska jawaab deta hai.',
   'Keyword search compares spelling, not meaning. Two sentences that mean the same thing but share no words do not match. It is like looking for “mummy” in a book that only says “mother”.':

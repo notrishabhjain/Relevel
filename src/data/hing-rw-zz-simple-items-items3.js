@@ -73,8 +73,6 @@ Object.assign(window.HING = window.HING || {}, {
     'Embeddings metadata apne andar rakhte hain',
   'Filters only work on new documents':
     'Filters sirf naye documents par chalte hain',
-  'Why does the method tell you to write sentences before you assign categories?':
-    'Tareeka categories dene se pehle vaakya likhne ko kyon kehta hai?',
   'If you sort as you read, you can only find the kinds of failure you already believed in. The clusters (groups) that surprise you are the valuable ones.':
     'Agar aap padhte-padhte baantte hain, to aap sirf wahi galtiyan dhundh paate hain jinhein aap pehle se maante the. Jo clusters (samooh) aapko chaunkate hain, wahi keemti hain.',
   'Sentences are easier to store':

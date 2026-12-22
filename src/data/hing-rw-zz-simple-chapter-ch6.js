@@ -135,10 +135,6 @@ Object.assign(window.HING = window.HING || {}, {
     'Ab ek tool lijiye jo vakeel ko purane cases dhoondhne mein madad karta hai. Yahan ulta hai. Chhoota hua case mukadma haara sakta hai. Ek faltu result sirf tees second ka padhna hai.',
   'Pick which failure to cut down by asking what happens to a real person each time. The product owner makes this call, not the person who built the system.':
     'Kaun si galti ghatani hai, yeh is se chuniye ki har baar ek asli insaan ke saath kya hota hai. Yeh faisla product owner ka hai, system banane wale ka nahi.',
-  'Think of something you work on. Which failure is cheap, and which is dangerous? Say it in terms of what happens to a real user. Then say how many chunks you would fetch to start with.':
-    'Apne kisi kaam ka sochiye. Kaun si galti sasti hai, aur kaun si khatarnaak? Ise asli user ke saath hone wali baat ke roop mein kahiye. Phir bataiye ki shuru mein aap kitne chunks layenge.',
-  'For … the dangerous failure is … because … so I would start at k = …':
-    'For … the dangerous failure is … because … so I would start at k = …',
   'A strong answer ties the choice to what happens next. For example: “For our support assistant, irrelevant results are dangerous. A wrong policy told to a customer is a promise we must keep. A missed answer only makes a ticket we already get. So we protect precision, start with a low k, and teach the assistant to say it does not know.” The reasoning matters more than the number.':
     'Achha jawaab apne chunav ko aage hone wali baat se jodta hai. Jaise: “Hamare support assistant ke liye faltu results khatarnaak hain. Customer ko bataayi galat policy ek vaada ban jaati hai jo hume nibhana padta hai. Chhoota hua jawaab bas ek ticket banata hai jo hume pehle se milte hain. Isliye hum precision bachate hain, chhote k se shuru karte hain, aur assistant ko sikhate hain ki woh bole ki use nahi pata.” Wajah number se zyada zaroori hai.',
   'Most people who talk about an AI feature have no answer key. With one, you can say if the system works, and show a number you measured yourself.':

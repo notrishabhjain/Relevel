@@ -23,33 +23,33 @@ const FIRST_PASS = id => /^[ab]\d$/.test(id) || id === 'ch21cap';
 
 const TRY = {
   'tokens':  { title: 'Count tokens in Hindi and English', mins: 10, app: '#/ch/ch05',
-    what: 'Open Chapter 0.5. Paste one Hindi sentence and one English sentence with the same meaning into its token counter. A token is a small piece of a word, like one Lego brick of text. Write the two counts in your notepad. Do the rest of the chapter in Week 5.' },
+    what: "Open Chapter 0.5. Paste one English sentence into its token counter, then the same sentence in Hindi. A token is a small piece of a word, like one Lego brick of text. Write both counts below. The rest of the chapter comes in Week 5.", about: "course", f: [["Tokens in the English sentence"], ["Tokens in the Hindi sentence"]] },
   'conversation': { title: 'One real conversation', mins: 20, app: '#/ch/a3',
-    what: 'Pick one person who handles other people’s personal details at work. Ask two questions from Chapter A3 about the last time the problem happened. Write five lines of notes in a folder called research.' },
+    what: "Pick one person who handles other people’s personal details at work. Ask them two questions from Chapter A3 about the last time the problem came up. Write what you heard below. Leave out real names and numbers.", about: "project", f: [["Who I talked to (a role, not a name)"], ["What happened the last time"], ["What they do about it today"]] },
   'postings': { title: 'Three postings, one table, a first door', mins: 30, app: '#/ch/b7',
-    what: 'Find three AI product postings in India. For each one, write in one line what it asks for. Then choose your first door: an AI-native product company, a consulting firm that builds AI systems for clients, or a public-sector body. Chapter B7 shows the table.' },
+    what: "Find three AI product postings in India and write one line on what each one asks for. Then choose where you will apply first: an AI company, a consulting firm that builds AI for clients, or a public-sector body. Chapter B7 compares them.", about: "career", f: [["Posting 1, and what it asks for"], ["Posting 2, and what it asks for"], ["Posting 3, and what it asks for"], ["My first door", "AI company, consulting firm or public-sector body"]] },
   'post-key': { title: 'Your first small public post', mins: 20,
     what: 'Follow the small publish recipe on the plan. Write three sentences. First, your sorter’s score as a number. Second, one thing that surprised you. Third, a link. Use made-up data only. If you like, add the Hindi and English token counts from Week 2.' },
   'gov-project': { title: 'One government project, in product words', mins: 20,
-    what: 'Take one project you delivered. Write three lines in your decision log. The date you promised becomes the outcome you promised. The scope you delivered becomes the number that moved. The risk you escalated becomes the kill criterion you would have written.' },
+    what: "This one is about your own job, before this course. Take one project you delivered and say it again in product words: the result, the number that moved, and when you would have stopped.", about: "career", log: "Decisions I owned before this course", f: [["The date I promised, as a result", "We promised … by …. The result it was for: …"], ["The work I delivered, as a number that moved"], ["The risk I raised, as a rule for stopping", "We stop if …"]] },
   'publish-v0': { title: 'Publish findings v0, and make the repository public', mins: 30,
     what: 'Move your findings page from the notes box into the README of your repository. Follow the small publish recipe on the plan. Open with the number and show one honest failure. Check the history for keys and real personal details. Then make the repository public.' },
   'aloud-1': { title: 'Answer one question aloud', mins: 15, app: '#/ch/b7',
-    what: 'Take practice question 10 on the Curriculum tab of the plan, on prompt caching. Answer it aloud for two minutes and record it. Write one line on what to fix.' },
+    what: 'Take practice question 10 on the Curriculum tab of the plan, on prompt caching. Answer it aloud for two minutes and record it. Write one line on what to fix.', about: "career", f: [["One thing to fix next time"]] },
   'post-attack': { title: 'Post: I attacked my own tool', mins: 20,
     what: 'Follow the small publish recipe. Write three sentences. First, what happened when you attacked your own tool. Second, the agreement figure for your judge. Third, a link. Say what you changed. Use made-up data only.' },
   'cv-lines': { title: 'Three CV lines and a headline', mins: 25, app: '#/ch/b7',
-    what: 'Write three CV lines as action, decision, result. Use work from this route. Then write your LinkedIn headline in one line that says what you build and measure. Chapter B7 shows the form.' },
+    what: 'Write three CV lines as action, decision, result. Use work from this route. Then write your LinkedIn headline in one line that says what you build and measure. Chapter B7 shows the form.', about: "career", f: [["CV line 1: action, decision, result"], ["CV line 2"], ["CV line 3"], ["LinkedIn headline"]] },
   'conversations': { title: 'Two more conversations', mins: 30, app: '#/ch/a3',
-    what: 'Talk to two more people who have the problem. Choose one in a different role from Week 3. Ask the same two questions and write five lines each. With Week 3, that makes three. That is enough to start the capstone.' },
+    what: "Talk to two more people who have the problem. Choose one in a different role from Week 3. Ask the same two questions. With Week 3, that makes three conversations, which is enough to start the capstone.", about: "project", f: [["Person 2: what happened the last time"], ["Person 3: what happened the last time"], ["What all three have in common"]] },
   'post-agent': { title: 'Post: workflow against agent', mins: 25,
     what: 'Follow the small publish recipe. Post the four numbers from your workflow-against-agent test. Say which one you would ship, and why. Write three sentences, with a link. Use made-up data only.' },
   'aloud-2': { title: 'Answer one more question aloud', mins: 15, app: '#/ch/b7',
-    what: 'Take practice question 11 on the Curriculum tab, on MCP and its risks. Answer it aloud for two minutes and record it. Write one line on what to fix.' },
+    what: 'Take practice question 11 on the Curriculum tab, on MCP and its risks. Answer it aloud for two minutes and record it. Write one line on what to fix.', about: "career", f: [["One thing to fix next time"]] },
   'timed-prd': { title: 'A 45-minute timed PRD', mins: 45, app: '#/ch/ch18',
     what: 'Ask a model for a one-line product idea you have not seen. Set a timer for 45 minutes. Write a one-page requirements document from the Chapter 18 skeleton. Stop when the timer rings.' },
   'role-matrix': { title: 'A role matrix from ten postings', mins: 45, app: '#/ch/b7',
-    what: 'Build the role matrix that Chapter B7 describes. Take ten real postings and list the skills they ask for. Mark each skill as proven, partly proven or missing. Pick the three gaps that matter most for your first door. Write what you will do about each.' },
+    what: 'Build the role matrix that Chapter B7 describes. Take ten real postings and list the skills they ask for. Mark each skill as proven, partly proven or missing. Pick the three gaps that matter most for your first door. Write what you will do about each.', about: "career", f: [["Gap 1, and what I will do about it"], ["Gap 2, and what I will do about it"], ["Gap 3, and what I will do about it"]] },
   'case-study': { title: 'The Bharat Privacy Guard case study', mins: 75, app: '#/ch/b7',
     what: 'Write the case study in the form Chapter B7 shows. Use one or two pages. Write the problem, your decisions, the numbers from your findings page, one honest failure, and what you would do next. Use real numbers from your own runs only. Save it in your repository as docs/case-study.md.' },
   'finish': { title: 'Finish the portfolio page', mins: 120,
@@ -59,7 +59,7 @@ const TRY = {
   'setup':   { title: 'Connect a model, once', mins: 15, app: '#/setup',
     what: 'Do the Connect page, one section at a time. Get a free key, paste it in, and run the test call. A key is a secret password for the model. You saw tokens and cost in Chapter 0.5, so you know what the key pays for. If a step fails, the page says why. Copy the exact error into your notes.' },
   'capstone-plan': { title: 'Plan your capstone', mins: 15,
-    what: 'Read the capstone chapter’s brief. On one page, write the smallest version you can ship in about eight hours over two weeks. Put everything else on a “later” list.' },
+    what: 'Read the capstone chapter’s brief. On one page, write the smallest version you can ship in about eight hours over two weeks. Put everything else on a “later” list.', about: "project", f: [["The smallest version I can ship in eight hours"], ["Not now: the “later” list"]] },
   'capstone-build': { title: 'Capstone, first half: build and break it', mins: 240, app: '#/ch/ch21cap',
     what: 'Work through the capstone chapter up to its measuring step. Put together the pieces you built in earlier chapters. Then try to break them. Stop at about four hours, even if you want to keep going. Next week you measure it, ship it and defend it.' },
   'portfolio': { title: 'Put the project where people can see it', mins: 60, app: '#/project',
@@ -81,9 +81,12 @@ const WHAT = {
   check: 'Take the Check yourself quiz at the top of the chapter. If you pass, mark it known. If not, read the parts it names, then try again.',
   chapter: 'Read the chapter and answer the boxes. Run its hands-on steps. Then do the short version of its project task: a few lines, not the whole build. At the end, press “Mark chapter complete”.',
   firstPass: 'First pass: read the chapter and answer the boxes. Then press “Mark chapter complete”. The long “Build it” part is optional. Keep it for later.',
-  review: 'Write three lines in your notepad: what made sense, what did not, and one question. Take a photo if you keep a log.',
-  reviewStory: 'Write three lines in your notepad: what made sense, what did not, and one question. Then write one story from your own career in six lines: the situation, what you decided, and the result with a number.'
+  review: "Look back at this week. Write one line in each box. It takes about five minutes, and rough notes are fine.",
+  reviewStory: "Look back at this week with one line in each box. Then add one short story from your own career, before this course. You collect six of these for your interviews."
 };
+/* The boxes of a look back. Answers save in the app (src/answers.js). */
+const LOOK = [["What made sense"], ["What did not"], ["One question I still have"]];
+const LOOK_STORY = [["What made sense"], ["What did not"], ["One question I still have"], ["One story from my career: the situation"], ["What I decided, and the result with a number"]];
 /* The short version of a chapter's project task, in minutes, added to every core chapter that has one. It is part of the route. */
 const TASK = 15;
 /* Look backs that also add one career story. Six stories exist by Week 24. */
@@ -96,7 +99,7 @@ const STORY_WEEKS = [4, 8, 12, 16, 20, 24];
    `why` is one or two sentences: what the week builds on, and what it adds.
    `job` is one sentence: what the week is worth to the job you are aiming at. */
 const W = [
-  ['Start: pick a problem worth solving', 'Three lines in your notepad. The boxes in A1 answered.', ['first-pass'],
+  ['Start: pick a problem worth solving', "The boxes in A1 answered, and your first look back.", ['first-pass'],
     ['ch:ch0', 'bk:pre', 'bk:1', 'ch:a1', 'ch:a1g', 'review'], false,
     'You do not need to know anything yet. The book opens with a real finding from a week of customer chats. A1 turns that finding into the project you carry to the end.',
     'Every employer asks which problem you chose, and why. This week you pick one you can talk about for six months.'],
@@ -238,7 +241,7 @@ const weeks = W.map(([title, ship, how, items, light, why, job], i) => {
     }
     if (k === 'try') return { id: 't:' + ref, kind: 'try', ...TRY[ref], ...(TRY[ref].app ? { app: TRY[ref].app } : {}) };
     if (it === 'review') { const st = STORY_WEEKS.includes(i + 1);
-      return { id: 't:review-' + (i + 1), kind: 'look', title: 'Look back', mins: st ? 10 : 5, what: st ? WHAT.reviewStory : WHAT.review }; }
+      return { id: 't:review-' + (i + 1), kind: 'look', title: 'Look back', mins: st ? 10 : 5, what: st ? WHAT.reviewStory : WHAT.review, f: st ? LOOK_STORY : LOOK }; }
     throw new Error('bad item ' + it);
   });
   if (!why) throw new Error('week ' + (i + 1) + ' has no why line');
@@ -393,7 +396,7 @@ const xweeks = XW.map(([title, ship, items, why, job], i) => {
         what: ref === 'c8' ? WHAT.trackcCap : ref === 'ch21cap' ? weeks.flatMap(w => w.steps).find(s => s.ch === 'ch21cap').what : WHAT.chapter };
     }
     if (k === 'try') return { id: 't:' + ref, kind: 'try', ...TRY[ref], ...(TRY[ref].app ? { app: TRY[ref].app } : {}) };
-    if (it === 'review') return { id: 't:xreview-' + (i + 1), kind: 'look', title: 'Look back', mins: 5, what: WHAT.review };
+    if (it === 'review') return { id: 't:xreview-' + (i + 1), kind: 'look', title: 'Look back', mins: 5, what: WHAT.review, f: LOOK };
     throw new Error('bad item ' + it);
   });
   return { n: i + 1, start: new Date(a).toISOString().slice(0, 10), dates, title, ship, how: [], light: false, why, job,

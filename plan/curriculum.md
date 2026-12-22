@@ -57,9 +57,9 @@ Now read some real postings. The table has one posting in each row. The middle c
 | [SciSpace, AI PM](https://www.instahyre.com/job-421694-ai-product-manager-at-scispace-bangalore/) | LLMs, agentic systems, orchestration, fine-tuning, AI evaluation, LangChain/LangGraph; accuracy, latency and trust metrics | This shows how high the bar is at a startup built around AI |
 | [PhonePe, AI PM - ML](https://www.instahyre.com/job-428997-ai-product-manager-ml-at-phonepe-bangalore/) | Tags LLM, MCP, RAG, agents, evaluation; define reliability metrics and run evals | MCP and evals now appear as listed skills at Indian consumer tech firms. The posting text looks mislabeled, so check it on PhonePe's careers page |
 | [KPMG India, Gen AI PM (Digital Next)](https://www.dreamworkhq.com/job/449c9cc1-c2b9-4fe1-aedf-eee0b6cc9287) | AI-driven products with LLMs; 5–10 years in PM/digital products; OpenAI/Azure/Google AI tools | Big-4 GenAI PM roles accept delivery and consulting backgrounds. This is probably your best first door |
-| [Deloitte USI, Manager, PM AI/ML](https://usijobs.deloitte.com/en_US/careersUSI/JobDetail/USI-EH26-Product-Engineering-Leadership-Product-Manager-AI-ML-Manager/301490) | Building products with AI/ML/agentic AI | The same bridge from consulting into product |
+| Deloitte USI, Manager, PM AI/ML (posting now closed) | Building products with AI/ML/agentic AI | The same bridge from consulting into product |
 | [EY GDS, AIA Gen AI Manager](https://careers.ey.com/ey/job/Bengaluru-EY-GDS-Consulting-AIA-Gen-AI-Senior-Manager-KA-560016/1410204933/) | LLM apps, multi-agent systems, RAG pipelines, model evaluation, AI governance | It leans towards design and delivery, so it fits an "AI solutions PM" story |
-| [EkStep Foundation, PM Ecosystem Products](https://jobs.weekday.works/ai-product-manager-for-eco-system-products-at-visume-4390102181) | Digital public infrastructure; real district deployments; comfortable reading API specs | GovTech and DPI roles value field rollouts and a working knowledge of APIs |
+| EkStep Foundation, PM Ecosystem Products (posting now closed) | Digital public infrastructure; real district deployments; comfortable reading API specs | GovTech and DPI roles value field rollouts and a working knowledge of APIs |
 | [Wadhwani AI, Consultant Product Analyst](https://www.glassdoor.co.in/job-listing/consultant-product-analyst-wadhwani-institute-for-artificial-intelligence-JV_KO0,26_KE27,73.htm?jl=1009806215886) | AI solutions under the IndiaAI Mission with ministry stakeholders | IndiaAI work does exist, but under titles that sound close to product |
 
 One gap is worth noting. Government AI units, such as Digital India Corporation (home of BHASHINI), hire for AI roles under titles like Business Analyst (AI) or Principal Architect. They do not use "AI Product Manager." We also could not confirm any AI PM postings at PwC or Accenture India.
@@ -312,11 +312,11 @@ Some of the research above is weaker than the rest. Handle these items with care
 - [DeepLearning.AI: Agentic AI](https://www.deeplearning.ai/courses/agentic-ai)
 - [Hamel Husain: AI evals for engineers and PMs](https://hamelhusain.substack.com/p/ai-evals-for-engineers-and-product) and [Maven evals course](https://maven.com/parlance-labs/evals)
 - [Google PAIR People + AI Guidebook](https://pair.withgoogle.com/guidebook-v2/)
-- [Gemini free tier changes](https://questloops.com/blog/how-to-use-google-gemini-for-free-in-2026-api-limits-explained)
+- [Gemini API: models, free tier and pricing (Google)](https://ai.google.dev/gemini-api/docs/pricing)
 - [Sarvam open-weight 30B/105B release](https://www.opensourceforu.com/2026/03/sarvam-releases-30b-and-105b-llms-under-apache-2-0/)
 - [BHASHINI overview (Elets eGov)](https://egov.eletsonline.com/2026/03/bhashini-bridging-1-4-billion-citizens-to-services-and-opportunities-via-language-ai/) and [BHASHINI sovereign cloud deployment](https://www.newsonair.gov.in/yotta-data-services-deploys-bhashinis-end-to-end-sovereign-ai-cloud-on-government-platforms)
 - [CPGRAMS summary (Drishti IAS)](https://www.drishtiias.com/daily-updates/daily-news-analysis/centralised-public-grievance-redress-and-monitoring-system-cpgrams)
-- [India AI Governance Guidelines explained (CASRAI)](https://casrai.org/guides/india-ai-governance-guidelines)
+- [India AI Governance Guidelines: the government’s announcement (PIB)](https://www.pib.gov.in/PressReleasePage.aspx?PRID=2186639)
 - [DPDP compliance guide 2026 (Privy by IDfy)](https://www.privybyidfy.com/blog/dpdp-compliance-guide-2026-what-indian-enterprises-must-do-before-may-2027)
 - [EU AI Act Omnibus agreement (Gibson Dunn)](https://www.gibsondunn.com/eu-ai-act-omnibus-agreement-postponed-high-risk-deadlines-and-other-key-changes/)
 - [IndiaAI funding of 12 sovereign model projects (MediaNama)](https://www.medianama.com/2026/04/223-centre-funds-12-ai-projects-sovereign-models-bharatgen-4x-next-highest-allocation-rs-1000-crore/)

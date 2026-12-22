@@ -193,10 +193,6 @@ Object.assign(window.HING = window.HING || {}, {
     'Apne capstone ke ek change ke liye poora experiment design likhiye, upar ki saat lines use karke. Phir sample size nikaaliye.',
   'A complete design and a number. If the number is bigger than your user base, write what you will do instead.':
     'Ek poora design aur ek number. Agar number aapke users se bada hai, toh likhiye ki aap uski jagah kya karenge.',
-  'Your activation rate (the share of new users who get started) is 30%. You want to spot a rise to 40%. Use the rule of thumb to estimate the users needed per group. Then say whether you would run the test with 150 new accounts a month.':
-    'Aapka activation rate (naye users ka woh hissa jo shuru kar leta hai) 30% hai. Aap 40% tak badhna pakadna chahte hain. Mote niyam se har group ke liye zaroori users ka andaaza lagaiye. Phir batayiye ki kya aap mahine ke 150 naye accounts ke saath yeh test chalayenge.',
-  '16 × … × … ÷ … = … per group, so…':
-    '16 × … × … ÷ … = … har group mein, toh…',
   'Here p = 0.30 and the MDE is 0.10. The sum is 16 × 0.30 × 0.70 ÷ 0.01 = 336 accounts per group, or 672 in total. At 150 new accounts a month, that takes about four and a half months. That is probably too slow for a product that changes every week. You have two options. Aim only for a larger effect, which needs fewer users. Or decide from watching sessions and a careful before-and-after comparison, and say clearly that this is weaker evidence.':
     'Yahan p = 0.30 hai aur MDE 0.10 hai. Hisaab hai 16 × 0.30 × 0.70 ÷ 0.01 = har group mein 336 accounts, yaani kul 672. Mahine ke 150 naye accounts par, ismein lagbhag saadhe chaar mahine lagte hain. Jis product mein har hafte badlaav hota hai, uske liye yeh shayad bahut dheema hai. Aapke paas do raaste hain. Sirf bade asar ko pakadne ka lakshya rakhiye, jisme kam users chahiye. Ya sessions dekhkar aur dhyaan se pehle-baad ki tulna karke faisla kijiye, aur saaf kahiye ki yeh kamzor saboot hai.',
   'Idea 5: Data quality, QA and causal humility':
