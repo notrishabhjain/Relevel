@@ -89,8 +89,6 @@ Object.assign(window.HING = window.HING || {}, {
     'Aage padhne se pehle yeh sochiye. Agar ek example itni madad karta hai, to doosra jodne par kya hota hai?',
   'Better, worse or no change, and why':
     'Behtar, kharab ya koi fark nahi, aur kyun',
-  'Make a guess. You add a second example, and you make it an awkward case on purpose, such as a document where the notice period is missing. What happens to the answers for <em>normal</em> documents?':
-    'Andaaza lagaiye. Aap doosra example jodte hain, aur jaanboojhkar use ek ajeeb maamla banate hain, jaise ek document jisme notice period gayab hai. <em>Aam</em> documents ke jawaabon ka kya hota hai?',
   'They usually get better. The awkward example shows the model what to do when a box is empty. The tidy example cannot teach that.':
     'Woh aam taur par behtar ho jaate hain. Ajeeb example model ko dikhata hai ki khaali khaana ho to kya karna hai. Saaf-suthra example yeh nahi sikha sakta.',
   'So choosing the examples matters more than how many you have. Two well-chosen examples, one typical and one awkward, usually beat six that look alike. They also cost much less to send, because you pay for every token.':
@@ -125,10 +123,6 @@ Object.assign(window.HING = window.HING || {}, {
     'Aakhri technique chaaron mein sabse kamzor hai. Chapter 2 ne dikhaya ki instruction kisi behaviour ko hatotsahit karti hai par rokti nahi. Isliye ek ya do “kabhi nahi” rules likhiye, aur sirf un galtiyon ke liye jo aapne sach mein dekhi hain. Lambi list mat banaiye.',
   'Now try all four together, one after another. This is the most useful exercise in the chapter.':
     'Ab chaaron ko saath aazmaiye, ek ke baad ek. Yeh chapter ki sabse kaam ki practice hai.',
-  'Take a real request you would give an AI at work. Write it four times. Add one technique each time: the job, then the steps, then a worked example, then one “never” rule. After each version, note what changed.':
-    'Kaam par AI ko dene wala ek asli request lijiye. Use chaar baar likhiye. Har baar ek technique jodiye: kaam, phir steps, phir ek bhara example, phir ek “kabhi nahi” rule. Har version ke baad likhiye ki kya badla.',
-  'v1 the job … v2 the steps … v3 the example … v4 the one thing it must not do':
-    'v1 kaam … v2 steps … v3 example … v4 woh ek cheez jo use kabhi nahi karni',
   'Most people find that the worked example makes the biggest difference, the job description comes second, and the “never” rule makes almost none. That is the opposite of the order people write them in. A first draft is usually a request plus a list of “never” rules. Also notice that version four is long. Every technique adds tokens, and you pay for those tokens on every call. Chapter 15 puts a number on that trade-off.':
     'Zyadatar logon ko lagta hai ki bhara example sabse bada fark daalta hai, kaam ka vivaran doosre number par aata hai, aur “kabhi nahi” rule lagbhag koi fark nahi daalta. Yeh us order ka ulta hai jisme log inhe likhte hain. Pehla draft aksar ek request aur “kabhi nahi” rules ki list hota hai. Yeh bhi dekhiye ki chautha version lamba hai. Har technique tokens jodti hai, aur un tokens ka paisa har call par lagta hai. Chapter 15 is len-den par ek number rakhta hai.',
   'Here is what you have learned. A prompt is a spec, and a good one has four parts. Use them in this order of impact:':

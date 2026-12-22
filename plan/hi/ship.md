@@ -21,10 +21,10 @@ Samay kam pade to 80% par publish kijiye. Ek theek-thaak page jo log dekh sakein
 Route ka har hafta kram se kuch steps hai. Pehle ek book chapter. Phir use practice karne wala playbook chapter. Kabhi ek chhota try. Phir Shukrawaar ka look back. Pehle kahani padhiye. Uska chapter usi din ya agle din kijiye, jab kahani taaza ho. Har tarah ka step aise kijiye.
 
 1. **Book chapter.** Use book mein padhiye, English ya Hinglish mein. Ant tak pahunchne par yeh khud tick hota hai, site ke har page par aur aapke account mein. Agar chapter do din mein banta hai, to pehla aadha tab tick hota hai jab aap doosre tak pahunchte hain.
-2. **Playbook chapter.** Padhiye aur saath-saath boxes ke jawaab dijiye. Browser mein chalne wale hands-on steps kijiye. Phir uske project task ka chhota version kijiye: notes mein kuch lines. Route ke minute mein yeh shaamil hai. Ant mein “Mark chapter complete” dabaiye. Isi se step tick hota hai.
-3. **First pass.** Track A aur Track B mein lambe “Build it” hisse hain. Route par aap chapter padhte hain, boxes ke jawaab dete hain aur complete mark karte hain. Notepad mein Build ke aage “baad mein” likhiye. Samay milne par wapas aaiye.
-4. **Try.** Page ke bahar ka ek chhota kaam. Kijiye, phir route page par ya is tab par tick kijiye.
-5. **Look back.** Notepad mein teen lines: kya samajh aaya, kya nahi, aur ek sawaal. Photo log rakhte hain to photo abhi lijiye. Tick kijiye.
+2. **Playbook chapter.** Padhiye aur saath-saath boxes ke jawaab dijiye. Browser mein chalne wale hands-on steps kijiye. Phir uske project task ka chhota version kijiye: uske notes box mein kuch lines, jo khud save hoti hain. Route ke minute mein yeh shaamil hai. Ant mein “Mark chapter complete” dabaiye. Isi se step tick hota hai.
+3. **First pass.** Track A aur Track B mein lambe “Build it” hisse hain. Route par aap chapter padhte hain, boxes ke jawaab dete hain aur complete mark karte hain. Build ko baad ke liye chhod dijiye. Samay milne par wapas aaiye.
+4. **Try.** Page ke bahar ka ek chhota kaam. Agar kuch lines likhni hon, to box route page par us step ke neeche hain. Phir wahan ya is tab par tick kijiye.
+5. **Look back.** Route page par step ke neeche teen chhote box bhariye: kya samajh aaya, kya nahi, aur ek sawaal. Ve khud My answers, in the app mein save hote hain. Phir tick kijiye.
 
 **Poora kab:** jab hafte ke har step par tick ho. Agar hafta lamba ho jaaye, agla hafta pehle khule step se shuru kijiye. Tareekhein guide hain, judge nahi.
 

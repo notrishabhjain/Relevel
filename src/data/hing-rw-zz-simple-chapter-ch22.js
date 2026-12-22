@@ -101,8 +101,6 @@ Object.assign(window.HING = window.HING || {}, {
     'Jab ek sabse achha version mil jaaye, aap use aur behtar karna chahenge. Man karta hai sab kuch ek saath theek kar dein. Ruk kar sochiye ki isse aap kya seekhenge.',
   'What goes wrong':
     'Kya galat hota hai',
-  'Make a guess. In one go, you change the job description, add a third example, and drop one “never do this” rule. The score goes up. What have you learned?':
-    'Andaaza lagaiye. Ek saath aap kaam ka vivaran badalte hain, teesra udaharan jodte hain, aur ek “yeh kabhi mat karo” niyam hata dete hain. Score badh jaata hai. Aapne kya seekha?',
   'Only that the whole bundle is better. You do not know which change helped. One of the three may even hurt, while the other two cover for it. It is like taking three medicines at once and not knowing which one worked.':
     'Bas yeh ki poora gucchha behtar hai. Aapko nahin pata kaunsa badlav kaam aaya. Teen mein se ek nuksaan bhi kar sakta hai, jabki baaki do uski kami poori kar dete hain. Yeh teen dawaiyan ek saath lene jaisa hai, aur pata na chalna ki kaunsi asar kar gayi.',
   'So change one thing. Run again. Write down the score. It is slower, but it is the only way to know what helped. When someone says they “tuned the prompt”, ask how many things they changed at once.':

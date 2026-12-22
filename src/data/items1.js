@@ -32,7 +32,7 @@ window.ITEMS1 = [
 ['I007','S02',3,'mcq','A vendor says a two-million-token context makes your retrieval layer (the part that finds the right pages) unnecessary. What is the strongest single reply?',
  ['Large contexts are slower','Accuracy drops as the context gets longer, and you pay for the full envelope on every query, forever','Two million tokens will not fit our corpus','Retrieval is more accurate than long context in all cases'],1,
  'There are two separate objections. First, accuracy is measured to drop as context grows. People call this context rot. Second, you pay for the full envelope on every single query. Neither is an opinion. The last option claims too much. For some questions that span many sections, putting everything in really does win.'],
-['I008','S02',2,'order','Put these in order. Start with the spot where a model finds a fact most reliably in a long context.',
+['I008','S02',2,'order','Where in a long context does a model find a fact most reliably? Put these in order, most reliable first.',
  ['At 5% depth (near the start)','At 95% depth (near the end)','At 50% depth (the middle)'],[0,1,2],
  'Facts at the edges are found far more reliably than facts in the middle. The start and the end stay clear, and the middle sags. This is called the “lost in the middle” pattern. It gets worse as the total length grows.'],
 ['I009','S02',3,'judge','Your feature’s envelope is 24,000 tokens. It holds 1,200 for the system prompt, 3,400 for tool schemas, 14,000 for retrieved chunks, 4,800 for conversation history and 600 for the answer. Costs are too high. What do you cut first, and what breaks?',null,
@@ -77,7 +77,7 @@ window.ITEMS1 = [
  'Giving evidence, giving a way to refuse, and asking for citations you can check all change how the task is built. A “never invent” instruction is only a request. It helps a little. It only discourages.'],
 
 /* ================= S06 Chunking ================= */
-['I021','S06',1,'mcq','Why can’t you put the whole corpus (all your documents) into every envelope? Pick the two independent reasons.',
+['I021','S06',1,'mcq','Why can’t you put the whole corpus (all your documents) into every envelope? Pick the option that gives both reasons.',
  ['It would be slow, and users dislike waiting','The context window is limited, and tokens cost money on every query','The model cannot read more than 10 pages','Embeddings would be inaccurate'],1,
  'It comes down to space and money. Even the part that fits gives worse answers when most of it is irrelevant.'],
 ['I022','S06',2,'mcq','A chunk (an index card cut from a long book) begins, “the aforesaid amount shall be disbursed within sixty days.” What is the specific problem?',
@@ -124,7 +124,7 @@ window.ITEMS1 = [
 ['I034','S09',3,'mcq','Why do you apply a reranker (a second, more careful judge of the best chunks) only to a shortlist, not the whole corpus?',
  ['It is less accurate on large sets','It reads the question and each chunk together, so its cost grows in step with the number of candidates','It requires the chunks to be sorted first','It can only process 50 items technically'],1,
  'Embeddings are worked out ahead of time and searched instantly. So they do the wide first pass. The reranker is accurate because it reads the question and the chunk together. That is exactly why it cannot run on everything.'],
-['I035','S09',3,'mcq','Which technique fixes the orphan chunk you counted during chunking?',
+['I035','S09',3,'mcq','A chunk says “this limit does not apply to them”, and nobody can tell what “this” and “them” mean. Which technique fixes it?',
  ['Reranking','Hybrid search','Contextual retrieval: a generated situating sentence added before embedding','Raising k'],2,
  'The orphan becomes easy to find, because its address moves to the right neighbourhood. It costs one cheap call per chunk when you index. It costs nothing when a user asks.'],
 ['I036','S09',3,'mcq','Which lever (a setting you can turn) improves cost and quality at the same time?',
@@ -132,7 +132,7 @@ window.ITEMS1 = [
  'Almost every other lever trades one for the other. Here you retrieve wide, rerank narrow, and send fewer but better chunks.'],
 
 /* ================= S10 Metadata / versions ================= */
-['I037','S10',2,'mcq','Your corpus holds both the 2024 and the 2026 versions of a policy. Which technique saves you?',
+['I037','S10',2,'mcq','Your corpus holds both the 2024 and the 2026 versions of a policy. Which technique makes sure the chatbot quotes the 2026 one?',
  ['A better embedding model','Reranking','A metadata filter on version or status','Larger chunks'],2,
  'No embedding model can tell that a rule has been repealed (cancelled). Semantic similarity will happily return the old text with a high, confident score. This is ordinary database work, and it beats every clever technique here.'],
 ['I038','S10',3,'multi','Metadata (labels on a record, like date and owner) filtering can prevent some failures that no retrieval-quality technique can. Which ones?',
@@ -193,12 +193,12 @@ window.ITEMS1 = [
  'Each turn makes your eval suite a truer picture of reality. It is the one asset in an AI product that gains value over time. Models change every few months. Your ground truth and taxonomy stay.'],
 
 /* ================= S15 Calibration ================= */
-['I055','S15',2,'mcq','Why does the book ask you to write down a prediction before every measurement?',
+['I055','S15',2,'mcq','Why does this course ask you to guess before you see each result?',
  ['To make the exercise take longer','Because the gap between your guess and the measurement is the lesson; without the guess, a number is just a number','To create documentation','To compare yourself with other learners'],1,
  'Most people guess too high, often by a lot. Having that gap on record stops a slick demo from deciding things while you are in the room.'],
 ['I056','S15',3,'mcq','Across twelve logged predictions, your measured values are always lower than your guesses. What is the right response?',
  ['Stop predicting, because it is discouraging','Adjust future estimates downward, and treat your own confidence as a known bias','Choose easier things to predict','Conclude the systems are underperforming'],1,
  'Once you know your own calibration curve (how far off your guesses run), you can use it. This is the one skill in the book that turns directly into better judgment in rooms where nobody is measuring anything.'],
-['I057','S15',3,'judge','You predicted 8 of 9 questions would retrieve a correct chunk at k=3. You measured 6. Write the one sentence this gap earns you.',null,
+['I057','S15',3,'judge','You guessed that 8 of 9 questions would find the right chunk at k=3. The test found 6. In one sentence, what does this gap teach you?',null,
  'Something like: “I over-predicted retrieval quality by 22 percentage points on documents I know well. So my gut feel about whether a demo is working cannot be trusted. I will not accept a demo as evidence again.” Strong answers name the size of the gap, its direction, and a change in behaviour. They do not stop at “I was wrong.”'],
 ];

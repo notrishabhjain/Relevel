@@ -63,10 +63,6 @@ Object.assign(window.HING = window.HING || {}, {
     'Kya galat jawaab ko theek karna sasta hai? Agar nahin, to kisi insaan ko beech mein rakhiye (bhejne se pehle insaan jaanche).',
   'Does anyone need it at all? If not, do not build it.':
     'Kya ise kisi ko chahiye bhi? Agar nahin, to mat banaiye.',
-  'Name one request at your work that should not use a model. Say which of the four questions settles it.':
-    'Apne kaam ki ek aisi request ka naam likhiye jise model nahin karna chahiye. Batayiye ki chaar mein se kaunsa sawaal use tay karta hai.',
-  'The request … should not use a model because …':
-    'Request … model ke liye theek nahin kyunki …',
   'A good answer names one specific request and one question. “Check that a PAN has the right shape” is settled by the first question. A fixed rule does it for free, and it is the first thing Bharat Privacy Guard runs. An interviewer in a product-sense round listens for this: you know where a model is the wrong tool.':
     'Achha jawaab ek khaas request aur ek sawaal ka naam leta hai. “Check that a PAN has the right shape” pehle sawaal se tay ho jaata hai. Ek pakka niyam yeh muft mein kar deta hai, aur Bharat Privacy Guard yahi sabse pehle chalata hai. Product-sense round mein interviewer yahi sunna chahta hai: aap jaante hain ki model kahan galat aujaar hai.',
   'The five types':

@@ -61,10 +61,6 @@ Object.assign(window.HING = window.HING || {}, {
     'Error analysis grievance office mein shikayatein chhantne jaisa hai. Aap pehle shikayatein padhte hain, phir dheron ke naam rakhte hain, aur tabhi ginte hain. Shikayatein padhne se pehle koi categories nahi banata, aur aapko bhi nahi banani chahiye.',
   'Try a small version right now.':
     'Abhi ek chhota version try kijiye.',
-  'Do a small version now. Take ten real outputs from something you own or use. For each one, write one sentence about what went wrong, or “fine”. Then sort the sentences into piles and name the piles. Write the piles and their counts here.':
-    'Abhi ek chhota version kijiye. Kisi aisi cheez ke das asli outputs lijiye jo aapki hai ya jise aap use karte hain. Har ek ke liye ek sentence likhiye ki kya galat hua, ya “fine”. Phir sentences ko dheron mein baantiye aur dheron ko naam dijiye. Dher aur unki ginti yahan likhiye.',
-  'pile — count — one example sentence':
-    'dher — ginti — ek example sentence',
   'The key rule: write the sentence <em>before</em> you pick a category. If you pick the category first, it changes what you notice. Real piles are specific and uneven. For example: “right document, wrong clause: 4”, “answered a question the user did not ask: 3” and “named a source that does not say it: 2”. You end up with a ranked list of what to fix, made from your own traffic (the real messages people send).':
     'Sabse zaroori rule: category chunne se <em>pehle</em> sentence likhiye. Agar pehle category chunenge, toh aap jo notice karte hain woh badal jaata hai. Asli dher khaas aur uneven hote hain. Jaise: “sahi document, galat clause: 4”, “aisa sawaal answer kiya jo user ne poochha hi nahi: 3” aur “aisa source bataya jo yeh kehta hi nahi: 2”. Aakhir mein aapko theek karne ki ek ranked list milti hai, aapke apne traffic (logon ke bheje asli messages) se bani.',
   'Do it on your own pipeline (the chain of steps you built)':

@@ -175,10 +175,6 @@ Object.assign(window.HING = window.HING || {}, {
     'AI assistant se poochiye: “Log [aapka product] use karna kyun band kar dete hain?” Uska jawaab apne notes mein copy kijiye. Phir har daave par <em>supported</em>, <em>unsupported</em> ya <em>wrong</em> ka label lagaiye.',
   'Most claims will turn out unsupported. That is normal. The assistant fills gaps with believable guesses. Your job is to know which claims are guesses.':
     'Zyadatar daave unsupported nikalenge. Yeh aam baat hai. Assistant khaali jagah ko vishwasniya andaazon se bharta hai. Aapka kaam yeh jaanna hai ki kaun se daave andaaze hain.',
-  'Take one claim from the AI’s answer. Say if it is supported, what proof would settle it, and how cheaply you could get that proof.':
-    'AI ke jawaab se ek daava chuniye. Bataiye ki woh supported hai ya nahi, kaun sa saboot use tay karega, aur woh saboot aap kitne sasta paa sakte hain.',
-  'Claim, label, proof needed, how to get it…':
-    'Daava, label, kaun sa saboot chahiye, kaise milega…',
   'A good answer: <strong>Claim:</strong> “Users leave because the free tier is too limited.” <strong>Label:</strong> unsupported. <strong>Proof needed:</strong> do people who hit the free-tier limit leave more often than those who do not? <strong>How to get it:</strong> ask five people who stopped using the product what they were doing in their last week. Or, if you have the data, compare churn (how many leave) for users who hit the limit and users who did not.':
     'Ek achha jawaab: <strong>Daava:</strong> “Users isliye jaate hain kyunki free tier bahut seemit hai.” <strong>Label:</strong> unsupported. <strong>Kaun sa saboot chahiye:</strong> kya free-tier ki seema chhune wale log unse zyada jaate hain jo nahi chhute? <strong>Kaise milega:</strong> un paanch logon se poochiye jinhone product chhoda ki unke aakhri hafte mein woh kya kar rahe the. Ya, agar data hai, toh churn (kitne chhod jaate hain) ki tulna kijiye un users ke beech jo seema tak pahunche aur jo nahi pahunche.',
   'Idea 5: List the skills the job needs':

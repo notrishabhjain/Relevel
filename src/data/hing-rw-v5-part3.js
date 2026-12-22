@@ -87,8 +87,6 @@ Object.assign(window.HING = window.HING || {}, {
     'Cost kam karne ke paanch tareeke',
   'Build a cascade':
     'Cascade banaiye',
-  'base … × retrieved … × retries … × steps … × thinking … = per query … monthly … and it is wrong if …':
-    'base … × retrieved … × retries … × steps … × thinking … = per query … monthly … aur galat tab hoga jab …',
   'Report cost, speed and accuracy together':
     'Cost, speed aur accuracy ek saath report kijiye',
   'Build a comparison table':
@@ -159,8 +157,6 @@ Object.assign(window.HING = window.HING || {}, {
     'Teeno jawaab date ke saath likh lijiye. Yahin se woh vendor file shuru hoti hai jo Chapter 17 mangta hai.',
   'Write a rule people can follow':
     'Aisa rule likhiye jise log follow kar sakein',
-  'You may send … . Never send … . If it came from a customer, … . If unsure, … .':
-    'Aap bhej sakte hain … . Kabhi mat bhejiye … . Agar customer se aaya ho, toh … . Agar unsure hon, toh … .',
   'There is one last catch, and it surprises many teams.':
     'Ek aakhri dikkat hai, aur kai teams ise dekh kar hairaan hote hain.',
   'Watch out':
@@ -219,10 +215,6 @@ Object.assign(window.HING = window.HING || {}, {
     'Koi apna data delete karne ko kehta hai. Woh document store, chunk store, search index, aapke logs, aapke test sets aur cache mein hai. Teams aksar kise bhool jaati hain?',
   'Design oversight that works at volume':
     'Aisi oversight banaiye jo volume par bhi kaam kare',
-  'Design a human check that works at real volume: four thousand outputs a day, and one reviewer. Write what the reviewer sees, which outputs reach them, and what they can do. Then say why “a human reviews every output” is not an answer.':
-    'Ek aisa human check design kijiye jo asli volume par kaam kare: roz chaar hazaar outputs, aur ek reviewer. Likhiye ki reviewer kya dekhta hai, kaun se outputs uske paas pahunchte hain, aur woh kya kar sakta hai. Phir bataiye ki “har output ko ek insaan review karta hai” jawaab kyun nahi hai.',
-  'they see … routed by … can do … and reviewing everything fails because …':
-    'woh dekhta hai … routed by … kar sakta hai … aur sab kuch review karna fail hota hai kyunki …',
   'Now do the same for your own system.':
     'Ab yahi apne system ke liye kijiye.',
   'Build a vendor file':
@@ -289,8 +281,6 @@ Object.assign(window.HING = window.HING || {}, {
     'Known limitations',
   'Your red map':
     'Aapka red map',
-  'metric — answer key — threshold — what happens on breach … kill switch: …':
-    'metric — answer key — threshold — breach par kya hota hai … kill switch: …',
   'Write a migration runbook':
     'Ek migration runbook likhiye',
   'Design the feedback record':

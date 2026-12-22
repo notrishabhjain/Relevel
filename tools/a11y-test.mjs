@@ -8,7 +8,7 @@ const axe = fs.readFileSync(createRequire(import.meta.url).resolve('axe-core/axe
 const B = process.env.BASE || 'http://127.0.0.1:8788';
 const ALL = process.argv.includes('--all'), dist = new URL('../dist/site/', import.meta.url);
 const chapters = JSON.parse(fs.readFileSync(new URL('../content/defaults.json', import.meta.url), 'utf8')).chapters.map(c => '/app/#/ch/' + c.id);
-const views = ['', 'start', 'library', 'labs', 'practice', 'tutor', 'focus', 'rewards', 'certificate', 'new', 'evidence', 'paths', 'data', 'skills', 'scenarios'].map(v => '/app/#/' + v);
+const views = ['', 'start', 'library', 'labs', 'practice', 'tutor', 'focus', 'rewards', 'certificate', 'new', 'evidence', 'paths', 'data', 'skills', 'scenarios', 'notebook', 'decisions'].map(v => '/app/#/' + v);
 const book = fs.readdirSync(new URL('book/', dist)).filter(f => /\.html$/.test(f)).map(f => '/book/' + f);
 /* a story from each part of the book, because each part has its own colour */
 const stories = book.filter((f, i) => f.endsWith('index.html') || i % 7 === 2);

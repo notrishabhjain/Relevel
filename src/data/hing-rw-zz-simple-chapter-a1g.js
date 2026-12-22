@@ -45,8 +45,6 @@ Object.assign(window.HING = window.HING || {}, {
     'Apna decision log joriye',
   'In your repository, press <strong>Add file</strong>, then <strong>Create new file</strong>.':
     'Apne repository mein <strong>Add file</strong> dabaiye, phir <strong>Create new file</strong>.',
-  'Name the file <code>decision-log.md</code>. Write the first entry from A1: the date, the decision, the proof, and what would make you change your mind.':
-    'File ka naam <code>decision-log.md</code> rakhiye. A1 ki pehli entry likhiye: tarikh, faisla, saboot, aur kya hone par aap apna mann badlenge.',
   'Press <strong>Commit changes</strong>. In the message box, write what you did, for example <em>Start the decision log</em>. Press <strong>Commit changes</strong> again.':
     '<strong>Commit changes</strong> dabaiye. Message box mein likhiye ki aapne kya kiya, jaise <em>Start the decision log</em>. Phir se <strong>Commit changes</strong> dabaiye.',
   'The file shows up in the list. Open it and press <strong>History</strong>. You see one commit, with your message and the time.':
@@ -55,8 +53,6 @@ Object.assign(window.HING = window.HING || {}, {
     'Folders bhi aise hi chalte hain. Folder banane ke liye file ke naam se pehle uska naam aur ek slash likhiye, jaise <code>research/notes.md</code>. GitHub folder khud bana deta hai. Jo files aapke paas pehle se hain, unhe joriye: <strong>Add file</strong>, phir <strong>Upload files</strong>, aur unhe kheench kar daaliye.',
   'Gone, or still there?':
     'Chali gayi, ya abhi bhi hai?',
-  'Guess first. You commit a file with a line in it. Then you delete the line and commit again. Is the old line gone from the repository?':
-    'Pehle andaaza lagaiye. Aap ek line wali file commit karte hain. Phir woh line mita kar dobara commit karte hain. Kya purani line repository se chali gayi?',
   'No. The old line is still in the history, in the first commit. Anyone who can open the repository can find it there.':
     'Nahi. Purani line ab bhi history mein hai, pehle commit mein. Jo bhi repository khol sakta hai, use wahan dhoondh sakta hai.',
   'This is what makes a repository a good home for a decision log. It is also why some things must never go into one. The next section explains.':
@@ -67,10 +63,6 @@ Object.assign(window.HING = window.HING || {}, {
     'Repository sab kuch yaad rakhta hai, isliye usme ki gayi galti palatna mushkil hai. Baad mein file mita dene par bhi woh history mein rehti hai. Yeh pen jaisa hai: use mitaya nahi ja sakta.',
   'Never put an API key (the secret password for the model), a password or real people’s personal details into a repository. Private does not make it safe. Your model key lives on the Connect page of this app, in your browser. For the project, use the made-up starter sentences, never real customer data.':
     'Repository mein kabhi API key (model ka gupt password), koi password ya asli logon ki nijee details mat daaliye. Private hone se bhi woh surakshit nahi hota. Aapki model key is app ke Connect page par, aapke browser mein rehti hai. Project ke liye banawati starter sentences lijiye, asli customer data kabhi nahi.',
-  'You have just added notes from your first user interview to the <code>research</code> folder. Write the commit message you would use.':
-    'Aapne abhi apne pehle user interview ke notes <code>research</code> folder mein joray hain. Woh commit message likhiye jo aap use karenge.',
-  'One short line.':
-    'Ek chhoti line.',
   'A good message says what changed, in a few words a stranger could follow. For example: <em>Add notes from interview 1 (support lead, Pune)</em>. A message like <em>update</em> tells nobody anything when they read the history later.':
     'Achha message bataata hai ki kya badla, kuch aise shabdon mein jo anjaan insaan bhi samajh sake. Jaise: <em>Add notes from interview 1 (support lead, Pune)</em>. <em>update</em> jaisa message baad mein history padhne wale ko kuch nahi batata.',
   'You now have a private repository, a decision log in it, and a history that keeps every version. That is the place A1’s capstone asks for. As you add files in the coming weeks, follow the folder plan from A1.':

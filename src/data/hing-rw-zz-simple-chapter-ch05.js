@@ -61,8 +61,6 @@ Object.assign(window.HING = window.HING || {}, {
     'Token count likh lijiye. Thodi der mein iska kaam padega.',
   'Fewer, about the same, or more?':
     'Kam, lagbhag utne hi, ya zyada?',
-  'Make a guess first. Say you wrote the same text in an Indian language instead of English. Would it need fewer tokens, about the same number, or more?':
-    'Pehle ek andaaza lagaiye. Maan lijiye aapne wahi text English ki jagah kisi Indian language mein likha. Kya usmein kam tokens lagenge, lagbhag utne hi, ya zyada?',
   'There is no fixed rule here. Token counts depend on the tokenizer, the language, the exact text and the model. The tokenizer is the cutter that splits text into tokens. So do not trust a rule of thumb. Measure it. Write the same meaning in English and in the Indian language you use. Write down both counts.':
     'Iska koi fixed rule nahi hai. Token count tokenizer, language, exact text aur model, in sab par depend karta hai. Tokenizer woh kaatne wala hai jo text ko tokens mein todta hai. Isliye andaaze wale rule par bharosa mat kijiye. Khud naapiye. Ek hi matlab English mein aur apni Indian language mein likhiye. Dono ka count likh lijiye.',
   'This difference can change what a feature costs. But your result only shows what this one tokenizer did with your text. Say you plan a feature that works in many languages. Before you guess its cost, repeat the test with the model you really plan to use.':

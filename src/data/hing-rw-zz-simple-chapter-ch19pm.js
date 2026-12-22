@@ -269,10 +269,6 @@ Object.assign(window.HING = window.HING || {}, {
     'Galti ka kharch kitna hai, aur kya use palta ja sakta hai',
   'Now try writing one of the hardest lines in the spec.':
     'Ab spec ki sabse mushkil lines mein se ek likhne ki koshish kijiye.',
-  'Write a one-line rollback trigger for a feature you want to ship. Make it clear enough that someone could act on it at 2am without calling you.':
-    'Jis feature ko aap launch karna chahte hain, uska ek line ka rollback trigger likhiye. Itna saaf likhiye ki koi raat 2 baje bina aapko phone kiye uspar kaam kar sake.',
-  'Roll back if …':
-    'Roll back kijiye agar …',
   'If someone needs your opinion to read it, it is not a trigger yet. Make it a number and a threshold (the line where you act).':
     'Agar ise samajhne ke liye kisi ko aapki raay chahiye, toh yeh abhi trigger nahi hai. Ise ek number aur ek threshold (woh line jahan aap kaam karte hain) bana dijiye.',
   'So an AI spec stands on a few simple ideas. Promise a rate with a tolerance, not a perfect answer. Keep business, quality and running-cost metrics apart. Plan for the moments the AI is unsure or wrong. And write a rollback trigger that someone can act on without asking you.':

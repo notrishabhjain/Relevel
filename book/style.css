@@ -441,3 +441,5 @@ details.further>aside{margin:.8rem 0 0}
 .storyend .rbnext{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .8rem;margin:.9rem 0 .3rem}
 .storyend .rbnext .go{text-decoration:none;font-size:.98rem;padding:.75rem 1.3rem;border-radius:14px}
 .storyend .rbnext .small{color:var(--muted)}
+
+.inapp .nowyou{display:block;margin:.35rem 0 .6rem;line-height:1.55}

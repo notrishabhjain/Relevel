@@ -285,10 +285,6 @@ Object.assign(window.HING = window.HING || {}, {
     'Ek model aur tools ki chhoti list se shuru kijiye. Doosra agent tabhi jodiye jab aapne aisi cheez naapi ho jo simple version nahi kar sakta. Extra uljhan ek kharch hai, inaam nahi.',
   'Now it is time to put your agent up against the workflow you already built.':
     'Ab apne agent ko apne bane hue workflow ke saamne rakhne ka samay hai.',
-  'Run the twenty tasks from your Chapter 25 workflow through the agent. Count how many it got right, how many tool calls it made, and what it cost.':
-    'Chapter 25 ke workflow ke bees tasks agent se chalaiye. Ginie kitne sahi hue, kitni tool calls hui, aur kitna kharch hua.',
-  'Correct: … Tool calls: … Cost: … Compared with the workflow: …':
-    'Sahi: … Tool calls: … Kharch: … Workflow se tulna: …',
   'If the agent is not clearly better on a number you care about, the workflow wins. That is a fair result to bring to a review.':
     'Agar agent kisi aise number par saaf behtar nahi jiski aapko parwah hai, toh workflow jeetta hai. Review mein laane ke liye yeh ek jaayaz result hai.',
   'Next, Chapter 27 looks at the standards for connecting tools and agents to the things they use, like one plug shape that fits every socket.':

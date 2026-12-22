@@ -201,10 +201,6 @@ Object.assign(window.HING = window.HING || {}, {
     'Aap context ke hisson ke kai naam sunenge: caching, compression, few-shot examples, instruction hierarchy. Sab do hi sawaalon ka jawaab dete hain. Kya andar jaye? Jagah kam ho to pehle kya hataya jaye?',
   'Let us try that with an assistant you know.':
     'Chaliye ise ek jaane-pehchaane assistant par aazmaate hain.',
-  'Pick an assistant you know. Guess the tokens spent on system instructions, history, retrieved passages and tool output. Then decide what is removed first when the budget is tight.':
-    'Ek jaana-pehchana assistant chuniye. Andaza lagaiye ki system instructions, history, dhoondhe hue passages aur tool output par kitne tokens lagte hain. Phir tay kijiye ki budget tang ho to pehle kya hataya jaye.',
-  'instructions … history … retrieved … tool output … remove first: …':
-    'instructions … history … retrieved … tool output … pehle hataiye: …',
   'Most people remove history first and evidence last. If your order is different, write down why. That reasoning is the design.':
     'Zyadatar log pehle history hataate hain aur saboot sabse baad mein. Agar aapka kram alag hai, to likhiye kyun. Wahi soch design hai.',
   'Here it is in short. The prompt is one part of the context. The context has a budget. Memory is something you design and store. Next, in Chapter 24, you will use this context design as the input to a production retrieval system.':

@@ -42,7 +42,7 @@ window.PART1 = [
       {id:'ch05-cost',
        short:true,
        ph:'Fewer, about the same, or more?',
-       ask:'Make a guess first. Say you wrote the same text in an Indian language instead of English. Would it need fewer tokens, about the same number, or more?',
+       ask:'Say you wrote the same text in an Indian language instead of English. Would it need fewer tokens, about the same number, or more?',
        reveal:'There is no fixed rule here. Token counts depend on the tokenizer, the language, the exact text and the model. The tokenizer is the cutter that splits text into tokens. So do not trust a rule of thumb. Measure it. Write the same meaning in English and in the Indian language you use. Write down both counts.',
        then:'This difference can change what a feature costs. But your result only shows what this one tokenizer did with your text. Say you plan a feature that works in many languages. Before you guess its cost, repeat the test with the model you really plan to use.'}
     ],
@@ -139,7 +139,7 @@ window.PART1 = [
       {id:'chpy-quotes',
        short:true,
        ph:'What do you expect to see?',
-       ask:'Guess first. After the cell above, what would <code>print("price")</code> show? Note that the word has quotes around it.',
+       ask:'After the cell above, what would <code>print("price")</code> show? Note that the word has quotes around it.',
        reveal:'It shows the word <code>price</code>, not 40. Quotes mean “this exact text”. Without quotes, Python looks for the box with that name and shows what is inside.',
        then:'Quotes are the difference between a word and a name. Many first errors (mistakes that make the code stop) come from a missing or extra quote.'}
     ],
@@ -190,13 +190,7 @@ window.PART1 = [
     ['p','That is the whole of it. Every model call in this course has this shape. Only the words inside change.'],
     [
       'try',
-      {id:'chpy-read',
-       mins:2,
-       min:20,
-       rows:2,
-       task:'Write, in plain words, what this line would show: <code>print(response.usage.prompt_tokens)</code>',
-       ph:'One sentence.',
-       after:'It shows how many tokens (small pieces of words) of your text the model read. Read it left to right. First the response. Then its usage part, which is the bill that comes with each reply. Then the count of prompt tokens in it. You will run exactly this line in Chapter 1.'}
+      {"id": "chpy-read", "mins": 2, "min": 20, "about": "case", "bg": "A program has just had a reply from a model. Its next line is: <code>print(response.usage.prompt_tokens)</code>", "task": "What would that line show? Answer in plain words.", "f": [["It shows"]], "after": "It shows how many tokens (small pieces of words) of your text the model read. Read it left to right. First the response. Then its usage part, which is the bill that comes with each reply. Then the count of prompt tokens in it. You will run exactly this line in Chapter 1."}
     ],
     ['h','Three shapes you will meet later'],
     ['p','Three more shapes appear from Chapter 2.2 on. You do not need them today. Seeing them once now means they will not surprise you later.'],
@@ -385,13 +379,7 @@ window.PART1 = [
     ['p','Before you move on, say it in your own words. If you can explain it to someone else, you really have it.'],
     [
       'try',
-      {id:'ch1-explain',
-       mins:3,
-       min:40,
-       rows:3,
-       task:'Write two sentences for a colleague. Tell them why a long chat with an AI costs more than a short one. Use plain words. Say only what you could defend if they asked a follow-up question.',
-       ph:'Two sentences.',
-       after:'A good answer says what happens and what it means. <strong>What happens:</strong> the model only sees what the app sends it, and a growing old chat makes every request bigger. <strong>What it means:</strong> the cost of a chat depends on how the app handles that old chat. So measure it. Do not just assume.'}
+      {"id": "ch1-explain", "mins": 3, "min": 40, "about": "case", "bg": "A colleague at Sahaj asks why long chats cost more than short ones. They do not work with AI.", "task": "Answer them in two sentences.", "f": [["What happens"], ["What it means for the bill"]], "after": "A good answer says what happens and what it means. <strong>What happens:</strong> the model only sees what the app sends it, and a growing old chat makes every request bigger. <strong>What it means:</strong> the cost of a chat depends on how the app handles that old chat. So measure it. Do not just assume."}
     ],
     ['p','You now know the model forgets, and the app has to carry the memory. Next you learn two ways to steer a model: the system prompt (the rules on the shop wall) and temperature (how adventurous it is). You will also make a model invent an answer on purpose.']
   ],
@@ -528,13 +516,7 @@ window.PART1 = [
     ['p','Now it is your turn. Write a guardrail, then try to beat it.'],
     [
       'try',
-      {id:'ch2-guard',
-       mins:4,
-       min:40,
-       rows:3,
-       task:'Write one sentence you would put in a system prompt. It should stop the model from making up a policy it has not been shown. Underneath, write a question that gets around your sentence.',
-       ph:'The instruction, then the question that beats it.',
-       after:'The rule is the easy part. Almost any such sentence fails against a question that <em>looks</em> answerable from the documents but is not. It might be a policy that sounds real, a date just outside the covered range, or a scheme whose name is one word off. The model matches patterns. It does not check facts. So it cannot tell “nearly in my documents” from “in my documents”. A rule makes the failure rarer. It does not remove the reason it happens.'}
+      {"id": "ch2-guard", "mins": 4, "min": 40, "about": "case", "bg": "A chatbot answers from company policies. When a policy is missing, it sometimes makes one up.", "task": "Write one rule to stop it, then try to beat your own rule.", "f": [["My rule for the system prompt"], ["A question that gets around it"]], "after": "The rule is the easy part. Almost any such sentence fails against a question that <em>looks</em> answerable from the documents but is not. It might be a policy that sounds real, a date just outside the covered range, or a scheme whose name is one word off. The model matches patterns. It does not check facts. So it cannot tell “nearly in my documents” from “in my documents”. A rule makes the failure rarer. It does not remove the reason it happens."}
     ],
     ['q','I020'],
     ['h','Rarer is not the same as fixed'],
@@ -601,7 +583,7 @@ window.PART1 = [
       {id:'ch21-shots',
        short:true,
        ph:'Better, worse or no change, and why',
-       ask:'Make a guess. You add a second example, and you make it an awkward case on purpose, such as a document where the notice period is missing. What happens to the answers for <em>normal</em> documents?',
+       ask:'You add a second example, and you make it an awkward case on purpose, such as a document where the notice period is missing. What happens to the answers for <em>normal</em> documents?',
        reveal:'They usually get better. The awkward example shows the model what to do when a box is empty. The tidy example cannot teach that.',
        then:'So choosing the examples matters more than how many you have. Two well-chosen examples, one typical and one awkward, usually beat six that look alike. They also cost much less to send, because you pay for every token.', "ladder": [["You add the awkward example and one normal document gets worse. What does that tell you, and what do you do?", "The example may be pulling the model towards the awkward case. Add a second normal example beside it so the model sees both, then run the same test set again."]]}
     ],
@@ -626,13 +608,7 @@ window.PART1 = [
     ['p','Now try all four together, one after another. This is the most useful exercise in the chapter.'],
     [
       'try',
-      {id:'ch21-four',
-       mins:5,
-       min:60,
-       rows:4,
-       task:'Take a real request you would give an AI at work. Write it four times. Add one technique each time: the job, then the steps, then a worked example, then one “never” rule. After each version, note what changed.',
-       ph:'v1 the job … v2 the steps … v3 the example … v4 the one thing it must not do',
-       after:'Most people find that the worked example makes the biggest difference, the job description comes second, and the “never” rule makes almost none. That is the opposite of the order people write them in. A first draft is usually a request plus a list of “never” rules. Also notice that version four is long. Every technique adds tokens, and you pay for those tokens on every call. Chapter 15 puts a number on that trade-off.'}
+      {"id": "ch21-four", "mins": 5, "min": 60, "about": "project", "bg": "Bharat Privacy Guard asks a model to find private details in a message. You will write that request four times, adding one technique each time.", "task": "Write the four versions. After each one, note what changed in the reply.", "f": [["1. The job"], ["2. Add the steps"], ["3. Add a worked example"], ["4. Add one “never” rule"]], "after": "Most people find that the worked example makes the biggest difference, the job description comes second, and the “never” rule makes almost none. That is the opposite of the order people write them in. A first draft is usually a request plus a list of “never” rules. Also notice that version four is long. Every technique adds tokens, and you pay for those tokens on every call. Chapter 15 puts a number on that trade-off."}
     ],
     ['q','I013','I014'],
     ['h','Summary'],
@@ -716,7 +692,7 @@ window.PART1 = [
       {id:'ch22-one',
        short:true,
        ph:'What goes wrong',
-       ask:'Make a guess. In one go, you change the job description, add a third example, and drop one “never do this” rule. The score goes up. What have you learned?',
+       ask:'In one go, you change the job description, add a third example, and drop one “never do this” rule. The score goes up. What have you learned?',
        reveal:'Only that the whole bundle is better. You do not know which change helped. One of the three may even hurt, while the other two cover for it. It is like taking three medicines at once and not knowing which one worked.',
        then:'So change one thing. Run again. Write down the score. It is slower, but it is the only way to know what helped. When someone says they “tuned the prompt”, ask how many things they changed at once.', "ladder": [["How do you find out which of the three changes did the work?", "Go back to the start and change one thing at a time, scoring after each, or run the three in pairs. It takes longer, but then you know what to keep."]]}
     ],
@@ -778,7 +754,7 @@ window.PART1 = [
     ['h','First: should a model do this at all?'],
     ['p','Before you pick a task type, ask four questions about the request. It is like a doctor’s check before any medicine. Stop at the first question that settles it.'],
     ['n',['Can a fixed rule do it? Then write the rule.','Can a simple lookup do it? Then look it up.','Is a wrong answer cheap to fix? If not, keep a person in the loop (a person checks before it goes out).','Does anyone need it at all? If not, do not build it.']],
-    ['try',{id:'ch23-nomodel',mins:4,min:40,rows:3,task:'Name one request at your work that should not use a model. Say which of the four questions settles it.',ph:'The request … should not use a model because …',after:'A good answer names one specific request and one question. “Check that a PAN has the right shape” is settled by the first question. A fixed rule does it for free, and it is the first thing Bharat Privacy Guard runs. An interviewer in a product-sense round listens for this: you know where a model is the wrong tool.'}],
+    ['try',{"id": "ch23-nomodel", "mins": 4, "min": 40, "about": "project", "bg": "Not every request needs a model. Bharat Privacy Guard gets many kinds: checking a number’s shape, reading a messy sentence, counting messages.", "task": "Name one request in the project that should not use a model.", "f": [["The request"], ["Which of the four questions settles it"]], "after": "A good answer names one specific request and one question. “Check that a PAN has the right shape” is settled by the first question. A fixed rule does it for free, and it is the first thing Bharat Privacy Guard runs. An interviewer in a product-sense round listens for this: you know where a model is the wrong tool."}],
     ['h','The five types'],
     ['p','Here are the five types. Think of five counters in a shop. Read the last column closely. It matters most for your work. It tells you whether a program can mark the answer, or whether a person must.'],
     [
@@ -892,13 +868,7 @@ window.PART1 = [
     ['p','So you have found where the system is weakest. The next question is what that weakness costs. A product person has to decide that.'],
     [
       'try',
-      {id:'ch24-cost',
-       mins:4,
-       min:40,
-       rows:3,
-       task:'Take your worst category. Write what happens to a real person when a message in that category goes to the wrong place. Then write what happens the other way round, when another message is wrongly put in that category.',
-       ph:'When a … is missed, … . When something is wrongly marked …, … .',
-       after:'The two directions rarely cost the same. Missing an urgent complaint and wrongly flagging a routine one as urgent are both mistakes, but one is much cheaper. Once you know which, tune the system to lean the cheaper way. Then borderline cases land in the safer box. That is a product decision, based on numbers, and it is yours to make.'}
+      {"id": "ch24-cost", "mins": 4, "min": 40, "about": "project", "bg": "Your sorter puts customer messages into categories. Some mistakes hurt people more than others.", "task": "Take the category with the most mistakes. What happens to a real person in each case?", "f": [["A message from this category is missed"], ["Another message is wrongly put here"], ["The mistake I would rather have"]], "after": "The two directions rarely cost the same. Missing an urgent complaint and wrongly flagging a routine one as urgent are both mistakes, but one is much cheaper. Once you know which, tune the system to lean the cheaper way. Then borderline cases land in the safer box. That is a product decision, based on numbers, and it is yours to make."}
     ],
     ["h", "See every mistake at once: the confusion matrix"],
     ["p", "The counts tell you which box is weak. They do not say where its messages went instead. A <strong>confusion matrix</strong> does. It is a table with the true category down the side and the model’s answer across the top. Right answers sit on the diagonal. Every other cell is one kind of mistake."],
@@ -1079,7 +1049,7 @@ window.PART1 = [
       {id:'ch3-cut',
        rows:3,
        ph:'Your rule, and what it will get wrong',
-       ask:'Think of a document you know well, like a policy, a contract or a spec. Write the rule you would give a helper for cutting it. Then name one question your rule will answer badly.',
+       ask:'You must cut a ten-page refund policy into pieces. Where would you cut, and which customer question would your way of cutting answer badly?',
        reveal:'Most sensible rules fail in the same place. Think of cutting at paragraphs, headings or numbered clauses. A rule and its exception land in different pieces. If only the rule is picked, the answer sounds sure but is incomplete. That is worse than no answer.',
        then:'No rule is free of failures. So know which questions your rule handles badly, and test those questions on purpose.', "ladder": [["Your rule cuts at every heading. A clause under one heading says “except as set out under Termination”. What do you do so the answer does not drop the exception?", "Keep the heading and the cross-reference with each piece, or let search bring in the neighbouring piece too. The aim is that a rule and its exception travel together."]]}
     ],
@@ -1097,13 +1067,7 @@ window.PART1 = [
     ['p','In a design review, say which failure you picked and why. People keep asking for the one right chunk size. There is none.'],
     [
       'try',
-      {id:'ch3-scissors',
-       mins:4,
-       min:50,
-       rows:3,
-       task:'Say your trade-off (what you give up to get something). For your document: how big are your pieces, what do you gain, and what do you lose? Write the sentence you would say in a meeting.',
-       ph:'We are cutting at … which gains … and loses …',
-       after:'A strong answer names a real loss for your documents. For example: “Clause by clause, with a couple of sentences of overlap. That gives exact answers to questions about one clause. But it loses answers that need a clause and its exception together, so we test those on purpose.” If you cannot name the loss, you took a ready-made setting. You did not choose.'}
+      {"id": "ch3-scissors", "mins": 4, "min": 50, "about": "project", "log": "How we cut documents", "bg": "In the story, Anaya cut one policy three ways, and each way lost something. Now choose for the policy you just cut.", "task": "Write your cutting rule and what it costs you.", "f": [["We cut at", "Clause, paragraph, or every … words"], ["What we gain"], ["What we lose"]], "after": "A strong answer names a real loss for your documents. For example: “Clause by clause, with a couple of sentences of overlap. That gives exact answers to questions about one clause. But it loses answers that need a clause and its exception together, so we test those on purpose.” If you cannot name the loss, you took a ready-made setting. You did not choose."}
     ],
     ['q','I024'],
     ['h','Summary'],
@@ -1159,13 +1123,7 @@ window.PART1 = [
     ['p','Start with a small puzzle. A user wants their money back. Your document is a company policy. Do the two use the same words?'],
     [
       'try',
-      {id:'ch4-terms',
-       mins:3,
-       min:20,
-       rows:2,
-       task:'First try it by hand. A user types: <em>when do I get my money back?</em> Your document is a company policy. Write down the words keyword search would look for. Then write down the words the policy probably uses instead.',
-       ph:'What the user typed → what the document says',
-       after:'The user wrote <em>money</em>, <em>back</em> and <em>get</em>. The policy says <em>reimbursement</em>, <em>disbursement</em>, <em>credited to the registered account</em> and <em>the aforesaid amount</em>. The two lists share no word at all. Yet the question is clear, and the paragraph answers it.'}
+      {"id": "ch4-terms", "mins": 3, "min": 20, "about": "case", "bg": "A user types: <em>when do I get my money back?</em> The answer is in a company policy, written in formal words.", "task": "Write the words on each side.", "f": [["Words the search would look for"], ["Words the policy probably uses"]], "after": "The user wrote <em>money</em>, <em>back</em> and <em>get</em>. The policy says <em>reimbursement</em>, <em>disbursement</em>, <em>credited to the registered account</em> and <em>the aforesaid amount</em>. The two lists share no word at all. Yet the question is clear, and the paragraph answers it."}
     ],
     ['key','Keyword search compares spelling, not meaning. Two sentences that mean the same thing but share no words do not match. It is like looking for “mummy” in a book that only says “mother”.'],
     ['q','I025'],
@@ -1278,7 +1236,7 @@ window.PART1 = [
       {id:'ch5-sim',
        short:true,
        ph:'A number between 0 and 1',
-       ask:'Guess before you check. <em>when do I get my money back?</em> and <em>disbursement of approved claim amounts</em> share no words. How similar will they score?',
+       ask:'<em>when do I get my money back?</em> and <em>disbursement of approved claim amounts</em> share no words. How similar will they score?',
        reveal:'High: usually above 0.6, and often near 0.8. The spot comes from meaning. So two texts with the same meaning land close, however they are worded.',
        then:'Be careful with this scale. The score can go from −1 to 1, but real text rarely scores below about 0.1. So 0.5 does not mean “half similar”. It sits near the low end of the useful range. A similarity number tells you little until you know what clearly good and clearly bad matches score.', "ladder": [["Two texts score 0.8. Does that prove they say the same thing? Give one pair that would score high and still disagree.", "No. It only shows they are about the same thing. “Refunds take 5 days” and “Refunds take 50 days” sit very close, and they disagree on the one number that matters."]]}
     ],
@@ -1324,13 +1282,7 @@ window.PART1 = [
     ['p','If your words were rare in that text, the model puts them in the wrong place. Two things your users see as different may land close together. Or two things your users see as the same may land far apart.'],
     [
       'try',
-      {id:'ch5-map',
-       mins:4,
-       min:40,
-       rows:3,
-       task:'Think about your own field and users. Where would a model that mostly read English internet text put two things close, when your users see them as different? Or far apart, when your users mean the same?',
-       ph:'In our domain the model would get … wrong, because …',
-       after:'Indian money and law words give many examples: <em>lakh</em> and <em>crore</em>, NEFT and IMPS, and scheme names that differ by one word but mean very different amounts. Regional languages typed in English letters, like <em>paisa kab milega</em>, are another. So are your own internal terms: two product codenames mean different things to you and nothing to the model, so it places them by spelling. Try to name these failures before a user finds them.'}
+      {"id": "ch5-map", "mins": 4, "min": 40, "about": "project", "bg": "The model learned mostly from English text on the internet. Your users write in Hindi and Hinglish, and use Indian money and scheme names.", "task": "Give one case where search by meaning would go wrong for them.", "f": [["The two phrases"], ["What the model would think"], ["What your users mean"]], "after": "Indian money and law words give many examples: <em>lakh</em> and <em>crore</em>, NEFT and IMPS, and scheme names that differ by one word but mean very different amounts. Regional languages typed in English letters, like <em>paisa kab milega</em>, are another. So are your own internal terms: two product codenames mean different things to you and nothing to the model, so it places them by spelling. Try to name these failures before a user finds them."}
     ],
     ['q','I031'],
     ['h','Summary'],
@@ -1441,13 +1393,7 @@ window.PART1 = [
     ['key','Pick which failure to cut down by asking what happens to a real person each time. The product owner makes this call, not the person who built the system.'],
     [
       'try',
-      {id:'ch6-fatal',
-       mins:5,
-       min:50,
-       rows:4,
-       task:'Think of something you work on. Which failure is cheap, and which is dangerous? Say it in terms of what happens to a real user. Then say how many chunks you would fetch to start with.',
-       ph:'For … the dangerous failure is … because … so I would start at k = …',
-       after:'A strong answer ties the choice to what happens next. For example: “For our support assistant, irrelevant results are dangerous. A wrong policy told to a customer is a promise we must keep. A missed answer only makes a ticket we already get. So we protect precision, start with a low k, and teach the assistant to say it does not know.” The reasoning matters more than the number.'}
+      {"id": "ch6-fatal", "mins": 5, "min": 50, "about": "project", "log": "How many pieces to fetch", "bg": "Search can fail in two ways: it misses the right piece, or it brings wrong ones. Sahaj’s chatbot tells customers what the policy says.", "task": "Which of the two is more dangerous for that chatbot, and how many pieces would you fetch first?", "f": [["The dangerous failure"], ["What it does to a real customer"], ["Pieces to fetch at first (k)"]], "after": "A strong answer ties the choice to what happens next. For example: “For our support assistant, irrelevant results are dangerous. A wrong policy told to a customer is a promise we must keep. A missed answer only makes a ticket we already get. So we protect precision, start with a low k, and teach the assistant to say it does not know.” The reasoning matters more than the number."}
     ],
     ['q','I046'],
     ['h','Summary'],
@@ -1509,13 +1455,7 @@ window.PART1 = [
     ['p','Before we go on, try to see the whole thing in your head. Can you list the steps, from a document arriving to an answer reaching a user, without looking back?'],
     [
       'try',
-      {id:'ch7-draw',
-       mins:6,
-       min:60,
-       rows:6,
-       task:'Do not look back. Write the steps as a numbered list, from a document arriving to an answer reaching a user. Then star each step where a wrong answer can appear <em>with no error showing</em>.',
-       ph:'1. … 2. … (star the quiet failures)',
-       after:'The steps: cut into chunks → make embeddings → store them → embed the question → find the nearest chunks → send them with the question → write the answer → show it with its sources. Almost every step can fail quietly. Chunking can cut a rule away from its exception. Search always hands back a top result, even when your documents have no answer. The model writes smooth text from a chunk that does not fit. None of these shows an error. The system does not crash. It just turns wrong while every part says all is well.'}
+      {"id": "ch7-draw", "mins": 6, "min": 60, "about": "case", "bg": "You have now built every part of a RAG system. This checks that you can put them together from memory.", "task": "Without looking back, list the steps from a new document to an answer.", "f": [["The steps, in order", "1. … 2. …"], ["Steps that can go wrong with no error showing"]], "after": "The steps: cut into chunks → make embeddings → store them → embed the question → find the nearest chunks → send them with the question → write the answer → show it with its sources. Almost every step can fail quietly. Chunking can cut a rule away from its exception. Search always hands back a top result, even when your documents have no answer. The model writes smooth text from a chunk that does not fit. None of these shows an error. The system does not crash. It just turns wrong while every part says all is well."}
     ],
     ['q','I116'],
     ['h','Mark where it fails'],

@@ -47,8 +47,6 @@ Object.assign(window.HING = window.HING || {}, {
     'Ek naam use hua jabki kisi line ne use abhi value di hi nahi thi. Jaise aisa dabba maangna jo kisi ne banaya hi nahi. Spelling bhi check kijiye. Python ke liye <code>City</code> aur <code>city</code> do alag naam hain.',
   'What do you expect to see?':
     'Aapko kya dikhne ki ummeed hai?',
-  'Guess first. After the cell above, what would <code>print("price")</code> show? Note that the word has quotes around it.':
-    'Pehle andaaza lagaiye. Upar wale cell ke baad, <code>print("price")</code> kya dikhayega? Dhyaan dijiye, shabd ke chaaron taraf quotes hain.',
   'It shows the word <code>price</code>, not 40. Quotes mean “this exact text”. Without quotes, Python looks for the box with that name and shows what is inside.':
     'Yeh shabd <code>price</code> dikhata hai, 40 nahi. Quotes ka matlab hai “bilkul yahi text”. Quotes ke bina Python us naam ka dabba dhoondhta hai aur uske andar ki cheez dikhata hai.',
   'Quotes are the difference between a word and a name. Many first errors (mistakes that make the code stop) come from a missing or extra quote.':
@@ -117,10 +115,6 @@ Object.assign(window.HING = window.HING || {}, {
     '<code>response.choices[0].message.content</code> jawaab ke andar pahunchta hai. Woh pehla choice leta hai, phir us choice ka message, phir us message ka text.',
   'That is the whole of it. Every model call in this course has this shape. Only the words inside change.':
     'Bas itna hi hai. Is course ki har model call ka yahi shape hai. Sirf andar ke shabd badalte hain.',
-  'Write, in plain words, what this line would show: <code>print(response.usage.prompt_tokens)</code>':
-    'Saadhe shabdon mein likhiye ki yeh line kya dikhayegi: <code>print(response.usage.prompt_tokens)</code>',
-  'One sentence.':
-    'Ek sentence.',
   'It shows how many tokens (small pieces of words) of your text the model read. Read it left to right. First the response. Then its usage part, which is the bill that comes with each reply. Then the count of prompt tokens in it. You will run exactly this line in Chapter 1.':
     'Yeh dikhata hai ki model ne aapke text ke kitne tokens (shabdon ke chhote tukde) padhe. Ise baayein se daayein padhiye. Pehle response. Phir uska usage wala hissa, jo har jawaab ke saath aane wala bill hai. Phir usme prompt tokens ki ginti. Chapter 1 mein aap theek yahi line chalayenge.',
   'Three shapes you will meet later':

@@ -38,17 +38,18 @@ window.PART6 = [
     ['p','Some notes say <em>you build this in Chapter 9</em>. That means the word comes early on purpose, like a trailer before the film. For now, the one-line note is all you need.'],
     [
       'try',
-      {id:'ch0-tap',
-       mins:2,
-       min:12,
-       rows:2,
-       task:'Now say it in your own words. How is the <em>app</em> different from the <em>model</em>? Two lines are enough. A partly wrong answer is fine. Write first, then read the answer. That is the whole point.',
-       ph:'The app is … the model is …',
-       after:'The model is a program on someone else’s computers. Think of a parrot that has read a whole library. Words go in, words come out. It has no buttons. It does not remember you. It does not know a person is there. The app is your product: the screens and code that pick what goes to the model, and what happens to the reply. Think of the app as the shop, and the model as the cook in the back. People say “the AI”, but most of it is your app. The model has one narrow job. Keep the two apart when you talk about AI design.'}
+      {"id": "ch0-tap", "mins": 2, "min": 12, "about": "course", "bg": "This checks one idea before you go on. A partly wrong answer is fine.", "task": "In your own words, how is the app different from the model?", "f": [["The app is"], ["The model is"]], "after": "The model is a program on someone else’s computers. Think of a parrot that has read a whole library. Words go in, words come out. It has no buttons. It does not remember you. It does not know a person is there. The app is your product: the screens and code that pick what goes to the model, and what happens to the reply. Think of the app as the shop, and the model as the cook in the back. People say “the AI”, but most of it is your app. The model has one narrow job. Keep the two apart when you talk about AI design."}
     ],
-    ['h','The course asks you questions'],
-    ['p','The box you just used shows up again and again. You will find another every few paragraphs. It is like a teacher asking a question in class. Some boxes ask you to guess before you see the answer. Some ask you to write a few lines. Some have marks.'],
-    ['p','Why so many? Reading and understanding feel the same while you do them. Only understanding stays with you. A wrong answer you were sure about helps too. It shows you an idea in your head that was not true. Nobody else sees your answers. There is no pass mark.'],
+    ["h", "One story, one project, and your part in it"],
+    ["p", "The whole course follows one project. It is called <strong>Bharat Privacy Guard</strong>. It finds private numbers, like Aadhaar and PAN, in a message and hides them before the message reaches an AI model."],
+    ["p", "You meet the project twice each week, and your role changes in between:"],
+    ["l", ["<strong>The story: you watch.</strong> Anaya, a product manager in Pune, builds the guard with her team. You read what they decide and what goes wrong. Nothing is asked of you.", "<strong>The chapter: you do it.</strong> Now you are the product manager of the same project. The chapter teaches the idea, then asks you to use it."]],
+    ["p", "Each chapter opens with two lines, “In the story” and “Now you”, so you always know where one ends and the other begins."],
+    ["h", "The four kinds of box"],
+    ["p", "The box you just used shows up again and again. There are only four kinds:"],
+    ["tb", ["Box", "What you do", "Does it count?"], [["Guess first", "Guess before you see the answer", "No. A wrong guess helps you remember"], ["Quick question", "Pick an answer", "Yes. It moves your skill level"], ["Write it", "Fill in a few short fields", "No. It saves itself in My answers"], ["Do this", "Try a step on the page", "No. It is practice"]]],
+    ["p", "Every “Write it” box tells you who it is about. Most are about <strong>your project</strong>. A few are about <strong>you</strong> and your own past work, because interviewers will ask for that. Some give you a <strong>practice case</strong> with all the facts you need."],
+    ["p", "Why so many boxes? Reading and understanding feel the same while you do them. Only understanding stays with you. Nobody else sees your answers, and there is no pass mark."],
     ['h','How to use the course'],
     ['p','Four tips make the course smoother. Here they are, like four rules on a classroom wall.'],
     [
@@ -61,13 +62,7 @@ window.PART6 = [
     ['p','The best time to decide what to do on a bad day is now, while it is easy. It is like keeping an umbrella by the door before the rain.'],
     [
       'try',
-      {id:'ch0-quit',
-       mins:3,
-       min:40,
-       rows:3,
-       task:'Decide now, while it is easy. What will you do on an evening when you do not want to open this? What is the smallest step you would still take? What will you tell yourself about a day you skip?',
-       ph:'When I do not want to open this, I will …',
-       after:'Plans that work share three things. First, the smallest step is tiny: one question, two minutes, not a whole chapter. Second, you know where to restart without deciding. Deciding is hard when you are tired. Third, you have already decided that a missed day means nothing. It does not mean starting again. Everyone misses days. People who finish expected that.'}
+      {"id": "ch0-quit", "mins": 3, "min": 40, "about": "course", "bg": "Everyone has evenings when they do not feel like studying. Decide now what you will do on such a day.", "task": "Write your plan for a day when you do not want to open this course.", "f": [["The smallest step I will still take", "One question, two minutes"], ["What I will tell myself if I skip a day"]], "after": "Plans that work share three things. First, the smallest step is tiny: one question, two minutes, not a whole chapter. Second, you know where to restart without deciding. Deciding is hard when you are tired. Third, you have already decided that a missed day means nothing. It does not mean starting again. Everyone misses days. People who finish expected that."}
     ],
     ['c','No setup yet','You do not need the notebook (a page where you run code) or an API key (your secret password for the model) yet. Setup comes in Week 5 of <a href="#/start">your route</a>. That is right after you see what a key pays for.'],
     ['p','That is all for this chapter. Press “Mark chapter complete” below. <a href="#/start">Your route</a> then moves on to the book. Tomorrow’s ten minutes wait there.']
@@ -77,12 +72,12 @@ window.PART6 = [
 {
   id:'a1', num:'A1', part:6, curriculumTier:'reference', phase:0, prerequisites:[], nextUnits:['a2','a8'], minutes:360, labs:[],
   /* Refresher (audit plan, Phase 3b): pass 80% for the one-page summary, with what changes when AI is involved. */
-  selfcheck:{"kind": "refresher", "pass": 0.8, "items": [{"q": "Which is proof of a skill, not a feeling?", "opts": ["I am good at strategy", "I wrote the strategy memo that set our Q3 roadmap", "My manager likes my ideas", "I have read many strategy books"], "a": 1, "why": "A score needs proof: something you made that another person can open and check.", "see": "Idea 1: Score yourself, with proof"}, {"q": "When may you move on from a chapter?", "opts": ["When you have read every page", "When everything you made scores at least 2, and nothing about safety, privacy or proof scores 0", "When a week has passed", "When one artifact scores 3"], "a": 1, "why": "The mastery gate checks your work, not your time spent.", "see": "Idea 3: Build first, then check if you are ready"}, {"q": "Why keep every artifact in one notebook and one repository?", "opts": ["Because files are smaller there", "So nobody else can see them", "Because the course forbids other tools", "So all your proof is in one place that remembers every change"], "a": 3, "why": "One place that keeps history turns scattered work into evidence.", "see": "Idea 2: Keep all your work in one place"}, {"q": "You pick three project ideas. What must you say about each?", "opts": ["Why AI may help, and why it may not", "Which model it will use", "How much funding it needs", "Which framework is most popular"], "a": 0, "why": "Some problems are better solved without AI. Say so before you build.", "see": "Idea 4: Pick the problem you will build around", "ai": true}, {"q": "An AI feature is \"done\" when?", "opts": ["The demo works once in a meeting", "The model is the newest one", "It passes measured checks on real cases, not when one demo looks good", "The code compiles"], "a": 2, "why": "AI answers vary. Only a score on many real cases shows it works.", "see": "Idea 3: Build first, then check if you are ready", "ai": true}, {"q": "Which of the seven job skills is new for an AI PM, compared with a classic PM?", "opts": ["Talking to users", "Writing a roadmap", "Judging and measuring a system whose answers vary", "Working with engineers"], "a": 2, "why": "Classic PM skills still apply. The new one is evaluating a probabilistic system.", "see": "Idea 1: Score yourself, with proof", "ai": true}], "summary": {"core": ["Score each of the seven parts of the applied AI PM job from 0 to 3, with proof for each score.", "Keep every artifact in one notebook and one repository that remembers every change.", "Build first. Move on only when everything scores at least 2 and nothing about safety, privacy or proof scores 0.", "Pick the real problem you will build around all course long."], "ai": ["Say why AI may or may not help a problem before you build anything.", "A demo that works once is not proof. AI answers vary, so you measure on many real cases.", "The new skill is judging a system whose answers vary: evaluation, not only delivery."]}},
+  selfcheck:{"kind": "refresher", "pass": 0.8, "items": [{"q": "Which is proof of a skill, not a feeling?", "opts": ["I am good at strategy", "I wrote the strategy memo that set our Q3 roadmap", "My manager likes my ideas", "I have read many strategy books"], "a": 1, "why": "A score needs proof: something you made that another person can open and check.", "see": "Idea 1: Score yourself, with proof"}, {"q": "When may you move on from a chapter?", "opts": ["When you have read every page", "When everything you made scores at least 2, and nothing about safety, privacy or proof scores 0", "When a week has passed", "When one artifact scores 3"], "a": 1, "why": "The mastery gate checks your work, not your time spent.", "see": "Idea 3: Build first, then check if you are ready"}, {"q": "Why keep the files you build in one repository?", "opts": ["Because files are smaller there", "So nobody else can see them", "Because the course forbids other tools", "So all your proof is in one place that remembers every change"], "a": 3, "why": "One place that keeps history turns scattered work into evidence.", "see": "Idea 2: Keep all your work in one place"}, {"q": "You pick three project ideas. What must you say about each?", "opts": ["Why AI may help, and why it may not", "Which model it will use", "How much funding it needs", "Which framework is most popular"], "a": 0, "why": "Some problems are better solved without AI. Say so before you build.", "see": "Idea 4: Pick the problem you will build around", "ai": true}, {"q": "An AI feature is \"done\" when?", "opts": ["The demo works once in a meeting", "The model is the newest one", "It passes measured checks on real cases, not when one demo looks good", "The code compiles"], "a": 2, "why": "AI answers vary. Only a score on many real cases shows it works.", "see": "Idea 3: Build first, then check if you are ready", "ai": true}, {"q": "Which of the seven job skills is new for an AI PM, compared with a classic PM?", "opts": ["Talking to users", "Writing a roadmap", "Judging and measuring a system whose answers vary", "Working with engineers"], "a": 2, "why": "Classic PM skills still apply. The new one is evaluating a probabilistic system.", "see": "Idea 1: Score yourself, with proof", "ai": true}], "summary": {"core": ["Score each of the seven parts of the applied AI PM job from 0 to 3, with proof for each score.", "Keep every artifact in one notebook and one repository that remembers every change.", "Build first. Move on only when everything scores at least 2 and nothing about safety, privacy or proof scores 0.", "Pick the real problem you will build around all course long."], "ai": ["Say why AI may or may not help a problem before you build anything.", "A demo that works once is not proof. AI answers vary, so you measure on many real cases.", "The new skill is judging a system whose answers vary: evaluation, not only delivery."]}},
   title:'Your learning system: role, evidence and a capstone problem',
   concept:'Before you learn anything, you set up how you will learn. You score your skills for the applied AI PM job (PM means product manager). You make one place for all your work. And you meet the real problem you will build around, all course long.',
   takeaway:[
     'Give yourself a score for each of the seven parts of the applied AI PM job. Write proof for each score.',
-    'Set up one notebook (a place for notes) and one repository (an online folder that remembers every change). Keep every artifact (each thing you make) in them.',
+    'Know where your work lives: what you write saves itself in this app, and the files you build go in one repository (an online folder that remembers every change).',
     'Plan one week of study. Build first. Then use the 0–3 score, the mastery gate (the score you must reach), to decide when to move on.',
     'Pick three project ideas. For each one, say why AI may help or may not help.'
   ],
@@ -93,15 +88,15 @@ window.PART6 = [
     where:'You write this one. Use a notes app, a document or paper for your scorecard. For everything else, use a repository. Here it is only folders and text files. There is no real code.',
     steps:[
       'Write a one-page scorecard of your own skills. List the seven parts of the product manager job from this chapter: discovery, strategy, technical understanding, delivery, analytics, business and leadership. Give yourself 0, 1, 2 or 3 for each. Next to each score, write one line of proof. “I have run five customer interviews” is proof. “I think I am good at this” is not.',
-      'Make a repository (for example on GitHub, a website where people keep their work online). Add these folders: <code>research</code>, <code>product</code>, <code>experiments</code>, <code>evals</code>, <code>analytics</code>, <code>security</code> and <code>portfolio</code>. At the top, add one file called <code>decision-log.md</code>.',
-      'Open the decision log. Write your first two decisions in it. Each one has three lines: what you decided, why, and what would make you change your mind. Decision one: “My capstone project is Bharat Privacy Guard”. Decision two can be any choice you have already made, like which notebook tool you will use.',
+      'Make a repository (for example on GitHub, a website where people keep their work online). Add these folders: <code>research</code>, <code>product</code>, <code>experiments</code>, <code>evals</code>, <code>analytics</code>, <code>security</code> and <code>portfolio</code>. The next chapter, A1.5, shows each click.',
+"Open <a href=\"#/decisions\">your Decision log</a> and press “Add a decision”. Write that your project is Bharat Privacy Guard, why, and what would make you change your mind.",
       'Name two other projects you thought about. For example: a tool that sums up customer-support tickets, or a tool that spots fraud in payments. For each one, write two or three lines. Who would use it? What do they do today? Why did you not pick it?',
       'Write one paragraph that explains Bharat Privacy Guard to a friend who does not work in technology. Use your own words. Use no jargon. For an example, look at starter sentence 7 on the project page.',
       'Write one sentence on what would make you stop using AI for this project. For example: “If a plain rule can already find 99 out of 100 of these numbers, I do not need a model.”'
     ],
     done:[
       'A one-page scorecard, with a line of proof next to every score.',
-      'A repository with the seven folders, and a decision log with two decisions in it.',
+      "A repository with the seven folders, and two or more entries in your Decision log.",
       'Two project ideas you did not pick, each with a reason.',
       'A one-paragraph explanation of the project. Your friend should be able to say it back to you.',
       'One sentence on what would make you drop AI for this problem.',
@@ -171,34 +166,29 @@ window.PART6 = [
       ['x','You should have two lines. Say your strongest part has no solid proof, like a document, a result or a decision you made. Then give it 1, not 2.']
     ]],
     ['p','Now try once more, this time with a score on the page.'],
-    ['try',{id:'a1-evidence',mins:5,min:60,rows:4,
-      task:'Write one score and its proof. Then write one score you would have given yourself on confidence alone, and say why the proof changes it.',
-      ph:'Part, score, proof…',
-      after:'Here is an answer that works. <strong>Delivery: 2.</strong> Proof: I ran the rollout of a citizen-services portal across several districts. I kept the weekly status log that the department used to set go-live dates. <strong>Strategy: I would have said 2, but it is a 1.</strong> I have opinions about strategy. But I have never written one that someone else acted on. The test is simple: is there something written that another person could check?'}],
+    ['try',{"id": "a1-evidence", "mins": 5, "min": 60, "about": "career", "bg": "You just saw the 0 to 3 scale. Now use it on yourself. This is about your own work so far, not about the story.", "task": "Score two parts of the job for yourself: one where you have proof, and one where you only feel confident.", "f": [["The part with proof, and its score", "Delivery: 2"], ["The proof", "Something another person could open and check"], ["The part without proof, and its honest score", "Strategy: 1, not 2"]], "after": "Here is an answer that works. <strong>Delivery: 2.</strong> Proof: I ran the rollout of a citizen-services portal across several districts. I kept the weekly status log that the department used to set go-live dates. <strong>Strategy: I would have said 2, but it is a 1.</strong> I have opinions about strategy. But I have never written one that someone else acted on. The test is simple: is there something written that another person could check?"}],
     ['c','From delivery to product','You do not start at zero. Delivery and Leadership can start at 2, with proof from your government projects: a rollout plan, a steering-committee note, or a stakeholder (someone who cares about the result) you brought round. Discovery, Strategy and Analytics are different. “I delivered what was asked” does not count there. The proof is a decision you made when nobody told you what to build, and a number you moved.'],
     ['q','I501'],
     ['p','One more, this time from your own past.'],
-    ['try',{id:'a1-owned',mins:6,min:60,rows:4,
-      task:'Name one decision on a past project that was yours. What would have happened if you had chosen the other way? Save your answer in decision-log.md, under the heading “Decisions I owned before this course”.',
-      ph:'The decision, who disagreed, what would have happened otherwise…',
-      after:'Here is an answer that works. <strong>Decision:</strong> I held back go-live of a citizen-services portal by two weeks, because the payment step had failed two test runs. <strong>If I had decided otherwise:</strong> the portal would have opened on the promised date, and applicants in three districts would have been charged twice. Keep this entry. Chapter B7 asks you to turn it into an interview story.'}],
+    ['try',{"id": "a1-owned", "mins": 6, "min": 60, "about": "career", "log": "Decisions I owned before this course", "bg": "In the story, Anaya wrote down a decision she had made. Interviewers will ask you for one of yours. So look back at your own job, before this course. Any project counts. It does not have to be about AI.", "task": "Describe one decision at work that was yours to make.", "f": [["The situation", "What was going on, in one or two lines"], ["What I decided", "I decided to …"], ["What would have happened otherwise"]], "after": "Here is an answer that works. <strong>Decision:</strong> I held back go-live of a citizen-services portal by two weeks, because the payment step had failed two test runs. <strong>If I had decided otherwise:</strong> the portal would have opened on the promised date, and applicants in three districts would have been charged twice. Keep this entry. Chapter B7 asks you to turn it into an interview story."}],
 
     ['h','Idea 2: Keep all your work in one place'],
     ['p','Now you know where you stand. Next you need a place to keep what you make. You will make around fifty things in this course. Some are written: interview notes, a strategy memo and a PRD (the recipe card for a product). Others are test sets, dashboards (one screen of numbers) and a deployed app.'],
     ['p','If they sit in many different tools, you cannot find them when you need them. That could be in the capstone, or in a job interview. Think of papers spread over five cupboards.'],
     ['p','So set up two things, one time only:'],
     ['n',[
-      '<strong>A notebook of record.</strong> One running document, in Google Docs, Notion or on paper. Put in it your guesses, results and notes from every chapter.',
-      '<strong>A repository.</strong> An online folder that remembers every change, ideally on GitHub. Keep everything you build in it.'
+      '<strong>This app, for your answers.</strong> Everything you type in a box saves itself. You find it all on one page: <a href="#/notebook">My answers</a>. You do not need a separate notebook.',
+      '<strong>A repository, for the files you build.</strong> An online folder that remembers every change, ideally on GitHub. The first file goes in only when a chapter asks for one.'
     ]],
     ['p','Use this folder plan in the repository:'],
-    ['code','/research      interview notes, market research\n/product       strategy, roadmaps, PRDs\n/experiments   notebooks and prototype code\n/evals         test sets and evaluation results\n/analytics     tracking plans and dashboards\n/security      threat models and risk registers\n/portfolio     case studies\ndecision-log.md'],
+    ['code','/research      interview notes, market research\n/product       strategy, roadmaps, PRDs\n/experiments   notebooks and prototype code\n/evals         test sets and evaluation results\n/analytics     tracking plans and dashboards\n/security      threat models and risk registers\n/portfolio     case studies'],
     ['c','Tip','No GitHub account yet? Start with a folder on your computer or in Google Drive, with the same plan. The next page, A1.5, shows you how to move it to GitHub in about twenty minutes.'],
-    ['p','The most important file is <code>decision-log.md</code>. Whenever you decide something in this course, add an entry. It could be which problem to solve, which model to use or which metric matters. Each entry has four parts: the date, the decision, the proof, and what would make you change it. Think of a diary for choices.'],
-    ['do','Prove it now',[
-      ['p','Make the folders. Then add your first entry to <code>decision-log.md</code>. For example:'],
-      ['code','2026-10-19\nDecision: I will study one hour a week in month 1, on Sunday morning.\nEvidence: my calendar for the last four weeks.\nRevisit if: I miss two weeks in a row.'],
-      ['x','You should now have a folder plan that anyone could find their way around, and one decision with its proof. Test it: could a stranger find your interview notes in under two minutes?']
+    ['p','The most useful of these is the <strong>decision log</strong>: a diary for choices. Whenever you decide something in this course, it gets an entry with the date, the decision, the proof, and what would make you change it. It could be which problem to solve, which model to use or which number matters.'],
+    ['p','You do not need to open a file for it. Some boxes in this course carry the label “Goes to your Decision log”. What you type there is saved in <a href="#/decisions">your Decision log</a> by itself, under the right heading. The entry you wrote above, about your past job, is already there.'],
+    ['try',{"id": "a1-first", "mins": 3, "min": 30, "about": "course", "log": "Course decisions", "bg": "A decision log is a diary for choices. In the story, Anaya’s first entry was about her project. Yours can be about this course.", "task": "Write your first entry: how many hours a week will you study, and when?", "f": [["Decision", "I will study … hours a week, on …"], ["Proof", "My calendar for the last four weeks shows …"], ["What would change my mind", "I miss two weeks in a row"]], "after": "A good entry can be checked later. <strong>Decision:</strong> I will study one hour a week in month 1, on Sunday morning. <strong>Proof:</strong> my calendar shows that Sunday mornings were free for the last four weeks. <strong>What would change my mind:</strong> I miss two weeks in a row."}],
+    ['do','Make the folders',[
+      ['p','Make the folders from the plan above, on your computer or in Google Drive. They stay empty for now.'],
+      ['x','You should now have a folder plan that anyone could find their way around. Test it: could a stranger tell where your interview notes will go?']
     ]],
 
     ['h','Idea 3: Build first, then check if you are ready'],
@@ -216,7 +206,7 @@ window.PART6 = [
     ['c','On your route','On your first pass through Track A, you read each chapter and answer its boxes. The gate applies later, when you come back to do the “Build it” work. So a first pass never has to wait for it.'],
     ['do','Prove it now',[
       ['p','Open your calendar and block out next week using the four blocks above. Put the Build block where you have the most energy, not where it is easiest to fit.'],
-      ['x','You should now have four blocks in next week’s calendar, in the same proportions, adding up to the hours you really have. Write that number in your decision log. A plan you keep beats a bigger plan you drop.']
+      ['x','You should now have four blocks in next week’s calendar, in the same proportions, adding up to the hours you really have. If the number changed, change your first entry in the Decision log too. A plan you keep beats a bigger plan you drop.']
     ]],
 
     ['h','Idea 4: Pick the problem you will build around'],
@@ -234,10 +224,7 @@ window.PART6 = [
       ['x','You should have two sentences. If you cannot write the second one, think harder. Almost every problem has a version that needs no AI.']
     ]],
     ['p','Now describe one problem idea in full, the way a product manager would.'],
-    ['try',{id:'a1-candidate',mins:10,min:120,rows:6,
-      task:'Describe one problem idea: the user, how they do the task today, how often, what it costs them, and why AI may or may not belong.',
-      ph:'User, how they do it today, how often, cost, does AI fit…',
-      after:'Here is an example that passes. <strong>User:</strong> support leads at a 40-person software company. <strong>Today:</strong> every Monday they read about 300 tickets from last week. They pick the top five themes for the product team. <strong>How often:</strong> weekly, about three hours each time. <strong>Cost:</strong> three hours of a senior person’s time, and themes often get missed. <strong>Why AI might help:</strong> reading and grouping short, messy text is a good fit. <strong>Why it might not:</strong> if tickets already have reliable category tags, a simple count in the help-desk tool does the job. Check that first.'}],
+    ['try',{"id": "a1-candidate", "mins": 10, "min": 120, "about": "practice", "bg": "Your course project is already chosen: Bharat Privacy Guard. But at work, nobody hands you the problem. So practise on one idea of your own.", "task": "Describe one problem you have seen people struggle with.", "f": [["Who has the problem"], ["How they do it today, and how often"], ["What it costs them", "Time, money or mistakes"], ["Why AI may help, or may not"]], "after": "Here is an example that passes. <strong>User:</strong> support leads at a 40-person software company. <strong>Today:</strong> every Monday they read about 300 tickets from last week. They pick the top five themes for the product team. <strong>How often:</strong> weekly, about three hours each time. <strong>Cost:</strong> three hours of a senior person’s time, and themes often get missed. <strong>Why AI might help:</strong> reading and grouping short, messy text is a good fit. <strong>Why it might not:</strong> if tickets already have reliable category tags, a simple count in the help-desk tool does the job. Check that first."}],
     ['q','I502'],
     ['p','That is the setup done. You know where you stand. You have one place for your work, a weekly plan, and a shortlist of problems. Next, in A2, you look at how products win and lose. It will sharpen your eye for what makes a product work or fail.']
   ]
@@ -281,7 +268,7 @@ window.PART6 = [
     ['do','Add your decision log',[
       ['n',[
         'In your repository, press <strong>Add file</strong>, then <strong>Create new file</strong>.',
-        'Name the file <code>decision-log.md</code>. Write the first entry from A1: the date, the decision, the proof, and what would make you change your mind.',
+        "Name the file <code>decision-log.md</code>. In this app, open <a href=\"#/decisions\">your Decision log</a> and press “Download decision-log.md”. Open that file, copy the text, and paste it into the GitHub page.",
         'Press <strong>Commit changes</strong>. In the message box, write what you did, for example <em>Start the decision log</em>. Press <strong>Commit changes</strong> again.'
       ]],
       ['x','The file shows up in the list. Open it and press <strong>History</strong>. You see one commit, with your message and the time.']
@@ -292,7 +279,7 @@ window.PART6 = [
       {id:'a1g-history',
        short:true,
        ph:'Gone, or still there?',
-       ask:'Guess first. You commit a file with a line in it. Then you delete the line and commit again. Is the old line gone from the repository?',
+       ask:'You commit a file with a line in it. Then you delete the line and commit again. Is the old line gone from the repository?',
        reveal:'No. The old line is still in the history, in the first commit. Anyone who can open the repository can find it there.',
        then:'This is what makes a repository a good home for a decision log. It is also why some things must never go into one. The next section explains.'}
     ],
@@ -301,13 +288,7 @@ window.PART6 = [
     ['c','Watch out','Never put an API key (the secret password for the model), a password or real people’s personal details into a repository. Private does not make it safe. Your model key lives on the Connect page of this app, in your browser. For the project, use the made-up starter sentences, never real customer data.'],
     [
       'try',
-      {id:'a1g-message',
-       mins:2,
-       min:20,
-       rows:2,
-       task:'You have just added notes from your first user interview to the <code>research</code> folder. Write the commit message you would use.',
-       ph:'One short line.',
-       after:'A good message says what changed, in a few words a stranger could follow. For example: <em>Add notes from interview 1 (support lead, Pune)</em>. A message like <em>update</em> tells nobody anything when they read the history later.'}
+      {"id": "a1g-message", "mins": 2, "min": 20, "about": "case", "bg": "You have just added notes from your first user interview to the research folder.", "task": "Write the commit message for that change.", "f": [["Commit message", "One short line"]], "after": "A good message says what changed, in a few words a stranger could follow. For example: <em>Add notes from interview 1 (support lead, Pune)</em>. A message like <em>update</em> tells nobody anything when they read the history later."}
     ],
     ['h','What you have learned'],
     ['p','You now have a private repository, a decision log in it, and a history that keeps every version. That is the place A1’s capstone asks for. As you add files in the coming weeks, follow the folder plan from A1.'],
@@ -426,10 +407,7 @@ window.PART6 = [
       ['p','Ask an AI assistant: “Why do people stop using [your product]?” Copy its answer into your notes. Then label each claim <em>supported</em>, <em>unsupported</em> or <em>wrong</em>.'],
       ['x','Most claims will turn out unsupported. That is normal. The assistant fills gaps with believable guesses. Your job is to know which claims are guesses.']
     ]],
-    ['try',{id:'a2-annotate',mins:8,min:100,rows:5,
-      task:'Take one claim from the AI’s answer. Say if it is supported, what proof would settle it, and how cheaply you could get that proof.',
-      ph:'Claim, label, proof needed, how to get it…',
-      after:'A good answer: <strong>Claim:</strong> “Users leave because the free tier is too limited.” <strong>Label:</strong> unsupported. <strong>Proof needed:</strong> do people who hit the free-tier limit leave more often than those who do not? <strong>How to get it:</strong> ask five people who stopped using the product what they were doing in their last week. Or, if you have the data, compare churn (how many leave) for users who hit the limit and users who did not.'}],
+    ['try',{"id": "a2-annotate", "mins": 8, "min": 100, "about": "case", "bg": "You asked an AI a product question in the step above. Some of its claims have no proof behind them.", "task": "Pick one claim from its answer and check it.", "f": [["The claim"], ["Supported or not", "Supported, unsupported or cannot tell"], ["The cheapest way to find out"]], "after": "A good answer: <strong>Claim:</strong> “Users leave because the free tier is too limited.” <strong>Label:</strong> unsupported. <strong>Proof needed:</strong> do people who hit the free-tier limit leave more often than those who do not? <strong>How to get it:</strong> ask five people who stopped using the product what they were doing in their last week. Or, if you have the data, compare churn (how many leave) for users who hit the limit and users who did not."}],
 
     ['h','Idea 5: List the skills the job needs'],
     ['p','You now have four ideas for judging a product. The last question is about you. What does the applied AI PM job ask of the person doing it?'],
@@ -596,7 +574,7 @@ window.PART6 = [
     ["p", "Your interview notes now hold two kinds of lines. A <strong>finding</strong> is something a person said or did, with a name and a date. A <strong>hypothesis</strong> is your explanation of it. “Meena cancelled twice in March after her call dropped” is a finding. “Customers want offline mode” is a hypothesis."],
     ["p", "The trouble starts when a summary mixes them. A guess dressed as a finding becomes a roadmap item, and nobody remembers where it came from. So tag each line, and write the evidence beside it: who said it, when, and how many of how many people."],
     ["l", ["<strong>No quote, no finding.</strong> If you cannot point to a note, leave a visible gap and call it a hypothesis.", "<strong>Count, do not say “many”.</strong> “Two of seven mentioned poor signal” is a finding. “Many users have signal problems” is not.", "<strong>Say what would change your mind.</strong> For each hypothesis, name the one next question that could show it wrong."]],
-    ["pred", {"id": "a3-finding", "short": false, "ph": "One part is a finding, one is a hypothesis", "ask": "Guess first. Your notes say: “Customers want offline mode.” In your seven interviews, two people each mentioned a dropped call once. Which part of that sentence is a finding, and which is a hypothesis?", "reveal": "Finding: two of seven people mentioned a dropped call. Hypothesis: that they want offline mode. Offline mode is one possible fix, not something anyone asked for. The next interview should ask what the person did when the call dropped."}],
+    ["pred", {"id": "a3-finding", "short": false, "ph": "One part is a finding, one is a hypothesis", "ask": "Your notes say: “Customers want offline mode.” In your seven interviews, two people each mentioned a dropped call once. Which part of that sentence is a finding, and which is a hypothesis?", "reveal": "Finding: two of seven people mentioned a dropped call. Hypothesis: that they want offline mode. Offline mode is one possible fix, not something anyone asked for. The next interview should ask what the person did when the call dropped."}],
     ["key", "A finding can be checked by someone else. A hypothesis stays your idea until someone else’s evidence agrees with it."],
     ["q", "I636", "I637"],
     ['h','Idea 5: Write the problem, list your guesses, test the scariest'],
@@ -612,10 +590,7 @@ window.PART6 = [
     ['p','You cannot test everything at once. So rank each guess on two questions. First, how bad is it if the guess is wrong? Second, how unsure are you about it?'],
     ['p','The guess that would hurt most, and that you are least sure of, is your <strong>riskiest unknown</strong>. Test that one first.'],
     ['p','In this list, the last guess may be the riskiest. If the company’s rule forbids sending ticket data outside, nothing else matters. And it is cheap to check. One email to the security team will tell you.'],
-    ['try',{id:'a3-problem',mins:10,min:120,rows:6,
-      task:'Write a problem statement for your capstone. Then list three assumptions. Say which one is your riskiest unknown, and why.',
-      ph:'Problem statement, three assumptions, the riskiest and why…',
-      after:'Here is a strong answer for the ticket example. <strong>Problem:</strong> Support leads at mid-sized software companies need a way to see the week’s top issues. Right now they skim 300+ tickets, and they say they miss new problems (interviews 1, 3, 4). Today they tag tickets by hand in a spreadsheet, which takes about three hours each Monday. <strong>Assumptions:</strong> (1) Leads will act on an AI summary. (2) Ticket text has enough detail. (3) The company allows ticket data to go to an AI provider. <strong>Riskiest:</strong> number 3. If it’s false, the product can’t exist. And one email to the security team can answer it this week.'}],
+    ['try',{"id": "a3-problem", "mins": 10, "min": 120, "about": "project", "bg": "In the story, Anaya talked to five people before she wrote down the problem. Now you write it for Bharat Privacy Guard. If you have not talked to anyone yet, use what she heard.", "task": "Write the problem, then the guess that worries you most.", "f": [["Who needs what, and why", "… need a way to …, because …"], ["Three guesses that must be true"], ["The riskiest one, and how I would test it"]], "after": "Here is a strong answer for the ticket example. <strong>Problem:</strong> Support leads at mid-sized software companies need a way to see the week’s top issues. Right now they skim 300+ tickets, and they say they miss new problems (interviews 1, 3, 4). Today they tag tickets by hand in a spreadsheet, which takes about three hours each Monday. <strong>Assumptions:</strong> (1) Leads will act on an AI summary. (2) Ticket text has enough detail. (3) The company allows ticket data to go to an AI provider. <strong>Riskiest:</strong> number 3. If it’s false, the product can’t exist. And one email to the security team can answer it this week."}],
 
     ['h','What you have learned'],
     ['p','You now know how to find what users really need. Ask what they did, and let them tell the story. Write down the job they want done. When you look for causes, look for more than one.'],
@@ -664,7 +639,7 @@ window.PART6 = [
       {id:'a4s-typed',
        short:true,
        ph:'What goes wrong?',
-       ask:'Guess first. Someone works out 300 × 52 on a calculator. They type <code>15600</code> into <code>B4</code> instead of the formula. What goes wrong later?',
+       ask:'Someone works out 300 × 52 on a calculator. They type <code>15600</code> into <code>B4</code> instead of the formula. What goes wrong later?',
        reveal:'Nothing, until a number changes. When tickets go up to 450, <code>B4</code> still says 15600. Every total built on it is quietly wrong.',
        then:'A total typed by hand is the most common spreadsheet mistake. If a number comes from other numbers, make it a formula.'}
     ],
@@ -690,13 +665,7 @@ window.PART6 = [
     ['snag',['A cell shows an error like <em>#DIV/0</em>','The formula divides by zero or by an empty cell. Or it adds a cell that holds words. Check that every cell it points at holds a number.']],
     [
       'try',
-      {id:'a4s-cost',
-       mins:3,
-       min:10,
-       rows:2,
-       task:'A model call (one message sent to the model) reads 120 tokens (small pieces of text, like Lego bricks). The model costs ₹20 for every million tokens. Cell <code>B10</code> holds 120, <code>B11</code> holds 20 and <code>B12</code> holds 1000. Write one formula for the cost of 1,000 calls.',
-       ph:'=…',
-       after:'<code>=B10*B12*B11/1000000</code>, which gives <code>2.4</code>, so ₹2.40. Read it as: tokens per call, times the number of calls, times the price per million, divided by a million. Chapter 15 builds a full cost model from exactly this line.'}
+      {"id": "a4s-cost", "mins": 3, "min": 10, "about": "case", "bg": "A model call reads 120 tokens. The model costs ₹20 for every million tokens. In your sheet, B10 holds 120, B11 holds 20 and B12 holds 1000.", "task": "Write one formula for the cost of 1,000 calls.", "f": [["Formula", "= …"]], "after": "<code>=B10*B12*B11/1000000</code>, which gives <code>2.4</code>, so ₹2.40. Read it as: tokens per call, times the number of calls, times the price per million, divided by a million. Chapter 15 builds a full cost model from exactly this line."}
     ],
     ['h','What you have learned'],
     ['p','Now you can read and write the formulas this course uses: a cell address, a formula that starts with <code>=</code>, <code>SUM</code>, a percentage and <code>ROUND</code>. A4 uses them to size the market. Chapter 15 uses them to work out what a feature costs.'],
@@ -834,10 +803,7 @@ window.PART6 = [
     ['code','Outcome:        Support leads report the week’s top issues in under 30 minutes\n├─ Opportunity:  “I miss new issues that are growing fast”        (interviews 1, 3)\n│  ├─ Solution:  Alert when a new theme doubles week on week\n│  │  └─ Test:   Show five leads a mock alert. Do they act on it?\n├─ Opportunity:  “Tags are applied inconsistently”                 (interviews 1, 2, 4)\n│  ├─ Solution:  Group tickets by their text, not their tags\n│  └─ Solution:  Suggest tag corrections to support staff\n└─ Opportunity:  “Nobody reads the report”                         (interview 5)'],
     ['p','See that the chances are the needs and pains you heard in interviews. They are not features. Each one should point to the interviews it came from.'],
     ['p','Next, rank the branches on four things. <strong>Reach</strong> is how many users have the need. <strong>Pain</strong> is how bad it is. <strong>Confidence</strong> is how strong your proof is. <strong>Strategic fit</strong> is whether it moves your goal forward.'],
-    ['try',{id:'a4-tree',mins:12,min:120,rows:7,
-      task:'Draw an opportunity solution tree for your capstone. Include one goal, at least three chances with interview numbers, and one fix under your top-ranked chance. Say why you ranked it first.',
-      ph:'Goal, chances (with interview numbers), fixes, why this ranking…',
-      after:'A strong answer ranks by proof, not by excitement. In the example above, “Tags are applied inconsistently” ranks first. Three of five interviews raised it (reach and confidence). It causes the missed themes that leads worry about (pain). Fixing it directly shortens the report (fit). “Nobody reads the report” may matter more in the end. But one interview is weak proof. So the next step is to test it, not build for it.'}],
+    ['try',{"id": "a4-tree", "mins": 12, "min": 120, "about": "project", "bg": "In the story, Anaya sorted what she had heard before she picked a fix. Do the same for Bharat Privacy Guard, as a list. You do not need to draw anything.", "task": "Fill in the four levels of the tree.", "f": [["The goal"], ["Three chances to help, best proof first", "Note how many people raised each one"], ["One fix for the first chance"], ["Why it comes first"]], "after": "A strong answer ranks by proof, not by excitement. In the example above, “Tags are applied inconsistently” ranks first. Three of five interviews raised it (reach and confidence). It causes the missed themes that leads worry about (pain). Fixing it directly shortens the report (fit). “Nobody reads the report” may matter more in the end. But one interview is weak proof. So the next step is to test it, not build for it."}],
 
     ["q", "I655"],
     ["q", "I656"],
@@ -986,10 +952,7 @@ window.PART6 = [
     ]],
     ['p','Use six checks to compare the options. First, <strong>quality</strong> on your own test cases. Second, <strong>latency</strong> (how long you wait for an answer). Third, <strong>cost</strong> per task. Fourth, <strong>privacy</strong> (where the data goes). Fifth, <strong>lock-in</strong> (how hard it is to switch). Sixth, <strong>time to market</strong> (how soon people can use it).'],
     ['p','Also ask whether AI suits the task at all. AI fits when mistakes are fine or easy to catch. A wrong theme in a weekly report gets fixed at the next meeting. A wrong number in an invoice (a bill) costs money. The same model can suit one task and not the other.'],
-    ['try',{id:'a5-bbp',mins:10,min:120,rows:6,
-      task:'Write a short build, buy or partner decision for your capstone’s AI layer. Compare at least two options on the six checks. Then say your choice, and what would make you look at it again.',
-      ph:'Options, six checks, choice, what makes me look again…',
-      after:'A strong answer for the ticket example would <strong>buy</strong>: use a hosted model (one that runs on the provider’s computers) through an API. It is fast to ship, and on 50 test tickets the quality was good enough. Cost is about $0.02 per week per customer. Time to market is weeks, not months. <strong>Build</strong> would need examples with the right answers written on them, and we do not have those yet. The risks are privacy, because tickets hold customer details, and lock-in. So pick a provider that does not learn from customer data. Keep your instructions to the model and your test questions free of any one vendor. <strong>Look again if:</strong> cost per customer passes $1 a month, or we have 10,000 corrected labels.'},],
+    ['try',{"id": "a5-bbp", "mins": 10, "min": 120, "about": "project", "log": "Build, buy or partner", "bg": "Bharat Privacy Guard needs a model for the cases that plain rules miss. You could build one, buy one through an API, or work with a partner.", "task": "Compare two of these options and choose one.", "f": [["The two options"], ["How they differ on the six checks"], ["My choice, and why"], ["What would make me look again"]], "after": "A strong answer for the ticket example would <strong>buy</strong>: use a hosted model (one that runs on the provider’s computers) through an API. It is fast to ship, and on 50 test tickets the quality was good enough. Cost is about $0.02 per week per customer. Time to market is weeks, not months. <strong>Build</strong> would need examples with the right answers written on them, and we do not have those yet. The risks are privacy, because tickets hold customer details, and lock-in. So pick a provider that does not learn from customer data. Keep your instructions to the model and your test questions free of any one vendor. <strong>Look again if:</strong> cost per customer passes $1 a month, or we have 10,000 corrected labels."},],
 
     ['h','What you have learned'],
     ['p','Let us pull the chapter together. A vision says where you are going. A strategy says how you win. A plan says what happens this quarter. A real strategy starts from a diagnosis, and is brave enough to say what you will not do.'],
@@ -1130,14 +1093,8 @@ window.PART6 = [
     ['p','AI products carry a few risks of their own. The model’s quality may never reach the bar, like a student who never passes. The provider may change the model underneath you. And approvals to use data can take months.'],
     ['c','From delivery to product','You already keep a risk and issue log (what could go wrong, and what has) and a stakeholder register (who cares). Keep both. Only the first column changes. A delivery log starts with the milestone and its date. A product log starts with the outcome and its kill criterion. In the stakeholder grid, add each person’s incentive and whether they can veto. Your government experience helps you fill it fast.'],
     ['p','Now turn one thing you delivered into this new style.'],
-    ['try',{id:'a6-translate',mins:10,min:120,rows:6,
-      task:'Take one milestone you delivered on a government project. Rewrite it as an outcome with proof, an owner and a kill criterion. Then write what you would have had to decide, not just deliver.',
-      ph:'Milestone… outcome… evidence… owner… kill criterion… what I would have decided…',
-      after:'A strong answer. <strong>Milestone:</strong> citizen portal live in all districts by 31 March. <strong>Outcome:</strong> at least 60% of grievance applications (complaints) in the pilot districts are filed online within eight weeks of go-live. <strong>Evidence:</strong> the help-desk log shows most applicants still walk to the block office, which costs them a day’s wage. <strong>Owner:</strong> me, with the district nodal officer. <strong>Kill criterion:</strong> if fewer than 20% file online after eight weeks, stop adding districts and fix the form first. <strong>What I would have had to decide:</strong> whether to go live in districts with weak connectivity, instead of delivering to the date. Your numbers will differ.'}],
-    ['try',{id:'a6-memo',mins:12,min:150,rows:7,
-      task:'Write the first paragraph of your decision memo to leadership. Start with the decision or ask. Then give the proof, the cost and the biggest risk.',
-      ph:'The ask, why now, the cost, the biggest risk…',
-      after:'A strong opening: <strong>I am asking for one engineer for eight weeks to pilot Theme Finder with ten support teams.</strong> Three of five support leads we interviewed miss fast-growing issues because tickets are tagged inconsistently, and each spends about three hours every Monday on the report. The pilot costs one engineer and about $200 in model usage. The biggest risk is the security review of sending ticket data to a model provider. We have started it this week, and we will stop the pilot if precision on our test set stays below 85% after three weeks.'}],
+    ['try',{"id": "a6-translate", "mins": 10, "min": 120, "about": "career", "log": "Decisions I owned before this course", "bg": "In the story, Anaya stopped promising dates and promised results. Try the same with a milestone from your own job, before this course.", "task": "Rewrite one milestone you delivered as a result.", "f": [["The milestone as it was", "Portal live in all districts by 31 March"], ["The result it was for", "At least …% of … within …"], ["The proof, and who owns the number"], ["When you would have stopped"], ["What you would have had to decide"]], "after": "A strong answer. <strong>Milestone:</strong> citizen portal live in all districts by 31 March. <strong>Outcome:</strong> at least 60% of grievance applications (complaints) in the pilot districts are filed online within eight weeks of go-live. <strong>Evidence:</strong> the help-desk log shows most applicants still walk to the block office, which costs them a day’s wage. <strong>Owner:</strong> me, with the district nodal officer. <strong>Kill criterion:</strong> if fewer than 20% file online after eight weeks, stop adding districts and fix the form first. <strong>What I would have had to decide:</strong> whether to go live in districts with weak connectivity, instead of delivering to the date. Your numbers will differ."}],
+    ['try',{"id": "a6-memo", "mins": 12, "min": 150, "about": "project", "bg": "Bharat Privacy Guard needs people and money. A busy leader will read only your first paragraph.", "task": "Write that first paragraph, one line for each box.", "f": [["What I am asking for"], ["Why now"], ["The cost"], ["The biggest risk"]], "after": "A strong opening: <strong>I am asking for one engineer for eight weeks to pilot Theme Finder with ten support teams.</strong> Three of five support leads we interviewed miss fast-growing issues because tickets are tagged inconsistently, and each spends about three hours every Monday on the report. The pilot costs one engineer and about $200 in model usage. The biggest risk is the security review of sending ticket data to a model provider. We have started it this week, and we will stop the pilot if precision on our test set stays below 85% after three weeks."}],
 
     ["q", "I657"],
     ["q", "I658"],
@@ -1304,10 +1261,7 @@ window.PART6 = [
     ['c','Watch out','For AI features, use real model replies in your prototype, not perfect made-up ones. Users react differently to answers that are sometimes wrong. That reaction is exactly what you need to learn about.'],
     ['p','Then you run a <strong>usability test</strong>. That means you watch a person try your prototype. Give the user a task, not instructions. For example: “It is Monday morning. Find the biggest new problem from last week.” Then watch and stay quiet. Note where they pause, click the wrong thing or look lost.'],
     ['p','The hardest part is not helping. When a user gets stuck, that is your finding. Three to five users will show you most of the serious problems.'],
-    ['try',{id:'a7-test',mins:10,min:100,rows:5,
-      task:'Write a usability test plan for your prototype: two task prompts, what you will watch for, and the one thing you most want to learn.',
-      ph:'Two task prompts, what to watch for, key question…',
-      after:'A strong plan: <strong>Task 1:</strong> “It is Monday morning. Find the biggest new problem from last week.” <strong>Task 2:</strong> “You think one theme is wrong. Tell the tool.” <strong>Watch for:</strong> whether they open the themes or scroll the raw tickets first, how long before they trust a theme, and whether they find the correction button. <strong>Key question:</strong> would they paste these themes into their report without checking? If not, what would they need to see first?'}],
+    ['try',{"id": "a7-test", "mins": 10, "min": 100, "about": "project", "bg": "In the story, a paper version of the guard showed what a meeting could not. Now plan a test for your own prototype.", "task": "Write the plan for a test with one user.", "f": [["Task 1, in the words you will say"], ["Task 2"], ["What I will watch for"], ["The one thing I want to learn"]], "after": "A strong plan: <strong>Task 1:</strong> “It is Monday morning. Find the biggest new problem from last week.” <strong>Task 2:</strong> “You think one theme is wrong. Tell the tool.” <strong>Watch for:</strong> whether they open the themes or scroll the raw tickets first, how long before they trust a theme, and whether they find the correction button. <strong>Key question:</strong> would they paste these themes into their report without checking? If not, what would they need to see first?"}],
     ['q','I520'],
 
     ["q", "I659"],
@@ -1453,10 +1407,7 @@ window.PART6 = [
     ]],
     ['p','Services such as <strong>OpenRouter</strong> let you call many models, closed and open, through one API. That makes it easy to compare them on your own test cases. That is the only comparison that counts.'],
     ['p','Two trends shape AI product strategy. Model prices keep falling. Good models come from many providers. Both push the value up to the app layer, where the workflow, the data and trust decide who wins.'],
-    ['try',{id:'a8-compare',mins:15,min:120,rows:6,
-      task:'Run three of your capstone test cases through two different models, for example one closed and one open-weight model. The <a href="#/playground">Playground</a> does this side by side when you fill in <em>Compare with</em>. Write down which gave better answers, how long each took, and what each cost.',
-      ph:'Case, model A result, model B result, time, cost, verdict…',
-      after:'A strong write-up is specific. For example: “Three ticket batches. Model A found the main theme in all three; model B missed the smallest theme twice. A took about 4 seconds per batch, B about 2. A cost about $0.012 per batch, B about $0.002.” Then the verdict: “For the weekly report, A is worth six times the cost, because a missed theme is the failure users fear most. For a real-time alert, speed matters more, so test B on the alert cases.” Three cases is enough to learn the method. The Build it task asks for ten.'}],
+    ['try',{"id": "a8-compare", "mins": 15, "min": 120, "about": "project", "bg": "In the story, the team compared models on its own cases, not on a chart. The Playground can do this side by side: fill in “Compare with”.", "task": "Run three test messages for Bharat Privacy Guard through two models. Write what you saw.", "f": [["Model A: right answers, time, cost"], ["Model B: right answers, time, cost"], ["Which one I would use, and why"]], "after": "A strong write-up is specific. For example: “Three ticket batches. Model A found the main theme in all three; model B missed the smallest theme twice. A took about 4 seconds per batch, B about 2. A cost about $0.012 per batch, B about $0.002.” Then the verdict: “For the weekly report, A is worth six times the cost, because a missed theme is the failure users fear most. For a real-time alert, speed matters more, so test B on the alert cases.” Three cases is enough to learn the method. The Build it task asks for ten."}],
 
     ['h','What you have learned'],
     ['p','Let us pull the chapter together. Predictive AI gives a label or a number. Generative AI makes new content. An LLM reads tokens inside a context window (its desk). Attention is how it decides which tokens matter to each other.'],

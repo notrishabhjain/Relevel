@@ -38,7 +38,7 @@ function proseOf(c) {
     else if (k === 'c') out.push(String(r[0] || '') + ' ' + String(r[1] || ''));
     else if (k === 'tb') out.push([...(r[0] || []), ...(r[1] || []).flat()].join(' '));
     else if (k === 'pred') out.push([r[0].ask, r[0].reveal, r[0].then].filter(Boolean).join(' '));
-    else if (k === 'try') out.push([r[0].task, r[0].after].filter(Boolean).join(' '));
+    else if (k === 'try') out.push([r[0].bg, r[0].task, r[0].after].filter(Boolean).join(' '));
     else if (k === 'h') out.push(String(r[0] || ''));
   };
   (c.story || []).forEach(push);

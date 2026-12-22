@@ -159,10 +159,6 @@ Object.assign(window.HING = window.HING || {}, {
     'Apne sessions aur data se kam se kam paanch problems ki list banaiye. Sabse upar wali chuniye.',
   'A scored list and one choice. Write down which number you expect it to move, and by how much.':
     'Number diyi hui list aur ek chunav. Likhiye ki aap kaun sa number badalne ki ummeed rakhte hain, aur kitna.',
-  'Describe the improvement you will ship. Write the problem with its evidence, the change, the metric (the number you watch) you expect to move and by how much, and what you will do if it does not move.':
-    'Jo sudhaar aap ship karenge, use likhiye. Problem saboot ke saath, badlaav, woh metric (jis number ko aap dekhte hain) jise aap badalne ki ummeed rakhte hain aur kitna, aur agar woh na badle to aap kya karenge.',
-  'We saw… so we will… we expect… if it does not move…':
-    'We saw… so we will… we expect… if it does not move…',
   'Here is a strong answer. <strong>We saw</strong> 4 of 6 users question why a ticket was in a theme, and only 58% of themes were marked useful. <strong>We will</strong> add a “why this theme” link that shows the three phrases that matched. <strong>We expect</strong> useful themes to rise above 65% within two weeks, with no increase in time per report. <strong>If it does not move,</strong> the problem may be the grouping itself, not the explanation. We will then review 50 disputed tickets by hand before changing anything else.':
     'Yeh ek mazboot jawab hai. <strong>We saw</strong> ki 6 mein se 4 users ne poochha ki ticket us theme mein kyun tha, aur sirf 58% themes useful mani gayi. <strong>We will</strong> ek “why this theme” link jodenge jo woh teen phrases dikhata hai jo mel khaye. <strong>We expect</strong> ki useful themes do hafte mein 65% se upar jayein, aur har report ka time na badhe. <strong>If it does not move,</strong> to problem shayad grouping mein hai, samjhane mein nahi. Tab hum kuch aur badalne se pehle 50 vivadit tickets haath se padhenge.',
   'Idea 5: Release notes and support loops':

@@ -131,7 +131,7 @@ window.PART2 = [
       {id:'ch8-comply',
        short:true,
        ph:'A percentage',
-       ask:'Predict first: you ask for JSON in clear words, on a good model. Out of a thousand replies, how many come out well formed, as a percentage?',
+       ask:'You ask for JSON in clear words, on a good model. Out of a thousand replies, how many come out well formed, as a percentage?',
        reveal:'Usually 95 to 99 percent. That sounds good. It is not good enough.',
        then:'The failures hide well. A reply may start with “Sorry!”, sit inside a code block, end with a stray comma, or be well formed with a made-up value inside. Now work out what 97 percent means at ten thousand requests a day.', "ladder": [["At 97 percent well formed, what does the other 3 percent do to a product that handles 10,000 requests a day?", "About 300 broken replies a day. So the product must check each reply, try again or repair it, and fall back to a person if it still fails, rather than trust the 97."]]}
     ],
@@ -244,13 +244,7 @@ window.PART2 = [
     ['p','See what you did here. You did not change the prompt (the note you hand the model) at all. You changed only the box, and the behaviour changed with it. Now try making a safe schema yourself.'],
     [
       'try',
-      {id:'ch8-schema',
-       mins:5,
-       min:50,
-       rows:4,
-       task:'Turn a complaint into a schema. The complaint: <em>the extractor keeps guessing settlement amounts for claims that do not state one.</em> Write the box definitions you would give an engineer. Make guessing impossible, not just discouraged.',
-       ph:'amount: … , decision: … , quote: … , and what happens when the document says nothing',
-       after:'Make “no amount” a fine answer. Let <em>amount</em> be empty and optional. Add <em>amount_stated</em> as true or false, so the gap is written down clearly. Require a <em>quote</em> box with the exact words the number came from. Limit <em>decision</em> to a fixed set that includes <em>needs_review</em>, so doubt has a place to go. None of this is a better instruction. The boxes simply leave no room for the failure.'}
+      {"id": "ch8-schema", "mins": 5, "min": 50, "about": "case", "bg": "A program reads insurance claims and fills in a form. When a claim has no settlement amount, it guesses one.", "task": "Design the form so that it has no room to guess.", "f": [["amount", "Can it be empty?"], ["decision", "Which values are allowed?"], ["quote", "Which words must it copy?"], ["When the claim says nothing"]], "after": "Make “no amount” a fine answer. Let <em>amount</em> be empty and optional. Add <em>amount_stated</em> as true or false, so the gap is written down clearly. Require a <em>quote</em> box with the exact words the number came from. Limit <em>decision</em> to a fixed set that includes <em>needs_review</em>, so doubt has a place to go. None of this is a better instruction. The boxes simply leave no room for the failure."}
     ],
     ['q','I062'],
     ['h','Connect it to your RAG system'],
@@ -344,13 +338,7 @@ window.PART2 = [
     ['p','So a vague description sends the model to the wrong function. That is a writing bug, not the model failing. Let’s try writing a good one.'],
     [
       'try',
-      {id:'ch9-tool',
-       mins:4,
-       min:40,
-       rows:3,
-       task:'Write a tool description. The function looks up a customer’s current outstanding balance (what they still owe today). It does not return their payment history, and not their credit limit. Write the description the model will read. Then name the function it is most likely to be confused with.',
-       ph:'Description, then the one it gets confused with',
-       after:'A good description says what the function returns, what it does <em>not</em> return, and when to use something else. For example: “Returns the current outstanding balance for one customer as of today. Does not return payment history, credit limit or projected dues; use get_payment_history or get_credit_terms for those.” Naming the similar function inside the description stops a common mix-up that many teams find only after launch.'}
+      {"id": "ch9-tool", "mins": 4, "min": 40, "about": "case", "bg": "Sahaj has a function that looks up what a customer still owes today. It does not return past payments or the credit limit.", "task": "Write the description that the model will read before it picks this tool.", "f": [["What it returns"], ["What it does not return"], ["The tool it could be confused with"]], "after": "A good description says what the function returns, what it does <em>not</em> return, and when to use something else. For example: “Returns the current outstanding balance for one customer as of today. Does not return payment history, credit limit or projected dues; use get_payment_history or get_credit_terms for those.” Naming the similar function inside the description stops a common mix-up that many teams find only after launch."}
     ],
     ['q','I066'],
     ['p','Now see the damage a vague description can do.'],
@@ -436,7 +424,7 @@ window.PART2 = [
       {id:'ch10-window',
        rows:3,
        ph:'True or not, and what you would ask',
-       ask:'You met this claim in the book. Write your own answer before you test it. A company that sells models says a big desk makes your retrieval step unnecessary. Is that true for your documents? What would you ask to find out?',
+       ask:'In the story, a vendor said that a huge context window makes retrieval unnecessary. Do you agree? What would you ask them?',
        reveal:'No, for two reasons. First, cost. Sending a million tokens costs a million tokens on every query. Second, the model gets worse at using what you sent long before the desk is full. It is worst for facts in the middle.',
        then:'This question settles it: <em>show me your accuracy on a fact placed halfway through a full context window, and on the same fact found by retrieval and put in a short one.</em>', "ladder": [["You test your documents with a very long prompt and the answer is right. Why is that not enough to skip retrieval?", "One right answer shows little. Test with the key fact placed in the middle, then count the cost over a day of real traffic, since every query pays for all those tokens."]]}
     ],
@@ -485,13 +473,7 @@ window.PART2 = [
     ['p','Now think like the person who owns the budget, like the one who runs the household spending.'],
     [
       'try',
-      {id:'ch10-budget',
-       mins:5,
-       min:50,
-       rows:5,
-       task:'Write a token budget. Your feature sends a system prompt (the standing rules on the shop wall), tool descriptions (what each tool does), retrieved chunks (the cards you found), the chat so far, and the answer. Guess the size of each and the total. Then say what you would cut first if the bill doubled, and what would break.',
-       ph:'instruction … functions … retrieved … history … answer … total … cut first: … which breaks …',
-       after:'A strong answer treats the request like a household budget with one owner. Retrieved chunks are usually the biggest part, and the easiest to shrink. Fetch fewer, or add a step that re-sorts them so fewer chunks hold better content. But cutting them can break answers that need several sections. So measure again with your answer key. History comes next. Cutting it breaks follow-up questions. Removing tool descriptions removes abilities. Name what each cut puts at risk, then measure it.'}
+      {"id": "ch10-budget", "mins": 5, "min": 50, "about": "project", "bg": "Sahaj’s chatbot sends five things with every question. Guess their sizes in tokens. Rough numbers are fine.", "task": "Write the budget, then say what you would cut if the bill doubled.", "f": [["System prompt and tool descriptions"], ["Retrieved pieces"], ["Chat so far, and the answer"], ["Total"], ["What I would cut first, and what breaks"]], "after": "A strong answer treats the request like a household budget with one owner. Retrieved chunks are usually the biggest part, and the easiest to shrink. Fetch fewer, or add a step that re-sorts them so fewer chunks hold better content. But cutting them can break answers that need several sections. So measure again with your answer key. History comes next. Cutting it breaks follow-up questions. Removing tool descriptions removes abilities. Name what each cut puts at risk, then measure it."}
     ],
     ['h','Caching: put the text that never changes first'],
     ['p','Here is a way to pay less without cutting anything. A provider can cache the start of your request. That means it keeps the already-read start, like a bookmark. If that start is the same every time, later requests cost less and run faster.'],
@@ -583,7 +565,7 @@ window.PART2 = [
       {id:'ch11-where',
        rows:3,
        ph:'Two that gain, two that do not',
-       ask:'Look at your own product. Name two tasks that would get better with reasoning. Name two that would only get slower and costlier.',
+       ask:'Bharat Privacy Guard does many small jobs: checking a number’s shape, reading an unclear sentence, counting messages, explaining a decision. Which would get better with a reasoning model, and which would only get slower and costlier?',
        reveal:'Reasoning helps with multi-step logic, and with sums where each step needs the last one. It helps with code, with planning, and with real confusion that needs sorting out. It is wasted on looking things up, pulling out fields, sorting into groups, changing the format, and sending to the right place. It is also wasted on summarising a passage you gave.',
        then:'Here is the pattern. Reasoning helps when the answer has to be worked out. It does nothing when the answer is already in the input and only needs to be found or reshaped.', "ladder": [["A task seems to need reasoning, but the answer is a lookup in your own table. What do you do instead of turning reasoning on?", "Look it up with ordinary code, and let the model only word the result. Reasoning would add cost and delay to something a table already knows."]]}
     ],
@@ -622,13 +604,7 @@ window.PART2 = [
     ['p','The third warning is really a design choice. You can decide, request by request, who gets the costly model. Let’s write that rule down.'],
     [
       'try',
-      {id:'ch11-route',
-       mins:4,
-       min:45,
-       rows:4,
-       task:'Write a routing rule. Pick one feature you own. Which requests get reasoning? Which do not? What measurement would show that the rule is wrong?',
-       ph:'Reasoning when … not when … I would know I was wrong if …',
-       after:'A strong rule sorts requests by something you can see <em>before</em> answering. That could be the kind of question, how many items it names, whether it has arithmetic, or whether the chunks (cards) that retrieval found disagree with each other. A strong rule also says what would prove it wrong. For example, the group without reasoning scores lower than the reasoning group on the same questions. Or the thinking replies take longer than your screen can bear.'}
+      {"id": "ch11-route", "mins": 4, "min": 45, "about": "project", "log": "When to use a reasoning model", "bg": "In the story, only the hard cases go to the slow, careful model. Decide that for Bharat Privacy Guard.", "task": "Write the rule for which messages get the slow model.", "f": [["Use it when"], ["Do not use it when"], ["The number that would prove this rule wrong"]], "after": "A strong rule sorts requests by something you can see <em>before</em> answering. That could be the kind of question, how many items it names, whether it has arithmetic, or whether the chunks (cards) that retrieval found disagree with each other. A strong rule also says what would prove it wrong. For example, the group without reasoning scores lower than the reasoning group on the same questions. Or the thinking replies take longer than your screen can bear."}
     ],
     ['q','I077'],
     ['p','One last experiment. So far you saw thinking wasted on easy tasks. Now you will see it do harm.'],
@@ -813,7 +789,7 @@ window.PART2 = [
       {id:'ch12-rerank',
        short:true,
        ph:'How much does it move?',
-       ask:'Predict: you add a reranking step to a system that already works. How much does the quality change?',
+       ask:'You add a reranking step to a system that already works. How much does the quality change?',
        reveal:'Usually it jumps up a lot, right away. Recall and precision both get better at once. You find more, because you grabbed fifty pieces, not five. And fewer wrong pieces stay, because the second model really read them.',
        then:'The price is extra waiting time, and one more model call on the shortlist. That is why it works on fifty pieces, not on all your documents.', "ladder": [["Your reranker made quality jump. How would you check that it did not just get better on your own ten questions?", "Run it on questions it has never seen, from real users if you can, and compare against the same answer key before and after. A gain that holds on new questions is real."]]}
     ],
@@ -850,13 +826,7 @@ window.PART2 = [
     ['p','Filters need labels on each chunk. You must pick those labels before you save anything. So think about which labels are worth having.'],
     [
       'try',
-      {id:'ch12-meta',
-       mins:5,
-       min:50,
-       rows:4,
-       task:'Before you save any document, list the labels you would require on every chunk. Next to each label, write the exact mistake it stops. Keep only the labels where you can name a mistake.',
-       ph:'label — the mistake it stops',
-       after:'A good list is short. Each line stops a mistake that nothing else can. Document ID and version: better sorting cannot stop last year\'s policy from winning. Start and end dates: the same reason, but over time. Who may see it: filtering is the only wall between a user and a document they must not read. Source and date added: so you can remove a source you no longer trust. Filtering happens <em>before</em> scoring. That is why it makes these mistakes impossible, not just unlikely.'}
+      {"id": "ch12-meta", "mins": 5, "min": 50, "about": "case", "bg": "Sahaj’s chatbot once quoted last year’s late fee. A label with a date on each piece would have stopped it.", "task": "List the labels every piece must carry, and the mistake each one stops.", "f": [["Label 1, and the mistake it stops"], ["Label 2, and the mistake it stops"], ["Label 3, and the mistake it stops"]], "after": "A good list is short. Each line stops a mistake that nothing else can. Document ID and version: better sorting cannot stop last year's policy from winning. Start and end dates: the same reason, but over time. Who may see it: filtering is the only wall between a user and a document they must not read. Source and date added: so you can remove a source you no longer trust. Filtering happens <em>before</em> scoring. That is why it makes these mistakes impossible, not just unlikely."}
     ],
     ['q','I039'],
     ['p','Now watch a filter do what no sorting can.'],
@@ -974,13 +944,7 @@ window.PART2 = [
     ['p','Before the fix, use the same thinking on a real system. It takes a few minutes and needs no code.'],
     [
       'try',
-      {id:'ch13-audit',
-       mins:6,
-       min:60,
-       rows:4,
-       task:'Check a real system, one you work on or one you have seen in a demo. Does it reach private data? Does it read content that outsiders can shape? Can it send, write, pay, delete or show anything outward? Write the three answers. Then say which one you would take away, and what the product loses.',
-       ph:'private data: … outside content: … outward: … remove: … cost: …',
-       after:'An honest check often finds all three. Each was added by a different team, for a good reason. Taking one away is a product choice with a clear cost. For example, take away the send step, and the helper drafts a message instead of sending it. That is slower for the user, but safe by design. It works because it is built into the structure. It holds even when the attack succeeds.'}
+      {"id": "ch13-audit", "mins": 6, "min": 60, "about": "project", "bg": "A hidden order in a message is most dangerous when three things are true together. Check them for Sahaj’s chatbot, which reads customer messages and can look up accounts.", "task": "Answer yes or no with a reason, then take one power away.", "f": [["Can it reach private data?"], ["Does it read text from outsiders?"], ["Can it send, pay, change or show anything outside?"], ["The power I would remove, and what we lose"]], "after": "An honest check often finds all three. Each was added by a different team, for a good reason. Taking one away is a product choice with a clear cost. For example, take away the send step, and the helper drafts a message instead of sending it. That is slower for the user, but safe by design. It works because it is built into the structure. It holds even when the attack succeeds."}
     ],
     ['h','Filters lower the chance; controls take a power away'],
     ['p','You have now seen two kinds of defence. Words try to make the model behave. Structure takes away what the model could misuse. They are very different. That difference is the main idea of this chapter.'],

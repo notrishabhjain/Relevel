@@ -115,8 +115,8 @@ export const BEFORE = [
       text: 'A laptop or desktop with a new browser, such as Chrome, Edge, Firefox or Safari. A phone is fine for reading the book and ticking the plan. The code chapters are easier on a laptop.',
       hi: 'Ek laptop ya desktop jisme naya browser ho, jaise Chrome, Edge, Firefox ya Safari. Kitaab padhne aur plan par tick karne ke liye phone theek hai. Code wale chapters laptop par aasaan hain.' },
     { id: 'pre-notepad',
-      text: 'A notepad, on paper or on your phone. Every week ends with three lines in it: what made sense, what did not, and one question.',
-      hi: 'Ek notepad, kaagaz par ya phone par. Har hafta isme teen lines ke saath khatam hota hai: kya samajh aaya, kya nahi, aur ek sawaal.' }
+      text: 'Nothing to write in: the app keeps your answers. Every week ends with three short boxes there: what made sense, what did not, and one question.',
+      hi: 'Alag notepad ki zaroorat nahi: app aapke jawab rakhta hai. Har hafta wahan teen chhote boxes ke saath khatam hota hai: kya samajh aaya, kya nahi, aur ek sawaal.' }
   ] },
   { group: 'Accounts, all free', groupHi: 'Accounts, sab free', items: [
     { id: 'pre-github',
@@ -186,7 +186,7 @@ export const UI = {
     how_try: 'Do it in the app. It ticks when you finish.', how_look: 'Five minutes on the plan: look back at the week and tick it off.',
     v_read: 'Read', v_chapter: 'Do', v_try: 'Try', v_look: 'Check',
     pathTitle: 'Your steps, in order', nextTag: 'Next', finishTitle: 'Finish this topic', extrasTitle: 'Extras, only if you want them', readyTitle: 'Get ready before week 1',
-    readyLead: 'Sort these out as you go. Week 1 only needs the first group.', lookWhat: 'Five minutes: what stuck, and what did not.', yourPath: 'Where you are on the course',
+    readyLead: 'Sort these out as you go. Week 1 only needs the first group.', lookWhat: 'Five minutes: what stuck, and what did not. Write it in the app; it saves itself.', yourPath: 'Where you are on the course',
     app: 'Course app', book: 'Story book', plan: 'Plan', other: 'Hinglish', otherHref: 'hi/',
     rdLabel: 'Reading beside the worksheet', rdNew: 'Open in a new tab', rdClose: 'Back to the worksheet', rdHint: 'Links to the app, the book and the plan open beside this page, so you never lose your place.',
     signIn: 'Sign in with GitHub', signedIn: 'Signed in as @{u}',
@@ -234,7 +234,7 @@ export const UI = {
     how_try: 'Ise app mein kijiye. Poora hote hi tick ho jaata hai.', how_look: 'Plan par paanch minute: hafte ko peechhe mudkar dekhiye aur tick kijiye.',
     v_read: 'Padhiye', v_chapter: 'Kijiye', v_try: 'Aazmaiye', v_look: 'Parakhiye',
     pathTitle: 'Aapke steps, kram se', nextTag: 'Agla', finishTitle: 'Yeh topic poora kijiye', extrasTitle: 'Extras, sirf agar chahein', readyTitle: 'Week 1 se pehle taiyaar ho jaiye',
-    readyLead: 'Jaise-jaise samay mile, inhe nipta lijiye. Week 1 ko sirf pehla group chahiye.', lookWhat: 'Paanch minute: kya yaad raha, aur kya nahi.', yourPath: 'Course mein aap kahan hain',
+    readyLead: 'Jaise-jaise samay mile, inhe nipta lijiye. Week 1 ko sirf pehla group chahiye.', lookWhat: 'Paanch minute: kya yaad raha, aur kya nahi. App mein likhiye; khud save hota hai.', yourPath: 'Course mein aap kahan hain',
     app: 'Course app', book: 'Kahani ki kitaab', plan: 'Plan', other: 'English', otherHref: '../',
     rdLabel: 'Worksheet ke saath padhiye', rdNew: 'Naye tab mein kholiye', rdClose: 'Worksheet par wapas', rdHint: 'App, kitaab aur plan ke links isi page ke bagal mein khulte hain, taaki aapki jagah kabhi na khoye.',
     signIn: 'GitHub se sign in kijiye', signedIn: '@{u} sign in hain',

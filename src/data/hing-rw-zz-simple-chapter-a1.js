@@ -5,8 +5,6 @@ Object.assign(window.HING = window.HING || {}, {
     'Kuch seekhne se pehle, aap tay karte hain ki aap kaise seekhenge. Aap applied AI PM ke kaam ke liye apne skills ko number dete hain (PM yaani product manager). Aap apne saare kaam ke liye ek jagah banate hain. Aur us asli problem se milte hain jis par aap poore course mein kaam karenge.',
   'Give yourself a score for each of the seven parts of the applied AI PM job. Write proof for each score.':
     'Applied AI PM ke kaam ke saat hisson mein se har ek ko apna score dijiye. Har score ke saath saboot likhiye.',
-  'Set up one notebook (a place for notes) and one repository (an online folder that remembers every change). Keep every artifact (each thing you make) in them.':
-    'Ek notebook (notes ki jagah) aur ek repository (online folder jo har badlav yaad rakhta hai) banaiye. Har artifact (jo cheez aap banate hain) unhi mein rakhiye.',
   'Plan one week of study. Build first. Then use the 0–3 score, the mastery gate (the score you must reach), to decide when to move on.':
     'Ek hafte ki padhai ka plan banaiye. Pehle banaiye. Phir 0–3 ke score, yaani mastery gate (woh score jo aapko chhuna hai), se tay kijiye ki aage kab badhna hai.',
   'Pick three project ideas. For each one, say why AI may help or may not help.':
@@ -19,10 +17,6 @@ Object.assign(window.HING = window.HING || {}, {
     'Yeh aap likhenge. Scorecard ke liye notes app, document ya kagaz lijiye. Baaki sab ke liye repository (online folder jo har badlav yaad rakhta hai) lijiye. Yahan woh sirf folders aur text files hain. Asli code nahi hai.',
   'Write a one-page scorecard of your own skills. List the seven parts of the product manager job from this chapter: discovery, strategy, technical understanding, delivery, analytics, business and leadership. Give yourself 0, 1, 2 or 3 for each. Next to each score, write one line of proof. “I have run five customer interviews” is proof. “I think I am good at this” is not.':
     'Apne skills ka ek page ka scorecard likhiye. Is chapter se product manager ke kaam ke saat hisse likhiye: discovery, strategy, technical understanding, delivery, analytics, business aur leadership. Har ek ko 0, 1, 2 ya 3 dijiye. Har score ke bagal mein saboot ki ek line likhiye. “Maine paanch customer interviews kiye hain” saboot hai. “Mujhe lagta hai main isme achha hoon” saboot nahi hai.',
-  'Make a repository (for example on GitHub, a website where people keep their work online). Add these folders: <code>research</code>, <code>product</code>, <code>experiments</code>, <code>evals</code>, <code>analytics</code>, <code>security</code> and <code>portfolio</code>. At the top, add one file called <code>decision-log.md</code>.':
-    'Ek repository banaiye (jaise GitHub par, jahan log apna kaam online rakhte hain). Yeh folders joriye: <code>research</code>, <code>product</code>, <code>experiments</code>, <code>evals</code>, <code>analytics</code>, <code>security</code> aur <code>portfolio</code>. Sabse upar ek file joriye, jiska naam <code>decision-log.md</code> ho.',
-  'Open the decision log. Write your first two decisions in it. Each one has three lines: what you decided, why, and what would make you change your mind. Decision one: “My capstone project is Bharat Privacy Guard”. Decision two can be any choice you have already made, like which notebook tool you will use.':
-    'Decision log kholiye. Usme apne pehle do faisle likhiye. Har faisle ki teen lines hoti hain: aapne kya tay kiya, kyun, aur kya hone par aap apna mann badlenge. Pehla faisla: “Mera capstone project Bharat Privacy Guard hai”. Doosra faisla koi bhi aisi pasand ho sakti hai jo aap kar chuke hain, jaise aap kaun sa notebook tool lenge.',
   'Name two other projects you thought about. For example: a tool that sums up customer-support tickets, or a tool that spots fraud in payments. For each one, write two or three lines. Who would use it? What do they do today? Why did you not pick it?':
     'Do aur projects ke naam likhiye jinke baare mein aapne socha tha. Jaise: customer-support tickets ka saar banane wala tool, ya payments mein dhokha pakadne wala tool. Har ek ke liye do-teen lines likhiye. Kaun use karega? Woh aaj kya karte hain? Aapne use kyun nahi chuna?',
   'Write one paragraph that explains Bharat Privacy Guard to a friend who does not work in technology. Use your own words. Use no jargon. For an example, look at starter sentence 7 on the project page.':
@@ -31,8 +25,6 @@ Object.assign(window.HING = window.HING || {}, {
     'Ek line likhiye ki kya hone par aap is project mein AI ka use band kar denge. Jaise: “Agar ek seedha rule in numbers mein se 100 mein 99 pehle se dhoondh leta hai, toh mujhe model ki zaroorat nahi.”',
   'A one-page scorecard, with a line of proof next to every score.':
     'Ek page ka scorecard, jisme har score ke bagal mein saboot ki ek line ho.',
-  'A repository with the seven folders, and a decision log with two decisions in it.':
-    'Saat folders wala repository, aur ek decision log jisme do faisle likhe hon.',
   'Two project ideas you did not pick, each with a reason.':
     'Do project ideas jo aapne nahi chune, har ek ke saath ek wajah.',
   'A one-paragraph explanation of the project. Your friend should be able to say it back to you.':
@@ -127,20 +119,12 @@ Object.assign(window.HING = window.HING || {}, {
     'Aapke paas do lines honi chahiye. Agar aapke sabse majboot hisse ke peeche koi thos saboot nahi hai, jaise document, nateeja ya aapka liya faisla, toh use 2 nahi, 1 dijiye.',
   'Now try once more, this time with a score on the page.':
     'Ab ek baar aur kijiye, is baar page par ek score ke saath.',
-  'Write one score and its proof. Then write one score you would have given yourself on confidence alone, and say why the proof changes it.':
-    'Ek score aur uska saboot likhiye. Phir ek aisa score likhiye jo aap sirf bharose ke dum par dete, aur bataiye ki saboot ne use kyun badla.',
-  'Part, score, proof…':
-    'Hissa, score, saboot…',
   'Here is an answer that works. <strong>Delivery: 2.</strong> Proof: I ran the rollout of a citizen-services portal across several districts. I kept the weekly status log that the department used to set go-live dates. <strong>Strategy: I would have said 2, but it is a 1.</strong> I have opinions about strategy. But I have never written one that someone else acted on. The test is simple: is there something written that another person could check?':
     'Yeh ek chalne wala jawaab hai. <strong>Delivery: 2.</strong> Saboot: Maine kai zilon mein ek citizen-services portal ka rollout chalaya. Maine hafte ka status log rakha, jisse vibhag go-live ki tarikhein tay karta tha. <strong>Strategy: main 2 kehta, par yeh 1 hai.</strong> Strategy par meri raay hain. Par maine kabhi aisi strategy nahi likhi jis par kisi aur ne amal kiya ho. Kasauti seedhi hai: kya kuch likha hua hai jise doosra insaan jaanch sake?',
   'You do not start at zero. Delivery and Leadership can start at 2, with proof from your government projects: a rollout plan, a steering-committee note, or a stakeholder (someone who cares about the result) you brought round. Discovery, Strategy and Analytics are different. “I delivered what was asked” does not count there. The proof is a decision you made when nobody told you what to build, and a number you moved.':
     'Aap zero se shuru nahi karte. Delivery aur Leadership 2 se shuru ho sakte hain, aapke sarkari projects ke saboot ke saath: rollout plan, steering-committee ka note, ya koi stakeholder (jise nateeje ki parwah ho) jise aapne apne saath kiya. Discovery, Strategy aur Analytics alag hain. “Jo kaha gaya woh maine pahunchaya” yahan nahi ginta. Saboot woh faisla hai jo aapne tab liya jab kisi ne nahi bataya ki kya banana hai, aur woh number jo aapne hilaya.',
   'One more, this time from your own past.':
     'Ek aur, is baar aapke apne beete kal se.',
-  'Name one decision on a past project that was yours. What would have happened if you had chosen the other way? Save your answer in decision-log.md, under the heading “Decisions I owned before this course”.':
-    'Pichhle project ka ek faisla likhiye jo aapka apna tha. Agar aap doosra raasta chunte, toh kya hota? Apna jawaab decision-log.md mein “Decisions I owned before this course” heading ke neeche save kijiye.',
-  'The decision, who disagreed, what would have happened otherwise…':
-    'Faisla, kisne virodh kiya, warna kya hota…',
   'Here is an answer that works. <strong>Decision:</strong> I held back go-live of a citizen-services portal by two weeks, because the payment step had failed two test runs. <strong>If I had decided otherwise:</strong> the portal would have opened on the promised date, and applicants in three districts would have been charged twice. Keep this entry. Chapter B7 asks you to turn it into an interview story.':
     'Yeh ek chalne wala jawaab hai. <strong>Faisla:</strong> Maine citizen-services portal ka go-live do hafte rok diya, kyunki payment wala kadam do test runs mein fail hua tha. <strong>Agar main doosra faisla leta:</strong> portal vaade ki tarikh par khul jata, aur teen zilon ke applicants se do baar paisa kat jata. Yeh entry sambhal kar rakhiye. Chapter B7 aapse ise interview ki kahani banane ko kehta hai.',
   'Idea 2: Keep all your work in one place':
@@ -151,20 +135,10 @@ Object.assign(window.HING = window.HING || {}, {
     'Agar woh kai alag tools mein bikhre hain, toh zaroorat par woh mil nahi paayenge. Woh capstone mein ho sakta hai, ya job interview mein. Paanch almariyon mein bikhre kagaz sochiye.',
   'So set up two things, one time only:':
     'Isliye do cheezein banaiye, sirf ek baar:',
-  '<strong>A notebook of record.</strong> One running document, in Google Docs, Notion or on paper. Put in it your guesses, results and notes from every chapter.':
-    '<strong>Record ka notebook.</strong> Ek chalta hua document, Google Docs, Notion ya kagaz par. Har chapter ke apne andaaze, nateeje aur notes isme rakhiye.',
-  '<strong>A repository.</strong> An online folder that remembers every change, ideally on GitHub. Keep everything you build in it.':
-    '<strong>Ek repository.</strong> Ek online folder jo har badlav yaad rakhta hai, behtar hai GitHub par. Jo bhi banayen, isme rakhiye.',
   'Use this folder plan in the repository:':
     'Repository mein yeh folder yojana lagaiye:',
   'No GitHub account yet? Start with a folder on your computer or in Google Drive, with the same plan. The next page, A1.5, shows you how to move it to GitHub in about twenty minutes.':
     'Abhi GitHub account nahi hai? Apne computer ya Google Drive mein ek folder se shuru kijiye, wahi yojana lekar. Agla page, A1.5, aapko lagbhag bees minute mein use GitHub par le jaana dikhata hai.',
-  'The most important file is <code>decision-log.md</code>. Whenever you decide something in this course, add an entry. It could be which problem to solve, which model to use or which metric matters. Each entry has four parts: the date, the decision, the proof, and what would make you change it. Think of a diary for choices.':
-    'Sabse zaroori file <code>decision-log.md</code> hai. Is course mein jab bhi aap kuch tay karein, ek entry joriye. Woh koi bhi ho sakta hai: kaun si problem hal karni hai, kaun sa model lena hai ya kaun sa metric zaroori hai. Har entry ke chaar hisse hain: tarikh, faisla, saboot, aur kya hone par aap use badlenge. Ise faislon ki diary samjhiye.',
-  'Make the folders. Then add your first entry to <code>decision-log.md</code>. For example:':
-    'Folders banaiye. Phir <code>decision-log.md</code> mein apni pehli entry joriye. Jaise:',
-  'You should now have a folder plan that anyone could find their way around, and one decision with its proof. Test it: could a stranger find your interview notes in under two minutes?':
-    'Ab aapke paas ek folder yojana honi chahiye jisme koi bhi raasta dhoondh sake, aur saboot ke saath ek faisla. Jaanchiye: kya koi anjaan insaan do minute se kam mein aapke interview notes dhoondh lega?',
   'Idea 3: Build first, then check if you are ready':
     'Idea 3: Pehle banaiye, phir dekhiye ki taiyaar hain ya nahi',
   'You have a place to work. Next is time. How much should you study each week? Your route starts at about an hour to an hour and a half a week. It grows to four or five hours in capstone weeks. Split your time into four blocks. Give the biggest block to building. This split is for twelve hours a week. Shrink it to fit your week:':
@@ -197,8 +171,6 @@ Object.assign(window.HING = window.HING || {}, {
     'Track A mein pehli baar jaate waqt aap har chapter padhte hain aur uske boxes ke jawaab dete hain. Phatak baad mein lagta hai, jab aap “Build it” ka kaam karne wapas aate hain. Isliye pehli baar ko uska intezaar nahi karna padta.',
   'Open your calendar and block out next week using the four blocks above. Put the Build block where you have the most energy, not where it is easiest to fit.':
     'Apna calendar kholiye aur upar ke chaar blocks se agla hafta bhar dijiye. Build block wahan rakhiye jahan aapke paas sabse zyada tagat ho, wahan nahi jahan woh sabse aasaani se baith jaye.',
-  'You should now have four blocks in next week’s calendar, in the same proportions, adding up to the hours you really have. Write that number in your decision log. A plan you keep beats a bigger plan you drop.':
-    'Ab aapke agle hafte ke calendar mein chaar blocks honge, usi anupaat mein, jo milkar aapke asli ghanton ke barabar hon. Woh number apne decision log mein likhiye. Jo plan aap nibhate hain woh us bade plan se behtar hai jo aap chhod dete hain.',
   'Idea 4: Pick the problem you will build around':
     'Idea 4: Woh problem chuniye jiske ird-gird aap banayenge',
   'The last piece matters most. In every chapter you apply its ideas to one real problem that stays with you all course. Here that problem is already chosen: Bharat Privacy Guard, the project in the book’s story. Still, learn how to choose one. In a job, nobody hands you the problem.':
@@ -221,10 +193,6 @@ Object.assign(window.HING = window.HING || {}, {
     'Aapke paas do lines honi chahiye. Agar doosri line nahi likh paa rahe, toh aur sochiye. Lagbhag har problem ka ek aisa roop hota hai jisme AI ki zaroorat nahi.',
   'Now describe one problem idea in full, the way a product manager would.':
     'Ab ek problem idea ko poora bataiye, jaise product manager batata.',
-  'Describe one problem idea: the user, how they do the task today, how often, what it costs them, and why AI may or may not belong.':
-    'Ek problem idea bataiye: user kaun hai, woh kaam aaj kaise karta hai, kitni baar, usme kya lagta hai, aur AI kyun fit ho sakta hai ya nahi.',
-  'User, how they do it today, how often, cost, does AI fit…':
-    'User, aaj kaise karte hain, kitni baar, kharch, kya AI fit hai…',
   'Here is an example that passes. <strong>User:</strong> support leads at a 40-person software company. <strong>Today:</strong> every Monday they read about 300 tickets from last week. They pick the top five themes for the product team. <strong>How often:</strong> weekly, about three hours each time. <strong>Cost:</strong> three hours of a senior person’s time, and themes often get missed. <strong>Why AI might help:</strong> reading and grouping short, messy text is a good fit. <strong>Why it might not:</strong> if tickets already have reliable category tags, a simple count in the help-desk tool does the job. Check that first.':
     'Yeh ek aisa example hai jo pass hota hai. <strong>User:</strong> 40 logon ki software company ke support leads. <strong>Aaj:</strong> har Monday woh pichhle hafte ke lagbhag 300 tickets padhte hain. Woh product team ke liye top paanch themes chunte hain. <strong>Kitni baar:</strong> har hafta, har baar lagbhag 3 ghante. <strong>Kharch:</strong> ek senior insaan ke 3 ghante, aur themes aksar chhoot jaati hain. <strong>AI kyun madad kar sakta hai:</strong> chhota, bikhra hua text padhna aur group karna ek achha fit hai. <strong>Kyun nahi bhi kar sakta:</strong> agar tickets par pehle se bharosemand category tags hain, toh help-desk tool mein ek simple count kaam kar dega. Pehle yahi check kijiye.',
   'That is the setup done. You know where you stand. You have one place for your work, a weekly plan, and a shortlist of problems. Next, in A2, you look at how products win and lose. It will sharpen your eye for what makes a product work or fail.':

@@ -5,16 +5,10 @@ Object.assign(window.HING = window.HING || {}, {
   /* ---- ch0: Start here: how this course works ---- */
   'Start here: how this course works':
     'Yahan se shuru kijiye: yeh course kaise kaam karta hai',
-  'The app is … the model is …':
-    'App ... hai, model ... hai',
-  'The course asks you questions':
-    'Course aapse sawaal poochta hai',
   'How to use the course':
     'Course ko kaise use karein',
   'Plan for the hard days':
     'Mushkil dinon ke liye plan',
-  'When I do not want to open this, I will …':
-    'Jab mera isse kholne ka mann nahi hoga, tab main ...',
   'Before you start':
     'Shuru karne se pehle',
   'No setup yet':
@@ -259,10 +253,6 @@ Object.assign(window.HING = window.HING || {}, {
     'Support leads AI summary par itna bharosa karte hain ki us par kaam kar sakein.',
   'The product team reads the weekly report.':
     'Product team weekly report padhti hai.',
-  'Write a problem statement for your capstone. Then list three assumptions. Say which one is your riskiest unknown, and why.':
-    'Apne capstone ke liye ek problem statement likhiye. Phir teen assumptions ki list banaiye. Bataiye ki aapka riskiest unknown kaun sa hai, aur kyun.',
-  'Problem statement, three assumptions, the riskiest and why…':
-    'Problem statement, teen assumptions, sabse risky aur kyun…',
   'Interview five people and write up what you learned':
     'Paanch logon ka interview lijiye aur jo seekha woh likhiye',
   'Your screening questions and your twelve interview questions.':
@@ -519,8 +509,6 @@ Object.assign(window.HING = window.HING || {}, {
     'Precision 85% se neeche rehti hai',
   'PM and engineer':
     'PM aur engineer',
-  'The ask, why now, the cost, the biggest risk…':
-    'Ask, abhi kyun, cost, sabse bada risk…',
   'A strong opening: <strong>I am asking for one engineer for eight weeks to pilot Theme Finder with ten support teams.</strong> Three of five support leads we interviewed miss fast-growing issues because tickets are tagged inconsistently, and each spends about three hours every Monday on the report. The pilot costs one engineer and about $200 in model usage. The biggest risk is the security review of sending ticket data to a model provider. We have started it this week, and we will stop the pilot if precision on our test set stays below 85% after three weeks.':
     'Ek achhi shuruaat: <strong>Main das support teams ke saath Theme Finder ka pilot karne ke liye aath hafte ke liye ek engineer maangta hoon.</strong> Humne jin paanch support leads ka interview kiya, unmein se teen tezi se badhte issues miss kar dete hain kyunki tickets ka tagging ek jaisa nahi hota, aur har ek lead Monday ko report par lagbhag teen ghante lagata hai. Pilot mein ek engineer aur model usage ke lagbhag $200 lagenge. Sabse bada risk ticket data ko model provider ko bhejne ka security review hai. Humne use isi hafte shuru kar diya hai, aur agar teen hafte baad bhi hamare test set par precision 85% se neeche rahi, toh hum pilot rok denge.',
   'Turn the strategy into a plan other people can back':
@@ -581,10 +569,6 @@ Object.assign(window.HING = window.HING || {}, {
     'Users apna raasta dhoondh sakte hain ya nahi',
   'The hardest part is not helping. When a user gets stuck, that is your finding. Three to five users will show you most of the serious problems.':
     'Sabse mushkil hissa madad na karna hai. Jab user atak jaata hai, toh wahi aapki finding hai. Teen se paanch users aapko zyadatar serious problems dikha denge.',
-  'Write a usability test plan for your prototype: two task prompts, what you will watch for, and the one thing you most want to learn.':
-    'Apne prototype ke liye ek usability test plan likhiye: do task prompts, aap kya dekhenge, aur woh ek cheez jo aap sabse zyada seekhna chahte hain.',
-  'Two task prompts, what to watch for, key question…':
-    'Do task prompts, kya dekhna hai, key question…',
   'A strong plan: <strong>Task 1:</strong> “It is Monday morning. Find the biggest new problem from last week.” <strong>Task 2:</strong> “You think one theme is wrong. Tell the tool.” <strong>Watch for:</strong> whether they open the themes or scroll the raw tickets first, how long before they trust a theme, and whether they find the correction button. <strong>Key question:</strong> would they paste these themes into their report without checking? If not, what would they need to see first?':
     'Ek achha plan: <strong>Task 1:</strong> “Monday subah hai. Pichhle hafte ki sabse badi nayi problem dhoondhiye.” <strong>Task 2:</strong> “Aapko lagta hai ek theme galat hai. Tool ko bataiye.” <strong>Kya dekhna hai:</strong> kya woh pehle themes kholte hain ya raw tickets scroll karte hain, theme par bharosa karne mein kitna time lagta hai, aur kya unhe correction button milta hai. <strong>Key question:</strong> kya woh in themes ko bina check kiye apni report mein paste kar denge? Agar nahi, toh pehle unhe kya dekhna padega?',
   'Write the requirements, test a first prototype and plan two sprints':
@@ -663,8 +647,6 @@ Object.assign(window.HING = window.HING || {}, {
     'Aap unhe kaise use karte hain',
   'More control over data and cost; can be fine-tuned freely':
     'Data aur cost par zyada control; kholkar fine-tune kar sakte hain',
-  'Case, model A result, model B result, time, cost, verdict…':
-    'Case, model A ka result, model B ka result, time, cost, verdict…',
   'A strong write-up is specific. For example: “Three ticket batches. Model A found the main theme in all three; model B missed the smallest theme twice. A took about 4 seconds per batch, B about 2. A cost about $0.012 per batch, B about $0.002.” Then the verdict: “For the weekly report, A is worth six times the cost, because a missed theme is the failure users fear most. For a real-time alert, speed matters more, so test B on the alert cases.” Three cases is enough to learn the method. The Build it task asks for ten.':
     'Ek achha write-up specific hota hai. Jaise: “Teen ticket batches. Model A ne teeno mein main theme dhoondha; model B se sabse chhota theme do baar chhoot gaya. A ko har batch par lagbhag 4 seconds lage, B ko lagbhag 2. A ki cost har batch lagbhag $0.012 thi, B ki lagbhag $0.002.” Phir verdict: “Weekly report ke liye A chhe guna cost ke laayak hai, kyunki chhooti hui theme woh failure hai jisse users sabse zyada darte hain. Real-time alert ke liye speed zyada zaroori hai, isliye alert cases par B ko test kijiye.” Tareeka seekhne ke liye teen cases kaafi hain. Build it task das maangta hai.',
   'Run three experiments on how models treat Indian text':

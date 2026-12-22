@@ -147,5 +147,5 @@ export const RULES = [
   'Behind is fine. Carry on from the first open step. The dates are a guide, not a judge. Never skip a step to catch up.',
   'First pass now, the long build later. The “Build it” sections in Track A and Track B are optional on the route. Write “later” next to them and move on.',
   'Parking lot, not action. Put new courses, tools and side projects in the parking lot. They wait for the monthly review.',
-  'Friday look back. Write three lines in your notepad every week: what made sense, what did not, one question.'
+  'Friday look back. Fill in three short boxes every week: what made sense, what did not, one question.'
 ];

@@ -67,8 +67,6 @@ Object.assign(window.HING = window.HING || {}, {
     'Jab har chunk ki ek jagah ho jaaye, to sahi chunks dhoondhna doori ka sawaal ban jaata hai. Sawaal ki jagah nikaaliye. Uske sabse paas ke chunks chuniye. Do jagahon ko milane se ek number milta hai jo batata hai ki woh kitne milte hain. Yahan aazmaiye:',
   'A number between 0 and 1':
     '0 aur 1 ke beech ka ek number',
-  'Guess before you check. <em>when do I get my money back?</em> and <em>disbursement of approved claim amounts</em> share no words. How similar will they score?':
-    'Dekhne se pehle andaza lagaiye. <em>when do I get my money back?</em> aur <em>disbursement of approved claim amounts</em> mein koi shabd common nahi. Unka similarity score kitna aayega?',
   'High: usually above 0.6, and often near 0.8. The spot comes from meaning. So two texts with the same meaning land close, however they are worded.':
     'Zyada: aam taur par 0.6 se upar, aur aksar 0.8 ke paas. Jagah matlab se tay hoti hai. Isliye ek matlab wale do texts paas aate hain, chahe unke shabd kuch bhi hon.',
   'Be careful with this scale. The score can go from −1 to 1, but real text rarely scores below about 0.1. So 0.5 does not mean “half similar”. It sits near the low end of the useful range. A similarity number tells you little until you know what clearly good and clearly bad matches score.':
@@ -113,10 +111,6 @@ Object.assign(window.HING = window.HING || {}, {
     'Embeddings kamaal ke hain, par unki hadein hain. Embedding model wahi jaanta hai jo usne padha, aur woh zyadatar internet ka angrezi text tha.',
   'If your words were rare in that text, the model puts them in the wrong place. Two things your users see as different may land close together. Or two things your users see as the same may land far apart.':
     'Agar aapke shabd us text mein kam the, to model unhe galat jagah rakhta hai. Aapke users jinhe alag maante hain woh paas aa sakte hain. Ya jinhe ek maante hain woh door ho sakte hain.',
-  'Think about your own field and users. Where would a model that mostly read English internet text put two things close, when your users see them as different? Or far apart, when your users mean the same?':
-    'Apne kshetra aur users ke baare mein sochiye. Jis model ne zyadatar angrezi internet text padha, woh do cheezon ko kahan paas rakhega jabki aapke users unhe alag maante hain? Ya door rakhega jabki aapke users ka matlab ek hai?',
-  'In our domain the model would get … wrong, because …':
-    'In our domain the model would get … wrong, because …',
   'Indian money and law words give many examples: <em>lakh</em> and <em>crore</em>, NEFT and IMPS, and scheme names that differ by one word but mean very different amounts. Regional languages typed in English letters, like <em>paisa kab milega</em>, are another. So are your own internal terms: two product codenames mean different things to you and nothing to the model, so it places them by spelling. Try to name these failures before a user finds them.':
     'Bharat ke paise aur kanoon ke shabdon mein kai example hain: <em>lakh</em> aur <em>crore</em>, NEFT aur IMPS, aur scheme ke naam jo ek shabd se alag hain par bahut alag amount batate hain. Angrezi akshar mein likhi kshetriya bhashayein, jaise <em>paisa kab milega</em>, ek aur example hain. Aapke apne andar ke shabd bhi: do product codenames aapke liye alag matlab rakhte hain aur model ke liye kuch nahi, to woh unhe spelling se rakhta hai. In failures ke naam pehle hi soch lijiye, user ke dhoondhne se pehle.',
   'Embeddings sit under most “chat with your documents” products, and they work well. But they still give back the nearest chunks every time, even when nothing is near. So the problem from Chapter 4 is still there.':

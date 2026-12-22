@@ -12,7 +12,7 @@ window.FIGDATA = Object.assign(window.FIGDATA || {}, {
       { l: ['Do the chapter', 'Chapter kijiye'], ic: 'code', d: ['The app chapter makes you practise it, step by step.', 'App ka chapter aapse ise step by step practice karwata hai.'] },
       { l: ['Answer the boxes', 'Boxes ke jawaab dijiye'], ic: 'pen', d: ['Guess first, then check. Wrong guesses teach the most.', 'Pehle andaaza, phir jaanch. Galat andaaze sabse zyada sikhate hain.'] },
       { l: ['Build the project step', 'Project ka step banaiye'], ic: 'tool', d: ['Each chapter adds one piece to the one project you carry to the end.', 'Har chapter us ek project mein ek hissa jodta hai jo aap ant tak le jaate hain.'] },
-      { l: ['Look back', 'Peechhe dekhiye'], ic: 'loop', d: ['Three lines in your notepad: what made sense, what did not, one question.', 'Notepad mein teen lines: kya samajh aaya, kya nahi, ek sawaal.'] }
+      { l: ['Look back', 'Peechhe dekhiye'], ic: 'loop', d: ['Three short boxes: what made sense, what did not, one question.', 'Teen chhote box: kya samajh aaya, kya nahi, ek sawaal.'] }
     ],
     cap: ['Tap a step, or press Play to walk the week.', 'Kisi step par tap kijiye, ya hafta dekhne ke liye Play dabaiye.'] },
 

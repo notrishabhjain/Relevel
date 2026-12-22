@@ -47,7 +47,7 @@ export const WEEKS = [
   "start": "2026-10-19",
   "dates": "19 Oct – 25 Oct",
   "title": "Start: pick a problem worth solving",
-  "ship": "Three lines in your notepad. The boxes in A1 answered.",
+  "ship": "The boxes in A1 answered, and your first look back.",
   "how": [
    "first-pass"
   ],
@@ -109,7 +109,18 @@ export const WEEKS = [
     "kind": "look",
     "title": "Look back",
     "mins": 5,
-    "what": "Write three lines in your notepad: what made sense, what did not, and one question. Take a photo if you keep a log."
+    "what": "Look back at this week. Write one line in each box. It takes about five minutes, and rough notes are fine.",
+    "f": [
+     [
+      "What made sense"
+     ],
+     [
+      "What did not"
+     ],
+     [
+      "One question I still have"
+     ]
+    ]
    }
   ]
  },
@@ -173,14 +184,34 @@ export const WEEKS = [
     "title": "Count tokens in Hindi and English",
     "mins": 10,
     "app": "#/ch/ch05",
-    "what": "Open Chapter 0.5. Paste one Hindi sentence and one English sentence with the same meaning into its token counter. A token is a small piece of a word, like one Lego brick of text. Write the two counts in your notepad. Do the rest of the chapter in Week 5."
+    "what": "Open Chapter 0.5. Paste one English sentence into its token counter, then the same sentence in Hindi. A token is a small piece of a word, like one Lego brick of text. Write both counts below. The rest of the chapter comes in Week 5.",
+    "about": "course",
+    "f": [
+     [
+      "Tokens in the English sentence"
+     ],
+     [
+      "Tokens in the Hindi sentence"
+     ]
+    ]
    },
    {
     "id": "t:review-2",
     "kind": "look",
     "title": "Look back",
     "mins": 5,
-    "what": "Write three lines in your notepad: what made sense, what did not, and one question. Take a photo if you keep a log."
+    "what": "Look back at this week. Write one line in each box. It takes about five minutes, and rough notes are fine.",
+    "f": [
+     [
+      "What made sense"
+     ],
+     [
+      "What did not"
+     ],
+     [
+      "One question I still have"
+     ]
+    ]
    }
   ]
  },
@@ -253,14 +284,37 @@ export const WEEKS = [
     "title": "One real conversation",
     "mins": 20,
     "app": "#/ch/a3",
-    "what": "Pick one person who handles other people’s personal details at work. Ask two questions from Chapter A3 about the last time the problem happened. Write five lines of notes in a folder called research."
+    "what": "Pick one person who handles other people’s personal details at work. Ask them two questions from Chapter A3 about the last time the problem came up. Write what you heard below. Leave out real names and numbers.",
+    "about": "project",
+    "f": [
+     [
+      "Who I talked to (a role, not a name)"
+     ],
+     [
+      "What happened the last time"
+     ],
+     [
+      "What they do about it today"
+     ]
+    ]
    },
    {
     "id": "t:review-3",
     "kind": "look",
     "title": "Look back",
     "mins": 5,
-    "what": "Write three lines in your notepad: what made sense, what did not, and one question. Take a photo if you keep a log."
+    "what": "Look back at this week. Write one line in each box. It takes about five minutes, and rough notes are fine.",
+    "f": [
+     [
+      "What made sense"
+     ],
+     [
+      "What did not"
+     ],
+     [
+      "One question I still have"
+     ]
+    ]
    }
   ]
  },
@@ -324,14 +378,47 @@ export const WEEKS = [
     "title": "Three postings, one table, a first door",
     "mins": 30,
     "app": "#/ch/b7",
-    "what": "Find three AI product postings in India. For each one, write in one line what it asks for. Then choose your first door: an AI-native product company, a consulting firm that builds AI systems for clients, or a public-sector body. Chapter B7 shows the table."
+    "what": "Find three AI product postings in India and write one line on what each one asks for. Then choose where you will apply first: an AI company, a consulting firm that builds AI for clients, or a public-sector body. Chapter B7 compares them.",
+    "about": "career",
+    "f": [
+     [
+      "Posting 1, and what it asks for"
+     ],
+     [
+      "Posting 2, and what it asks for"
+     ],
+     [
+      "Posting 3, and what it asks for"
+     ],
+     [
+      "My first door",
+      "AI company, consulting firm or public-sector body"
+     ]
+    ]
    },
    {
     "id": "t:review-4",
     "kind": "look",
     "title": "Look back",
     "mins": 10,
-    "what": "Write three lines in your notepad: what made sense, what did not, and one question. Then write one story from your own career in six lines: the situation, what you decided, and the result with a number."
+    "what": "Look back at this week with one line in each box. Then add one short story from your own career, before this course. You collect six of these for your interviews.",
+    "f": [
+     [
+      "What made sense"
+     ],
+     [
+      "What did not"
+     ],
+     [
+      "One question I still have"
+     ],
+     [
+      "One story from my career: the situation"
+     ],
+     [
+      "What I decided, and the result with a number"
+     ]
+    ]
    }
   ]
  },
@@ -406,7 +493,18 @@ export const WEEKS = [
     "kind": "look",
     "title": "Look back",
     "mins": 5,
-    "what": "Write three lines in your notepad: what made sense, what did not, and one question. Take a photo if you keep a log."
+    "what": "Look back at this week. Write one line in each box. It takes about five minutes, and rough notes are fine.",
+    "f": [
+     [
+      "What made sense"
+     ],
+     [
+      "What did not"
+     ],
+     [
+      "One question I still have"
+     ]
+    ]
    }
   ]
  },
@@ -457,7 +555,18 @@ export const WEEKS = [
     "kind": "look",
     "title": "Look back",
     "mins": 5,
-    "what": "Write three lines in your notepad: what made sense, what did not, and one question. Take a photo if you keep a log."
+    "what": "Look back at this week. Write one line in each box. It takes about five minutes, and rough notes are fine.",
+    "f": [
+     [
+      "What made sense"
+     ],
+     [
+      "What did not"
+     ],
+     [
+      "One question I still have"
+     ]
+    ]
    }
   ]
  },
@@ -527,7 +636,18 @@ export const WEEKS = [
     "kind": "look",
     "title": "Look back",
     "mins": 5,
-    "what": "Write three lines in your notepad: what made sense, what did not, and one question. Take a photo if you keep a log."
+    "what": "Look back at this week. Write one line in each box. It takes about five minutes, and rough notes are fine.",
+    "f": [
+     [
+      "What made sense"
+     ],
+     [
+      "What did not"
+     ],
+     [
+      "One question I still have"
+     ]
+    ]
    }
   ]
  },
@@ -544,7 +664,7 @@ export const WEEKS = [
   "light": false,
   "why": "Instructions only help if you can tell whether they worked. So you build a small answer key, like a teacher’s key for a test. Then you use it on the job a model does most: sorting messages into kinds.",
   "job": "Owning the evaluation is the strongest sign in a product interview. An answer key you made by hand is the smallest honest version.",
-  "mins": 167,
+  "mins": 168,
   "steps": [
    {
     "id": "b:12-knowing-whether-it-works.html",
@@ -581,7 +701,7 @@ export const WEEKS = [
     "n": 13,
     "title": "Sorting and Summarising",
     "titleHi": "Chhaantna Aur Summary Likhna",
-    "mins": 8,
+    "mins": 9,
     "what": "Read the story. The page ticks itself when you reach the end."
    },
    {
@@ -605,7 +725,24 @@ export const WEEKS = [
     "kind": "look",
     "title": "Look back",
     "mins": 10,
-    "what": "Write three lines in your notepad: what made sense, what did not, and one question. Then write one story from your own career in six lines: the situation, what you decided, and the result with a number."
+    "what": "Look back at this week with one line in each box. Then add one short story from your own career, before this course. You collect six of these for your interviews.",
+    "f": [
+     [
+      "What made sense"
+     ],
+     [
+      "What did not"
+     ],
+     [
+      "One question I still have"
+     ],
+     [
+      "One story from my career: the situation"
+     ],
+     [
+      "What I decided, and the result with a number"
+     ]
+    ]
    }
   ]
  },
@@ -675,14 +812,40 @@ export const WEEKS = [
     "kind": "try",
     "title": "One government project, in product words",
     "mins": 20,
-    "what": "Take one project you delivered. Write three lines in your decision log. The date you promised becomes the outcome you promised. The scope you delivered becomes the number that moved. The risk you escalated becomes the kill criterion you would have written."
+    "what": "This one is about your own job, before this course. Take one project you delivered and say it again in product words: the result, the number that moved, and when you would have stopped.",
+    "about": "career",
+    "log": "Decisions I owned before this course",
+    "f": [
+     [
+      "The date I promised, as a result",
+      "We promised … by …. The result it was for: …"
+     ],
+     [
+      "The work I delivered, as a number that moved"
+     ],
+     [
+      "The risk I raised, as a rule for stopping",
+      "We stop if …"
+     ]
+    ]
    },
    {
     "id": "t:review-9",
     "kind": "look",
     "title": "Look back",
     "mins": 5,
-    "what": "Write three lines in your notepad: what made sense, what did not, and one question. Take a photo if you keep a log."
+    "what": "Look back at this week. Write one line in each box. It takes about five minutes, and rough notes are fine.",
+    "f": [
+     [
+      "What made sense"
+     ],
+     [
+      "What did not"
+     ],
+     [
+      "One question I still have"
+     ]
+    ]
    }
   ]
  },
@@ -724,7 +887,18 @@ export const WEEKS = [
     "kind": "look",
     "title": "Look back",
     "mins": 5,
-    "what": "Write three lines in your notepad: what made sense, what did not, and one question. Take a photo if you keep a log."
+    "what": "Look back at this week. Write one line in each box. It takes about five minutes, and rough notes are fine.",
+    "f": [
+     [
+      "What made sense"
+     ],
+     [
+      "What did not"
+     ],
+     [
+      "One question I still have"
+     ]
+    ]
    }
   ]
  },
@@ -766,7 +940,18 @@ export const WEEKS = [
     "kind": "look",
     "title": "Look back",
     "mins": 5,
-    "what": "Write three lines in your notepad: what made sense, what did not, and one question. Take a photo if you keep a log."
+    "what": "Look back at this week. Write one line in each box. It takes about five minutes, and rough notes are fine.",
+    "f": [
+     [
+      "What made sense"
+     ],
+     [
+      "What did not"
+     ],
+     [
+      "One question I still have"
+     ]
+    ]
    }
   ]
  },
@@ -844,7 +1029,24 @@ export const WEEKS = [
     "kind": "look",
     "title": "Look back",
     "mins": 10,
-    "what": "Write three lines in your notepad: what made sense, what did not, and one question. Then write one story from your own career in six lines: the situation, what you decided, and the result with a number."
+    "what": "Look back at this week with one line in each box. Then add one short story from your own career, before this course. You collect six of these for your interviews.",
+    "f": [
+     [
+      "What made sense"
+     ],
+     [
+      "What did not"
+     ],
+     [
+      "One question I still have"
+     ],
+     [
+      "One story from my career: the situation"
+     ],
+     [
+      "What I decided, and the result with a number"
+     ]
+    ]
    }
   ]
  },
@@ -916,14 +1118,31 @@ export const WEEKS = [
     "title": "Answer one question aloud",
     "mins": 15,
     "app": "#/ch/b7",
-    "what": "Take practice question 10 on the Curriculum tab of the plan, on prompt caching. Answer it aloud for two minutes and record it. Write one line on what to fix."
+    "what": "Take practice question 10 on the Curriculum tab of the plan, on prompt caching. Answer it aloud for two minutes and record it. Write one line on what to fix.",
+    "about": "career",
+    "f": [
+     [
+      "One thing to fix next time"
+     ]
+    ]
    },
    {
     "id": "t:review-13",
     "kind": "look",
     "title": "Look back",
     "mins": 5,
-    "what": "Write three lines in your notepad: what made sense, what did not, and one question. Take a photo if you keep a log."
+    "what": "Look back at this week. Write one line in each box. It takes about five minutes, and rough notes are fine.",
+    "f": [
+     [
+      "What made sense"
+     ],
+     [
+      "What did not"
+     ],
+     [
+      "One question I still have"
+     ]
+    ]
    }
   ]
  },
@@ -993,7 +1212,18 @@ export const WEEKS = [
     "kind": "look",
     "title": "Look back",
     "mins": 5,
-    "what": "Write three lines in your notepad: what made sense, what did not, and one question. Take a photo if you keep a log."
+    "what": "Look back at this week. Write one line in each box. It takes about five minutes, and rough notes are fine.",
+    "f": [
+     [
+      "What made sense"
+     ],
+     [
+      "What did not"
+     ],
+     [
+      "One question I still have"
+     ]
+    ]
    }
   ]
  },
@@ -1071,7 +1301,18 @@ export const WEEKS = [
     "kind": "look",
     "title": "Look back",
     "mins": 5,
-    "what": "Write three lines in your notepad: what made sense, what did not, and one question. Take a photo if you keep a log."
+    "what": "Look back at this week. Write one line in each box. It takes about five minutes, and rough notes are fine.",
+    "f": [
+     [
+      "What made sense"
+     ],
+     [
+      "What did not"
+     ],
+     [
+      "One question I still have"
+     ]
+    ]
    }
   ]
  },
@@ -1152,14 +1393,46 @@ export const WEEKS = [
     "title": "Three CV lines and a headline",
     "mins": 25,
     "app": "#/ch/b7",
-    "what": "Write three CV lines as action, decision, result. Use work from this route. Then write your LinkedIn headline in one line that says what you build and measure. Chapter B7 shows the form."
+    "what": "Write three CV lines as action, decision, result. Use work from this route. Then write your LinkedIn headline in one line that says what you build and measure. Chapter B7 shows the form.",
+    "about": "career",
+    "f": [
+     [
+      "CV line 1: action, decision, result"
+     ],
+     [
+      "CV line 2"
+     ],
+     [
+      "CV line 3"
+     ],
+     [
+      "LinkedIn headline"
+     ]
+    ]
    },
    {
     "id": "t:review-16",
     "kind": "look",
     "title": "Look back",
     "mins": 10,
-    "what": "Write three lines in your notepad: what made sense, what did not, and one question. Then write one story from your own career in six lines: the situation, what you decided, and the result with a number."
+    "what": "Look back at this week with one line in each box. Then add one short story from your own career, before this course. You collect six of these for your interviews.",
+    "f": [
+     [
+      "What made sense"
+     ],
+     [
+      "What did not"
+     ],
+     [
+      "One question I still have"
+     ],
+     [
+      "One story from my career: the situation"
+     ],
+     [
+      "What I decided, and the result with a number"
+     ]
+    ]
    }
   ]
  },
@@ -1248,7 +1521,18 @@ export const WEEKS = [
     "kind": "look",
     "title": "Look back",
     "mins": 5,
-    "what": "Write three lines in your notepad: what made sense, what did not, and one question. Take a photo if you keep a log."
+    "what": "Look back at this week. Write one line in each box. It takes about five minutes, and rough notes are fine.",
+    "f": [
+     [
+      "What made sense"
+     ],
+     [
+      "What did not"
+     ],
+     [
+      "One question I still have"
+     ]
+    ]
    }
   ]
  },
@@ -1337,14 +1621,37 @@ export const WEEKS = [
     "title": "Two more conversations",
     "mins": 30,
     "app": "#/ch/a3",
-    "what": "Talk to two more people who have the problem. Choose one in a different role from Week 3. Ask the same two questions and write five lines each. With Week 3, that makes three. That is enough to start the capstone."
+    "what": "Talk to two more people who have the problem. Choose one in a different role from Week 3. Ask the same two questions. With Week 3, that makes three conversations, which is enough to start the capstone.",
+    "about": "project",
+    "f": [
+     [
+      "Person 2: what happened the last time"
+     ],
+     [
+      "Person 3: what happened the last time"
+     ],
+     [
+      "What all three have in common"
+     ]
+    ]
    },
    {
     "id": "t:review-18",
     "kind": "look",
     "title": "Look back",
     "mins": 5,
-    "what": "Write three lines in your notepad: what made sense, what did not, and one question. Take a photo if you keep a log."
+    "what": "Look back at this week. Write one line in each box. It takes about five minutes, and rough notes are fine.",
+    "f": [
+     [
+      "What made sense"
+     ],
+     [
+      "What did not"
+     ],
+     [
+      "One question I still have"
+     ]
+    ]
    }
   ]
  },
@@ -1360,7 +1667,7 @@ export const WEEKS = [
   "light": false,
   "why": "Part V goes over the same ideas again. This time it goes as deep as a real launch needs. You know every idea already. Now you learn the plumbing under it, and pick a model on your own cases.",
   "job": "AI-native companies ask which model you chose and why. You choose on your own cases and name a back-up.",
-  "mins": 227,
+  "mins": 228,
   "steps": [
    {
     "id": "b:33-the-plumbing-under-the-magic.html",
@@ -1397,7 +1704,7 @@ export const WEEKS = [
     "n": 34,
     "title": "Choosing a Model on Your Own Cases",
     "titleHi": "Apne Cases Par Model Chunna",
-    "mins": 11,
+    "mins": 12,
     "what": "Read the story. The page ticks itself when you reach the end."
    },
    {
@@ -1414,7 +1721,18 @@ export const WEEKS = [
     "kind": "look",
     "title": "Look back",
     "mins": 5,
-    "what": "Write three lines in your notepad: what made sense, what did not, and one question. Take a photo if you keep a log."
+    "what": "Look back at this week. Write one line in each box. It takes about five minutes, and rough notes are fine.",
+    "f": [
+     [
+      "What made sense"
+     ],
+     [
+      "What did not"
+     ],
+     [
+      "One question I still have"
+     ]
+    ]
    }
   ]
  },
@@ -1474,7 +1792,24 @@ export const WEEKS = [
     "kind": "look",
     "title": "Look back",
     "mins": 10,
-    "what": "Write three lines in your notepad: what made sense, what did not, and one question. Then write one story from your own career in six lines: the situation, what you decided, and the result with a number."
+    "what": "Look back at this week with one line in each box. Then add one short story from your own career, before this course. You collect six of these for your interviews.",
+    "f": [
+     [
+      "What made sense"
+     ],
+     [
+      "What did not"
+     ],
+     [
+      "One question I still have"
+     ],
+     [
+      "One story from my career: the situation"
+     ],
+     [
+      "What I decided, and the result with a number"
+     ]
+    ]
    }
   ]
  },
@@ -1551,7 +1886,18 @@ export const WEEKS = [
     "kind": "look",
     "title": "Look back",
     "mins": 5,
-    "what": "Write three lines in your notepad: what made sense, what did not, and one question. Take a photo if you keep a log."
+    "what": "Look back at this week. Write one line in each box. It takes about five minutes, and rough notes are fine.",
+    "f": [
+     [
+      "What made sense"
+     ],
+     [
+      "What did not"
+     ],
+     [
+      "One question I still have"
+     ]
+    ]
    }
   ]
  },
@@ -1630,7 +1976,18 @@ export const WEEKS = [
     "kind": "look",
     "title": "Look back",
     "mins": 5,
-    "what": "Write three lines in your notepad: what made sense, what did not, and one question. Take a photo if you keep a log."
+    "what": "Look back at this week. Write one line in each box. It takes about five minutes, and rough notes are fine.",
+    "f": [
+     [
+      "What made sense"
+     ],
+     [
+      "What did not"
+     ],
+     [
+      "One question I still have"
+     ]
+    ]
    }
   ]
  },
@@ -1711,7 +2068,13 @@ export const WEEKS = [
     "title": "Answer one more question aloud",
     "mins": 15,
     "app": "#/ch/b7",
-    "what": "Take practice question 11 on the Curriculum tab, on MCP and its risks. Answer it aloud for two minutes and record it. Write one line on what to fix."
+    "what": "Take practice question 11 on the Curriculum tab, on MCP and its risks. Answer it aloud for two minutes and record it. Write one line on what to fix.",
+    "about": "career",
+    "f": [
+     [
+      "One thing to fix next time"
+     ]
+    ]
    },
    {
     "id": "t:timed-prd",
@@ -1726,7 +2089,18 @@ export const WEEKS = [
     "kind": "look",
     "title": "Look back",
     "mins": 5,
-    "what": "Write three lines in your notepad: what made sense, what did not, and one question. Take a photo if you keep a log."
+    "what": "Look back at this week. Write one line in each box. It takes about five minutes, and rough notes are fine.",
+    "f": [
+     [
+      "What made sense"
+     ],
+     [
+      "What did not"
+     ],
+     [
+      "One question I still have"
+     ]
+    ]
    }
   ]
  },
@@ -1759,7 +2133,16 @@ export const WEEKS = [
     "kind": "try",
     "title": "Plan your capstone",
     "mins": 15,
-    "what": "Read the capstone chapter’s brief. On one page, write the smallest version you can ship in about eight hours over two weeks. Put everything else on a “later” list."
+    "what": "Read the capstone chapter’s brief. On one page, write the smallest version you can ship in about eight hours over two weeks. Put everything else on a “later” list.",
+    "about": "project",
+    "f": [
+     [
+      "The smallest version I can ship in eight hours"
+     ],
+     [
+      "Not now: the “later” list"
+     ]
+    ]
    },
    {
     "id": "t:capstone-build",
@@ -1774,7 +2157,24 @@ export const WEEKS = [
     "kind": "look",
     "title": "Look back",
     "mins": 10,
-    "what": "Write three lines in your notepad: what made sense, what did not, and one question. Then write one story from your own career in six lines: the situation, what you decided, and the result with a number."
+    "what": "Look back at this week with one line in each box. Then add one short story from your own career, before this course. You collect six of these for your interviews.",
+    "f": [
+     [
+      "What made sense"
+     ],
+     [
+      "What did not"
+     ],
+     [
+      "One question I still have"
+     ],
+     [
+      "One story from my career: the situation"
+     ],
+     [
+      "What I decided, and the result with a number"
+     ]
+    ]
    }
   ]
  },
@@ -1808,7 +2208,18 @@ export const WEEKS = [
     "kind": "look",
     "title": "Look back",
     "mins": 5,
-    "what": "Write three lines in your notepad: what made sense, what did not, and one question. Take a photo if you keep a log."
+    "what": "Look back at this week. Write one line in each box. It takes about five minutes, and rough notes are fine.",
+    "f": [
+     [
+      "What made sense"
+     ],
+     [
+      "What did not"
+     ],
+     [
+      "One question I still have"
+     ]
+    ]
    }
   ]
  },
@@ -1825,7 +2236,7 @@ export const WEEKS = [
   "light": false,
   "why": "You have a shipped product. Now come the questions a client or a ministry asks next. Who pays for it? How do people find it and stay? How will you know it works? And who acts on the night it goes wrong? This is a first pass. The long builds can wait until after the route.",
   "job": "Consulting and public-sector roles ask who pays and how you would measure success. This week you can answer both for your own project.",
-  "mins": 293,
+  "mins": 294,
   "steps": [
    {
     "id": "b:42-who-pays-and-how-much.html",
@@ -1874,7 +2285,7 @@ export const WEEKS = [
     "n": 44,
     "title": "Counting What Matters",
     "titleHi": "Jo Maayne Rakhta Hai Use Ginna",
-    "mins": 11,
+    "mins": 12,
     "what": "Read the story. The page ticks itself when you reach the end."
    },
    {
@@ -1969,7 +2380,18 @@ export const WEEKS = [
     "kind": "look",
     "title": "Look back",
     "mins": 5,
-    "what": "Write three lines in your notepad: what made sense, what did not, and one question. Take a photo if you keep a log."
+    "what": "Look back at this week. Write one line in each box. It takes about five minutes, and rough notes are fine.",
+    "f": [
+     [
+      "What made sense"
+     ],
+     [
+      "What did not"
+     ],
+     [
+      "One question I still have"
+     ]
+    ]
    }
   ]
  },
@@ -2032,7 +2454,19 @@ export const WEEKS = [
     "title": "A role matrix from ten postings",
     "mins": 45,
     "app": "#/ch/b7",
-    "what": "Build the role matrix that Chapter B7 describes. Take ten real postings and list the skills they ask for. Mark each skill as proven, partly proven or missing. Pick the three gaps that matter most for your first door. Write what you will do about each."
+    "what": "Build the role matrix that Chapter B7 describes. Take ten real postings and list the skills they ask for. Mark each skill as proven, partly proven or missing. Pick the three gaps that matter most for your first door. Write what you will do about each.",
+    "about": "career",
+    "f": [
+     [
+      "Gap 1, and what I will do about it"
+     ],
+     [
+      "Gap 2, and what I will do about it"
+     ],
+     [
+      "Gap 3, and what I will do about it"
+     ]
+    ]
    },
    {
     "id": "t:case-study",
@@ -2054,7 +2488,18 @@ export const WEEKS = [
     "kind": "look",
     "title": "Look back",
     "mins": 5,
-    "what": "Write three lines in your notepad: what made sense, what did not, and one question. Take a photo if you keep a log."
+    "what": "Look back at this week. Write one line in each box. It takes about five minutes, and rough notes are fine.",
+    "f": [
+     [
+      "What made sense"
+     ],
+     [
+      "What did not"
+     ],
+     [
+      "One question I still have"
+     ]
+    ]
    }
   ]
  },
@@ -2101,7 +2546,18 @@ export const WEEKS = [
     "kind": "look",
     "title": "Look back",
     "mins": 5,
-    "what": "Write three lines in your notepad: what made sense, what did not, and one question. Take a photo if you keep a log."
+    "what": "Look back at this week. Write one line in each box. It takes about five minutes, and rough notes are fine.",
+    "f": [
+     [
+      "What made sense"
+     ],
+     [
+      "What did not"
+     ],
+     [
+      "One question I still have"
+     ]
+    ]
    }
   ]
  }
@@ -2226,7 +2682,18 @@ export const EXP_WEEKS = [
     "kind": "look",
     "title": "Look back",
     "mins": 5,
-    "what": "Write three lines in your notepad: what made sense, what did not, and one question. Take a photo if you keep a log."
+    "what": "Look back at this week. Write one line in each box. It takes about five minutes, and rough notes are fine.",
+    "f": [
+     [
+      "What made sense"
+     ],
+     [
+      "What did not"
+     ],
+     [
+      "One question I still have"
+     ]
+    ]
    }
   ]
  },
@@ -2297,7 +2764,18 @@ export const EXP_WEEKS = [
     "kind": "look",
     "title": "Look back",
     "mins": 5,
-    "what": "Write three lines in your notepad: what made sense, what did not, and one question. Take a photo if you keep a log."
+    "what": "Look back at this week. Write one line in each box. It takes about five minutes, and rough notes are fine.",
+    "f": [
+     [
+      "What made sense"
+     ],
+     [
+      "What did not"
+     ],
+     [
+      "One question I still have"
+     ]
+    ]
    }
   ]
  },
@@ -2364,7 +2842,18 @@ export const EXP_WEEKS = [
     "kind": "look",
     "title": "Look back",
     "mins": 5,
-    "what": "Write three lines in your notepad: what made sense, what did not, and one question. Take a photo if you keep a log."
+    "what": "Look back at this week. Write one line in each box. It takes about five minutes, and rough notes are fine.",
+    "f": [
+     [
+      "What made sense"
+     ],
+     [
+      "What did not"
+     ],
+     [
+      "One question I still have"
+     ]
+    ]
    }
   ]
  },
@@ -2430,7 +2919,18 @@ export const EXP_WEEKS = [
     "kind": "look",
     "title": "Look back",
     "mins": 5,
-    "what": "Write three lines in your notepad: what made sense, what did not, and one question. Take a photo if you keep a log."
+    "what": "Look back at this week. Write one line in each box. It takes about five minutes, and rough notes are fine.",
+    "f": [
+     [
+      "What made sense"
+     ],
+     [
+      "What did not"
+     ],
+     [
+      "One question I still have"
+     ]
+    ]
    }
   ]
  },
@@ -2494,7 +2994,18 @@ export const EXP_WEEKS = [
     "kind": "look",
     "title": "Look back",
     "mins": 5,
-    "what": "Write three lines in your notepad: what made sense, what did not, and one question. Take a photo if you keep a log."
+    "what": "Look back at this week. Write one line in each box. It takes about five minutes, and rough notes are fine.",
+    "f": [
+     [
+      "What made sense"
+     ],
+     [
+      "What did not"
+     ],
+     [
+      "One question I still have"
+     ]
+    ]
    }
   ]
  },
@@ -2551,7 +3062,18 @@ export const EXP_WEEKS = [
     "kind": "look",
     "title": "Look back",
     "mins": 5,
-    "what": "Write three lines in your notepad: what made sense, what did not, and one question. Take a photo if you keep a log."
+    "what": "Look back at this week. Write one line in each box. It takes about five minutes, and rough notes are fine.",
+    "f": [
+     [
+      "What made sense"
+     ],
+     [
+      "What did not"
+     ],
+     [
+      "One question I still have"
+     ]
+    ]
    }
   ]
  },
@@ -2608,7 +3130,18 @@ export const EXP_WEEKS = [
     "kind": "look",
     "title": "Look back",
     "mins": 5,
-    "what": "Write three lines in your notepad: what made sense, what did not, and one question. Take a photo if you keep a log."
+    "what": "Look back at this week. Write one line in each box. It takes about five minutes, and rough notes are fine.",
+    "f": [
+     [
+      "What made sense"
+     ],
+     [
+      "What did not"
+     ],
+     [
+      "One question I still have"
+     ]
+    ]
    }
   ]
  },
@@ -2672,7 +3205,18 @@ export const EXP_WEEKS = [
     "kind": "look",
     "title": "Look back",
     "mins": 5,
-    "what": "Write three lines in your notepad: what made sense, what did not, and one question. Take a photo if you keep a log."
+    "what": "Look back at this week. Write one line in each box. It takes about five minutes, and rough notes are fine.",
+    "f": [
+     [
+      "What made sense"
+     ],
+     [
+      "What did not"
+     ],
+     [
+      "One question I still have"
+     ]
+    ]
    }
   ]
  },
@@ -2747,7 +3291,18 @@ export const EXP_WEEKS = [
     "kind": "look",
     "title": "Look back",
     "mins": 5,
-    "what": "Write three lines in your notepad: what made sense, what did not, and one question. Take a photo if you keep a log."
+    "what": "Look back at this week. Write one line in each box. It takes about five minutes, and rough notes are fine.",
+    "f": [
+     [
+      "What made sense"
+     ],
+     [
+      "What did not"
+     ],
+     [
+      "One question I still have"
+     ]
+    ]
    }
   ]
  },
@@ -2831,7 +3386,18 @@ export const EXP_WEEKS = [
     "kind": "look",
     "title": "Look back",
     "mins": 5,
-    "what": "Write three lines in your notepad: what made sense, what did not, and one question. Take a photo if you keep a log."
+    "what": "Look back at this week. Write one line in each box. It takes about five minutes, and rough notes are fine.",
+    "f": [
+     [
+      "What made sense"
+     ],
+     [
+      "What did not"
+     ],
+     [
+      "One question I still have"
+     ]
+    ]
    }
   ]
  },
@@ -2916,7 +3482,18 @@ export const EXP_WEEKS = [
     "kind": "look",
     "title": "Look back",
     "mins": 5,
-    "what": "Write three lines in your notepad: what made sense, what did not, and one question. Take a photo if you keep a log."
+    "what": "Look back at this week. Write one line in each box. It takes about five minutes, and rough notes are fine.",
+    "f": [
+     [
+      "What made sense"
+     ],
+     [
+      "What did not"
+     ],
+     [
+      "One question I still have"
+     ]
+    ]
    }
   ]
  },
@@ -3007,7 +3584,18 @@ export const EXP_WEEKS = [
     "kind": "look",
     "title": "Look back",
     "mins": 5,
-    "what": "Write three lines in your notepad: what made sense, what did not, and one question. Take a photo if you keep a log."
+    "what": "Look back at this week. Write one line in each box. It takes about five minutes, and rough notes are fine.",
+    "f": [
+     [
+      "What made sense"
+     ],
+     [
+      "What did not"
+     ],
+     [
+      "One question I still have"
+     ]
+    ]
    }
   ]
  },
@@ -3082,7 +3670,18 @@ export const EXP_WEEKS = [
     "kind": "look",
     "title": "Look back",
     "mins": 5,
-    "what": "Write three lines in your notepad: what made sense, what did not, and one question. Take a photo if you keep a log."
+    "what": "Look back at this week. Write one line in each box. It takes about five minutes, and rough notes are fine.",
+    "f": [
+     [
+      "What made sense"
+     ],
+     [
+      "What did not"
+     ],
+     [
+      "One question I still have"
+     ]
+    ]
    }
   ]
  },
@@ -3103,7 +3702,16 @@ export const EXP_WEEKS = [
     "kind": "try",
     "title": "Plan your capstone",
     "mins": 15,
-    "what": "Read the capstone chapter’s brief. On one page, write the smallest version you can ship in about eight hours over two weeks. Put everything else on a “later” list."
+    "what": "Read the capstone chapter’s brief. On one page, write the smallest version you can ship in about eight hours over two weeks. Put everything else on a “later” list.",
+    "about": "project",
+    "f": [
+     [
+      "The smallest version I can ship in eight hours"
+     ],
+     [
+      "Not now: the “later” list"
+     ]
+    ]
    },
    {
     "id": "t:capstone-build",
@@ -3127,7 +3735,18 @@ export const EXP_WEEKS = [
     "kind": "look",
     "title": "Look back",
     "mins": 5,
-    "what": "Write three lines in your notepad: what made sense, what did not, and one question. Take a photo if you keep a log."
+    "what": "Look back at this week. Write one line in each box. It takes about five minutes, and rough notes are fine.",
+    "f": [
+     [
+      "What made sense"
+     ],
+     [
+      "What did not"
+     ],
+     [
+      "One question I still have"
+     ]
+    ]
    }
   ]
  },
@@ -3226,7 +3845,18 @@ export const EXP_WEEKS = [
     "kind": "look",
     "title": "Look back",
     "mins": 5,
-    "what": "Write three lines in your notepad: what made sense, what did not, and one question. Take a photo if you keep a log."
+    "what": "Look back at this week. Write one line in each box. It takes about five minutes, and rough notes are fine.",
+    "f": [
+     [
+      "What made sense"
+     ],
+     [
+      "What did not"
+     ],
+     [
+      "One question I still have"
+     ]
+    ]
    }
   ]
  },
@@ -3267,7 +3897,19 @@ export const EXP_WEEKS = [
     "title": "A role matrix from ten postings",
     "mins": 45,
     "app": "#/ch/b7",
-    "what": "Build the role matrix that Chapter B7 describes. Take ten real postings and list the skills they ask for. Mark each skill as proven, partly proven or missing. Pick the three gaps that matter most for your first door. Write what you will do about each."
+    "what": "Build the role matrix that Chapter B7 describes. Take ten real postings and list the skills they ask for. Mark each skill as proven, partly proven or missing. Pick the three gaps that matter most for your first door. Write what you will do about each.",
+    "about": "career",
+    "f": [
+     [
+      "Gap 1, and what I will do about it"
+     ],
+     [
+      "Gap 2, and what I will do about it"
+     ],
+     [
+      "Gap 3, and what I will do about it"
+     ]
+    ]
    },
    {
     "id": "t:case-study",
@@ -3305,7 +3947,18 @@ export const EXP_WEEKS = [
     "kind": "look",
     "title": "Look back",
     "mins": 5,
-    "what": "Write three lines in your notepad: what made sense, what did not, and one question. Take a photo if you keep a log."
+    "what": "Look back at this week. Write one line in each box. It takes about five minutes, and rough notes are fine.",
+    "f": [
+     [
+      "What made sense"
+     ],
+     [
+      "What did not"
+     ],
+     [
+      "One question I still have"
+     ]
+    ]
    }
   ]
  }

@@ -22,7 +22,7 @@ A week is a handful of steps. Most take ten to twenty minutes, so most days need
 | Chapter | Read it in the playbook, answer the boxes, do the hands-on steps | When you press “Mark chapter complete” |
 | First pass | For Track A and Track B: read and answer the boxes. The long Build waits | When you press “Mark chapter complete” |
 | Try | A small task off the page | When you tick it, here or on the route page |
-| Look back | Three lines in your notepad on Friday | When you tick it |
+| Look back | Three short boxes on the route page, on Friday | When you tick it |
 
 ### How to read the weekly rows
 
@@ -61,13 +61,13 @@ New ideas, courses and side projects come here first. Look at them again only at
 
 ### Friday look back (5 minutes)
 
-Write three lines in your notepad:
+Fill in the three boxes under the step on the route page:
 
 - What made sense this week.
 - What did not, yet.
 - One question you still have.
 
-Then tick the week’s look-back step. If you keep a photo log, take the photo now.
+Then tick the week’s look-back step.
 
 ### Tripwires: if this happens, do this
 

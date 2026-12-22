@@ -199,8 +199,6 @@ Object.assign(window.HING = window.HING || {}, {
     'Zyadatar incidents chaar tareekon se roke ja sakte hain. Ek baar mein ek hi variable (ek badalne wali cheez) badaliye. Prompts, models, indexes aur tool contracts ko version numbers dijiye. Pakka kijiye ki har part rollback ho sake. Aur prompt change ko kabhi evaluation skip mat karne dijiye. Teams yeh aakhri rule sabse zyada todti hain, kyunki prompt edit karna release jaisa nahi lagta.',
   'Here is a puzzle about drift. Take a moment to think.':
     'Drift par ek paheli hai. Thoda ruk kar sochiye.',
-  'Your assistant got slower this week, and nobody released anything. Name three things that could have changed.':
-    'Aapka assistant is hafte slow ho gaya, aur kisi ne kuch release nahi kiya. Teen cheezein bataiye jo badal sakti hain.',
   'The traffic mix, how many documents there are, and the provider’s own response time. None of these sit in your repository (your online folder of code), so they must show on your dashboard.':
     'Traffic ka mix, documents ki ginti, aur provider ka apna response time. Inmein se kuch bhi aapki repository (code ka online folder) mein nahi hai, isliye inhe aapke dashboard par dikhna chahiye.',
   'So a wrong answer should never leave you saying “we can’t tell”. A trace shows you the path of each request, like a parcel scan list. Cost is something you design and measure. And a version number on every part means any change can be rolled back.':

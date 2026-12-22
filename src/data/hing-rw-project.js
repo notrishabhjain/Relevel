@@ -540,11 +540,7 @@ Object.assign(window.HING = window.HING || {}, {
   'When this stage is finished you will have':
     'Is stage ke khatam hone par aapke paas hoga',
 
-  'What you produced, and anything that surprised you':
-    'Aapne kya banaya, aur jo kuchh aapko chauka gaya',
 
-  'Rough notes. The artifact above, code or written, is the deliverable, not this box.':
-    'Kachche notes. Upar ka artifact, code ya likha hua, hi deliverable hai, yeh box nahi.',
 
   'PII':
     'PII (nijee pehchaan wali jaankari)',

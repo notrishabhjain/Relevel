@@ -180,13 +180,7 @@ window.PART3 = [
     ['p','Try a small version right now.'],
     [
       'try',
-      {id:'ch14-taxonomy',
-       mins:8,
-       min:70,
-       rows:6,
-       task:'Do a small version now. Take ten real outputs from something you own or use. For each one, write one sentence about what went wrong, or “fine”. Then sort the sentences into piles and name the piles. Write the piles and their counts here.',
-       ph:'pile — count — one example sentence',
-       after:'The key rule: write the sentence <em>before</em> you pick a category. If you pick the category first, it changes what you notice. Real piles are specific and uneven. For example: “right document, wrong clause: 4”, “answered a question the user did not ask: 3” and “named a source that does not say it: 2”. You end up with a ranked list of what to fix, made from your own traffic (the real messages people send).'}
+      {"id": "ch14-taxonomy", "mins": 8, "min": 70, "about": "project", "bg": "In the story, the team read its failures one by one and sorted them into piles. Use ten real outputs from your notebook for this.", "task": "Write one sentence on each output first. Then group them.", "f": [["My ten sentences", "1. … (write “fine” if nothing went wrong)"], ["The piles, with a count for each"], ["The pile to fix first"]], "after": "The key rule: write the sentence <em>before</em> you pick a category. If you pick the category first, it changes what you notice. Real piles are specific and uneven. For example: “right document, wrong clause: 4”, “answered a question the user did not ask: 3” and “named a source that does not say it: 2”. You end up with a ranked list of what to fix, made from your own traffic (the real messages people send)."}
     ],
     ['q','I053','I126'],
     ['h','Do it on your own pipeline (the chain of steps you built)'],
@@ -255,7 +249,7 @@ window.PART3 = [
       {id:'ch15-mult',
        short:true,
        ph:'A multiple, like 5×',
-       ask:'Guess first. A business case prices a query using only tokens in and tokens out. Once the feature is built, how many times too low is that figure, usually?',
+       ask:'A business case prices a query using only tokens in and tokens out. Once the feature is built, how many times too low is that figure, usually?',
        reveal:'Between three and twenty times. The formula prices one clean call. Real features fetch several documents. They try again when the answer comes back broken. They take several steps. They also pay for thinking that the user never sees.',
        then:'You have met all four of these in earlier chapters. Each one is a design choice, so each one is something you can change.', "ladder": [["Your estimate is five times too low. Which two missing costs do you add to the business case first?", "Retries when a reply comes back broken, and the extra documents fetched for each answer. Both can be counted from a week of real logs, so use measured numbers, not guesses."]]}
     ],
@@ -326,13 +320,7 @@ window.PART3 = [
     ]],
     [
       'try',
-      {id:'ch15-model',
-       mins:6,
-       min:60,
-       rows:5,
-       task:'Work out the real cost of a real feature. Guess the tokens in and out per query. Apply the four multipliers, using the values your design really uses. Multiply by the monthly volume. Then write the sentence you would say to a finance director, including what would make the number wrong.',
-       ph:'base … × retrieved … × retries … × steps … × thinking … = per query … monthly … and it is wrong if …',
-       after:'A good answer is one you can defend. It does not have to be exact. It states its assumptions. It names the multiplier that matters most (usually fetched chunks or agent steps). It says what would make it wrong, such as different traffic, more retries or a price change. For example: “Four lakh a month at 300,000 queries, fetching eight documents, with a 12% retry rate. The number moves most if retries go above 20%.”'}
+      {"id": "ch15-model", "mins": 6, "min": 60, "about": "project", "bg": "In the story, a finance director wants a real price, not “it depends on tokens”. Work it out for Bharat Privacy Guard.", "task": "Build the monthly cost, then say it in one sentence.", "f": [["Tokens in and out for one message"], ["The multipliers that apply", "Pieces fetched, retries, steps, thinking"], ["Cost for a month"], ["What I would tell the finance director", "About ₹… a month. It is wrong if …"]], "after": "A good answer is one you can defend. It does not have to be exact. It states its assumptions. It names the multiplier that matters most (usually fetched chunks or agent steps). It says what would make it wrong, such as different traffic, more retries or a price change. For example: “Four lakh a month at 300,000 queries, fetching eight documents, with a 12% retry rate. The number moves most if retries go above 20%.”"}
     ],
     ['h','Report cost, speed and accuracy together'],
     ['p','Cost is only one side of the story. A feature can be cheap and still be a bad feature. So look at it from three sides at once.'],
@@ -431,7 +419,7 @@ window.PART3 = [
       {id:'ch16-clean',
        short:true,
        ph:'A percentage',
-       ask:'Guess first. Take a real company’s documents: contracts, statements, policies, scanned letters. What share is clean, typed, correctly ordered text that needs no work?',
+       ask:'Take a real company’s documents: contracts, statements, policies, scanned letters. What share is clean, typed, correctly ordered text that needs no work?',
        reveal:'Usually much less than a proposal (the plan someone pitches) assumes. A big share is photos of paper. Much of the typed part still has a layout that plain reading wrecks: two columns, tables, or a heading repeated on every page. Every estimate built on this number inherits its mistake.',
        then:'Few teams check this. It is the cheapest way to stop a project from failing six weeks in.', "ladder": [["You must give a date for a project on these documents. What do you do in the first week to make the date honest?", "Take a random sample of the real documents, say fifty, sort them by how clean they are, and size the work from that mix. Quote a range, not one date."]]}
     ],
@@ -490,13 +478,7 @@ window.PART3 = [
     ['c','Tip','Before any document-AI project, get three numbers. What share of the documents is clean typed text? What share is photos of paper? And what share of the <em>answers people need</em> sits inside tables and figures? The third is usually the biggest, and people rarely ask it. It decides the design of the whole system. One afternoon with fifty documents is enough to estimate it.'],
     [
       'try',
-      {id:'ch16-audit',
-       mins:6,
-       min:60,
-       rows:4,
-       task:'Do that check on a collection of documents you have. What share is clean typed text? What share is photos of paper? What share has tables or layout that carry the meaning? You may estimate, but say how you would measure it properly. Also say what you would change if half turned out to be photos of paper.',
-       ph:'clean … photos of paper … layout-bearing … how I would measure … what changes if photos of paper are 50%',
-       after:'To measure it properly, pick fifty documents at random from real traffic, not fifty chosen by an excited colleague. If much of it is photos of paper, the design changes. Reading quality becomes something you measure with its own answer key. The project gains a new phase that most proposals leave out. Saying this before the project starts is worth more than any search trick in the course.'}
+      {"id": "ch16-audit", "mins": 6, "min": 60, "about": "project", "bg": "In the story, Anaya checked fifty random attachments and found that most were photographs. You can guess first.", "task": "Think of the files customers send to a support team. Estimate each share.", "f": [["Clean typed text, in %"], ["Photos of paper, in %"], ["How I would measure this properly"], ["What changes if half are photos"]], "after": "To measure it properly, pick fifty documents at random from real traffic, not fifty chosen by an excited colleague. If much of it is photos of paper, the design changes. Reading quality becomes something you measure with its own answer key. The project gains a new phase that most proposals leave out. Saying this before the project starts is worth more than any search trick in the course."}
     ],
     ['q','I081'],
     ['do','Check a sample of documents',[
@@ -561,13 +543,7 @@ window.PART3 = [
     ['p','Knowing the answers is only half the job. The other half is making sure your colleagues act on them, even when you are not in the room. It is like a sign on the shop wall that works when the owner is out.'],
     [
       'try',
-      {id:'ch165-rule',
-       mins:5,
-       min:50,
-       rows:4,
-       task:'Write a rule a colleague could follow without asking you. Not a long policy: three or four lines that settle the common cases and say clearly what to do with the rest.',
-       ph:'You may send … . Never send … . If it came from a customer, … . If unsure, … .',
-       after:'Rules that work have the same shape. They settle the common cases straight away. They name one clear kind that is never sent. They give a set route for unsure cases, so nobody has to guess in the moment. Rules that say “use your judgement” fail. A person who is unsure and in a hurry reads that as permission. Name a person or a channel for the unsure cases.'}
+      {"id": "ch165-rule", "mins": 5, "min": 50, "about": "case", "bg": "A new colleague at Sahaj wants to paste customer messages into an AI tool. They will not have time to ask you.", "task": "Write a short rule they can follow without you.", "f": [["You may send"], ["Never send"], ["If you are not sure", "Ask … before you send it"]], "after": "Rules that work have the same shape. They settle the common cases straight away. They name one clear kind that is never sent. They give a set route for unsure cases, so nobody has to guess in the moment. Rules that say “use your judgement” fail. A person who is unsure and in a hurry reads that as permission. Name a person or a channel for the unsure cases."}
     ],
     ["h", "Take out what the task does not need"],
     ["p", "Often the model does not need to know who someone is. It needs to know what happened. So before text leaves your system, take out what the task does not need. There are three ways, from the safest to the least safe."],
@@ -575,7 +551,7 @@ window.PART3 = [
     ["p", "The third way is called <strong>pseudonymisation</strong>. Pseudonymised text is still personal data, because you hold the key that turns it back into a person, so the DPDP Act still applies to it. What it buys you is a smaller leak if the vendor is breached, and a vendor that never learns who your customers are."],
     ["p", "You may also hear of differential privacy. It adds a little careful noise, to published counts or even to training, so that no single person can be picked out. You will rarely build it yourself, but you should know what it promises."],
     ["key", "The safest personal data is the data you never send. Aggregate where you can, mask what you must keep, and keep the pseudonymisation key at home."],
-    ["pred", {"id": "ch165-strip", "short": true, "ph": "Keep, mask or swap?", "ask": "Make a guess first. A summary bot needs to know that a complaint is about a late refund to a customer in Pune. Which details must it get, and which can you take out?", "reveal": "It needs the issue, the dates and the city. It does not need the name, the phone number or the account number. Pseudonymise the customer as “Customer 1” and keep the key in your system, so the person who handles the case can still find them.", "ladder": [["The person handling the case must reach the real customer later. How can the bot work without the name and still allow that?", "Pseudonymise: the bot sees “Customer 1”, and your own system keeps the key that links it to the real person. The key stays with the people who handle the case."]]}],
+    ["pred", {"id": "ch165-strip", "short": true, "ph": "Keep, mask or swap?", "ask": "A summary bot needs to know that a complaint is about a late refund to a customer in Pune. Which details must it get, and which can you take out?", "reveal": "It needs the issue, the dates and the city. It does not need the name, the phone number or the account number. Pseudonymise the customer as “Customer 1” and keep the key in your system, so the person who handles the case can still find them.", "ladder": [["The person handling the case must reach the real customer later. How can the bot work without the name and still allow that?", "Pseudonymise: the bot sees “Customer 1”, and your own system keeps the key that links it to the real person. The key stays with the people who handle the case."]]}],
     ['h','Retrieval sends what it finds'],
     ['p','There is one last catch, and it surprises many teams.'],
     ['c','Watch out','Retrieval (finding the right pages and handing them to the model) sends whatever it finds. You may have chosen with care what goes into your document store. Then you built a system that sends three chunks (small cut-out pieces) from it with every request. So your choice about the document store is really a choice about every query (every question asked).'],
@@ -732,13 +708,7 @@ window.PART3 = [
     ['p','Almost every system card says “a human reviews the output”. It sounds comforting. But does it still work when thousands of outputs arrive every day? Try designing one and see. It is like one teacher marking a whole city’s exam papers.'],
     [
       'try',
-      {id:'ch17-oversight',
-       mins:6,
-       min:60,
-       rows:4,
-       task:'Design a human check that works at real volume: four thousand outputs a day, and one reviewer. Write what the reviewer sees, which outputs reach them, and what they can do. Then say why “a human reviews every output” is not an answer.',
-       ph:'they see … routed by … can do … and reviewing everything fails because …',
-       after:'Reviewing everything at that volume is not realistic, and people usually give up within two weeks. That makes it worse than no claim, because the paper then lies about the control. What works is checking the right ones: send outputs by how sure the model was, by how harmful the action is, and by a mismatch between what was found and what was answered. The reviewer sees the proof as well as the output, and can say no.'}
+      {"id": "ch17-oversight", "mins": 6, "min": 60, "about": "case", "bg": "A tool makes four thousand outputs a day. There is one reviewer. “A human checks everything” cannot be true.", "task": "Design a check that one person can really do.", "f": [["Which outputs reach the reviewer"], ["What they see"], ["What they can do"], ["Why checking everything fails"]], "after": "Reviewing everything at that volume is not realistic, and people usually give up within two weeks. That makes it worse than no claim, because the paper then lies about the control. What works is checking the right ones: send outputs by how sure the model was, by how harmful the action is, and by a mismatch between what was found and what was answered. The reviewer sees the proof as well as the output, and can say no."}
     ],
     ['q','I096','I132'],
     ['p','Now do the same for your own system.'],
@@ -868,13 +838,7 @@ window.PART3 = [
     ['p','The hardest part to write is the acceptance criteria, the rule that says the feature is good enough. Try it now, for a feature you own.'],
     [
       'try',
-      {id:'ch18-prd',
-       mins:10,
-       min:100,
-       rows:8,
-       task:'Write the acceptance criteria for one feature you own, as numbers, not sentences. What do you measure? On which answer key? At what score? What happens if the number falls below it? Then add the line most specs leave out: what the kill switch turns off, and what the product still does afterwards.',
-       ph:'metric — answer key — threshold — what happens on breach … kill switch: …',
-       after:'A good answer can be checked by someone who doubts you. It names the answer key and who wrote it. It gives scores as numbers. It gives an action for each time the score falls short: stop the release, tell someone, or switch to a safe mode. The kill-switch line matters because a rollback only goes back to the old code. That does not help when both versions share the same bad behaviour.'}
+      {"id": "ch18-prd", "mins": 10, "min": 100, "about": "project", "bg": "An engineer will build Bharat Privacy Guard from your spec. “It should be accurate” gives them nothing to test.", "task": "Write one acceptance rule with a number, and what the off switch does.", "f": [["What we measure"], ["On which answer key"], ["The pass mark"], ["What happens below it"], ["What the off switch stops, and what still works"]], "after": "A good answer can be checked by someone who doubts you. It names the answer key and who wrote it. It gives scores as numbers. It gives an action for each time the score falls short: stop the release, tell someone, or switch to a safe mode. The kill-switch line matters because a rollback only goes back to the old code. That does not help when both versions share the same bad behaviour."}
     ],
     ['h','Plan for the day your model is retired'],
     ['p','Every AI team learns this sooner or later. <strong>Your model will be retired.</strong> Your provider decides when, like a shop closing a product line. You do not choose the notice period.'],

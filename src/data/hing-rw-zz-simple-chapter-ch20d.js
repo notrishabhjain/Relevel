@@ -293,10 +293,6 @@ Object.assign(window.HING = window.HING || {}, {
     '<strong>Pehle se jaaniye ki aap kya karenge</strong> agar provider kal apni shartein badal de.',
   'The last habit is easy to say and hard to do. So try it now, on paper.':
     'Aakhri aadat kehne mein aasaan hai aur karne mein mushkil. Toh ise abhi kaagaz par aazmaiye.',
-  'Your provider doubles its price and gives you ninety days’ notice. Write what you would do in the first week.':
-    'Aapka provider apna daam double kar deta hai aur aapko nabbe din ka notice deta hai. Likhiye ki pehle hafte mein aap kya karenge.',
-  'Day 1 … by the end of the week …':
-    'Din 1 … hafte ke ant tak …',
   'If your plan needs an evaluation you do not have, then the evaluation set (your answer key) is your exit plan. That is usually the main thing you find out.':
     'Agar aapke plan ko aisi evaluation chahiye jo aapke paas nahi hai, toh evaluation set (aapki answer key) hi aapka exit plan hai. Aksar yahi sabse badi baat aap seekhte hain.',
   'Let us pull it together. A prototype works because you are its only user. Production needs a list of everything the prototype lacks. That list is the production delta.':

@@ -79,8 +79,6 @@ Object.assign(window.HING = window.HING || {}, {
     'Lookup par sochne se kuch nahi milta, lekin multi-step task mein madad milti hai. Toh agla sawaal saaf hai. Aapke apne tasks mein kaun sa kaun sa hai? Jawaab padhne se pehle kuch tasks ko baant lijiye.',
   'Two that gain, two that do not':
     'Do jahan fayda hota hai, do jahan nahi',
-  'Look at your own product. Name two tasks that would get better with reasoning. Name two that would only get slower and costlier.':
-    'Apne product ko dekhiye. 2 tasks bataiye jo reasoning se behtar honge. 2 aur bataiye jo sirf slow aur mehnge ho jaayenge.',
   'Reasoning helps with multi-step logic, and with sums where each step needs the last one. It helps with code, with planning, and with real confusion that needs sorting out. It is wasted on looking things up, pulling out fields, sorting into groups, changing the format, and sending to the right place. It is also wasted on summarising a passage you gave.':
     'Reasoning in cheezon mein madad karti hai: multi-step logic, aise sum jahan har step ko pichhla step chahiye, code, planning, aur asli uljhan suljhana. Woh in kaamon mein bekaar jaati hai: cheezein dhoondhna, fields nikalna, groups mein baantna, format badalna, aur sahi jagah bhejna. Aapke diye passage ka summary banane mein bhi woh bekaar hai.',
   'Here is the pattern. Reasoning helps when the answer has to be worked out. It does nothing when the answer is already in the input and only needs to be found or reshaped.':
@@ -139,10 +137,6 @@ Object.assign(window.HING = window.HING || {}, {
     'Sabse slow aam taur par median se 2 se 3 guna zyada hota hai. <strong>Users ko slow replies dikhte hain, median nahi.</strong> Dono numbers likhiye. Sabse slow wala aapko Chapter 15 mein chahiye hoga, aur customers ko diye speed ke vaade ki kisi bhi baatcheet mein.',
   'The third warning is really a design choice. You can decide, request by request, who gets the costly model. Let’s write that rule down.':
     'Teesri chetavani asal mein design choice hai. Aap request-by-request tay kar sakte hain ki mehnga model kise milega. Chaliye woh rule likhte hain.',
-  'Write a routing rule. Pick one feature you own. Which requests get reasoning? Which do not? What measurement would show that the rule is wrong?':
-    'Ek routing rule likhiye. Apna ek feature chuniye. Kin requests ko reasoning milegi? Kinko nahi? Kaun si measurement dikhayegi ki rule galat hai?',
-  'Reasoning when … not when … I would know I was wrong if …':
-    'Reasoning tab jab … tab nahi jab … Mujhe pata chalega ki main galat tha agar …',
   'A strong rule sorts requests by something you can see <em>before</em> answering. That could be the kind of question, how many items it names, whether it has arithmetic, or whether the chunks (cards) that retrieval found disagree with each other. A strong rule also says what would prove it wrong. For example, the group without reasoning scores lower than the reasoning group on the same questions. Or the thinking replies take longer than your screen can bear.':
     'Ek achha rule requests ko aisi cheez se baantta hai jo aap jawaab dene se <em>pehle</em> dekh sakte hain. Woh sawaal ki kism ho sakti hai, usme kitni cheezein hain, usme hisaab hai ya nahi, ya retrieval ne jo chunks (cards) dhoondhe woh aapas mein alag baat kehte hain ya nahi. Achha rule yeh bhi batata hai ki kya usse galat saabit karega. Jaise, bina reasoning wala group usi sawaal par reasoning wale group se kam score kare. Ya sochne wale replies itna time lein jitna aapki screen jhel nahi sakti.',
   'One last experiment. So far you saw thinking wasted on easy tasks. Now you will see it do harm.':

@@ -325,7 +325,10 @@ function checkpointEditor(b,on){
       fld('input',sel(o.short?'1':'0',[['1','One line'],['0','A few lines']],
         v=>{o.short=v==='1';on();}))]));
   } else {
-    box.appendChild(fld('the task',ta(o.task,v=>{o.task=v;on();},4),'HTML allowed.'));
+    box.appendChild(fld('who it is about',sel(o.about||'project',Object.entries(window.ANSWERS.ABOUT).map(([k,v])=>[k,v[0]]),v=>{o.about=v;on();})));
+    box.appendChild(fld('background',ta(o.bg,v=>{o.bg=v;on();},3),'What the reader needs to know before the question.'));
+    box.appendChild(fld('the task',ta(o.task,v=>{o.task=v;on();},4),'One clear ask. HTML allowed.'));
+    box.appendChild(fld('Decision log heading',inp(o.log,v=>{if(v)o.log=v;else delete o.log;on();}),'Only if the answer is a decision. It then shows in the Decision log under this heading.'));
     box.appendChild(fld('what a strong answer contains',ta(o.after,v=>{o.after=v;on();},4),
       'Unlocks once they have written something of their own.'));
     box.appendChild(h('div',{class:'sgrid3'},[

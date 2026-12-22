@@ -61,13 +61,7 @@ window.PART4 = [
     ['p','Decisions like this are rarely final. So before you decide, say which new facts would make you reverse it.'],
     [
       'try',
-      {id:'ch185-flip',
-       mins:5,
-       min:50,
-       rows:3,
-       task:'Write what would make you change your mind, in both directions. What evidence would turn a build recommendation into a buy? What would turn a buy into a build?',
-       ph:'I would switch to buying if … . I would switch to building if … .',
-       after:'Writing this before you decide keeps your mind open to the facts. Common reasons to switch to buying: one person ends up doing all the upkeep, or the thing turns out to be common to everyone. Common reasons to switch to building: the vendor’s plan moves away from what you need, the price rises at the next tier, or the “plumbing” is why customers choose you. Put a date on when you will look at it again.'}
+      {"id": "ch185-flip", "mins": 5, "min": 50, "about": "project", "log": "Build, buy or partner", "bg": "In Chapter A5 you chose between building and buying. A good choice also says what would change it.", "task": "Write what would change your mind, in both directions.", "f": [["I would switch to buying if"], ["I would switch to building if"], ["The date I will check again"]], "after": "Writing this before you decide keeps your mind open to the facts. Common reasons to switch to buying: one person ends up doing all the upkeep, or the thing turns out to be common to everyone. Common reasons to switch to building: the vendor’s plan moves away from what you need, the price rises at the next tier, or the “plumbing” is why customers choose you. Put a date on when you will look at it again."}
     ],
     ['c','Tip','A mix is often a good answer: buy the plumbing, and build the part that makes your product different. For example, use a vendor’s connectors and permissions, but keep your own search for the right page and your own testing.'],
     ['p','To sum up: test the vendor on your own answer key, cost both options over two years, and write down what would change your mind. Next is a different choice: should you fine-tune a model, or change something else?']
@@ -138,7 +132,7 @@ window.PART4 = [
       {id:'ch19-lever',
        rows:3,
        ph:'Which one, and why',
-       ask:'Predict: your assistant says, sounding sure, that the refund window is 30 days. The right number, published last month, is 45. Which of the four changes fixes it? And which will people in a meeting room usually suggest?',
+       ask:'Your assistant says, sounding sure, that the refund window is 30 days. The right number, published last month, is 45. Which of the four changes fixes it? And which will people in a meeting room usually suggest?',
        reveal:'Better evidence. The system does not have the current policy, so it makes up a likely number from its training, as Chapter 2 showed. A meeting often suggests fine-tuning, because “teach the model our policies” sounds right. But a fine-tuned model must be trained again each time the number changes. It also cannot show the user where 45 came from.',
        then:'This is one of the most common wrong diagnoses in the field. It costs a lot because the wrong answer sounds so sensible.', "ladder": [["Better evidence is not ready for two weeks. What can you do for customers in the meantime?", "Show the source next to the number and let a person confirm it, or send that question type to a person. Do not let it answer alone until the evidence is fixed."]]}
     ],
@@ -170,13 +164,7 @@ window.PART4 = [
     ['p','See what this diagnosis needs: a named failure with a count behind it. That is your Chapter 14.5 list. Without it, the talk becomes a contest of opinions, and the most senior opinion usually wins.'],
     [
       'try',
-      {id:'ch19-diagnose',
-       mins:6,
-       min:60,
-       rows:5,
-       task:'Pick a real failure you have seen in an AI feature, yours or one you use. Write what the user saw, which of the four kinds it is, and the fix. Then write the one measurement that would show you chose right.',
-       ph:'the user saw … kind of failure … the fix … I would know I was right if …',
-       after:'Sorting is the hard part, because failures often look alike. “It gave a confident wrong figure” could be any of the four until you check what was found. If the right page was found and misread, it is behaviour or reasoning. If the wrong page was found, only better search helps. If the right page is not in the documents at all, that fix comes before everything else in this course. The measurement matters too. “Retrieval finds the right page 9 times in 10 instead of 6” can be checked. “It feels better” cannot.'}
+      {"id": "ch19-diagnose", "mins": 6, "min": 60, "about": "known", "bg": "Think of a wrong answer you got from any AI tool you have used, such as a chatbot. If none comes to mind, use one from your project notebook.", "task": "Work out what kind of failure it was, and the right fix.", "f": [["What I saw"], ["Which of the four kinds it is"], ["The fix"], ["The number that would show it worked"]], "after": "Sorting is the hard part, because failures often look alike. “It gave a confident wrong figure” could be any of the four until you check what was found. If the right page was found and misread, it is behaviour or reasoning. If the wrong page was found, only better search helps. If the right page is not in the documents at all, that fix comes before everything else in this course. The measurement matters too. “Retrieval finds the right page 9 times in 10 instead of 6” can be checked. “It feels better” cannot."}
     ],
     ['h','What fine-tuning really costs'],
     ['p','None of this means fine-tuning is a bad idea. It has real benefits. First, <strong>consistency</strong>: the same shape and tone across thousands of answers, more steadily than instructions can give.'],
@@ -268,7 +256,7 @@ window.PART4 = [
       {id:'ch20-conf',
        short:true,
        ph:'What you would do with it',
-       ask:'Predict: your model gives a confidence score with every answer. What should the screen do with it?',
+       ask:'Your model gives a confidence score with every answer. What should the screen do with it?',
        reveal:'Use it to decide what the product does. Do not show it as a number. A percentage next to an answer asks the user to judge what they cannot judge. The model’s own sureness is often off, like a student who is sure and wrong. Kept inside, the score can pick the action: answer now, show evidence first, ask a question back, or pass the case to a person.',
        then:'Turn confidence into screen choices. Use a box the user can edit instead of a fixed one. Use a draft instead of a sent message. Use a question instead of a guess.', "ladder": [["Which action do you choose for a score just under your limit, and why not the one for a score well below?", "Show the evidence first, or ask a question back. A near-miss may well be right, so a person is not needed yet; a score well below is where the case goes to a person."]]}
     ],
@@ -289,13 +277,7 @@ window.PART4 = [
     ['c','Example','Take two products with the same model and the same retrieval (finding the right page before answering). One saves a thumbs-down. The other saves the answer, the chunks (small pieces of text it looked at) and the question. It also asks “what did you expect instead?” In two weeks, the second has a list of real failure types and a roadmap from its own traffic. The first has a falling number and no idea why.'],
     [
       'try',
-      {id:'ch20-correct',
-       mins:6,
-       min:60,
-       rows:5,
-       task:'Design the correction path for a feature you know. What does the user do when the output is wrong? What does that action record? How long does it take, compared with doing the task by hand? Then write the test case it would give you (one question with its right answer).',
-       ph:'the user … we capture … it takes … versus … the test case would be …',
-       after:'A good design makes fixing the fastest choice. Let the user edit the output right there, and treat the edit as the feedback. They were going to fix it anyway, so it costs them nothing, and you learn the right answer exactly. Save the question, the evidence, the output and the fix together. Without the evidence, you cannot tell if finding the page or writing the answer broke. Chapter 19 needs that difference.'}
+      {"id": "ch20-correct", "mins": 6, "min": 60, "about": "project", "bg": "Bharat Privacy Guard will sometimes hide the wrong thing. The user must be able to put it right quickly.", "task": "Design what happens when a user corrects it.", "f": [["What the user does"], ["What we save"], ["Time it takes, against doing it by hand"], ["The test case it gives us", "This message … should give …"]], "after": "A good design makes fixing the fastest choice. Let the user edit the output right there, and treat the edit as the feedback. They were going to fix it anyway, so it costs them nothing, and you learn the right answer exactly. Save the question, the evidence, the output and the fix together. Without the evidence, you cannot tell if finding the page or writing the answer broke. Chapter 19 needs that difference."}
     ],
     ['h','Design the refusal'],
     ['p','Every system looks good when it works. Trust is built on the screen that says <em>I do not have that</em>. Many AI products design that screen last, or never.'],
@@ -358,13 +340,7 @@ window.PART4 = [
     ['p','Sometimes you run a careful pilot and the system works, yet the business number stays where it was. It is like a new pump that works well but the tap upstairs still runs dry. Where do you look first?'],
     [
       'try',
-      {id:'ch205-adopt',
-       mins:5,
-       min:50,
-       rows:3,
-       task:'Your pilot shows the system works well, but the business number does not move. Write the three reasons you would check first, in order.',
-       ph:'1 … 2 … 3 …',
-       after:'This order usually works best. First: are people using it? Low use is the most common cause, and the easiest to check. Second: does the output reach the place where the decision is made, or is it in a tool someone must remember to open? Third: was the step you sped up really on the critical path? Only then doubt the quality. Teams check quality first, because they know how to measure it.'}
+      {"id": "ch205-adopt", "mins": 5, "min": 50, "about": "case", "bg": "In the story, the pilot worked but nothing changed for the business. You have the same result on your desk.", "task": "Write the three reasons you would check, in order.", "f": [["First"], ["Second"], ["Third"]], "after": "This order usually works best. First: are people using it? Low use is the most common cause, and the easiest to check. Second: does the output reach the place where the decision is made, or is it in a tool someone must remember to open? Third: was the step you sped up really on the critical path? Only then doubt the quality. Teams check quality first, because they know how to measure it."}
     ],
     ['q','I102'],
     ["h", "Write the metric contract before you see a result"],

@@ -98,7 +98,7 @@ window.ITEMS2 = [
 ['I085','S21',3,'mcq','Rendering a remote image from a URL that the model chose counts as what?',
  ['A display feature, not a risk','An external communication channel, which is a way for data to leak out','Safe, because no data is sent','A caching optimisation'],1,
  'The URL itself can carry data. Any outgoing request the model can influence is a channel. People often overlook this one.'],
-['I086','S21',3,'judge','Your document assistant reads supplier PDFs. It can reach internal pricing. It can email summaries to colleagues. Audit it.',null,
+['I086','S21',3,'judge','Your document assistant reads supplier PDFs, can reach internal pricing, and can email summaries to colleagues. Is it safe from a hidden instruction? Say what is risky and what you would change.',null,
  'All three legs are there: private data (internal pricing), untrusted content (supplier PDFs, text you did not write) and external communication (email). That is a channel for data to leak out, whatever any vendor security page says. The right response is architectural: break one leg. You could allow only internal email addresses. You could remove pricing from the path that reads supplier documents. Or you could require a human to confirm the exact recipient and body before anything is sent. A strong answer picks one leg to break. It does not list fixes that just ask the model to behave.'],
 
 /* ================= S22 Guardrail vs control ================= */

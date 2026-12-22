@@ -243,8 +243,6 @@ Object.assign(window.HING = window.HING || {}, {
     'Badi window ko retrieval ka badal maan lena.',
   'Now try it in your own words.':
     'Ab ise apne shabdon mein aazmaiye.',
-  'Write the one sentence you would say if a stakeholder asked you to switch to the model that just topped a leaderboard.':
-    'Woh ek sentence likhiye jo aap kahenge agar koi stakeholder aapse us model par jaane ko kahe jo abhi leaderboard par pehle number par hai.',
   'Before we switch, …':
     'Switch karne se pehle, …',
   'A good answer asks: on which of our cases, and at what speed and cost? A leaderboard is a result on someone else\'s test set, like another school\'s marks.':

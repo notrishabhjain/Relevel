@@ -21,10 +21,10 @@ If you run out of time, publish at 80%. A decent page that people can see is bet
 Every week on the route is a few steps in order. First a book chapter. Then the playbook chapter that practises it. Sometimes a small try. Then a look back on Friday. Read the story first. Do its chapter the same day or the next, while the story is fresh. Here is how to take each kind of step.
 
 1. **A book chapter.** Read it in the book, in English or Hinglish. It ticks by itself when you reach the end, on every page of the site and in your account. If a chapter is split over two days, the first half ticks when you reach the second.
-2. **A playbook chapter.** Read it and answer the boxes as you go. Do the hands-on steps that run in the browser. Then do the short version of its project task: a few lines in your notes. The minutes on the route include it. At the end, press “Mark chapter complete”. That press ticks the step.
-3. **A first pass.** Track A and Track B have long “Build it” sections. On the route, you read the chapter, answer its boxes and mark it complete. Write “later” next to the Build in your notepad. Come back to it when you have time. For a core chapter, a first pass means the same: read it, answer the boxes, run the page’s own tools, and write “later” beside the project task.
-4. **A try.** This is a small task off the page. Do it, then tick it on the route page or on this tab.
-5. **The look back.** Write three lines in your notepad: what made sense, what did not, and one question. If you keep a photo log, take the photo now. Tick it.
+2. **A playbook chapter.** Read it and answer the boxes as you go. Do the hands-on steps that run in the browser. Then do the short version of its project task: a few lines in its notes box, which saves itself. The minutes on the route include it. At the end, press “Mark chapter complete”. That press ticks the step.
+3. **A first pass.** Track A and Track B have long “Build it” sections. On the route, you read the chapter, answer its boxes and mark it complete. Leave the Build for later, and come back to it when you have time. For a core chapter, a first pass means the same: read it, answer the boxes, run the page’s own tools, and leave the project task for later.
+4. **A try.** This is a small task off the page. If it asks for a few lines, the boxes are under the step on the route page. Then tick it there or on this tab.
+5. **The look back.** Fill in three short boxes under the step on the route page: what made sense, what did not, and one question. They save themselves in My answers, in the app. Then tick the step.
 
 **Done when:** every step of the week shows a tick. If a week runs over, start next week from the first open step. The dates are a guide, not a judge.
 
@@ -124,7 +124,7 @@ This is the last week. Look back at what you did. Take what worked forward. Deci
 
 ## Ship log: one line every Sunday {#ship-log}
 
-Keep the log wherever you write every day. The easiest place is the Note field of the week on the plan. Your notepad, a private note or a `SHIPLOG.md` file also work. It looks like this:
+Keep the log wherever you write every day. The easiest place is the Note field of the week on the plan. A private note or a `SHIPLOG.md` file also work. It looks like this:
 
 ```
 2026-10-25  W1  Start here, the preface and book chapters 1-2. First three lines.

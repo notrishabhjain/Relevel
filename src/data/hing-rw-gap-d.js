@@ -8,8 +8,6 @@ Object.assign(window.HING = window.HING || {}, {
     'Hindi aur English mein tokens gin kar dekhiye',
   'One real conversation':
     'Ek asli baatcheet',
-  'Pick one person who handles other people’s personal details at work. Ask two questions from Chapter A3 about the last time the problem happened. Write five lines of notes in a folder called research.':
-    'Ek aise insaan ko chuniye jo kaam par doosron ki nijee jaankari sambhalta hai. Chapter A3 ke do sawaal poochhiye, us pichhli baar ke baare mein jab yeh problem hui. Research naam ke folder mein paanch lines ke notes likhiye.',
   'A hiring manager wants an objective with three results and a short spec. These are your first two pieces of paper in product language.':
     'Hiring manager ek objective teen results ke saath aur ek chhota spec dekhna chahta hai. Product ki bhasha mein yeh aapke pehle do kaagaz hain.',
   'Three postings, one table, a first door':
@@ -24,8 +22,6 @@ Object.assign(window.HING = window.HING || {}, {
     'Kai roles poochhte hain ki model kab use nahi karna. Ek pattern rule jo kuch cases mein model se behtar nikla, aapka udaaharan hai.',
   'One government project, in product words':
     'Ek sarkari project, product ki bhasha mein',
-  'Take one project you delivered. Write three lines in your decision log. The date you promised becomes the outcome you promised. The scope you delivered becomes the number that moved. The risk you escalated becomes the kill criterion you would have written.':
-    'Apna delivered ek project lijiye. Decision log mein teen lines likhiye. Jo taareekh aapne di thi woh jo outcome aapne diya ban jaati hai. Jo scope aapne deliver kiya woh jo number hila ban jaata hai. Jo risk aapne escalate kiya woh woh kill criterion ban jaata hai jo aap likhte.',
   'A consulting firm wants a case study with real numbers. Your findings page is the first one, and it is public.':
     'Consulting firm asli numbers wala case study chahti hai. Aapka findings page pehla hai, aur woh public hai.',
   'Publish findings v0, and make the repository public':

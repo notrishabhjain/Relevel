@@ -2621,3 +2621,21 @@ button.primary,.btnlink,a.btnlink,.lnext,.lfinish,.tr-go,.nbgo,.lnav .lnext,.lna
 .atbadge{background:color-mix(in srgb,var(--pc) 70%,#000)}
 .atplbl b,a[title^="Pass "]>b{color:color-mix(in srgb,var(--pc) 68%,#000)!important}
 :root[data-theme="dark"] .atplbl b,:root[data-theme="dark"] a[title^="Pass "]>b{color:color-mix(in srgb,var(--pc) 60%,#fff)!important}
+
+/* ============ one shape for every question (Dec 2026) ============ */
+.cpk{font-family:var(--sans)!important;text-transform:none!important;letter-spacing:0!important;font-size:.8rem!important;font-weight:600;border-radius:99px;padding:.15rem .7rem}
+.cphead{align-items:center}.cpn{font-size:.82rem;color:var(--ink-2)}
+.askwho{font-size:.82rem;padding:.2rem .7rem;border-radius:99px;background:var(--sunk);color:var(--ink)}
+.askbg{color:var(--ink-2);font-size:.98rem;margin:0 0 .6rem}.ask .cpq{font-weight:600;font-size:1.08rem;color:var(--ink)}
+.askf{display:grid;gap:.9rem;margin:.6rem 0}label.wrl{display:grid;gap:.3rem;margin:0;font:inherit;text-transform:none;letter-spacing:0;color:var(--ink)}
+.wrn{font:600 .92rem/1.4 var(--sans)}.askf textarea{width:100%;margin:0;font:1rem/1.5 var(--sans);min-height:2.9rem}
+.wrfold{border:1px solid var(--rule);border-radius:10px;background:var(--raised);margin:.6rem 0;padding:0 1rem}.wrfold>summary{padding:.7rem 0;cursor:pointer}
+.askgo{margin:.5rem 0;font-size:.86rem;color:var(--ink-2)}.askex{font-size:.9rem;color:var(--ink-2)}
+.askdo,.askstep{margin:.8rem 0;border:1px solid var(--rule);border-radius:10px;padding:.2rem .9rem;background:var(--raised)}
+.askdo>summary,.askstep>summary,.decnew>summary{cursor:pointer;padding:.55rem 0;font-weight:600}
+.lesson .chead{padding-bottom:1rem;margin-bottom:1rem}
+.bridge{margin:.6rem 0 .8rem;padding:.65rem 1rem;border-radius:var(--r);background:var(--accent-wash);border:1px solid var(--rule-soft)}
+.bridge p{margin:.2rem 0;line-height:1.5;font-size:.98rem}
+.answtools{margin:1rem 0 1.4rem}.answ>summary{list-style:none}.answt{display:block;font-weight:600}.answp{display:block;font-size:.88rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.answb{padding:.4rem 0 .8rem}ul.answb{padding-left:1.2rem}.decbig{margin-top:2.4rem;border-top:1px solid var(--rule);padding-top:1rem}
+.decentry>summary{display:flex;gap:.8rem;align-items:baseline}.decentry .logwhen{white-space:nowrap;font-size:.8rem}.decentry .logtitle{font-weight:600;min-width:0}

@@ -154,10 +154,6 @@ Object.assign(window.HING = window.HING || {}, {
     "Iska output kisi insaan ke pehle jaanche bina janta tak pahunchta hai.",
   "It moves to a new model, a new vendor or a new country for the data.":
     "Yeh naye model, naye vendor ya data ke liye naye desh par jaata hai.",
-  "Fill in the four AI jobs for your own project. For each one, name the accountable person by role, and one person who is responsible.":
-    "Apne project ke liye chaar AI kaam bhariye. Har ek ke liye jawaabdeh insaan ka role, aur ek zimmedar insaan ka naam likhiye.",
-  "Golden dataset: A = … , R = … . Eval sign-off: A = … . Upgrade regressions: … . Kill switch: …":
-    "Golden dataset: A = … , R = … . Eval sign-off: A = … . Upgrade regressions: … . Kill switch: …",
   "If one person is accountable for all four, the table is a wish, not a plan. If nobody is named for the kill switch, write that down as your biggest risk.":
     "Agar ek hi insaan chaaron ke liye jawaabdeh hai, to table ek ichchha hai, plan nahi. Agar kill switch ke liye koi naam nahi hai, to use apna sabse bada khatra likhiye.",
   "What you have learned":
@@ -252,10 +248,6 @@ Object.assign(window.HING = window.HING || {}, {
     "Kill-criterion log",
   "Keep a short log of every idea you stopped: the question, the result, the date and what you learned. It turns a stopped idea into evidence, and it stops the same idea coming back every quarter.":
     "Har roke gaye idea ka chhota log rakhiye: sawaal, nateeja, taareekh aur aapne kya seekha. Yeh roke gaye idea ko saboot bana deta hai, aur usi idea ko har quarter wapas aane se rokta hai.",
-  "Write a spike card for the idea you brought: the question, the time box, the threshold, the kill criterion, and what happens in the grey zone.":
-    "Jo idea aap laaye, uske liye spike card likhiye: sawaal, samay-seema, threshold, kill criterion, aur dhoondhle kshetra mein kya hota hai.",
-  "Question: … ? Time box: … days. Yes if ≥ … . Stop if < … . Grey zone: …":
-    "Sawaal: … ? Samay-seema: … din. Haan agar ≥ … . Rukiye agar < … . Dhoondhla kshetra: …",
   "If your threshold has no number, the spike cannot end. If your kill criterion is “we will discuss”, it will never be used.":
     "Agar aapke threshold mein number nahi hai, to spike khatam nahi ho sakta. Agar aapka kill criterion “hum charcha karenge” hai, to woh kabhi use nahi hoga.",
   "When nobody knows if something is possible, run a spike: one question, a time box, a threshold and a kill criterion, all written first. Estimate with a range and a confidence. Promise learning for experiments and results for delivery work. And log what you stop, so stopping counts.":
@@ -346,10 +338,6 @@ Object.assign(window.HING = window.HING || {}, {
     "<strong>Quality bina awaaz ke khisakegi.</strong> Users naye tarah ka text bhejna shuru karte hain, aur score dheere dheere girta hai. Koi nahi dekhta jab tak koi cheez use naape nahi.",
   "<strong>Your test set will go stale.</strong> Refresh it on a schedule, such as every month, with new real cases from the traces.":
     "<strong>Aapka test set purana padega.</strong> Ise ek schedule par taaza kijiye, jaise har mahine, traces se naye asli cases ke saath.",
-  "Your provider says your model will be retired in 90 days. Write the first five lines of your model-migration checklist.":
-    "Aapka provider kehta hai ki aapka model 90 din mein retire hoga. Apni model-migration checklist ki pehli paanch lines likhiye.",
-  "1. Pick the candidate model … 2. Run the golden dataset … 3. …":
-    "1. Candidate model chuniye … 2. Golden dataset chalaiye … 3. …",
   "Good checklists include the prompt, not only the model: a new model often needs the prompt adjusted. They also set a date to switch that leaves time for a canary, well before the old model stops.":
     "Achhi checklists mein sirf model nahi, prompt bhi hota hai: naye model ko aksar prompt mein badlaav chahiye. Woh badalne ki aisi taareekh bhi tay karti hain jo canary ke liye samay chhode, purane model ke rukne se kaafi pehle.",
   "Most AI work is brownfield: a new part in an old system. Connect through one narrow door, read before you write, and respect the old limits. Roll out through shadow mode and a canary, always with a switch and a fallback. Then plan day 2: model retirements, silent drift and test-set refreshes.":
@@ -424,10 +412,6 @@ Object.assign(window.HING = window.HING || {}, {
     "Faisla likhiye",
   "A tool-choice decision record is a short note: the job, the options you measured, the numbers, the choice, and what would make you choose again. The last line matters most. “If the model’s price halves” or “if the error rate on rules passes 5%” turns a decision into one you can check later.":
     "Tool-choice decision record ek chhota note hai: kaam, aapke naape vikalp, numbers, chunaav, aur kya cheez aapko dobara chunne par majboor karegi. Aakhri line sabse zyada maayne rakhti hai. “Agar model ka daam aadha ho jaaye” ya “agar rules ki galti ki dar 5% paar kare” ek faisle ko aisa bana deta hai jise baad mein jaancha ja sake.",
-  "Pick one job in your project. Write which of the three tools you would use, the number that decided it, and what would make you change your mind.":
-    "Apne project ka ek kaam chuniye. Likhiye ki teenon mein se kaunsa tool use karenge, kaunse number ne faisla kiya, aur kya cheez aapka mann badlegi.",
-  "Job: … Tool: … Because: … on … cases. Revisit if: …":
-    "Kaam: … Tool: … Kyunki: … cases par … . Dobara dekhiye agar: …",
   "If you could not name a number, you have not measured yet. Run the cheapest option on your golden dataset first: it sets the bar the others must beat.":
     "Agar aap number nahi bata paaye, to aapne abhi naapa nahi hai. Pehle sabse sasta vikalp apne golden dataset par chalaiye: woh seema tay karta hai jise baaki ko paar karna hai.",
   "Rules are cheap, fast and explainable, and right for fixed formats. Classical ML is right for sorting into known groups when you have many labelled examples. A language model is right for messy language, at a higher cost. Use them together, rules first. Choose RAG for missing facts and fine-tuning for wrong habits. And write down what would change your choice.":
@@ -800,10 +784,6 @@ Object.assign(window.HING = window.HING || {}, {
     "<strong>Sarkari gates</strong> C7 se: har gate apne maalik ke saath, pehle hafte se book.",
   "A delivery plan is judged by its weakest gate. Read it as the auditor would, and fix the gate you would fail first.":
     "Delivery plan apne sabse kamzor gate se aanka jaata hai. Ise auditor ki tarah padhiye, aur woh gate theek kijiye jismein aap pehle fail honge.",
-  "Read your plan as a sceptical finance secretary. Write the one question you are most afraid they will ask, and your answer with evidence.":
-    "Apna plan ek shakki finance secretary ki tarah padhiye. Woh ek sawaal likhiye jiske poochhe jaane se aap sabse zyada darte hain, aur saboot ke saath apna jawaab.",
-  "Their question: … My answer: … The evidence: …":
-    "Unka sawaal: … Mera jawaab: … Saboot: …",
   "If your answer has no number in it, the evidence is missing. Go back to the template that should hold it.":
     "Agar aapke jawaab mein koi number nahi hai, to saboot gayab hai. Us template par wapas jaaiye jismein woh hona chahiye.",
   "Track C was the project half of the course: phases and owners, spikes, rollout into old systems, the right tool, buying, people in the loop, incidents, and government gates. The delivery plan puts them on one page that a department can approve, fund and audit.":

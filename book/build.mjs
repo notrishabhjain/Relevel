@@ -257,7 +257,7 @@ const UI = {
     welcomeLine: 'The whole course as {n} short stories. Read one here, then practise it in the app.', wordsSub: 'Plain meanings, in the order you meet them.',
     askTitle: 'Three questions to ask your team', askSub: 'From app chapter {n}. Take them to work on Monday.', byGoal: 'Read by goal', byGoalSub: 'Short on time? Each path is a shorter way through the same chapters. The app has a placement quiz to help you choose.', byGoalApp: 'Paths and the placement quiz in the app',
     askTutor: 'Ask the AI tutor about this', fiveMin: 'Start with just 5 minutes', achieve: 'Your level and certificate',
-    inapp: 'The same ideas, with the work to do, in the course app', retells: 'Retells app chapter', retellsMany: 'Retells app chapters', and: 'and', before: 'Before', next: 'Next', search: 'Find a story or a word',
+    nowYou: 'Now you', inapp: 'That was the team. Next, you do it yourself, on the same project', retells: 'Retells app chapter', retellsMany: 'Retells app chapters', and: 'and', before: 'Before', next: 'Next', search: 'Find a story or a word',
     searchNone: 'Nothing matches that.', read: 'read', ofN: 'of', chaptersRead: 'stories read', preface: 'Preface', afterword: 'Afterword',
     glossary: 'Words, in plain language', glossaryDek: n => `Every word the book teaches, in alphabetical order, with the story that first explains it. ${n} words.`,
     glossaryShort: 'Every word the book teaches, with the story that explains it.', chapterWord: 'Chapter', chapters: 'chapters', approx: 'about', k: 'k words',
@@ -276,7 +276,7 @@ const UI = {
     welcomeLine: 'Poora course {n} chhoti kahaniyon mein. Yahan ek padhiye, phir app mein uski practice kijiye.', wordsSub: 'Saral matlab, usi kram mein jis kram mein aap inse milenge.',
     askTitle: 'Apni team se poochhne ke teen sawaal', askSub: 'App ke chapter {n} se. Somvaar ko inhe kaam par le jaaiye.', byGoal: 'Lakshya ke hisaab se padhiye', byGoalSub: 'Samay kam hai? Har path unhi chapters se guzarne ka chhota raasta hai. App mein chunne mein madad ke liye ek placement quiz hai.', byGoalApp: 'App mein paths aur placement quiz',
     askTutor: 'AI tutor se iske baare mein poochhiye', fiveMin: 'Bas 5 minute se shuru kijiye', achieve: 'Aapka level aur certificate',
-    inapp: 'Yahi ideas, kaam ke saath, course app mein', retells: 'App ka yeh chapter is kahani mein hai:', retellsMany: 'App ke yeh chapters is kahani mein hain:', and: 'aur', before: 'Pichhla', next: 'Agla', search: 'Kahani ya shabd dhoondhiye',
+    nowYou: 'Ab aap', inapp: 'Yeh team ka kaam tha. Ab aap khud kijiye, usi project par', retells: 'App ka yeh chapter is kahani mein hai:', retellsMany: 'App ke yeh chapters is kahani mein hain:', and: 'aur', before: 'Pichhla', next: 'Agla', search: 'Kahani ya shabd dhoondhiye',
     searchNone: 'Kuch nahi mila.', read: 'padha', ofN: 'mein se', chaptersRead: 'kahaniyan padhi gayi', preface: 'Shuruaat se pehle', afterword: 'Aakhri baat',
     glossary: 'Shabd, saral bhasha mein', glossaryDek: n => `Kitaab mein sikhaaye gaye har shabd ka matlab, alphabet ke kram mein, us kahani ke saath jahan woh pehli baar samjhaya gaya. Kul ${n} shabd.`,
     glossaryShort: 'Kitaab ke har shabd ka saral matlab, kahani ke saath.', chapterWord: 'Chapter', chapters: 'chapter', approx: 'lagbhag', k: ' hazaar shabd',
@@ -428,7 +428,7 @@ ${parts.join('\n')}
     return `<p class="retells">${ids.length === 1 ? ui.retells : ui.retellsMany} ${list}</p>`;
   };
   const courseLine = ids => ids && ids.length
-    ? `<aside class="inapp"><span class="lead">${ui.inapp}</span><span class="chips">${ids.map(id => `<a href="${appUrl}#/ch/${id}">${esc(opts.courseTitle ? (opts.courseTitle(id) || id) : id)}<span aria-hidden="true"> →</span></a>`).join('')}</span><span class="keep"><a href="${appUrl}#/tutor/${ids[0]}">${ui.askTutor}</a> · <a href="${appUrl}#/focus">${ui.fiveMin}</a> · <a href="${appUrl}#/rewards">${ui.achieve}</a></span></aside>` : '';
+    ? `<aside class="inapp"><span class="lead">${ui.inapp}</span>${opts.you && opts.you(ids[0]) ? `<span class="nowyou"><b>${ui.nowYou}:</b> ${esc(ids.map(opts.you).filter(Boolean).join(' '))}</span>` : ''}<span class="chips">${ids.map(id => `<a href="${appUrl}#/ch/${id}">${esc(opts.courseTitle ? (opts.courseTitle(id) || id) : id)}<span aria-hidden="true"> →</span></a>`).join('')}</span><span class="keep"><a href="${appUrl}#/tutor/${ids[0]}">${ui.askTutor}</a> · <a href="${appUrl}#/focus">${ui.fiveMin}</a> · <a href="${appUrl}#/rewards">${ui.achieve}</a></span></aside>` : '';
   const wordsBox = terms => terms.length ? `<aside class="wordsbox" aria-label="${ui.words}"><h2>${ui.words}</h2><p class="sub">${ui.wordsSub}</p><dl>${
     terms.map(t => `<div><dt id="w-${slugify(t.term)}">${esc(t.term)}</dt><dd>${inline(t.plain)}</dd></div>`).join('')}</dl></aside>` : '';
 
