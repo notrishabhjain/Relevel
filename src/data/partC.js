@@ -42,7 +42,7 @@ window.PART8 = [
    [
     "c",
     "Before you start",
-    "This chapter is part of Track C, AI project and delivery. It is optional. It has no code. Keep your Chapter 17 system card and your Chapter 18 spec open, because you will add to both."
+    "This chapter is part of Track C, AI project and delivery. It is on the main route. It has no code. Keep your Chapter 17 system card and your Chapter 18 spec open, because you will add to both."
    ],
    [
     "p",
@@ -260,6 +260,7 @@ window.PART8 = [
     "Build it",
     "Use the AI RACI & Review Board template on the Workbench. Short version for the route, about 20 minutes: steps 1, 3 and 4."
    ],
+   ["q", "I667"],
    [
     "h",
     "What you have learned"
@@ -391,7 +392,7 @@ window.PART8 = [
    [
     "c",
     "Before you start",
-    "Track C, optional, no code. Bring one AI idea your team is unsure about: something that might not be possible with today’s models or data."
+    "Track C, AI project and delivery. No code. Bring one AI idea your team is unsure about: something that might not be possible with today’s models or data."
    ],
    [
     "p",
@@ -522,6 +523,8 @@ window.PART8 = [
     "Build it",
     "Use the Spike card template on the Workbench. Short version for the route, about 20 minutes: steps 1, 2 and 4."
    ],
+   ["q", "I665"],
+   ["q", "I666"],
    [
     "h",
     "What you have learned"
@@ -653,7 +656,7 @@ window.PART8 = [
    [
     "c",
     "Before you start",
-    "Track C, optional, no code. Think of one real system your tool would have to plug into: a portal, a case database or a ticketing tool."
+    "Track C, AI project and delivery. No code. Think of one real system your tool would have to plug into: a portal, a case database or a ticketing tool."
    ],
    [
     "p",
@@ -772,6 +775,8 @@ window.PART8 = [
     "Build it",
     "Use the Integration and rollout plan template on the Workbench. Short version for the route, about 25 minutes: steps 1, 2 and 4."
    ],
+   ["q", "I668"],
+   ["q", "I669"],
    [
     "h",
     "What you have learned"
@@ -934,6 +939,10 @@ window.PART8 = [
      "then": "“We used an LLM” is not a reason. “It beat the cheaper option by this much on our cases” is."
     }
    ],
+   ["h", "When the job is to put things in order"],
+   ["p", "Many jobs are not questions at all. Which five schemes should this farmer see first? Which case should an officer open next? This is <strong>ranking</strong>, and when the order depends on the person it is called recommendation. Classical machine learning has done it well for twenty years. It is fast, cheap and learns from clicks."],
+   ["p", "You score a ranking by its top, because few people scroll. <strong>Precision at 5</strong> asks how many of the first five were useful. A second score, NDCG, also gives more credit when the best item comes first. Then an A/B test says whether people did better, not only clicked more."],
+   ["key", "Let classical ranking choose the order. Use a language model to explain it, or to read messy text before it."],
    [
     "h",
     "RAG or fine-tuning"
@@ -1096,7 +1105,6 @@ window.PART8 = [
   "curriculumTier": "selective",
   "phase": 6,
   "prerequisites": [
-   "c4",
    "ch185"
   ],
   "nextUnits": [
@@ -1128,7 +1136,7 @@ window.PART8 = [
    [
     "c",
     "Before you start",
-    "Track C, optional, no code. Bring your golden dataset from earlier chapters. In this chapter it becomes your most useful buying tool."
+    "Track C, AI project and delivery. No code. Bring your golden dataset from earlier chapters. In this chapter it becomes your most useful buying tool."
    ],
    [
     "p",
@@ -1269,6 +1277,9 @@ window.PART8 = [
     "Build it",
     "Use the RFP, SOW and SLA clause library template on the Workbench. Short version for the route, about 25 minutes: steps 1 and 3."
    ],
+   ["q", "I670"],
+   ["q", "I671"],
+   ["q", "I672"],
    [
     "h",
     "What you have learned"
@@ -1399,7 +1410,7 @@ window.PART8 = [
    [
     "c",
     "Before you start",
-    "Track C, optional, no code. Keep your C3 rollout plan open; this chapter runs the system after it is live."
+    "Track C, AI project and delivery. No code. Keep your C3 rollout plan open; this chapter runs the system after it is live."
    ],
    [
     "h",
@@ -1534,6 +1545,9 @@ window.PART8 = [
     "Build it",
     "Use the HITL operating procedure template on the Workbench. Short version for the route, about 25 minutes: steps 1 and 3."
    ],
+   ["q", "I673"],
+   ["q", "I674"],
+   ["q", "I675"],
    [
     "h",
     "What you have learned"
@@ -1664,7 +1678,7 @@ window.PART8 = [
    [
     "c",
     "Before you start",
-    "Track C, optional, no code. This chapter is about India’s central and state government. Rules differ between departments, so treat it as a map of what to ask, not as legal advice."
+    "Track C, AI project and delivery. No code. This chapter is about India’s central and state government. Rules differ between departments, so treat it as a map of what to ask, not as legal advice."
    ],
    [
     "p",

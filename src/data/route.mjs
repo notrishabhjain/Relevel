@@ -7,7 +7,8 @@
      read     a book chapter (or half of one); done when the book has ticked it
      try      a small task off the page; done when ticked
      look     the weekly look back; done when ticked
-   The route follows the book's order. Each book chapter (the story) is followed
+   The route follows the book's order, except that the three delivery stories
+   (48 to 50) sit with the weeks they belong to. Each book chapter is followed
    in the same week by the course chapter(s) that practise it. */
 
 export const START = '2026-10-19';
@@ -18,15 +19,15 @@ export const START = '2026-10-19';
    exists; the experienced route already includes Track C (null until built). */
 export const COUNTS = {
  "weeks": 28,
- "steps": 170,
+ "steps": 180,
  "appChapters": 79,
  "bookChapters": 50,
  "routes": {
   "full": {
    "coreWeeks": 28,
-   "withTrackCWeeks": 34,
+   "withTrackCWeeks": 30,
    "hours": {
-    "avg": 3,
+    "avg": 3.5,
     "max": 5.5
    }
   },
@@ -35,7 +36,7 @@ export const COUNTS = {
    "includesTrackC": true,
    "hours": {
     "avg": 4.5,
-    "max": 8
+    "max": 8.5
    }
   }
  }
@@ -124,7 +125,7 @@ export const WEEKS = [
   "light": false,
   "why": "Last week you named a problem. This week you test if it is worth building. First you see how products win. Then you learn to ask people what really happened.",
   "job": "Product-sense rounds ask how you know users have the problem. This week you practise asking what they really did.",
-  "mins": 76,
+  "mins": 77,
   "steps": [
    {
     "id": "b:02-four-questions-before-building.html",
@@ -153,7 +154,7 @@ export const WEEKS = [
     "n": 3,
     "title": "Asking About Yesterday",
     "titleHi": "Kal Ke Baare Mein Poochhna",
-    "mins": 11,
+    "mins": 12,
     "what": "Read the story. The page ticks itself when you reach the end."
    },
    {
@@ -195,7 +196,7 @@ export const WEEKS = [
   "light": false,
   "why": "You know who has the problem. Now you look at who else helps them, and how many people they are. Then you choose the one thing to do first.",
   "job": "Consulting and public-sector roles ask for a market size and a clear list of what not to do. You make both for your own project.",
-  "mins": 105,
+  "mins": 108,
   "steps": [
    {
     "id": "b:04-who-else-is-standing-here.html",
@@ -204,7 +205,7 @@ export const WEEKS = [
     "n": 4,
     "title": "Who Else Is Standing Here",
     "titleHi": "Yahan Aur Kaun Khada Hai",
-    "mins": 11,
+    "mins": 12,
     "what": "Read the story. The page ticks itself when you reach the end."
    },
    {
@@ -233,7 +234,7 @@ export const WEEKS = [
     "n": 5,
     "title": "Choosing What Not to Do",
     "titleHi": "Kya Nahi Karna Hai, Yeh Chunna",
-    "mins": 9,
+    "mins": 11,
     "what": "Read the story. The page ticks itself when you reach the end."
    },
    {
@@ -275,7 +276,7 @@ export const WEEKS = [
   "light": false,
   "why": "You have made your choice. Now you turn it into a plan people can believe. You also write a spec, so someone else could build from it. That finishes the product half. Next week you meet the machine.",
   "job": "A hiring manager wants an objective with three results and a short spec. These are your first two pieces of paper in product language.",
-  "mins": 104,
+  "mins": 106,
   "steps": [
    {
     "id": "b:06-a-plan-others-can-believe.html",
@@ -304,7 +305,7 @@ export const WEEKS = [
     "n": 7,
     "title": "Writing It Down So Others Can Build It",
     "titleHi": "Likh Kar Rakhna Taaki Doosre Bana Sakein",
-    "mins": 12,
+    "mins": 14,
     "what": "Read the story. The page ticks itself when you reach the end."
    },
    {
@@ -689,7 +690,7 @@ export const WEEKS = [
   "n": 10,
   "start": "2026-12-21",
   "dates": "21 Dec – 27 Dec",
-  "title": "Holiday week, light: finding by meaning",
+  "title": "A light week: finding by meaning",
   "ship": "You try search by meaning on your own pieces of text.",
   "how": [
    "first-pass"
@@ -731,7 +732,7 @@ export const WEEKS = [
   "n": 11,
   "start": "2026-12-28",
   "dates": "28 Dec – 3 Jan 2027",
-  "title": "Holiday week, light: how good is good",
+  "title": "A light week: how good is good",
   "ship": "The scoreboard: words against meaning, with a note on whether to ship.",
   "how": [
    "first-pass"
@@ -1166,15 +1167,15 @@ export const WEEKS = [
   "n": 17,
   "start": "2027-02-08",
   "dates": "8 Feb – 14 Feb",
-  "title": "The rules, and the spec",
-  "ship": "A system card. And a requirements document that still works when you change the model.",
+  "title": "The rules, the spec, and who owns what",
+  "ship": "A system card. A requirements document that still works when you change the model. And one kill criterion.",
   "how": [
    "first-pass"
   ],
   "light": false,
-  "why": "You now have quality, cost and data rules in hand. So you can write down what the system must do. You also write who is responsible when it is wrong. The spec in A7 gets its AI version.",
+  "why": "You now have quality, cost and data rules in hand. So you can write down what the system must do, and who is responsible when it is wrong. Then the delivery half of the job begins: the phases of an AI project, and when to stop one.",
   "job": "Governance is on every consulting posting. The system card is what you would hand a ministry’s review committee.",
-  "mins": 137,
+  "mins": 214,
   "steps": [
    {
     "id": "b:29-rules-risk-and-responsibility.html",
@@ -1215,6 +1216,34 @@ export const WEEKS = [
     "what": "Read the chapter and answer the boxes. Run its hands-on steps. Then do the short version of its project task: a few lines, not the whole build. At the end, press “Mark chapter complete”."
    },
    {
+    "id": "b:48-the-department-wants-it-too.html",
+    "kind": "read",
+    "book": "48-the-department-wants-it-too.html",
+    "n": 48,
+    "title": "The Department Wants It Too",
+    "titleHi": "Vibhaag Ko Bhi Chahiye",
+    "mins": 7,
+    "what": "Read the story. The page ticks itself when you reach the end."
+   },
+   {
+    "id": "c:c1",
+    "kind": "chapter",
+    "ch": "c1",
+    "num": "C1",
+    "title": "The AI project lifecycle: phases, gates and who owns what",
+    "mins": 35,
+    "what": "Read the chapter and answer the boxes. Then press “Mark chapter complete”. The project task is optional. Keep it for later."
+   },
+   {
+    "id": "c:c2",
+    "kind": "chapter",
+    "ch": "c2",
+    "num": "C2",
+    "title": "Discovery spikes and kill criteria: planning work that may not work",
+    "mins": 35,
+    "what": "Read the chapter and answer the boxes. Then press “Mark chapter complete”. The project task is optional. Keep it for later."
+   },
+   {
     "id": "t:review-17",
     "kind": "look",
     "title": "Look back",
@@ -1233,9 +1262,9 @@ export const WEEKS = [
    "first-pass"
   ],
   "light": false,
-  "why": "The spec raises two decisions that stay yours. Do you build, buy or train? And what does the product do when the model is wrong? Then you plan how to prove it helps. That closes Parts I to IV.",
+  "why": "The spec raises two decisions that stay yours. Do you build, buy or train, and how do you buy well? And what does the product do when the model is wrong? Then you plan how to prove it helps. That closes Parts I to IV.",
   "job": "Build or buy is the first question a ministry or a client asks. You make the call and defend it.",
-  "mins": 230,
+  "mins": 265,
   "steps": [
    {
     "id": "b:31-build-buy-or-teach-it.html",
@@ -1255,6 +1284,15 @@ export const WEEKS = [
     "title": "Build or buy: comparing a vendor with your own build",
     "mins": 45,
     "what": "Read the chapter and answer the boxes. Run its hands-on steps. Then do the short version of its project task: a few lines, not the whole build. At the end, press “Mark chapter complete”."
+   },
+   {
+    "id": "c:c5",
+    "kind": "chapter",
+    "ch": "c5",
+    "num": "C5",
+    "title": "Buying AI: the RFP, the SOW and the SLA",
+    "mins": 35,
+    "what": "Read the chapter and answer the boxes. Then press “Mark chapter complete”. The project task is optional. Keep it for later."
    },
    {
     "id": "c:ch19",
@@ -1607,9 +1645,9 @@ export const WEEKS = [
    "mock-interviews"
   ],
   "light": false,
-  "why": "You assume the worst about the model. Then you write the spec, and the decision pack that the capstone will be judged against.",
+  "why": "You assume the worst about the model. Then you write the spec, the decision pack that the capstone will be judged against, and a rollout in safe steps.",
   "job": "The case or PRD round gives you a prompt and a clock. The risk register, the spec and the decision pack are your practice.",
-  "mins": 300,
+  "mins": 341,
   "steps": [
    {
     "id": "b:39-assuming-the-worst.html",
@@ -1637,7 +1675,7 @@ export const WEEKS = [
     "n": 40,
     "title": "A Product, Not a Demo",
     "titleHi": "Ek Product, Demo Nahi",
-    "mins": 12,
+    "mins": 13,
     "what": "Read the story. The page ticks itself when you reach the end."
    },
    {
@@ -1657,6 +1695,15 @@ export const WEEKS = [
     "title": "Production architecture, delivery and vendor strategy",
     "mins": 70,
     "what": "Read the chapter and answer the boxes. Run its hands-on steps. Then do the short version of its project task: a few lines, not the whole build. At the end, press “Mark chapter complete”."
+   },
+   {
+    "id": "c:c3",
+    "kind": "chapter",
+    "ch": "c3",
+    "num": "C3",
+    "title": "Rollout and Day-2 operations: adding AI to systems that already exist",
+    "mins": 40,
+    "what": "Read the chapter and answer the boxes. Then press “Mark chapter complete”. The project task is optional. Keep it for later."
    },
    {
     "id": "t:aloud-2",
@@ -1776,9 +1823,9 @@ export const WEEKS = [
    "portfolio-site"
   ],
   "light": false,
-  "why": "You have a shipped product. Now come the questions a client or a ministry asks next. Who pays for it? How do people find it and stay? How will you know it works? This is a first pass. The long builds can wait for May.",
+  "why": "You have a shipped product. Now come the questions a client or a ministry asks next. Who pays for it? How do people find it and stay? How will you know it works? And who acts on the night it goes wrong? This is a first pass. The long builds can wait until after the route.",
   "job": "Consulting and public-sector roles ask who pays and how you would measure success. This week you can answer both for your own project.",
-  "mins": 243,
+  "mins": 293,
   "steps": [
    {
     "id": "b:42-who-pays-and-how-much.html",
@@ -1787,7 +1834,7 @@ export const WEEKS = [
     "n": 42,
     "title": "Who Pays, and How Much",
     "titleHi": "Kaun Paisa Deta Hai, Aur Kitna",
-    "mins": 12,
+    "mins": 13,
     "what": "Read the story. The page ticks itself when you reach the end."
    },
    {
@@ -1827,7 +1874,7 @@ export const WEEKS = [
     "n": 44,
     "title": "Counting What Matters",
     "titleHi": "Jo Maayne Rakhta Hai Use Ginna",
-    "mins": 10,
+    "mins": 11,
     "what": "Read the story. The page ticks itself when you reach the end."
    },
    {
@@ -1877,7 +1924,7 @@ export const WEEKS = [
     "n": 46,
     "title": "Real People, Real Use",
     "titleHi": "Asli Log, Asli Use",
-    "mins": 11,
+    "mins": 12,
     "what": "Read the story. The page ticks itself when you reach the end."
    },
    {
@@ -1889,6 +1936,25 @@ export const WEEKS = [
     "mins": 20,
     "firstPass": true,
     "what": "First pass: read the chapter and answer the boxes. Then press “Mark chapter complete”. The long “Build it” part is optional. Keep it for later."
+   },
+   {
+    "id": "b:49-the-night-it-leaked.html",
+    "kind": "read",
+    "book": "49-the-night-it-leaked.html",
+    "n": 49,
+    "title": "The Night It Leaked",
+    "titleHi": "Woh Raat Jab Leak Hua",
+    "mins": 7,
+    "what": "Read the story. The page ticks itself when you reach the end."
+   },
+   {
+    "id": "c:c6",
+    "kind": "chapter",
+    "ch": "c6",
+    "num": "C6",
+    "title": "People in the loop, and incident operations",
+    "mins": 40,
+    "what": "Read the chapter and answer the boxes. Then press “Mark chapter complete”. The project task is optional. Keep it for later."
    },
    {
     "id": "t:portfolio",
@@ -1917,10 +1983,29 @@ export const WEEKS = [
    "portfolio-site"
   ],
   "light": false,
-  "why": "The business side is now in view. This week turns the project into proof for the job. You see what ten postings ask for. You write a case study with your numbers. And you put both on one page.",
+  "why": "The business side is now in view. First you see how AI gets delivered in government, because that door is open to you. Then this week turns the project into proof for the job. You see what ten postings ask for. You write a case study with your numbers. And you put both on one page.",
   "job": "A recruiter reads one page. The matrix shows that you know what the role asks. The case study shows a number you moved.",
-  "mins": 280,
+  "mins": 331,
   "steps": [
+   {
+    "id": "b:50-the-file-that-moves.html",
+    "kind": "read",
+    "book": "50-the-file-that-moves.html",
+    "n": 50,
+    "title": "The File That Moves",
+    "titleHi": "Woh File Jo Aage Badhti Hai",
+    "mins": 6,
+    "what": "Read the story. The page ticks itself when you reach the end."
+   },
+   {
+    "id": "c:c7",
+    "kind": "chapter",
+    "ch": "c7",
+    "num": "C7",
+    "title": "Delivering AI in government",
+    "mins": 45,
+    "what": "Read the chapter and answer the boxes. Then press “Mark chapter complete”. The project task is optional. Keep it for later."
+   },
    {
     "id": "b:47-the-job.html",
     "kind": "read",
@@ -1977,8 +2062,8 @@ export const WEEKS = [
   "n": 28,
   "start": "2027-04-26",
   "dates": "26 Apr – 2 May 2027",
-  "title": "Interviews",
-  "ship": "Practice answers recorded. A timed build recorded. A review of the 28 weeks.",
+  "title": "The exit test, and interviews",
+  "ship": "The exit test done and your certificate claimed. Practice answers recorded. A timed build recorded. A review of the 28 weeks.",
   "how": [
    "mock-interviews",
    "retro"
@@ -1986,8 +2071,16 @@ export const WEEKS = [
   "light": false,
   "why": "Everything is written down. This last week is for saying it aloud against a clock. Then you look back over the 28 weeks and decide what comes next.",
   "job": "Interviews test whether you can tell your story aloud and build while talking. You practise both. Then you set the loop that keeps you current after the route.",
-  "mins": 230,
+  "mins": 250,
   "steps": [
+   {
+    "id": "t:exit-test",
+    "kind": "try",
+    "title": "The exit test, and your certificate",
+    "mins": 20,
+    "app": "#/evidence#exit-test",
+    "what": "Go through the thirteen abilities in the final exit test. Tick only what you could do in front of a stranger. Then open the certificate page. It lists what is still missing, and it issues your certificate when the evidence is there."
+   },
    {
     "id": "t:interviews",
     "kind": "try",
@@ -2035,7 +2128,7 @@ export const MONTHS = [
   "name": "Month 3: Finding, and your first system",
   "from": 10,
   "to": 13,
-  "goal": "Two light holiday weeks on search by meaning and on measuring it. Then your first complete system, answers a program can use, and a model that can act.",
+  "goal": "Two light weeks on search by meaning and on measuring it. Then your first complete system, answers a program can use, and a model that can act.",
   "dates": "21 Dec 2026 – 17 Jan 2027"
  },
  {
@@ -3147,7 +3240,7 @@ export const EXP_WEEKS = [
   "light": false,
   "why": "The last week turns the project into proof for the job, and practises saying it aloud against a clock.",
   "job": "A recruiter reads one page. The matrix shows you know the role; the case study shows a number you moved.",
-  "mins": 485,
+  "mins": 505,
   "steps": [
    {
     "id": "c:b7",
@@ -3185,6 +3278,14 @@ export const EXP_WEEKS = [
     "what": "Write the case study in the form Chapter B7 shows. Use one or two pages. Write the problem, your decisions, the numbers from your findings page, one honest failure, and what you would do next. Use real numbers from your own runs only. Save it in your repository as docs/case-study.md."
    },
    {
+    "id": "t:exit-test",
+    "kind": "try",
+    "title": "The exit test, and your certificate",
+    "mins": 20,
+    "app": "#/evidence#exit-test",
+    "what": "Go through the thirteen abilities in the final exit test. Tick only what you could do in front of a stranger. Then open the certificate page. It lists what is still missing, and it issues your certificate when the evidence is there."
+   },
+   {
     "id": "t:interviews",
     "kind": "try",
     "title": "Practice interviews and a timed build",
@@ -3213,48 +3314,10 @@ export const EXP_WEEKS = [
 export const TRACKC_WEEKS = [
  {
   "n": "C·1",
-  "after": 17,
-  "optional": true,
-  "title": "Track C: who owns what, and work that may not work",
-  "why": "You have written the spec and the system card. Track C starts here: the AI project lifecycle, an AI RACI, and spikes with kill criteria.",
-  "steps": [
-   {
-    "id": "b:48-the-department-wants-it-too.html",
-    "kind": "read",
-    "book": "48-the-department-wants-it-too.html",
-    "n": 48,
-    "title": "The Department Wants It Too",
-    "titleHi": "Vibhaag Ko Bhi Chahiye",
-    "mins": 7,
-    "what": "Read the story. The page ticks itself when you reach the end."
-   },
-   {
-    "id": "c:c1",
-    "kind": "chapter",
-    "ch": "c1",
-    "num": "C1",
-    "title": "The AI project lifecycle: phases, gates and who owns what",
-    "mins": 35,
-    "what": "Read the chapter and answer the boxes. Run its hands-on steps. Then do the short version of its project task: a few lines, not the whole build. At the end, press “Mark chapter complete”."
-   },
-   {
-    "id": "c:c2",
-    "kind": "chapter",
-    "ch": "c2",
-    "num": "C2",
-    "title": "Discovery spikes and kill criteria: planning work that may not work",
-    "mins": 35,
-    "what": "Read the chapter and answer the boxes. Run its hands-on steps. Then do the short version of its project task: a few lines, not the whole build. At the end, press “Mark chapter complete”."
-   }
-  ],
-  "mins": 77
- },
- {
-  "n": "C·2",
   "after": 18,
   "optional": true,
-  "title": "Track C: the right tool, and buying it",
-  "why": "Right after build or buy: whether a language model is the right tool at all, and how to buy AI on evidence.",
+  "title": "Optional: is a language model the right tool?",
+  "why": "Right after build or buy: rules, classical machine learning or a language model, decided on evidence.",
   "steps": [
    {
     "id": "c:c4",
@@ -3264,101 +3327,15 @@ export const TRACKC_WEEKS = [
     "title": "Is an LLM the right tool? Rules, classical ML or a language model",
     "mins": 30,
     "what": "Read the chapter and answer the boxes. Run its hands-on steps. Then do the short version of its project task: a few lines, not the whole build. At the end, press “Mark chapter complete”."
-   },
-   {
-    "id": "c:c5",
-    "kind": "chapter",
-    "ch": "c5",
-    "num": "C5",
-    "title": "Buying AI: the RFP, the SOW and the SLA",
-    "mins": 35,
-    "what": "Read the chapter and answer the boxes. Run its hands-on steps. Then do the short version of its project task: a few lines, not the whole build. At the end, press “Mark chapter complete”."
    }
   ],
-  "mins": 65
+  "mins": 30
  },
  {
-  "n": "C·3",
-  "after": 22,
-  "optional": true,
-  "title": "Track C: rolling out into a live system",
-  "why": "Next to release gates and watching after launch: shadow mode, a canary, a fallback, and day-2 work such as model migration.",
-  "steps": [
-   {
-    "id": "c:c3",
-    "kind": "chapter",
-    "ch": "c3",
-    "num": "C3",
-    "title": "Rollout and Day-2 operations: adding AI to systems that already exist",
-    "mins": 40,
-    "what": "Read the chapter and answer the boxes. Run its hands-on steps. Then do the short version of its project task: a few lines, not the whole build. At the end, press “Mark chapter complete”."
-   }
-  ],
-  "mins": 40
- },
- {
-  "n": "C·4",
-  "after": 23,
-  "optional": true,
-  "title": "Track C: people in the loop, and the night it leaks",
-  "why": "Next to security: review queues, staff adoption, and an incident runbook timed to India’s reporting clocks.",
-  "steps": [
-   {
-    "id": "b:49-the-night-it-leaked.html",
-    "kind": "read",
-    "book": "49-the-night-it-leaked.html",
-    "n": 49,
-    "title": "The Night It Leaked",
-    "titleHi": "Woh Raat Jab Leak Hua",
-    "mins": 7,
-    "what": "Read the story. The page ticks itself when you reach the end."
-   },
-   {
-    "id": "c:c6",
-    "kind": "chapter",
-    "ch": "c6",
-    "num": "C6",
-    "title": "People in the loop, and incident operations",
-    "mins": 40,
-    "what": "Read the chapter and answer the boxes. Run its hands-on steps. Then do the short version of its project task: a few lines, not the whole build. At the end, press “Mark chapter complete”."
-   }
-  ],
-  "mins": 47
- },
- {
-  "n": "C·5",
-  "after": 26,
-  "optional": true,
-  "title": "Track C: delivering AI in government",
-  "why": "Next to the business chapters: approvals, GeM, hosting in India, GIGW accessibility and the security audit before hosting.",
-  "steps": [
-   {
-    "id": "b:50-the-file-that-moves.html",
-    "kind": "read",
-    "book": "50-the-file-that-moves.html",
-    "n": 50,
-    "title": "The File That Moves",
-    "titleHi": "Woh File Jo Aage Badhti Hai",
-    "mins": 6,
-    "what": "Read the story. The page ticks itself when you reach the end."
-   },
-   {
-    "id": "c:c7",
-    "kind": "chapter",
-    "ch": "c7",
-    "num": "C7",
-    "title": "Delivering AI in government",
-    "mins": 45,
-    "what": "Read the chapter and answer the boxes. Run its hands-on steps. Then do the short version of its project task: a few lines, not the whole build. At the end, press “Mark chapter complete”."
-   }
-  ],
-  "mins": 51
- },
- {
-  "n": "C·6",
+  "n": "C·2",
   "after": 27,
   "optional": true,
-  "title": "Track C capstone: the delivery plan",
+  "title": "Optional: the delivery capstone",
   "why": "Next to the job week: one delivery plan for a government portal, which is strong proof for delivery and consulting roles.",
   "steps": [
    {

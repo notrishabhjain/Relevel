@@ -2,8 +2,6 @@
 Object.assign(window.HING = window.HING || {}, {
   "The whole course":
     "Poora course",
-  "New to product work and to AI. Everything, in the order of the {weeks}-week plan.":
-    "Product ke kaam aur AI dono mein naye. Sab kuch, {weeks} hafte ke plan ke kram mein.",
   "Already a PM: the AI essentials":
     "Pehle se PM: AI ki zaroori baatein",
   "You run products already and need to lead AI work well. Skips the product basics.":

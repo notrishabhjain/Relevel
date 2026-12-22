@@ -1270,7 +1270,8 @@ console.log('\n— the same route on a second device, through the account —');
   await A.page.waitForTimeout(2500);
   await A.page.goto(B + '/book/preface.html');
   await A.page.waitForFunction(() => window.AIFZ_PROGRESS && document.querySelector('.to-top'));
-  await A.page.click('.routebox .rbmark');
+  /* a real click scrolls to the end of the page, where the story ticks itself and hides the button */
+  await A.page.locator('.routebox .rbmark').evaluate(b => b.click());
   await A.page.waitForTimeout(800);
   const D = await newDevice(true, 'routesync');
   await D.page.goto(B + '/plan/');
@@ -1347,11 +1348,12 @@ console.log('\n— the worksheet: the whole course by topic, with notes that fol
     reading: document.querySelectorAll('#t1 ul.rd li').length, words: document.querySelectorAll('#t1 dl.words dt').length,
     weekLink: !!document.querySelector('#t1 a[href$="plan/#w3"]')
   }));
-  /* Track C (part 8) is optional: the worksheet lists it in its own section
-     (audit plan, 4.13), outside the core topics counted here. */
-  const wsChapters = EXPECT.chapters.filter(c => c.part !== 8).length;
-  ok(w.topics === 14 && w.apps === wsChapters && w.books === 49 && w.before >= 8,
-     `one page holds before-you-start, ${wsChapters} app chapters and the 49 pieces of the book, in 14 topics`, JSON.stringify(w));
+  /* The delivery chapters on the main route count with the core topics; the two
+     optional ones (Track C, part 8) sit in their own section, outside this count. */
+  const onRoute = new Set((await import('../src/data/route.mjs')).STEPS.filter(x => x.kind === 'chapter').map(x => x.ch));
+  const wsChapters = EXPECT.chapters.filter(c => c.part !== 8 || onRoute.has(c.id)).length;
+  ok(w.topics === 14 && w.apps === wsChapters && w.books === 52 && w.before >= 8,
+     `one page holds before-you-start, ${wsChapters} app chapters and the 52 pieces of the book, in 14 topics`, JSON.stringify(w));
   ok(w.a1 && !w.a2 && /All done/.test(w.t0) && /A1\.5/.test(w.next), 'its ticks come from the shared progress, and it names the next step', JSON.stringify(w));
   ok(w.a1g && w.a4s && w.chpy, 'the short skills chapters sit in the topic that needs them');
   ok(w.project > 0 && w.reading > 0 && w.words > 0 && w.weekLink, 'each topic carries its project step, reading, words and plan weeks', JSON.stringify(w));
@@ -1980,14 +1982,14 @@ console.log('\n— Track C: AI project and delivery, C1 to C8 —');
   ok(exp, 'the Experienced route includes all of Track C, and stays 16 weeks', String(exp));
   /* the full route: 28 core weeks, Track C as optional weeks in place and as one block */
   const tc = await d.page.evaluate(() => ({ n: window.ROUTE.TRACKC_WEEKS.length, withC: window.ROUTE.COUNTS.routes.full.withTrackCWeeks,
-    core: window.ROUTE.STEPS.some(s => /^c\d$/.test(s.ch || '')) }));
-  ok(tc.n === 6 && tc.withC === 34 && !tc.core, 'the full route keeps 28 core weeks, with Track C as six optional weeks (34 in all)', JSON.stringify(tc));
+    core: window.ROUTE.STEPS.filter(s => /^c\d$/.test(s.ch || '')).map(s => s.ch).join() }));
+  ok(tc.n === 2 && tc.withC === 30 && tc.core === 'c1,c2,c5,c3,c6,c7', 'six delivery chapters are core steps of the 28 weeks, and two stay optional (30 in all)', JSON.stringify(tc));
   await boot(d.page, '#/start');
-  ok(await d.page.locator('details.gweek.gopt').count() === 6 && /Track C as one block/.test(await mainText(d.page)),
-    'the route page shows the Track C weeks in place, and as one block');
+  ok(await d.page.locator('details.gweek.gopt').count() === 2 && /Two optional delivery chapters/.test(await mainText(d.page)),
+    'the route page shows the two optional chapters in place, and listed together');
   await d.page.goto(B + '/worksheet/');
   await d.page.waitForTimeout(500);
-  ok(await d.page.locator('#trackc a[data-tc="c8"]').count() === 1, 'the worksheet lists Track C as optional, with C8');
+  ok(await d.page.locator('#trackc a[data-tc]').count() === 2 && await d.page.locator('#trackc a[data-tc="c8"]').count() === 1 && await d.page.locator('a[href*="#/ch/c1"]').count() > 0, 'the worksheet has the delivery chapters in its topics, and C4 and C8 as optional');
   await boot(d.page, '#/');
   await d.page.evaluate(() => { window.STORE.S.lang = 'hi'; window.STORE.flush(); });
   await boot(d.page, '#/ch/c3');
@@ -2540,7 +2542,7 @@ console.log('\n— a boss level for every part, and honest hours —');
   while (await d.page.locator('.boss button.bossopt:not(:disabled)').count()) { await d.page.locator('.boss button.bossopt:not(:disabled)').nth(1).click(); n++; await d.page.locator('.boss > button.primary').click(); }
   ok(n === 5 && /Decider/.test(await text(d.page, '.bossbadge')) && /Best:/.test(await text(d.page, '.bosslog')), 'a weaker path still earns the badge, and the post-mortem shows the best calls', String(n));
   await boot(d.page, '#/start', { focus: true });
-  ok(/about 3 hours a week/.test(await text(d.page, '.routewhich')) && /That is the course itself/.test(await text(d.page, '.routewhich')), 'the route gives the honest hours, and says practice is on top', await text(d.page, '.routewhich'));
+  ok(/about 3\.5 hours a week \(the busiest week is about 5\.5\)/.test(await text(d.page, '.routewhich')) && /That is the course itself/.test(await text(d.page, '.routewhich')), 'the route gives the honest hours, and says practice is on top', await text(d.page, '.routewhich'));
   await d.ctx.close();
 }
 
@@ -2867,7 +2869,7 @@ console.log('\n— tutoring by questions: earned levels, a narrower question, a 
   await boot(pg, '#/'); await pg.waitForSelector('.lhtop', { timeout: 8000 });
   ok(await pg.locator('.lhtop li a').count() === 6 && await pg.evaluate(() => { const t = document.querySelector('.lhtop'); const f = document.querySelector('.focus'); return !f || !!(t.compareDocumentPosition(f) & Node.DOCUMENT_POSITION_FOLLOWING); }), 'Today opens with what is new, above the story, with six links into the chapters');
   await pg.locator('.lhtop > summary').click(); await pg.locator('.lhtop a.primary').click(); await pg.waitForSelector('.newpage');
-  ok(await pg.locator('.nwlist li').count() === 17 && await pg.locator('.nwlist .nbact a').count() === 51 && await pg.locator('.nwtools .lhcard').count() === 6, 'the What’s new page lists all seventeen sections, each with three ways to act, and the study tools');
+  ok(await pg.locator('.nwlist li').count() === 24 && await pg.locator('.nwlist .nbact a').count() === 72 && await pg.locator('.nwtools .lhcard').count() === 10, 'the What’s new page lists all twenty-four sections, each with three ways to act, and the study tools');
   ok(await pg.locator('#rail a.railnewpill[href="#/new"]').count() === 1, 'and it is one tap from anywhere, in the sidebar header');
   await boot(pg, '#/'); await pg.waitForSelector('.lhtop'); await pg.locator('.lhtop > summary').click(); await pg.locator('.lhtop button').click();
   ok(await pg.locator('.lhtop').count() === 0 && await pg.evaluate(() => !!window.STORE.S.seen.pm1), '“Got it” puts the banner away for good');
@@ -2881,7 +2883,7 @@ console.log('\n— tutoring by questions: earned levels, a narrower question, a 
   await pg.waitForSelector('.tutor .tmsg.a', { timeout: 10000 });
   ok(calls.length === before + 1 && calls[calls.length - 1].messages[0].content.includes('"' + topic + '"'), 'and tells the model to start there');
   { const wsEn = await (await fetch(B + '/worksheet/')).text(), wsHi = await (await fetch(B + '/worksheet/hi/')).text();
-    ok(/class="wsfresh"/.test(wsEn) && (wsEn.match(/class="wsni"/g) || []).length === 17 && (wsEn.match(/class="newpill"/g) || []).length >= 3, 'the worksheet shows the same new sections, at the top and under each topic');
+    ok(/class="wsfresh"/.test(wsEn) && (wsEn.match(/class="wsni"/g) || []).length === 23 && (wsEn.match(/class="newpill"/g) || []).length >= 3, 'the worksheet shows the same new sections, at the top and under each topic');
     ok(/Course mein naya/.test(wsHi) && /Is chapter mein naya/.test(wsHi), 'and in Hinglish'); }
   /* focus (Dec 2026): five minutes, a cue, a note for next time, a streak that counts starts, and kindness after a gap */
   await boot(pg, '#/focus'); await pg.waitForSelector('.focuspage');
@@ -2904,22 +2906,48 @@ console.log('\n— tutoring by questions: earned levels, a narrower question, a 
   await boot(pg, '#/rewards'); await pg.waitForSelector('.rewards .rwhero');
   { const xp = await pg.evaluate(() => { const R = window.REWARDS, f = R.facts(); return { x: R.xpOf(f).total, b: R.badges(f).length, won: R.badges(f).filter(b => b.won).map(b => b.id) }; });
     ok(xp.x > 0 && xp.won.length >= 1 && !xp.won.includes('cert') && xp.b >= 20, 'XP and badges come from the work done', JSON.stringify(xp)); }
-  ok(await pg.locator('.rwbadge').count() >= 20 && await pg.locator('.rwcert .rwcrow').count() === 3 && await pg.locator('#rail a.railrw[href="#/rewards"]').count() === 1,
-    'the Achievements page shows the level, every badge, the three parts of the certificate, and the sidebar links to it');
+  ok(await pg.locator('.rwbadge').count() >= 20 && await pg.locator('.rwcert .rwcrow').count() === 4 && await pg.locator('#rail a.railrw[href="#/rewards"]').count() === 1,
+    'the Achievements page shows the level, every badge, the four parts of the certificate, and the sidebar links to it');
   await boot(pg, '#/'); await pg.waitForSelector('.rwline');
   ok(/Level \d/.test(await pg.locator('.rwline').textContent()), 'Today shows the level and how close the certificate is');
   await boot(pg, '#/certificate'); await pg.waitForSelector('.certsheet.sample');
   ok(await pg.locator('.certpage .rwcert').count() === 1 && /SPECIMEN/.test(await pg.locator('.certsheet').textContent()), 'before it is earned, the certificate is a specimen with what is left');
   await pg.evaluate(() => { const S = window.STORE.S, R = window.ROUTE; R.routeOf(S).STEPS.forEach(st => { if (st.kind === 'chapter') S.done[st.ch] = 1; else if (st.kind === 'read') S.read[st.book] = 1; else S.steps[st.id] = 1; });
     for (let i = 0; i < window.CERT.exitN; i++) S.exit[i] = 1; S.done[window.CERT.capstone] = 1; window.STORE.save(); window.STORE.flush(); });
+  await revisit(pg); await pg.waitForSelector('.certev');
+  ok(await pg.locator('.certclaim').count() === 0 && await pg.locator('.rwcrow.ok').count() === 2, 'ticking every box does not earn it: skills and a published capstone are still missing');
+  await pg.fill('[data-k=url]', 'https://localhost/x'); await pg.fill('[data-k=caught]', '94'); await pg.fill('[data-k=alarms]', '6'); await pg.fill('[data-k=cost]', '0.12'); await pg.locator('.certev button').click();
+  ok(/starts with https/.test(await pg.locator('.certev [role=status]').textContent()), 'a link nobody else can open is refused');
+  await pg.fill('[data-k=url]', 'https://example.github.io/guard'); await pg.locator('.certev button').click(); await pg.waitForFunction(() => document.querySelectorAll('.rwcrow.ok').length === 3);
+  await pg.evaluate(() => { const S = window.STORE.S, by = {}; window.ENG.ITEMS.forEach(i => (by[i.sk] = by[i.sk] || []).push(i.id)); Object.keys(by).forEach(k => by[k].slice(0, 2).forEach(i => S.att.push({ t: Date.now(), i, sk: k, k: 1, c: .7, d: 2 }))); window.STORE.save(); window.STORE.flush(); });
   await revisit(pg); await pg.waitForSelector('.certclaim');
   await pg.fill('.certname', 'Asha Rao'); await pg.locator('.certclaim button').click(); await pg.waitForSelector('.certsheet:not(.sample)', { timeout: 8000 });
-  { const c = await pg.evaluate(() => window.STORE.S.cert), t = await pg.locator('.certsheet').textContent();
-    ok(c && /^AIFZ-AGP-\d{4}-/.test(c.id) && t.includes('Asha Rao') && t.includes('Applied Generative AI for Product Leaders') && t.includes('Bharat Privacy Guard') && t.includes(c.id) && /Valid until/.test(t),
-      'once earned it carries the name, the title, the capstone, the id and the validity', JSON.stringify(c)); }
-  ok(await pg.locator('.certacts a[href^="https://www.linkedin.com/profile/add?startTask=CERTIFICATION_NAME"]').count() === 1 && await pg.locator('.certacts button:has-text("Save as PDF")').count() === 1, 'it can be saved as a PDF and added to LinkedIn');
-  await boot(pg, '#/verify/AIFZ-AGP-2026-0000-0000'); await pg.waitForSelector('.vcard.bad', { timeout: 8000 });
+  ok(await pg.locator('.certsheet svg.qr').count() === 0 && /Not registered yet/.test(await pg.locator('.certsheet').textContent()) && await pg.locator('.certacts a[href*="linkedin"]').count() === 0, 'signed out, it has no ID, no QR code and no LinkedIn button, and says why');
+  /* signed in: registered, with an ID and a QR code that opens the check page */
+  { const cx = await browser.newContext({ viewport: { width: 1200, height: 900 }, serviceWorkers: 'block' }); await cx.route('**/*', r => r.request().url().startsWith(B) ? r.continue() : r.abort());
+    const p2 = await cx.newPage(); await p2.goto(B + '/api/dev/login?login=certui'); const st = await pg.evaluate(() => { const c = JSON.parse(JSON.stringify(window.STORE.S)); delete c.cert; delete c.certName; return c; });
+    const v = await p2.evaluate(async data => { const h = { 'content-type': 'application/json', 'x-aifz': '1' }, cur = await (await fetch('/api/state', { headers: h })).json(); return (await fetch('/api/state', { method: 'PUT', headers: h, body: JSON.stringify({ baseVersion: cur.version, data, device: 'test' }) })).status; }, st);
+    await p2.evaluate(() => localStorage.clear()); await p2.goto(B + '/app/#/certificate'); await p2.waitForSelector('.certclaim', { timeout: 15000 }).catch(async () => { await p2.reload(); await p2.waitForSelector('.certclaim', { timeout: 15000 }); });
+    const early = await p2.evaluate(async () => { const o = window.REMOTE.pull; window.REMOTE.pull = async () => { const r = await o.call(window.REMOTE); window.STORE.S.certName = 'Typed Early'; window.STORE.save(); return r; };
+      await window.ACCOUNT.boot(); window.REMOTE.pull = o; return window.STORE.S.certName; });
+    ok(early === 'Typed Early', 'what you type while the account copy is loading is kept', String(early));
+    await p2.fill('.certname', 'Asha Rao'); await p2.locator('.certclaim button').click(); await p2.waitForSelector('.certsheet svg.qr', { timeout: 10000 });
+    const c = await p2.evaluate(() => window.STORE.S.cert), t = await p2.locator('.certsheet').textContent();
+    ok(v === 200 && /^NVI-AGP-\d{4}-/.test(c.id) && ['Asha Rao', 'Applied Generative AI for Product Leaders', 'Norvane Institute', 'Bharat Privacy Guard', '94% of details caught', c.id].every(x => t.includes(x)) && /not a degree/.test(t) && !/Director|Chair/.test(t),
+      'signed in, it carries the typed name, the title, the holder\u2019s results and an ID, says what it is not, and has no invented signatures', JSON.stringify(c));
+    const png = await p2.locator('.certsheet svg.qr').screenshot({ scale: 'css' }); await p2.addScriptTag({ path: 'node_modules/jsqr/dist/jsQR.js' });
+    const read = await p2.evaluate(async b64 => { const i = new Image(); i.src = 'data:image/png;base64,' + b64; await i.decode(); const k = 4, c = document.createElement('canvas'); c.width = i.width * k; c.height = i.height * k; const x = c.getContext('2d'); x.imageSmoothingEnabled = false; x.drawImage(i, 0, 0, c.width, c.height); const d = x.getImageData(0, 0, c.width, c.height), r = window.jsQR(d.data, d.width, d.height); return r && r.data; }, png.toString('base64'));
+    ok(read === 'https://aifromzero.vercel.app/app/#/verify/' + c.id, 'a scanner reads its QR code as the check page for this ID', String(read));
+    ok(await p2.locator('.certacts a[href^="https://www.linkedin.com/profile/add?startTask=CERTIFICATION_NAME"]').count() === 1 && await p2.locator('.certacts button:has-text("Save as PDF")').count() === 1, 'it can be saved as a PDF and added to LinkedIn');
+    await p2.locator('.certfix summary').click(); await p2.fill('.certfix .certname', 'Asha R. Rao'); await p2.locator('.certfix button').click(); await p2.waitForFunction(id => window.STORE.S.cert.name === 'Asha R. Rao' && window.STORE.S.cert.id === id, c.id, { timeout: 8000 });
+    await boot(pg, '#/verify/' + c.id); await pg.waitForSelector('.vcard.good', { timeout: 8000 }); const vt = await pg.locator('.vcard').textContent();
+    ok(/Asha R\. Rao/.test(vt) && /Valid credential/.test(vt) && await pg.locator('.vcard a[href="https://example.github.io/guard"][rel*="noopener"]').count() === 1, 'an employer sees the corrected name, the dates and the published work');
+    await cx.close(); }
+  await boot(pg, '#/verify/NVI-AGP-2026-0000-0000'); await pg.waitForSelector('.vcard.bad', { timeout: 8000 });
   ok(true, 'checking an id that was never issued says so');
+  /* the end of the route leads somewhere, and every lab can be reached from the Labs page */
+  await boot(pg, '#/'); ok(await pg.locator('#main a[href="#/certificate"]').count() >= 1, 'after the last step, Today leads to the certificate');
+  await boot(pg, '#/labs'); { const miss = await pg.evaluate(() => [...document.querySelectorAll('a[href^="#/labs#lab-"]')].map(a => a.getAttribute('href').slice(7)).filter(id => !document.getElementById(id))); ok(!miss.length && await pg.evaluate(() => Object.keys(window.LABS).every(k => document.getElementById('lab-' + k))), 'every lab tile opens its lab', miss.join()); }
   ok(!errs.length, 'no page errors while tutoring', errs.join(' | '));
   await ctx.close();
 }
@@ -3162,7 +3190,7 @@ console.log('\n— the worksheet, encouraging —');
   });
   ok(a.heads >= 4 && a.open.length === 1 && a.open[0] === 0 && /^0 of \d+ done$/.test(a.count) && a.vis < a.all, 'each week in a topic is a fold, with the week you are on open and its count', JSON.stringify(a));
   ok(/^(Read|Do|Try|Check)$/.test(a.tag) && a.tt === 'none' && !a.mono && a.h3 === 'none', 'steps say Read, Do, Try or Check in plain words, and headings are in sentence case', JSON.stringify(a));
-  ok(a.plan && a.next === 'rgb(210, 90, 16)', 'each week still links its plan week, and the next topic is the one orange button', JSON.stringify(a));
+  ok(a.plan && a.next === 'rgb(184, 76, 12)', 'each week still links its plan week, and the next topic is the one orange button', JSON.stringify(a));
   await pg.click('#t1 .wkh:nth-of-type(2) .wkt').catch(async () => { await pg.locator('#t1 .wkt').nth(1).click(); });
   ok(await pg.evaluate(() => document.querySelectorAll('#t1 .wkh.open').length === 2), 'one tap opens another week');
   /* the Next tag is readable: white on orange */

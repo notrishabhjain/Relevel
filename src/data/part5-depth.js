@@ -551,6 +551,13 @@
      "after": "A strong answer shows the busy share. Most early products are busy for minutes a day, so the API wins on cost. Hosting needs a reason beyond price, such as data that must stay inside, written down."
     }
    ],
+   ["h", "When the model runs on the phone"],
+   ["p", "There is a third place to run a model: on the user’s own device. This is <strong>on-device AI</strong>, also called edge AI. The words never leave the phone. It works with no signal. And you pay nothing for each call."],
+   ["p", "The price is size. Use the same sum as before: weights times bytes. A model with 3 billion weights at 4 bits needs about 1.5 GB of memory. On a basic phone that is most of what is free. So on-device models are small, and small models know less and make more mistakes."],
+   ["tb", ["Ask", "On the device", "On a server"], [["Can the data leave the phone?", "It never does", "Yes, under a contract"], ["What does it need?", "A phone with enough memory and battery", "A signal"], ["How do you fix a mistake?", "An app update, and some people never update", "Change it once, for everyone"], ["How do you watch quality?", "You see little, so test on real phones first", "Traces and logs"]]],
+   ["p", "Most good products do both. The phone does the small, private job first. Only the hard cases go to a server. For Bharat Privacy Guard that is natural: the rules and a small model can hide an Aadhaar number before anything is sent at all."],
+   ["key", "Test on the cheapest phone your users own, not on yours. Write down the memory, the wait and the battery used in ten minutes."],
+    ["q", "I678"],
    [
     "h",
     "Words you will hear"

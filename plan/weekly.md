@@ -10,6 +10,8 @@ Progress is shared too. Mark a chapter complete in the playbook, or read a book 
 
 **North star:** by the end of week {{weeks}}, Bharat Privacy Guard is shipped and tested, with a findings document and a demo you can take into an interview. This is the one goal you steer by.
 
+**Tools that help you keep going:** [Just 5 minutes](../app/#/focus) starts the next step with a small timer. The [AI tutor](../app/#/tutor) teaches by asking. [Achievements](../app/#/rewards) shows your level, your badges and how close your [certificate](../app/#/certificate) is.
+
 ## How a week works
 
 A week is a handful of steps. Most take ten to twenty minutes, so most days need one step. On a day when even that feels like too much, do one page and tick it.
@@ -24,12 +26,12 @@ A week is a handful of steps. Most take ten to twenty minutes, so most days need
 
 ### How to read the weekly rows
 
-- **Time:** the total for the week’s steps. It includes the short version of each chapter’s project task. Month 1 is an hour to an hour and a half a week. It grows to about four or five hours in each of the two capstone weeks. No week after Week 21 is over about five hours. The portfolio page, the case study and the review are steps in Weeks 26 to 28.
+- **Time:** the total for the week’s steps. It includes the short version of each chapter’s project task. Month 1 is one to two hours a week. It grows to between four and five and a half hours a week from Week 21. The portfolio page, the case study, the exit test and the review are steps in Weeks 26 to 28.
 - **Why now** and **For the job:** the first says what the week builds on. The second says what it is worth for the job you want.
 - **By Sunday:** the thing you have at the end of the week. Put a link or a note in the row to keep a record. The Note field is your ship log ([how](#ship-log)).
 - **How to:** links to the [How to build tab](#build).
 - **Going further:** optional reading from outside, for a week when you have spare energy. You never have to do it.
-- **Holiday weeks (W10 and W11):** about half an hour each, on purpose.
+- **Light weeks (W10 and W11):** about an hour each, on purpose. Use one as your holiday week if you need it.
 
 <!-- month 1 -->
 

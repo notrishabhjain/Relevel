@@ -113,6 +113,10 @@ Its job was to cross a particular bridge. Between "I tried it" and "I measured i
 
 Anaya looked at the folder on his screen. It had a README (a note on how to use it). It had a list of what was needed to run it. It had a log of every experiment since May. She remembered a line in her notebook from the first night. Nothing counts until someone else could check it. She saw that this was what she had meant. She had not known how to build it.
 
+That afternoon a partner sent the document for their own service. Two pages, mostly tables. Anaya had always passed such pages to Imran. This time he handed them back with a pencil. "It is a menu. What must we send, what are the limits, what comes back when it goes wrong?"
+
+She found the limits first. Four thousand characters, and sixty calls a minute. One of Sahaj's longest complaints would not fit. Then she wrote two questions in the margin that the menu did not answer. How long does a reply take? And do you keep the text? Imran read them and said those were the two that mattered.
+
 ## What enough looks like
 
 At five o'clock Imran asked what she had learned. She did not give him a list of terms. On the back of the diagram, she wrote what she could now do.

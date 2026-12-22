@@ -25,13 +25,13 @@ Each month ends with a review on the Plan tab. Read the table one row at a time.
 | 1 (W1–4) | The problem and the plan | Book chapters 1–7 read, each with its playbook chapter (A1–A7) on a first pass |
 | 2 (W5–9) | Meet the machine | A model connected, first call costed, a tested system prompt, an answer key, a sorter with a score |
 | 3 (W10–13) | Finding, and your first system | Search by words and by meaning on a scoreboard; the findings page v0 published |
-| 4 (W14–18) | What real systems add | Your own tool attacked, a checked marker, a cost model, the system card, the requirements |
+| 4 (W14–18) | What real systems add | Your own tool attacked, a checked marker, a cost model, the system card, the requirements, a kill criterion, a vendor scorecard |
 | 5 (W19–23) | The same ideas, at production depth | Model choice, the release gate, the risk register, the decision pack |
 | 6 (W24–28) | Ship it, and get the job | Bharat Privacy Guard shipped with its findings and demo; the business chapters; a role matrix, a case study and a portfolio page; practice interviews |
 
 ### Weekly time
 
-The route starts small on purpose. The minutes on each step include the short version of the chapter’s project task. Month 1 is 1 to 1¾ hours a week. Month 2 is 1½ to 2¾ hours. Month 3 has two holiday weeks of under an hour. Then come two weeks of about three hours. Month 4 is 2 to 4 hours. Month 5 is 3 to 5 hours. The two capstone weeks need about four and a half hours each. No week after Week 21 needs more than about five hours. The last three weeks (the business, the job, interviews) are about four, four and a half, and four hours. If you have more time, go on to the next step. The route never stops you. The dates are a guide, not a judge.
+The route starts small on purpose. The minutes on each step include the short version of the chapter’s project task. Month 1 is 1 to 1¾ hours a week. Month 2 is 1½ to 3 hours. Month 3 starts with two light weeks of about an hour. Then come two weeks of about three hours. Month 4 is 2 to 4 hours. Month 5 is 3 to 5 hours. The two capstone weeks need about four and a half hours each. No week after Week 21 needs more than about five hours. The last three weeks (the business, the job, interviews) are about four, four and a half, and four hours. If you have more time, go on to the next step. The route never stops you. The dates are a guide, not a judge.
 
 ## Job-market grounding
 
@@ -124,7 +124,7 @@ The table shows each resource, what to use it for, what it costs and my verdict.
 ### Books (buy at most two)
 
 - **Chip Huyen, *AI Engineering*** (O'Reilly, 2025). This is the best single book if you want to go deep on the technology as a PM. Read the chapters on evaluation, RAG and agents, inference optimization (making replies faster and cheaper) and the feedback loop.
-- **Hamel Husain and Shreya Shankar, *Evals for AI Engineers*** (O'Reilly, listed for late October 2026, about 225 pages). Check if it is out yet. If it is, read it on O'Reilly.
+- **Hamel Husain and Shreya Shankar, *Evals for AI Engineers*** (O'Reilly, about 225 pages). It was listed for late October 2026, so check O'Reilly for the current edition.
 - **Marily Nika's AI PM books** help you frame the job, but they say less about the technology. They are optional.
 
 ### Paid cohorts
@@ -133,7 +133,7 @@ If you want to pay for something, here are the options. Read the verdict column 
 
 | Course | Cost | Verdict |
 | --- | --- | --- |
-| [AI Evals for Engineers and PMs](https://maven.com/parlance-labs/evals) (Hamel and Shreya, Maven) | Check the current price; the next cohort starts 10 Oct 2026 | This is the best paid option if you buy one. The free material covers about 70% of it |
+| [AI Evals for Engineers and PMs](https://maven.com/parlance-labs/evals) (Hamel and Shreya, Maven) | Check the current price and the next cohort date | This is the best paid option if you buy one. The free material covers about 70% of it |
 | [Marily Nika's AI PM Bootcamp](https://maven.com/marily-nika/ai-pm-bootcamp) | $2,500; advanced certification $749 | Strong network, but costly for this plan. The "#1" and alumni claims come from the course itself. Skip it unless an employer pays |
 | Reforge | Subscription | Strong on strategy and growth. I have not checked its AI content or pricing. Optional in Month 5 |
 
@@ -167,7 +167,7 @@ The plan needs a model, so now you meet one. You see tokens and cost on your own
 
 ### Month 3: Finding, and your first system (weeks 10–13) {#m3}
 
-Two light holiday weeks cover finding by meaning and measuring which kind of search finds more. Then all the pieces join into your first complete system. You publish version 0 of the findings page. The month ends with answers that a program can use, and a model that can call a tool.
+Two light weeks cover finding by meaning and measuring which kind of search finds more. Then all the pieces join into your first complete system. You publish version 0 of the findings page. The month ends with answers that a program can use, and a model that can call a tool.
 
 <!-- weeklinks 10-13 -->
 
@@ -175,7 +175,7 @@ Two light holiday weeks cover finding by meaning and measuring which kind of sea
 
 ### Month 4: What real systems add (weeks 14–18) {#m4}
 
-You meet thinking models and the wait they cause. Then better search, an attack on your own tool, grading at scale, cost, real documents, what you may send, the rules, the spec, build or buy, and what the product does when the model is wrong. This closes Parts I to IV.
+You meet thinking models and the wait they cause. Then better search, an attack on your own tool, grading at scale, cost, real documents, what you may send, the rules, the spec, build or buy, and what the product does when the model is wrong. The delivery half starts here too: who owns what, when to stop a project, and how to buy AI. This closes Parts I to IV.
 
 <!-- weeklinks 14-18 -->
 
@@ -183,7 +183,7 @@ You meet thinking models and the wait they cause. Then better search, an attack 
 
 ### Month 5: The same ideas, at production depth (weeks 19–23) {#m5}
 
-Part V goes over Parts I to IV again, at the depth a real launch needs. No idea in it is new, so you can go deeper. You cover the plumbing, models chosen on your own cases, context, retrieval, workflows and agents. You see the standard plug for tools, then pictures and voice. You set release gates and watch the product live. You look at security, and at the product spec with its decision pack.
+Part V goes over Parts I to IV again, at the depth a real launch needs. No idea in it is new, so you can go deeper. You cover the plumbing, models chosen on your own cases, context, retrieval, workflows and agents. You see the standard plug for tools, then pictures and voice. You set release gates and watch the product live. You look at security, at the product spec with its decision pack, and at rolling out in safe steps.
 
 <!-- weeklinks 19-23 -->
 
@@ -191,15 +191,17 @@ Part V goes over Parts I to IV again, at the depth a real launch needs. No idea 
 
 ### Month 6: Ship it, and get the job (weeks 24–28) {#m6}
 
-The capstone gets two weeks: build it and break it, then measure it, ship it and defend it. Then come three lighter weeks. Week 26 is the business chapters on a first pass, and you put the project on a page. Week 27 is the job: a role matrix from ten postings, a case study with your numbers and a finished portfolio page. Week 28 is practice interviews, a timed build and a look back over the {{weeks}} weeks. March is year-end for much government work. If Weeks 23 to 25 do not fit, move the rest by two weeks. Do not skip a step.
+The capstone gets two weeks: build it and break it, then measure it, ship it and defend it. Then come three weeks that turn it into a job. Week 26 is the business chapters on a first pass, and the night an AI system goes wrong. You also put the project on a page. Week 27 is the job: delivery in government, a role matrix from ten postings, a case study with your numbers and a finished portfolio page. Week 28 is the exit test, your certificate, practice interviews, a timed build and a look back over the {{weeks}} weeks. If a busy month at work lands on Weeks 23 to 25, move the rest by two weeks. Do not skip a step.
 
 <!-- weeklinks 24-28 -->
 
 [This month in one view, in the playbook](../app/#/start#month-6): every week with its chapters, book pages and your notes.
 
-## Track C (optional): AI project and delivery {#trackc}
+## Track C: AI project and delivery {#trackc}
 
-Track C is the project half of the course: delivering AI inside a real organisation, ending in a delivery plan for a government portal. It is optional. The core route is {{weeks}} weeks; with Track C it is about {{withC}} weeks. Each Track C week sits after the core week it builds on, or you can take them all as one block after the core. The Experienced route already includes Track C inside its {{xweeks}} weeks.
+Track C is the project half of the course: delivering AI inside a real organisation. The consulting door and the public-sector door ask for it first, so six of its eight chapters are core steps on the route: who owns what (C1), when to stop a project (C2), rolling out in safe steps (C3), buying AI (C5), people in the loop and incidents (C6), and delivery in government (C7). Together they add about four hours.
+
+Two chapters stay optional. Each sits after the core week it builds on:
 
 {{trackcList}}
 
@@ -210,6 +212,14 @@ The course builds one project from start to finish. **Bharat Privacy Guard** is 
 It is a good portfolio project for a GovTech product manager, for three reasons. It touches the DPDP Act (India’s law on personal data) directly. It needs testing at every step, from a small answer key in Month 2 to a release gate in Month 5. And you can build it all on made-up records, so you never use anything private.
 
 **Definition of done (Week 25):** a public findings document that opens with its headline numbers. It has an honest failure example and the cost per check. It has a three-minute screen-recorded demo. And it has a link anyone can open.
+
+## The finish: exit test, certificate, job search {#finish}
+
+The route ends in Week 28 with three things, in this order.
+
+1. **The exit test.** Thirteen abilities, on the [evidence page](../app/#/evidence#exit-test). You tick each one yourself, so be strict: could you do it in front of a stranger?
+2. **The certificate.** The [certificate page](../app/#/certificate) checks four things: every step on your route, skills you proved by answering questions, the exit test, and the capstone published with its numbers. When you are signed in, it gets an ID and a QR code that an employer can scan. It is an independent certificate, not a degree. Your published work matters more, and the certificate links to it.
+3. **The job search.** Use the role matrix, the case study and the portfolio page from Week 27. Apply to your first door first.
 
 ## Interview preparation
 
@@ -261,7 +271,7 @@ These are forecasts, not facts. Treat them as the direction things are moving.
 
 - **Agents become the default unit of product.** MCP now sits under neutral care at the Linux Foundation's Agentic AI Foundation. A2A covers agent-to-agent work. PMs will write down autonomy levels (how much an agent may do alone), approval flows and agent evals.
 - **Evals become a standing function, not a project.** Expect more job descriptions to name eval CI (evals that run on every change), production trace review (reading logs of live runs) and judge validation (checking the LLM judge).
-- **Regulatory milestones in and just after your window:** DPDP Consent Managers (13 Nov 2026, now passed; look up what changed), EU Article 50(2) watermarking (2 Dec 2026), full DPDP compliance (13 May 2027), and EU high-risk Annex III obligations (2 Dec 2027). India's proposed AI governance institutions may be set up. Neither is final.
+- **Regulatory milestones in and just after your window:** DPDP Consent Managers (13 Nov 2026) and EU Article 50(2) watermarking (2 Dec 2026) have both passed, so look up what changed. Still ahead: full DPDP compliance (13 May 2027), and EU high-risk Annex III obligations (2 Dec 2027). India's proposed AI governance institutions may be set up. Neither is final.
 - **Sovereign and Indic AI deepens.** The IndiaAI Mission is [funding 12 organisations](https://www.medianama.com/2026/04/223-centre-funds-12-ai-projects-sovereign-models-bharatgen-4x-next-highest-allocation-rs-1000-crore/) that are building home-grown models. BHASHINI now runs on [sovereign cloud](https://www.newsonair.gov.in/yotta-data-services-deploys-bhashinis-end-to-end-sovereign-ai-cloud-on-government-platforms). Expect more government RFPs (requests for proposals) that ask for Indic, on-prem or open-weight options. That suits your GovTech background.
 - **Free API tiers keep shrinking.** The route needs only the free tier today, so pay for nothing. If a limit changes, a little paid use is the fallback. Keep your projects model-agnostic (not tied to one model), and the switch is easy.
 - **Interviews will include live building.** Build a small prototype for 45 minutes every week.

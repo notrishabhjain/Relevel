@@ -299,7 +299,7 @@ function banner(){
   if(st.seen.pm1||!W||!W.sections.length||!window.WN) return null;
   const pick=[0,2,4,6,14,16].map(i=>W.sections[i]).filter(Boolean);
   const box=h('details',{class:'lhtop','aria-label':T('New in the course')},[
-    h('summary',{},[h('span',{class:'lhtag',text:T('New')}),h('b',{text:T('{n} new sections across the product and business tracks').replace('{n}',W.sections.length)}),h('span',{class:'lhgo',text:T('See what is new')})]),
+    h('summary',{},[h('span',{class:'lhtag',text:T('New')}),h('b',{text:T('{n} new sections across the course').replace('{n}',W.sections.length)}),h('span',{class:'lhgo',text:T('See what is new')})]),
     h('ul',{class:'lhlist'},pick.map(x=>h('li',{},[h('a',{href:'#/ch/'+x.ch+'#'+window.WN.id(x),text:T(x.head)}),h('span',{class:'dim small',text:' \u00b7 '+T(x.do)})]))),
     h('div',{class:'lhrow'},[h('a',{class:'primary',href:'#/new',text:T('See everything new')+' \u2192'}),
       h('button',{class:'sm',type:'button',onclick:()=>{st.seen.pm1=true;save();box.remove();}},T('Got it'))])]);

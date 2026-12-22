@@ -1148,8 +1148,8 @@ function progressCard(){
     h('p',{class:'dim small',text:T('One bar for the whole course. The book, the plan and the worksheet show the same number at the top.')})]);
   if(R.name!=='experienced'&&R.TRACKC_WEEKS){
     const tc=R.progressOf(S,R.TRACKC_WEEKS.flatMap(w=>w.steps));
-    box.appendChild(h('p',{class:'dim small hptc'},[T('Track C (optional)')+': '+T('{n} of {of} steps done').replace('{n}',tc.done).replace('{of}',tc.total)+' ',
-      h('a',{href:'#/start#trackc',text:T('See Track C')+' →'})]));
+    box.appendChild(h('p',{class:'dim small hptc'},[T('Two optional delivery chapters')+': '+T('{n} of {of} steps done').replace('{n}',tc.done).replace('{of}',tc.total)+' ',
+      h('a',{href:'#/start#trackc',text:T('See them')+' →'})]));
   }
   return box;
 }
@@ -1215,7 +1215,7 @@ function storyHero(R,nx,sp,href){
   const sd=window.ENG&&window.ENG.streakDetail?window.ENG.streakDetail(S):{days:0}, total=(R.WEEKS||[]).length, mins=nx&&nx.mins?nx.mins:10;
   const box=h('header',{class:'shero'}), p=sp.parts[sp.cur]||{}, fill=(t,o)=>t.replace(/\{(\w+)\}/g,(_,k)=>o[k]);
   const cfg={lang:hi?'hi':'en',fresh};
-  if(!nx){ Object.assign(cfg,{kicker:fill(U.partOf,{n:sp.parts.length,m:sp.parts.length}),title:U.finTitle,lead:U.fin,cta:{label:T('See the whole project'),href:'#/project'}}); }
+  if(!nx){ Object.assign(cfg,{kicker:fill(U.partOf,{n:sp.parts.length,m:sp.parts.length}),title:U.finTitle,lead:U.fin,cta:{label:U.finCta,href:'#/certificate'}}); }
   else if(fresh){ Object.assign(cfg,{kicker:fill(U.premiseKick,{p:sp.parts.length,w:total,m:mins}),title:U.premiseTitle,lead:U.premise,
     cta:{label:U.start,href,cls:'fopen'},meta:U.next+': '+stepTitle(nx),castId:'story-cast',chips:[TR.chip('bolt',T('Start your streak today'),'fstreak')]}); }
   else Object.assign(cfg,{kicker:greeting()+' · '+fill(U.partOf,{n:sp.cur+1,m:sp.parts.length}),title:p.title,lead:p.blurb||p.hook,
@@ -1315,7 +1315,7 @@ function renderChapter(c){
         h('span',{class:'go'},[
           h('a',{href:'#/start#week-'+rs.week,text:T('See the week')+' \u2192'}),
           bk?h('a',{href:(S.lang==='hi'?'/book/hi/':'/book/')+bk.file,text:T('The story')+(bk.n?': '+T('Story')+' '+bk.n:'')+' \u2192'}):null,
-          h('a',{href:'/plan/#w'+rs.week,text:T('In the plan')+' \u2192'})]),
+          h('a',{href:planBase()+'#w'+rs.week,text:T('In the plan')+' \u2192'})]),
         /* why this chapter comes now: what the week builds on, and what it adds */
         ((window.ROUTE.WEEKS[rs.week-1]||{}).why||(window.ROUTE.WEEKS[rs.week-1]||{}).job)?h('details',{class:'rwhyd'},[
           h('summary',{text:T('Why this comes now, and what it is for')}),
@@ -1946,7 +1946,7 @@ function lessonize(w,c){
     bar.innerHTML='';
     bar.append(
       h('div',{class:'lbt'},[h('span',{class:'lnum',text:String(c.num)}),h('span',{class:'ltitle',text:T(c.title)})]),
-      h('div',{class:'lprog',role:'progressbar','aria-valuemin':'0','aria-valuemax':String(parts.length),'aria-valuenow':String(i+1)},
+      h('div',{class:'lprog',role:'progressbar','aria-label':T('Your progress'),'aria-valuemin':'0','aria-valuemax':String(parts.length),'aria-valuenow':String(i+1)},
         segs.map((s,j)=>h('i',{class:j<i?'past':j===i?'now':'',style:'flex:'+s.w,title:s.title}))),
       h('div',{class:'lmeta'},[h('span',{class:'lpos',text:T('Part {i} of {n}').replace('{i}',i+1).replace('{n}',parts.length)+' · '+fmt(left)+' '+T('left')}),
         h('button',{class:'linkbtn lsall',onclick:()=>{S.lessonAll=true;save();route();}},T('Whole chapter'))]));
@@ -2502,13 +2502,13 @@ function pageStart(){
     return h('div',{class:'hubplan'},[
       h('p',{},[h('strong',{text:T('By Sunday')+': '}),h('span',{text:T(wk.ship)})]),
       h('p',{class:'small'},[h('strong',{text:T('How to')+': '})].concat(wk.how.map((id,i)=>[i?h('span',{text:' · '}):null,
-        h('a',{href:'/plan/#'+id,text:T(X.how[id]||id)})]).flat().filter(Boolean))),
+        h('a',{href:planBase()+'#'+id,text:T(X.how[id]||id)})]).flat().filter(Boolean))),
       further.length?h('p',{class:'small'},[h('strong',{text:T('Going further (optional)')+': '})].concat(further.map((r,i)=>[i?h('span',{text:' · '}):null,
         h('a',{href:r[1],target:'_blank',rel:'noopener noreferrer',text:r[0]})]).flat().filter(Boolean))):null,
       h('div',{class:'hubfields'},[
         h('label',{},[h('span',{text:T('Your note')}),note]),
         h('label',{},[h('span',{text:T('Link to what you made')}),link])]),
-      h('p',{class:'small'},[h('a',{href:'/plan/#w'+wk.n,text:T('This week in the plan')+' →'})])]);
+      h('p',{class:'small'},[h('a',{href:planBase()+'#w'+wk.n,text:T('This week in the plan')+' →'})])]);
   };
 
   const weekBlock=wk=>{
@@ -2534,7 +2534,7 @@ function pageStart(){
     const done=tw.steps.filter(x=>R.stepDone(x,S)).length;
     const det=h('details',{class:'part gweek gopt'+(done===tw.steps.length?' done':''),id:'trackc-'+(i+1)});
     det.appendChild(h('summary',{},[
-      h('span',{class:'gwn',text:T('Optional · Track C')}),
+      h('span',{class:'gwn',text:T('Optional')}),
       h('span',{class:'gwt',text:T(tw.title)}),
       h('span',{class:'gwd',text:T('after week')+' '+tw.after+' · '+fmtMins(tw.mins)+' · '+done+'/'+tw.steps.length})]));
     if(tw.why) det.appendChild(h('p',{class:'gwhy'},[h('b',{text:T('Why here')+': '}),h('span',{text:T(tw.why)})]));
@@ -2549,7 +2549,7 @@ function pageStart(){
     sec.appendChild(h('h2',{class:'hubmh',text:T(m.name)}));
     const mdates=R.datesOf(m.from,m.to,st,true);
     sec.appendChild(h('p',{class:'hubmg'},[h('span',{class:'dim',text:mdates+'. '}),h('span',{text:T(m.goal)+' '}),
-      h('a',{href:'/plan/#m'+m.n,text:T('Why this month')+' →'})]));
+      h('a',{href:planBase()+'#m'+m.n,text:T('Why this month')+' →'})]));
     R.WEEKS.filter(wk=>wk.n>=m.from&&wk.n<=m.to).forEach(wk=>{
       sec.appendChild(weekBlock(wk));
       TCW.forEach((tw,i)=>{ if(tw.after===wk.n) sec.appendChild(tcBlock(tw,i)); });
@@ -2571,14 +2571,14 @@ function pageStart(){
   if(TCW.length){
     const total=TCW.reduce((a,tw)=>a+tw.mins,0);
     w.appendChild(h('section',{class:'hubtrackc',id:'trackc'},[
-      h('h2',{class:'hubmh',text:T('Track C as one block')}),
-      h('p',{class:'hubmg',text:WK(T('Optional. {weeks} core weeks, or about {c} weeks with Track C. Take each Track C week after the core week it builds on, or all of them after the core.')).replace('{c}',(R.COUNTS.routes.full||{}).withTrackCWeeks||'')+' '+fmtMins(total)}),
+      h('h2',{class:'hubmh',text:T('Two optional delivery chapters')}),
+      h('p',{class:'hubmg',text:WK(T('The {weeks} weeks above already hold the six delivery chapters that employers ask for most. These two are extra. Take each after the week it builds on, or both at the end: about {c} weeks in all.')).replace('{c}',(R.COUNTS.routes.full||{}).withTrackCWeeks||'')+' '+fmtMins(total)}),
       h('ol',{class:'gdays'},TCW.map((tw,i)=>h('li',{class:'gday'},[
         h('a',{href:'#/start#trackc-'+(i+1),text:T(tw.title)}),
         h('span',{class:'dim',text:' · '+T('after week')+' '+tw.after+' · '+fmtMins(tw.mins)})])))]));
   }
   w.appendChild(h('p',{class:'dim gpath'},[h('span',{text:T('The plan has the same weeks, plus the parking lot and the rules.')+' '}),
-    h('a',{href:'/plan/',text:T('Open the plan')+' →'})]));
+    h('a',{href:planBase(),text:T('Open the plan')+' →'})]));
   return w;
 }
 function fmtMins(m){return m>=90?(Math.round(m/30)/2)+' h':m+' min';}
@@ -3393,9 +3393,13 @@ function courseTabs(active){
    From the outside audit: one goal at a time instead of the whole map. A path
    is a shorter way through chapters that already exist (src/data/paths.js);
    the placement quiz says which route and which path to start with. */
+/* the plan comes in both languages too */
+function planBase(){ return S.lang==='hi'?'/plan/hi/':'/plan/'; }
 function pathOf(id){ return (window.PATHS||[]).find(p=>p.id===id); }
-function pathChapters(p){ return p.route?CH.filter(c=>c.part!==8):(p.chapters||[]).map(id=>byId[id]).filter(Boolean); }
-function pathStats(p){ const cs=pathChapters(p); return {cs,done:cs.filter(c=>S.done[c.id]).length,mins:cs.reduce((a,c)=>a+(c.minutes||0),0),
+function pathChapters(p){ return p.route?window.ROUTE.STEPS.filter(s=>s.kind==='chapter').map(s=>byId[s.ch]).filter(Boolean):(p.chapters||[]).map(id=>byId[id]).filter(Boolean); }
+/* the whole course is timed by its route (a first pass of the long chapters), so
+   this page and the plan say the same hours */
+function pathStats(p){ const cs=pathChapters(p); return {cs,done:cs.filter(c=>S.done[c.id]).length,mins:p.route?window.ROUTE.WEEKS.reduce((a,w)=>a+w.mins,0):cs.reduce((a,c)=>a+(c.minutes||0),0),
   next:cs.find(c=>!S.done[c.id])}; }
 function pathCard(p,open){
   const st=pathStats(p), mine=(S.path||'full')===p.id, pct=st.cs.length?st.done/st.cs.length:0, R=20, C=2*Math.PI*R;
@@ -3490,7 +3494,7 @@ function pageLabs(){
     ['prdial',6],['schema',8],['agentloop',9],['contextrot',10],['cache',10],['reasoning',11],
     ['fusion',12],['injection',13],['trifecta',13],['judge',14],['costmodel',15],
     ['ttftrace',11.5],['routesim',15],['tco',18.5],['escalator',19],['confui',20],['ctxbudget',23],['aclpipe',24],['packetflow',24],
-    ['approve',26],['mcpa2a',27],['regress',29],['oteltree',30],['raci','C1'],['spikegates','C2'],['archtree','C4'],['brief10','C4'],['incidentclock','C6']];
+    ['approve',26],['mcpa2a',27],['regress',29],['oteltree',30],['launchday',33],['permmodes',31],['raci','C1'],['spikegates','C2'],['archtree','C4'],['brief10','C4'],['incidentclock','C6']];
   order.forEach(([k,ch])=>{
     const L=window.LABS[k];if(!L)return;
     const b=labBlock(k);
@@ -3595,7 +3599,7 @@ function renderRail(){
   r.appendChild(sec('Other formats',[
     ...(bookHere()?[[bookBase(),'book','Read it as a story']]:[]),
     [S.lang==='hi'?'/worksheet/hi/':'/worksheet/','doc','Worksheet to print and tick'],
-    ['/plan/','clock','Plan with dates and reviews']],'railformats'));
+    [planBase(),'clock','Plan with dates and reviews']],'railformats'));
 
   const openMore=!!S.railmore;
   const nDraft=window.STUDIO?window.STUDIO.dirtyKinds().length:0;
@@ -3741,7 +3745,7 @@ function pageInstall(){
     h('p',{text:'Each installs as its own app with its own icon, next to this one. Open it, tap Install app, done. All three show the same progress.'}),
     h('ul',{},[
       h('li',{},[h('a',{href:'/book/',text:'The book'}),h('span',{text:': the course told as one story, in English and Hinglish. Installs as AFZ Book.'})]),
-      h('li',{},[h('a',{href:'/plan/',text:'The plan'}),h('span',{text:WK(': the {weeks} weeks, week by week. Installs as AI PM Plan.')})])])]));
+      h('li',{},[h('a',{href:planBase(),text:'The plan'}),h('span',{text:WK(': the {weeks} weeks, week by week. Installs as AI PM Plan.')})])])]));
   w.appendChild(three);
 
   const sec=h('section',{class:'part'});
@@ -4280,7 +4284,7 @@ function pageEvidence(){
   w.appendChild(secA);
 
   /* ---- the exit test ---- */
-  const secX=h('section',{class:'part'});
+  const secX=h('section',{class:'part',id:'exit-test'});
   secX.appendChild(sectionHead('✓',T('Final exit test')));
   secX.appendChild(h('p',{class:'prose',style:'font-size:1rem',
     html:T('Thirteen things, each of which is something you do rather than something you know. Tick one when you could do it in front of a stranger, with an unfamiliar system, without reaching for jargon.')}));
@@ -4816,6 +4820,9 @@ const ACCOUNT=(function(){
   function clearIfStale(){ const m=M(); if(m.version) window.REMOTE.clearMeta(); }
 
   async function reconcile(srv){
+    /* save() waits a moment before it writes. Something typed just as the
+       account's copy arrives has to count as a local change, or it is lost. */
+    if(saveT) writeNow();
     const m=M();
     const localEmpty=window.SYNC.isEmptyState(S);
     const serverEmpty=!srv.data || window.SYNC.isEmptyState(srv.data);

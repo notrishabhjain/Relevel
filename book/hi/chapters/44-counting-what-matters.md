@@ -73,6 +73,10 @@ Yeh sab ek shared document mein gaya, jise *tracking plan* kehte hain. Yeh poori
 
 Plan jis din tay hua, Karan ne ek check kiya. Usne har event ko khud trigger kiya aur dekha ki woh ek hi baar sahi properties ke saath pahunchta hai. Phir usne bane hue accounts ka count accounts table ki rows se milaya. Dono mel khaaye. Yehi uska saboot tha. Karan ne kaha ki kharab data chart par bilkul achhe data jaisa dikhta hai. Isliye check karna padta hai.
 
+Tab tak woh kisi ke number nikaalne ka intezaar karti thi. Imran ne use paanch shabd dikhaye. Select, from, where, group by, order by. "Ise vaakya ki tarah padhiye," usne kaha. Checks ki ginti aur average pakad dikhaiye, checks ki table se, jahan din is mahine ka hai, bhasha ke hisaab se, sabse kharaab pehle.
+
+Usne chalaya. English aksharon mein likhi Hindi list mein sabse upar thi, yaani sabse neeche. Phir usne wahi kiya jo woh har number ke saath karti thi. Ek shaant din chuna aur haath se gina. Dono mil gaye, isliye usne baaki par bharosa kiya.
+
 ## Teen views
 
 Teen views zyadatar sawaalon ka jawaab de dete hain. Yeh ek hi school ko teen khidkiyon se dekhne jaisa hai.

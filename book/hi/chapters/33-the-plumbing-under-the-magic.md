@@ -113,6 +113,10 @@ Iska kaam ek khaas pul paar karna tha. "Maine try kiya" aur "maine naapa" ke bee
 
 Anaya ne uski screen par folder dekha. Usme ek README tha (kaise use karna hai, uska note). Usme ek list thi ki ise chalane ke liye kya chahiye. Usme May se har experiment ka log tha. Use pehli raat ki apni notebook ki ek line yaad aayi. Jab tak koi doosra check na kar sake, kuch nahi ginta. Use samajh aaya ki usne yahi kehna chaha tha. Use bas yeh nahi pata tha ki ise banate kaise hain.
 
+Us dopahar ek partner ne apni service ka document bheja. Do page, zyaadatar tables. Anaya aise pages hamesha Imran ko de deti thi. Is baar usne ek pencil ke saath wapas kar diye. "Yeh ek menu hai. Humein kya bhejna hi hai, seemaayein kya hain, aur galat hone par kya wapas aata hai?"
+
+Usne pehle seemaayein dhoondhi. Chaar hazaar characters, aur ek minute mein saath calls. Sahaj ki sabse lambi shikayaton mein se ek usmein nahi samaati. Phir usne margin mein do sawaal likhe jinka jawaab menu mein nahi tha. Jawaab aane mein kitna samay lagta hai? Aur kya aap text rakhte hain? Imran ne padha aur kaha ki yahi do maayne rakhte hain.
+
 ## Kitna kaafi hota hai
 
 Paanch baje Imran ne poochha ki usne kya seekha. Usne terms ki list nahi di. Diagram ke peeche usne likha ki ab woh kya kar sakti hai.

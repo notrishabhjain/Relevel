@@ -7,7 +7,7 @@
   "scripts": {
     "build": "node build.js",
     "dev": "node build.js && node tools/dev-server.js",
-    "test": "node build.js && node tools/content-check.mjs && node tools/style-check.mjs && node tools/v31-content-check.mjs && node tools/fig-check.mjs && node tools/code-names-check.mjs && node tools/counts-check.mjs && node tools/test.mjs",
+    "test": "node build.js && node tools/content-check.mjs && node tools/style-check.mjs && node tools/v31-content-check.mjs && node tools/fig-check.mjs && node tools/code-names-check.mjs && node tools/counts-check.mjs && node tools/qr-test.mjs && node tools/test.mjs",
     "test:api": "node build.js && node tools/test.mjs api",
     "test:browser": "node build.js && node tools/test.mjs browser"
   },
@@ -16,6 +16,7 @@
   },
   "devDependencies": {
     "@electric-sql/pglite": "^0.2.17",
+    "jsqr": "^1.4.0",
     "playwright": "^1.49.0",
     "pyodide": "0.27.7"
   },

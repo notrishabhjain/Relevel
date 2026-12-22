@@ -68,6 +68,9 @@ export const TOPICS = [
 
 /* Try steps on the route are not chapters, so they say here which topic they
    practise. build.mjs fails if the route gains a try step that is not listed. */
+/* The delivery chapters on the main route, each in the topic it belongs to. */
+export const DELIVERY_TOPIC = { c1: 't9', c2: 't9', c5: 't9', c3: 't11', c6: 't11', c7: 't13' };
+
 export const TRY_TOPIC = {
   't:tokens': 't1',
   't:conversation': 't1',
@@ -90,6 +93,7 @@ export const TRY_TOPIC = {
   't:capstone-plan': 't12',
   't:capstone-build': 't12',
   't:portfolio': 't13',
+  't:exit-test': 't13',
   't:interviews': 't13'
 };
 
@@ -166,12 +170,12 @@ export const UI = {
     helloTopic: 'Topic {k} is done. Well done! Now topic {j}: {t}.',
     mapTitle: 'All topics', mapHint: 'Tap a topic to open it.', topicOf: 'Topic {n} of {of}', hereTag: 'You are here',
     prevTopic: 'Topic {n}', nextTopic: 'Next: topic {n}, {t}', aboutTitle: 'About this page: how it works, time, save as PDF',
-    cheer: 'Topic {k} complete!', finishHint: 'Your project step, what you can now explain, and your notes', tapMore: 'Tap a step to see what it is', nowLabel: 'What to study now', pathsLink: 'Short on time? Pick a path by goal', offlineLink: 'Use it offline, in airplane mode', seeAll: 'See every topic and the whole course', backWeek: 'Back to this week', nowLead: 'Just this week. Tap any stop on the trail to work on it here.', stepsLeft: '{n} steps left in this topic', topicAllDone: 'Every step in this topic is done.',
+    cheer: 'Topic {k} complete!', finishHint: 'Your project step, what you can now explain, and your notes', tapMore: 'Tap a step to see what it is', nowLabel: 'What to study now', keepTitle: 'Help to keep going', keep: [['Just 5 minutes', '#/focus'], ['Ask the AI tutor', '#/tutor'], ['Boss levels', '#/scenarios'], ['Achievements', '#/rewards'], ['Your certificate', '#/certificate']], pathsLink: 'Short on time? Pick a path by goal', offlineLink: 'Use it offline, in airplane mode', seeAll: 'See every topic and the whole course', backWeek: 'Back to this week', nowLead: 'Just this week. Tap any stop on the trail to work on it here.', stepsLeft: '{n} steps left in this topic', topicAllDone: 'Every step in this topic is done.',
     lang: 'en', title: 'The worksheet', brand: 'AI From Zero worksheet',
     desc: 'The whole course as one path: read, do, check. One step at a time, with your next step always on top.',
     hours: 'Time: the full route is {weeks} weeks at about {avg} hours a week (the busiest week is about {max}). The Experienced route, for people who have done product work before, is {xweeks} weeks at about {xavg} hours a week. That is the course itself. Extra practice, reviews and the plan\'s parking lot are on top, and up to you. Choose it on the home page of the playbook.',
-    trackCTitle: 'Optional: Track C, AI project and delivery',
-    trackCLead: 'Eight chapters on delivering AI inside a real organisation, and three book chapters that tell it as a story. Take them next to the core weeks they build on, or as one block after the core. They are not counted in the topics above.',
+    trackCTitle: 'Optional: two more delivery chapters',
+    trackCLead: 'Six delivery chapters are already in the topics above. These two are extra: how to choose between rules, classical machine learning and a language model, and a long capstone where you write one delivery plan for a government portal. They are not counted in the topics.',
     lead: 'One step at a time. Press the big button. Do what it says. Then come back. The order is already worked out for you. The route page in the playbook, the plan and this worksheet show the same steps in the same order.',
     how: ['Press the button on the card below. The book chapter or app lesson opens beside this page.', 'Read it or do it. A book chapter ticks itself when you reach the end. In the app, press “Mark chapter complete”.', 'Close the panel. The next step appears. Do it again.'],
     howTitle: 'How this page works', toolsTitle: 'Tools: save as PDF, spreadsheet, open every topic',
@@ -192,7 +196,7 @@ export const UI = {
     allDone: 'Every step is done. Well done.', loading: 'Loading your progress…',
     topics: 'Topics', topic: 'Topic', builds: 'Builds on', buildsNone: 'Nothing from an earlier topic.',
     read: 'Read in the book', do: 'Do in the app', onPlan: 'On the plan', project: 'Your project', deeper: 'Go deeper', words: 'Words in this topic',
-    fresh: 'New in this chapter', newTag: 'New', freshTitle: 'New in the course', freshHead: '{n} new sections across the product and business tracks', freshAll: 'See everything new',
+    fresh: 'New in this chapter', newTag: 'New', freshTitle: 'New in the course', freshHead: '{n} new sections across the course', freshAll: 'See everything new',
     handsOn: '{n} hands-on exercises', handsOne: '1 hands-on exercise', capstone: 'Project task', inFull: 'in full about {n}',
     lookBack: 'Look back', paper: 'Paper', kase: 'Case', learn: 'Hands-on', endWith: 'By the end of this topic you have',
     moreFigs: 'More pictures in this topic', journey: 'The topics as one path', can: 'I can explain this topic to someone else, in my own words', ready: 'I have everything on this list, and I know how the course works', notes: 'Your notes', notesPh: 'What made sense, what didn’t, questions, links to what you made',
@@ -214,12 +218,12 @@ export const UI = {
     helloTopic: 'Topic {k} poora ho gaya. Shabaash! Ab topic {j}: {t}.',
     mapTitle: 'Saare topics', mapHint: 'Kholne ke liye kisi topic par tap kijiye.', topicOf: 'Topic {n}, {of} mein se', hereTag: 'Aap yahan hain',
     prevTopic: 'Topic {n}', nextTopic: 'Agla: topic {n}, {t}', aboutTitle: 'Is page ke baare mein: kaise chalta hai, samay, PDF',
-    cheer: 'Topic {k} poora!', finishHint: 'Aapka project step, ab aap kya samjha sakte hain, aur aapke notes', tapMore: 'Step kya hai, yeh dekhne ke liye us par tap kijiye', nowLabel: 'Abhi kya padhna hai', pathsLink: 'Samay kam hai? Lakshya ke hisaab se path chuniye', offlineLink: 'Ise offline, airplane mode mein use kijiye', seeAll: 'Saare topics aur poora course dekhiye', backWeek: 'Is hafte par wapas', nowLead: 'Sirf is hafte ka kaam. Trail ke kisi bhi stop par tap kijiye aur yahin kaam kijiye.', stepsLeft: 'Is topic mein {n} steps baaki', topicAllDone: 'Is topic ka har step ho gaya.',
+    cheer: 'Topic {k} poora!', finishHint: 'Aapka project step, ab aap kya samjha sakte hain, aur aapke notes', tapMore: 'Step kya hai, yeh dekhne ke liye us par tap kijiye', nowLabel: 'Abhi kya padhna hai', keepTitle: 'Aage badhte rehne mein madad', keep: [['Bas 5 minute', '#/focus'], ['AI tutor se poochhiye', '#/tutor'], ['Boss levels', '#/scenarios'], ['Uplabdhiyaan', '#/rewards'], ['Aapka certificate', '#/certificate']], pathsLink: 'Samay kam hai? Lakshya ke hisaab se path chuniye', offlineLink: 'Ise offline, airplane mode mein use kijiye', seeAll: 'Saare topics aur poora course dekhiye', backWeek: 'Is hafte par wapas', nowLead: 'Sirf is hafte ka kaam. Trail ke kisi bhi stop par tap kijiye aur yahin kaam kijiye.', stepsLeft: 'Is topic mein {n} steps baaki', topicAllDone: 'Is topic ka har step ho gaya.',
     lang: 'hi', title: 'Worksheet', brand: 'AI From Zero worksheet',
     desc: 'Poora course ek raaste ki tarah: padhiye, kijiye, parakhiye. Ek samay par ek step, aur aapka agla step hamesha upar.',
     hours: 'Samay: full route {weeks} hafte ka hai, hafte mein lagbhag {avg} ghante (sabse vyast hafta lagbhag {max}). Experienced route, un logon ke liye jinhone pehle product ka kaam kiya hai, {xweeks} hafte ka hai, hafte mein lagbhag {xavg} ghante. Yeh khud course ka samay hai. Alag se practice, reviews aur plan ka parking lot iske upar hain, aur aapki marzi par. Ise playbook ke home page par chuniye.',
-    trackCTitle: 'Vaikalpik: Track C, AI project aur delivery',
-    trackCLead: 'Ek asli sanstha ke andar AI deliver karne par aath chapters, aur teen kitaab ke chapters jo ise kahani ki tarah batate hain. Inhe un core hafton ke saath kijiye jin par yeh tike hain, ya core ke baad ek block ki tarah. Yeh upar ke topics mein nahi gine jaate.',
+    trackCTitle: 'Vaikalpik: delivery ke do aur chapters',
+    trackCLead: 'Delivery ke chhah chapters upar ke topics mein pehle se hain. Yeh do extra hain: rules, classical machine learning aur language model mein se kaise chunein, aur ek lamba capstone jismein aap ek government portal ka delivery plan likhte hain. Yeh topics mein nahi gine jaate.',
     lead: 'Ek samay par ek step. Bada button dabaiye. Jo likha hai woh kijiye. Phir wapas aaiye. Kram pehle se tay hai. Playbook ka route page, plan aur yeh worksheet wahi steps usi kram mein dikhate hain.',
     how: ['Neeche wale card ka button dabaiye. Kitaab ka chapter ya app ka lesson isi page ke bagal mein khulta hai.', 'Use padhiye ya kijiye. Kitaab ka chapter ant tak pahunchte hi khud tick ho jaata hai. App mein “Mark chapter complete” dabaiye.', 'Panel band kijiye. Agla step dikhega. Phir wahi kijiye.'],
     howTitle: 'Yeh page kaise kaam karta hai', toolsTitle: 'Tools: PDF, spreadsheet, har topic kholna',
@@ -240,7 +244,7 @@ export const UI = {
     allDone: 'Har step ho gaya. Shabaash.', loading: 'Aapki progress load ho rahi hai…',
     topics: 'Topics', topic: 'Topic', builds: 'Kis par tika hai', buildsNone: 'Kisi pichhle topic se kuch nahi.',
     read: 'Kitaab mein padhiye', do: 'App mein kijiye', onPlan: 'Plan par', project: 'Aapka project', deeper: 'Aur gehraai mein', words: 'Is topic ke shabd',
-    fresh: 'Is chapter mein naya', newTag: 'Naya', freshTitle: 'Course mein naya', freshHead: 'Product aur business tracks mein {n} naye sections', freshAll: 'Sab kuch naya dekhiye',
+    fresh: 'Is chapter mein naya', newTag: 'Naya', freshTitle: 'Course mein naya', freshHead: 'Poore course mein {n} naye sections', freshAll: 'Sab kuch naya dekhiye',
     handsOn: '{n} hands-on exercises', handsOne: '1 hands-on exercise', capstone: 'Project ka kaam', inFull: 'poora karne mein lagbhag {n}',
     lookBack: 'Peechhe dekhiye', paper: 'Paper', kase: 'Case', learn: 'Haath se', endWith: 'Is topic ke ant tak aapke paas hoga',
     moreFigs: 'Is topic ki aur tasveerein', journey: 'Topics ek raaste ki tarah', can: 'Main yeh topic kisi aur ko apne shabdon mein samjha sakta/sakti hoon', ready: 'Is list ki har cheez mere paas hai, aur main jaanta/jaanti hoon ki course kaise chalta hai', notes: 'Aapke notes', notesPh: 'Kya samajh aaya, kya nahi, sawaal, aur jo banaya uske links',

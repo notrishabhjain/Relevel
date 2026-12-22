@@ -103,6 +103,10 @@ Table: Nau second ke note ke liye har stage ka time
 
 Uska rule saadha tha. Sabse tez hisse ko tez mat kijiye jab insaan kisi aur hisse ka intezaar kar raha ho. Yeh aisa hai jaise queue turnstile par atki ho aur aap samne ka darwaza chamka rahe hon. Time transcription mein ja raha tha.
 
+Unhe sunne ke kaam ke liye hi ek number chahiye tha. Imran ne ek purana number istemaal kiya, word error rate. Jo shabd usne sach mein bole, woh lijiye. Machine ne jinhe galat likha, chhoda ya joda, unhe giniye. Bhaag dijiye. Kolhapur wali mahila ne baais shabd bole the, aur teen galat nikle. Yaani sau mein chaudah.
+
+Yeh theek laga, jab tak Farah ne ungli rakhkar nahi bataya ki kaun se teen. Unmein se do ank the. Isliye us din se board par do number rahe: kitne shabd sahi sune gaye, aur kitne identity number poore nikle. Lakshmi doosra wala padhti thi.
+
 ## Toote hue link ko dhoondhne wala test
 
 Aakhri baat woh thi jiski Anaya ko sabse zyada parwah thi. Kaise pata chale ki yeh kaam kiya? Sirf text ka test set tasveeron aur awaaz ki har failure chhupa leta. Yeh aisi school exam jaisa hai jo sirf padhna parakhti hai, sunna nahi.

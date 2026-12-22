@@ -73,6 +73,10 @@ All of this went into a shared document, the *tracking plan*. It is like the mas
 
 On the day the plan was agreed, Karan did a check. He triggered each event himself and confirmed that it arrived once, with the right properties. Then he compared the count of accounts created with the rows in the accounts table. They agreed. That was the proof he wanted. Bad data, he said, looks exactly like good data on a chart. So you have to check.
 
+Until then she had waited for someone to run the numbers for her. Imran showed her five words. Select, from, where, group by, order by. "Read it like a sentence," he said. Show the number of checks and the average caught, from the table of checks, where the day is in this month, grouped by language, worst first.
+
+She ran it. Hindi typed in English letters was at the top of the list, which is to say, at the bottom. Then she did what she did with every number. She picked one quiet day and counted it by hand. The two agreed, so she trusted the rest.
+
 ## Three views
 
 Three views answer most questions. It is like looking at the same school from three windows.
