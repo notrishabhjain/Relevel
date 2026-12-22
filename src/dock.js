@@ -34,12 +34,12 @@
     en: { today: 'Today', course: 'Course', story: 'Story', worksheet: 'Worksheet', more: 'More',
       plan: 'The plan', practice: 'Practice', labs: 'Labs', glossary: 'Glossary', project: 'Your project',
       interview: 'Interview', notes: 'My notes', data: 'Backups', language: 'Language', paths: 'Paths by goal',
-      offline: 'Works offline: every chapter, story, lab and Python are on this phone.', version: 'Version',
+      listen: 'Listen', offline: 'Works offline: every chapter, story, lab and Python are on this phone.', version: 'Version',
       latest: 'Get the latest app', close: 'Close', saved: 'Saved', nav: 'Main sections' },
     hi: { today: 'Aaj', course: 'Course', story: 'Kahani', worksheet: 'Worksheet', more: 'Aur',
       plan: 'Plan', practice: 'Practice', labs: 'Labs', glossary: 'Glossary', project: 'Aapka project',
       interview: 'Interview', notes: 'Mere notes', data: 'Backup', language: 'Bhasha', paths: 'Goal se path',
-      offline: 'Offline chalta hai: har chapter, kahani, lab aur Python isi phone par hai.', version: 'Version',
+      listen: 'Suniye', offline: 'Offline chalta hai: har chapter, kahani, lab aur Python isi phone par hai.', version: 'Version',
       latest: 'Naya app lijiye', close: 'Band kijiye', saved: 'Save ho gaya', nav: 'Mukhya hisse' }
   };
   var lg = lang(), T = L[lg];
@@ -58,14 +58,15 @@
     notes: 'M4 20h4L19 9l-4-4L4 16zM13 7l4 4',
     data: 'M7 4v13M4 14l3 3 3-3M17 20V7M14 10l3-3 3 3',
     language: 'M4 5h9M8.5 3v2M6 5c1 4 3.5 6.5 7 8M11 5c-1 4-3.5 6.5-7 8M14 21l3.5-8 3.5 8M15.2 18h4.6',
-    paths: 'M5 19c4 0 4-6 8-6s4-6 8-6M5 19a2 2 0 1 0 0 .01M19 7a2 2 0 1 0 0 .01'
+    paths: 'M5 19c4 0 4-6 8-6s4-6 8-6M5 19a2 2 0 1 0 0 .01M19 7a2 2 0 1 0 0 .01',
+    listen: 'M4 14v-2a8 8 0 0 1 16 0v2M4 14h3v6H4zM17 14h3v6h-3z'
   };
   function svg(k) { return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + IC[k] + '"/></svg>'; }
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
 
   var BOOK = lg === 'hi' ? '/book/hi/' : '/book/', WS = lg === 'hi' ? '/worksheet/hi/' : '/worksheet/';
   var TABS = [['today', '/app/#/'], ['course', '/app/#/start'], ['story', BOOK], ['worksheet', WS], ['more', null]];
-  var SHEET = [['plan', lg === 'hi' ? '/plan/hi/' : '/plan/'], ['practice', '/app/#/practice'], ['labs', '/app/#/labs'], ['glossary', '/app/#/glossary'],
+  var SHEET = [['listen', '/app/#/listen'], ['plan', lg === 'hi' ? '/plan/hi/' : '/plan/'], ['practice', '/app/#/practice'], ['labs', '/app/#/labs'], ['glossary', '/app/#/glossary'],
     ['project', '/app/#/project'], ['interview', '/app/#/interview'], ['notes', '/app/#/notebook'], ['paths', '/app/#/paths'],
     ['data', '/app/#/data'], ['language', '/app/#/language']];
 
@@ -83,7 +84,7 @@
   var CSS = ':root{--dk-bg:rgba(253,248,241,.94);--dk-sheet:#FDF8F1;--dk-ink:#1d2125;--dk-mute:#5d655f;--dk-pill:rgba(240,138,60,.2);--dk-acc:#C2510D;--dk-rule:rgba(29,33,37,.1);--dk-tile:#fff;--dk-h:64px}' +
     ':root.aifz-dark{--dk-bg:rgba(18,21,23,.94);--dk-sheet:#191D20;--dk-ink:#E4E7E2;--dk-mute:#9AA39C;--dk-pill:rgba(240,138,60,.24);--dk-acc:#F49A52;--dk-rule:rgba(255,255,255,.09);--dk-tile:#22272B}' +
     'html.aifz-app body{padding-bottom:calc(var(--dk-h) + env(safe-area-inset-bottom,0px))!important}' +
-    'html.aifz-app .nextbar,html.aifz-app .player{bottom:calc(var(--dk-h) + env(safe-area-inset-bottom,0px))!important}' +
+    'html.aifz-app .nextbar,html.aifz-app .player,html.aifz-app .lbar{bottom:calc(var(--dk-h) + env(safe-area-inset-bottom,0px))!important}' +
     'html.aifz-app .to-top{bottom:calc(var(--dk-h) + 1rem + env(safe-area-inset-bottom,0px))!important}' +
     'html.aifz-app .cheer{bottom:calc(var(--dk-h) + 1.2rem + env(safe-area-inset-bottom,0px))!important}' +
     'html.aifz-app [data-install],html.aifz-app .acct,html.aifz-app #ws-acct{display:none!important}' +

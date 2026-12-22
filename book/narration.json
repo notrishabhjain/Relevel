@@ -4,7 +4,7 @@
   "fallbackModels": ["gemini-3.1-flash-tts-preview", "gemini-2.5-flash-preview-tts"],
   "chunkChars": 2200,
   "en": {
-    "voice": "",
+    "voice": "en-in-advisor-10",
     "style": "Narrate this like an audiobook: warm, calm and clear, at an unhurried pace, with a natural pause between paragraphs.",
     "accent": "Speak with a natural Indian English accent, like an educated speaker from Delhi or Mumbai.",
     "hint": ""

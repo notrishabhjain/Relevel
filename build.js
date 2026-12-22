@@ -17,6 +17,7 @@ import { buildWorksheet } from './worksheet/build.mjs';
 import * as ROUTE from './src/data/route.mjs';
 import * as WN from './src/data/whatsnew.mjs';
 import * as BRIDGE from './src/data/bridge.mjs';
+import { chapterScript } from './src/data/speak.mjs';
 import * as CERTM from './src/data/cert.mjs';
 import * as PLAN from './plan/data.mjs';
 
@@ -129,6 +130,7 @@ const js = [
   'src/qr.js',
   'src/rewards.js',
   'src/answers.js',
+  'src/player.js',
   'src/app.js'
 ];
 /* The reading edition (book/) is built beside the app. The app only needs to
@@ -617,6 +619,20 @@ const builtHi = hasHi ? buildBook(HI_ROOT, p.join(R, 'dist/site/book/hi'),
   { siteBase: '/book/', appUrl: '/' + APP_DIR + '/', hasOther: true, noAssets: true, courseTitle: id => hingTitles[courseTitles[id]] || courseTitles[id], courseNum: id => courseNums[id], you: id => (BRIDGE.YOU[id] || [])[1], figs: bookFigs,
     ask: id => (askOf[id] || []).map(q => hingTitles[q] || q), paths: pathsFor(x => hingTitles[x] || x) }) : null;
 
+/* what the narrator reads for each app chapter (src/data/speak.mjs); English,
+   and only for tools/narrate.mjs, so it stays out of offline copies */
+{
+  const items = new Map(defaults.items.map(i => [i[0], i]));
+  const route = ROUTE.STEPS.filter(x => x.kind === 'chapter').map(x => x.ch);
+  const order = [...new Set(route.concat(defaults.chapters.map(c => c.id)))];
+  const bookOfN = {}; for (const [id, b] of Object.entries(BOOK_MAP.chapters)) bookOfN[id] = b.n;
+  order.forEach((id, k) => {
+    const c = defaults.chapters.find(x => x.id === id);
+    const bridge = { story: (BRIDGE.STORY[bookOfN[id]] || [])[0], you: (BRIDGE.YOU[id] || [])[0] };
+    out(`dist/site/app/say/${id}.json`, JSON.stringify({ ...chapterScript(c, items, bridge), order: k }));
+  });
+}
+
 /* ---- the Applied AI PM plan (static pages at /plan/) ---- */
 const builtPlan = buildPlan(R, p.join(R, 'dist/site/plan'), defaults.hinglish);
 
@@ -684,7 +700,7 @@ console.log('content/defaults.json ' + kb('content/defaults.json') + ' (' +
     const f = p.join(d, e.name);
     if (e.isDirectory()) return walk(f);
     const rel = p.relative(root, f).split(p.sep).join('/');
-    if (/^(sw\.js|offline\.json|\.nojekyll)$|^audio\/|\.map$|^index\.html$/.test(rel)) return;
+    if (/^(sw\.js|offline\.json|\.nojekyll)$|^audio\/|^app\/say\/|\.map$|^index\.html$/.test(rel)) return;
     const buf = fs.readFileSync(f);
     files.push({ f: rel, b: buf.length, h: crypto.createHash('sha1').update(buf).digest('hex').slice(0, 10) });
   });

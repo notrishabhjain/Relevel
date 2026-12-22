@@ -24,8 +24,8 @@ on:
         options: [auto, record, samples]
         default: auto
       lang:
-        description: 'editions: en, hi or en,hi'
-        default: 'en,hi'
+        description: 'what to record: en (book), app (app chapters), hi (Hinglish book)'
+        default: 'en,app,hi'
       max:
         description: 'most chapters in this run'
         default: '200'
@@ -59,7 +59,7 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           MODE: ${{ inputs.mode || 'auto' }}
-          LANGS: ${{ inputs.lang || 'en,hi' }}
+          LANGS: ${{ inputs.lang || 'en,app,hi' }}
           MAX: ${{ inputs.max || '200' }}
           ONLY: ${{ inputs.only || '' }}
           NARRATE_MINUTES: '280'

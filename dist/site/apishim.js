@@ -13,6 +13,7 @@
   var BASE = 'https://aifromzero.vercel.app', TOKEN = 'aifz.token';
   if (BASE.indexOf('__') >= 0) return;                 // not built with an address: leave fetch alone
   window.__aifzApi = true;
+  window.AIFZ_SITE = BASE;
   window.AIFZ_API = { base: BASE, tokenKey: TOKEN };
   var ACCOUNT = /^\/api\/(health|me|state|history|restore|plan|plan-status|auth\/(login|logout))$/;
   var real = window.fetch;
