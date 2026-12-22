@@ -2,8 +2,9 @@
 #
 # Needs the repository secret GEMINI_API_KEY (a key from Google AI Studio).
 # Runs every night, and whenever book/narration.json changes on main.
-# - "auto" (the default) records voice samples when there are none for the
-#   current round, then records chapters in the chosen voices.
+# - "auto" (the default) records chapters in the chosen voices, then voice
+#   samples for an edition that has neither a voice nor samples, if the day's
+#   quota is not used up.
 # - "samples" records a short passage in a few voices per edition, listed on
 #   /book/voices.html, so a voice can be chosen.
 # - "record" records whole chapters in the voices set in book/narration.json,

@@ -183,11 +183,26 @@ console.log('\n— the nightly run —');
 fs.rmSync(p.join(tmp, 'audio/samples'), { recursive: true, force: true });
 let v0 = state.voices;
 r = await run('auto');
-ok(r.code === 0 && state.voices === v0 + 1 && fs.existsSync(p.join(tmp, 'audio/samples/samples.json')), 'with no samples yet, it records them first', r.out.slice(-300));
-ok(/::notice title=Voice samples::en: 6 of 6 recorded/.test(r.out) && /::notice title=Narration::en: 4 of 4 chapters/.test(r.out), 'and leaves a short summary on the run', r.out.slice(-400));
+ok(r.code === 0 && state.voices === v0 && /::notice title=Narration::en: 4 of 4 chapters/.test(r.out), 'with every voice chosen it only records, and leaves a short summary', r.out.slice(-400));
+cfg.hi.voice = '';
+fs.writeFileSync(p.join(tmp, 'narration.json'), JSON.stringify(cfg));
+fs.rmSync(p.join(tmp, 'audio/en/03-three.json'));
+state.dailyAfter = state.calls + 1;
+r = await run('auto');
+ok(r.code === 0 && /recording 03-three/.test(r.out) && state.voices === v0, 'chapters come first: a spent quota leaves no room for samples', r.out.slice(-400));
+state.dailyAfter = Infinity;
+r = await run('auto');
+let sm2 = JSON.parse(fs.readFileSync(p.join(tmp, 'audio/samples/samples.json'), 'utf8'));
+ok(r.code === 0 && state.voices === v0 + 1 && sm2.hi.some(x => x.src) && !sm2.en.length, 'then only the edition with no voice gets samples', r.out.slice(-400));
 v0 = state.voices;
 r = await run('auto');
 ok(r.code === 0 && state.voices === v0, 'the next night it does not record the samples again');
+cfg.samples.round = (cfg.samples.round || 1) + 1;
+fs.writeFileSync(p.join(tmp, 'narration.json'), JSON.stringify(cfg));
+r = await run('auto');
+ok(r.code === 0 && state.voices === v0 + 1 && /::notice title=Voice samples::en: 6 of 6 recorded/.test(r.out), 'raising the round records new samples', r.out.slice(-400));
+cfg.hi.voice = 'Kore';
+fs.writeFileSync(p.join(tmp, 'narration.json'), JSON.stringify(cfg));
 
 console.log('\n— the real file format —');
 {
