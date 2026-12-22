@@ -73,6 +73,32 @@ final class Bridge {
         });
     }
 
+    /** Hands-free listening (src/player.js): the playlist plays in AudioService. */
+    @JavascriptInterface
+    public void play(String tok, String queueJson, int index, int positionMs, float rate) {
+        if (!token.equals(tok) || queueJson == null) return;
+        AudioService.send(activity, AudioService.PLAY, queueJson, index, positionMs, rate);
+    }
+
+    /** pause, resume, next, prev, seek (seconds), rate or stop. */
+    @JavascriptInterface
+    public void audio(String tok, String what, float value) {
+        if (!token.equals(tok) || what == null) return;
+        AudioService.control(activity, what, value);
+    }
+
+    @JavascriptInterface
+    public String audioState() {
+        return AudioService.state();
+    }
+
+    /** Keep these recordings on the phone, so they play with no signal. */
+    @JavascriptInterface
+    public void download(String tok, String filesJson) {
+        if (!token.equals(tok) || filesJson == null) return;
+        AudioService.download(activity, filesJson);
+    }
+
     /** "Save as PDF": Android's print service, which can also print to a PDF file. */
     @JavascriptInterface
     public void print(String tok, final String title) {

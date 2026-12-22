@@ -1229,6 +1229,50 @@ console.log('\n— one clear path: the story, then you; every question says what
   await d.ctx.close();
 }
 
+console.log('\n— listen, hands-free: the route as one playlist —');
+{
+  const wavOf = sec => { const rate = 8000, n = rate * sec, b = Buffer.alloc(44 + n * 2);
+    b.write('RIFF', 0); b.writeUInt32LE(36 + n * 2, 4); b.write('WAVE', 8); b.write('fmt ', 12); b.writeUInt32LE(16, 16); b.writeUInt16LE(1, 20);
+    b.writeUInt16LE(1, 22); b.writeUInt32LE(rate, 24); b.writeUInt32LE(rate * 2, 28); b.writeUInt16LE(2, 32); b.writeUInt16LE(16, 34); b.write('data', 36); b.writeUInt32LE(n * 2, 40); return b; };
+  const route = (await import('../src/data/route.mjs')).STEPS;
+  const books = route.filter(x => x.kind === 'read').map(x => x.book), firstBook = books[0], second = books.find(x => x !== firstBook), ch = route.find(x => x.kind === 'chapter').ch;
+  const stub = async page => {
+    await page.route('**/audio/en/index.json', r => r.fulfill({ contentType: 'application/json', body: JSON.stringify({ chapters: { [firstBook]: { dur: 1 }, [second]: { dur: 1 } } }) }));
+    await page.route('**/audio/app/index.json', r => r.fulfill({ contentType: 'application/json', body: JSON.stringify({ chapters: { [ch + '.html']: { dur: 1 } } }) }));
+    await page.route('**/*.webm', r => r.fulfill({ contentType: 'audio/wav', body: wavOf(1) }));
+  };
+  const d = await newDevice(false); const g = d.page; await stub(g);
+  await boot(g, '#/listen'); await g.waitForSelector('.qbig');
+  const order = await g.locator('.qrow:not(.off)').allInnerTexts();
+  ok(order.length === 3 && /not recorded yet/.test(await text(g, '.qlist')), 'only recorded parts can be played, and the rest say so', order.join(' | '));
+  await g.click('.qbig');
+  await g.waitForSelector('.lbar');
+  const t0 = await text(g, '.qtitle2');
+  await g.waitForFunction(first => { const e = document.querySelector('.qtitle2'); return e && e.textContent !== first; }, t0, { timeout: 8000 }).catch(() => {});
+  ok(await text(g, '.qtitle2') !== t0, 'one press plays the route: when a part ends the next one starts by itself', t0 + ' -> ' + await text(g, '.qtitle2'));
+  await g.waitForFunction(b => !!window.STORE.S.read[b], firstBook, { timeout: 8000 }).catch(() => {});
+  ok(await g.evaluate(b => !!window.STORE.S.read[b], firstBook), 'a story heard to the end counts as read');
+  await boot(g, '#/start'); ok(await g.locator('.lbar').count() === 1, 'the player stays while you move about the app');
+  await g.click('.lbar [aria-label="Stop and close"]'); ok(await g.locator('.lbar').count() === 0, 'and closes');
+  await boot(g, '#/ch/' + ch); await g.waitForSelector('.qhear', { state: 'visible', timeout: 8000 });
+  ok(true, 'a recorded chapter has its own Listen button');
+  await d.ctx.close();
+  /* in the Android app the phone plays it, so it carries on with the screen off */
+  const a = await newDevice(false); const q = a.page; await stub(q);
+  await q.addInitScript(() => { window.__calls = []; window.__AIFZ_TOKEN = 't';
+    window.AIFZAndroid = { version: () => '1', play: (...x) => window.__calls.push(['play', ...x]), audio: (t, w) => window.__calls.push([w]), audioState: () => '{"index":-1}', download: (t, j) => window.__calls.push(['download', j]),
+      focus() {}, focusOff() {}, focusShown: () => false, notifyState: () => 'off', askNotify() {}, saveFile() {}, print() {} }; });
+  await boot(q, '#/listen?at=' + second); await q.waitForSelector('.lbar', { timeout: 8000 });
+  const call = await q.evaluate(() => window.__calls.find(c => c[0] === 'play'));
+  const list = call && JSON.parse(call[2]);
+  ok(list && list.length === 3 && list[call[3]].id === second && list.every(x => /\/audio\/(en|app)\/[^/]+\.webm$/.test(x.url) && x.name && x.title), 'the app hands the phone the whole playlist, starting at the part asked for', JSON.stringify(call).slice(0, 300));
+  await q.click('.lbar [aria-label="Previous"]');
+  await q.getByText(/Download week/).click();
+  const calls = await q.evaluate(() => window.__calls.map(c => c[0]));
+  ok(calls.includes('prev') && calls.includes('download'), 'the buttons drive the phone’s player, and a week can be kept for offline', calls.join());
+  await a.ctx.close();
+}
+
 console.log('\n— the book’s cover on a phone: the menu, the buttons, an app already installed —');
 {
   const ctx = await browser.newContext({ serviceWorkers: 'block', viewport: { width: 390, height: 844 }, colorScheme: 'dark' });

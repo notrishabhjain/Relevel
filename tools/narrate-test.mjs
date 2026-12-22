@@ -163,6 +163,15 @@ const j1 = JSON.parse(fs.readFileSync(f1, 'utf8')); j1.hash = 'changed'; fs.writ
 r = await run('record', '--lang', 'en');
 ok(/recording 01-one/.test(r.out) && !/recording 02-two/.test(r.out), 'only the chapter whose words changed', r.out.slice(-300));
 
+console.log('\n— the app’s own chapters —');
+fs.mkdirSync(p.join(tmp, 'app/say'), { recursive: true });
+[['a2', 2], ['a1', 1]].forEach(([id, order]) => fs.writeFileSync(p.join(tmp, 'app/say', id + '.json'), JSON.stringify({ file: id + '.html', title: id, hash: 'h' + id, order, segs: [[0, 'Para 1. A chapter read aloud.'], [1, 'Para 2. Its second part.']] })));
+before = state.calls;
+r = await run('record', '--lang', 'app', '--max', '1');
+ok(r.code === 0 && fs.existsSync(p.join(tmp, 'audio/app/a1.wav')) && !fs.existsSync(p.join(tmp, 'audio/app/a2.wav')), 'app chapters are recorded in the order the route takes them, in the English voice', r.out.slice(-300));
+const appIx = JSON.parse(fs.readFileSync(p.join(tmp, 'audio/app/index.json'), 'utf8'));
+ok(appIx.done === 1 && appIx.total === 2 && appIx.voice === 'asha-in' && appIx.chapters['a1.html'].dur > 0, 'and listed where the player looks', JSON.stringify(appIx));
+
 console.log('\n— voice samples —');
 r = await run('samples');
 const sm = JSON.parse(fs.readFileSync(p.join(tmp, 'audio/samples/samples.json'), 'utf8'));

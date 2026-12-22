@@ -47,7 +47,7 @@ const RATE = 24000;
 const args = process.argv.slice(2);
 const mode = args[0];
 const opt = (name, d) => { const i = args.indexOf('--' + name); return i >= 0 ? args[i + 1] : d; };
-const langs = String(opt('lang', 'en,hi')).split(',').map(s => s.trim()).filter(x => x === 'en' || x === 'hi');
+const langs = String(opt('lang', 'en,app,hi')).split(',').map(s => s.trim()).filter(x => x === 'en' || x === 'hi' || x === 'app');
 const maxChapters = Number(opt('max', 1000));
 const only = opt('only', '');
 
@@ -56,19 +56,23 @@ const log = (...a) => console.log(...a);
 class Quota extends Error {}
 
 /* ---------- the words ---------- */
-const sayDir = lang => p.join(SITE, 'book', lang === 'hi' ? 'hi/say' : 'say');
+const sayDir = lang => lang === 'app' ? p.join(SITE, 'app/say') : p.join(SITE, 'book', lang === 'hi' ? 'hi/say' : 'say');
+/* the app chapters are read in the English voice */
+const cfgOf = lang => CFG[lang === 'app' ? 'en' : lang] || {};
 const outDir = lang => p.join(SITE, 'audio', lang);
 function chapters(lang) {
   const dir = sayDir(lang);
+  if (!fs.existsSync(dir) && lang === 'app') return [];
   if (!fs.existsSync(dir)) throw new Error(dir + ' is missing: run `node build.js` first');
   const order = f => f.startsWith('preface') ? -1 : f.startsWith('afterword') ? 1e6 : parseInt(f, 10);
-  return fs.readdirSync(dir).filter(f => f.endsWith('.json')).sort((a, b) => order(a) - order(b))
-    .map(f => JSON.parse(fs.readFileSync(p.join(dir, f), 'utf8')));
+  const all = fs.readdirSync(dir).filter(f => f.endsWith('.json')).map(f => JSON.parse(fs.readFileSync(p.join(dir, f), 'utf8')));
+  /* app chapters in the order the route takes them; book chapters by number */
+  return lang === 'app' ? all.sort((a, b) => a.order - b.order) : all.sort((a, b) => order(a.file) - order(b.file));
 }
 
 /* ---------- talking to Gemini ---------- */
 function styleFor(lang, indian) {
-  const c = CFG[lang] || {};
+  const c = cfgOf(lang);
   return [c.style, indian ? '' : c.accent, c.hint].filter(Boolean).join(' ');
 }
 function findAudio(o, found = []) {
@@ -310,7 +314,7 @@ function writeIndex(lang) {
     const m = readJSON(p.join(dir, ch.file.replace(/\.html$/, '.json')));
     if (m && m.hash === ch.hash) { list[ch.file] = { dur: m.dur, voice: m.voice }; secs += m.dur; }
   }
-  fs.writeFileSync(p.join(dir, 'index.json'), JSON.stringify({ voice: (CFG[lang] || {}).voice, total: all.length,
+  fs.writeFileSync(p.join(dir, 'index.json'), JSON.stringify({ voice: cfgOf(lang).voice, total: all.length,
     done: Object.keys(list).length, seconds: Math.round(secs), chapters: list }));
 }
 
@@ -318,7 +322,7 @@ function writeIndex(lang) {
 async function record() {
   let made = 0;
   for (const lang of langs) {
-    const c = CFG[lang] || {};
+    const c = cfgOf(lang);
     if (!c.voice) { log(`${lang}: no voice chosen yet. Listen on /book/voices.html, then set "voice" in book/narration.json.`); continue; }
     const indian = !(CFG.samples && (CFG.samples.prebuilt || []).includes(c.voice));
     const style = c.styleOverride || styleFor(lang, indian);
@@ -375,7 +379,7 @@ async function samples() {
   const old = readJSON(p.join(dir, 'samples.json')) || {};
   const res = { at: new Date().toISOString(), round: (CFG.samples && CFG.samples.round) || 1, model: CFG.model, library: lib.map(v => ({ id: v.id, label: v.label, langs: v.langs, desc: v.desc })), en: old.en || [], hi: old.hi || [] };
   const per = (CFG.samples && CFG.samples.perEdition) || 6;
-  for (const lang of langs) {
+  for (const lang of langs.filter(l => l !== 'app')) {
     const code = lang === 'hi' ? 'hi-in' : 'en-in';
     const indian = lib.filter(v => v.langs.some(l => l.toLowerCase() === code)).slice(0, Math.max(2, per - 2));
     const cands = indian.map(v => ({ id: v.id, label: v.label, desc: v.desc, indian: true }))
@@ -399,12 +403,12 @@ async function samples() {
     }
   }
   fs.writeFileSync(p.join(dir, 'samples.json'), JSON.stringify(res, null, 1));
-  log(`::notice title=Voice samples::${langs.map(l => `${l}: ${res[l].filter(x => x.src).length} of ${res[l].length} recorded`).join('; ')}. Library voices: ${lib.map(v => v.id).join(', ') || 'none'}`);
+  log(`::notice title=Voice samples::${langs.filter(l => res[l]).map(l => `${l}: ${res[l].filter(x => x.src).length} of ${res[l].length} recorded`).join('; ')}. Library voices: ${lib.map(v => v.id).join(', ') || 'none'}`);
 }
 function samplesDue() {
   const sm = readJSON(p.join(SITE, 'audio', 'samples', 'samples.json'));
   const round = (CFG.samples && CFG.samples.round) || 1;
-  return !sm || (sm.round || 0) < round || langs.some(l => !(CFG[l] || {}).voice && !(sm[l] || []).some(x => x.src));
+  return !sm || (sm.round || 0) < round || langs.filter(l => l !== 'app').some(l => !(CFG[l] || {}).voice && !(sm[l] || []).some(x => x.src));
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === p.resolve(process.argv[1])) {

@@ -2639,3 +2639,20 @@ button.primary,.btnlink,a.btnlink,.lnext,.lfinish,.tr-go,.nbgo,.lnav .lnext,.lna
 .answtools{margin:1rem 0 1.4rem}.answ>summary{list-style:none}.answt{display:block;font-weight:600}.answp{display:block;font-size:.88rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
 .answb{padding:.4rem 0 .8rem}ul.answb{padding-left:1.2rem}.decbig{margin-top:2.4rem;border-top:1px solid var(--rule);padding-top:1rem}
 .decentry>summary{display:flex;gap:.8rem;align-items:baseline}.decentry .logwhen{white-space:nowrap;font-size:.8rem}.decentry .logtitle{font-weight:600;min-width:0}
+
+/* ============ Listen: the hands-free playlist and its bar ============ */
+.qbig{display:block;width:100%;text-align:left;padding:1rem 1.2rem;font-size:1.1rem;margin:1rem 0 .4rem}
+.qlist{list-style:none;padding:0;margin:1rem 0 7rem}.qwk{margin:1.2rem 0 .3rem;font-weight:600;color:var(--ink-2)}
+.qrow>button,.qrow>div{display:flex;gap:.8rem;align-items:center;width:100%;text-align:left;background:var(--raised);border:1px solid var(--rule);border-radius:10px;padding:.8rem .9rem;margin:.35rem 0;color:var(--ink);font:inherit}
+.qrow>button{cursor:pointer}.qrow>button>span:nth-child(2),.qrow>div>span:nth-child(2){flex:1;min-width:0}
+.qrow.on>button{border-color:var(--accent);background:var(--accent-wash)}.qrow.off>div{color:var(--muted);border-style:dashed}
+.qic{width:1.4rem;text-align:center}
+.lbar{position:fixed;left:0;right:0;bottom:0;z-index:60;background:var(--raised);border-top:1px solid var(--rule);box-shadow:0 -6px 18px -12px #0006;padding:.5rem .7rem calc(.5rem + env(safe-area-inset-bottom))}
+.qinfo{display:flex;gap:.8rem;justify-content:space-between;align-items:baseline;margin-bottom:.4rem}
+.qtitle2{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600;color:var(--ink);text-decoration:none}
+.qtime{font-size:.8rem;color:var(--ink-2);white-space:nowrap}
+.qbtns{display:flex;gap:.4rem;justify-content:space-between}
+.qb{flex:1;min-height:3rem;font-size:1.25rem;border-radius:12px}.qb.play{flex:1.6;background:var(--accent-fill);border-color:var(--accent-fill);color:#fff}.qb.rate{font-size:.95rem}
+body.qplaying{padding-bottom:8.5rem}
+html.aifz-app body.qplaying{padding-bottom:calc(var(--dk-h) + 9rem)!important}
+.qhear{margin:.6rem .5rem 0 0}

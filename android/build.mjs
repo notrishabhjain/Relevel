@@ -44,7 +44,9 @@ const TOOL = {
   zipalign: process.env.ZIPALIGN || 'zipalign',
   apksigner: process.env.APKSIGNER || 'apksigner'
 };
-const MIN_SDK = 21, TARGET_SDK = 34;
+/* 33, not 34: from 34 a playback service must name its type in the manifest, and
+   the API 23 build tools do not know that attribute */
+const MIN_SDK = 21, TARGET_SDK = 33;
 const run = (cmd, args, opt = {}) => execFileSync(cmd, args, { stdio: ['ignore', 'pipe', 'pipe'], encoding: 'utf8', ...opt });
 const say = s => console.log('android: ' + s);
 
@@ -56,7 +58,7 @@ fs.rmSync(WORK, { recursive: true, force: true });
 fs.mkdirSync(p.join(WORK, 'assets'), { recursive: true });
 
 /* 1. the site, as the browser would get it, minus what an app has no use for */
-const skip = rel => /^audio\//.test(rel) || /\.map$/.test(rel) || rel === 'sw.js';
+const skip = rel => /^audio\//.test(rel) || /^app\/say\//.test(rel) || /\.map$/.test(rel) || rel === 'sw.js';
 let nFiles = 0, nBytes = 0;
 (function copy(d) {
   for (const e of fs.readdirSync(d, { withFileTypes: true })) {

@@ -1263,7 +1263,8 @@ function renderChapter(c){
     h('h1',{text:T(c.title)}),
     /* on a phone the summary shows three lines; a tap shows the rest */
     h('p',{class:'concept',text:T(c.concept),onclick:e=>e.currentTarget.classList.toggle('open')}),
-    h('a',{class:'tutorchip',href:'#/tutor/'+c.id,text:T('Learn this chapter by questions, with an AI tutor')+' \u2192'})]));
+    h('a',{class:'tutorchip',href:'#/tutor/'+c.id,text:T('Learn this chapter by questions, with an AI tutor')+' \u2192'}),
+    window.PLAYER?window.PLAYER.button(c.id):null]));
   { const nw=window.WN?window.WN.of(c.id):[];
     if(nw.length) w.appendChild(h('section',{class:'newhere','aria-label':T('New in this chapter')},[
       h('span',{class:'cplbl',text:T('New in this chapter')}),
@@ -3516,6 +3517,7 @@ function renderRail(){
   if(window.WHATSNEW) r.appendChild(h('a',{class:'railnewpill',href:'#/new'},[
     h('span',{class:'rnstar',html:window.FIGS&&window.FIGS.iconSvg?window.FIGS.iconSvg('star','rnsvg'):''}),
     h('span',{text:T('What’s new')}),h('b',{text:String(window.WHATSNEW.sections.length)})]));
+  if(window.PLAYER) r.appendChild(h('a',{class:'railnewpill raillisten',href:'#/listen'},[h('span',{class:'rnstar',text:'\u{1F3A7}'}),h('span',{text:T('Listen hands-free')})]));
   if(window.FOCUS) r.appendChild(h('a',{class:'railnewpill railfocus',href:'#/focus'},[
     h('span',{class:'rnstar',text:'\u25B6'}),h('span',{text:T('Just 5 minutes')}),h('b',{text:String(window.FOCUS.streak())})]));
   /* achievements: level and XP, one tap to the badges and the certificate */
@@ -4309,7 +4311,7 @@ function pageNew(){
 /* the boss levels (src/play.js): #/scenarios, or #/scenarios/<id> to play one */
 function pageScenarios(){ const sub=(location.hash.match(/^#\/scenarios\/([\w-]+)/)||[])[1]; return window.PLAYUI?window.PLAYUI.scenarios(sub):h('div'); }
 const ROUTES={'':()=>V().dashboard(),'library':pageHome,'start':pageStart,'scenarios':pageScenarios,
-  'skills':()=>V().skills(),'tutor':()=>window.TUTOR.page(location.hash.replace(/^#\/tutor\/?/,'').split('#')[0]),'new':pageNew,'focus':()=>window.FOCUS.page(),'rewards':()=>window.REWARDS.page(),'certificate':()=>window.REWARDS.certPage(),
+  'listen':()=>{const m=location.hash.match(/\?at=([\w.-]+)/); if(m) window.PLAYER.start(m[1]); return window.PLAYER.page();},'skills':()=>V().skills(),'tutor':()=>window.TUTOR.page(location.hash.replace(/^#\/tutor\/?/,'').split('#')[0]),'new':pageNew,'focus':()=>window.FOCUS.page(),'rewards':()=>window.REWARDS.page(),'certificate':()=>window.REWARDS.certPage(),
   'verify':()=>window.REWARDS.verifyPage((location.hash.match(/^#\/verify\/([A-Za-z0-9-]+)/)||[])[1]||''),'analytics':()=>V().analytics(),
   'exercises':()=>V().exercises(),'processes':()=>V().processes(),
   'setup':pageSetup,'install':pageInstall,'language':pageLanguage,
@@ -4334,7 +4336,7 @@ const CRUMB={'':'Today','tutor':'AI tutor','new':'What’s new','focus':'Focus',
 function route(){
   applyRoute(); if(document.getElementById("viewbtn")) applyView();
   document.body.classList.toggle('oncode',/^#\/(ch|workbench)\b/.test(location.hash));
-  const hash=location.hash.replace(/^#\/?/,'').split('#')[0];
+  const hash=location.hash.replace(/^#\/?/,'').split('#')[0].split('?')[0];
   const parts=hash.split('/').filter(Boolean);
   const main=$('#main');main.innerHTML='';
   Thit=0; Tmiss=0;

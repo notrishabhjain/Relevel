@@ -67,7 +67,11 @@
     }
   });
 
-  btn.addEventListener('click', function () { if (ui && !ui.root.hidden) toggle(); else open(true); });
+  /* inside the Android app, the hands-free player plays the recordings (it
+     keeps going with the screen off; a web page there cannot be relied on) */
+  var native = /AIFZApp\//.test(navigator.userAgent || '') && window.AIFZAndroid && window.AIFZAndroid.play && lang === 'en';
+  if (native) btn.hidden = false;
+  btn.addEventListener('click', function () { if (native) { location.href = '/app/#/listen?at=' + encodeURIComponent(file); return; } if (ui && !ui.root.hidden) toggle(); else open(true); });
 
   /* ---------- the player bar ---------- */
   function build() {
