@@ -172,7 +172,7 @@ export function md(src, expand = () => '') {
 }
 
 export const CSS = `
-:root{--paper:#FAF7F2;--raised:#FFFFFF;--sunk:#F2EDE4;--ink:#1D2125;--ink-2:#434A52;--muted:#6B7177;--rule:#E5DDD0;--rule-soft:#EEE8DE;--accent:#0F7A6C;--accent-wash:#0F7A6C14;--hot:#D25A10;--hot-wash:#D25A1016;--good:#2c7a4b;--good-bg:#e1f0e6;--warn:#8a5a00;--warn-bg:#fbf0d4;--crit:#b3342b;--crit-bg:#f9e0dd;
+:root{--paper:#FAF7F2;--raised:#FFFFFF;--sunk:#F2EDE4;--ink:#1D2125;--ink-2:#434A52;--muted:#5F656B;--rule:#E5DDD0;--rule-soft:#EEE8DE;--accent:#0C6E61;--accent-wash:#0C6E6114;--hot:#B84C0C;--hot-wash:#D25A1016;--good:#246a40;--good-bg:#e1f0e6;--warn:#8a5a00;--warn-bg:#fbf0d4;--crit:#b3342b;--crit-bg:#f9e0dd;
 --serif:'Newsreader',Georgia,'Times New Roman',serif;--sans:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif;--mono:'IBM Plex Mono',ui-monospace,Menlo,monospace}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#121517;--raised:#191D20;--sunk:#0D1012;--ink:#E4E7E2;--ink-2:#B4BBB6;--muted:#8A928C;--rule:#2E3438;--rule-soft:#232A2D;--accent:#4FB89A;--accent-wash:#4FB89A1A;--hot:#F08A4B;--hot-wash:#F08A4B1F;--good:#6fcf97;--good-bg:#1a2e22;--warn:#e8b84a;--warn-bg:#33290f;--crit:#ff8a80;--crit-bg:#3a1c19;color-scheme:dark}}
 :root[data-theme="dark"]{--paper:#121517;--raised:#191D20;--sunk:#0D1012;--ink:#E4E7E2;--ink-2:#B4BBB6;--muted:#8A928C;--rule:#2E3438;--rule-soft:#232A2D;--accent:#4FB89A;--accent-wash:#4FB89A1A;--hot:#F08A4B;--hot-wash:#F08A4B1F;--good:#6fcf97;--good-bg:#1a2e22;--warn:#e8b84a;--warn-bg:#33290f;--crit:#ff8a80;--crit-bg:#3a1c19;color-scheme:dark}
@@ -309,18 +309,26 @@ button.nav.inst.ready{background:var(--accent);border-color:var(--accent);color:
 @media (max-width:560px){.st{flex-direction:column;gap:.15rem}.st .chk{width:auto}}
 `;
 
+/* ---------- two languages ----------
+   The page is built twice from the same route and data: /plan/ and /plan/hi/.
+   The prose is plan/*.md and plan/hi/*.md; steps, reviews and rules are looked up
+   in the course's own Hinglish (T); the page furniture is here. */
+let HI = false, HING = {};
+const T = x => HI ? (HING[String(x).trim()] || x) : x;
+const U = (en, hi) => HI ? hi : en;
+
 const TRACKER_JS = fs.readFileSync(new URL('./tracker.js', import.meta.url), 'utf8');
 
 const TABS = [
-  { id: 'plan', label: 'Plan & tracker', md: 'weekly.md' },
-  { id: 'build', label: 'How to build', md: 'ship.md' },
-  { id: 'curriculum', label: 'Curriculum', md: 'curriculum.md' }
+  { id: 'plan', label: 'Plan & tracker', labelHi: 'Plan aur tracker', md: 'weekly.md' },
+  { id: 'build', label: 'How to build', labelHi: 'Kaise banayein', md: 'ship.md' },
+  { id: 'curriculum', label: 'Curriculum', labelHi: 'Curriculum', md: 'curriculum.md' }
 ];
 
 function page({ title, desc, panels }) {
-  const nav = TABS.map(t => `<a class="nav" data-go="${t.id}" href="#${t.id}">${t.label}</a>`).join('\n  ');
+  const nav = TABS.map(t => `<a class="nav" data-go="${t.id}" href="#${t.id}">${U(t.label, t.labelHi)}</a>`).join('\n  ');
   return `<!doctype html>
-<html lang="en">
+<html lang="${U('en', 'hi-Latn')}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -348,14 +356,15 @@ function page({ title, desc, panels }) {
   <a class="nav" href="../app/#/start">Course app &rarr;</a>
   <a class="nav" href="../book/">Book &rarr;</a>
   <a class="nav" href="../worksheet/">Worksheet &rarr;</a>
+  <a class="nav" id="lang" href="${U('hi/', '../')}" hreflang="${U('hi-Latn', 'en')}" data-otherlang>${U('Hinglish', 'English')}</a>
   <button type="button" class="nav inst" data-install hidden></button>
   <button id="theme" type="button" aria-label="Switch colour theme">&#9680;</button>
 </header>
 <main>
-<p class="signpost" data-signpost data-lang="en" data-home="../app/#/"><span class="sp-what">The plan is the same route as a week-by-week schedule, with reviews and a parking lot. What you tick here counts on your home.</span></p>
-<p class="pathnote" style="margin:.2rem 0 1.2rem;padding:.6rem .8rem;border-left:3px solid var(--accent);background:var(--raised);font-size:.92rem">Short on time, or already a PM? <a href="../app/#/placement">Take the 10-question placement quiz</a> or <a href="../app/#/paths">pick a path by goal</a>: a shorter way through the same chapters, for agents and MCP, evaluation, cost, government delivery or the job hunt. Studying on a plane or away from distractions? <a href="../app/#/offline">Download the whole course for offline use</a>.</p>
+<p class="signpost" data-signpost data-lang="${U('en', 'hi')}" data-home="../app/#/"><span class="sp-what">${U('The plan is the same route as a week-by-week schedule, with reviews and a parking lot. What you tick here counts on your home.', 'Plan wahi route hai, hafte ke hisaab se, reviews aur parking lot ke saath. Yahan jo tick karte hain woh aapke home par ginta hai.')}</span></p>
+<p class="pathnote" style="margin:.2rem 0 1.2rem;padding:.6rem .8rem;border-left:3px solid var(--accent);background:var(--raised);font-size:.92rem">${U(`Short on time, or already a PM? <a href="../app/#/placement">Take the 10-question placement quiz</a> or <a href="../app/#/paths">pick a path by goal</a>: a shorter way through the same chapters, for agents and MCP, evaluation, cost, government delivery or the job hunt. Studying on a plane or away from distractions? <a href="../app/#/offline">Download the whole course for offline use</a>.`, 'Samay kam hai, ya pehle se PM hain? <a href="../app/#/placement">10 sawaalon ka placement quiz</a> dijiye ya <a href="../app/#/paths">lakshya ke hisaab se path chuniye</a>: unhi chapters ka chhota raasta.')}</p>
 ${panels}
-<p class="note">Planning document, not advice. The route was set on 21 October 2026; job-market, price and regulatory details were checked on 7 October 2026 and will change. Confirm anything that matters at the source.</p>
+<p class="note">${U('Planning document, not advice. The route was updated on 22 December 2026; job-market, price and regulatory details were checked on 7 October 2026 and will change. Confirm anything that matters at the source.', 'Yeh planning document hai, salaah nahi. Route 22 December 2026 ko update hua; job market, keemat aur niyamon ki jaankari 7 October 2026 ko jaanchi gayi thi aur badlegi. Jo maayne rakhta hai use source par pakka kijiye.')}</p>
 </main>
 <script>
 document.getElementById('theme').addEventListener('click',function(){
@@ -399,16 +408,17 @@ const stub = target => `<!doctype html>
 /* ---------- generated blocks ---------- */
 const fmtMins = m => m >= 90 ? (Math.round(m / 30) / 2) + ' h' : m + ' min';
 const KIND = { chapter: 'Chapter', read: 'Book', try: 'Try', look: 'Look back' };
+const HI_BOOK = {};
 function stepHref(s) {
   if (s.kind === 'chapter') return '../app/#/ch/' + s.ch;
   if (s.kind === 'read') return '../book/' + s.book + (s.at ? '#' + s.at : '');
   return s.app ? '../app/' + s.app : '';
 }
 function stepRow(s) {
-  const href = stepHref(s), title = s.kind === 'chapter' ? s.num + '. ' + s.title : s.title;
+  const href = stepHref(s), title = s.kind === 'chapter' ? s.num + '. ' + T(s.title) : s.kind === 'read' && HI ? (s.titleHi || s.title) : T(s.title);
   return `<li class="st" data-step="${esc(s.id)}" data-kind="${s.kind}"${s.ch ? ` data-ch="${s.ch}"` : ''}${s.book ? ` data-book="${esc(s.book)}"` : ''}${s.part ? ` data-part="${s.part}"` : ''}>` +
-    `<label class="chk"><input type="checkbox" data-step-box${s.kind === 'chapter' ? ' disabled title="Ticks itself when you mark the chapter complete in the playbook"' : ''}><span class="sk">${KIND[s.kind]}</span></label>` +
-    `<span class="sb">${href ? `<a href="${href}">${esc(title)}</a>` : `<b>${esc(title)}</b>`} <span class="sm">~${fmtMins(s.mins)}</span><span class="sw">${esc(s.what)}</span></span></li>`;
+    `<label class="chk"><input type="checkbox" data-step-box${s.kind === 'chapter' ? ' disabled title="' + U('Ticks itself when you mark the chapter complete in the playbook', 'Playbook mein chapter complete mark karne par khud tick hota hai') + '"' : ''}><span class="sk">${KIND[s.kind]}</span></label>` +
+    `<span class="sb">${href ? `<a href="${href}">${esc(title)}</a>` : `<b>${esc(title)}</b>`} <span class="sm">~${fmtMins(s.mins)}</span><span class="sw">${esc(T(s.what))}</span></span></li>`;
 }
 let lastFig = null;
 export function weekFig(w) {
@@ -426,29 +436,29 @@ function weekCard(w, recipes) {
   const own = new Set(w.further.map(k => RESOURCES[k][1]));
   const learn = weekLearn(w).filter(r => !own.has(r[3]));
   const further = w.further.length || learn.length
-    ? `<p><b>Going further</b><span class="lk">${w.further.map(k => `<a href="${RESOURCES[k][1]}" target="_blank" rel="noopener noreferrer">${esc(RESOURCES[k][0])}</a>`).join('')}` +
+    ? `<p><b>${U('Going further','Aur aage')}</b><span class="lk">${w.further.map(k => `<a href="${RESOURCES[k][1]}" target="_blank" rel="noopener noreferrer">${esc(RESOURCES[k][0])}</a>`).join('')}` +
       `${learn.map(r => `<a href="${esc(r[3])}" target="_blank" rel="noopener noreferrer" title="${esc(r[4])}">Hands-on: ${esc(r[1])}</a>`).join('')}</span></p>` : '';
   const rd = weekReading(w);
   const deeper = rd.length
-    ? `<p><b>Research and the real world</b><span class="lk">${rd.map(r => `<a href="${esc(r[3])}" target="_blank" rel="noopener noreferrer" title="${esc(r[4])}">${r[0] === 'paper' ? 'Paper: ' : 'Case: '}${esc(r[1])}</a>`).join('')}</span></p>` : '';
+    ? `<p><b>${U('Research and the real world','Research aur asli duniya')}</b><span class="lk">${rd.map(r => `<a href="${esc(r[3])}" target="_blank" rel="noopener noreferrer" title="${esc(r[4])}">${r[0] === 'paper' ? 'Paper: ' : 'Case: '}${esc(r[1])}</a>`).join('')}</span></p>` : '';
   return `<article class="wk" id="w${w.n}" data-week="${w.n}" data-start="${w.start}">` +
-    `<header><span class="wn">W${w.n}</span><span class="dates" data-w="${w.n}">${esc(w.dates)}</span><span class="cx">~${fmtMins(w.mins)}</span>${w.light ? '<span class="tag">light holiday week</span>' : ''}<span class="wstate"></span></header>` +
-    `<h4>${inline(w.title)}</h4>` +
-    (w.why ? `<p class="why"><b>Why now</b>${inline(w.why)}</p>` : '') +
-    (w.job ? `<p class="why"><b>For the job</b>${inline(w.job)}</p>` : '') +
+    `<header><span class="wn">W${w.n}</span><span class="dates" data-w="${w.n}">${esc(w.dates)}</span><span class="cx">~${fmtMins(w.mins)}</span>${w.light ? '<span class="tag">' + U('light week','halka hafta') + '</span>' : ''}<span class="wstate"></span></header>` +
+    `<h4>${inline(T(w.title))}</h4>` +
+    (w.why ? `<p class="why"><b>${U('Why now','Abhi kyon')}</b>${inline(T(w.why))}</p>` : '') +
+    (w.job ? `<p class="why"><b>${U('For the job','Naukri ke liye')}</b>${inline(T(w.job))}</p>` : '') +
     `<ol class="steps">${w.steps.map(stepRow).join('')}</ol>` +
-    `<p><b>By Sunday</b>${inline(w.ship)}</p><p><b>How to</b>${how}</p>${further}${deeper}` +
-    ((fid => fid ? `<details class="idea"><summary>See the idea: ${esc(FIG.data[fid].title[0])}</summary><div class="ideafig" data-fig="${fid}" data-bare></div></details>` : '')(weekFig(w))) +
-    `<p class="small"><a href="../app/#/start#week-${w.n}">This week in one view, in the playbook →</a></p>` +
-    `<div class="ctl"><div class="fields"><label>Link to what you made (optional)<input type="url" data-f="link" placeholder="https://..." autocomplete="off"></label>` +
-    `<label>Note<input type="text" data-f="note" placeholder="What blocked you, what you learned" autocomplete="off"></label></div><div class="shiplink"></div></div></article>`;
+    `<p><b>${U('By Sunday','Itwaar tak')}</b>${inline(T(w.ship))}</p><p><b>${U('How to','Kaise karein')}</b>${how}</p>${further}${deeper}` +
+    ((fid => fid ? `<details class="idea"><summary>${U('See the idea','Idea dekhiye')}: ${esc(FIG.data[fid].title[HI ? 1 : 0] || FIG.data[fid].title[0])}</summary><div class="ideafig" data-fig="${fid}" data-bare></div></details>` : '')(weekFig(w))) +
+    `<p class="small"><a href="../app/#/start#week-${w.n}">${U('This week in one view, in the playbook','Yeh hafta ek nazar mein, playbook mein')} →</a></p>` +
+    `<div class="ctl"><div class="fields"><label>${U('Link to what you made (optional)','Aapne jo banaya uska link (vaikalpik)')}<input type="url" data-f="link" placeholder="https://..." autocomplete="off"></label>` +
+    `<label>Note<input type="text" data-f="note" placeholder="${U('What blocked you, what you learned','Kahan atke, kya seekha')}" autocomplete="off"></label></div><div class="shiplink"></div></div></article>`;
 }
 
 function makeExpand(recipes, seen) {
   return (name, arg) => {
-    if (name === 'status') return { html: '<section id="status" class="panel" aria-label="Progress and drift status"><p class="small">Loading your progress&hellip;</p></section>' +
-      '<details id="restart" class="panel restart"><summary>Restart the calendar</summary><p class="small">Fallen behind the dates? Start week 1 again on any day you choose. Your ticks and notes stay as they are; only the dates move, so the week you are on becomes this week. The playbook and the book follow the same dates.</p>' +
-      '<div class="row"><input type="date" id="rs-date" aria-label="The day week 1 starts"><button type="button" id="rs-go">Start week 1 on this day</button><button type="button" class="quiet" id="rs-undo" hidden>Back to the original dates</button></div><p class="small" id="rs-note"></p></details>' };
+    if (name === 'status') return { html: '<section id="status" class="panel" aria-label="' + U('Progress and drift status', 'Progress aur deri') + '"><p class="small">' + U('Loading your progress', 'Aapki progress load ho rahi hai') + '&hellip;</p></section>' +
+      '<details id="restart" class="panel restart"><summary>' + U('Restart the calendar', 'Calendar dobara shuru kijiye') + '</summary><p class="small">' + U('Fallen behind the dates? Start week 1 again on any day you choose. Your ticks and notes stay as they are; only the dates move, so the week you are on becomes this week. The playbook and the book follow the same dates.', 'Tareekhon se peechhe hain? Week 1 apni chuni hui kisi bhi tareekh se dobara shuru kijiye. Aapke ticks aur notes waise hi rehte hain; sirf tareekhein khisakti hain. Playbook aur book bhi wahi tareekhein lete hain.') + '</p>' +
+      '<div class="row"><input type="date" id="rs-date" aria-label="' + U('The day week 1 starts', 'Week 1 ka pehla din') + '"><button type="button" id="rs-go">' + U('Start week 1 on this day', 'Week 1 is din se shuru kijiye') + '</button><button type="button" class="quiet" id="rs-undo" hidden>' + U('Back to the original dates', 'Purani tareekhein wapas') + '</button></div><p class="small" id="rs-note"></p></details>' };
     if (name === 'sync') return { html: '<section id="sync" class="panel" aria-label="Saving"></section>' };
     if (name === 'month') {
       const m = MONTHS.find(x => x.n === +arg);
@@ -456,30 +466,30 @@ function makeExpand(recipes, seen) {
       const ws = WEEKS.filter(w => w.n >= m.from && w.n <= m.to);
       ws.forEach(w => seen.push(w.n));
       return {
-        html: `<h2 id="${id}">${esc(m.name)}</h2><p class="month-intro"><strong data-m="${m.from}-${m.to}">${esc(m.dates)}.</strong> Goal: ${inline(m.goal)} <a href="#m${m.n}">Why this month</a></p>` +
-          `<details class="month" data-from="${m.from}" data-to="${m.to}"><summary>Weeks ${m.from}–${m.to}<span class="count"></span></summary><div class="inner">` +
+        html: `<h2 id="${id}">${esc(T(m.name))}</h2><p class="month-intro"><strong data-m="${m.from}-${m.to}">${esc(m.dates)}.</strong> ${U('Goal','Lakshya')}: ${inline(T(m.goal))} <a href="#m${m.n}">${U('Why this month','Yeh mahina kyon')}</a></p>` +
+          `<details class="month" data-from="${m.from}" data-to="${m.to}"><summary>${U('Weeks','Hafte')} ${m.from}–${m.to}<span class="count"></span></summary><div class="inner">` +
           ws.map(w => weekCard(w, recipes)).join('') + '</div></details>',
-        heads: [{ n: 2, id, text: m.name }]
+        heads: [{ n: 2, id, text: T(m.name) }]
       };
     }
-    if (name === 'rules') return { html: '<ol class="rules-list">' + RULES.map(r => `<li>${inline(r)}</li>`).join('') + '</ol>' };
+    if (name === 'rules') return { html: '<ol class="rules-list">' + RULES.map(r => `<li>${inline(T(r))}</li>`).join('') + '</ol>' };
     if (name === 'gates') {
       return { html: `<p><strong id="gate-count"></strong></p>` + GATES.map(g =>
         `<div class="gate" data-gate="${g.id}"><div class="row"><span class="wn">${g.id}</span><span class="dates" data-g="${MONTHS[g.month - 1].from}-${MONTHS[g.month - 1].to}">${esc(g.date)}</span></div>` +
-        `<p>${inline(g.pass)}</p><p class="small">If behind: ${inline(g.cut)}</p>` +
-        `<p class="small"><b>Ask yourself</b></p><ul class="small">${g.ask.map(q => `<li>${inline(q)}</li>`).join('')}</ul>` +
-        `<label class="chk"><input type="checkbox" data-f="passed"><span>Reviewed</span></label>` +
-        `<div class="fields"><label>What you cut or decided<input type="text" data-f="note" autocomplete="off"></label></div></div>`).join('') };
+        `<p>${inline(T(g.pass))}</p><p class="small">${U('If behind','Agar peechhe hon')}: ${inline(T(g.cut))}</p>` +
+        `<p class="small"><b>${U('Ask yourself','Khud se poochhiye')}</b></p><ul class="small">${g.ask.map(q => `<li>${inline(T(q))}</li>`).join('')}</ul>` +
+        `<label class="chk"><input type="checkbox" data-f="passed"><span>${U('Reviewed','Review ho gaya')}</span></label>` +
+        `<div class="fields"><label>${U('What you cut or decided','Aapne kya kaata ya tay kiya')}<input type="text" data-f="note" autocomplete="off"></label></div></div>`).join('') };
     }
     if (name === 'parking') {
-      return { html: '<section class="panel"><div class="addrow"><input type="text" id="park-input" placeholder="New idea, course or side project" aria-label="New parking lot item" autocomplete="off"><button type="button" id="park-add">Park it</button></div>' +
+      return { html: '<section class="panel"><div class="addrow"><input type="text" id="park-input" placeholder="' + U('New idea, course or side project', 'Naya idea, course ya side project') + '" aria-label="' + U('New parking lot item', 'Parking lot mein nayi cheez') + '" autocomplete="off"><button type="button" id="park-add">' + U('Park it', 'Yahan rakhiye') + '</button></div>' +
         '<p class="small" id="parking-count"></p><div id="parking-list"></div></section>' };
     }
     if (name === 'weeklinks') {
       const [a, b] = arg.split('-').map(Number);
       const ws = WEEKS.filter(w => w.n >= a && w.n <= b);
-      return { html: '<div class="tw"><table><thead><tr><th>Week</th><th>Dates</th><th>Focus (opens the week on the Plan tab)</th><th>Chapters</th><th>Time</th></tr></thead><tbody>' +
-        ws.map(w => `<tr><td class="k"><a href="#w${w.n}">W${w.n}</a></td><td><span data-w="${w.n}">${esc(w.dates)}</span>${w.light ? ' <span class="tag">light</span>' : ''}</td><td>${inline(w.title)}</td>` +
+      return { html: '<div class="tw"><table><thead><tr>' + U('<th>Week</th><th>Dates</th><th>Focus (opens the week on the Plan tab)</th><th>Chapters</th><th>Time</th>', '<th>Hafta</th><th>Tareekh</th><th>Vishay (Plan tab par hafta kholta hai)</th><th>Chapters</th><th>Samay</th>') + '</tr></thead><tbody>' +
+        ws.map(w => `<tr><td class="k"><a href="#w${w.n}">W${w.n}</a></td><td><span data-w="${w.n}">${esc(w.dates)}</span>${w.light ? ' <span class="tag">' + U('light', 'halka') + '</span>' : ''}</td><td>${inline(T(w.title))}</td>` +
           `<td>${esc(w.steps.filter(x => x.kind === 'chapter').map(x => x.num).join(', ') || 'book ' + w.steps.filter(x => x.kind === 'read').map(x => x.n || 'preface').filter((v, i, a) => a.indexOf(v) === i).join(', '))}</td><td>${fmtMins(w.mins)}</td></tr>`).join('') + '</tbody></table></div>' };
     }
     throw new Error('plan: unknown marker <!-- ' + name + ' -->');
@@ -537,18 +547,29 @@ export function check(pages, recipeWeeks) {
   if (errs.length) throw new Error('plan out of sync:\n  - ' + errs.join('\n  - '));
 }
 
-export function buildPlan(root, outDir) {
-  const src = p.join(root, 'plan');
+export function buildPlan(root, outDir, hing) {
+  const en = buildOne(root, outDir, false, {});
+  /* the Hinglish plan needs the course's dictionary, so it is built when there is one */
+  if (hing && Object.keys(hing).length) { buildOne(root, p.join(outDir, 'hi'), true, hing); HI = false; }
+  return en;
+}
+function buildOne(root, outDir, hi, hing) {
+  HI = hi; HING = hing; lastFig = null;
+  const src = p.join(root, 'plan', hi ? 'hi' : '');
   fs.mkdirSync(outDir, { recursive: true });
   const text = {};
   /* {{weeks}} is the route length from src/data/route.mjs (COUNTS), never typed by hand. */
   /* {{hours}} and the Experienced route's numbers (audit plan, 3.4) come from the same place. */
   const R_ = COUNTS.routes;
+  /* the interview questions and the source list stay in English on both pages, from one copy */
+  const enCur = fs.readFileSync(p.join(root, 'plan/curriculum.md'), 'utf8');
+  const enPart = (a, b) => { const i = enCur.indexOf(a), j = b ? enCur.indexOf(b, i) : enCur.length; if (i < 0 || j < 0) throw new Error('plan: no "' + a + '" in curriculum.md'); return enCur.slice(i, j).trim(); };
   for (const t of TABS) text[t.md] = fs.readFileSync(p.join(src, t.md), 'utf8').replace(/\{\{weeks\}\}/g, String(COUNTS.weeks))
     .replace(/\{\{hours\}\}/g, String(R_.full.hours.avg)).replace(/\{\{hoursMax\}\}/g, String(R_.full.hours.max))
     .replace(/\{\{xweeks\}\}/g, String(EXP_WEEKS.length)).replace(/\{\{xhours\}\}/g, String(R_.experienced.hours.avg))
     .replace(/\{\{withC\}\}/g, String(R_.full.withTrackCWeeks))
-    .replace(/\{\{trackcList\}\}/g, TRACKC_WEEKS.map(w => `- **${w.title}**, after week ${w.after}: ${w.steps.map(x => x.kind === 'chapter' ? x.num + '. ' + x.title : 'Book ' + x.n + ': ' + x.title).join('; ')}.`).join('\n'));
+    .replace(/\{\{questions\}\}/g, () => enPart('**AI product sense**', '## Future-proofing')).replace(/\{\{sources\}\}/g, () => enPart('## Sources', null))
+    .replace(/\{\{trackcList\}\}/g, TRACKC_WEEKS.map(w => `- **${T(w.title)}**, ${U('after week ' + w.after, 'hafte ' + w.after + ' ke baad')}: ${w.steps.map(x => x.kind === 'chapter' ? x.num + '. ' + T(x.title) : 'Book ' + x.n + ': ' + x.title).join('; ')}.`).join('\n'));
 
   /* recipes first: id -> title, and the weeks each recipe says it serves */
   const recipes = new Map(), recipeWeeks = new Map();
@@ -571,16 +592,19 @@ export function buildPlan(root, outDir) {
     const { html: body, heads } = md(text[t.md], makeExpand(recipes, t.id === 'plan' ? seen : []));
     const top = heads.filter(h => h.n === 2);
     const toc = top.length > 4
-      ? `<details class="toc"><summary>On this tab</summary><ol>${top.map(h => `<li><a href="#${h.id}">${esc(h.text)}</a></li>`).join('')}</ol></details>` : '';
+      ? `<details class="toc"><summary>${U('On this tab','Is tab par')}</summary><ol>${top.map(h => `<li><a href="#${h.id}">${esc(h.text)}</a></li>`).join('')}</ol></details>` : '';
     panels += `<section data-tab="${t.id}" id="tab-${t.id}">\n` + body.replace(/(<h1[^>]*>.*?<\/h1>)/, '$1' + toc) + '\n</section>\n';
     words += text[t.md].split(/\s+/).length;
   }
   check({ html: panels, text, weeksSeen: new Set(seen.length === new Set(seen).size ? seen : [...seen, -1]) }, recipeWeeks);
-  fs.writeFileSync(p.join(outDir, 'index.html'), page({
+  /* /plan/hi/ is one folder deeper, and its book and worksheet links open the Hinglish ones */
+  const deeper = html => !hi ? html : html.replace(/(["'])\.\.\/(?=(app|book|worksheet|api|icon)|["'])/g, '$1../../').replace(/\.\.\/\.\.\/(book|worksheet)\//g, '../../$1/hi/').replace('id="lang" href="../../"', 'id="lang" href="../"');
+  fs.writeFileSync(p.join(outDir, 'index.html'), deeper(page({
     title: 'Applied AI PM plan | AI From Zero',
     desc: 'The ' + COUNTS.weeks + '-week route to becoming an Applied AI product manager, week by week: the same steps as the playbook and the book, with shared progress.',
     panels
-  }));
+  })));
+  if (hi) return null;
   fs.writeFileSync(p.join(outDir, 'curriculum.html'), stub('curriculum'));
   fs.writeFileSync(p.join(outDir, 'ship.html'), stub('build'));
   return { pages: 1, words, weeks: WEEKS.length, recipes: recipes.size };

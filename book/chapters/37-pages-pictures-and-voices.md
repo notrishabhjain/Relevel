@@ -103,6 +103,10 @@ Table: Time per stage for the nine-second note
 
 His rule was simple. Do not speed up the fastest part while the person is waiting on a different one. It is like polishing the front door while the queue is stuck at the turnstile. The transcription was where the time went.
 
+They needed a number for the hearing itself. Imran used an old one, the word error rate. Take the words she really said. Count the ones the machine got wrong, missed or added. Divide. The woman from Kolhapur had spoken twenty-two words, and three came out wrong. That is fourteen in a hundred.
+
+It sounded fair until Farah pointed at which three. Two of them were digits. So they kept two numbers on the board from that day: how many words were heard right, and how many identity numbers came through whole. The second one was the one Lakshmi read.
+
 ## A test that finds the broken link
 
 The last matter was the one Anaya cared about most. How do you know it worked? A test set made only of text would hide every failure in the pictures and the sound. It is like a school exam that tests only reading and never listening.

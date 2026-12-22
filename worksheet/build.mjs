@@ -22,7 +22,7 @@ import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
 import { loadBook } from '../book/build.mjs';
 import { WEEKS, STEPS, START, COUNTS, EXP_WEEKS, MONTHS } from '../src/data/route.mjs';
-import { TOPICS, TRY_TOPIC, BEFORE, UI } from './data.mjs';
+import { TOPICS, TRY_TOPIC, DELIVERY_TOPIC, BEFORE, UI } from './data.mjs';
 import { WHATSNEW, sectionsOf, sectionId } from '../src/data/whatsnew.mjs';
 import { CSS as PLAN_CSS } from '../plan/build.mjs';
 
@@ -63,18 +63,19 @@ const FIG = (() => {
 export function model(root, C) {
   const H = C.hinglish || {};
   const stages = C.reference.PROJECT.stages;
-  /* Track C (part 8) is optional, so it is not part of the core topics: it has
-     its own section at the end of the page (audit plan, 4.13), with its app
-     chapters and the book chapters that retell them. */
-  const trackCIds = new Set(C.chapters.filter(c => c.part === 8).map(c => c.id));
-  const chapters = C.chapters.filter(c => c.part !== 8);
+  /* Six Track C chapters are core steps and sit in the topic they belong to
+     (DELIVERY_TOPIC). The two that stay optional have their own section at the
+     end of the page. */
+  const core = new Set(STEPS.filter(s => s.kind === 'chapter').map(s => s.ch));
+  const trackCIds = new Set(C.chapters.filter(c => !core.has(c.id)).map(c => c.id));
+  const chapters = C.chapters.filter(c => core.has(c.id));
   const byId = Object.fromEntries(chapters.map(c => [c.id, c]));
   const byNum = Object.fromEntries(chapters.map(c => [String(c.num), c]));
   if (stages.length !== TOPICS.length - 1) throw new Error(`worksheet: ${TOPICS.length - 1} topics for ${stages.length} project stages`);
 
   /* app chapter -> topic. A chapter no stage names (a short bridge chapter such
      as 0.8 or A1.5) goes with the next chapter in reading order. */
-  const topicOf = { ch0: 't0' };
+  const topicOf = { ch0: 't0', ...DELIVERY_TOPIC };
   stages.forEach((s, i) => s.chapters.forEach(id => { topicOf[id] = 't' + (i + 1); }));
   for (let i = chapters.length - 1; i >= 0; i--) {
     const id = chapters[i].id;
@@ -185,7 +186,7 @@ export function model(root, C) {
     titleHi: s.kind === 'chapter' ? s.num + '. ' + (H[s.title] || s.title) : (s.titleHi || H[s.title] || s.title),
     href: s.kind === 'chapter' ? 'app/#/ch/' + s.ch : s.kind === 'read' ? 'BOOK' + s.book + (s.at ? '#' + s.at : '') : s.app ? 'app/' + s.app : 'plan/#w' + s.week }));
   const trackC = {
-    chapters: C.chapters.filter(c => c.part === 8).map(c => ({ id: c.id, num: String(c.num), title: c.title, titleHi: H[c.title] || c.title, mins: c.minutes })),
+    chapters: C.chapters.filter(c => trackCIds.has(c.id)).map(c => ({ id: c.id, num: String(c.num), title: c.title, titleHi: H[c.title] || c.title, mins: c.minutes })),
     books: trackCBooks.map(b => ({ file: b.file, n: b.n, title: b.title, titleHi: (hiOf[b.file] || {}).title || b.title }))
   };
   const items = Object.fromEntries((C.items || []).map(i => [i[0], i]));
@@ -286,13 +287,13 @@ function render(M, lang) {
     `<a href="${bookBase}${esc(b.file)}"><b>${b.n ? (hi ? 'Kahani ' : 'Story ') + b.n : (b.file === 'preface.html' ? (hi ? 'Bhumika' : 'Preface') : (hi ? 'Upsanhaar' : 'Afterword'))}</b> ${esc(pick(b.title, sc(b.titleHi)))}</a>` +
     ` <span class="sm">~${fm(b.mins)}</span>` + (b.summary ? `<span class="sw">${esc(plain(pick(b.summary, b.summaryHi)))}</span>` : '') + `</span></li>`;
   const tryRow = s => `<li class="it k-try" data-k="try" data-steps="${esc(s.id)}">${status}<span class="ib">${chip('try')}` +
-    `<a href="${s.app ? base + 'app/' + esc(s.app) : base + 'plan/'}"><b>Try</b> ${esc(pick(s.title, s.titleHi))}</a> <span class="sm">~${fm(s.mins)}</span>` +
+    `<a href="${s.app ? base + 'app/' + esc(s.app) : base + 'plan/' + (hi ? 'hi/' : '')}"><b>Try</b> ${esc(pick(s.title, s.titleHi))}</a> <span class="sm">~${fm(s.mins)}</span>` +
     `<span class="sw">${esc(plain(pick(s.what, s.whatHi)))}</span></span></li>`;
   const chip = k => `<span class="kind k-${k}">${esc(L['v_' + k])}</span>`;
   /* a week is one fold inside its topic: the week you are on opens, a finished week shows its tick (Dec 2026) */
   const weekHead = w => `<li class="wkh"><button type="button" class="wkt" aria-expanded="true"><span class="wkn">${L.week} ${w.n} · ${esc(pick(w.title, w.titleHi))}</span> <span class="sm" data-w="${w.n}">${esc(w.dates)}</span><span class="wkc"></span></button><a class="wkp" href="${base}plan/#w${w.n}">${esc(L.plan)} &rarr;</a></li>`;
   const lookRow = (w, ids) => `<li class="it k-look" data-k="look" data-steps="${ids.join(' ')}">${status}<span class="ib">${chip('look')}` +
-    `<a href="${base}plan/#w${w.n}">${esc(L.lookBack)}: ${L.week} ${w.n}</a> <span class="sm">~5 ${L.min}</span><span class="sw">${esc(L.lookWhat)}</span></span></li>`;
+    `<a href="${base}plan/${hi ? 'hi/' : ''}#w${w.n}">${esc(L.lookBack)}: ${L.week} ${w.n}</a> <span class="sm">~5 ${L.min}</span><span class="sw">${esc(L.lookWhat)}</span></span></li>`;
 
   const before = () => BEFORE.map(g => `<div class="grp"><h4>${esc(pick(g.group, g.groupHi))}</h4><ul class="ticks">` +
     g.items.map(it => `<li><label class="chk"><input type="checkbox" data-tick="${it.id}"><span>${esc(pick(it.text, it.hi))}</span></label>` +
@@ -352,7 +353,7 @@ function render(M, lang) {
       `${tnav}</section>`;
   };
 
-  const steps = M.steps.map(s => [s.id, s.k, s.ch || s.book || '', s.t, pick(s.title, s.k === 'read' ? sc(s.titleHi) : s.titleHi), s.href.replace(/^BOOK/, hi ? 'book/hi/' : 'book/'), s.mins, s.w]);
+  const steps = M.steps.map(s => [s.id, s.k, s.ch || s.book || '', s.t, pick(s.title, s.k === 'read' ? sc(s.titleHi) : s.titleHi), s.href.replace(/^BOOK/, hi ? 'book/hi/' : 'book/').replace(/^plan\//, hi ? 'plan/hi/' : 'plan/'), s.mins, s.w]);
   const jobs = Object.fromEntries(WEEKS.map(w => [w.n, hi ? (M.H[w.job] || w.job) : w.job]));
 
   /* what is new, at the top of the worksheet, with links into the app's sections (Dec 2026) */
@@ -368,7 +369,7 @@ function render(M, lang) {
   <nav class="navs" aria-label="${esc(L.brand)}">
   <a class="nav" href="${base}app/#/start">${L.app} &rarr;</a>
   <a class="nav" href="${bookBase}">${L.book} &rarr;</a>
-  <a class="nav" href="${base}plan/">${L.plan} &rarr;</a>
+  <a class="nav" href="${base}plan/${hi ? 'hi/' : ''}">${L.plan} &rarr;</a>
   <a class="nav" href="${L.otherHref}" hreflang="${hi ? 'en' : 'hi'}">${L.other}</a>
   <a class="nav acct" id="ws-acct" href="${base}api/auth/login?next=${hi ? '/worksheet/hi/' : '/worksheet/'}" hidden>${esc(L.signIn)}</a>
   <button type="button" class="nav inst" data-install hidden></button>
@@ -382,6 +383,7 @@ function render(M, lang) {
   <section class="scast" id="ws-cast" hidden></section>
   <div id="ws-week"></div>
   <section class="smap" id="ws-journey" hidden></section>
+  <nav class="wskeep" aria-label="${esc(L.keepTitle)}"><b>${esc(L.keepTitle)}</b>${L.keep.map(([t, h]) => `<a href="${base}app/${h}">${esc(t)}</a>`).join('')}</nav>
   <p class="nowfoot"><button type="button" id="ws-full-on" class="seeall">${esc(L.seeAll)} &rsaquo;</button>
   <a class="seeall" href="${base}app/#/paths">${esc(L.pathsLink)} &rsaquo;</a>
   <a class="seeall" href="${base}app/#/offline">${esc(L.offlineLink)} &rsaquo;</a></p>

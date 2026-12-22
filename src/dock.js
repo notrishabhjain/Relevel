@@ -65,7 +65,7 @@
 
   var BOOK = lg === 'hi' ? '/book/hi/' : '/book/', WS = lg === 'hi' ? '/worksheet/hi/' : '/worksheet/';
   var TABS = [['today', '/app/#/'], ['course', '/app/#/start'], ['story', BOOK], ['worksheet', WS], ['more', null]];
-  var SHEET = [['plan', '/plan/'], ['practice', '/app/#/practice'], ['labs', '/app/#/labs'], ['glossary', '/app/#/glossary'],
+  var SHEET = [['plan', lg === 'hi' ? '/plan/hi/' : '/plan/'], ['practice', '/app/#/practice'], ['labs', '/app/#/labs'], ['glossary', '/app/#/glossary'],
     ['project', '/app/#/project'], ['interview', '/app/#/interview'], ['notes', '/app/#/notebook'], ['paths', '/app/#/paths'],
     ['data', '/app/#/data'], ['language', '/app/#/language']];
 

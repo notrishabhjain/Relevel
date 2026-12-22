@@ -7,7 +7,7 @@
    which route and which path to start with. Nothing new to read; only a
    shorter way through. Hinglish in src/data/hing-rw-zz-dec26-paths.js. */
 window.PATHS = [
-  { id: 'full', icon: 'map', title: 'The whole course', who: 'New to product work and to AI. Everything, in the order of the {weeks}-week plan.', route: true },
+  { id: 'full', icon: 'map', title: 'The whole course', who: 'New to product work and to AI. The product, the machine and the delivery, in the order of the {weeks}-week plan.', route: true },
   { id: 'aiess', icon: 'bolt', title: 'Already a PM: the AI essentials', who: 'You run products already and need to lead AI work well. Skips the product basics.',
     chapters: ['a8', 'ch1', 'ch15b', 'ch2', 'ch21', 'ch22', 'ch7', 'ch9', 'ch14', 'ch15', 'ch17', 'ch18', 'ch20', 'ch205', 'ch19pm'] },
   { id: 'agents', icon: 'tool', title: 'Agents, tools and MCP', who: 'You will ship features that call tools or act on their own. Contracts, loops, MCP, skills and controls.',

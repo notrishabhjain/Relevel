@@ -136,6 +136,10 @@ Then Mr. Bhatia asked the founder's question. Should they run a model themselves
 
 Imran added a warning about the word busy. The GPU’s own meter counts every minute in which any work runs, not how much of the chip is working. So he priced the GPU by the words it served in an hour, not by the meter.
 
+Dr. Rao asked a question nobody had asked. "My neighbour's phone has no signal past the temple. What does your guard do there?" Imran thought about it. A small model could sit on the phone itself, he said. The words would never leave it. But it would have to be small enough for a cheap phone, about a gigabyte and a half, and a small model makes more mistakes. So the phone could hide the easy numbers, and leave the hard ones for later.
+
+She had a second question. Had they tried anything built in India, for Indian languages? They had not. Anaya added two rows to the table that evening: the government's language service, and a model from an Indian company. One of them read mixed Hindi and English better than the tall bar on the chart.
+
 ## Summary
 
 A leaderboard shows how a model did on someone else's task. Models differ in several ways at once. So the useful comparison is a benchmark of your own. Build it from the cases and failures that matter. Make some cases hard. Change only the model between runs.

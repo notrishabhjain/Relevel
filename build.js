@@ -125,6 +125,7 @@ const js = [
   'src/views.js',
   'src/tutor.js',
   'src/focus.js',
+  'src/qr.js',
   'src/rewards.js',
   'src/app.js'
 ];
@@ -176,7 +177,9 @@ const routeJs = '(function(){\nconst START=' + JSON.stringify(ROUTE.START) + ', 
 /* what is new (src/data/whatsnew.mjs): the same list the worksheet reads */
 const whatsnewJs = 'window.WHATSNEW=' + JSON.stringify(WN.WHATSNEW) + ';\nwindow.WN={slug:' + WN.slug.toString() + ',id:function(s){return "sec-"+this.slug(s.head);},of:function(ch){return window.WHATSNEW.sections.filter(function(s){return s.ch===ch;});}};';
 /* the certificate's rules (src/data/cert.mjs), the same ones the server checks */
-const certJs = 'window.CERT=' + JSON.stringify(CERTM.CERT) + ';\nwindow.CERT_STATUS=(function(){const CERT=window.CERT;return ' + CERTM.certStatus.toString() + ';})();\nwindow.CERT_ID=(function(){const CERT=window.CERT;return ' + CERTM.makeId.toString() + ';})();';
+const certJs = '(function(){\nconst CERT=window.CERT=' + JSON.stringify(CERTM.CERT) + ';\n' +
+  [CERTM.capEvidence, CERTM.skillsProven, CERTM.certHours, CERTM.certStatus, CERTM.makeId].map(f => f.toString()).join('\n') +
+  '\nwindow.CERT_STATUS=certStatus;window.CERT_HOURS=certHours;window.CERT_SKILLS=skillsProven;window.CERT_EVIDENCE=capEvidence;window.CERT_ID=makeId;\n})();';
 const jsSource = js.map(f => f === 'src/app.js' ? bookJs + '\n' + routeJs + '\n' + whatsnewJs + '\n' + certJs + '\n' + read(f) : read(f)).join('\n');
 
 const TITLE = 'AI From Zero';
@@ -481,7 +484,7 @@ const PAGES = 'aifz-pages-v1';
 const pageCache = u => u.pathname.startsWith('/book/') || u.pathname.startsWith('/plan/') || u.pathname.startsWith('/worksheet/') || u.pathname.startsWith('/fonts/') ||
   ['/progress.js', '/install.js', '/reminder.js', '/figs.js', '/trail.js', '/dock.js', '/apishim.js'].includes(u.pathname);
 const fallback = u => u.pathname.startsWith('/book/hi/') ? '/book/hi/' : u.pathname.startsWith('/book/') ? '/book/'
-  : u.pathname.startsWith('/plan/') ? '/plan/' : u.pathname.startsWith('/worksheet/hi/') ? '/worksheet/hi/'
+  : u.pathname.startsWith('/plan/hi/') ? '/plan/hi/' : u.pathname.startsWith('/plan/') ? '/plan/' : u.pathname.startsWith('/worksheet/hi/') ? '/worksheet/hi/'
   : u.pathname.startsWith('/worksheet/') ? '/worksheet/' : './${APP_DIR}/';
 /* The whole course for airplane mode (Dec 2026). #/offline puts every file
    of the site, Python and the fonts into OFF; a new version of the app never
@@ -611,7 +614,7 @@ const builtHi = hasHi ? buildBook(HI_ROOT, p.join(R, 'dist/site/book/hi'),
     ask: id => (askOf[id] || []).map(q => hingTitles[q] || q), paths: pathsFor(x => hingTitles[x] || x) }) : null;
 
 /* ---- the Applied AI PM plan (static pages at /plan/) ---- */
-const builtPlan = buildPlan(R, p.join(R, 'dist/site/plan'));
+const builtPlan = buildPlan(R, p.join(R, 'dist/site/plan'), defaults.hinglish);
 
 /* ---- the worksheet: the whole course by topic (static pages at /worksheet/) ---- */
 const builtWs = buildWorksheet(R, p.join(R, 'dist/site/worksheet'), defaults);

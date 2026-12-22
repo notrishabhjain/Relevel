@@ -14,10 +14,6 @@ Object.assign(window.HING = window.HING || {}, {
     "Tasks aur look-backs tick hue",
   "One bar for the whole course. The book, the plan and the worksheet show the same number at the top.":
     "Poore course ke liye ek hi bar. Kitaab, plan aur worksheet upar wahi number dikhate hain.",
-  "Track C (optional)":
-    "Track C (optional)",
-  "See Track C":
-    "Track C dekhiye",
   "Practise and check":
     "Practice aur jaanch",
   "My skills":

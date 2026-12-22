@@ -447,6 +447,8 @@ window.PART6 = [
       ['x','You should have ten scored skills. Circle the two lowest. Practise those two on purpose in the chapters ahead.']
     ]],
 
+    ["q", "I653"],
+    ["q", "I654"],
     ['h','What you have learned'],
     ['p','You now have four ways to look at any product. Check how it is found, built and spread. Ask who pays, who uses and who can say no. Test an idea against the four risks. And treat every claim, even one from an AI, as unproven until you find the proof.'],
     ['p','You also know which skills to build. Next, you start collecting proof yourself, by talking to real users in the chapter on user discovery.']
@@ -837,6 +839,8 @@ window.PART6 = [
       ph:'Goal, chances (with interview numbers), fixes, why this ranking…',
       after:'A strong answer ranks by proof, not by excitement. In the example above, “Tags are applied inconsistently” ranks first. Three of five interviews raised it (reach and confidence). It causes the missed themes that leads worry about (pain). Fixing it directly shortens the report (fit). “Nobody reads the report” may matter more in the end. But one interview is weak proof. So the next step is to test it, not build for it.'}],
 
+    ["q", "I655"],
+    ["q", "I656"],
     ['h','What you have learned'],
     ['p','You can now size a market from the bottom up, and say which numbers you know and which you guessed. You can list every alternative a customer has, even doing nothing. You can write a sentence that says why your product is different.'],
     ['p','You also know that the model alone is not a strength. And you can lay out your chances as a tree that points back to your interviews.'],
@@ -1135,6 +1139,8 @@ window.PART6 = [
       ph:'The ask, why now, the cost, the biggest risk…',
       after:'A strong opening: <strong>I am asking for one engineer for eight weeks to pilot Theme Finder with ten support teams.</strong> Three of five support leads we interviewed miss fast-growing issues because tickets are tagged inconsistently, and each spends about three hours every Monday on the report. The pilot costs one engineer and about $200 in model usage. The biggest risk is the security review of sending ticket data to a model provider. We have started it this week, and we will stop the pilot if precision on our test set stays below 85% after three weeks.'}],
 
+    ["q", "I657"],
+    ["q", "I658"],
     ['h','What you have learned'],
     ['p','Let us pull the chapter together. A good roadmap promises outcomes, not dates. Every item carries a kill criterion, so you know when to stop. OKRs give you numbers to aim at. Guardrails stop you from winning in a way that hurts users, like a railing on a bridge.'],
     ['p','You also saw that plans fail because of people and surprises. A stakeholder map shows who can say no. A decision memo makes it easy for them to say yes. A pre-mortem and a risk list catch problems early.'],
@@ -1304,6 +1310,8 @@ window.PART6 = [
       after:'A strong plan: <strong>Task 1:</strong> “It is Monday morning. Find the biggest new problem from last week.” <strong>Task 2:</strong> “You think one theme is wrong. Tell the tool.” <strong>Watch for:</strong> whether they open the themes or scroll the raw tickets first, how long before they trust a theme, and whether they find the correction button. <strong>Key question:</strong> would they paste these themes into their report without checking? If not, what would they need to see first?'}],
     ['q','I520'],
 
+    ["q", "I659"],
+    ["q", "I660"],
     ['h','What you have learned'],
     ['p','Let us pull the chapter together. A PRD starts from the problem and has acceptance criteria you can check. User stories and edge cases break it into pieces. The AI edge cases are the ones teams forget most often.'],
     ['p','You also learned three more things. Build a thin vertical slice first. Put a time-box on AI work you cannot guess. Test a prototype by watching quietly, not by helping.'],

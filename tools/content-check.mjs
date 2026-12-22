@@ -602,7 +602,7 @@ if (tumForm.length)
    Hinglish too. Thirty labels and help texts once showed English inside the
    Hinglish view because nothing checked this side. */
 {
-  const UI = ['src/app.js', 'src/atlas.js', 'src/play.js', 'src/views.js', 'src/sheets.js', 'src/labs.js', 'src/studio.js', 'src/engine.js', 'src/playground.js', 'src/install.js'];
+  const UI = ['src/rewards.js', 'src/focus.js', 'src/tutor.js', 'src/app.js', 'src/atlas.js', 'src/play.js', 'src/views.js', 'src/sheets.js', 'src/labs.js', 'src/studio.js', 'src/engine.js', 'src/playground.js', 'src/install.js'];
   const missing = [];
   for (const f of UI) {
     if (!fs.existsSync(path.join(ROOT, f))) continue;
@@ -659,6 +659,16 @@ if (stale.length) {
        ` — first: "${stale[0].slice(0, 70)}…"`);
 }
 
+/* The certificate's areas are the skill domains, its exit test is the page's, and
+   every skill can reach the top level (four questions, one of them analysis). */
+{
+  const { CERT } = await import('../src/data/cert.mjs');
+  const area = id => { const n = +id.slice(1); return (CERT.competencies.find(c => n >= c[2] && n <= c[3]) || [])[0]; };
+  for (const s of C.skills) if (area(s.id) !== s.d) fail(`${s.id} is in ${s.d} but the certificate counts it in ${area(s.id)}`);
+  if (CERT.exitN !== C.reference.APPENDIX.exit.length) fail(`the certificate asks for ${CERT.exitN} exit abilities; the exit test has ${C.reference.APPENDIX.exit.length}`);
+  for (const s of C.skills) { const q = C.items.filter(i => i[1] === s.id);
+    if (q.length < 4 || !q.some(i => i[2] >= 3)) fail(`${s.id} cannot reach the top level: ${q.length} question(s), ${q.filter(i => i[2] >= 3).length} at analysis level`); }
+}
 console.log(`${C.chapters.length} chapters · ${C.items.length} questions · ${C.skills.length} skills`);
 console.log(`${need.size - untranslated.length} of ${need.size} lines carry a Hinglish translation`);
 if (awaiting)

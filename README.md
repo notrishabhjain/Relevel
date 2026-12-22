@@ -4,12 +4,13 @@
 
 An interactive **skill tracker** for product managers working on AI, delivered as a
 single self-contained web portal. The primary object is a *skill*, not a chapter:
-thirty-two tracked competencies whose mastery is earned by measured evidence, decays
-without practice, and is drilled through a 149-item assessment bank — most of which
+forty-seven tracked competencies whose mastery is earned by measured evidence, decays
+without practice, and is drilled through a 265-item assessment bank — most of which
 you meet inside the reading rather than only in a separate drill.
 
-The twenty-chapter curriculum — the original seven-chapter *AI From Zero* (v2.0)
-extended to cover 2027 topics — is the reference library behind it. You do not read
+The curriculum behind it has 79 app chapters: product foundations (Track A), Parts I to V,
+the business side (Track B) and AI project and delivery (Track C). A 50-chapter story book, a
+week-by-week plan and a worksheet, all in English and Hinglish, follow the same route. You do not read
 it front to back; the dashboard sends you to the chapter that moves the skill you are
 weakest in.
 
@@ -30,13 +31,13 @@ were right but whether you *knew* you were — and reports your overconfidence i
 
 | Layer | What it does |
 | --- | --- |
-| **32 skills** in 6 domains | Each with behavioural L1–L4 descriptors, mapped to chapters, labs and exercises |
-| **149 assessment items** | Five types: multiple choice, select-all, numeric estimation, ordering, and open judgment scored against a model answer. 60% are analysis-level |
-| **173 checkpoints in the reading** | Chapters interrupt themselves: a question from the bank where the idea was just explained, a prediction committed before the answer unlocks, or a short piece of writing whose model answer stays locked until you have written your own |
+| **47 skills** in 8 domains | Each with behavioural L1–L4 descriptors, mapped to chapters, labs and exercises |
+| **265 assessment items** | Five types: multiple choice, select-all, numeric estimation, ordering, and open judgment scored against a model answer. 60% are analysis-level |
+| **373 checkpoints in the reading** | Chapters interrupt themselves: a question from the bank where the idea was just explained, a prediction committed before the answer unlocks, or a short piece of writing whose model answer stays locked until you have written your own |
 | **Mastery model** | Gain scales with item difficulty and shrinks as mastery rises; decays to a 70% floor with time since practice |
 | **Spaced repetition** | SM-2 scheduler per item, with a 21-day review forecast |
 | **Calibration** | Brier score and a calibration curve; tells you if your confidence is systematically wrong |
-| **14 exercises** | Applied deliverables, rubric-scored and **versioned** — do it again in six weeks and watch the score move |
+| **28 exercises** | Applied deliverables, rubric-scored and **versioned** — do it again in six weeks and watch the score move |
 | **5 processes** | Repeatable PM workflows (evaluation cycle, corpus onboarding, vendor decision, incident response, model migration) with run counters |
 
 ## Reading it in Hinglish
@@ -217,7 +218,7 @@ file, `src/figs.js`, and so the same picture means the same thing wherever it ap
 
 | Where | What it shows |
 | --- | --- |
-| App chapters | 91 figures across all 68 chapters, placed under the heading they explain |
+| App chapters | 91 figures across the chapters, placed under the heading they explain |
 | App pages | Home and route: the 28 weeks as one strip, coloured by what is done. Course map and project: the parts and stages as one path with progress. Setup, practice, workbench, playground, sheets: the idea each one serves |
 | Book | Each chapter shows the figures of the course chapters it retells, numbered (Figure 7.1), in the chapter's hue, in English and Hinglish. The Listen player skips them |
 | Plan | Every week card has "See the idea", drawn when opened |
@@ -441,8 +442,8 @@ Home Screen** either way.
 src/
 ├── data/
 │   ├── skills.js       32 skills, 6 domains, L1-L4 descriptors
-│   ├── items1-4.js     149-item assessment bank
-│   ├── work.js         14 exercises with rubrics, 5 processes
+│   ├── items1-8.js     265-item assessment bank
+│   ├── work.js         exercises with rubrics, 5 processes
 │   ├── part1-4.js      Chapters 0-20 (the library)
 │   ├── hing-*.js       the Hinglish reading layer, keyed on the English line
 │   └── reference.js    Setup, glossary, vendor deck, LATER page, red-map nodes
@@ -501,3 +502,12 @@ A technical field manual rather than a product page, because the book's own voic
 
 Parts I is adapted from *AI From Zero*, v2.0 General Edition. Parts II and III are new
 material written to the same pedagogy.
+
+## The certificate
+
+`src/data/cert.mjs` holds its name, its bar and its wording, and both the app and the server read it.
+It is issued only when the synced record shows every route step, at least 30 skills proven (two different
+questions right in each, and two skills in every domain), the self-assessed exit test, and the capstone
+published with its numbers. The server gives it an ID; the QR code (`src/qr.js`, made offline) opens
+`/app/#/verify/<id>`, which shows what was checked. The issuer is the course's own credentialing name.
+Never replace it with a real institution's name, and never print a claim the checks do not make true.

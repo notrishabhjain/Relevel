@@ -136,6 +136,10 @@ Phir Mr. Bhatia ne founder wala sawaal poochha. Kya woh khud model chalaayein au
 
 Imran ne "busy" shabd par ek chetavani jodi. GPU ka apna meter har woh minute ginta hai jismein koi bhi kaam chale, yeh nahi ki chip ka kitna hissa kaam kar raha hai. Isliye usne GPU ki keemat ek ghante mein serve kiye shabdon se aanki, meter se nahi.
 
+Dr. Rao ne woh sawaal poochha jo kisi ne nahi poochha tha. "Mere padosi ke phone mein mandir ke aage signal nahi aata. Wahan aapka guard kya karega?" Imran ne socha. Ek chhota model phone par hi reh sakta hai, usne kaha. Shabd kabhi phone se bahar nahi jaayenge. Par woh ek saste phone ke layak chhota hona chahiye, lagbhag dedh gigabyte, aur chhota model zyaada galtiyan karta hai. Isliye phone aasaan numbers chhupa sakta hai, aur mushkil baad ke liye chhod sakta hai.
+
+Unka ek doosra sawaal bhi tha. Kya unhone India mein, Indian bhashaon ke liye bana kuch aazmaya? Nahi aazmaya tha. Us shaam Anaya ne table mein do rows jodi: sarkar ki language service, aur ek Indian company ka model. Unmein se ek ne mili-juli Hindi aur English ko chart ki sabse oonchi bar se behtar padha.
+
 ## Saaraansh
 
 Leaderboard dikhata hai ki model ne kisi aur ke kaam par kaisa kiya. Models kai tareeke se ek saath alag hote hain. Isliye kaam ki tulna aapka apna benchmark hai. Use un cases aur failures se banaiye jo maayne rakhte hain. Kuch cases mushkil rakhiye. Runs ke beech sirf model badliye.

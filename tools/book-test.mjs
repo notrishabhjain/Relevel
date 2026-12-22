@@ -288,7 +288,7 @@ if (base) {
     await rp.waitForSelector('#listen:not([hidden])');
     await rp.evaluate(() => localStorage.removeItem('aifz-listen-en-09-the-first-conversation'));
     await rp.click('#listen');
-    await rp.waitForTimeout(1500);
+    await rp.waitForFunction(() => +(document.querySelector('.speaking') || { getAttribute: () => -1 }).getAttribute('data-s') >= 2, null, { timeout: 10000 }).catch(() => {});
     const rec = await rp.evaluate(() => ({ src: document.querySelector('.player .psrc').textContent, time: document.querySelector('.ptime').textContent,
       at: +(document.querySelector('.speaking') || { getAttribute: () => -1 }).getAttribute('data-s'), said: window.__said.length }));
     ok(rec.src === 'Recorded voice' && rec.said === 0, 'a recorded chapter plays the recording, not the phone’s voice', JSON.stringify(rec));

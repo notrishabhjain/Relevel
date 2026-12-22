@@ -10,6 +10,13 @@ export const slug = s => String(s).toLowerCase().replace(/<[^>]+>/g, '').replace
 export const WHATSNEW = {
   date: 'Dec 2026',
   sections: [
+    { ch: 'ch15mm', head: 'Put a number on voice: word error rate and MOS', skill: 'S20', do: 'Read one sentence to your phone and work out its word error rate.' },
+    { ch: 'ch9m', head: 'Models built for Indian languages', skill: 'S27', do: 'Add one India-built model to your shortlist and test it on ten rows.' },
+    { ch: 'ch9g', head: 'When the model runs on the phone', skill: 'S27', do: 'Write down the memory of the cheapest phone your users own.' },
+    { ch: 'ch24', head: 'See every mistake at once: the confusion matrix', skill: 'S12', do: 'Draw the table for your sorter and circle the most expensive cell.' },
+    { ch: 'ch8f', head: 'Read an API spec in five minutes', skill: 'S30', do: 'Open one API page and list its limits and its errors.' },
+    { ch: 'b3', head: 'Ask the data yourself: five lines of SQL', skill: 'S41', do: 'Read the query aloud, then change it to show the best group first.' },
+    { ch: 'c4', head: 'When the job is to put things in order', skill: 'S44', do: 'Name one list in your product and score its first five places.' },
     { ch: 'a3', head: 'Label every line: finding or hypothesis', skill: 'S34', do: 'Take your last interview notes and mark each line F for finding or H for hypothesis.' },
     { ch: 'a3', head: 'Finding people to ask, and a form to send before the call', skill: 'S34', do: 'Send a three-question workflow form before your next call.' },
     { ch: 'a4', head: 'Turn competitor notes into a battlecard', skill: 'S35', do: 'Write a one-page battlecard for your closest rival, with a date on it.' },
@@ -29,6 +36,10 @@ export const WHATSNEW = {
     { ch: 'ch19pm', head: 'Challenge your own spec before anyone else does', skill: 'S28', do: 'Attack your spec on the five lines and move the biggest risk to page one.' },
   ],
   tools: [
+    { title: 'A certificate that checks itself', body: 'It needs skills you proved, the exit test and your published capstone. It carries a QR code that an employer can scan.', cta: 'See the certificate', href: '#/certificate' },
+    { title: 'Achievements', body: 'Your level, your badges and what is left for each. Points come only from real work.', cta: 'Open achievements', href: '#/rewards' },
+    { title: 'Just 5 minutes', body: 'A small timer that opens your next step. In the Android app, a quiet card keeps it in your notifications.', cta: 'Open Focus', href: '#/focus' },
+    { title: 'Delivery is now on the main route', body: 'Six chapters on running, buying and rolling out AI joined the weekly route, because consulting and public-sector jobs ask for them first.', cta: 'See the route', href: '#/start' },
     { title: 'The AI tutor teaches from the chapter', body: 'It reads the chapter, the course questions and your record, and asks one question at a time.', cta: 'Open the AI tutor', href: '#/tutor' },
     { title: 'A question from earlier, every day', body: 'One question from an earlier chapter turns up with no warning. Answer it on Today.', cta: 'Go to Today', href: '#/' },
     { title: 'Devil’s advocate', body: 'Answer right and at least leaning, and a colleague argues for a wrong option. Defend yours.', cta: 'Try a practice question', href: '#/practice' },

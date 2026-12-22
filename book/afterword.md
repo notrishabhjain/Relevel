@@ -61,6 +61,8 @@ A book can give you the picture. It cannot give you the habit, and the habit is 
 
 The course app is built for that practice. Every chapter of the book has a partner in the app, linked beneath the chapter. It has the same ideas in the same order. It also has tasks to do and questions to answer and check. Read the chapter here, then do its work there. The course's weekly route follows that order. The two were written to be used together.
 
+When you reach the end of the route, the app has an exit test and a certificate. The certificate asks for skills you have proved with your answers, and for your project, published with its numbers. An employer can scan its QR code and check it. But the project comes first. The certificate only points to it.
+
 Please report it if the book and the course disagree. Please report it too if a term is used before it has been explained. The book was checked for exactly that, line by line. But a checker is no substitute for a reader.
 
 You may be like Anaya. You may be the person in the room who is asked to make sense of something nobody quite understands. If so, here is the advice. Begin a notebook with one line about what you noticed. Everything else follows from that.

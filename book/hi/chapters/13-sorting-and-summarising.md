@@ -60,6 +60,10 @@ Imran ne zor diya ki yeh pasand ka bayaan hai. Yeh technical faisla nahi hai. An
 
 Anaya ko turant ek dikkat dikhi. Apne plan mein usne 100 mein 3 false alarms ki seema rakhi thi. Woh ek guardrail thi, pul ki railing jaisi. Savdhani ki taraf jhukne se woh number badhega. Dono targets ek-doosre ko kheenchenge. Use yeh khulkar sambhalna hoga, un logon ke saath jinhe har taraf ki fikar hai.
 
+Phir Imran ne chaalis parchiyan mez par bichha di. Har us dheri ke liye ek row jahan parchi honi chahiye thi. Har row mein usne parchiyan wahan rakhi jahan sorter ne unhe bheja tha. Paintees ek kone se doosre kone tak seedhi line par thi. Paanch nahi thi. Chaar ek hi khaane mein saath padi thi: "inmein se koi nahi" wali parchiyan, Aadhaar ke neeche. Paanchvi saamne wale khaane mein akeli thi.
+
+"Ise confusion matrix kehte hain," usne kaha. "Side mein sach, upar sorter ka jawaab." Anaya ki nazar pehle bhare hue khaane par gayi. Phir us akeli parchi par. Bhara hua khaana tees second ki chidh tha. Akeli parchi leak thi. Table ne dono ek saath dikhaye, aur yeh bhi ki pehle kise theek karna hai.
+
 ## Ek summary jo padhne mein achhi lagti hai
 
 Hafte ka doosra kaam alag kism ka tha. Kabhi baatcheet chatbot ke liye bahut uljhi ho jaati thi. Tab woh customer ko insaan agent ko de deta tha. Upar woh ek chhoti summary likhta tha, taaki agent ko 40 messages na padhne padein.

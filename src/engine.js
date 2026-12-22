@@ -265,7 +265,10 @@ function submit(S, item, response, conf, ms, selfScore){
   scheduleItem(S, item.id, q);
   if(item.type!=='judge') recordCalibration(S, conf, correct);
   S.att.push({t:now(), i:item.id, sk:item.sk, k:correct?1:0, c:conf, ms, d:item.diff});
-  if(S.att.length>2000) S.att.splice(0, S.att.length-2000);
+  /* keep the last 2000, and the first right answer to every question before
+     them: the levels and the certificate count those as evidence */
+  if(S.att.length>2000){ const cut=S.att.length-2000, kept={};
+    S.att=S.att.filter((a,i)=>{ if(i>=cut) return true; if(!a.k||kept[a.i]) return false; kept[a.i]=1; return true; }); }
   return correct;
 }
 

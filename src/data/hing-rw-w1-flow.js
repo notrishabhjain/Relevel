@@ -119,10 +119,6 @@ Object.assign(window.HING = window.HING || {}, {
     'Aapki pehli answer key, aur score ke saath ek sorter.',
   'Summaries, long text, and finding by words':
     'Summaries, lamba text, aur shabdon se dhoondhna',
-  'Holiday week, light: finding by meaning':
-    'Chhutti ka hafta, halka: matlab se dhoondhna',
-  'Holiday week, light: how good is good':
-    'Chhutti ka hafta, halka: kitna achha, achha hai',
   'Dependable answers, and letting it act':
     'Bharose laayak jawaab, aur use kaam karne dena',
   'Thinking models, the wait, and better search':
@@ -131,8 +127,6 @@ Object.assign(window.HING = window.HING || {}, {
     'Jab page hukm de, aur bade paimaane par grading',
   'What it costs, documents, and what you may send':
     'Iski keemat, documents, aur aap kya bhej sakte hain',
-  'The rules, and the spec':
-    'Rules, aur spec',
   'Build or buy, and designing for the wrong answer':
     'Banaayein ya kharidein, aur galat jawaab ke liye design',
   'Production depth begins: the plumbing, and choosing a model':

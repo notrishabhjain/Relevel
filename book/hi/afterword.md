@@ -61,6 +61,8 @@ Ek book aapko tasveer de sakti hai. Woh aadat nahi de sakti, aur aadat hi zyadat
 
 Course app isi practice ke liye bana hai. Book ke har chapter ka app mein ek saathi hai, jo chapter ke neeche link hai. Usmein wahi ideas usi order mein hain. Usmein karne ke tasks hain, aur jawaab dene aur check karne ke sawaal bhi. Yahan chapter padhiye, phir wahan uska kaam kijiye. Course ka weekly route isi order mein laga hai. Dono saath use karne ke liye likhe gaye the.
 
+Jab aap route ke ant tak pahunchein, to app mein ek exit test aur ek certificate hai. Certificate woh skills maangta hai jo aapne apne jawaabon se saabit ki hain, aur aapka project, uske numbers ke saath published. Employer uska QR code scan karke use jaanch sakta hai. Par project pehle aata hai. Certificate bas us tak le jaata hai.
+
 Agar book aur course ek doosre se alag bolein, toh please report kijiye. Report tab bhi kijiye jab koi term samjhaye jaane se pehle use ho gaya ho. Book ko theek isi ke liye line-by-line check kiya gaya tha. Lekin ek checker, reader ki jagah nahi le sakta.
 
 Ho sakta hai aap bhi Anaya jaise hon. Shayad aap us kamre mein woh insaan hon jisse kaha gaya ho ki kuch aisa samjhiye jo kisi ko theek se samajh nahi aata. Toh salaah yeh hai. Ek notebook shuru kijiye aur usmein ek line likhiye ki aapne kya notice kiya. Baaki sab uske baad aata hai.

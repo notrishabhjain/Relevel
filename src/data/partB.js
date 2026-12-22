@@ -297,6 +297,8 @@ window.PART7 = [
       task:'Start your teardown. Pick one of Cursor, Lovable, Grammarly or Notion AI. For each of acquisition, activation, retention and monetisation (making money), write one line on how it works and one thing you would copy.',
       ph:'Acquisition… Activation… Retention… Monetisation…',
       after:'A good teardown line is specific and can be checked. Here is one for Grammarly. <strong>Acquisition</strong>: people see its suggestions inside everyday tools, and the free plan spreads it. <strong>Activation</strong>: the first underlined suggestion in your own writing, which arrives within seconds. <strong>Retention</strong>: it lives where people already write, so there is no new habit to form. <strong>Monetisation</strong>: the more advanced suggestions sit behind a paid plan. The thing to copy: activation happens inside the user’s existing work, not on a separate page.'}],
+    ["q", "I661"],
+    ["q", "I662"],
     ['h','What you have learned'],
     ['p','Let’s recap. Growth has five stages, and you can count each with an event. But the funnel hides loops, and retention matters most. Your product has one activation moment. The shorter the time-to-value, the fewer users you lose on the way.'],
     ['p','The Fogg model tells you why people do or do not act. You can reach customers with product-led, sales-led or product-led sales motions. A growth loop works best when it is a real network effect and does not rely on dark patterns.'],
@@ -440,6 +442,13 @@ window.PART7 = [
     ["do", "Check the split", [["p", "Press Run. Then change the two counts and run again. Try 5,010 and 4,990."], ["x", "You should see a 52.3% and 47.7% split, a chi-square of 21.2, and a p-value of 0.000004. The code then says the test cannot be trusted. With 5,010 and 4,990 the p-value is large and the split looks fine."], ["snag", ["NameError: name math is not defined", "Run the whole cell: its first line imports math."]]]],
     ["key", "Check the split before you read the result. If the split is wrong, nothing after it counts."],
     ["q", "I648", "I650"],
+    ["h", "Ask the data yourself: five lines of SQL"],
+    ["p", "Waiting two days for an analyst is a common reason decisions get made on a guess. <strong>SQL</strong> is the language for asking a database questions. Five words answer most of what a product manager needs, and you can read them like a sentence."],
+    ["code", "SELECT language, COUNT(*) AS checks, AVG(caught) AS catch_rate   -- what to show\nFROM guard_checks                                              -- which table\nWHERE day >= '2026-12-01'                                      -- which rows\nGROUP BY language                                              -- one line for each\nORDER BY catch_rate;                                           -- worst first", "read"],
+    ["p", "Read it aloud: show the number of checks and the average catch rate, from the checks table, since 1 December, for each language, worst first. That one table can tell you where to work next week."],
+    ["p", "An AI assistant can write SQL for you, so your job is to check it. Three mistakes are common. It counts rows when you wanted people. It leaves out a filter, such as your own team’s tests. Or it averages averages, which gives a small group the same weight as a large one."],
+    ["key", "Before you trust a query, run it for one day you can count by hand."],
+    ["q", "I679"],
     ['h','Idea 5: Data quality, QA and causal humility'],
     ['p','Here is an uncomfortable fact. Bad data looks exactly like good data on a chart. So check your tracking before you trust a single number:'],
     ['n',[
@@ -989,6 +998,8 @@ window.PART7 = [
       ph:'Situation… Task… Action (I decided…)… Result with a number…',
       after:'A strong story. <strong>Situation:</strong> a citizen portal was due to open in twelve districts on a fixed date. <strong>Task:</strong> I owned the go-live and the vendor. <strong>Action:</strong> the payment step failed two test runs. I decided to hold three districts by two weeks, against the department head’s wish, and wrote down the failure rate that would make me hold again. <strong>Result:</strong> the retest passed at 99 successful payments in 100, and no applicant was charged twice. Next time I would set that threshold before the first test. Your numbers will differ.'}],
 
+    ["q", "I663"],
+    ["q", "I664"],
     ['h','What you have learned'],
     ['p','You now have a way to show your work to an employer. You can pick the roles that fit you. You can write resume lines and case studies that show your decisions. You can answer the four kinds of PM question with a plan. You can also work through an AI system-design question and tell honest stories about your own choices.'],
     ['p','That finishes the learning part of the course. The project itself lives in Chapter 34. If it is not finished yet, go back there.']

@@ -64,6 +64,8 @@ const TRY = {
     what: 'Work through the capstone chapter up to its measuring step. Put together the pieces you built in earlier chapters. Then try to break them. Stop at about four hours, even if you want to keep going. Next week you measure it, ship it and defend it.' },
   'portfolio': { title: 'Put the project where people can see it', mins: 60, app: '#/project',
     what: 'Publish your findings page and the capstone write-up as one page with a link. Keep it plain. A page that exists beats a page that is pretty. If the repository is still private, check its history for keys and real personal details. Then make it public, and link the one command that runs your answer key.' },
+  'exit-test': { title: 'The exit test, and your certificate', mins: 20, app: '#/evidence#exit-test',
+    what: 'Go through the thirteen abilities in the final exit test. Tick only what you could do in front of a stranger. Then open the certificate page. It lists what is still missing, and it issues your certificate when the evidence is there.' },
   'interviews': { title: 'Practice interviews and a timed build', mins: 135, app: '#/ch/b7#record',
     what: 'Use the interview practice in Chapter B7 and the nineteen practice questions on the Curriculum tab. Answer two questions aloud and record them. Ask a model to score each one against the rubric, and repeat your worst answer. Then build a paste-and-clean screen for Bharat Privacy Guard in a free prototyping tool. Give yourself 45 minutes, talk aloud while you build, and record it.' },
 };
@@ -74,6 +76,7 @@ const WHAT = {
   readPart1: n => 'Read sections ' + SPLIT[n][1] + ', then stop, even if you want to keep going.',
   readPart2: n => 'Read from section ' + SPLIT[n][2].split(' ')[0] + ' to the end of the chapter.',
   refresher: 'Take the refresher quiz at the top of the chapter. If you pass, read the chapter on one page and mark it known. If not, read the parts it names, then try again.',
+  delivery: 'Read the chapter and answer the boxes. Then press “Mark chapter complete”. The project task is optional. Keep it for later.',
   trackcCap: 'Do the short version of the Track C capstone, about two hours: fill the delivery plan from your C1 to C7 templates and put every gate on one timeline. The full defence can come later.',
   check: 'Take the Check yourself quiz at the top of the chapter. If you pass, mark it known. If not, read the parts it names, then try again.',
   chapter: 'Read the chapter and answer the boxes. Run its hands-on steps. Then do the short version of its project task: a few lines, not the whole build. At the end, press “Mark chapter complete”.',
@@ -129,11 +132,11 @@ const W = [
     ['ch:ch25', 'bk:14', 'ch:ch3', 'bk:15', 'ch:ch4', 'try:gov-project', 'review'], false,
     'The answer key now tests summaries too. Then comes a new problem. Real documents are too long to send at once. So you cut them into pieces, like index cards, and find the right piece by its words.',
     'Many roles ask when not to use a model. A pattern rule that beats a model on some cases is your example.'],
-  ['Holiday week, light: finding by meaning', 'You try search by meaning on your own pieces of text.', ['first-pass'],
+  ['A light week: finding by meaning', 'You try search by meaning on your own pieces of text.', ['first-pass'],
     ['bk:16', 'ch:ch5', 'review'], true,
     'Last week’s word search missed things that were written in other words. This week’s search goes by meaning. It is a short week on purpose.',
     'Search by meaning matters most for Indian-language text. The words differ, but the idea is the same.'],
-  ['Holiday week, light: how good is good', 'The scoreboard: words against meaning, with a note on whether to ship.', ['first-pass'],
+  ['A light week: how good is good', 'The scoreboard: words against meaning, with a note on whether to ship.', ['first-pass'],
     ['bk:17', 'ch:ch6', 'review'], true,
     'You now have two ways to find things. This week you measure which one finds more. You use the same answer-key habit from Week 8.',
     'Hiring managers ask how you decided to ship. A scoreboard and a ship-or-not note put that decision on paper.'],
@@ -157,13 +160,13 @@ const W = [
     ['bk:26', 'ch:ch15', 'bk:27', 'ch:ch16', 'bk:28', 'ch:ch165', 'try:cv-lines', 'review'], false,
     'You can now measure quality at scale. This week you put a price on it. You handle paper and photos. And you decide which data may leave your hands at all.',
     'A consulting firm or a public body is asked for cost estimates. This week’s cost model is how you would make one.'],
-  ['The rules, and the spec', 'A system card. And a requirements document that still works when you change the model.', ['first-pass'],
-    ['bk:29', 'ch:ch17', 'bk:30', 'ch:ch18', 'review'], false,
-    'You now have quality, cost and data rules in hand. So you can write down what the system must do. You also write who is responsible when it is wrong. The spec in A7 gets its AI version.',
+  ['The rules, the spec, and who owns what', 'A system card. A requirements document that still works when you change the model. And one kill criterion.', ['first-pass'],
+    ['bk:29', 'ch:ch17', 'bk:30', 'ch:ch18', 'bk:48', 'ch:c1', 'ch:c2', 'review'], false,
+    'You now have quality, cost and data rules in hand. So you can write down what the system must do, and who is responsible when it is wrong. Then the delivery half of the job begins: the phases of an AI project, and when to stop one.',
     'Governance is on every consulting posting. The system card is what you would hand a ministry’s review committee.'],
   ['Build or buy, and designing for the wrong answer', 'A build-or-buy call. The four answers the tool can give. A pilot design.', ['first-pass'],
-    ['bk:31', 'ch:ch185', 'ch:ch19', 'bk:32', 'ch:ch20', 'ch:ch205', 'try:conversations', 'review'], false,
-    'The spec raises two decisions that stay yours. Do you build, buy or train? And what does the product do when the model is wrong? Then you plan how to prove it helps. That closes Parts I to IV.',
+    ['bk:31', 'ch:ch185', 'ch:c5', 'ch:ch19', 'bk:32', 'ch:ch20', 'ch:ch205', 'try:conversations', 'review'], false,
+    'The spec raises two decisions that stay yours. Do you build, buy or train, and how do you buy well? And what does the product do when the model is wrong? Then you plan how to prove it helps. That closes Parts I to IV.',
     'Build or buy is the first question a ministry or a client asks. You make the call and defend it.'],
   ['Production depth begins: the plumbing, and choosing a model', 'A test harness in Git. And your model choice, with a back-up.', ['first-pass'],
     ['bk:33', 'ch:ch8f', 'ch:ch9t', 'bk:34', 'ch:ch9m', 'review'], false,
@@ -182,8 +185,8 @@ const W = [
     'Last week’s agents need a standard way to reach tools. So this week starts with that plug. More kinds of input mean more ways to fail. So you also turn your answer keys into a release gate, and decide what to watch after launch.',
     'Release gates and standard tool connections show you can run AI, not only specify it. Both are in this week.'],
   ['Security, and the product spec', 'The risk register. The full requirements. A ten-slide decision pack.', ['first-pass', 'mock-interviews'],
-    ['bk:39', 'ch:ch18s', 'bk:40', 'ch:ch19pm', 'ch:ch20d', 'try:aloud-2', 'try:timed-prd', 'review'], false,
-    'You assume the worst about the model. Then you write the spec, and the decision pack that the capstone will be judged against.',
+    ['bk:39', 'ch:ch18s', 'bk:40', 'ch:ch19pm', 'ch:ch20d', 'ch:c3', 'try:aloud-2', 'try:timed-prd', 'review'], false,
+    'You assume the worst about the model. Then you write the spec, the decision pack that the capstone will be judged against, and a rollout in safe steps.',
     'The case or PRD round gives you a prompt and a clock. The risk register, the spec and the decision pack are your practice.'],
   ['Capstone, part 1: build it and break it', 'The capstone plan. And a first version that you have tried to break.', ['first-pass'],
     ['bk:41', 'try:capstone-plan', 'try:capstone-build', 'review'], false,
@@ -194,15 +197,15 @@ const W = [
     'Last week’s version gets measured, shipped and defended. It is the heaviest week on the route. So nothing else is added to it.',
     'Show, do not claim. This week turns the build into a shipped product. It has a number and a demo that a recruiter can open.'],
   ['The business', 'First-pass notes on the business chapters. And the project put on a page that people can open.', ['first-pass', 'portfolio-site'],
-    ['bk:42', 'ch:b1', 'bk:43', 'ch:b2', 'bk:44', 'ch:b3', 'bk:45', 'ch:b4', 'ch:b5', 'bk:46', 'ch:b6', 'try:portfolio', 'review'], false,
-    'You have a shipped product. Now come the questions a client or a ministry asks next. Who pays for it? How do people find it and stay? How will you know it works? This is a first pass. The long builds can wait for May.',
+    ['bk:42', 'ch:b1', 'bk:43', 'ch:b2', 'bk:44', 'ch:b3', 'bk:45', 'ch:b4', 'ch:b5', 'bk:46', 'ch:b6', 'bk:49', 'ch:c6', 'try:portfolio', 'review'], false,
+    'You have a shipped product. Now come the questions a client or a ministry asks next. Who pays for it? How do people find it and stay? How will you know it works? And who acts on the night it goes wrong? This is a first pass. The long builds can wait until after the route.',
     'Consulting and public-sector roles ask who pays and how you would measure success. This week you can answer both for your own project.'],
   ['The job', 'A role matrix from ten postings. A case study with real numbers. A finished portfolio page.', ['portfolio-site'],
-    ['bk:47', 'ch:b7', 'try:role-matrix', 'try:case-study', 'try:finish', 'review'], false,
-    'The business side is now in view. This week turns the project into proof for the job. You see what ten postings ask for. You write a case study with your numbers. And you put both on one page.',
+    ['bk:50', 'ch:c7', 'bk:47', 'ch:b7', 'try:role-matrix', 'try:case-study', 'try:finish', 'review'], false,
+    'The business side is now in view. First you see how AI gets delivered in government, because that door is open to you. Then this week turns the project into proof for the job. You see what ten postings ask for. You write a case study with your numbers. And you put both on one page.',
     'A recruiter reads one page. The matrix shows that you know what the role asks. The case study shows a number you moved.'],
-  ['Interviews', 'Practice answers recorded. A timed build recorded. A review of the {weeks} weeks.', ['mock-interviews', 'retro'],
-    ['try:interviews', 'try:retro', 'review'], false,
+  ['The exit test, and interviews', 'The exit test done and your certificate claimed. Practice answers recorded. A timed build recorded. A review of the {weeks} weeks.', ['mock-interviews', 'retro'],
+    ['try:exit-test', 'try:interviews', 'try:retro', 'review'], false,
     'Everything is written down. This last week is for saying it aloud against a clock. Then you look back over the {weeks} weeks and decide what comes next.',
     'Interviews test whether you can tell your story aloud and build while talking. You practise both. Then you set the loop that keeps you current after the route.'],
 ];
@@ -217,9 +220,9 @@ const weeks = W.map(([title, ship, how, items, light, why, job], i) => {
     if (k === 'ch') {
       const c = ch(ref), fp = FIRST_PASS(ref);
       return { id: 'c:' + ref, kind: 'chapter', ch: ref, num: String(c.num), title: c.title,
-        mins: fp ? (ref === 'ch21cap' ? 240 : 20) : c.minutes + (c.capstone ? TASK : 0), firstPass: fp || undefined,
+        mins: fp ? (ref === 'ch21cap' ? 240 : 20) : c.part === 8 ? c.minutes : c.minutes + (c.capstone ? TASK : 0), firstPass: fp || undefined,
         what: ref === 'ch21cap' ? 'This is the second half of the capstone. Measure the version you built last week. Then ship it and defend it. The chapter allows about thirty hours. The smallest version that works is enough here. Press “Mark chapter complete” when it is shipped.'
-          : fp ? WHAT.firstPass : WHAT.chapter };
+          : fp ? WHAT.firstPass : c.part === 8 ? WHAT.delivery : WHAT.chapter };
     }
     if (k === 'bk') {
       const n = ref === 'pre' ? 'pre' : +ref, b = bk(n), h = bkHi(n);
@@ -244,22 +247,16 @@ const weeks = W.map(([title, ship, how, items, light, why, job], i) => {
     mins: steps.reduce((s, x) => s + x.mins, 0), steps };
 });
 
-/* Track C (audit plan, 4.13): optional weeks, each placed after the core week
-   it builds on. They are not part of the 28 core weeks, nextStep or the
+/* Track C, AI project and delivery. Since the Dec 2026 audit six of its eight
+   chapters are core steps in the weeks above, because the consulting and
+   public-sector doors ask for them first. Two stay optional: C4 and the long
+   delivery capstone C8, each placed after the core week it builds on. They are not part of the 28 core weeks, nextStep or the
    ticks that count the core route; the route page shows them in place, and
    also as one block. [label, after core week, title, items, why] */
 const TW = [
-  ['C·1', 17, 'Track C: who owns what, and work that may not work', ['bk:48', 'ch:c1', 'ch:c2'],
-    'You have written the spec and the system card. Track C starts here: the AI project lifecycle, an AI RACI, and spikes with kill criteria.'],
-  ['C·2', 18, 'Track C: the right tool, and buying it', ['ch:c4', 'ch:c5'],
-    'Right after build or buy: whether a language model is the right tool at all, and how to buy AI on evidence.'],
-  ['C·3', 22, 'Track C: rolling out into a live system', ['ch:c3'],
-    'Next to release gates and watching after launch: shadow mode, a canary, a fallback, and day-2 work such as model migration.'],
-  ['C·4', 23, 'Track C: people in the loop, and the night it leaks', ['bk:49', 'ch:c6'],
-    'Next to security: review queues, staff adoption, and an incident runbook timed to India’s reporting clocks.'],
-  ['C·5', 26, 'Track C: delivering AI in government', ['bk:50', 'ch:c7'],
-    'Next to the business chapters: approvals, GeM, hosting in India, GIGW accessibility and the security audit before hosting.'],
-  ['C·6', 27, 'Track C capstone: the delivery plan', ['ch:c8'],
+  ['C·1', 18, 'Optional: is a language model the right tool?', ['ch:c4'],
+    'Right after build or buy: rules, classical machine learning or a language model, decided on evidence.'],
+  ['C·2', 27, 'Optional: the delivery capstone', ['ch:c8'],
     'Next to the job week: one delivery plan for a government portal, which is strong proof for delivery and consulting roles.'],
 ];
 const tweeks = TW.map(([label, after, title, items, why]) => {
@@ -287,7 +284,7 @@ const MONTHS = [
   { n: 2, name: 'Month 2: Meet the machine', from: 5, to: 9,
     goal: 'What a model is. Tokens on your own text. A model connected. Just enough Python to read the code. Your first call. Instructions. An answer key. And the first jobs: sorting and summarising.' },
   { n: 3, name: 'Month 3: Finding, and your first system', from: 10, to: 13,
-    goal: 'Two light holiday weeks on search by meaning and on measuring it. Then your first complete system, answers a program can use, and a model that can act.' },
+    goal: 'Two light weeks on search by meaning and on measuring it. Then your first complete system, answers a program can use, and a model that can act.' },
   { n: 4, name: 'Month 4: What real systems add', from: 14, to: 18,
     goal: 'Thinking models, better search, attacks, grading at scale, cost, documents, the rules, the spec, build or buy, and designing for wrong answers.' },
   { n: 5, name: 'Month 5: The same ideas, at production depth', from: 19, to: 23,
@@ -372,7 +369,7 @@ const XW = [
     'You measure, ship and defend the capstone. The business chapters come as refreshers, each with what changes when AI is involved.',
     'Clients ask who pays and how you would measure success. You can answer both for your own project.'],
   ['The job', 'A role matrix, a case study with real numbers, practice interviews, and a look back.',
-    ['rf:b7', 'ch:c8', 'try:role-matrix', 'try:case-study', 'try:interviews', 'try:retro', 'review'],
+    ['rf:b7', 'ch:c8', 'try:role-matrix', 'try:case-study', 'try:exit-test', 'try:interviews', 'try:retro', 'review'],
     'The last week turns the project into proof for the job, and practises saying it aloud against a clock.',
     'A recruiter reads one page. The matrix shows you know the role; the case study shows a number you moved.'],
 ];
@@ -445,7 +442,8 @@ const src = `/* The route: one ordered list of steps that the playbook, the book
      read     a book chapter (or half of one); done when the book has ticked it
      try      a small task off the page; done when ticked
      look     the weekly look back; done when ticked
-   The route follows the book's order. Each book chapter (the story) is followed
+   The route follows the book's order, except that the three delivery stories
+   (48 to 50) sit with the weeks they belong to. Each book chapter is followed
    in the same week by the course chapter(s) that practise it. */
 
 export const START = '2026-10-19';

@@ -124,7 +124,7 @@
     var topicDone = !!(got && nx && prevT && prevT !== nx.t && x && x.d === x.n && tp);
     var hr = new Date().getHours(), g = (L.greet || [])[hr >= 5 && hr < 12 ? 0 : hr >= 12 && hr < 17 ? 1 : 2] || '';
     var cfg = { lang: lang, fresh: !got };
-    if (!nx) { cfg.title = U.finTitle; cfg.lead = U.fin; }
+    if (!nx) { cfg.title = U.finTitle; cfg.lead = U.fin; cfg.cta = { label: U.finCta, href: base + 'app/#/certificate' }; }
     else if (!got) {
       cfg.kicker = fill(U.wsKick, { p: TP.length, w: weeks, m: m }); cfg.title = U.premiseTitle; cfg.lead = U.premise;
       cfg.cta = { label: U.start, href: base + nx.href }; cfg.meta = U.next + ': ' + nx.title; cfg.castId = 'ws-cast';

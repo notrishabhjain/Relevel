@@ -60,6 +60,10 @@ Imran stressed that this is a statement of preference. It is not a technical dec
 
 Anaya saw a difficulty at once. In her plan she had set a limit of three false alarms in a hundred. It was a guardrail, like the railing on a bridge. Leaning towards caution would push that number up. The two targets would pull against each other. She would have to manage that openly, with the people who cared about each side.
 
+Then Imran laid the forty slips out on the table. One row for each pile where a slip belonged. In each row he put the slips where the sorter had sent them. Thirty-five lay on a straight line from corner to corner. Five did not. Four sat together in one square: slips that were none of these, lying under Aadhaar. The fifth lay alone in the opposite square.
+
+"That is a confusion matrix," he said. "The truth down the side, the sorter's answer across the top." Anaya's eye went first to the crowded square. Then it went to the slip that lay alone. The crowded one was the thirty seconds of irritation. The lonely one was the leak. The table had shown her both at once, and it had shown her which to fix first.
+
 ## A summary that reads well
 
 The second job of the week was of a different kind. A conversation could get too tangled for the chatbot. Then it handed the customer to a human agent. At the top it wrote a short summary, so the agent would not have to read forty messages.

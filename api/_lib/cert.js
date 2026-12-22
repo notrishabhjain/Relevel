@@ -1,8 +1,8 @@
 import crypto from 'node:crypto';
-import { query, send, readJson, defaults } from './db.js';
+import { query, send, readJson } from './db.js';
 import { sameOriginWrite } from './auth.js';
 import * as ROUTE from '../../src/data/route.mjs';
-import { CERT, certStatus, ID_RE, makeId } from '../../src/data/cert.mjs';
+import { CERT, certStatus, certHours, skillsProven, ID_RE, makeId } from '../../src/data/cert.mjs';
 
 /* The course certificate, served from /api/plan-status?cert=… (the site is at
    its function limit, so it shares that function):
@@ -13,7 +13,7 @@ const pub = r => {
   const d = r.data || {}, now = Date.now(), exp = Number(r.expires_at);
   return { id: r.id, name: r.name, title: d.title || CERT.title, issuer: d.issuer || CERT.issuer,
     issued: Number(r.issued_at), expires: exp, project: d.project || CERT.project.name,
-    hours: d.hours || null, status: exp > now ? 'valid' : 'expired' };
+    hours: d.hours || null, skills: d.skills || null, evidence: d.evidence || null, status: exp > now ? 'valid' : 'expired' };
 };
 const cleanName = v => (typeof v === 'string' ? v.replace(/[\u0000-\u001f<>]/g, '').replace(/\s+/g, ' ').trim().slice(0, 80) : '');
 
@@ -41,13 +41,14 @@ export async function certHandler(req, res, user, which) {
   }
   if (!status.ok) return send(res, 403, { error: 'not_yet', status });
   const t = Date.now(), exp = new Date(t); exp.setUTCMonth(exp.getUTCMonth() + CERT.validMonths);
-  let hours = null;
-  try { hours = Math.round((await defaults()).chapters.reduce((a, c) => a + (c.minutes || 0), 0) / 60); } catch { /* left off */ }
+  /* everything printed comes from the record the server checked, not from the request */
+  const data = { title: CERT.title, issuer: CERT.issuer, project: CERT.project.name, hours: certHours(pr.data, ROUTE),
+    skills: skillsProven(pr.data).n, evidence: status.capstone.evidence };
   for (let i = 0; i < 5; i++) {
     const id = makeId(new Date(t).getUTCFullYear(), crypto.randomBytes(8));
     try {
       await query('INSERT INTO certs (id, user_id, name, issued_at, expires_at, data) VALUES ($1,$2,$3,$4,$5,$6)',
-        [id, user.id, name, t, exp.getTime(), JSON.stringify({ title: CERT.title, issuer: CERT.issuer, project: CERT.project.name, hours })]);
+        [id, user.id, name, t, exp.getTime(), JSON.stringify(data)]);
       const row = (await query('SELECT * FROM certs WHERE id=$1', [id]))[0];
       return send(res, 200, { status, cert: pub(row) });
     } catch (e) {

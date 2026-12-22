@@ -22,8 +22,6 @@ Object.assign(window.HING = window.HING || {}, {
     "Bataiye ki project ko kab responsible-AI review board ke paas jaana chahiye.",
   "Before you start":
     "Shuru karne se pehle",
-  "This chapter is part of Track C, AI project and delivery. It is optional. It has no code. Keep your Chapter 17 system card and your Chapter 18 spec open, because you will add to both.":
-    "Yeh chapter Track C, AI project aur delivery, ka hissa hai. Yeh vaikalpik hai. Ismein code nahi hai. Apna Chapter 17 ka system card aur Chapter 18 ka spec khula rakhiye, kyunki aap dono mein jodenge.",
   "So far you have built an AI product. Track C is about delivering one: on time, safely, and inside an organisation that already has its own systems and rules. The course has two halves, the product and the project. This is the project half.":
     "Ab tak aapne ek AI product banaya hai. Track C ek ko deliver karne ke baare mein hai: samay par, surakshit tareeke se, aur ek aisi sanstha ke andar jiske apne systems aur niyam pehle se hain. Course ke do aadhe hain, product aur project. Yeh project wala aadha hai.",
   "Why an AI project is different":
@@ -208,8 +206,6 @@ Object.assign(window.HING = window.HING || {}, {
     "Aise sprint plan kijiye jismein fail ho sakne wale experiments ki jagah ho.",
   "Keep a kill-criterion log, so stopping counts as progress.":
     "Kill-criterion log rakhiye, taaki rukna bhi pragati gina jaaye.",
-  "Track C, optional, no code. Bring one AI idea your team is unsure about: something that might not be possible with today’s models or data.":
-    "Track C, vaikalpik, bina code. Ek aisa AI idea laiye jiske baare mein aapki team pakki nahi hai: kuch aisa jo shayad aaj ke models ya data se sambhav na ho.",
   "A manager asks, “How long will the handwriting feature take?” Nobody knows, because nobody knows yet if the model can read handwriting well enough. Any date you give is a guess dressed as a promise.":
     "Ek manager poochhte hain, “Handwriting feature mein kitna samay lagega?” Kisi ko nahi pata, kyunki abhi kisi ko nahi pata ki model haath ki likhaai kaafi achhe se padh sakta hai ya nahi. Aap jo bhi taareekh dein, woh vaade ke kapde pehna andaaza hai.",
   "A spike: a short experiment with an end":
@@ -306,8 +302,6 @@ Object.assign(window.HING = window.HING || {}, {
     "Us din ke liye model-migration checklist likhiye jab provider aapka model retire kare.",
   "Schedule eval refreshes so silent drift shows up as a number.":
     "Eval refresh schedule kijiye taaki chup-chaap hone wala drift ek number ki tarah dikhe.",
-  "Track C, optional, no code. Think of one real system your tool would have to plug into: a portal, a case database or a ticketing tool.":
-    "Track C, vaikalpik, bina code. Ek asli system sochiye jismein aapke tool ko judna hoga: ek portal, ek case database ya ek ticketing tool.",
   "Building on empty land is called greenfield. Building next to old buildings that people still live in is called brownfield. Almost all AI work in a bank, a ministry or a large company is brownfield. The old system matters more than the new model.":
     "Khaali zameen par banana greenfield kehlata hai. Un purani imaaraton ke paas banana jinmein log ab bhi rehte hain, brownfield kehlata hai. Bank, mantralaya ya badi company mein lagbhag saara AI kaam brownfield hota hai. Purana system naye model se zyada maayne rakhta hai.",
   "Connecting to what already exists":
@@ -480,8 +474,6 @@ Object.assign(window.HING = window.HING || {}, {
     "Sateekta, latency, data sambhaal, model-badlaav soochna aur exit ke SLA clauses likhiye.",
   "Score vendors on measured results, not on demos.":
     "Vendors ko demo par nahi, naape gaye nateejon par score kijiye.",
-  "Track C, optional, no code. Bring your golden dataset from earlier chapters. In this chapter it becomes your most useful buying tool.":
-    "Track C, vaikalpik, bina code. Pichhle chapters se apna golden dataset laiye. Is chapter mein yeh aapka sabse kaam ka khareedne ka tool ban jaata hai.",
   "Three documents shape most purchases. An RFP (request for proposal) is the list of questions you send to vendors. A SOW (statement of work) says what the vendor will deliver. An SLA (service-level agreement) says how well the service must run, and what happens when it does not.":
     "Zyadatar khareed teen documents se aakaar leti hai. RFP (request for proposal) sawaalon ki woh list hai jo aap vendors ko bhejte hain. SOW (statement of work) batata hai ki vendor kya deliver karega. SLA (service-level agreement) batata hai ki seva kitni achhi chalni chahiye, aur na chalne par kya hota hai.",
   "RFP questions that need evidence":
@@ -604,8 +596,6 @@ Object.assign(window.HING = window.HING || {}, {
     "Staff ke apnane ki planning kijiye: training, feedback ka raasta aur asli use ka maap.",
   "Write an incident runbook with a clock: detect, contain, report and review.":
     "Ghadi ke saath incident runbook likhiye: pakdna, rokna, report karna aur review karna.",
-  "Track C, optional, no code. Keep your C3 rollout plan open; this chapter runs the system after it is live.":
-    "Track C, vaikalpik, bina code. Apna C3 rollout plan khula rakhiye; yeh chapter live hone ke baad system chalata hai.",
   "Designing the review queue":
     "Review queue design karna",
   "A person in the loop is like a senior checking a junior’s work. It helps only if the senior sees the right files, has time to read them, and is checked too.":
@@ -716,8 +706,6 @@ Object.assign(window.HING = window.HING || {}, {
     "Aisa audit trail rakhiye jo dikhaye ki kisne kya manzoor kiya, aur kis saboot par.",
   "Plan the long lead items early: the security audit, accessibility and hosting.":
     "Lambe samay wale kaam jaldi plan kijiye: security audit, accessibility aur hosting.",
-  "Track C, optional, no code. This chapter is about India’s central and state government. Rules differ between departments, so treat it as a map of what to ask, not as legal advice.":
-    "Track C, vaikalpik, bina code. Yeh chapter India ki kendra aur rajya sarkar ke baare mein hai. Niyam vibhaagon mein alag hote hain, isliye ise poochhne wali baaton ka naqsha maaniye, kaanooni salaah nahi.",
   "In a company, a launch can move fast if the team agrees. In government, a launch moves when the file moves. Every decision needs a written approval at the right level, and an auditor may read the file years later.":
     "Company mein team sehmat ho to launch tezi se ho sakta hai. Sarkar mein launch tab hota hai jab file aage badhti hai. Har faisle ko sahi star par likhit approval chahiye, aur saalon baad koi auditor file padh sakta hai.",
   "The gates before go-live":

@@ -135,7 +135,7 @@ export const GATES = [
     ask: ['What could you show a recruiter today? Paste the link.', 'Re-read one posting from your table. What changed in what you can prove?'] },
   { id: 'M5', month: 5, pass: 'Your model choice, with a back-up. The tool access policy (which tools the model may use). The release gate (the check before launch). The risk register (a list of what could go wrong). The decision pack.', cut: 'If time is short, keep the release gate and the risk register. The others can be one page each.',
     ask: ['What could you show a recruiter today? Paste the link.', 'Which posting from your table could you now answer in full? Which part is still missing?'] },
-  { id: 'M6', month: 6, pass: 'Bharat Privacy Guard shipped, with its findings document and demo. A role matrix from ten postings. A case study with real numbers. A public portfolio page. Six career stories written. Practice interviews recorded.', cut: 'Do not cut this one. Move it into May. Do not skip it.',
+  { id: 'M6', month: 6, pass: 'Bharat Privacy Guard shipped, with its findings document and demo. A role matrix from ten postings. A case study with real numbers. A public portfolio page. Six career stories written. Practice interviews recorded.', cut: 'Do not cut this one. Give it another month if you need to. Do not skip it.',
     ask: ['What could you show a recruiter today? Paste the link.', 'Re-read one posting from your table. What changed in what you can prove?'] }
 ].map(g => ({ ...g, date: ROUTE_MONTHS[g.month - 1].dates.split(' – ')[1] }));
 

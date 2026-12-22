@@ -119,6 +119,20 @@ console.log('\n— tracker in an account —');
   await a.ctx.close(); await b.ctx.close();
 }
 
+console.log('\n— in Hinglish —');
+{
+  const { ctx, page } = await device(false, { width: 390, height: 800 });
+  await page.goto(B + '/plan/'); await page.click('#lang'); await page.waitForURL(/\/plan\/hi\/$/);
+  ok(await visible(page, 'plan') && /Hafta \d+ \/ 28|Shuru/.test(await page.textContent('#status')), 'one tap opens the plan in Hinglish, tracker and all');
+  ok(await page.locator('li.st').count() === await page.evaluate(() => document.querySelectorAll('li.st[data-step]').length) && await page.locator('a[href="../../book/hi/"]').count() >= 1, 'it has every step, and links to the Hinglish book');
+  await page.goto(B + '/plan/hi/#w1'); await page.reload(); await page.check('#w1 li[data-step="t:review-1"] input');
+  await page.goto(B + '/plan/#w1'); await page.reload();
+  ok(await page.isChecked('#w1 li[data-step="t:review-1"] input'), 'a tick made in Hinglish shows in English: one record');
+  for (const t of ['plan', 'build', 'curriculum']) { await page.goto(B + '/plan/hi/#' + t); await page.reload(); const w = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth); ok(await visible(page, t) && w <= 1, 'the Hinglish ' + t + ' tab opens and does not scroll sideways', w); }
+  await page.click('#lang'); await page.waitForURL(/\/plan\/$/); ok(true, 'and one tap goes back to English');
+  await ctx.close();
+}
+
 console.log('\n— phone width —');
 {
   const { ctx, page } = await device(false, { width: 390, height: 800 });
