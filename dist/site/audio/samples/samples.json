@@ -1,0 +1,458 @@
+{
+ "at": "2026-12-22T17:07:47.910Z",
+ "round": 1,
+ "model": "gemini-3.8-flash-tts",
+ "library": [
+  {
+   "id": "en-in-advisor-1",
+   "label": "Authoritative Advisor 1",
+   "langs": [
+    "en-IN"
+   ],
+   "desc": "male · Indian English · 40-year-old Lawyer from India. Speaks Hinglish. Currently sitting on couch. Voice is warm and engaging. · Enterprise Agent"
+  },
+  {
+   "id": "en-in-advisor-10",
+   "label": "Authoritative Advisor 10",
+   "langs": [
+    "en-IN"
+   ],
+   "desc": "female · Indian English · 34-year-old Lawyer from India. Speaks Hinglish. Voice is relaxed. · Enterprise Agent"
+  },
+  {
+   "id": "en-in-advisor-11",
+   "label": "Authoritative Advisor 11",
+   "langs": [
+    "en-IN"
+   ],
+   "desc": "female · Indian English · 49-year-old Lawyer from India. Speaks Hinglish. Tone is objective, direct, and helpful · Enterprise Agent"
+  },
+  {
+   "id": "en-in-advisor-12",
+   "label": "Authoritative Advisor 12",
+   "langs": [
+    "en-IN"
+   ],
+   "desc": "male · Indian English · 65-year-old Financial Advisor from India. Speaks Hinglish. Voice is laid-back, encouraging, and chill. · Enterprise Agent"
+  },
+  {
+   "id": "en-in-advisor-2",
+   "label": "Authoritative Advisor 2",
+   "langs": [
+    "en-IN"
+   ],
+   "desc": "female · Indian English · 47-year-old Lawyer from India. Speaks Hinglish. Voice is highly approachable. · Enterprise Agent"
+  },
+  {
+   "id": "en-in-advisor-3",
+   "label": "Authoritative Advisor 3",
+   "langs": [
+    "en-IN"
+   ],
+   "desc": "male · Indian English · 36-year-old Financial Advisor from India. Speaks Hinglish. Voice is natural and clear. · Enterprise Agent"
+  },
+  {
+   "id": "en-in-advisor-4",
+   "label": "Authoritative Advisor 4",
+   "langs": [
+    "en-IN"
+   ],
+   "desc": "female · Indian English · 44-year-old Financial Advisor from India. Speaks Hinglish. Tone is enthusiastic, engaging, and fun · Enterprise Agent"
+  },
+  {
+   "id": "en-in-advisor-5",
+   "label": "Authoritative Advisor 5",
+   "langs": [
+    "en-IN"
+   ],
+   "desc": "male · Indian English · 33-year-old Financial Advisor from India. Speaks Hinglish. Voice is comforting someone who is stressed. · Enterprise Agent"
+  },
+  {
+   "id": "en-in-advisor-6",
+   "label": "Authoritative Advisor 6",
+   "langs": [
+    "en-IN"
+   ],
+   "desc": "female · Indian English · 30-year-old Financial Advisor from India. Speaks Hinglish. Currently on podcast. Tone is professional yet approachable. · Enterprise Agent"
+  },
+  {
+   "id": "en-in-advisor-7",
+   "label": "Authoritative Advisor 7",
+   "langs": [
+    "en-IN"
+   ],
+   "desc": "male · Indian English · 53-year-old Financial Advisor from India. Speaks Hinglish. Voice is light, airy, and precise · Enterprise Agent"
+  },
+  {
+   "id": "en-in-advisor-8",
+   "label": "Authoritative Advisor 8",
+   "langs": [
+    "en-IN"
+   ],
+   "desc": "female · Indian English · 48-year-old Financial Advisor from India. Speaks Hinglish. Currently at a meditation retreat. Voice is warm and engaging. · Enterprise Agent"
+  },
+  {
+   "id": "en-in-advisor-9",
+   "label": "Authoritative Advisor 9",
+   "langs": [
+    "en-IN"
+   ],
+   "desc": "male · Indian English · 50-year-old Lawyer from India. Speaks Hinglish. Voice is relaxed. · Enterprise Agent"
+  },
+  {
+   "id": "en-in-assistant-1",
+   "label": "Digital Assistant 1",
+   "langs": [
+    "en-IN"
+   ],
+   "desc": "male · Indian English · 40-year-old Sibling from India. Speaks Hinglish. Voice is engaging and empathic. · Conversational / Edu"
+  },
+  {
+   "id": "en-in-assistant-10",
+   "label": "Digital Assistant 10",
+   "langs": [
+    "en-IN"
+   ],
+   "desc": "male · Indian English · 37-year-old Friend from India. Speaks Hinglish. Tone is reflective, calm, and reassuring · Conversational / Edu"
+  },
+  {
+   "id": "en-in-assistant-11",
+   "label": "Digital Assistant 11",
+   "langs": [
+    "en-IN"
+   ],
+   "desc": "male · Indian English · 39-year-old Parent from India. Speaks Hinglish. Voice is textured, resonant, and soothing. · Conversational / Edu"
+  },
+  {
+   "id": "en-in-assistant-12",
+   "label": "Digital Assistant 12",
+   "langs": [
+    "en-IN"
+   ],
+   "desc": "neutral · Indian English · 55-year-old Sibling from India. Speaks Hinglish. Currently in a bookstore. Tone is professional yet approachable. · Conversational / Edu"
+  },
+  {
+   "id": "en-in-assistant-2",
+   "label": "Digital Assistant 2",
+   "langs": [
+    "en-IN"
+   ],
+   "desc": "female · Indian English · 44-year-old Parent from India. Speaks Hinglish. Voice is comforting someone who is stressed. · Conversational / Edu"
+  },
+  {
+   "id": "en-in-assistant-3",
+   "label": "Digital Assistant 3",
+   "langs": [
+    "en-IN"
+   ],
+   "desc": "female · Indian English · 37-year-old Parent from India. Speaks Hinglish. Currently on podcast. Voice is warm and engaging. · Conversational / Edu"
+  },
+  {
+   "id": "en-in-assistant-4",
+   "label": "Digital Assistant 4",
+   "langs": [
+    "en-IN"
+   ],
+   "desc": "male · Indian English · 42-year-old Sibling from India. Speaks Hinglish. Voice is highly approachable. · Conversational / Edu"
+  },
+  {
+   "id": "en-in-assistant-5",
+   "label": "Digital Assistant 5",
+   "langs": [
+    "en-IN"
+   ],
+   "desc": "female · Indian English · 51-year-old Sibling from India. Speaks Hinglish. Voice is comforting someone who is stressed. · Conversational / Edu"
+  },
+  {
+   "id": "en-in-assistant-6",
+   "label": "Digital Assistant 6",
+   "langs": [
+    "en-IN"
+   ],
+   "desc": "female · Indian English · 46-year-old Parent from India. Speaks Hinglish. Voice is engaging and empathic. · Conversational / Edu"
+  },
+  {
+   "id": "en-in-assistant-7",
+   "label": "Digital Assistant 7",
+   "langs": [
+    "en-IN"
+   ],
+   "desc": "female · Indian English · 44-year-old Parent from India. Speaks Hinglish. Voice is comforting someone who is stressed. · Conversational / Edu"
+  },
+  {
+   "id": "en-in-assistant-8",
+   "label": "Digital Assistant 8",
+   "langs": [
+    "en-IN"
+   ],
+   "desc": "female · Indian English · 31-year-old Sibling from India. Speaks Hinglish. Voice is crisp and eager. · Conversational / Edu"
+  },
+  {
+   "id": "en-in-assistant-9",
+   "label": "Digital Assistant 9",
+   "langs": [
+    "en-IN"
+   ],
+   "desc": "male · Indian English · 23-year-old Sibling from India. Speaks Hinglish. Tone is peer-to-peer and curious · Conversational / Edu"
+  },
+  {
+   "id": "en-in-commercial-1",
+   "label": "Commercial Voiceover 1",
+   "langs": [
+    "en-IN"
+   ],
+   "desc": "male · Indian English · 23-year-old Influencer from India. Speaks Hinglish. Tone is enthusiastic, engaging, and fun · Growth & Marketing"
+  },
+  {
+   "id": "en-in-commercial-10",
+   "label": "Commercial Voiceover 10",
+   "langs": [
+    "en-IN"
+   ],
+   "desc": "female · Indian English · 26-year-old Influencer from India. Speaks Hinglish. Currently sitting on couch. Tone is professional yet approachable. · Growth & Marketing"
+  },
+  {
+   "id": "en-in-commercial-11",
+   "label": "Commercial Voiceover 11",
+   "langs": [
+    "en-IN"
+   ],
+   "desc": "female · Indian English · 27-year-old Influencer from India. Speaks Hinglish. Currently in an oscar winning film. Voice is warm and engaging. · Growth & Marketing"
+  },
+  {
+   "id": "en-in-commercial-12",
+   "label": "Commercial Voiceover 12",
+   "langs": [
+    "en-IN"
+   ],
+   "desc": "male · Indian English · 20-year-old Influencer from India. Speaks Hinglish. Voice is light, airy, and precise · Growth & Marketing"
+  },
+  {
+   "id": "en-in-commercial-2",
+   "label": "Commercial Voiceover 2",
+   "langs": [
+    "en-IN"
+   ],
+   "desc": "female · Indian English · 24-year-old Influencer from India. Speaks Hinglish. Voice is bright, breezy, and youthful. · Growth & Marketing"
+  },
+  {
+   "id": "en-in-commercial-3",
+   "label": "Commercial Voiceover 3",
+   "langs": [
+    "en-IN"
+   ],
+   "desc": "female · Indian English · 22-year-old Influencer from India. Speaks Hinglish. Currently in a bookstore. Sounds confident and clear. · Growth & Marketing"
+  },
+  {
+   "id": "en-in-commercial-4",
+   "label": "Commercial Voiceover 4",
+   "langs": [
+    "en-IN"
+   ],
+   "desc": "male · Indian English · 25-year-old Influencer from India. Speaks Hinglish. Currently at a meditation retreat. Tone is professional yet approachable. · Growth & Marketing"
+  },
+  {
+   "id": "en-in-commercial-5",
+   "label": "Commercial Voiceover 5",
+   "langs": [
+    "en-IN"
+   ],
+   "desc": "female · Indian English · 30-year-old Influencer from India. Speaks Hinglish. Currently on the phone. Voice is warm and engaging. · Growth & Marketing"
+  },
+  {
+   "id": "en-in-commercial-6",
+   "label": "Commercial Voiceover 6",
+   "langs": [
+    "en-IN"
+   ],
+   "desc": "male · Indian English · 26-year-old Influencer from India. Speaks Hinglish. Currently on the phone. Voice is warm and engaging. · Growth & Marketing"
+  },
+  {
+   "id": "en-in-commercial-7",
+   "label": "Commercial Voiceover 7",
+   "langs": [
+    "en-IN"
+   ],
+   "desc": "male · Indian English · 26-year-old Influencer from India. Speaks Hinglish. Tone is objective, direct, and helpful · Growth & Marketing"
+  },
+  {
+   "id": "en-in-commercial-8",
+   "label": "Commercial Voiceover 8",
+   "langs": [
+    "en-IN"
+   ],
+   "desc": "female · Indian English · 26-year-old Influencer from India. Speaks Hinglish. Currently sitting on couch. Tone is professional yet approachable. · Growth & Marketing"
+  },
+  {
+   "id": "en-in-commercial-9",
+   "label": "Commercial Voiceover 9",
+   "langs": [
+    "en-IN"
+   ],
+   "desc": "male · Indian English · 26-year-old Influencer from India. Speaks Hinglish. Tone is objective, direct, and helpful · Growth & Marketing"
+  },
+  {
+   "id": "en-in-concierge-1",
+   "label": "Concierge 1",
+   "langs": [
+    "en-IN"
+   ],
+   "desc": "male · Indian English · 40-year-old Tour Guide from India. Speaks Hinglish. Currently at an appointment. Voice is warm and engaging. · Enterprise Agent"
+  },
+  {
+   "id": "en-in-concierge-10",
+   "label": "Concierge 10",
+   "langs": [
+    "en-IN"
+   ],
+   "desc": "female · Indian English · 60-year-old Tour Guide from India. Speaks Hinglish. Voice is relaxed. · Enterprise Agent"
+  },
+  {
+   "id": "en-in-concierge-11",
+   "label": "Concierge 11",
+   "langs": [
+    "en-IN"
+   ],
+   "desc": "male · Indian English · 49-year-old Executive Assistant from India. Speaks Hinglish. Tone is objective, direct, and helpful · Enterprise Agent"
+  },
+  {
+   "id": "en-in-concierge-12",
+   "label": "Concierge 12",
+   "langs": [
+    "en-IN"
+   ],
+   "desc": "neutral · Indian English · 42-year-old Tour Guide from India. Speaks Hinglish. Voice is fast-paced, articulate, energetic. · Enterprise Agent"
+  },
+  {
+   "id": "en-in-concierge-2",
+   "label": "Concierge 2",
+   "langs": [
+    "en-IN"
+   ],
+   "desc": "female · Indian English · 34-year-old Executive Assistant from India. Speaks Hinglish. Tone is enthusiastic, engaging, and fun · Enterprise Agent"
+  },
+  {
+   "id": "en-in-concierge-3",
+   "label": "Concierge 3",
+   "langs": [
+    "en-IN"
+   ],
+   "desc": "female · Indian English · 32-year-old Executive Assistant from India. Speaks Hinglish. Currently at an appointment. Tone is professional yet approachable. · Enterprise Agent"
+  },
+  {
+   "id": "en-in-concierge-4",
+   "label": "Concierge 4",
+   "langs": [
+    "en-IN"
+   ],
+   "desc": "male · Indian English · 33-year-old Tour Guide from India. Speaks Hinglish. Voice is light, airy, and precise · Enterprise Agent"
+  },
+  {
+   "id": "en-in-concierge-5",
+   "label": "Concierge 5",
+   "langs": [
+    "en-IN"
+   ],
+   "desc": "female · Indian English · 56-year-old Tour Guide from India. Speaks Hinglish. Currently sitting next to you on the bus. Voice is warm and engaging. · Enterprise Agent"
+  },
+  {
+   "id": "en-in-concierge-6",
+   "label": "Concierge 6",
+   "langs": [
+    "en-IN"
+   ],
+   "desc": "female · Indian English · 42-year-old Executive Assistant from India. Speaks Hinglish. Currently sitting next to you on the bus. Tone is professional yet approachable. · Enterprise Agent"
+  },
+  {
+   "id": "en-in-concierge-7",
+   "label": "Concierge 7",
+   "langs": [
+    "en-IN"
+   ],
+   "desc": "female · Indian English · 61-year-old Executive Assistant from India. Speaks Hinglish. Tone is conversational, slightly dry humor, and warm · Enterprise Agent"
+  },
+  {
+   "id": "en-in-concierge-8",
+   "label": "Concierge 8",
+   "langs": [
+    "en-IN"
+   ],
+   "desc": "male · Indian English · 25-year-old Tour Guide from India. Speaks Hinglish. Voice is bright, breezy, and youthful. · Enterprise Agent"
+  },
+  {
+   "id": "en-in-concierge-9",
+   "label": "Concierge 9",
+   "langs": [
+    "en-IN"
+   ],
+   "desc": "male · Indian English · 51-year-old Executive Assistant from India. Speaks Hinglish. Voice is crisp and eager. · Enterprise Agent"
+  },
+  {
+   "id": "en-in-csagent-1",
+   "label": "Call Center Agent 1",
+   "langs": [
+    "en-IN"
+   ],
+   "desc": "male · Indian English · 33-year-old Customer Service Agent from India. Speaks Hinglish. Voice is natural and clear. · Enterprise Agent"
+  },
+  {
+   "id": "en-in-csagent-10",
+   "label": "Call Center Agent 10",
+   "langs": [
+    "en-IN"
+   ],
+   "desc": "neutral · Indian English · 40-year-old Social Worker from India. Speaks Hinglish. Tone is enthusiastic, engaging, and fun · Enterprise Agent"
+  }
+ ],
+ "en": [
+  {
+   "voice": "en-in-advisor-1",
+   "label": "Authoritative Advisor 1",
+   "desc": "male · Indian English · 40-year-old Lawyer from India. Speaks Hinglish. Currently sitting on couch. Voice is warm and engaging. · Enterprise Agent",
+   "indian": true,
+   "src": "en-en-in-advisor-1.webm",
+   "model": "gemini-3.8-flash-tts"
+  },
+  {
+   "voice": "en-in-advisor-10",
+   "label": "Authoritative Advisor 10",
+   "desc": "female · Indian English · 34-year-old Lawyer from India. Speaks Hinglish. Voice is relaxed. · Enterprise Agent",
+   "indian": true,
+   "src": "en-en-in-advisor-10.webm",
+   "model": "gemini-3.8-flash-tts"
+  },
+  {
+   "voice": "en-in-advisor-11",
+   "label": "Authoritative Advisor 11",
+   "desc": "female · Indian English · 49-year-old Lawyer from India. Speaks Hinglish. Tone is objective, direct, and helpful · Enterprise Agent",
+   "indian": true,
+   "src": "en-en-in-advisor-11.webm",
+   "model": "gemini-3.8-flash-tts"
+  },
+  {
+   "voice": "en-in-advisor-12",
+   "label": "Authoritative Advisor 12",
+   "desc": "male · Indian English · 65-year-old Financial Advisor from India. Speaks Hinglish. Voice is laid-back, encouraging, and chill. · Enterprise Agent",
+   "indian": true,
+   "src": "en-en-in-advisor-12.webm",
+   "model": "gemini-3.8-flash-tts"
+  },
+  {
+   "voice": "Sulafat",
+   "label": "Sulafat",
+   "desc": "",
+   "indian": false,
+   "src": "en-sulafat.webm",
+   "model": "gemini-3.8-flash-tts"
+  },
+  {
+   "voice": "Achernar",
+   "label": "Achernar",
+   "desc": "",
+   "indian": false,
+   "src": "en-achernar.webm",
+   "model": "gemini-3.8-flash-tts"
+  }
+ ],
+ "hi": []
+}
