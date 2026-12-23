@@ -8,8 +8,10 @@
        to speak with an Indian accent.
 
    node tools/narrate.mjs auto [--lang en,hi]
-       What the nightly run does: samples, when there are none yet for this
-       round (samples.round in book/narration.json), then record.
+       What the nightly run does: record, then samples for any edition that
+       still has no voice and no samples, if the day's quota is not used up.
+       The free quota is small, so chapters come first. Raising samples.round
+       in book/narration.json asks for new samples, and those come first.
 
    node tools/narrate.mjs record [--lang en,hi] [--max N] [--only 09-the-first-conversation.html]
        Records whole chapters in the voices set in book/narration.json, into
@@ -332,8 +334,8 @@ async function record() {
       const recHash = crypto.createHash('sha1').update(JSON.stringify([FORMAT, ch.hash, c.voice, style, CFG.model])).digest('hex').slice(0, 16);
       const old = readJSON(p.join(outDir(lang), ch.file.replace(/\.html$/, '.json')));
       if (!only && old && old.rec === recHash) continue;
-      if (made >= maxChapters) { log(`stopping: ${maxChapters} chapters this run`); writeIndex(lang); return; }
-      if (Date.now() > DEADLINE) { log('stopping: out of time for this run'); writeIndex(lang); return; }
+      if (made >= maxChapters) { log(`stopping: ${maxChapters} chapters this run`); writeIndex(lang); return true; }
+      if (Date.now() > DEADLINE) { log('stopping: out of time for this run'); writeIndex(lang); return true; }
       log(`${lang}: recording ${ch.file} (${ch.segs.reduce((a, s) => a + s[1].length, 0)} characters)`);
       try {
         const m = await recordChapter(lang, ch, c.voice, style, recHash);
@@ -342,7 +344,7 @@ async function record() {
         writeIndex(lang);
       } catch (e) {
         writeIndex(lang);
-        if (e instanceof Quota) { log(`stopping: the free quota for today is used up (${e.message.slice(0, 160)}). The next run carries on.`); summary(); return; }
+        if (e instanceof Quota) { log(`stopping: the free quota for today is used up (${e.message.slice(0, 160)}). The next run carries on.`); summary(); return false; }
         throw e;
       }
     }
@@ -350,6 +352,7 @@ async function record() {
   }
   log(`done: ${made} chapter(s) recorded`);
   summary();
+  return true;
 }
 function summary() {
   const parts = langs.map(l => { const ix = readJSON(p.join(outDir(l), 'index.json')); return ix ? `${l}: ${ix.done} of ${ix.total} chapters (${Math.round(ix.seconds / 60)} min)` : `${l}: no voice yet`; });
@@ -371,7 +374,7 @@ async function listVoices() {
     raw: v
   })).filter(v => v.id);
 }
-async function samples() {
+async function samples(editions = langs) {
   const lib = await listVoices();
   log(`voice library: ${lib.length} Indian voice(s) found`);
   const dir = p.join(SITE, 'audio', 'samples');
@@ -379,7 +382,7 @@ async function samples() {
   const old = readJSON(p.join(dir, 'samples.json')) || {};
   const res = { at: new Date().toISOString(), round: (CFG.samples && CFG.samples.round) || 1, model: CFG.model, library: lib.map(v => ({ id: v.id, label: v.label, langs: v.langs, desc: v.desc })), en: old.en || [], hi: old.hi || [] };
   const per = (CFG.samples && CFG.samples.perEdition) || 6;
-  for (const lang of langs.filter(l => l !== 'app')) {
+  for (const lang of editions.filter(l => l !== 'app')) {
     const code = lang === 'hi' ? 'hi-in' : 'en-in';
     const indian = lib.filter(v => v.langs.some(l => l.toLowerCase() === code)).slice(0, Math.max(2, per - 2));
     const cands = indian.map(v => ({ id: v.id, label: v.label, desc: v.desc, indian: true }))
@@ -405,18 +408,25 @@ async function samples() {
   fs.writeFileSync(p.join(dir, 'samples.json'), JSON.stringify(res, null, 1));
   log(`::notice title=Voice samples::${langs.filter(l => res[l]).map(l => `${l}: ${res[l].filter(x => x.src).length} of ${res[l].length} recorded`).join('; ')}. Library voices: ${lib.map(v => v.id).join(', ') || 'none'}`);
 }
-function samplesDue() {
+function newRound() {
   const sm = readJSON(p.join(SITE, 'audio', 'samples', 'samples.json'));
-  const round = (CFG.samples && CFG.samples.round) || 1;
-  return !sm || (sm.round || 0) < round || langs.filter(l => l !== 'app').some(l => !(CFG[l] || {}).voice && !(sm[l] || []).some(x => x.src));
+  return !!sm && (sm.round || 0) < ((CFG.samples && CFG.samples.round) || 1);
+}
+/* editions that still have no voice and nothing to choose one from */
+function unheard() {
+  const sm = readJSON(p.join(SITE, 'audio', 'samples', 'samples.json')) || {};
+  return langs.filter(l => l !== 'app' && !(CFG[l] || {}).voice && !(sm[l] || []).some(x => x.src));
+}
+async function auto() {
+  const tried = newRound();
+  if (tried) { try { await samples(); } catch (e) { if (!(e instanceof Quota)) throw e; } }
+  if (!await record() || tried) return;
+  if (unheard().length) { try { await samples(unheard()); } catch (e) { if (!(e instanceof Quota)) throw e; } }
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === p.resolve(process.argv[1])) {
   if (!['samples', 'record', 'auto'].includes(mode)) { console.error('usage: node tools/narrate.mjs auto|samples|record [--lang en,hi] [--max N] [--only file.html]'); process.exit(2); }
   if (!KEY) { log('::warning title=Narration::GEMINI_API_KEY is not set, so nothing was recorded. Add it under Settings → Secrets and variables → Actions.'); process.exit(0); }
-  const job = mode === 'samples' ? samples() : mode === 'record' ? record() : (async () => {
-    if (samplesDue()) { try { await samples(); } catch (e) { if (!(e instanceof Quota)) throw e; } }
-    await record();
-  })();
+  const job = mode === 'samples' ? samples() : mode === 'record' ? record() : auto();
   job.catch(e => { log(`::error title=Narration::${String(e.message).slice(0, 400).replace(/[\r\n]+/g, ' ')}`); console.error(e.stack || e.message); process.exit(1); });
 }
