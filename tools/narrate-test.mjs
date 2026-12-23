@@ -107,7 +107,7 @@ fs.writeFileSync(p.join(tmp, 'narration.json'), JSON.stringify(cfg));
 
 const run = (...a) => new Promise(res => {
   const c = spawn(process.execPath, [p.join(ROOT, 'tools/narrate.mjs'), ...a], { env: { ...process.env, GEMINI_API_KEY: 'test-key', NARRATE_API: API,
-    NARRATE_ENCODE: 'wav', NARRATE_GAP_MS: '0', NARRATE_SITE: tmp, NARRATE_CONFIG: p.join(tmp, 'narration.json') } });
+    NARRATE_CACHE: p.join(tmp, 'cache'), NARRATE_ENCODE: 'wav', NARRATE_GAP_MS: '0', NARRATE_SITE: tmp, NARRATE_CONFIG: p.join(tmp, 'narration.json') } });
   let out = ''; c.stdout.on('data', d => out += d); c.stderr.on('data', d => out += d);
   c.on('exit', code => res({ code, out }));
 });
@@ -157,6 +157,21 @@ r = await run('record', '--lang', 'en,hi');
 ok(r.code === 0 && fs.existsSync(p.join(tmp, 'audio/en/03-three.json')) && fs.existsSync(p.join(tmp, 'audio/hi/01-ek.json')), 'the next day carries on where it stopped, in both editions', r.out.slice(-300));
 ok(state.styles.slice(-3).some(s => /Indian accent/.test(s) && /Hindi written in English letters/.test(s)), 'a general voice is told to speak with an Indian accent, and how to read Hinglish');
 
+console.log('\n— a chapter the quota cuts off —');
+const parts = () => fs.existsSync(p.join(tmp, 'cache')) ? fs.readdirSync(p.join(tmp, 'cache')).length : 0;
+fs.rmSync(p.join(tmp, 'audio/en/03-three.json'));
+before = state.calls;
+await run('record', '--lang', 'en');
+const whole = state.calls - before;
+fs.rmSync(p.join(tmp, 'audio/en/03-three.json'));
+state.dailyAfter = state.calls + 1;
+await run('record', '--lang', 'en');
+ok(whole > 1 && parts() === 1 && !fs.existsSync(p.join(tmp, 'audio/en/03-three.json')), 'the part already spoken is kept', `${whole} requests, ${parts()} kept`);
+state.dailyAfter = Infinity;
+before = state.calls;
+r = await run('record', '--lang', 'en');
+ok(state.calls - before === whole - 1 && fs.existsSync(p.join(tmp, 'audio/en/03-three.json')) && parts() === 0, 'the next run asks only for the rest, finishes it and drops the parts', `${state.calls - before} of ${whole}, ${parts()} left`);
+
 console.log('\n— a changed chapter is recorded again —');
 const f1 = p.join(tmp, 'book/say/01-one.json');
 const j1 = JSON.parse(fs.readFileSync(f1, 'utf8')); j1.hash = 'changed'; fs.writeFileSync(f1, JSON.stringify(j1));
@@ -183,7 +198,7 @@ console.log('\n— the nightly run —');
 fs.rmSync(p.join(tmp, 'audio/samples'), { recursive: true, force: true });
 let v0 = state.voices;
 r = await run('auto');
-ok(r.code === 0 && state.voices === v0 && /::notice title=Narration::en: 4 of 4 chapters/.test(r.out), 'with every voice chosen it only records, and leaves a short summary', r.out.slice(-400));
+ok(r.code === 0 && state.voices === v0 && /::notice title=Narration::[^\n]*en: 4 of 4 chapters/.test(r.out), 'with every voice chosen it only records, and leaves a short summary', r.out.slice(-400));
 cfg.hi.voice = '';
 fs.writeFileSync(p.join(tmp, 'narration.json'), JSON.stringify(cfg));
 fs.rmSync(p.join(tmp, 'audio/en/03-three.json'));
@@ -211,7 +226,7 @@ console.log('\n— the real file format —');
   if (ff.status === 0) {
     const e = await new Promise(res => {
       const c = spawn(process.execPath, [p.join(ROOT, 'tools/narrate.mjs'), 'record', '--lang', 'en', '--only', '02-two.html'], { env: { ...process.env, GEMINI_API_KEY: 'test-key', NARRATE_API: API,
-        NARRATE_GAP_MS: '0', NARRATE_SITE: tmp, NARRATE_CONFIG: p.join(tmp, 'narration.json') } });
+        NARRATE_GAP_MS: '0', NARRATE_CACHE: p.join(tmp, 'cache'), NARRATE_SITE: tmp, NARRATE_CONFIG: p.join(tmp, 'narration.json') } });
       let out = ''; c.stdout.on('data', d => out += d); c.stderr.on('data', d => out += d); c.on('exit', code => res({ code, out }));
     });
     const m = JSON.parse(fs.readFileSync(p.join(tmp, 'audio/en/02-two.json'), 'utf8'));

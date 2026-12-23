@@ -1,25 +1,27 @@
 #!/usr/bin/env node
 /* Records the book's narration with Gemini's speech models.
 
-   node tools/narrate.mjs samples [--lang en,hi]
+   node tools/narrate.mjs samples [--lang app,en,hi]
        Records a short passage in several candidate voices for each edition,
        into dist/site/audio/samples/, listed by /book/voices.html. Indian voices
        from Gemini's voice library come first, then a few general voices told
        to speak with an Indian accent.
 
-   node tools/narrate.mjs auto [--lang en,hi]
+   node tools/narrate.mjs auto [--lang app,en,hi]
        What the nightly run does: record, then samples for any edition that
        still has no voice and no samples, if the day's quota is not used up.
        The free quota is small, so chapters come first. Raising samples.round
        in book/narration.json asks for new samples, and those come first.
 
-   node tools/narrate.mjs record [--lang en,hi] [--max N] [--only 09-the-first-conversation.html]
+   node tools/narrate.mjs record [--lang app,en,hi] [--max N] [--only 09-the-first-conversation.html]
        Records whole chapters in the voices set in book/narration.json, into
        dist/site/audio/<lang>/<chapter>.webm with <chapter>.json beside it. The
        JSON says when each paragraph starts, so the book can highlight the one
        being read. A chapter already recorded from the same words, voice, style
        and model is skipped, so this can run every day until the book is done;
-       it stops cleanly when the day's free quota runs out.
+       it stops cleanly when the day's free quota runs out. Parts of a chapter
+       already spoken are kept in .narrate-cache/, so a long chapter carries on
+       the next day instead of starting again. The app's chapters come first.
 
    It reads the words from the built book (dist/site/book/say/*.json and
    dist/site/book/hi/say/*.json), so run `node build.js` first.
@@ -27,7 +29,7 @@
    Environment: GEMINI_API_KEY (required), NARRATE_API (another endpoint, for
    the tests), NARRATE_ENCODE=wav (skip ffmpeg, for the tests), NARRATE_GAP_MS
    (pause between requests), NARRATE_MINUTES (stop starting new chapters after
-   this long), NARRATE_SITE (output root). */
+   this long), NARRATE_SITE (output root), NARRATE_CACHE (unfinished parts). */
 import fs from 'node:fs';
 import p from 'node:path';
 import os from 'node:os';
@@ -41,6 +43,9 @@ const API = (process.env.NARRATE_API || 'https://generativelanguage.googleapis.c
 const KEY = process.env.GEMINI_API_KEY || '';
 const CFG = JSON.parse(fs.readFileSync(process.env.NARRATE_CONFIG || p.join(ROOT, 'book/narration.json'), 'utf8'));
 const ENCODE = process.env.NARRATE_ENCODE || 'opus';
+/* parts of a chapter already spoken, kept until the chapter is complete: the
+   free quota can end in the middle of one */
+const CACHE = process.env.NARRATE_CACHE || p.join(ROOT, '.narrate-cache');
 let gap = Number(process.env.NARRATE_GAP_MS ?? 4000);
 const DEADLINE = Date.now() + Number(process.env.NARRATE_MINUTES || 270) * 60000;
 const FORMAT = 1;                       // bump to re-record everything after a change to how audio is made
@@ -49,7 +54,7 @@ const RATE = 24000;
 const args = process.argv.slice(2);
 const mode = args[0];
 const opt = (name, d) => { const i = args.indexOf('--' + name); return i >= 0 ? args[i + 1] : d; };
-const langs = String(opt('lang', 'en,app,hi')).split(',').map(s => s.trim()).filter(x => x === 'en' || x === 'hi' || x === 'app');
+const langs = String(opt('lang', 'app,en,hi')).split(',').map(s => s.trim()).filter(x => x === 'en' || x === 'hi' || x === 'app');
 const maxChapters = Number(opt('max', 1000));
 const only = opt('only', '');
 
@@ -284,13 +289,23 @@ function pieces(segs, limit) {
 }
 async function recordChapter(lang, ch, voice, style, recHash) {
   const chunks = pieces(ch.segs, CFG.chunkChars || 2200);
+  const kept = [];
   const parts = [], starts = {};
   let t = 0, rate = RATE, model = null;
   const GAP = 0.45;
   for (let c = 0; c < chunks.length; c++) {
     const items = chunks[c];
     process.stdout.write(`  ${ch.file} ${c + 1}/${chunks.length}\r`);
-    const a = await speak(items.map(x => x.text).join('\n\n'), voice, style);
+    const text = items.map(x => x.text).join('\n\n');
+    const part = p.join(CACHE, crypto.createHash('sha1').update(JSON.stringify([recHash, text])).digest('hex') + '.json');
+    kept.push(part);
+    const was = readJSON(part);
+    let a = was && { ...pcmOf(was.data, 'audio/wav'), model: was.model };
+    if (!a) {
+      a = await speak(text, voice, style);
+      fs.mkdirSync(CACHE, { recursive: true });
+      fs.writeFileSync(part, JSON.stringify({ model: a.model, data: wav(a.pcm, a.rate).toString('base64') }));
+    }
     if (parts.length && a.rate !== rate) throw new Error('the voice changed sample rate mid-chapter');
     rate = a.rate; model = a.model;
     const pcm = trim(a.pcm, rate);
@@ -305,6 +320,7 @@ async function recordChapter(lang, ch, voice, style, recHash) {
   const man = { v: FORMAT, hash: ch.hash, rec: recHash, voice, model, dur: +t.toFixed(2), src,
     segs: ch.segs.map(([id]) => [id, starts[id] ?? 0]), at: new Date().toISOString() };
   fs.writeFileSync(p.join(outDir(lang), base + '.json'), JSON.stringify(man));
+  kept.forEach(f => fs.rmSync(f, { force: true }));
   return man;
 }
 function writeIndex(lang) {
@@ -425,7 +441,7 @@ async function auto() {
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === p.resolve(process.argv[1])) {
-  if (!['samples', 'record', 'auto'].includes(mode)) { console.error('usage: node tools/narrate.mjs auto|samples|record [--lang en,hi] [--max N] [--only file.html]'); process.exit(2); }
+  if (!['samples', 'record', 'auto'].includes(mode)) { console.error('usage: node tools/narrate.mjs auto|samples|record [--lang app,en,hi] [--max N] [--only file.html]'); process.exit(2); }
   if (!KEY) { log('::warning title=Narration::GEMINI_API_KEY is not set, so nothing was recorded. Add it under Settings → Secrets and variables → Actions.'); process.exit(0); }
   const job = mode === 'samples' ? samples() : mode === 'record' ? record() : auto();
   job.catch(e => { log(`::error title=Narration::${String(e.message).slice(0, 400).replace(/[\r\n]+/g, ' ')}`); console.error(e.stack || e.message); process.exit(1); });

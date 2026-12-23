@@ -26,7 +26,7 @@ on:
         default: auto
       lang:
         description: 'what to record: en (book), app (app chapters), hi (Hinglish book)'
-        default: 'en,app,hi'
+        default: 'app,en,hi'
       max:
         description: 'most chapters in this run'
         default: '200'
@@ -56,11 +56,17 @@ jobs:
         run: command -v ffmpeg || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg)
       - name: Build the book (the words to read)
         run: node build.js > /dev/null
+      # a chapter the day's quota cut off carries on from here next time
+      - uses: actions/cache/restore@v4
+        with:
+          path: .narrate-cache
+          key: narration-parts-${{ github.run_id }}
+          restore-keys: narration-parts-
       - name: Record
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           MODE: ${{ inputs.mode || 'auto' }}
-          LANGS: ${{ inputs.lang || 'en,app,hi' }}
+          LANGS: ${{ inputs.lang || 'app,en,hi' }}
           MAX: ${{ inputs.max || '200' }}
           ONLY: ${{ inputs.only || '' }}
           NARRATE_MINUTES: '280'
@@ -68,6 +74,11 @@ jobs:
           set -- "$MODE" --lang "$LANGS" --max "$MAX"
           if [ -n "$ONLY" ]; then set -- "$@" --only "$ONLY"; fi
           node tools/narrate.mjs "$@"
+      - uses: actions/cache/save@v4
+        if: always() && hashFiles('.narrate-cache/*.json') != ''
+        with:
+          path: .narrate-cache
+          key: narration-parts-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Save what was recorded
         if: always()
         run: |
