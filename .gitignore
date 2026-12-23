@@ -1,3 +1,5 @@
 node_modules/
 # the Android app build (android/build.mjs): work files and the APK
 build/
+# parts of chapters not yet fully narrated (tools/narrate.mjs)
+.narrate-cache/
