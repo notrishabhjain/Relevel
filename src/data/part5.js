@@ -138,7 +138,7 @@ window.PART5 = [
     ['p','Let us test how much you already understand about a real feature.'],
     [
       'try',
-      {"id": "ch21-guess", "mins": 6, "min": 60, "about": "known", "bg": "Think of any AI feature you have used or seen in a demo. Behind it, an app sent a request and got a response.", "task": "Guess what was in each one.", "f": [["The feature"], ["The request probably held"], ["The response probably held"], ["Where I am only guessing"]], "after": "The places where you had to guess are the questions to ask the team that built it. Being able to make that list is the main skill this chapter teaches."}
+      {"id": "ch21-guess", "mins": 6, "min": 60, "about": "known", "bg": "You have just met functions, requests and replies. See how much of a real feature you can already picture. Choose any AI feature you have used or watched in a demo.", "task": "Guess what was in each one.", "f": [["The feature"], ["The request probably held"], ["The response probably held"], ["Where I am only guessing"]], "after": "The places where you had to guess are the questions to ask the team that built it. Being able to make that list is the main skill this chapter teaches."}
     ],
     ['h','Summary'],
     ['key','A model API call is an ordinary software dependency (something your code leans on). The engineering risk sits in the interfaces, the error handling, the secrets, the retries, the monitoring and the contracts, at least as much as in the model.'],
@@ -289,7 +289,7 @@ window.PART5 = [
     ["p", "Leaderboards are mostly in English. A model at the top of one can still be weak in Marathi, slow in Tamil, or lost when Hindi and English mix. So an Indian product should put at least one India-built option on its shortlist."],
     ["tb", ["Option", "What it is", "When to test it"], [["BHASHINI", "The Indian government’s language platform: speech, translation and voices for many Indian languages", "A public service, or a buyer who asks for it by name"], ["Sarvam", "An Indian company with language and speech models, some with open weights", "Mixed Hindi and English, or a need to run the model inside your own servers"], ["AI4Bharat", "A research lab at IIT Madras that publishes open models and datasets", "You need open test data, or an open model for one task such as translation"], ["A large global model", "Strong general quality, with uneven quality across Indian languages", "Always, as the comparison"]]],
     ["p", "Compare them on three things you can measure: right answers per language and script, tokens for the same sentence (Hindi often costs more tokens than English), and where the data is processed. Keep a row for Roman-script Hindi. Many people type that way."],
-    ["try", {"id": "ch22-indic", "mins": 6, "min": 50, "about": "project", "log": "Which model to use", "bg": "In the story, the team test-drives models on its own messages before it chooses. Make your shortlist for Bharat Privacy Guard.", "task": "Name two models and the test each one must pass.", "f": [["An India-built option, and its language"], ["A global option, and its language"], ["The score that rules a model out", "Under … of 10 on my … rows"]], "after": "If the test that rules a model out has no number in it, add one. “Bad at Marathi” is an opinion. “Under 8 of 10 on my Marathi rows” is a decision."}],
+    ["try", {"id": "ch22-indic", "mins": 6, "min": 50, "about": "project", "log": "Which model to use", "bg": "You have just seen that a model at the top of a chart can still be weak in Indian languages. In the story, the team tests models on its own messages. Make your shortlist.", "task": "Name two models and the test each one must pass.", "f": [["An India-built option, and its language"], ["A global option, and its language"], ["The score that rules a model out", "Under … of 10 on my … rows"]], "after": "If the test that rules a model out has no number in it, add one. “Bad at Marathi” is an opinion. “Under 8 of 10 on my Marathi rows” is a decision."}],
     ["c", "Last verified: December 2026", "Models, languages and licences change every few months. Check bhashini.gov.in, docs.sarvam.ai and ai4bharat.iitm.ac.in on the day you decide."],
     ['h','Fine-tune, prompt or retrieve?'],
     ['p','The most common question in these talks is whether to fine-tune. Here is a rule of thumb. Treat it as a guess to test, not as a law.'],
@@ -311,7 +311,7 @@ window.PART5 = [
     ['p','Now try it in your own words.'],
     [
       'try',
-      {"id": "ch22-leader", "mins": 6, "min": 60, "about": "case", "bg": "A founder wants to switch to the model that topped last week’s chart. You are in the meeting.", "task": "What do you say? One sentence is enough.", "f": [["I would say", "Before we switch, …"]], "after": "A good answer asks: on which of our cases, and at what speed and cost? A leaderboard is a result on someone else's test set, like another school's marks."}
+      {"id": "ch22-leader", "mins": 6, "min": 60, "about": "case", "bg": "You have just read the four model decisions and the usual mistake in each. Now you are in a meeting where a founder wants to switch to last week’s chart topper.", "task": "What do you say? One sentence is enough.", "f": [["I would say", "Before we switch, …"]], "after": "A good answer asks: on which of our cases, and at what speed and cost? A leaderboard is a result on someone else's test set, like another school's marks."}
     ],
     ['h','Summary'],
     ['p','Here is the habit to carry forward. Measure on your own cases. Change one thing at a time. Write down the proof for your choice. Next, in Chapter 23, you will design the context you send to the model you chose.']
@@ -461,7 +461,7 @@ window.PART5 = [
     ['p','Let us try that with an assistant you know.'],
     [
       'try',
-      {"id": "ch23-budget", "mins": 6, "min": 60, "about": "known", "bg": "Pick any AI assistant you know. It sends your question together with a lot of other text.", "task": "Guess how many tokens each part uses, then say what should go first when space runs out.", "f": [["Instructions"], ["Chat history"], ["Documents it looked up"], ["Results from tools"], ["What to remove first, and why"]], "after": "Most people remove history first and evidence last. If your order is different, write down why. That reasoning is the design."}
+      {"id": "ch23-budget", "mins": 6, "min": 60, "about": "known", "bg": "You have just read that a model has no memory: the app decides what to send each time. Think of an AI assistant you know, and guess what goes in with your question.", "task": "Guess how many tokens each part uses, then say what should go first when space runs out.", "f": [["Instructions"], ["Chat history"], ["Documents it looked up"], ["Results from tools"], ["What to remove first, and why"]], "after": "Most people remove history first and evidence last. If your order is different, write down why. That reasoning is the design."}
     ],
     ['h','Summary'],
     ['p','Here it is in short. The prompt is one part of the context. The context has a budget. Memory is something you design and store. Next, in Chapter 24, you will use this context design as the input to a production retrieval system.']
@@ -640,7 +640,7 @@ window.PART5 = [
     ['p','Use these four questions whenever someone shows you a retrieval product. Then try them on a case of your own.'],
     [
       'try',
-      {"id": "ch24-delete", "mins": 6, "min": 60, "about": "case", "bg": "At 10 a.m., Sahaj deletes an old policy. The chatbot works from its own copy of the documents.", "task": "What must happen so that the chatbot stops quoting it?", "f": [["The steps, in order"], ["Done by what time"]], "after": "If your answer depends on a nightly rebuild, your system keeps quoting the deleted document from 10am until the rebuild. That gap is a decision, so make it on purpose."}
+      {"id": "ch24-delete", "mins": 6, "min": 60, "about": "case", "bg": "You have just met four questions to ask about any search system. Try the freshness one: at 10 a.m. Sahaj deletes an old policy, but the chatbot works from its own copy.", "task": "What must happen so that the chatbot stops quoting it?", "f": [["The steps, in order"], ["Done by what time"]], "after": "If your answer depends on a nightly rebuild, your system keeps quoting the deleted document from 10am until the rebuild. That gap is a decision, so make it on purpose."}
     ],
     ["h", "Retrieval that checks itself"],
     ["p", "Unit 24.7 taught the system to abstain when the evidence is thin. One step can come before that. In <strong>corrective RAG</strong>, a check grades what came back before the model answers: does each passage really bear on the question? If too few do, the system rewrites the query and searches again, or tries another source, and only then answers or abstains."],
@@ -810,7 +810,7 @@ window.PART5 = [
     ['p','The last idea in the checklist leads to a useful exercise. Look at your own list of tools, and count how many really need the model.'],
     [
       'try',
-      {"id": "ch25-cross", "mins": 6, "min": 60, "about": "case", "bg": "You are giving a support assistant its tools. A tool where a fixed rule is right more than 95% of the time does not need the model to choose it.", "task": "List the tools, then cross out the ones a rule could choose.", "f": [["All the tools"], ["Crossed out, because a rule is enough"], ["Left for the model"]], "after": "What is left is the set of tools where the model’s judgement is worth the risk. It is usually much shorter than the first list."}
+      {"id": "ch25-cross", "mins": 6, "min": 60, "about": "case", "bg": "You have just read that a model should get a tool only when its choice adds value. List the tools for a support assistant, and see which a fixed rule could choose.", "task": "List the tools, then cross out the ones a rule could choose.", "f": [["All the tools"], ["Crossed out, because a rule is enough"], ["Left for the model"]], "after": "What is left is the set of tools where the model’s judgement is worth the risk. It is usually much shorter than the first list."}
     ],
     ['h','Summary'],
     ['p','Let us pull it together. A tool lets a model act, so every tool needs a written contract that says what it may do. The checks belong in ordinary code, not in the model. And when you already know the steps, a fixed workflow beats an agent.'],
@@ -1000,7 +1000,7 @@ window.PART5 = [
     ['p','Now it is time to put your agent up against the workflow you already built.'],
     [
       'try',
-      {"id": "ch26-compare", "mins": 6, "min": 60, "about": "project", "log": "Workflow or agent", "bg": "In Chapter 25 you ran twenty tasks through a fixed workflow. Now run the same twenty through the agent.", "task": "Write both results and say which one you would ship.", "f": [["Workflow: right answers, cost"], ["Agent: right answers, tool calls, cost"], ["I would ship, because"]], "after": "If the agent is not clearly better on a number you care about, the workflow wins. That is a fair result to bring to a review."}
+      {"id": "ch26-compare", "mins": 6, "min": 60, "about": "project", "log": "Workflow or agent", "bg": "You have just compared the agent patterns. Now put your agent against the fixed workflow from Chapter 25, on the same twenty tasks.", "task": "Write both results and say which one you would ship.", "f": [["Workflow: right answers, cost"], ["Agent: right answers, tool calls, cost"], ["I would ship, because"]], "after": "If the agent is not clearly better on a number you care about, the workflow wins. That is a fair result to bring to a review."}
     ],
     ["h", "How an agent plans"],
     ["p", "The loop in unit 26.1 decides one step at a time: think, act, look, think again. That suits short tasks. On a long task it can wander, because no step looks further than the next. So many agents plan first. In <strong>plan-and-execute</strong>, one call writes the whole plan as a numbered list, and the loop then carries out the steps and ticks each one off."],
@@ -1163,7 +1163,7 @@ window.PART5 = [
     ['p','Now let us make this useful. You will take tools from a system you already know. You will sort them into groups by what each one may change.'],
     [
       'try',
-      {"id": "ch27-classify", "mins": 6, "min": 60, "about": "project", "bg": "Before an agent gets a tool, you decide how much harm the tool could do. Use the tools from your project, and add a few that a support desk would want.", "task": "Put five tools into the classes.", "f": [["Read-only"], ["Changes that can be undone"], ["Changes that cannot be undone"], ["Needs special permission, or not allowed"]], "after": "The line between reversible and irreversible is where a person should confirm. If a tool was hard to place, give it a smaller scope (a smaller area of power)."}
+      {"id": "ch27-classify", "mins": 6, "min": 60, "about": "project", "bg": "You have just read that a standard connection gives an agent tools easily, so someone must judge each tool’s harm first. Use your project’s tools and a few a support desk would want.", "task": "Put five tools into the classes.", "f": [["Read-only"], ["Changes that can be undone"], ["Changes that cannot be undone"], ["Needs special permission, or not allowed"]], "after": "The line between reversible and irreversible is where a person should confirm. If a tool was hard to place, give it a smaller scope (a smaller area of power)."}
     ],
     ["h", "What changed in the July 2026 version"],
     ["p", "Until late 2025, MCP worked like a phone call. The client first said hello with an <code>initialize</code> message, the two sides agreed what each could do, and the call stayed open."],
@@ -1335,7 +1335,7 @@ window.PART5 = [
     ['p','Try speaker attribution yourself. It raises questions that are not only technical.'],
     [
       'try',
-      {"id": "ch28-attrib", "mins": 6, "min": 60, "about": "case", "bg": "Sahaj is testing an assistant that listens to meetings and writes the notes.", "task": "Decide these three things before anyone switches it on.", "f": [["How it knows who said what"], ["How long the transcript is kept"], ["What it does when two people talk at once"]], "after": "Speaker attribution looks like a small technical detail, but it acts like a privacy decision."}
+      {"id": "ch28-attrib", "mins": 6, "min": 60, "about": "case", "bg": "You have just seen that speech in mixed languages can score very badly. A meeting note-taker also has to say who spoke. Sahaj is testing one; settle the rules first.", "task": "Decide these three things before anyone switches it on.", "f": [["How it knows who said what"], ["How long the transcript is kept"], ["What it does when two people talk at once"]], "after": "Speaker attribution looks like a small technical detail, but it acts like a privacy decision."}
     ],
     ["h", "Put a number on voice: word error rate and MOS"],
     ["p", "Voice job posts ask for two numbers. The first is <strong>word error rate</strong>, or WER. It says how badly speech was turned into text. Count the words that are wrong, missing or added, then divide by the words really spoken. Ten words spoken, one wrong and one missing, gives 20%. Lower is better."],
@@ -1540,7 +1540,7 @@ window.PART5 = [
     ['p','Now try writing that third answer yourself.'],
     [
       'try',
-      {"id": "ch29-stop", "mins": 6, "min": 60, "about": "project", "bg": "It is release day for Bharat Privacy Guard, and one of your scores has dropped. Everyone is looking at you.", "task": "Write the one sentence that stops the release. Put a number in it.", "f": [["We are not shipping because"]], "after": "If your sentence has the word \"seems\", it will not stop anything. Thresholds stop releases. Impressions do not."}
+      {"id": "ch29-stop", "mins": 6, "min": 60, "about": "project", "bg": "You have just run a release gate that marks low scores BELOW GATE. Now it is release day, one of your scores has dropped, and everyone is looking at you.", "task": "Write the one sentence that stops the release. Put a number in it.", "f": [["We are not shipping because"]], "after": "If your sentence has the word \"seems\", it will not stop anything. Thresholds stop releases. Impressions do not."}
     ],
     ["h", "When the eval stops teaching you"],
     ["p", "A test the whole class scores full marks on no longer tells you who is better. Evals (your sets of test cases) have the same problem. When your system passes nearly every case, the eval stops giving you new information. This is called <strong>eval saturation</strong>."],
@@ -1719,7 +1719,7 @@ window.PART5 = [
     ['p','Here is a puzzle about drift. Take a moment to think.'],
     [
       'try',
-      {"id": "ch30-slower", "mins": 6, "min": 60, "about": "case", "bg": "An assistant got slower this week. Nobody released anything new.", "task": "Name three things that could have changed anyway.", "f": [["First"], ["Second"], ["Third"]], "after": "The traffic mix, how many documents there are, and the provider’s own response time. None of these sit in your repository (your online folder of code), so they must show on your dashboard."}
+      {"id": "ch30-slower", "mins": 6, "min": 60, "about": "case", "bg": "You have just learned to change one thing at a time and keep a record. Now a puzzle: an assistant got slower this week, though nobody released anything.", "task": "Name three things that could have changed anyway.", "f": [["First"], ["Second"], ["Third"]], "after": "The traffic mix, how many documents there are, and the provider’s own response time. None of these sit in your repository (your online folder of code), so they must show on your dashboard."}
     ],
     ['h','Summary'],
     ['p','So a wrong answer should never leave you saying “we can’t tell”. A trace shows you the path of each request, like a parcel scan list. Cost is something you design and measure. And a version number on every part means any change can be rolled back.'],
@@ -1909,7 +1909,7 @@ window.PART5 = [
     ['p','Try this with something from your own workplace.'],
     [
       'try',
-      {"id": "ch31-evidence", "mins": 6, "min": 60, "about": "project", "bg": "In the story, Lakshmi puts every safeguard next to the test that proves it. Do that for one safeguard in Bharat Privacy Guard.", "task": "Name the safeguard and the proof that it works.", "f": [["The safeguard"], ["What would prove it works"], ["Do I have that proof today?"]], "after": "The gap between what is claimed and the evidence is your real risk. A risk register is there to track that gap."}
+      {"id": "ch31-evidence", "mins": 6, "min": 60, "about": "project", "bg": "You have just read that an untested safeguard exists only on paper. Pick one safeguard in your project and ask what proves it works.", "task": "Name the safeguard and the proof that it works.", "f": [["The safeguard"], ["What would prove it works"], ["Do I have that proof today?"]], "after": "The gap between what is claimed and the evidence is your real risk. A risk register is there to track that gap."}
     ],
     ["h", "Your tool supply chain"],
     ["p", "Every MCP server, plug-in and Agent Skill you install is someone else’s code that your agent will trust. Treat the list of them like a list of suppliers."],
@@ -2115,7 +2115,7 @@ window.PART5 = [
     ['p','Now try writing one of the hardest lines in the spec.'],
     [
       'try',
-      {"id": "ch32-trigger", "mins": 6, "min": 60, "about": "project", "log": "When to roll back", "bg": "Bharat Privacy Guard goes wrong at 2 a.m., and you are asleep. The person on duty reads your one line.", "task": "Write a line they can act on without calling you.", "f": [["Roll back if", "… goes above … for … minutes"]], "after": "If someone needs your opinion to read it, it is not a trigger yet. Make it a number and a threshold (the line where you act)."}
+      {"id": "ch32-trigger", "mins": 6, "min": 60, "about": "project", "log": "When to roll back", "bg": "You have just seen which proof settles each big decision. Now write the line for a bad night: your project goes wrong at 2 a.m. and someone else is on duty.", "task": "Write a line they can act on without calling you.", "f": [["Roll back if", "… goes above … for … minutes"]], "after": "If someone needs your opinion to read it, it is not a trigger yet. Make it a number and a threshold (the line where you act)."}
     ],
     ["h", "Challenge your own spec before anyone else does"],
     ["p", "A spec can read well and still be weak. Before you send it, attack it yourself along five lines. For each one, ask the question, then look for the exact sentence that fails."],
@@ -2324,7 +2324,7 @@ window.PART5 = [
     ['p','The last habit is easy to say and hard to do. So try it now, on paper.'],
     [
       'try',
-      {"id": "ch33-reprice", "mins": 6, "min": 60, "about": "case", "bg": "Your model provider doubles its price. The new price starts in ninety days.", "task": "What do you do in the first week?", "f": [["On day 1"], ["By the end of the week"]], "after": "If your plan needs an evaluation you do not have, then the evaluation set (your answer key) is your exit plan. That is usually the main thing you find out."}
+      {"id": "ch33-reprice", "mins": 6, "min": 60, "about": "case", "bg": "You have just read four habits of teams that ship AI well. Test them on paper: your model provider doubles its price, starting in ninety days.", "task": "What do you do in the first week?", "f": [["On day 1"], ["By the end of the week"]], "after": "If your plan needs an evaluation you do not have, then the evaluation set (your answer key) is your exit plan. That is usually the main thing you find out."}
     ],
     ["h", "Launch day: will it hold?"],
     ["p", "A latency budget says how long one user waits. Launch day asks a second question: how many users at once? Queues and servers obey one plain rule, <strong>Little’s law</strong>: requests in flight = requests per second × seconds each one takes. If 20 requests arrive every second and each takes 4 seconds, 80 are inside the system at any moment."],
@@ -2571,7 +2571,7 @@ window.PART5 = [
        lens:'This is the credential (the proof of skill) you carry into interviews and design reviews.'}
     ],
     ['q','I414'],
-    ['try',{"id": "b8-defend", "mins": 12, "min": 120, "about": "project", "bg": "At the end, people will question your project. The hardest question is often this one: “Why should we believe this works beyond the few people who tried it?”", "task": "Answer that question for Bharat Privacy Guard.", "f": [["What we know"], ["What we do not know yet"], ["What we would do next"]], "after": "A strong answer keeps what is known apart from what is not, like two piles on a table. For example: <strong>We know</strong> that 8 of 10 design partners used it for four weeks in a row, and that precision held at 86% on their real tickets. <strong>We do not know yet</strong> whether it holds for teams on other helpdesks, or with more than 5,000 tickets a week, because none of our partners had those. <strong>Next,</strong> we would add two partners from each missing group, with the same eval set and thresholds, before any wider launch. The answer admits what it does not know and gives a clear way to find out."}],
+    ['try',{"id": "b8-defend", "mins": 12, "min": 120, "about": "project", "bg": "You have nearly finished your project. Now people will question it. The hardest question is often: “Why should we believe this works beyond the few people who tried it?”", "task": "Answer that question for Bharat Privacy Guard.", "f": [["What we know"], ["What we do not know yet"], ["What we would do next"]], "after": "A strong answer keeps what is known apart from what is not, like two piles on a table. For example: <strong>We know</strong> that 8 of 10 design partners used it for four weeks in a row, and that precision held at 86% on their real tickets. <strong>We do not know yet</strong> whether it holds for teams on other helpdesks, or with more than 5,000 tickets a week, because none of our partners had those. <strong>Next,</strong> we would add two partners from each missing group, with the same eval set and thresholds, before any wider launch. The answer admits what it does not know and gives a clear way to find out."}],
     ['h','When you are done'],
     ['p','How do you know you are finished? Check this list, like a packing list before a trip. You are done when every line is true.'],
     [
