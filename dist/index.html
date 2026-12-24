@@ -34757,7 +34757,17 @@ Object.assign(window.HING = window.HING || {}, {
  "Yourself and this course. There is no wrong answer.": "Apne aur is course ke baare mein. Koi jawab galat nahi.",
  "Your task": "Aapka kaam",
  "What to write about": "Kiske baare mein likhna hai",
- "Short, rough notes are enough.": "Chhote, kachche notes kaafi hain."
+ "Short, rough notes are enough.": "Chhote, kachche notes kaafi hain.",
+ "Reminder time": "Reminder ka samay",
+ "You will be reminded every day at {t}.": "Aapko har din {t} baje yaad dilaya jayega.",
+ "No reminder is set.": "Koi reminder set nahi hai.",
+ "Remind me daily": "Mujhe roz yaad dilayein",
+ "Set a daily reminder": "Roz ka reminder lagayein",
+ "Daily reminder": "Roz ka reminder",
+ "One notification a day at the time you choose. It works without the internet.": "Aapke chune hue samay par din mein ek notification. Yeh bina internet ke chalta hai.",
+ "Delete your account on the server? Saved progress, its history and your certificate are removed for good. The copy on this device stays.": "Server se apna account mitayein? Save ki hui progress, uska itihaas aur certificate hamesha ke liye hat jayenge. Is device wali copy bani rahegi.",
+ "Could not delete. Check your connection and try again.": "Mita nahi paye. Apna connection jaanch kar phir koshish kijiye.",
+ "Delete my server data": "Mera server data mitayein"
 });
 
 /* Hinglish for the Dec 2026 UX audit changes (menu, course tabs, lesson folds). Keyed on the English. */
@@ -55771,10 +55781,6 @@ Object.assign(window.HING = window.HING || {}, {
 Object.assign(window.HING = window.HING || {}, {
   "What to study now":
     "Abhi kya padhna hai",
-  "Browse all chapters":
-    "Saare chapter dekhiye",
-  "Hide the chapter list":
-    "Chapter list chhupaiye"
 });
 
 /* Account-backed storage.
@@ -55883,6 +55889,11 @@ async function devicePoll(deviceCode){
   return {status:'error', error: b.error || r.status};
 }
 
+/* remove the account and everything the server holds for it */
+async function deleteAccount(){
+  try{ const r=await api('/api/me', {method:'DELETE'}); if(!r.ok) return false; }catch(e){ return false; }
+  setToken(null); clearMeta(); user=null; return true;
+}
 async function logout(){
   try{ await api('/api/auth/logout', {method:'POST'}); }catch(e){}
   setToken(null);
@@ -55919,7 +55930,7 @@ async function restore(version){
   return r.body;
 }
 
-return { probe, me, logout, loginUrl, isApp, deviceStart, devicePoll, pull, push, history, restore,
+return { probe, me, logout, deleteAccount, loginUrl, isApp, deviceStart, devicePoll, pull, push, history, restore,
          meta, setMeta, clearMeta, deviceName,
          get user(){ return user; },
          get available(){ return available; } };
@@ -63935,6 +63946,8 @@ function parsePayload(text){
   const data = j && j.app === 'ai-from-zero' ? j.data : j.data ? j.data : j;
   if(!data || typeof data !== 'object' || !('sk' in data || 'done' in data))
     throw new Error('That file does not look like AI From Zero progress.');
+  if(window.STORE && window.STORE.badParts && window.STORE.badParts(data).length)
+    throw new Error('That file is damaged: ' + window.STORE.badParts(data).join(', ') + ' cannot be read. Nothing was changed.');
   return {data, exportedAt: j.exportedAt || 0};
 }
 function applyState(data){
@@ -64586,10 +64599,6 @@ function phead(eyebrow,title,sub){
 }
 function meter(v,cls){
   return h('span',{class:'meter'},[h('i',{class:cls||'',style:'width:'+Math.max(2,v)+'%'})]);
-}
-function lvlPill(m,n){
-  const L=E().levelOf(m);
-  return h('span',{class:'pill lv'+L, text:n?LN()[L]:'L'+L});
 }
 
 /* ---------------- resume, and coming back ---------------- */
@@ -65866,7 +65875,11 @@ function accountPanel(){
         }},'Restore'))]))));
       histBox.appendChild(h('div',{class:'tblwrap',style:'margin-top:.8rem'},t));
     }},'Show server history'),
-    h('button',{onclick:async()=>{ await R.logout(); location.reload(); }},'Sign out')]));
+    h('button',{onclick:async()=>{ await R.logout(); location.reload(); }},'Sign out'),
+    h('button',{class:'danger',onclick:async()=>{
+      if(!confirm(window.T('Delete your account on the server? Saved progress, its history and your certificate are removed for good. The copy on this device stays.'))) return;
+      const ok=await R.deleteAccount();
+      if(ok) location.reload(); else alert(window.T('Could not delete. Check your connection and try again.')); }},window.T('Delete my server data'))]));
   box.appendChild(histBox);
   box.appendChild(h('p',{class:'labnote',html:
     'Progress is saved to your account a couple of seconds after each change, and again as you leave the page. '+
@@ -66543,6 +66556,35 @@ function bar(){
 }
 function stop(){ const f=F(); f.run={until:Date.now()-1}; save(); bar(); }
 
+/* The daily reminder (Android app only): a notification at one time each day,
+   set by the app itself (android/.../Reminder.java). */
+const reminds=()=>window.AIFZAndroid&&window.__AIFZ_TOKEN&&window.AIFZAndroid.reminder;
+function reminderAt(){ try{ return reminds()?String(window.AIFZAndroid.reminderState()||''):''; }catch(e){ return ''; } }
+function setReminder(time){
+  const m=/^(\d\d):(\d\d)$/.exec(time||''); if(!reminds()) return;
+  try{ window.AIFZAndroid.reminder(window.__AIFZ_TOKEN, m?+m[1]:-1, m?+m[2]:0); }catch(e){}
+}
+function reminderBox(){
+  const box=h('div',{class:'fremind'});
+  const draw=()=>{
+    box.innerHTML='';
+    const at=reminderAt(), st=notifyState();
+    const time=h('input',{type:'time',value:at||'12:00','aria-label':T('Reminder time')});
+    const go=()=>{ setReminder(time.value||'12:00');
+      if(notifyState()!=='on'){ window.__aifzNotify=()=>setTimeout(draw,300); try{ window.AIFZAndroid.askNotify(window.__AIFZ_TOKEN); }catch(e){} }
+      setTimeout(draw,300); };
+    if(at) time.addEventListener('change',go);
+    box.append(...[h('p',{class:at?'small ok':'small dim',text:at?'\u2713 '+T('You will be reminded every day at {t}.').replace('{t}',at):T('No reminder is set.')}),
+      at&&st!=='on'?h('p',{class:'small warn',text:T('Notifications are off for this app in the phone’s settings. The button opens them.')}):null,
+      h('div',{class:'fnbtns'},[time,
+        !at?h('button',{class:'primary',type:'button',onclick:go},T('Remind me daily')):null,
+        at&&st!=='on'?h('button',{class:'primary',type:'button',onclick:go},T('Open notification settings')):null,
+        at?h('button',{class:'sm',type:'button',onclick:()=>{ setReminder(''); setTimeout(draw,300); }},T('Turn it off')):null].filter(Boolean))].filter(Boolean));
+  };
+  draw();
+  return box;
+}
+
 /* Today: one compact strip, for anyone who has begun */
 function strip(){
   const s=S(), f=F(), R=window.ROUTE;
@@ -66554,6 +66596,7 @@ function strip(){
     h('div',{class:'fsx'},[h('b',{text:nx?nx.title:T('Open the course')}),h('span',{class:'dim small',text:(f.note?T('Start with')+': '+f.note+' \u00b7 ':'')+mood()})]),
     h('a',{class:'fslink',href:'#/focus',text:T('Focus')+' \u2192'})]);
   if(native()) sec.appendChild(notifyBox(true));
+  if(reminds()&&!reminderAt()) sec.appendChild(h('a',{class:'fslink',href:'#/focus',text:T('Set a daily reminder')+' \u2192'}));
   return sec;
 }
 
@@ -66597,6 +66640,11 @@ function page(){
     h('span',{class:'cplbl',text:T('Where to start next time')}),
     h('p',{text:T('Stop in the middle of a step and write the next small move. An unfinished step pulls you back; a blank page pushes you away.')}),
     note]));
+  /* the daily reminder */
+  w.appendChild(h('section',{class:'fcard','aria-label':T('Daily reminder')},[
+    h('span',{class:'cplbl',text:T('Daily reminder')}),
+    h('p',{text:T('One notification a day at the time you choose. It works without the internet.')}),
+    reminds()?reminderBox():h('p',{class:'dim small',text:T('This works in the Android app. In a browser, keep this page or Today open.')})]));
   /* the notification */
   w.appendChild(h('section',{class:'fcard'},[
     h('span',{class:'cplbl',text:T('A quiet card in your notifications')}),
@@ -67508,7 +67556,7 @@ window.WHATSNEW={"date":"Dec 2026","sections":[{"ch":"ch15mm","head":"Put a numb
 window.WN={slug:s => String(s).toLowerCase().replace(/<[^>]+>/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''),id:function(s){return "sec-"+this.slug(s.head);},of:function(ch){return window.WHATSNEW.sections.filter(function(s){return s.ch===ch;});}};
 window.BRIDGE={"story":{"1":["Anaya finds identity numbers in customer chats, chooses her project, and writes the decision down.","Anaya ko customer chats mein identity numbers milte hain. Woh apna project chunti hai aur faisla likh leti hai."],"2":["Imran tests a promising idea against the four ways a product can fail.","Imran ek achhe idea ko un chaar tareekon par parakhta hai jinse product fail ho sakta hai."],"3":["Anaya’s first talk gets only polite agreement. Five better talks get proof.","Anaya ki pehli baatcheet mein sirf haan-haan milti hai. Paanch behtar baatcheet se saboot milta hai."],"4":["Anaya checks if her tool already exists, counts the market and studies the rivals.","Anaya dekhti hai ki uska tool pehle se to nahi hai, market ginti hai aur rivals ko samajhti hai."],"5":["Anaya has nine good ideas. She picks one small target and one number for success.","Anaya ke paas nau achhe ideas hain. Woh ek chhota target aur safalta ka ek number chunti hai."],"6":["Anaya learns to promise results, not dates, and finds out who can say no.","Anaya tareekhon ki jagah nateejon ka vaada karna seekhti hai, aur pata karti hai ki kaun mana kar sakta hai."],"7":["A napkin drawing becomes a one-page spec that a stranger could build from.","Napkin par bani drawing ek page ka spec ban jaati hai, jisse koi ajnabi bhi bana sake."],"8":["Anaya has said “powered by AI” for two years. She tries to explain it, and cannot.","Anaya do saal se “powered by AI” kehti aa rahi hai. Woh ise samjhane ki koshish karti hai, aur samjha nahi paati."],"9":["Imran shows Anaya one request to a model, the reply, and the bill that comes with it.","Imran Anaya ko model ki ek request, uska jawab aur saath aane wala bill dikhata hai."],"10":["The team sees that the model forgets everything. The app sends the whole chat again each time.","Team dekhti hai ki model sab bhool jaata hai. App har baar poori chat dobara bhejta hai."],"11":["The team asks a model to find private details. It fails in three different ways.","Team model se niji details dhoondhne ko kehti hai. Woh teen alag tareekon se fail hota hai."],"12":["The team stops trusting how an answer feels and writes an answer key first.","Team jawab ke ehsaas par bharosa karna chhodti hai aur pehle answer key likhti hai."],"13":["One good score hides a bad failure in the sorter. A summary leaves out a key fact.","Ek achha score sorter ki ek buri galti chhupa leta hai. Ek summary zaroori baat chhod deti hai."],"14":["Anaya cuts one policy with scissors, three times. Every way of cutting loses something.","Anaya ek policy ko kainchi se teen baar kaatti hai. Har tareeke mein kuch khota hai."],"15":["Anaya plays the search box and sees who it fails.","Anaya khud search box banti hai aur dekhti hai ki yeh kiske kaam nahi aata."],"16":["A bazaar, where shops of one trade share a lane, shows Anaya how search by meaning works.","Ek bazaar, jahan ek hi dhandhe ki dukaanein ek gali mein hain, Anaya ko matlab wali search samjhata hai."],"17":["The founder asks, “How good is it?” The honest answer is two numbers, not one.","Founder poochhte hain, “Yeh kitna achha hai?” Sachcha jawab ek nahi, do number hain."],"18":["Anaya draws the whole chatbot from memory and finds every quiet way it goes wrong.","Anaya poora chatbot yaad se banati hai aur dekhti hai ki yeh chupchaap kahan-kahan galat hota hai."],"19":["The team swaps polite requests for a form with fixed boxes.","Team vinati ki jagah fixed boxes wala form istemaal karti hai."],"20":["A number looks like Aadhaar but is an order number. The guard needs a tool to look it up.","Ek number Aadhaar jaisa dikhta hai, par order number hai. Guard ko use dekhne ke liye tool chahiye."],"21":["A vendor promises a huge window. Anaya asks two questions, and the meeting ends.","Ek vendor bahut badi window ka vaada karta hai. Anaya do sawaal poochhti hai, aur meeting khatam ho jaati hai."],"22":["A slow, careful model gets the hard cases right, but takes eleven seconds.","Ek dheema, savdhaan model mushkil cases sahi karta hai, par gyarah second leta hai."],"23":["A customer is told last year’s late fee. The team measures four ways to improve search.","Ek customer ko pichhle saal ki late fee batayi jaati hai. Team search sudhaarne ke chaar tareeke naapti hai."],"24":["The team watches a model obey a stranger’s hidden order.","Team dekhti hai ki model ek ajnabi ka chhupa order maan leta hai."],"25":["Checking by hand stops working at fifty answers, so the team tests a model as the examiner.","Pachaas jawab ke baad haath se check karna mumkin nahi, isliye team model ko examiner banakar test karti hai."],"26":["A finance director wants a price. Anaya finds three very different totals for the same tool.","Finance director keemat poochhte hain. Anaya ko ek hi tool ke teen bilkul alag total milte hain."],"27":["Anaya checks fifty attachments. Most of them are photographs.","Anaya pachaas attachments dekhti hai. Zyada tar photo hain."],"28":["The team asks three questions before any text goes to an outside company.","Kisi bahari company ko text bhejne se pehle team teen sawaal poochhti hai."],"29":["Lakshmi makes the team write one page: what the guard is for, and what it gets wrong.","Lakshmi team se ek page likhwati hai: guard kis kaam ka hai, aur kahan galat hota hai."],"30":["A notice says the model will be retired in thirty days. The spec has to be ready for that.","Notice aata hai ki model tees din mein band hoga. Spec ko iske liye taiyaar hona chahiye."],"31":["A vendor offers to sell what the team built in six months. A founder wants to train a model.","Ek vendor wahi bechna chahta hai jo team ne chhah mahine mein banaya. Ek founder model train karna chahte hain."],"32":["The tool works in a pilot, and still nothing changes.","Pilot mein tool chalta hai, phir bhi kuch nahi badalta."],"33":["For two hours the guard is wrong, and no error shows anywhere.","Do ghante tak guard galat rehta hai, aur kahin koi error nahi dikhta."],"34":["A founder wants last week’s top model. The team test-drives three on its own messages.","Ek founder pichhle hafte ka top model chahte hain. Team teen models ko apne messages par chalakar dekhti hai."],"35":["Four hard questions are put to the chatbot in a review.","Review mein chatbot se chaar kathin sawaal poochhe jaate hain."],"36":["The team decides how much the model may choose for itself, and how to stop it.","Team tay karti hai ki model khud kitna chun sakta hai, aur use kaise roka jaaye."],"37":["The guard finally takes on photographs and voice notes.","Guard aakhirkaar photo aur voice notes par kaam karta hai."],"38":["A late Friday edit, made with no test, breaks something small.","Friday ki shaam bina test ka ek badlaav kuch chhota tod deta hai."],"39":["The team spends a Saturday trying to break its own product.","Team ek Saturday apna hi product todne ki koshish mein bitati hai."],"40":["The prototype works. The team lists all that still stands between it and a real service.","Prototype chalta hai. Team likhti hai ki asli service banne mein abhi kya-kya baaki hai."],"41":["Anaya stands before the people who doubted her, and shows what she built and what broke.","Anaya un logon ke saamne khadi hoti hai jinhe shak tha, aur dikhati hai ki kya bana aur kya toota."],"42":["A lender asks what the guard would cost him.","Ek lender poochhta hai ki guard uske liye kitne ka hoga."],"43":["Five developers get a README and nothing else. A stopwatch shows where they give up.","Paanch developers ko sirf ek README milta hai. Stopwatch dikhati hai ki ve kahan haar maante hain."],"44":["Real people use the tool now. Anaya must count what they do, without keeping what it hides.","Ab asli log tool istemaal karte hain. Anaya ko ginna hai ki ve kya karte hain, bina woh rakhe jo tool chhupata hai."],"45":["A new engineer builds one weekly report twice: with fixed steps, and with an agent.","Ek naya engineer ek hi weekly report do baar banata hai: fixed steps se, aur agent se."],"46":["Anaya watches strangers use the guard, and does not help them.","Anaya ajnabiyon ko guard istemaal karte dekhti hai, aur madad nahi karti."],"47":["Rhea has built something real and does not know how to show it. Anaya helps.","Rhea ne kuch asli banaya hai, par dikhana nahi jaanti. Anaya madad karti hai."],"48":["A state department wants the guard. Rhea makes the team agree who owns what before it builds.","Ek state department guard chahta hai. Rhea banane se pehle team se tay karwati hai ki kaun kiska maalik hai."],"49":["Rules beat the model on one job. Then, one night, numbers leak onto a public page.","Ek kaam par rules model se behtar nikalte hain. Phir ek raat number public page par leak ho jaate hain."],"50":["The guard works, but the launch moves only when the file moves.","Guard chalta hai, par launch tabhi aage badhta hai jab file aage badhti hai."]},"you":{"a1":["You take the same project as your own. First you look at your own experience, then you write your first decision.","Aap wahi project apna banate hain. Pehle apna anubhav dekhte hain, phir apna pehla faisla likhte hain."],"a1g":["You set up a free online folder for the files you will want to show an employer.","Aap ek free online folder banate hain, un files ke liye jo aap employer ko dikhana chahenge."],"a2":["You learn to ask why products win and lose, and you check a claim an AI makes.","Aap seekhte hain ki products kyon jeette aur haarte hain, aur AI ka ek daava parakhte hain."],"a3":["You learn to ask people about what really happened, and you write the problem for Bharat Privacy Guard.","Aap logon se asli baat poochhna seekhte hain, aur Bharat Privacy Guard ki problem likhte hain."],"a4s":["You learn the few spreadsheet formulas you need to count a market or a cost.","Aap woh thode se spreadsheet formulas seekhte hain jo market ya kharcha ginne ke liye chahiye."],"a4":["You size a market yourself and rank the chances to help.","Aap khud market ka size nikaalte hain aur madad ke mauke kram se rakhte hain."],"a5":["You choose what your project will not do, and you decide whether to build or buy.","Aap tay karte hain ki aapka project kya nahi karega, aur banana hai ya khareedna."],"a6":["You turn work you have done into results, and you ask a leader for what the project needs.","Aap apne kiye kaam ko nateejon mein badalte hain, aur leader se project ki zaroorat maangte hain."],"a7":["You write the spec for Bharat Privacy Guard and plan a test with one user.","Aap Bharat Privacy Guard ka spec likhte hain aur ek user ke saath test plan karte hain."],"a8":["You learn what a model really is, and you compare two on your own messages.","Aap samajhte hain ki model asal mein kya hai, aur do models ko apne messages par compare karte hain."],"ch05":["You see tokens and cost on your own text, right on the page.","Aap apne hi text par tokens aur kharcha dekhte hain, isi page par."],"chpy":["You learn to read the few lines of Python that the next chapter uses.","Aap Python ki woh thodi si lines padhna seekhte hain jo agle chapter mein hain."],"ch1":["You send your own first request and read your own bill.","Aap apni pehli request bhejte hain aur apna bill padhte hain."],"ch15b":["You watch a chat grow, and you explain its cost in plain words.","Aap chat ko badhte dekhte hain, aur uska kharcha saade shabdon mein samjhate hain."],"ch2":["You write standing rules for a model, then try to break them yourself.","Aap model ke liye pakke rules likhte hain, phir khud unhe todne ki koshish karte hain."],"ch21":["You improve the project’s request with four techniques, one at a time.","Aap project ki request ko chaar techniques se sudhaarte hain, ek-ek karke."],"ch22":["You build your own first answer key and score your prompt with it.","Aap apni pehli answer key banate hain aur usse apne prompt ko score karte hain."],"ch23":["You learn the five kinds of job, and find one that needs no model.","Aap kaam ke paanch prakaar seekhte hain, aur ek aisa dhoondhte hain jisme model nahi chahiye."],"ch24":["You build a sorter and look at the mistakes behind its score.","Aap ek sorter banate hain aur uske score ke peeche ki galtiyan dekhte hain."],"ch25":["You test a summary for the facts it must keep.","Aap summary mein check karte hain ki zaroori baatein bachi hain ya nahi."],"ch3":["You cut a document yourself and choose what you are willing to lose.","Aap khud ek document kaatte hain aur chunte hain ki kya khona manzoor hai."],"ch4":["You build a word search and see where it goes silent.","Aap shabdon wali search banate hain aur dekhte hain ki woh kahan chup ho jaati hai."],"ch5":["You try search by meaning on your own pieces of text.","Aap apne text ke tukdon par matlab wali search aazmate hain."],"ch6":["You measure your own search and decide which failure matters more.","Aap apni search ko naapte hain aur tay karte hain ki kaunsi galti zyada maayne rakhti hai."],"ch7":["You join your parts into one working system and write what you found.","Aap apne hisson ko ek chalte system mein jodte hain aur likhte hain ki kya mila."],"ch75":["You review your first system honestly before you add to it.","Aap apne pehle system ko sachchai se dekhte hain, kuch jodne se pehle."],"ch8":["You get answers in a fixed shape that a program can use.","Aap tay shape mein jawab lete hain jo program istemaal kar sake."],"ch85":["You design a form that leaves the model no room to guess.","Aap aisa form banate hain jisme model ke paas andaaze ki jagah nahi."],"ch9":["You give a model its first tool and count what the loop costs.","Aap model ko pehla tool dete hain aur dekhte hain ki loop kitne ka padta hai."],"ch10":["You plan what goes into each request and what to cut first.","Aap plan karte hain ki har request mein kya jaaye aur pehle kya kate."],"ch11":["You write the rule for when thinking is worth paying for.","Aap rule likhte hain ki sochne ke paise kab dene chahiye."],"ch115":["You time your own requests and design the wait.","Aap apni requests ka samay naapte hain aur intezaar ko design karte hain."],"ch12":["You improve your own search and check each change on the same answer key.","Aap apni search sudhaarte hain aur har badlaav ko usi answer key par check karte hain."],"ch13":["You attack your own system, then take away one power.","Aap apne hi system par hamla karte hain, phir uski ek power hataate hain."],"ch14":["You check whether a model can mark answers the way you do.","Aap dekhte hain ki model aapki tarah jawab check kar sakta hai ya nahi."],"ch145":["You read ten of your own failures and sort them into piles.","Aap apni das galtiyan padhte hain aur unhe dheron mein baantte hain."],"ch15":["You work out the monthly cost of Bharat Privacy Guard.","Aap Bharat Privacy Guard ka mahine ka kharcha nikaalte hain."],"ch16":["You test what is lost when a page is a photo, not text.","Aap dekhte hain ki page text ki jagah photo ho to kya khota hai."],"ch165":["You write the rule for what people may send to a model.","Aap rule likhte hain ki log model ko kya bhej sakte hain."],"ch17":["You write the same page for your project and design a human check that works.","Aap apne project ke liye wahi page likhte hain aur aisa human check banate hain jo chale."],"ch18":["You write a spec with pass marks and an off switch.","Aap pass marks aur off switch wala spec likhte hain."],"ch185":["You compare buying with building, and write what would change your mind.","Aap khareedne aur banane ki tulna karte hain, aur likhte hain ki kis baat par mann badlega."],"ch19":["You learn which fix suits which failure, before anyone says “fine-tune it”.","Aap seekhte hain ki kis galti ka kaunsa hal hai, isse pehle ki koi “fine-tune karo” kahe."],"ch20":["You design what the screen does when the tool is wrong.","Aap design karte hain ki tool galat ho to screen kya kare."],"ch205":["You plan a pilot that can honestly fail.","Aap aisa pilot plan karte hain jo sach mein fail ho sake."],"ch8f":["You learn the ordinary software around the model, so you can find a fault.","Aap model ke aas-paas ka saada software seekhte hain, taaki gadbad dhoondh sakein."],"ch9t":["You train a tiny model yourself and see how it learns.","Aap khud ek chhota sa model train karte hain aur dekhte hain ki woh kaise seekhta hai."],"ch9m":["You test models on your own cases and write your shortlist.","Aap models ko apne cases par test karte hain aur shortlist likhte hain."],"ch9g":["You work out if running your own model could ever be cheaper.","Aap nikaalte hain ki apna model chalana kabhi sasta padega ya nahi."],"ch10c":["You decide what the model sees, and what goes first when space runs out.","Aap tay karte hain ki model kya dekhe, aur jagah kam ho to pehle kya hate."],"ch11r":["You prepare your own retrieval system for the same questions.","Aap apne retrieval system ko unhi sawaalon ke liye taiyaar karte hain."],"ch12t":["You write tool contracts and a fixed workflow for your project.","Aap apne project ke liye tool contracts aur ek fixed workflow likhte hain."],"ch13a":["You run an agent on the same tasks and compare it with the workflow.","Aap unhi tasks par agent chalate hain aur workflow se tulna karte hain."],"ch13s":["You build a small agent yourself, in plain Python.","Aap saade Python mein khud ek chhota agent banate hain."],"ch13u":["You design what a person sees while your agent works.","Aap design karte hain ki agent ke kaam karte samay insaan ko kya dikhe."],"ch14p":["You connect your tools in the standard way and sort them by risk.","Aap apne tools ko standard tareeke se jodte hain aur risk ke hisaab se baantte hain."],"ch15mm":["You find where meaning is lost between a picture or a voice and the answer.","Aap dhoondhte hain ki photo ya aawaaz se jawab tak matlab kahan khota hai."],"ch16e":["You build the gate that every change to your project must pass.","Aap woh gate banate hain jisse project ka har badlaav guzarega."],"ch17o":["You record each run, so you can say why an answer came out that way.","Aap har run ko record karte hain, taaki bata sakein ki jawab aisa kyon aaya."],"ch18s":["You match each safeguard in your project with a test that proves it.","Aap apne project ki har suraksha ko use saabit karne wale test se jodte hain."],"ch19pm":["You write the product spec and the line that triggers a rollback.","Aap product spec likhte hain, aur woh line jis par rollback hota hai."],"ch20d":["You plan the same path from prototype to service for your project.","Aap apne project ke liye prototype se service tak ka wahi raasta plan karte hain."],"ch21cap":["You finish your own version, test it and defend it.","Aap apna version poora karte hain, test karte hain aur uska bachaav karte hain."],"b1":["You set a price for Bharat Privacy Guard and check that it still makes money.","Aap Bharat Privacy Guard ki keemat tay karte hain aur dekhte hain ki phir bhi kamaai hoti hai."],"b2":["You study how a known product gets and keeps its users, then plan yours.","Aap dekhte hain ki ek jaana-maana product users kaise paata aur rokta hai, phir apna plan banate hain."],"b3":["You choose what to count, and learn when a test is too small to trust.","Aap chunte hain ki kya ginna hai, aur seekhte hain ki test kab bharose ke liye bahut chhota hai."],"b4":["You list the tools in your project and the data each one touches.","Aap apne project ke tools likhte hain, aur yeh ki kaun sa data har ek tak jaata hai."],"b5":["You build the safety system around your own model.","Aap apne model ke aas-paas ka suraksha system banate hain."],"b6":["You watch real people use your project and choose one change.","Aap asli logon ko apna project istemaal karte dekhte hain aur ek badlaav chunte hain."],"b7":["You turn your own work into a case study, CV lines and interview stories.","Aap apne kaam ko case study, CV lines aur interview ki kahaniyon mein badalte hain."],"c1":["You fill in the same table of owners for your project.","Aap apne project ke liye maalikon ki wahi table bharte hain."],"c2":["You plan a short test of your riskiest idea, with a line where you stop.","Aap apne sabse riskwale idea ka chhota test plan karte hain, aur likhte hain ki kahan rukna hai."],"c3":["You plan how to add AI to an old system without breaking it.","Aap plan karte hain ki purane system mein AI kaise jode, bina use tode."],"c4":["You choose between rules, a classic model and a language model, with a number.","Aap rules, classic model aur language model mein se number ke saath chunte hain."],"c5":["You learn to buy AI on evidence, and what the contract must say.","Aap saboot par AI khareedna seekhte hain, aur yeh ki contract mein kya hona chahiye."],"c6":["You plan how people check the work, and what to do when something leaks.","Aap plan karte hain ki log kaam kaise check karein, aur leak hone par kya karein."],"c7":["You learn the gates a government launch must pass, and which to book early.","Aap seekhte hain ki sarkaari launch ko kaunse gates paar karne hote hain, aur kinhe pehle book karna hai."],"c8":["You write one delivery plan and defend it.","Aap ek delivery plan likhte hain aur uska bachaav karte hain."]}};
 (function(){
-const CERT=window.CERT={"issuer":"Norvane Institute for AI Product Leadership","issuerShort":"Norvane Institute","title":"Professional Certificate in Applied Generative AI for Product Leaders","short":"Applied Generative AI for Product Leaders","code":"AGP","level":"Professional","role":"AI Product Manager · AI Product Owner · AI Delivery Lead","industry":"Consulting, public sector and technology","validMonths":24,"exitN":13,"skillsN":30,"perDomain":2,"capstone":"ch21cap","project":{"name":"Bharat Privacy Guard","line":"A tool that finds and masks Aadhaar, PAN and other personal details in English, Hindi and Hinglish text, published with its own measured results."},"note":"An independent professional-development certificate. It is not a degree or a government-accredited qualification.","competencies":[["pm","Product discovery, strategy, analytics and prioritisation",33,43],["mech","Model mechanics: tokens, context, cost and latency",1,5],["ret","Retrieval: chunking, search by meaning, hybrid search",6,10],["eval","Evaluation: ground truth, judges, error analysis",11,15],["sys","Agents and systems: tools, context, structured output",16,20],["risk","Risk and governance: injection, controls, oversight",21,25],["prod","Product judgement: unit economics, vendors, AI specs",26,32],["del","Delivery: scoping, rollout, buying AI, incidents",44,47]]};
+const CERT=window.CERT={"issuer":"Norvane Institute for AI Product Leadership","issuerShort":"Norvane Institute","title":"Professional Certificate in Applied Generative AI for Product Leaders","short":"Applied Generative AI for Product Leaders","code":"AGP","level":"Professional","role":"AI Product Manager · AI Product Owner · AI Delivery Lead","industry":"Consulting, public sector and technology","validMonths":24,"exitN":13,"skillsN":30,"perDomain":2,"capstone":"ch21cap","project":{"name":"Bharat Privacy Guard","line":"A tool that finds and masks Aadhaar, PAN and other personal details in English, Hindi and Hinglish text, published with its own measured results."},"note":"An independent professional-development certificate, based on progress recorded by the holder and not supervised. It is not a degree or a government-accredited qualification.","competencies":[["pm","Product discovery, strategy, analytics and prioritisation",33,43],["mech","Model mechanics: tokens, context, cost and latency",1,5],["ret","Retrieval: chunking, search by meaning, hybrid search",6,10],["eval","Evaluation: ground truth, judges, error analysis",11,15],["sys","Agents and systems: tools, context, structured output",16,20],["risk","Risk and governance: injection, controls, oversight",21,25],["prod","Product judgement: unit economics, vendors, AI specs",26,32],["del","Delivery: scoping, rollout, buying AI, incidents",44,47]]};
 function capEvidence(S) {
   const e = (S && S.capEv) || {}, pct = v => typeof v === 'number' && v >= 0 && v <= 100;
   const url = typeof e.url === 'string' && /^https:\/\/[a-z0-9-]+(\.[a-z0-9-]+)+(:\d+)?(\/[^\s<>"'`]*)?$/i.test(e.url) && e.url.length <= 300;
@@ -67639,8 +67687,25 @@ const defaults=()=>({done:{},notes:{},grades:{},marks:{},later:{},pred:[],card:{
   seen:{}     // one-time notes already shown, such as the "new: learning by questions" card
 });
 let S=defaults();
+/* A damaged backup or synced copy must not blank the pages: a part of the
+   wrong shape is left out, and empty entries are dropped. */
+function isMap(v){ return !!v&&typeof v==='object'&&!Array.isArray(v); }
+function badParts(data){
+  const d=defaults();
+  return Object.keys(data||{}).filter(k=>k in d&&(Array.isArray(d[k])?!Array.isArray(data[k]):isMap(d[k])?!isMap(data[k]):false));
+}
+function sound(data){
+  const out=Object.assign({},data), bad=badParts(out);
+  bad.forEach(k=>{delete out[k];});
+  Object.keys(out).forEach(k=>{
+    const v=out[k];
+    if(Array.isArray(v)) out[k]=v.filter(x=>x!=null);
+    else if(isMap(v)) out[k]=Object.fromEntries(Object.entries(v).filter(([,x])=>x!==null));
+  });
+  return out;
+}
 let raw0=null;
-try{const raw=localStorage.getItem(KEY); if(raw){raw0=JSON.parse(raw);S=Object.assign(S,raw0);}}catch(e){}
+try{const raw=localStorage.getItem(KEY); if(raw){raw0=JSON.parse(raw);S=Object.assign(S,sound(raw0));}}catch(e){}
 /* A first visit: week 1 starts on the Monday of this week, not on the course's
    own date. A device that has synced before, or that holds any progress, keeps
    the dates it has; signing in later brings an older record's dates back. The
@@ -67764,13 +67829,13 @@ addEventListener('hashchange',writeNow);
 function replace(data){
   const theme=S.theme;
   Object.keys(S).forEach(k=>{delete S[k];});
-  Object.assign(S, defaults(), data||{});
+  Object.assign(S, defaults(), sound(data||{}));
   if(theme && !data.theme) S.theme=theme;
   suspended=false;
   const u=S.updatedAt; delete S.updatedAt; lastBody=JSON.stringify(S); S.updatedAt=u;
   try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}
 }
-window.STORE={get S(){return S;}, save, flush:writeNow, suspend, replace, KEY};
+window.STORE={get S(){return S;}, save, flush:writeNow, suspend, replace, badParts, KEY};
 function flash(node){if(!node)return;node.classList.add('show');setTimeout(()=>node.classList.remove('show'),1400);}
 
 /* ---------------- language ----------------
@@ -67894,6 +67959,7 @@ function blocks(list){
        a network that blocks the frame. */
     else if(k==='embed'){
       const fr=h('iframe',{src:r[0],title:r[1]||'',loading:'lazy',referrerpolicy:'no-referrer',
+        sandbox:'allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-forms',
         allow:'clipboard-write',style:'height:'+(r[2]||600)+'px'});
       f.appendChild(h('figure',{class:'embed',id:/transformer-explainer/.test(r[0])?'explainer':null},[fr,h('figcaption',{},[h('span',{text:r[1]||''}),
         h('a',{href:r[0],target:'_blank',rel:'noopener',text:T('Open on its own')+' ↗'})])]));
@@ -70712,7 +70778,8 @@ function explainerCard(where){
       where==='labs'?null:h('a',{class:'btnlink',href:'#/labs#explainer',text:T('Open the Transformer Explainer')+' \u2192'}),
       h('a',{class:where==='labs'?'btnlink':'sm',href:'#/ch/a8#explainer',text:T('With its chapter: A8')+' \u2192'})])]);
   if(where==='labs') card.appendChild(h('figure',{class:'embed'},[
-    h('iframe',{src:url,title:'Transformer Explainer',loading:'lazy',referrerpolicy:'no-referrer',style:'height:640px'}),
+    h('iframe',{src:url,title:'Transformer Explainer',loading:'lazy',referrerpolicy:'no-referrer',style:'height:640px',
+      sandbox:'allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-forms'}),
     h('figcaption',{},[h('span',{text:'Transformer Explainer \u00b7 Polo Club of Data Science, Georgia Tech'}),
       h('a',{href:url,target:'_blank',rel:'noopener',text:T('Open on its own')+' \u2197'})])]));
   return card;
@@ -71017,39 +71084,6 @@ function pageLabs(){
    Every label is a plain phrase for what the page does, and the same phrase is
    the page's heading and its breadcrumb, so the name you click is the name you
    land on. */
-let railFocus=null, railOpen={};
-function railOutline(){
-  const eng=window.ENG, pp=eng.partProgress(S), cur=eng.currentChapter(S);
-  const hereId=(location.hash.match(/^#\/ch\/([^/#]+)/)||[])[1];
-  const hereCh=hereId&&byId[hereId];
-  const focus=hereCh?hereCh.part:(cur?cur.c.part:null);
-  /* Opening or closing a part is a choice about the part you are in; moving to
-     another part starts again from the part you are in. */
-  if(focus!==railFocus){ railFocus=focus; railOpen={}; }
-  const box=h('div',{class:'railsec railcourse'},[
-    h('h2',{text:T('The course')})]);
-  /* Folded by default (Dec 2026): the home shows this week, so the list of
-     every chapter waits until asked for. */
-  box.appendChild(h('button',{class:'railtog railall','aria-expanded':String(!!S.railAll),
-    onclick:()=>{S.railAll=!S.railAll;save();renderRail();}},(S.railAll?'\u25be ':'\u25b8 ')+T(S.railAll?'Hide the chapter list':'Browse all chapters')));
-  if(!S.railAll) return box;
-  pp.forEach(g=>{
-    const open=railOpen[g.n]!==undefined?railOpen[g.n]:g.n===focus;
-    box.appendChild(h('button',{class:'railpart'+(g.n===focus?' cur':'')+(g.complete?' done':''),
-      'aria-expanded':String(open),
-      onclick:()=>{railOpen[g.n]=!open;renderRail();}},[
-      h('span',{class:'rpc',text:open?'\u25be':'\u25b8'}),
-      h('span',{class:'rpt'},[h('b',{text:partLabel(g.part)}),' ',T(g.part.title)]),
-      h('span',{class:'rpp',text:g.done+'/'+g.total})]));
-    if(open) box.appendChild(h('ul',{class:'navlist railchs'},g.chs.map(c=>
-      h('li',{},[h('a',{href:'#/ch/'+c.id,title:c.num+'. '+T(c.title),
-        class:'rch'+(hereId===c.id?' on':'')},[
-        h('span',{class:'nnum',text:String(c.num)}),
-        h('span',{style:'flex:1',text:shortTitle(T(c.title))}),
-        S.done[c.id]?h('span',{class:'ndone',text:'\u2713'}):null])]))));
-  });
-  return box;
-}
 function renderRail(){
   const r=$('#rail');r.innerHTML='';
   /* the same one progress number as the learner home (Phase 5.1) */
