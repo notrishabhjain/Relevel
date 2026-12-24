@@ -10,11 +10,7 @@
    notification shade (android/.../FocusNotice.java), which opens the next step
    when tapped. Everything else works in a browser too. */
 window.FOCUS = (function(){
-const h=(t,a,c)=>{const e=document.createElement(t);
-  if(a)for(const k in a){if(k==='html')e.innerHTML=a[k];else if(k==='text')e.textContent=a[k];
-    else if(k.startsWith('on'))e.addEventListener(k.slice(2),a[k]);else if(a[k]!=null&&a[k]!==false)e.setAttribute(k,a[k]);}
-  if(c)(Array.isArray(c)?c:[c]).forEach(x=>{if(x!=null)e.appendChild(typeof x==='string'?document.createTextNode(x):x);});
-  return e;};
+const h=window.DOM.h;
 const S=()=>window.STORE.S;
 /* Reading never writes: an empty focus entry would count as unsent work in the
    shared progress record and hold back its sync. It joins the record on save. */

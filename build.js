@@ -30,6 +30,7 @@ const outBin = out;
 
 const css = read('src/styles.css');
 const js = [
+  'src/dom.js',
   'src/data/partA.js',
   'src/data/part1.js',
   'src/data/part2.js',

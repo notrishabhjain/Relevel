@@ -10,12 +10,7 @@
 (function () {
 'use strict';
 const L = window.LABS = window.LABS || {};
-const h = (t, a, c) => { const e = document.createElement(t);
-  for (const k in (a || {})) { const v = a[k]; if (v == null || v === false) continue;
-    if (k === 'text') e.textContent = v; else if (k === 'html') e.innerHTML = v;
-    else if (k.slice(0, 2) === 'on') e.addEventListener(k.slice(2), v); else e.setAttribute(k, v); }
-  (Array.isArray(c) ? c : c == null ? [] : [c]).forEach(x => { if (x != null) e.appendChild(typeof x === 'string' ? document.createTextNode(x) : x); });
-  return e; };
+const h=window.DOM.h;
 const SVG = 'http://www.w3.org/2000/svg';
 const s = (t, a, c) => { const e = document.createElementNS(SVG, t); for (const k in (a || {})) e.setAttribute(k, a[k]);
   (c || []).forEach(x => e.appendChild(typeof x === 'string' ? document.createTextNode(x) : x)); return e; };

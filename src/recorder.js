@@ -8,11 +8,7 @@
    Takes are kept in this browser (IndexedDB), never uploaded and never part of
    the progress that syncs. Download one to keep it elsewhere.              */
 window.RECORDER = (function(){
-const h=(t,a,c)=>{const e=document.createElement(t);
-  if(a)for(const k in a){if(k==='html')e.innerHTML=a[k];else if(k==='text')e.textContent=a[k];
-    else if(k.startsWith('on'))e.addEventListener(k.slice(2),a[k]);else if(a[k]!=null&&a[k]!==false)e.setAttribute(k,a[k]);}
-  if(c)(Array.isArray(c)?c:[c]).forEach(x=>{if(x)e.appendChild(typeof x==='string'?document.createTextNode(x):x);});
-  return e;};
+const h=window.DOM.h;
 const T=s=>window.T?window.T(s):s;
 const DB='aifz-takes';
 

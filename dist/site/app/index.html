@@ -2685,6 +2685,23 @@ html.aifz-app body.qplaying{padding-bottom:calc(var(--dk-h) + 9rem)!important}
 
 </style>
 <script>
+/* The page-building helper most modules share.
+     DOM.h(tag, attributes, children)
+   An attribute that is null or false is left out; 'on…' adds a listener,
+   'html' and 'text' set the content. Children that are empty are skipped. */
+window.DOM = {
+  h(t, a, c) {
+    const e = document.createElement(t);
+    if (a) for (const k in a) {
+      if (k === 'html') e.innerHTML = a[k]; else if (k === 'text') e.textContent = a[k];
+      else if (k.startsWith('on')) e.addEventListener(k.slice(2), a[k]);
+      else if (a[k] != null && a[k] !== false) e.setAttribute(k, a[k]);
+    }
+    if (c) (Array.isArray(c) ? c : [c]).forEach(x => { if (x) e.appendChild(typeof x === 'string' ? document.createTextNode(x) : x); });
+    return e;
+  }
+};
+
 /* Track A — Product foundations.
 
    From the Applied AI PM playbook (September 2026). The playbook's required
@@ -52156,11 +52173,7 @@ return { PROVIDERS, settings, set, forget, plan, request, mapModel, adapt, expla
    in this browser between visits, at /home/pyodide/files, which is where the
    code starts, so open("policy.txt") just works.                           */
 window.PY = (function(){
-const h=(t,a,c)=>{const e=document.createElement(t);
-  if(a)for(const k in a){if(k==='html')e.innerHTML=a[k];else if(k==='text')e.textContent=a[k];
-    else if(k.startsWith('on'))e.addEventListener(k.slice(2),a[k]);else if(a[k]!=null&&a[k]!==false)e.setAttribute(k,a[k]);}
-  if(c)(Array.isArray(c)?c:[c]).forEach(x=>{if(x)e.appendChild(typeof x==='string'?document.createTextNode(x):x);});
-  return e;};
+const h=window.DOM.h;
 const T=s=>window.T?window.T(s):s;
 const VERSION='0.27.7';
 const CDN='https://cdn.jsdelivr.net/pyodide/v'+VERSION+'/full/';
@@ -52899,11 +52912,7 @@ return { isPython, cell, bar, scratch, filesPanel, page, run, restore, restart, 
    the "give it to a chat assistant" steps happen now, and its batch mode marks
    a list of test messages, which is the course's first evaluation.          */
 window.PLAYGROUND = (function(){
-const h=(t,a,c)=>{const e=document.createElement(t);
-  if(a)for(const k in a){if(k==='html')e.innerHTML=a[k];else if(k==='text')e.textContent=a[k];
-    else if(k.startsWith('on'))e.addEventListener(k.slice(2),a[k]);else if(a[k]!=null&&a[k]!==false)e.setAttribute(k,a[k]);}
-  if(c)(Array.isArray(c)?c:[c]).forEach(x=>{if(x)e.appendChild(typeof x==='string'?document.createTextNode(x):x);});
-  return e;};
+const h=window.DOM.h;
 const T=s=>window.T?window.T(s):s;
 const L=()=>window.LLM;
 const store=()=>window.STORE;
@@ -53218,11 +53227,7 @@ return { connect, status, page, chat };
    `open("sheets/answer-key-v1.csv")` or `pandas.read_csv(...)` just works.
    Download CSV gives you the file to put in your repository.               */
 window.SHEETS = (function(){
-const h=(t,a,c)=>{const e=document.createElement(t);
-  if(a)for(const k in a){if(k==='html')e.innerHTML=a[k];else if(k==='text')e.textContent=a[k];
-    else if(k.startsWith('on'))e.addEventListener(k.slice(2),a[k]);else if(a[k]!=null&&a[k]!==false)e.setAttribute(k,a[k]);}
-  if(c)(Array.isArray(c)?c:[c]).forEach(x=>{if(x)e.appendChild(typeof x==='string'?document.createTextNode(x):x);});
-  return e;};
+const h=window.DOM.h;
 const T=s=>window.T?window.T(s):s;
 const store=()=>window.STORE;
 const all=()=>{ const s=store().S; s.sheets=s.sheets||{}; return s.sheets; };
@@ -53554,11 +53559,7 @@ return { page, panel, editor, evaluate, show, toCSV, fromCSV, files, slug, newAn
    Takes are kept in this browser (IndexedDB), never uploaded and never part of
    the progress that syncs. Download one to keep it elsewhere.              */
 window.RECORDER = (function(){
-const h=(t,a,c)=>{const e=document.createElement(t);
-  if(a)for(const k in a){if(k==='html')e.innerHTML=a[k];else if(k==='text')e.textContent=a[k];
-    else if(k.startsWith('on'))e.addEventListener(k.slice(2),a[k]);else if(a[k]!=null&&a[k]!==false)e.setAttribute(k,a[k]);}
-  if(c)(Array.isArray(c)?c:[c]).forEach(x=>{if(x)e.appendChild(typeof x==='string'?document.createTextNode(x):x);});
-  return e;};
+const h=window.DOM.h;
 const T=s=>window.T?window.T(s):s;
 const DB='aifz-takes';
 
@@ -55477,12 +55478,7 @@ window.LABS=LABS;
 (function () {
 'use strict';
 const L = window.LABS = window.LABS || {};
-const h = (t, a, c) => { const e = document.createElement(t);
-  for (const k in (a || {})) { const v = a[k]; if (v == null || v === false) continue;
-    if (k === 'text') e.textContent = v; else if (k === 'html') e.innerHTML = v;
-    else if (k.slice(0, 2) === 'on') e.addEventListener(k.slice(2), v); else e.setAttribute(k, v); }
-  (Array.isArray(c) ? c : c == null ? [] : [c]).forEach(x => { if (x != null) e.appendChild(typeof x === 'string' ? document.createTextNode(x) : x); });
-  return e; };
+const h=window.DOM.h;
 const SVG = 'http://www.w3.org/2000/svg';
 const s = (t, a, c) => { const e = document.createElementNS(SVG, t); for (const k in (a || {})) e.setAttribute(k, a[k]);
   (c || []).forEach(x => e.appendChild(typeof x === 'string' ? document.createTextNode(x) : x)); return e; };
@@ -60256,12 +60252,7 @@ return {takeSessionBackup, backupInfo, restoreBackup,
    request map moves with CSS, and stands still for reduced motion. */
 window.ATLASUI = (function () {
 'use strict';
-const h = (t, a, c) => { const e = document.createElement(t);
-  for (const k in (a || {})) { const v = a[k]; if (v == null || v === false) continue;
-    if (k === 'text') e.textContent = v; else if (k === 'html') e.innerHTML = v;
-    else if (k.slice(0, 2) === 'on') e.addEventListener(k.slice(2), v); else e.setAttribute(k, v); }
-  (Array.isArray(c) ? c : c == null ? [] : [c]).forEach(x => { if (x != null) e.appendChild(typeof x === 'string' ? document.createTextNode(x) : x); });
-  return e; };
+const h=window.DOM.h;
 const T = s => window.T ? window.T(s) : s;
 const A = () => window.ATLAS || { eras: [], passes: [], hops: [], chapters: {}, why: {}, labels: {} };
 const chs = () => window.CHAPTERS || [];
@@ -60411,12 +60402,7 @@ return { hub, pill, placeOf, passOf };
    S.played[lab] = time. Nothing here needs a network or a key. */
 window.PLAYUI = (function () {
 'use strict';
-const h = (t, a, c) => { const e = document.createElement(t);
-  for (const k in (a || {})) { const v = a[k]; if (v == null || v === false) continue;
-    if (k === 'text') e.textContent = v; else if (k === 'html') e.innerHTML = v;
-    else if (k.slice(0, 2) === 'on') e.addEventListener(k.slice(2), v); else e.setAttribute(k, v); }
-  (Array.isArray(c) ? c : c == null ? [] : [c]).forEach(x => { if (x != null) e.appendChild(typeof x === 'string' ? document.createTextNode(x) : x); });
-  return e; };
+const h=window.DOM.h;
 const T = s => window.T ? window.T(s) : s;
 const S = () => (window.STORE && window.STORE.S) || {};
 const save = () => { if (window.STORE) window.STORE.save(); };
@@ -62066,11 +62052,7 @@ return {skillMap, studySummary, dashboard, practice, practiceMenu, skills, skill
    (messages, levels) is kept in your progress record, so it follows you between
    devices when you are signed in. */
 window.TUTOR = (function(){
-const h=(t,a,c)=>{const e=document.createElement(t);
-  if(a)for(const k in a){if(k==='html')e.innerHTML=a[k];else if(k==='text')e.textContent=a[k];
-    else if(k.startsWith('on'))e.addEventListener(k.slice(2),a[k]);else if(a[k]!=null&&a[k]!==false)e.setAttribute(k,a[k]);}
-  if(c)(Array.isArray(c)?c:[c]).forEach(x=>{if(x!=null)e.appendChild(typeof x==='string'?document.createTextNode(x):x);});
-  return e;};
+const h=window.DOM.h;
 const S=()=>window.STORE.S, save=()=>window.STORE.save();
 const T=s=>(window.T?window.T(s):s);
 const KEEP=40;                                   // messages kept per chapter
@@ -62427,11 +62409,7 @@ return { card, panel, absorb, system, mapText, page, today, banner, know };
    notification shade (android/.../FocusNotice.java), which opens the next step
    when tapped. Everything else works in a browser too. */
 window.FOCUS = (function(){
-const h=(t,a,c)=>{const e=document.createElement(t);
-  if(a)for(const k in a){if(k==='html')e.innerHTML=a[k];else if(k==='text')e.textContent=a[k];
-    else if(k.startsWith('on'))e.addEventListener(k.slice(2),a[k]);else if(a[k]!=null&&a[k]!==false)e.setAttribute(k,a[k]);}
-  if(c)(Array.isArray(c)?c:[c]).forEach(x=>{if(x!=null)e.appendChild(typeof x==='string'?document.createTextNode(x):x);});
-  return e;};
+const h=window.DOM.h;
 const S=()=>window.STORE.S;
 /* Reading never writes: an empty focus entry would count as unsent work in the
    shared progress record and hold back its sync. It joins the record on save. */
@@ -62777,11 +62755,7 @@ return { matrix, svg };
    the work itself every time, so it cannot drift from it. The rules of the
    certificate are in src/data/cert.mjs, shared with the server. */
 window.REWARDS = (function(){
-const h=(t,a,c)=>{const e=document.createElement(t);
-  if(a)for(const k in a){if(k==='html')e.innerHTML=a[k];else if(k==='text')e.textContent=a[k];
-    else if(k.startsWith('on'))e.addEventListener(k.slice(2),a[k]);else if(a[k]!=null&&a[k]!==false)e.setAttribute(k,a[k]);}
-  if(c)(Array.isArray(c)?c:[c]).forEach(x=>{if(x!=null)e.appendChild(typeof x==='string'?document.createTextNode(x):x);});
-  return e;};
+const h=window.DOM.h;
 const S=()=>window.STORE.S, save=()=>window.STORE.save();
 const T=s=>(window.T?window.T(s):s);
 const C=()=>window.CERT;

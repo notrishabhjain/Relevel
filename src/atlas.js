@@ -12,12 +12,7 @@
    request map moves with CSS, and stands still for reduced motion. */
 window.ATLASUI = (function () {
 'use strict';
-const h = (t, a, c) => { const e = document.createElement(t);
-  for (const k in (a || {})) { const v = a[k]; if (v == null || v === false) continue;
-    if (k === 'text') e.textContent = v; else if (k === 'html') e.innerHTML = v;
-    else if (k.slice(0, 2) === 'on') e.addEventListener(k.slice(2), v); else e.setAttribute(k, v); }
-  (Array.isArray(c) ? c : c == null ? [] : [c]).forEach(x => { if (x != null) e.appendChild(typeof x === 'string' ? document.createTextNode(x) : x); });
-  return e; };
+const h=window.DOM.h;
 const T = s => window.T ? window.T(s) : s;
 const A = () => window.ATLAS || { eras: [], passes: [], hops: [], chapters: {}, why: {}, labels: {} };
 const chs = () => window.CHAPTERS || [];
