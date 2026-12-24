@@ -1875,6 +1875,11 @@ console.log('\n— what loads first, what may run, and the reminder —');
   await p.goto(B + '/app/#/focus'); await p.reload();
   await p.waitForFunction(() => /Sign in first|Reminders need|cannot show reminders/.test((document.querySelector('.fremind, .focuspage') || {}).textContent || ''), null, { timeout: 10000 });
   ok(true, 'the Focus page offers the reminder in a browser too, after sign-in');
+  // signed in, but with no service worker (blocked here): the box must still settle
+  await p.route('**/api/nudge*', r => r.fulfill({ json: { signedIn: true, known: false, key: 'AAAA' } }));
+  await p.reload();
+  await p.waitForFunction(() => /Reminders need|cannot show reminders/.test((document.querySelector('.fremind, .focuspage') || {}).textContent || ''), null, { timeout: 10000 });
+  ok(true, 'and says so, rather than checking for ever, where it cannot be set up');
   await cx.close();
 }
 

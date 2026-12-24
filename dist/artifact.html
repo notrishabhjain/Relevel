@@ -62573,13 +62573,20 @@ async function nudge(body, query){
   if(!r.ok) throw new Error('nudge '+r.status);
   return r.json();
 }
-const mySub=async()=>{ const reg=await navigator.serviceWorker.ready; return {reg, sub:await reg.pushManager.getSubscription()}; };
+/* `ready` never settles when no service worker could be registered, so give up after a while. */
+const mySub=async()=>{
+  const reg=await Promise.race([navigator.serviceWorker.ready, new Promise((_,no)=>setTimeout(()=>no(new Error('no service worker')),5000))]);
+  return {reg, sub:await reg.pushManager.getSubscription()};
+};
 function webReminderBox(){
   const box=h('div',{class:'fremind'}, h('p',{class:'dim small',text:T('Checking…')}));
   const say=(text,cls)=>h('p',{class:cls||'small dim',text});
   const draw=async note=>{
     let info, sub;
-    try{ ({sub}=await mySub()); info=await nudge(null, sub?'?endpoint='+encodeURIComponent(sub.endpoint):''); }
+    try{
+      info=await nudge();
+      if(info.signedIn){ ({sub}=await mySub()); if(sub) info=await nudge(null,'?endpoint='+encodeURIComponent(sub.endpoint)); }
+    }
     catch(e){ box.replaceChildren(say(T('Reminders need the hosted site and a connection.'))); return; }
     if(!info.signedIn){ box.replaceChildren(say(T('Sign in first, so the site knows where to send it.')), h('a',{href:'#/data',text:T('Sign in')+' \u2192'})); return; }
     const on=!!sub&&info.known;
