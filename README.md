@@ -445,7 +445,7 @@ src/
 │   ├── items1-8.js     265-item assessment bank
 │   ├── work.js         exercises with rubrics, 5 processes
 │   ├── part1-4.js      Chapters 0-20 (the library)
-│   ├── hing-*.js       the Hinglish reading layer, keyed on the English line
+│   ├── hing/           the Hinglish reading layer, keyed on the English line
 │   └── reference.js    Setup, glossary, vendor deck, LATER page, red-map nodes
 ├── engine.js           Mastery + decay, SM-2, calibration, session building
 ├── remote.js           Account-backed storage client

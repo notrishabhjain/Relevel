@@ -6,7 +6,7 @@
    rate, and every animation has a still version for reduced motion.
 
    Each lab is window.LABS[key] = {title, k, note, render(el)}. Titles and
-   notes render through T() (Hinglish in src/data/hing-rw-zz-p11-sims.js). */
+   notes render through T() (Hinglish in src/data/hing/). */
 (function () {
 'use strict';
 const L = window.LABS = window.LABS || {};

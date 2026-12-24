@@ -17,7 +17,7 @@
 
      node tools/sheet.mjs apply chapter:ch1 sheets/ch1.json
        replaces each changed English line in the chapter's source, and writes
-       the chapter's Hinglish to src/data/hing-rw-zz-simple-ch1.js, which loads
+       the chapter's Hinglish to src/data/hing/zz-ch1.js, which loads
        last and so wins over older translations of the same line.
 
    Then `node tools/hing-prune.mjs` removes translations whose English no
@@ -46,10 +46,9 @@ const rd = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
 function dataFiles() {
   const b = rd('build.js');
   const listed = [...b.matchAll(/'(src\/data\/[\w.-]+\.js)'/g)].map(m => m[1]);
-  const rw = fs.readdirSync(path.join(ROOT, 'src/data')).filter(f => /^hing-rw-.*\.js$/.test(f)).sort().map(f => 'src/data/' + f);
-  const at = listed.indexOf('src/data/hing-skills.js');
-  const order = [...listed.slice(0, at + 1), ...rw, ...listed.slice(at + 1)];
-  return [...new Set(order)];
+  const hing = fs.readdirSync(path.join(ROOT, 'src/data/hing')).filter(f => f.endsWith('.js')).sort().map(f => 'src/data/hing/' + f);
+  /* 'zz-' files written by `apply` sort last, so they win */
+  return [...new Set([...listed, ...hing])];
 }
 export function load() {
   const W = {};
@@ -297,7 +296,7 @@ function apply(spec, file) {
   }
 
   const slug = spec.replace(/[^a-z0-9]+/gi, '-').replace(/^-|-$/g, '').toLowerCase();
-  const hf = 'src/data/hing-rw-zz-simple-' + slug + '.js';
+  const hf = 'src/data/hing/zz-' + slug + '.js';
   const body = [...hi.entries()].map(([k, v]) => '  ' + encode(k) + ':\n    ' + encode(v) + ',').join('\n');
   fs.writeFileSync(path.join(ROOT, hf),
     `/* Hinglish for ${T.title} (${spec}), in simple words.\n   Written by tools/sheet.mjs apply; keyed on the English line. Loads last, so it wins. */\n` +
