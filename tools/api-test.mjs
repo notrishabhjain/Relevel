@@ -364,11 +364,15 @@ console.log('\n— the certificate —');
 }
 
 console.log('\n— bad input, and deleting an account —');
+cookie = '';
+await api('/api/dev/login?login=localdev');
 r = await api('/api/restore', { method: 'POST', headers: { 'content-type': 'application/json' }, body: '{' });
 ok(r.status === 400, 'malformed JSON is the caller’s fault, not a server error', r.status);
-r = await api('/api/me', { headers: { cookie: 'aifz_sess=%E0%A4' } });
-ok(r.status === 200, 'a garbled cookie reads as signed out', r.status);
 const mine = cookie;
+cookie = '';
+r = await api('/api/me', { headers: { cookie: 'aifz_sess=%E0%A4' } });
+ok(r.status === 200 && r.body.user === null, 'a garbled cookie reads as signed out', r.status);
+cookie = mine;
 await api('/api/dev/login?login=leaver');
 await api('/api/state', { method: 'PUT', body: { baseVersion: 0, data: { done: { ch1: 1 } } } });
 const theirs = cookie;
