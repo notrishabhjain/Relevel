@@ -94,8 +94,25 @@ const defaults=()=>({done:{},notes:{},grades:{},marks:{},later:{},pred:[],card:{
   seen:{}     // one-time notes already shown, such as the "new: learning by questions" card
 });
 let S=defaults();
+/* A damaged backup or synced copy must not blank the pages: a part of the
+   wrong shape is left out, and empty entries are dropped. */
+function isMap(v){ return !!v&&typeof v==='object'&&!Array.isArray(v); }
+function badParts(data){
+  const d=defaults();
+  return Object.keys(data||{}).filter(k=>k in d&&(Array.isArray(d[k])?!Array.isArray(data[k]):isMap(d[k])?!isMap(data[k]):false));
+}
+function sound(data){
+  const out=Object.assign({},data), bad=badParts(out);
+  bad.forEach(k=>{delete out[k];});
+  Object.keys(out).forEach(k=>{
+    const v=out[k];
+    if(Array.isArray(v)) out[k]=v.filter(x=>x!=null);
+    else if(isMap(v)) out[k]=Object.fromEntries(Object.entries(v).filter(([,x])=>x!==null));
+  });
+  return out;
+}
 let raw0=null;
-try{const raw=localStorage.getItem(KEY); if(raw){raw0=JSON.parse(raw);S=Object.assign(S,raw0);}}catch(e){}
+try{const raw=localStorage.getItem(KEY); if(raw){raw0=JSON.parse(raw);S=Object.assign(S,sound(raw0));}}catch(e){}
 /* A first visit: week 1 starts on the Monday of this week, not on the course's
    own date. A device that has synced before, or that holds any progress, keeps
    the dates it has; signing in later brings an older record's dates back. The
@@ -219,13 +236,13 @@ addEventListener('hashchange',writeNow);
 function replace(data){
   const theme=S.theme;
   Object.keys(S).forEach(k=>{delete S[k];});
-  Object.assign(S, defaults(), data||{});
+  Object.assign(S, defaults(), sound(data||{}));
   if(theme && !data.theme) S.theme=theme;
   suspended=false;
   const u=S.updatedAt; delete S.updatedAt; lastBody=JSON.stringify(S); S.updatedAt=u;
   try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}
 }
-window.STORE={get S(){return S;}, save, flush:writeNow, suspend, replace, KEY};
+window.STORE={get S(){return S;}, save, flush:writeNow, suspend, replace, badParts, KEY};
 function flash(node){if(!node)return;node.classList.add('show');setTimeout(()=>node.classList.remove('show'),1400);}
 
 /* ---------------- language ----------------
@@ -349,6 +366,7 @@ function blocks(list){
        a network that blocks the frame. */
     else if(k==='embed'){
       const fr=h('iframe',{src:r[0],title:r[1]||'',loading:'lazy',referrerpolicy:'no-referrer',
+        sandbox:'allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-forms',
         allow:'clipboard-write',style:'height:'+(r[2]||600)+'px'});
       f.appendChild(h('figure',{class:'embed',id:/transformer-explainer/.test(r[0])?'explainer':null},[fr,h('figcaption',{},[h('span',{text:r[1]||''}),
         h('a',{href:r[0],target:'_blank',rel:'noopener',text:T('Open on its own')+' ↗'})])]));
@@ -3167,7 +3185,8 @@ function explainerCard(where){
       where==='labs'?null:h('a',{class:'btnlink',href:'#/labs#explainer',text:T('Open the Transformer Explainer')+' \u2192'}),
       h('a',{class:where==='labs'?'btnlink':'sm',href:'#/ch/a8#explainer',text:T('With its chapter: A8')+' \u2192'})])]);
   if(where==='labs') card.appendChild(h('figure',{class:'embed'},[
-    h('iframe',{src:url,title:'Transformer Explainer',loading:'lazy',referrerpolicy:'no-referrer',style:'height:640px'}),
+    h('iframe',{src:url,title:'Transformer Explainer',loading:'lazy',referrerpolicy:'no-referrer',style:'height:640px',
+      sandbox:'allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-forms'}),
     h('figcaption',{},[h('span',{text:'Transformer Explainer \u00b7 Polo Club of Data Science, Georgia Tech'}),
       h('a',{href:url,target:'_blank',rel:'noopener',text:T('Open on its own')+' \u2197'})])]));
   return card;
@@ -3472,39 +3491,6 @@ function pageLabs(){
    Every label is a plain phrase for what the page does, and the same phrase is
    the page's heading and its breadcrumb, so the name you click is the name you
    land on. */
-let railFocus=null, railOpen={};
-function railOutline(){
-  const eng=window.ENG, pp=eng.partProgress(S), cur=eng.currentChapter(S);
-  const hereId=(location.hash.match(/^#\/ch\/([^/#]+)/)||[])[1];
-  const hereCh=hereId&&byId[hereId];
-  const focus=hereCh?hereCh.part:(cur?cur.c.part:null);
-  /* Opening or closing a part is a choice about the part you are in; moving to
-     another part starts again from the part you are in. */
-  if(focus!==railFocus){ railFocus=focus; railOpen={}; }
-  const box=h('div',{class:'railsec railcourse'},[
-    h('h2',{text:T('The course')})]);
-  /* Folded by default (Dec 2026): the home shows this week, so the list of
-     every chapter waits until asked for. */
-  box.appendChild(h('button',{class:'railtog railall','aria-expanded':String(!!S.railAll),
-    onclick:()=>{S.railAll=!S.railAll;save();renderRail();}},(S.railAll?'\u25be ':'\u25b8 ')+T(S.railAll?'Hide the chapter list':'Browse all chapters')));
-  if(!S.railAll) return box;
-  pp.forEach(g=>{
-    const open=railOpen[g.n]!==undefined?railOpen[g.n]:g.n===focus;
-    box.appendChild(h('button',{class:'railpart'+(g.n===focus?' cur':'')+(g.complete?' done':''),
-      'aria-expanded':String(open),
-      onclick:()=>{railOpen[g.n]=!open;renderRail();}},[
-      h('span',{class:'rpc',text:open?'\u25be':'\u25b8'}),
-      h('span',{class:'rpt'},[h('b',{text:partLabel(g.part)}),' ',T(g.part.title)]),
-      h('span',{class:'rpp',text:g.done+'/'+g.total})]));
-    if(open) box.appendChild(h('ul',{class:'navlist railchs'},g.chs.map(c=>
-      h('li',{},[h('a',{href:'#/ch/'+c.id,title:c.num+'. '+T(c.title),
-        class:'rch'+(hereId===c.id?' on':'')},[
-        h('span',{class:'nnum',text:String(c.num)}),
-        h('span',{style:'flex:1',text:shortTitle(T(c.title))}),
-        S.done[c.id]?h('span',{class:'ndone',text:'\u2713'}):null])]))));
-  });
-  return box;
-}
 function renderRail(){
   const r=$('#rail');r.innerHTML='';
   /* the same one progress number as the learner home (Phase 5.1) */

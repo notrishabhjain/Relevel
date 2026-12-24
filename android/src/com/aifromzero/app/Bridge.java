@@ -50,6 +50,20 @@ final class Bridge {
         FocusNotice.clear(activity);
     }
 
+    /** The daily reminder: a time of day, or an hour below zero to turn it off. */
+    @JavascriptInterface
+    public void reminder(String tok, int hour, int minute) {
+        if (!token.equals(tok)) return;
+        if (hour < 0) Reminder.off(activity);
+        else Reminder.set(activity, hour, minute);
+    }
+
+    /** "HH:MM" when the daily reminder is set, otherwise empty. */
+    @JavascriptInterface
+    public String reminderState() {
+        return Reminder.state(activity);
+    }
+
     /** "on", "off" (blocked in the phone's settings) or "ask" (Android 13+, not asked yet). */
     @JavascriptInterface
     public String notifyState() {

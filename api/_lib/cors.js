@@ -11,7 +11,7 @@ export function cors(req, res) {
     res.setHeader('access-control-allow-origin', o);
     res.setHeader('vary', 'Origin');
     res.setHeader('access-control-allow-headers', 'authorization, content-type, x-aifz');
-    res.setHeader('access-control-allow-methods', 'GET, POST, PUT, OPTIONS');
+    res.setHeader('access-control-allow-methods', 'GET, POST, PUT, DELETE, OPTIONS');
     res.setHeader('access-control-max-age', '600');
   }
   if (req.method === 'OPTIONS') { res.statusCode = 204; res.end(); return true; }

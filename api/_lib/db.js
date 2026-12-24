@@ -45,15 +45,20 @@ function ownsExistingRows() {
   return role() !== 'preview';
 }
 
+/* Check the database server's certificate where it is signed by a public
+   authority (Neon, which Vercel Postgres uses), or when DATABASE_TLS_VERIFY=1.
+   Some hosts sign their own; there the connection is encrypted only. */
+export function verifyTls(cs) {
+  if (process.env.DATABASE_TLS_VERIFY === '1') return true;
+  try { return new URL(cs).hostname.endsWith('.neon.tech'); } catch { return false; }
+}
 function getPool() {
   if (pool) return pool;
   const cs = connectionString();
   if (!cs) throw new Error('no_database');
   pool = new pg.Pool({
     connectionString: cs,
-    /* Managed Postgres uses certificates a serverless runtime does not carry a
-       root for; the connection is still TLS-encrypted. */
-    ssl: /sslmode=disable/.test(cs) ? false : { rejectUnauthorized: false },
+    ssl: /sslmode=disable/.test(cs) ? false : { rejectUnauthorized: verifyTls(cs) },
     max: 1,                       // one socket per warm function instance
     idleTimeoutMillis: 10_000,
     connectionTimeoutMillis: 8_000
@@ -185,7 +190,10 @@ export async function defaults() {
 export function ready() {
   if (readyPromise) return readyPromise;
   readyPromise = (async () => {
-    await getPool().query(SCHEMA);
+    /* A preview shares the live database: it sets up an empty one, but never
+       changes the tables of one that already has them. */
+    const there = !ownsExistingRows() && (await query(`SELECT to_regclass('public.content') AS t`))[0].t;
+    if (!there) await getPool().query(SCHEMA);
     const d = await defaults();
     const rows = await query('SELECT kind, version, updated_by, defaults_hash FROM content');
     const have = new Map(rows.map(r => [r.kind, r]));

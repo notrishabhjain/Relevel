@@ -1270,6 +1270,18 @@ console.log('\n— listen, hands-free: the route as one playlist —');
   await q.getByText(/Download week/).click();
   const calls = await q.evaluate(() => window.__calls.map(c => c[0]));
   ok(calls.includes('prev') && calls.includes('download'), 'the buttons drive the phone’s player, and a week can be kept for offline', calls.join());
+  await q.evaluate(() => { let at = ''; window.AIFZAndroid.reminder = (t, h, m) => { window.__calls.push(['reminder', h, m]); at = h < 0 ? '' : String(h).padStart(2, '0') + ':' + String(m).padStart(2, '0'); };
+    window.AIFZAndroid.reminderState = () => at; });
+  await boot(q, '#/focus');
+  await q.getByRole('button', { name: 'Remind me daily' }).click();
+  await q.waitForTimeout(600);
+  ok(await q.evaluate(() => window.__calls.some(c => c[0] === 'reminder' && c[1] === 12 && c[2] === 0)) && /every day at 12:00/.test(await text(q, '.fremind')), 'a daily reminder is set from the Focus page, at noon unless changed', await text(q, '.fremind'));
+  const damaged = await q.evaluate(() => { try { window.SYNC.importText(JSON.stringify({ done: null, sk: [1] })); return 'taken'; } catch (e) { return e.message; } });
+  ok(/damaged/.test(damaged), 'a damaged backup is refused', damaged);
+  await q.evaluate(() => localStorage.setItem('aifz2027', JSON.stringify({ att: 'x', cp: null, done: null, sheets: { a: null } })));
+  await a.ctx.addInitScript(() => {});
+  await boot(q, '#/ch/a1');
+  ok((await q.evaluate(() => document.querySelector('#main').innerText.length)) > 500, 'a damaged stored record does not blank the page');
   await a.ctx.close();
 }
 

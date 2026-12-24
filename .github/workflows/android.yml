@@ -17,8 +17,10 @@ on:
   pull_request:
   workflow_dispatch:
 
+# Pull requests build and test with read access only, signed with a throwaway
+# key. Only the job that publishes from main may write.
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: android-${{ github.ref }}
@@ -32,7 +34,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
-      - run: npm install --no-audit --no-fund
+      - run: npm ci --no-audit --no-fund
       - name: Android build tools (Ubuntu's own packages, the same as on a laptop)
         run: |
           # Ubuntu's mirror is sometimes slow or unreachable from the runners (see
@@ -54,6 +56,8 @@ jobs:
           # the site the app signs in to and syncs with; leave unset for the default address
           SITE_ORIGIN: ${{ vars.SITE_ORIGIN }}
       - name: Signing key
+        # the real key is for what is on main; nothing unmerged ever sees it
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         env:
           KS_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
           KS_PASS: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
@@ -82,8 +86,19 @@ jobs:
             build/ai-from-zero.apk
             build/ai-from-zero.json
           retention-days: 30
+  release:
+    needs: apk
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: ai-from-zero-apk
+          path: build
       - name: Publish the release
-        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

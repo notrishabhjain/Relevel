@@ -21,7 +21,7 @@ export default async function handler(req, res) {
       await ready();
       dbOk = true;
       content = await serving();
-    } catch (e) { why = e.message; }
+    } catch (e) { console.error('health', e && e.message); why = 'unavailable'; }  // details stay in the server log
   }
   send(res, 200, {
     ok: true, deployment: role(), database: hasDb, dbReady: dbOk, dbError: why,

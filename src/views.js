@@ -25,10 +25,6 @@ function phead(eyebrow,title,sub){
 function meter(v,cls){
   return h('span',{class:'meter'},[h('i',{class:cls||'',style:'width:'+Math.max(2,v)+'%'})]);
 }
-function lvlPill(m,n){
-  const L=E().levelOf(m);
-  return h('span',{class:'pill lv'+L, text:n?LN()[L]:'L'+L});
-}
 
 /* ---------------- resume, and coming back ---------------- */
 function resumePanel(st, eng){
@@ -1304,7 +1300,11 @@ function accountPanel(){
         }},'Restore'))]))));
       histBox.appendChild(h('div',{class:'tblwrap',style:'margin-top:.8rem'},t));
     }},'Show server history'),
-    h('button',{onclick:async()=>{ await R.logout(); location.reload(); }},'Sign out')]));
+    h('button',{onclick:async()=>{ await R.logout(); location.reload(); }},'Sign out'),
+    h('button',{class:'danger',onclick:async()=>{
+      if(!confirm(window.T('Delete your account on the server? Saved progress, its history and your certificate are removed for good. The copy on this device stays.'))) return;
+      const ok=await R.deleteAccount();
+      if(ok) location.reload(); else alert(window.T('Could not delete. Check your connection and try again.')); }},window.T('Delete my server data'))]));
   box.appendChild(histBox);
   box.appendChild(h('p',{class:'labnote',html:
     'Progress is saved to your account a couple of seconds after each change, and again as you leave the page. '+

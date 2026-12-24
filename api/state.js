@@ -38,12 +38,17 @@ export default guard(async (req, res, user) => {
 
   const next = version + 1, t = Date.now();
   const dev = typeof device === 'string' ? device.slice(0, 60) : null;
-  if (cur) {
-    await query('UPDATE progress SET version=$1, updated_at=$2, device=$3, data=$4 WHERE user_id=$5',
-      [next, t, dev, serialized, user.id]);
-  } else {
-    await query('INSERT INTO progress (user_id,version,updated_at,device,data) VALUES ($1,$2,$3,$4,$5)',
+  /* The write names the version it replaces, so two saves at the same moment
+     cannot both win: the second finds nothing to change. */
+  const wrote = cur
+    ? await query('UPDATE progress SET version=$1, updated_at=$2, device=$3, data=$4 WHERE user_id=$5 AND version=$6 RETURNING version',
+      [next, t, dev, serialized, user.id, version])
+    : await query('INSERT INTO progress (user_id,version,updated_at,device,data) VALUES ($1,$2,$3,$4,$5) ON CONFLICT (user_id) DO NOTHING RETURNING version',
       [user.id, next, t, dev, serialized]);
+  if (!wrote.length) {
+    const now = (await query('SELECT version, updated_at, data FROM progress WHERE user_id = $1', [user.id]))[0];
+    return send(res, 409, { error: 'version_conflict', version: now ? now.version : 0,
+      updatedAt: now ? Number(now.updated_at) : 0, data: now ? now.data : null });
   }
   await query('INSERT INTO progress_history (user_id,version,saved_at,device,data) VALUES ($1,$2,$3,$4,$5)',
     [user.id, next, t, dev, serialized]);

@@ -80,6 +80,7 @@ public final class MainActivity extends Activity {
         else if (saved == null || web.getUrl() == null) web.loadUrl(Paths.HOME);
         /* the focus card comes back if it was swiped away */
         FocusNotice.restore(this);
+        Reminder.schedule(this);
     }
 
     /* A tap on the focus card while the app is open: go to the step it names. */

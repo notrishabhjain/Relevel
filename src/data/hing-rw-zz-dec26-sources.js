@@ -1819,5 +1819,15 @@ Object.assign(window.HING = window.HING || {}, {
  "Yourself and this course. There is no wrong answer.": "Apne aur is course ke baare mein. Koi jawab galat nahi.",
  "Your task": "Aapka kaam",
  "What to write about": "Kiske baare mein likhna hai",
- "Short, rough notes are enough.": "Chhote, kachche notes kaafi hain."
+ "Short, rough notes are enough.": "Chhote, kachche notes kaafi hain.",
+ "Reminder time": "Reminder ka samay",
+ "You will be reminded every day at {t}.": "Aapko har din {t} baje yaad dilaya jayega.",
+ "No reminder is set.": "Koi reminder set nahi hai.",
+ "Remind me daily": "Mujhe roz yaad dilayein",
+ "Set a daily reminder": "Roz ka reminder lagayein",
+ "Daily reminder": "Roz ka reminder",
+ "One notification a day at the time you choose. It works without the internet.": "Aapke chune hue samay par din mein ek notification. Yeh bina internet ke chalta hai.",
+ "Delete your account on the server? Saved progress, its history and your certificate are removed for good. The copy on this device stays.": "Server se apna account mitayein? Save ki hui progress, uska itihaas aur certificate hamesha ke liye hat jayenge. Is device wali copy bani rahegi.",
+ "Could not delete. Check your connection and try again.": "Mita nahi paye. Apna connection jaanch kar phir koshish kijiye.",
+ "Delete my server data": "Mera server data mitayein"
 });

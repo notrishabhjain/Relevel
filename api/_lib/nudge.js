@@ -114,7 +114,6 @@ export async function pushEach(rows, fetcher) {
   }
   return { sent: statuses.filter(c => c >= 200 && c < 300).length, statuses };
 }
-export async function pushMany(rows, fetcher) { return (await pushEach(rows, fetcher)).sent; }
 
 /* What the last scheduled run did, so the bell can show it. */
 async function logRun(entry) {

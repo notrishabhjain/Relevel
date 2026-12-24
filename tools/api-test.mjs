@@ -363,6 +363,26 @@ console.log('\n— the certificate —');
   ok(r.status === 405, 'a credential cannot be changed through its public id', r.status);
 }
 
+console.log('\n— bad input, and deleting an account —');
+r = await api('/api/restore', { method: 'POST', headers: { 'content-type': 'application/json' }, body: '{' });
+ok(r.status === 400, 'malformed JSON is the caller’s fault, not a server error', r.status);
+r = await api('/api/me', { headers: { cookie: 'aifz_sess=%E0%A4' } });
+ok(r.status === 200, 'a garbled cookie reads as signed out', r.status);
+const mine = cookie;
+await api('/api/dev/login?login=leaver');
+await api('/api/state', { method: 'PUT', body: { baseVersion: 0, data: { done: { ch1: 1 } } } });
+const theirs = cookie;
+r = await api('/api/me', { method: 'DELETE', headers: { 'x-aifz': '' } });
+ok(r.status === 403, 'deleting an account needs the site header', r.status);
+r = await api('/api/me', { method: 'DELETE' });
+ok(r.status === 200, 'an account can be deleted', r.status);
+cookie = theirs;
+r = await api('/api/state');
+ok(r.status === 401, 'its session and progress are gone with it', r.status);
+cookie = mine;
+r = await api('/api/state');
+ok(r.status === 200 && r.body.version > 0, 'nobody else’s progress is touched', r.body && r.body.version);
+
 await api('/api/auth/logout', { method: 'POST' });
 r = await api('/api/me');
 ok(r.body.user === null, 'the session is gone after logout', r.body);
