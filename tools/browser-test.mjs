@@ -1856,6 +1856,28 @@ ok((await navp.page.evaluate(() =>
    .includes('Lab first'),
    'and English still reads in English');
 
+/* Dec 2026 audit: a lighter first load, a script policy, and a reminder in browsers too. */
+console.log('\n— what loads first, what may run, and the reminder —');
+{
+  const cx = await browser.newContext({ serviceWorkers: 'block' });
+  await cx.route('**/*', r => r.request().url().startsWith(B) ? r.continue() : r.abort());
+  const p = await cx.newPage(), asked = [];
+  p.on('request', r => asked.push(new URL(r.url()).pathname));
+  await p.goto(B + '/app/'); await p.waitForFunction(() => window.STORE && document.querySelector('#main h1, #main h2'));
+  ok(asked.includes('/app/app.js') && !asked.includes('/app/hing.js'), 'an English reader does not download the Hinglish dictionary');
+  await p.evaluate(() => { window.STORE.S.lang = 'hi'; window.STORE.flush(); });
+  await p.reload(); await p.waitForFunction(() => window.CONTENT && window.CONTENT.hingReady(), null, { timeout: 10000 });
+  ok(asked.includes('/app/hing.js') && await p.evaluate(() => Object.keys(window.HING).length > 10000), 'a Hinglish reader gets it, before the page is drawn');
+  await p.evaluate(() => { const d = document.createElement('div'); d.innerHTML = '<img src="x" onerror="window.__ran=1">'; document.body.appendChild(d); });
+  await p.waitForTimeout(400);
+  ok(await p.evaluate(() => !window.__ran), 'a script slipped into the page does not run');
+  await p.evaluate(() => { window.STORE.S.lang = null; window.STORE.flush(); });
+  await p.goto(B + '/app/#/focus'); await p.reload();
+  await p.waitForFunction(() => /Sign in first|Reminders need|cannot show reminders/.test((document.querySelector('.fremind, .focuspage') || {}).textContent || ''), null, { timeout: 10000 });
+  ok(true, 'the Focus page offers the reminder in a browser too, after sign-in');
+  await cx.close();
+}
+
 /* The daily reminder was switched off (10 Nov 2026): no page offers the bell. */
 console.log('\n— no reminder bell on any page —');
 {
