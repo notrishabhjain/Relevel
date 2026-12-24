@@ -2626,6 +2626,7 @@ button.primary,.btnlink,a.btnlink,.lnext,.lfinish,.tr-go,.nbgo,.lnav .lnext,.lna
 .cpk{font-family:var(--sans)!important;text-transform:none!important;letter-spacing:0!important;font-size:.8rem!important;font-weight:600;border-radius:99px;padding:.15rem .7rem}
 .cphead{align-items:center}.cpn{font-size:.82rem;color:var(--ink-2)}
 .askwho{font-size:.82rem;padding:.2rem .7rem;border-radius:99px;background:var(--sunk);color:var(--ink)}
+.asklbl{font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-2);margin:.2rem 0 .15rem}.askshare{font-size:.95rem;color:var(--ink-2);border-left:3px solid var(--line);padding-left:.7rem;margin:0 0 .8rem}
 .askbg{color:var(--ink-2);font-size:.98rem;margin:0 0 .6rem}.ask .cpq{font-weight:600;font-size:1.08rem;color:var(--ink)}
 .askf{display:grid;gap:.9rem;margin:.6rem 0}label.wrl{display:grid;gap:.3rem;margin:0;font:inherit;text-transform:none;letter-spacing:0;color:var(--ink)}
 .wrn{font:600 .92rem/1.4 var(--sans)}.askf textarea{width:100%;margin:0;font:1rem/1.5 var(--sans);min-height:2.9rem}

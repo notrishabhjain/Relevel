@@ -23,6 +23,13 @@ function h(t,a,k){const e=document.createElement(t);if(a)for(const x in a){const
 const ABOUT={project:['Your project','Bharat Privacy Guard'], career:['About you','Your own work, before this course'],
   'case':['Practice case','The facts are given'], known:['A product you know','Any one you have used'],
   practice:['Practice','An idea of your own'], course:['About this course','How you will learn']};
+/* what the reader is expected to write about, said the same way under every question */
+const SHARE={'career':'Your own work, from any job. It does not have to be about AI. Leave out names and anything confidential.',
+  'project':'Bharat Privacy Guard, your course project that finds private details in messages. No work experience is needed; a sensible guess is fine.',
+  'case':'The situation described here, not your own life. Everything you need is on this page.',
+  'known':'An AI tool or product you have used or seen. No technical knowledge is needed.',
+  'practice':'Any real problem you have seen, at work or in daily life. It is only practice, so pick freely.',
+  'course':'Yourself and this course. There is no wrong answer.'};
 const strip=x=>String(x||'').replace(/<[^>]+>/g,'');
 const rec=id=>(S().cp||{})[id]||{};
 /* an answer written before the box had fields goes into the first one, whole */
@@ -64,7 +71,9 @@ function ask(o,onSaved){
   const box=h('div',{class:'cp cp-try ask',id:'ask-'+o.id});
   box.appendChild(h('div',{class:'cphead'},[h('span',{class:'cpk'},T('Write it')),h('span',{class:'cpn'},(o.mins?T('about {m} min').replace('{m}',o.mins)+' \u00b7 ':'')+T('not scored')),about(o)]));
   if(o.bg) box.appendChild(h('div',{class:'prose askbg',html:T(o.bg)}));
+  box.appendChild(h('p',{class:'asklbl'},T('Your task')));
   box.appendChild(h('div',{class:'prose cpq',html:T(o.task)}));
+  if(SHARE[o.about]) box.appendChild(h('p',{class:'askshare'},[h('b',{},T('What to write about')+': '),h('span',{},T(SHARE[o.about])+' '+T('Short, rough notes are enough.'))]));
   const row=h('div',{class:'cprow'});
   const show=o.after?h('button',{class:'sm',type:'button'},T('Compare with a strong answer')):null;
   const gate=n=>{ if(!show) return; const ok=n>=Math.min(o.min||15,40); show.disabled=!ok; show.title=ok?'':T('Write your own answer first.'); };

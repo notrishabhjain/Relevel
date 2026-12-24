@@ -290,7 +290,7 @@
    ],
    [
     "try",
-    {"id": "ch215-fix", "mins": 6, "min": 60, "about": "project", "log": "How to fix the model", "bg": "Your notebook shows where the model still falls short on Bharat Privacy Guard. There are four possible fixes.", "task": "Pick one weak spot and choose its fix.", "f": [["Where it falls short"], ["The fix", "Better prompt, retrieval, tuning or a smaller model"], ["Why this one"]], "after": "A strong answer names the kind of problem. Missing or changing facts point to retrieval. A steady format or tone points to tuning, and only after a better prompt failed. Cost or speed at scale points to distillation."}
+    {"id": "ch215-fix", "mins": 6, "min": 60, "about": "project", "log": "How to fix the model", "bg": "You have just learned that training shapes habits, while changing facts are better looked up. Now take one weak spot from your project notebook and choose how to fix it.", "task": "Pick one weak spot and choose its fix.", "f": [["Where it falls short"], ["The fix", "Better prompt, retrieval, tuning or a smaller model"], ["Why this one"]], "after": "A strong answer names the kind of problem. Missing or changing facts point to retrieval. A steady format or tone points to tuning, and only after a better prompt failed. Cost or speed at scale points to distillation."}
    ],
    [
     "h",
@@ -533,7 +533,7 @@
    ],
    [
     "try",
-    {"id": "ch225-host", "mins": 8, "min": 60, "about": "project", "bg": "You could rent a GPU and run the model yourself, or keep paying for an API. The calculator above gives you both prices.", "task": "Fill in the calculator for Bharat Privacy Guard and write the result.", "f": [["Requests a day, and tokens for each"], ["Our own GPU: ₹ per million tokens, and % of the day busy"], ["API: ₹ per million tokens"], ["My choice"]], "after": "A strong answer shows the busy share. Most early products are busy for minutes a day, so the API wins on cost. Hosting needs a reason beyond price, such as data that must stay inside, written down."}
+    {"id": "ch225-host", "mins": 8, "min": 60, "about": "project", "bg": "You have just read that hosting your own model is cheap only when the machine stays busy. Use the calculator above to see which is cheaper for your project.", "task": "Fill in the calculator for Bharat Privacy Guard and write the result.", "f": [["Requests a day, and tokens for each"], ["Our own GPU: ₹ per million tokens, and % of the day busy"], ["API: ₹ per million tokens"], ["My choice"]], "after": "A strong answer shows the busy share. Most early products are busy for minutes a day, so the API wins on cost. Hosting needs a reason beyond price, such as data that must stay inside, written down."}
    ],
    ["h", "When the model runs on the phone"],
    ["p", "There is a third place to run a model: on the user’s own device. This is <strong>on-device AI</strong>, also called edge AI. The words never leave the phone. It works with no signal. And you pay nothing for each call."],
@@ -901,7 +901,7 @@
    ],
    [
     "try",
-    {"id": "ch265-runs", "mins": 6, "min": 60, "about": "project", "bg": "Your agent is ready in the notebook. Send it three messages of your own and watch where it stops.", "task": "For each message, write the steps it took and why it stopped.", "f": [["A plain message"], ["A message with two numbers"], ["A message that asks for a tool it does not have"]], "after": "A strong answer names the limit that stopped each run: finish, a refusal, or the step budget. If a run stopped on the budget, the stand-in looped. A real model can do the same, which is why the budget exists."}
+    {"id": "ch265-runs", "mins": 6, "min": 60, "about": "project", "bg": "You have just built an agent loop with a step limit. Now send it three messages of your own and watch where each run stops.", "task": "For each message, write the steps it took and why it stopped.", "f": [["A plain message"], ["A message with two numbers"], ["A message that asks for a tool it does not have"]], "after": "A strong answer names the limit that stopped each run: finish, a refusal, or the step budget. If a run stopped on the budget, the stand-in looped. A real model can do the same, which is why the budget exists."}
    ],
    [
     "h",
@@ -1178,7 +1178,7 @@
    ],
    [
     "try",
-    {"id": "ch268-ux", "mins": 8, "min": 60, "about": "project", "bg": "Your agent can do several things for a user. Some can be undone, and some cannot. The screen should treat them differently.", "task": "Sort the agent’s actions into three groups.", "f": [["Just show it", "It only reads, nothing changes"], ["Offer undo", "It can be put back for a while"], ["Ask first", "It can never be taken back"], ["The one notice when it needs a person"]], "after": "A strong answer asks first only for what cannot be taken back, and puts the exact text or amount on that card. It never offers undo on a sent message. Its one notice names the decision, the deadline, and what happens if nobody answers."}
+    {"id": "ch268-ux", "mins": 8, "min": 60, "about": "project", "bg": "You have just read how an agent should show its work and ask before risky steps. Decide which of your agent’s actions need asking.", "task": "Sort the agent’s actions into three groups.", "f": [["Just show it", "It only reads, nothing changes"], ["Offer undo", "It can be put back for a while"], ["Ask first", "It can never be taken back"], ["The one notice when it needs a person"]], "after": "A strong answer asks first only for what cannot be taken back, and puts the exact text or amount on that card. It never offers undo on a sent message. Its one notice names the decision, the deadline, and what happens if nobody answers."}
    ],
    [
     "h",
