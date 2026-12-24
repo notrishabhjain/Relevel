@@ -546,6 +546,10 @@ const CRUMB={'':'Today','tutor':'AI tutor','new':'What’s new','focus':'Focus',
   'notebook':'My notes','later':'Not yet \u2014 what to ignore for now','progress':'Where you are'};
 
 function route(){
+  /* Hinglish arrives on demand: fetch it, then draw the page again in it */
+  const C=window.CONTENT;
+  if(C&&!C.hingReady()&&(S.lang==='hi'||/^#\/(language|studio)/.test(location.hash)))
+    C.ensureHing().then(ok=>{ if(ok){ TERMS=null; route(); renderRail(); } });
   applyRoute(); if(document.getElementById("viewbtn")) applyView();
   document.body.classList.toggle('oncode',/^#\/(ch|workbench)\b/.test(location.hash));
   const hash=location.hash.replace(/^#\/?/,'').split('#')[0].split('?')[0];

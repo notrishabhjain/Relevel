@@ -9,6 +9,7 @@
    to the browser store when it cannot reach one). */
 import fs from 'node:fs';
 import p from 'node:path';
+import { addPolicies } from './csp.mjs';
 
 const [dir, rawBase] = process.argv.slice(2);
 if (!dir || !rawBase) { console.error('usage: node tools/pages-prefix.mjs <dir> <base>'); process.exit(1); }
@@ -33,4 +34,5 @@ for (const f of walk(dir)) {
   s = s.replace(/"(base|hiBase)":"\/book\//g, `"$1":"${base}/book/`);
   if (s !== before) { fs.writeFileSync(f, s); files++; edits += (before.length === s.length ? 0 : 1); }
 }
+addPolicies(dir);     // rewriting changed inline scripts, so hash them again
 console.log(`pages-prefix: ${files} files rewritten for base ${base}`);

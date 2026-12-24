@@ -37,6 +37,22 @@ const BUILT_IN = {
   }
 };
 
+/* The Hinglish dictionary is its own file on the hosted site (app/hing.js),
+   fetched the first time it is needed. The single-file copies carry it inside. */
+let hingLoad = null, hingEdits = {};
+const hingReady = () => Object.keys(BUILT_IN.hinglish).length > 0;
+function ensureHing(){
+  if(hingReady()) return Promise.resolve(true);
+  return hingLoad || (hingLoad = new Promise(res => {
+    const s = document.createElement('script');
+    s.src = 'hing.js';
+    s.onload = () => { BUILT_IN.hinglish = Object.assign({}, window.HING);
+      window.HING = Object.assign({}, BUILT_IN.hinglish, hingEdits); res(true); };
+    s.onerror = () => { hingLoad = null; s.remove(); res(false); };
+    document.head.appendChild(s);
+  }));
+}
+
 /* Publish a content set into the globals the rest of the app reads. */
 function apply(c){
   const ch = c.chapters && c.chapters.length ? c.chapters : BUILT_IN.chapters;
@@ -52,7 +68,8 @@ function apply(c){
      a server copy that is empty or half-written should add to what shipped in
      the page, never wipe it — a missing translation must always fall back to
      the built-in one before it falls back to English. */
-  window.HING = Object.assign({}, BUILT_IN.hinglish, c.hinglish || {});
+  hingEdits = c === BUILT_IN ? {} : (c.hinglish || {});
+  window.HING = Object.assign({}, BUILT_IN.hinglish, hingEdits);
   const ref = c.reference || BUILT_IN.reference;
   Object.keys(BUILT_IN.reference).forEach(k => {
     window[k] = ref[k] !== undefined ? ref[k] : BUILT_IN.reference[k];
@@ -68,34 +85,39 @@ function cache(c, v){
 }
 
 async function fetchServer(){
-  const r = await fetch('/api/content', {credentials:'same-origin', headers:{'x-aifz':'1'}});
+  /* only what somebody edited in the Studio: the rest is already in the page */
+  const r = await fetch('/api/content?edited=1', {credentials:'same-origin', headers:{'x-aifz':'1'}});
   if(!r.ok) throw new Error('content ' + r.status);
   const j = await r.json();
   const c = {}, v = {};
-  Object.entries(j.content || {}).forEach(([kind, row]) => { c[kind] = row.data; v[kind] = row; });
-  if(!Object.keys(c).length) throw new Error('content empty');
+  Object.entries(j.content || {}).forEach(([kind, row]) => {
+    if(row.data !== undefined && row.data !== null) c[kind] = row.data;
+    v[kind] = {version:row.version, updatedAt:row.updatedAt, updatedBy:row.updatedBy};
+  });
+  if(!Object.keys(v).length) throw new Error('content empty');
   editor = !!j.editor;
   return {content:c, versions:v};
 }
 
-/* Called once before the app boots. Never rejects: the built-ins always work. */
+/* Called once before the app boots. Never rejects: the built-ins always work.
+   A server that is slow to answer (a cold start, a weak signal) does not hold
+   up the page: it starts on what it has, and the answer is kept for next time. */
 async function load(){
   const c0 = cached();
+  const fallBack = why => {
+    if(c0 && c0.content){ versions = c0.versions || {}; source = 'cache'; apply(c0.content); }
+    else { source = 'built-in'; apply(BUILT_IN); }
+    return {source, error:why};
+  };
+  const asked = fetchServer();
+  asked.then(({content, versions:v}) => cache(content, v), () => {});
   try{
-    const {content, versions:v} = await fetchServer();
-    versions = v; source = 'server';
-    apply(content); cache(content, v);
+    const got = await Promise.race([asked, new Promise(res => setTimeout(() => res(null), 1500))]);
+    if(!got){ asked.then(({versions:v}) => { versions = v; }, () => {}); return fallBack('slow'); }
+    versions = got.versions; source = 'server';
+    apply(got.content);
     return {source};
-  }catch(e){
-    if(c0 && c0.content){
-      versions = c0.versions || {}; source = 'cache';
-      apply(c0.content);
-      return {source, error:e.message};
-    }
-    source = 'built-in';
-    apply(BUILT_IN);
-    return {source, error:e.message};
-  }
+  }catch(e){ return fallBack(e.message); }
 }
 
 /* Editor writes. Returns {version} or throws with a readable message. */
@@ -127,7 +149,7 @@ function current(kind){
 }
 function versionOf(kind){ return (versions[kind] || {}).version || 0; }
 
-return {load, save, reset, apply, current, versionOf, BUILT_IN,
+return {load, save, reset, apply, current, versionOf, BUILT_IN, ensureHing, hingReady,
   get source(){ return source; },
   get versions(){ return versions; },
   get editor(){ return editor; }};

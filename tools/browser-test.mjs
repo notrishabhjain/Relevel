@@ -3021,7 +3021,8 @@ console.log('\n— tutoring by questions: earned levels, a narrower question, a 
   await pg.fill('.certname', 'Asha Rao'); await pg.locator('.certclaim button').click(); await pg.waitForSelector('.certsheet:not(.sample)', { timeout: 8000 });
   ok(await pg.locator('.certsheet svg.qr').count() === 0 && /Not registered yet/.test(await pg.locator('.certsheet').textContent()) && await pg.locator('.certacts a[href*="linkedin"]').count() === 0, 'signed out, it has no ID, no QR code and no LinkedIn button, and says why');
   /* signed in: registered, with an ID and a QR code that opens the check page */
-  { const cx = await browser.newContext({ viewport: { width: 1200, height: 900 }, serviceWorkers: 'block' }); await cx.route('**/*', r => r.request().url().startsWith(B) ? r.continue() : r.abort());
+  /* bypassCSP: this block adds a QR reader to the page, which the page's own policy rightly refuses */
+  { const cx = await browser.newContext({ viewport: { width: 1200, height: 900 }, serviceWorkers: 'block', bypassCSP: true }); await cx.route('**/*', r => r.request().url().startsWith(B) ? r.continue() : r.abort());
     const p2 = await cx.newPage(); await p2.goto(B + '/api/dev/login?login=certui'); const st = await pg.evaluate(() => { const c = JSON.parse(JSON.stringify(window.STORE.S)); delete c.cert; delete c.certName; return c; });
     const v = await p2.evaluate(async data => { const h = { 'content-type': 'application/json', 'x-aifz': '1' }, cur = await (await fetch('/api/state', { headers: h })).json(); return (await fetch('/api/state', { method: 'PUT', headers: h, body: JSON.stringify({ baseVersion: cur.version, data, device: 'test' }) })).status; }, st);
     await p2.evaluate(() => localStorage.clear()); await p2.goto(B + '/app/#/certificate'); await p2.waitForSelector('.certclaim', { timeout: 15000 }).catch(async () => { await p2.reload(); await p2.waitForSelector('.certclaim', { timeout: 15000 }); });

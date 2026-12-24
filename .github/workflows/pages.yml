@@ -52,7 +52,7 @@ jobs:
           test -s dist/site/plan/index.html
           test -s dist/site/book/index.html
           test -s dist/site/app/index.html
-          grep -q '"base":"/${{ github.event.repository.name }}/book/"' dist/site/app/index.html
+          grep -q '"base":"/${{ github.event.repository.name }}/book/"' dist/site/app/app.js
       - id: art
         run: echo "artifact=github-pages-${{ github.run_attempt }}" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-pages-artifact@v3

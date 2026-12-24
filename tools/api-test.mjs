@@ -36,6 +36,8 @@ ok(r.status === 200 && r.body.content.items.data.length === EXPECT.items.length,
   'content reads without a session');
 ok(r.body.editor === false, 'anonymous is not an editor');
 const v0 = r.body.content.items.version;
+{ const e = await api('/api/content?edited=1');
+  ok(e.status === 200 && e.body.content.items.version === v0 && e.body.content.items.data === undefined, 'the app asks only for edited content, and gets no copy of what it already carries', JSON.stringify(e.body).slice(0, 200)); }
 r = await api('/api/content', { method: 'PUT', body: { kind: 'items', baseVersion: v0, data: [] } });
 ok(r.status === 403, 'anonymous cannot write content', r.status);
 

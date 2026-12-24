@@ -514,7 +514,8 @@ function runAutoSync(){
 /* Content first, then render — the whole app is built from it. */
 function start(){
   const go=()=>{
-    const p = window.CONTENT ? window.CONTENT.load() : Promise.resolve({source:'built-in'});
+    const C = window.CONTENT;
+    const p = C ? Promise.all([C.load(), S.lang==='hi' ? C.ensureHing() : null]) : Promise.resolve();
     p.then(()=>{ bindContent(); boot(); })
      .catch(()=>{ bindContent(); boot(); });
   };
