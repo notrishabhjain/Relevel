@@ -330,7 +330,10 @@ function writeIndex(lang) {
   let secs = 0;
   for (const ch of all) {
     const m = readJSON(p.join(dir, ch.file.replace(/\.html$/, '.json')));
-    if (m && m.hash === ch.hash) { list[ch.file] = { dur: m.dur, voice: m.voice }; secs += m.dur; }
+    /* The app keeps playing an older reading of a chapter until the new one is
+       made: with a few requests a day that can take a while. The book cannot,
+       because it highlights the paragraph being read. */
+    if (m && (lang === 'app' || m.hash === ch.hash)) { list[ch.file] = { dur: m.dur, voice: m.voice }; secs += m.dur; }
   }
   fs.writeFileSync(p.join(dir, 'index.json'), JSON.stringify({ voice: cfgOf(lang).voice, total: all.length,
     done: Object.keys(list).length, seconds: Math.round(secs), chapters: list }));

@@ -187,6 +187,13 @@ ok(r.code === 0 && fs.existsSync(p.join(tmp, 'audio/app/a1.wav')) && !fs.existsS
 const appIx = JSON.parse(fs.readFileSync(p.join(tmp, 'audio/app/index.json'), 'utf8'));
 ok(appIx.done === 1 && appIx.total === 2 && appIx.voice === 'asha-in' && appIx.chapters['a1.html'].dur > 0, 'and listed where the player looks', JSON.stringify(appIx));
 
+const a1say = p.join(tmp, 'app/say/a1.json'), a1j = JSON.parse(fs.readFileSync(a1say, 'utf8'));
+a1j.hash = 'edited'; fs.writeFileSync(a1say, JSON.stringify(a1j));
+state.dailyAfter = state.calls;
+r = await run('record', '--lang', 'app');
+state.dailyAfter = Infinity;
+ok(JSON.parse(fs.readFileSync(p.join(tmp, 'audio/app/index.json'), 'utf8')).chapters['a1.html'], 'an edited app chapter keeps its old recording listed until it is read again', r.out.slice(-300));
+
 console.log('\n— voice samples —');
 r = await run('samples');
 const sm = JSON.parse(fs.readFileSync(p.join(tmp, 'audio/samples/samples.json'), 'utf8'));
