@@ -15,6 +15,7 @@
 import { send, readJson, query, ready, configured } from './db.js';
 import { randomToken, sha256, maySignIn, isEditor, SESSION_DAYS } from './auth.js';
 import { cors } from './cors.js';
+import { limited, caller } from './limit.js';
 
 const GH = () => (process.env.GITHUB_BASE || 'https://github.com').replace(/\/+$/, '');
 const GH_API = () => (process.env.GITHUB_API_BASE || 'https://api.github.com').replace(/\/+$/, '');
@@ -30,6 +31,7 @@ export default async function handler(req, res) {
   try {
     if (!configured()) return send(res, 503, { error: 'no_database' });
     await ready();
+    if (await limited(res, 'device:' + caller(req), 40, 60)) return;
     let body; try { body = await readJson(req); } catch { return send(res, 400, { error: 'bad_json' }); }
     const client_id = process.env.GITHUB_CLIENT_ID;
 

@@ -8,6 +8,7 @@
 import crypto from 'node:crypto';
 import { query, send } from './db.js';
 import { cors } from './cors.js';
+import { limited, caller } from './limit.js';
 
 export const COOKIE = 'aifz_sess';
 export const OAUTH_COOKIE = 'aifz_oauth';
@@ -107,6 +108,8 @@ export function guard(handler, opts = {}) {
       const { ready, configured } = await import('./db.js');
       if (!configured()) return send(res, 503, { error: 'no_database' });
       await ready();
+      /* reads of a person's own data are cheap; changes and public look-ups are counted */
+      if (req.method !== 'GET' && req.method !== 'HEAD' && await limited(res, 'write:' + caller(req), 240, 60)) return;
       const user = await currentUser(req);
       if (opts.auth && !user) return send(res, 401, { error: 'unauthorized' });
       /* Only mutating methods need it, so a GET stays inspectable in a browser. */

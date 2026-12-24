@@ -29501,3 +29501,33 @@ Object.assign(window.HING = window.HING || {}, {
   "Define release, rollback and vendor-exit criteria.":
     "Release, rollback aur vendor chhodne ke criteria tay kijiye.",
 });
+
+/* Hinglish: reminders. */
+Object.assign(window.HING = window.HING || {}, {
+  "One notification a day.":
+    "Din mein ek notification.",
+  "Checking…":
+    "Jaanch rahe hain…",
+  "Reminders need the hosted site and a connection.":
+    "Reminder ke liye hosted site aur connection chahiye.",
+  "Sign in first, so the site knows where to send it.":
+    "Pehle sign in kijiye, taaki site ko pata ho ki kahan bhejna hai.",
+  "Sign in":
+    "Sign in karein",
+  "Notifications are blocked for this site in your browser’s settings.":
+    "Aapke browser ki settings mein is site ke notifications band hain.",
+  "This browser could not turn the reminder on.":
+    "Yeh browser reminder chalu nahi kar paya.",
+  "Sent. It should arrive in a moment.":
+    "Bhej diya. Thodi der mein aa jayega.",
+  "It did not go through. Turn the reminder off and on again.":
+    "Nahi pahuncha. Reminder band karke phir chalu kijiye.",
+  "Could not send a test just now.":
+    "Abhi test nahi bhej paye.",
+  "This browser gets a reminder every day at about 12:00 India time.":
+    "Is browser par har din lagbhag 12:00 baje (India) reminder aayega.",
+  "Send a test":
+    "Test bhejein",
+  "This browser cannot show reminders. On an iPhone, add the app to your home screen first.":
+    "Yeh browser reminder nahi dikha sakta. iPhone par pehle app ko home screen par jodiye.",
+});

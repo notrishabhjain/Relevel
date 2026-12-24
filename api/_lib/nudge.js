@@ -124,12 +124,10 @@ export async function lastRun() {
   return r ? r.v : null;
 }
 
-/* The scheduled run: weekdays, from 12:00 India time, once per day. The
-   workflow calls it a few times as a backup, so it must be harmless to repeat:
-   the first call of the day claims it, the rest do nothing. */
+/* The scheduled run: every day, from 11:30 India time, once per day. Calling it
+   again is harmless: the first call of the day claims it, the rest do nothing. */
 export async function runDaily(now = Date.now(), fetcher) {
   const t = istParts(now);
-  if (t.weekday < 1 || t.weekday > 5) return { sent: 0, skipped: 'weekend' };
   if (t.date < START) return { sent: 0, skipped: 'before_start' };
   if (t.minutes < SEND_FROM_MINUTE) return { sent: 0, skipped: 'too_early' };
   if (t.minutes > SEND_UNTIL_MINUTE) {

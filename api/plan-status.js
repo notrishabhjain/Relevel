@@ -1,5 +1,6 @@
 import { query, send } from './_lib/db.js';
 import { guard } from './_lib/auth.js';
+import { limited, caller } from './_lib/limit.js';
 import { status } from './_lib/plan.js';
 import { certHandler } from './_lib/cert.js';
 
@@ -8,6 +9,8 @@ import { certHandler } from './_lib/cert.js';
    exposes counts and week numbers, never links, notes or the parking lot. */
 export default guard(async (req, res, user) => {
   const q = new URL(req.url, 'http://x').searchParams;
+  /* public look-ups by id: nobody gets to try ids by the thousand */
+  if (!user && await limited(res, 'lookup:' + caller(req), 60, 60)) return;
   /* the course certificate lives here too (api/_lib/cert.js) */
   if (q.has('cert')) return certHandler(req, res, user, q.get('cert') || '');
   const id = q.get('id') || '';

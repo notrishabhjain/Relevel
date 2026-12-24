@@ -119,5 +119,11 @@
       "source": "/api/llm",
       "destination": "/api/health?relay=1"
     }
+  ],
+  "crons": [
+    {
+      "path": "/api/nudge?run=1",
+      "schedule": "30 6 * * *"
+    }
   ]
 }

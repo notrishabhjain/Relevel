@@ -1,4 +1,5 @@
 import { send } from './db.js';
+import { limited } from './limit.js';
 import { sameOriginWrite, currentUser, isEditor } from './auth.js';
 
 /* The relay for the notebook and the playground inside the app.
@@ -75,6 +76,8 @@ export default async function handler(req, res) {
     /* only the logins the site names: never every GitHub account */
     if (!isEditor(who.login)) return send(res, 403, { error: 'not_allowed',
       message: 'The site key is only for the site owner. Add your own key.' });
+    /* a day's ceiling on the site's own key, so a stuck page cannot run up a bill */
+    if (await limited(res, 'llm:' + who.id, Number(process.env.LLM_DAILY_LIMIT || 300), 86400)) return;
     auth = 'Bearer ' + process.env.LLM_API_KEY;
   }
 

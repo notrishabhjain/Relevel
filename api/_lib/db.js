@@ -152,6 +152,13 @@ CREATE TABLE IF NOT EXISTS certs (
   expires_at  BIGINT NOT NULL,
   data        JSONB NOT NULL
 );
+/* Request counts for api/_lib/limit.js. */
+CREATE TABLE IF NOT EXISTS rate (
+  k           TEXT NOT NULL,
+  w           BIGINT NOT NULL,
+  n           INTEGER NOT NULL,
+  PRIMARY KEY (k, w)
+);
 CREATE TABLE IF NOT EXISTS kv (
   k           TEXT PRIMARY KEY,
   v           JSONB NOT NULL
