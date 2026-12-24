@@ -354,13 +354,6 @@ input[type=range]{padding:0;accent-color:var(--red)}
 .meta .l{font-family:var(--mono);font-size:.58rem;letter-spacing:.12em;text-transform:uppercase;
   color:var(--muted);display:block}
 .meta .v{font-size:.92rem;margin-top:.2rem;display:block}
-
-.partcard{border:1px solid var(--rule);border-radius:var(--r);padding:1.2rem 1.3rem;
-  background:var(--raised);margin-bottom:.9rem}
-.partcard .pn{font-family:var(--mono);font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;
-  color:var(--red)}
-.partcard h3{font-family:var(--serif);font-size:1.3rem;font-weight:500;margin:.3rem 0 .4rem}
-.partcard p{margin:0 0 .8rem;font-size:.9rem;color:var(--ink-2);line-height:1.55}
 .chips{display:flex;flex-wrap:wrap;gap:.35rem}
 .chip{font-size:.75rem;padding:.22rem .5rem;border:1px solid var(--rule);border-radius:2px;
   text-decoration:none;color:var(--ink-2);background:var(--paper)}
@@ -830,15 +823,6 @@ button:disabled{opacity:.4;cursor:not-allowed}
 .qparked{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;font-size:.85rem;color:var(--muted)}
 
 /* ---------- v4.3: tier badge, role-fit note, before/here/next ---------- */
-.pill.tier-selective{color:var(--ink-2);border-color:var(--ink-2)}
-.pill.tier-reference{color:var(--muted);border-color:var(--rule)}
-.pill.tier-parking-lot{color:var(--muted);border-color:var(--rule);font-style:italic}
-.rolefit{display:flex;gap:.7rem;align-items:baseline;flex-wrap:wrap;
-  margin:0 0 1.6rem;padding:.6rem .9rem;background:var(--sunk);
-  border:1px solid var(--rule);border-radius:var(--r);font-size:.85rem}
-.rolefit .lbl{font-family:var(--mono);font-size:.6rem;letter-spacing:.09em;
-  text-transform:uppercase;color:var(--ink-2);white-space:nowrap}
-.rolefit p{margin:0;color:var(--ink-2);line-height:1.5}
 .chaintrail{margin:0 0 1.6rem;display:grid;gap:.5rem}
 .chainrow{display:flex;gap:.7rem;align-items:baseline;flex-wrap:wrap}
 .chainlbl{font-family:var(--mono);font-size:.6rem;letter-spacing:.09em;
@@ -1166,28 +1150,18 @@ button:disabled{opacity:.4;cursor:not-allowed}
 .chtrail .tnav.story{border-style:dashed}
 
 /* the sidebar outline */
-.railcourse{padding-top:.6rem}
-.railcourse h2 a{color:inherit;text-decoration:none}
 .railpart{display:flex;width:100%;align-items:baseline;gap:.45rem;text-align:left;background:none;border:0;
   border-radius:var(--r);padding:.34rem .4rem;margin:0 0 0 -.4rem;width:calc(100% + .4rem);cursor:pointer;
   font:inherit;font-size:.8rem;line-height:1.3;color:var(--ink-2)}
 .railpart:hover{background:var(--sunk);color:var(--ink)}
 .railpart.cur{color:var(--ink)}
 .railpart .rpc{flex:none;width:.8em;color:var(--muted);font-size:.7rem}
-.railpart .rpt{flex:1;min-width:0}
-.railpart .rpt b{font-family:var(--mono);font-size:.62rem;letter-spacing:.08em;text-transform:uppercase;
-  color:var(--muted);font-weight:500}
-.railpart .rpp{flex:none;font-family:var(--mono);font-size:.64rem;color:var(--muted);font-variant-numeric:tabular-nums}
-.railpart.done .rpp{color:var(--verified)}
 .railchs{margin:0 0 .5rem .75rem;padding-left:.55rem;border-left:1px solid var(--rule)}
 .railchs a{font-size:.78rem;padding:.24rem .45rem}
 .railgrp{font-family:var(--mono);font-size:.58rem;letter-spacing:.14em;text-transform:uppercase;
   color:var(--muted);font-weight:500;margin:.9rem 0 .3rem}
 
 /* the course map */
-.cmap .herecard{display:flex;flex-wrap:wrap;gap:.8rem 2rem;align-items:center;justify-content:space-between;
-  border:1px solid var(--verified);background:var(--verified-wash);border-radius:var(--r);
-  padding:1rem 1.2rem;margin:0 0 .9rem}
 .cmap .hl{display:flex;flex-direction:column;gap:.15rem;min-width:0;flex:1 1 18rem}
 .cmap .hl .ht{font-family:var(--serif);font-size:1.25rem;line-height:1.3;color:var(--ink);text-decoration:none}
 .cmap a.ht:hover{text-decoration:underline}
@@ -1195,7 +1169,6 @@ button:disabled{opacity:.4;cursor:not-allowed}
 .cpbar{display:inline-block;width:5.5rem;height:.4rem;border-radius:.2rem;background:var(--rule);overflow:hidden;flex:none}
 .cpbar i{display:block;height:100%;background:var(--verified)}
 .cpbar.big{width:100%;height:.5rem}
-.cmaplinks{margin:0 0 .4rem}
 .cpart{border:1px solid var(--rule);border-radius:var(--r);background:var(--paper);margin:0 0 .6rem}
 .cpart[open]{border-color:var(--ink-2)}
 .cpart.done{border-color:var(--verified)}
@@ -1245,7 +1218,6 @@ button:disabled{opacity:.4;cursor:not-allowed}
 /* ---------- gentle start (#/start) ---------- */
 .gentle .gprog{display:flex;align-items:center;gap:.8rem;margin:0 0 1.6rem}
 .gentle .gprog .cpbar{flex:1;min-width:0}
-.gentle .gblurb{font-family:var(--serif);font-size:1rem;line-height:1.6;color:var(--ink-2);margin:0 0 .9rem}
 .gdays{list-style:none;margin:0;padding:0;display:grid;gap:.5rem}
 .gday{display:flex;gap:.9rem;align-items:flex-start;padding:.8rem .9rem;border:1px solid var(--rule);
   border-radius:var(--r);background:var(--paper)}
@@ -1260,7 +1232,6 @@ button:disabled{opacity:.4;cursor:not-allowed}
 .gt{display:flex;flex-wrap:wrap;align-items:baseline;gap:.15rem .4rem}
 .gtoday{font-family:var(--mono);font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;
   color:var(--verified);border:1px solid var(--verified);border-radius:2px;padding:.05rem .35rem}
-.gnote{font-size:.8rem}
 .gpath{margin:1.4rem 0 2rem;font-size:.85rem;line-height:1.6}
 .linkbtn{background:none;border:0;padding:0;font:inherit;color:var(--ink);text-decoration:underline;cursor:pointer}
 .gweek{border:1px solid var(--rule);border-radius:var(--r);background:var(--paper);margin:0 0 .6rem;padding:0}
@@ -1271,7 +1242,7 @@ button:disabled{opacity:.4;cursor:not-allowed}
 .gweek .gwn{font-family:var(--mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--red);flex:none}
 .gweek .gwt{font-family:var(--sans);font-weight:600;font-size:.95rem;flex:1 1 12rem;min-width:0}
 .gweek .gwd{font-family:var(--mono);font-size:.68rem;color:var(--muted);flex:none}
-.gweek>.gblurb,.gweek>.gdays{margin-left:.9rem;margin-right:.9rem}
+.gweek>.gdays{margin-left:.9rem;margin-right:.9rem}
 .gweek>.gdays{margin-bottom:.9rem}
 .gstate{font-family:var(--serif);font-size:1rem;margin:-.6rem 0 1.4rem;color:var(--ink-2)}
 .gstate.behind{color:var(--amber)}
@@ -1289,11 +1260,6 @@ button:disabled{opacity:.4;cursor:not-allowed}
 .routeline .go a{color:var(--ink-2)}
 
 /* ---------- the one-view route page ---------- */
-.hubviews{display:grid;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));gap:.6rem;margin:0 0 1.4rem}
-.hubviews a{display:grid;gap:.15rem;padding:.75rem .9rem;border:1px solid var(--rule);border-radius:var(--r);background:var(--raised);text-decoration:none;color:var(--ink)}
-.hubviews a:hover{border-color:var(--ink-2)}
-.hubviews b{font-family:var(--sans);font-size:.95rem}
-.hubviews span{font-size:.8rem;color:var(--muted);line-height:1.4}
 .hubmonth{margin:2rem 0 0}
 .hubmh{font-family:var(--serif);font-weight:500;font-size:1.35rem;margin:0 0 .3rem;text-wrap:balance}
 .hubmg{font-family:var(--serif);font-size:.98rem;line-height:1.55;color:var(--ink-2);margin:0 0 .9rem}
@@ -1547,12 +1513,8 @@ p.identity{margin:.4rem 0 1rem;font-size:.95rem;color:var(--muted)}
 .homeprog p{margin:.7rem 0 0}
 /* One step at a time: the home as the step you are on */
 .focus{margin:.6rem 0 1rem}
-.focus .ftitle{font-family:var(--serif);font-weight:500;font-size:1.7rem;line-height:1.25;margin:.35rem 0 .3rem}
-.focus .fmeta{margin:0 0 .6rem;color:var(--ink-2);font-size:.92rem}
-.focus .fwhat{margin:0 0 1rem;line-height:1.6;max-width:62ch}
 .focus .fact{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
 .focus .fprog{display:flex;flex-direction:column;gap:.35rem;margin-top:1.2rem}
-.focus .fundo{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin:0 0 .8rem;padding:.45rem .7rem;border-radius:var(--r);background:var(--paper);font-size:.9rem}
 .fall{margin:.6rem 0 1rem}
 /* Start the course again: folded shut, two steps before the red button works */
 .resetbox{border:1px solid var(--rule);border-radius:var(--r);background:var(--raised);padding:.2rem .9rem}
@@ -1585,12 +1547,12 @@ p.identity{margin:.4rem 0 1rem;font-size:.95rem;color:var(--muted)}
 body{background-image:none}
 /* labels: sentence case, body font, quieter */
 .eyebrow,.callout .lbl,.stat .l,.pill,.kicker,.meta .l,.tbar .crumb,h3.sec2,.qtitle,.cplbl,.lbl,.tinylbl,.stucklbl,
-.projline .lbl,.routeline .lbl,.nblbl,.reading .rdh,.railgrp,.cabout summary,.selfcheck .scaitag,.mpk,.flbl,.chainlbl{
+.projline .lbl,.routeline .lbl,.nblbl,.reading .rdh,.railgrp,.cabout summary,.selfcheck .scaitag,.mpk,.chainlbl{
   font-family:var(--sans)!important;text-transform:none!important;letter-spacing:.01em!important;font-weight:600}
-.eyebrow,.cplbl,.flbl,.nblbl{color:var(--accent)}
+.eyebrow,.cplbl,.nblbl{color:var(--accent)}
 .tbar .crumb{font-size:.8rem;color:var(--muted)}
 /* cards and buttons */
-.card,.callout,.lab,.qcard,.focus,.homeprog,.routepick .rpopt,.resume,.selfcheck,.chfig,.signpost.home,.capstone,.cpart,.partrow,.herecard{border-radius:var(--r)!important}
+.card,.callout,.lab,.qcard,.focus,.homeprog,.routepick .rpopt,.resume,.selfcheck,.chfig,.signpost.home,.capstone,.cpart,.partrow{border-radius:var(--r)!important}
 .card,.qcard,.lab,.chfig,.focus,.homeprog,.resume{box-shadow:var(--shadow);border-color:var(--rule-soft)}
 button,.btnlink,.chip,input,textarea,select{border-radius:10px}
 button.primary,.btnlink{background:var(--ink);border-color:var(--ink)}
@@ -1661,15 +1623,12 @@ button.primary,.btnlink{background:var(--ink);border-color:var(--ink)}
 .ldact .ldnext{background:var(--accent);border-color:var(--accent);font-size:1.02rem;padding:.75rem 1.3rem}
 .ldguard{margin-top:1.2rem;text-align:left}
 .lesson .chead{margin-top:.4rem;padding-top:0}
-.railsec h2,.brand .ed,.brand .pct,.syncpill,.railpart .rpt b,.rpp,.nnum{font-family:var(--sans)!important;text-transform:none!important;letter-spacing:.01em!important}
+.railsec h2,.brand .ed,.brand .pct,.syncpill,.nnum{font-family:var(--sans)!important;text-transform:none!important;letter-spacing:.01em!important}
 .railsec h2{font-size:.78rem;font-weight:600;color:var(--muted)}
 .brand .pct{font-size:.8rem;color:var(--ink-2)}
 .brand .ed{font-size:.78rem;color:var(--muted)}
 .syncpill{font-size:.78rem}
 .focus .fstreak{display:flex;align-items:center;gap:.6rem;margin:.9rem 0 0;font-size:.92rem;color:var(--ink-2)}
-.focus .fstreak .fsdays{display:inline-grid;place-items:center;min-width:2.1rem;height:2.1rem;padding:0 .4rem;border-radius:99px;background:var(--accent-wash);color:var(--accent);font-weight:700}
-.lesson .chtrail.lstory{margin:.2rem 0 .8rem;display:flex}
-.lesson .chtrail.lstory a.story{border:1px solid var(--rule);border-radius:99px;padding:.3rem .8rem;font-size:.88rem;text-decoration:none;color:var(--ink-2);background:var(--raised)}
 /* interview practice */
 .interview .ivsum{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:.7rem;margin:1rem 0}
 .interview .ivstat{display:flex;flex-direction:column;gap:.4rem;padding:.8rem 1rem;background:var(--raised);border:1px solid var(--rule-soft);border-radius:var(--r)}
@@ -1911,7 +1870,7 @@ li.slow .l2sb i{background:var(--amber)}li.hot .l2sb i{background:var(--red)}
 .l2raci .rj{padding:.3rem .4rem;background:var(--paper)}
 .l2raci .l2c{display:grid;place-items:center;font:600 .8rem var(--mono);background:var(--paper);opacity:.85;transition:opacity .2s,transform .2s}
 .l2raci .l2c.me{opacity:1;outline:2px solid var(--accent);outline-offset:-2px}
-.l2raci .l2c.cA{color:#fff;background:var(--accent-fill)}.l2raci .l2c.cR{background:var(--accent-wash)}
+.l2raci .l2c.cA{color:#fff;background:var(--accent-fill)}
 .l2raci .rr.mine .rj{font-weight:600}
 .l2gate{display:grid;grid-template-columns:auto 1fr;gap:.8rem;align-items:center}
 .l2gate .gpaths{display:grid;gap:.4rem}
@@ -2184,7 +2143,6 @@ h3.sh{scroll-margin-top:6.5rem}
 .lhtop a.primary{display:inline-block;text-decoration:none;background:var(--accent-fill);color:#fff;padding:.5rem .9rem;border-radius:8px;font-weight:600}
 .railnewpill{display:flex;align-items:center;gap:.5rem;margin:.2rem .75rem .6rem;padding:.4rem .7rem;border:1px solid var(--accent);border-radius:99px;background:var(--accent-wash);color:var(--ink);text-decoration:none;font-size:.88rem}
 .railnewpill b{margin-left:auto;background:var(--accent-fill);color:#fff;border-radius:99px;padding:0 .5rem;font-size:.75rem}.rnsvg{width:1rem;height:1rem;fill:none;stroke:var(--accent);stroke-width:1.8}
-.lhcourse ul a{font-weight:600}
 /* focus: the five-minute start (Dec 2026) */
 .focusstrip{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem .9rem;margin:0 0 .8rem;padding:.7rem .9rem;border:2px solid var(--verified,#1F6F5C);border-radius:14px;background:var(--raised)}
 .focusstrip .primary.big{white-space:nowrap}.fsx{flex:1 1 12rem;display:grid;gap:.1rem;min-width:0}.fsx b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.fslink{font-size:.88rem}
@@ -2297,7 +2255,7 @@ h3.sh{scroll-margin-top:6.5rem}
    - nothing is hidden waiting for an animation
    ===================================================================== */
 :root{--lbl:600 .8rem/1.35 var(--sans)}
-.cplbl,.kicker,.eyebrow,.eyebrow span,.railsec h2,.railgrp,.mpk,.chainlbl,.flbl,.oplbl,.planhead .cplbl,
+.cplbl,.kicker,.eyebrow,.eyebrow span,.railsec h2,.railgrp,.mpk,.chainlbl,.oplbl,.planhead .cplbl,
 .routeline .lbl,.projline .lbl,.callout .lbl,.labhead .k,.ctlbl,.ldcan h3,.railtog,.nc-lbl,.tr-kick,.lessonswitch,
 .chead .eyebrow span,.hero .kicker,.ophead .oplbl,.planlist dt{font:var(--lbl)!important;letter-spacing:.01em!important;text-transform:none!important}
 .cplbl,.kicker,.eyebrow,.railsec h2,.railgrp,.mpk,.chainlbl,.callout .lbl,.labhead .k,.ctlbl,.railtog,.planlist dt{color:var(--muted)!important}
@@ -2354,7 +2312,7 @@ body.oncode .tbar #viewbtn{display:inline-flex!important}
    one uppercase label size, 17 px serif for reading, mono only for code ---- */
 .nnum,.tnav,.chtrail a,.chtrail .sep,.chtrail .here,.chip,.pill,.kbd,.lgo,.vgo,.vlong,.splong,.spshort,.pct,.tbar .crumb,.lpos,
 .atera,.athop,.atwhy,.atbadge,.cpcount,.fx-pos,.fx-cap,.tr-rl,.tr-tip,.tr-kind,.tr-pin,.scaitag,.dotag,.tag,.oplab,.tr-lb em,.linkbtn,
-.fx-b,.routeline .go a,.projline .go,.small,small,.mpk,.crm,.crs,.l3num,.l3d,.sp-n,.fsdays+span,.askcopy,.ctlbl{font-size:.75rem!important}
+.fx-b,.routeline .go a,.projline .go,.small,small,.mpk,.crm,.crs,.l3num,.l3d,.sp-n,.askcopy,.ctlbl{font-size:.75rem!important}
 .chtrail .sep,.chtrail .here,.chtrail a,.routeline .go a,.projline .go,.lgo,.cpcount,.fx-pos,.dotag,.tag,.kbd{font-family:var(--sans)!important;letter-spacing:0!important}
 .rail .navlist a,.rail .navlist a span,.thtx,.thic,.dim,.fx-detail,.tr-lb,.tr-gt,.tr-what,.tr-why,.signpost,.pt,.needwhy,#main dd,.learn li,.keepline,
 .chinfo>summary,.further>summary,.atfold>summary,.cabout summary,ul.sc-cards>li,ol.sc-steps>li,.askt,.pathmeta,.crt,.cpb,.tr-ship,.fpath,.froute,
@@ -2382,7 +2340,6 @@ body.oncode .tbar #viewbtn{display:inline-flex!important}
 /* hello */
 .hello{display:grid;grid-template-columns:1fr auto;gap:1rem;align-items:center;
   background:linear-gradient(135deg,var(--warm-wash),var(--warm-wash-2));border-radius:24px;padding:1.8rem 1.9rem 1.6rem}
-.hello .hdate{margin:0 0 .35rem;font:500 .86rem/1.3 var(--sans);color:var(--muted)}
 .hello h1{margin:0;font:600 clamp(1.9rem,4.6vw,2.6rem)/1.08 var(--serif);letter-spacing:-.01em;color:var(--ink)}
 .hello .hsub{margin:.7rem 0 0;max-width:34rem;font:400 1.06rem/1.55 var(--sans);color:var(--ink-2)}
 .hchips{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.1rem}
@@ -2391,14 +2348,8 @@ body.oncode .tbar #viewbtn{display:inline-flex!important}
 .hchip .hic{display:inline-grid;color:var(--muted)}
 .hicsvg,.navsvg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .hchip.fstreak.on{background:var(--accent-fill);color:#fff}.hchip.fstreak.on .hic{color:#fff}
-.hchip .fsdays{font:700 1rem/1 var(--sans)}
-.helloart .hart{width:200px;height:auto;display:block}
-.ha-h1{fill:var(--hill-1)}.ha-h2{fill:var(--hill-2)}
-.ha-path{fill:none;stroke:var(--path);stroke-width:3;stroke-dasharray:1 7;stroke-linecap:round}
-.ha-you,.ha-flag{fill:var(--hot)}.ha-pole{stroke:var(--ink-2);stroke-width:2}
 @media (max-width:640px){
   .hello{grid-template-columns:1fr;padding:1.35rem 1.25rem 1.25rem;border-radius:20px}
-  .helloart{display:none}
   .hello .hsub{font-size:1rem}
 }
 
@@ -2492,7 +2443,6 @@ body.oncode .tbar #viewbtn{display:inline-flex!important}
 .focus{box-shadow:none!important;background:none!important;border:0!important;padding:0!important;border-radius:0!important}
 .focus .hchip.fstreak{display:inline-flex;margin:0;font-size:.9rem;color:var(--ink-2)}
 .focus .hchip.fstreak.on{color:#fff}
-.focus .hchip .fsdays{display:inline;min-width:0;height:auto;padding:0;border-radius:0;background:none;color:inherit;font-weight:700}
 .focus .tr-week.compact .tr-look .tr-sh b{font:600 .95rem/1.3 var(--sans)!important;text-transform:none!important;letter-spacing:0!important;color:var(--ink)}
 .focus .tr-week.compact .tr-lq span{font:500 .95rem/1.4 var(--sans)!important;text-transform:none!important;letter-spacing:0!important;color:var(--ink-2)}
 .focus .tr-week.compact .tr-look textarea{border-radius:12px;border-color:var(--rule-soft);background:var(--paper)}
@@ -2507,7 +2457,6 @@ body.oncode .tbar #viewbtn{display:inline-flex!important}
 @media (max-width:640px){
   .focus{gap:1rem;margin-top:.2rem}
   .hello{padding:1.1rem 1.1rem 1rem}
-  .hello .hdate{display:none}
   .hello h1{font-size:1.7rem}
   .hello .hsub{margin-top:.45rem;font-size:.95rem;line-height:1.5}
   .hchips{margin-top:.75rem;gap:.4rem}
@@ -2534,7 +2483,6 @@ body.oncode .tbar #viewbtn{display:inline-flex!important}
 .hello .hsub{flex-basis:100%;order:2;margin-top:0}
 .hello .hchips{order:1;margin-top:0}
 .hello.fresh .hchips{order:3}
-.focus .storyroad{margin:0}
 @media (max-width:640px){.hello{padding:1rem 1.1rem}.hello h1{font-size:1.55rem}}
 /* The story start (Dec 2026): the hero's button and streak chip keep the hero's own look */
 .focus .shero .sh-cta.fopen{background:#F08A3C;border:0;color:#1b0f06;border-radius:14px}
