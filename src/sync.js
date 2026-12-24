@@ -98,6 +98,8 @@ function parsePayload(text){
   const data = j && j.app === 'ai-from-zero' ? j.data : j.data ? j.data : j;
   if(!data || typeof data !== 'object' || !('sk' in data || 'done' in data))
     throw new Error('That file does not look like AI From Zero progress.');
+  if(window.STORE && window.STORE.badParts && window.STORE.badParts(data).length)
+    throw new Error('That file is damaged: ' + window.STORE.badParts(data).join(', ') + ' cannot be read. Nothing was changed.');
   return {data, exportedAt: j.exportedAt || 0};
 }
 function applyState(data){

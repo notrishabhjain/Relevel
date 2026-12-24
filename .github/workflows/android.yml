@@ -17,8 +17,10 @@ on:
   pull_request:
   workflow_dispatch:
 
+# Pull requests build and test with read access only, signed with a throwaway
+# key. Only the job that publishes from main may write.
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: android-${{ github.ref }}
@@ -28,11 +30,11 @@ jobs:
   apk:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: '20'
-      - run: npm install --no-audit --no-fund
+      - run: npm ci --no-audit --no-fund
       - name: Android build tools (Ubuntu's own packages, the same as on a laptop)
         run: |
           # Ubuntu's mirror is sometimes slow or unreachable from the runners (see
@@ -54,6 +56,8 @@ jobs:
           # the site the app signs in to and syncs with; leave unset for the default address
           SITE_ORIGIN: ${{ vars.SITE_ORIGIN }}
       - name: Signing key
+        # the real key is for what is on main; nothing unmerged ever sees it
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         env:
           KS_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
           KS_PASS: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
@@ -75,15 +79,26 @@ jobs:
         run: |
           npx playwright install chromium
           node tools/apk-test.mjs
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: ai-from-zero-apk
           path: |
             build/ai-from-zero.apk
             build/ai-from-zero.json
           retention-days: 30
+  release:
+    needs: apk
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: ai-from-zero-apk
+          path: build
       - name: Publish the release
-        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

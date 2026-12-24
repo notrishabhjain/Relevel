@@ -1270,6 +1270,18 @@ console.log('\n— listen, hands-free: the route as one playlist —');
   await q.getByText(/Download week/).click();
   const calls = await q.evaluate(() => window.__calls.map(c => c[0]));
   ok(calls.includes('prev') && calls.includes('download'), 'the buttons drive the phone’s player, and a week can be kept for offline', calls.join());
+  await q.evaluate(() => { let at = ''; window.AIFZAndroid.reminder = (t, h, m) => { window.__calls.push(['reminder', h, m]); at = h < 0 ? '' : String(h).padStart(2, '0') + ':' + String(m).padStart(2, '0'); };
+    window.AIFZAndroid.reminderState = () => at; });
+  await boot(q, '#/focus');
+  await q.getByRole('button', { name: 'Remind me daily' }).click();
+  await q.waitForTimeout(600);
+  ok(await q.evaluate(() => window.__calls.some(c => c[0] === 'reminder' && c[1] === 12 && c[2] === 0)) && /every day at 12:00/.test(await text(q, '.fremind')), 'a daily reminder is set from the Focus page, at noon unless changed', await text(q, '.fremind'));
+  const damaged = await q.evaluate(() => { try { window.SYNC.importText(JSON.stringify({ done: null, sk: [1] })); return 'taken'; } catch (e) { return e.message; } });
+  ok(/damaged/.test(damaged), 'a damaged backup is refused', damaged);
+  await q.evaluate(() => localStorage.setItem('aifz2027', JSON.stringify({ att: 'x', cp: null, done: null, sheets: { a: null } })));
+  await a.ctx.addInitScript(() => {});
+  await boot(q, '#/ch/a1');
+  ok((await q.evaluate(() => document.querySelector('#main').innerText.length)) > 500, 'a damaged stored record does not blank the page');
   await a.ctx.close();
 }
 
@@ -1843,6 +1855,33 @@ ok((await navp.page.evaluate(() =>
      [...document.querySelectorAll('.planlist dt')].map(n => n.textContent).join(' ')))
    .includes('Lab first'),
    'and English still reads in English');
+
+/* Dec 2026 audit: a lighter first load, a script policy, and a reminder in browsers too. */
+console.log('\n— what loads first, what may run, and the reminder —');
+{
+  const cx = await browser.newContext({ serviceWorkers: 'block' });
+  await cx.route('**/*', r => r.request().url().startsWith(B) ? r.continue() : r.abort());
+  const p = await cx.newPage(), asked = [];
+  p.on('request', r => asked.push(new URL(r.url()).pathname));
+  await p.goto(B + '/app/'); await p.waitForFunction(() => window.STORE && document.querySelector('#main h1, #main h2'));
+  ok(asked.includes('/app/app.js') && !asked.includes('/app/hing.js'), 'an English reader does not download the Hinglish dictionary');
+  await p.evaluate(() => { window.STORE.S.lang = 'hi'; window.STORE.flush(); });
+  await p.reload(); await p.waitForFunction(() => window.CONTENT && window.CONTENT.hingReady(), null, { timeout: 10000 });
+  ok(asked.includes('/app/hing.js') && await p.evaluate(() => Object.keys(window.HING).length > 10000), 'a Hinglish reader gets it, before the page is drawn');
+  await p.evaluate(() => { const d = document.createElement('div'); d.innerHTML = '<img src="x" onerror="window.__ran=1">'; document.body.appendChild(d); });
+  await p.waitForTimeout(400);
+  ok(await p.evaluate(() => !window.__ran), 'a script slipped into the page does not run');
+  await p.evaluate(() => { window.STORE.S.lang = null; window.STORE.flush(); });
+  await p.goto(B + '/app/#/focus'); await p.reload();
+  await p.waitForFunction(() => /Sign in first|Reminders need|cannot show reminders/.test((document.querySelector('.fremind, .focuspage') || {}).textContent || ''), null, { timeout: 10000 });
+  ok(true, 'the Focus page offers the reminder in a browser too, after sign-in');
+  // signed in, but with no service worker (blocked here): the box must still settle
+  await p.route('**/api/nudge*', r => r.fulfill({ json: { signedIn: true, known: false, key: 'AAAA' } }));
+  await p.reload();
+  await p.waitForFunction(() => /Reminders need|cannot show reminders/.test((document.querySelector('.fremind, .focuspage') || {}).textContent || ''), null, { timeout: 10000 });
+  ok(true, 'and says so, rather than checking for ever, where it cannot be set up');
+  await cx.close();
+}
 
 /* The daily reminder was switched off (10 Nov 2026): no page offers the bell. */
 console.log('\n— no reminder bell on any page —');
@@ -3009,7 +3048,8 @@ console.log('\n— tutoring by questions: earned levels, a narrower question, a 
   await pg.fill('.certname', 'Asha Rao'); await pg.locator('.certclaim button').click(); await pg.waitForSelector('.certsheet:not(.sample)', { timeout: 8000 });
   ok(await pg.locator('.certsheet svg.qr').count() === 0 && /Not registered yet/.test(await pg.locator('.certsheet').textContent()) && await pg.locator('.certacts a[href*="linkedin"]').count() === 0, 'signed out, it has no ID, no QR code and no LinkedIn button, and says why');
   /* signed in: registered, with an ID and a QR code that opens the check page */
-  { const cx = await browser.newContext({ viewport: { width: 1200, height: 900 }, serviceWorkers: 'block' }); await cx.route('**/*', r => r.request().url().startsWith(B) ? r.continue() : r.abort());
+  /* bypassCSP: this block adds a QR reader to the page, which the page's own policy rightly refuses */
+  { const cx = await browser.newContext({ viewport: { width: 1200, height: 900 }, serviceWorkers: 'block', bypassCSP: true }); await cx.route('**/*', r => r.request().url().startsWith(B) ? r.continue() : r.abort());
     const p2 = await cx.newPage(); await p2.goto(B + '/api/dev/login?login=certui'); const st = await pg.evaluate(() => { const c = JSON.parse(JSON.stringify(window.STORE.S)); delete c.cert; delete c.certName; return c; });
     const v = await p2.evaluate(async data => { const h = { 'content-type': 'application/json', 'x-aifz': '1' }, cur = await (await fetch('/api/state', { headers: h })).json(); return (await fetch('/api/state', { method: 'PUT', headers: h, body: JSON.stringify({ baseVersion: cur.version, data, device: 'test' }) })).status; }, st);
     await p2.evaluate(() => localStorage.clear()); await p2.goto(B + '/app/#/certificate'); await p2.waitForSelector('.certclaim', { timeout: 15000 }).catch(async () => { await p2.reload(); await p2.waitForSelector('.certclaim', { timeout: 15000 }); });

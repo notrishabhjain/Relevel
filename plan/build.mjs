@@ -408,7 +408,6 @@ const stub = target => `<!doctype html>
 /* ---------- generated blocks ---------- */
 const fmtMins = m => m >= 90 ? (Math.round(m / 30) / 2) + ' h' : m + ' min';
 const KIND = { chapter: 'Chapter', read: 'Book', try: 'Try', look: 'Look back' };
-const HI_BOOK = {};
 function stepHref(s) {
   if (s.kind === 'chapter') return '../app/#/ch/' + s.ch;
   if (s.kind === 'read') return '../book/' + s.book + (s.at ? '#' + s.at : '');

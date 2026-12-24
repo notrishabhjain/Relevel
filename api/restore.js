@@ -10,8 +10,9 @@ export default guard(async (req, res, user) => {
   const cur = (await query('SELECT version FROM progress WHERE user_id=$1', [user.id]))[0];
   const next = (cur ? cur.version : 0) + 1, t = Date.now(), tag = 'restore v' + body.version;
   const s = JSON.stringify(row.data);
-  await query('UPDATE progress SET version=$1, updated_at=$2, device=$3, data=$4 WHERE user_id=$5',
-    [next, t, tag, s, user.id]);
+  const wrote = await query('UPDATE progress SET version=$1, updated_at=$2, device=$3, data=$4 WHERE user_id=$5 AND version=$6 RETURNING version',
+    [next, t, tag, s, user.id, cur ? cur.version : 0]);
+  if (!wrote.length) return send(res, 409, { error: 'version_conflict' });
   await query('INSERT INTO progress_history (user_id,version,saved_at,device,data) VALUES ($1,$2,$3,$4,$5)',
     [user.id, next, t, tag, s]);
   send(res, 200, { version: next, updatedAt: t, data: row.data });

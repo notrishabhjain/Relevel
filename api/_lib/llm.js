@@ -1,5 +1,6 @@
 import { send } from './db.js';
-import { sameOriginWrite, currentUser } from './auth.js';
+import { limited } from './limit.js';
+import { sameOriginWrite, currentUser, isEditor } from './auth.js';
 
 /* The relay for the notebook and the playground inside the app.
 
@@ -18,7 +19,8 @@ import { sameOriginWrite, currentUser } from './auth.js';
    - only the providers below, and only the three endpoints the course uses;
    - only from this site's own pages (the same check every write here uses);
    - the reader's own key, or, if the deployment set LLM_API_KEY, the site's
-     key for a signed-in reader and only for the site's own provider.          */
+     key for a signed-in reader named in ALLOWED_LOGINS or CONTENT_EDITORS,
+     and only for the site's own provider.          */
 
 export const BASES = {
   nvidia: 'https://integrate.api.nvidia.com/v1',
@@ -68,8 +70,14 @@ export default async function handler(req, res) {
       message: 'No API key was sent. Add yours on the Connect page.' });
     if (base !== siteBase()) return send(res, 401, { error: 'no_key',
       message: 'The site key only works with the site provider. Add your own key for this one.' });
-    if (!(await signedIn(req))) return send(res, 401, { error: 'sign_in',
+    const who = await signedIn(req);
+    if (!who) return send(res, 401, { error: 'sign_in',
       message: 'Sign in to use the key this site provides, or add your own key.' });
+    /* only the logins the site names: never every GitHub account */
+    if (!isEditor(who.login)) return send(res, 403, { error: 'not_allowed',
+      message: 'The site key is only for the site owner. Add your own key.' });
+    /* a day's ceiling on the site's own key, so a stuck page cannot run up a bill */
+    if (await limited(res, 'llm:' + who.id, Number(process.env.LLM_DAILY_LIMIT || 300), 86400)) return;
     auth = 'Bearer ' + process.env.LLM_API_KEY;
   }
 

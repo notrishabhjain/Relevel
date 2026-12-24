@@ -166,10 +166,14 @@ export default guard(async (req, res, user) => {
     const kind = url.searchParams.get('kind');
     const rows = kind
       ? await query('SELECT kind, version, updated_at, updated_by, data FROM content WHERE kind=$1', [kind])
-      : await query('SELECT kind, version, updated_at, updated_by, data FROM content');
+      /* ?edited=1: the app already carries the built-in copy, so send the data
+         only for what somebody has changed since */
+      : await query(url.searchParams.get('edited')
+        ? `SELECT kind, version, updated_at, updated_by, CASE WHEN updated_by='built-in' THEN NULL ELSE data END AS data FROM content`
+        : 'SELECT kind, version, updated_at, updated_by, data FROM content');
     const out = {};
     for (const r of rows) out[r.kind] = { version: r.version, updatedAt: Number(r.updated_at),
-      updatedBy: r.updated_by, data: r.data };
+      updatedBy: r.updated_by, data: r.data === null ? undefined : r.data };
     return send(res, 200, { content: out, kinds: CONTENT_KINDS,
       editor: !!(user && isEditor(user.login)) });
   }

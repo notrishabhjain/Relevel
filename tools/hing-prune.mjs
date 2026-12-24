@@ -5,7 +5,7 @@
    old translation can never fire again, and tools/content-check.mjs fails the
    build on it. After a rewrite with tools/sheet.mjs, run this: it builds, asks
    the content check for the stale keys, and deletes exactly those properties
-   from the src/data/hing-*.js files, checking each file still loads with every
+   from the src/data/hing/*.js files, checking each file still loads with every
    other key and value unchanged.
 
    `node tools/hing-prune.mjs` (add --dry to only report). */
@@ -26,8 +26,8 @@ if (!stale.size) { console.log('no stale Hinglish keys'); process.exit(0); }
 
 const evalMap = src => { const W = {}; new Function('window', src)(W); return W.HING || {}; };
 let removed = 0, files = 0;
-for (const f of fs.readdirSync(path.join(ROOT, 'src/data')).filter(f => /^hing-.*\.js$/.test(f))) {
-  const p = path.join(ROOT, 'src/data', f), src = fs.readFileSync(p, 'utf8');
+for (const f of fs.readdirSync(path.join(ROOT, 'src/data/hing')).filter(f => f.endsWith('.js'))) {
+  const p = path.join(ROOT, 'src/data/hing', f), src = fs.readFileSync(p, 'utf8');
   const lits = literals(src), at = new Map(lits.map(l => [l.start, l]));
   const cuts = [];
   for (const l of lits) {

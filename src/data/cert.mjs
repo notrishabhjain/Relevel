@@ -26,7 +26,7 @@ export const CERT = {
     name: 'Bharat Privacy Guard',
     line: 'A tool that finds and masks Aadhaar, PAN and other personal details in English, Hindi and Hinglish text, published with its own measured results.'
   },
-  note: 'An independent professional-development certificate. It is not a degree or a government-accredited qualification.',
+  note: 'An independent professional-development certificate, based on progress recorded by the holder and not supervised. It is not a degree or a government-accredited qualification.',
   /* the skill domains (src/data/skills.js): id, first and last skill number, and
      one line on what the holder has answered questions on */
   competencies: [

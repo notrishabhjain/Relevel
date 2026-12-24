@@ -20,6 +20,7 @@
    Android only installs an update over an app signed with the same key, so
    every release must use the same one. With none set, a throwaway key is made
    and the build says so: fine for a test, not for something people install. */
+import { CSP_META } from '../tools/csp.mjs';
 import fs from 'node:fs';
 import p from 'node:path';
 import crypto from 'node:crypto';
@@ -67,7 +68,11 @@ let nFiles = 0, nBytes = 0;
     if (e.isDirectory()) { copy(f); continue; }
     const to = p.join(WORK, 'assets/site', rel);
     fs.mkdirSync(p.dirname(to), { recursive: true });
-    fs.copyFileSync(f, to); nFiles++; nBytes += fs.statSync(f).size;
+    /* The site's script policy stays behind: the app adds its own inline script
+       (the bridge token) to each page as it serves it, from files in the app. */
+    if (rel.endsWith('.html')) fs.writeFileSync(to, fs.readFileSync(f, 'utf8').replace(CSP_META, ''));
+    else fs.copyFileSync(f, to);
+    nFiles++; nBytes += fs.statSync(to).size;
   }
 })(SITE);
 say(`site: ${nFiles} files, ${(nBytes / 1048576).toFixed(1)} MB`);

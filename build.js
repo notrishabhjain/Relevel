@@ -18,6 +18,8 @@ import * as ROUTE from './src/data/route.mjs';
 import * as WN from './src/data/whatsnew.mjs';
 import * as BRIDGE from './src/data/bridge.mjs';
 import { chapterScript } from './src/data/speak.mjs';
+import { appSource } from './tools/app-files.mjs';
+import { addPolicies } from './tools/csp.mjs';
 import * as CERTM from './src/data/cert.mjs';
 import * as PLAN from './plan/data.mjs';
 
@@ -29,6 +31,7 @@ const outBin = out;
 
 const css = read('src/styles.css');
 const js = [
+  'src/dom.js',
   'src/data/partA.js',
   'src/data/part1.js',
   'src/data/part2.js',
@@ -60,51 +63,9 @@ const js = [
   'src/data/atlas.js',
   'src/data/scenarios.js',
   'src/data/play.js',
-  /* The Hinglish reading layer. Keyed on the English line, so these load after
-     the content they translate and are merged into one lookup. */
-  'src/data/hing-glossary.js',
-  'src/data/hing-setup.js',
-  'src/data/hing-part1.js',
-  'src/data/hing-part1b.js',
-  'src/data/hing-labs.js',
-  'src/data/hing-part2.js',
-  'src/data/hing-part3.js',
-  'src/data/hing-part4.js',
-  'src/data/hing-interleaved.js',
-  'src/data/hing-onramp.js',
-  'src/data/hing-ui.js',
-  'src/data/hing-prompting.js',
-  'src/data/hing-arcs.js',
-  'src/data/hing-bridges.js',
-  'src/data/hing-part5a.js',
-  'src/data/hing-part5b.js',
-  'src/data/hing-part5c.js',
-  'src/data/hing-part5d.js',
-  'src/data/hing-part5e.js',
-  'src/data/hing-part5f.js',
-  'src/data/hing-part5g.js',
-  'src/data/hing-part5h.js',
-  'src/data/hing-part5i.js',
-  'src/data/hing-part5j.js',
-  'src/data/hing-part5k.js',
-  'src/data/hing-part5n.js',
-  'src/data/hing-part5o.js',
-  'src/data/hing-appx42.js',
-  'src/data/hing-ui42.js',
-  'src/data/hing-units42a.js',
-  'src/data/hing-units42b.js',
-  'src/data/hing-units42c.js',
-  'src/data/hing-units42d.js',
-  'src/data/hing-units42e.js',
-  'src/data/hing-units42f.js',
-  'src/data/hing-units42g.js',
-  'src/data/hing-v31.js',
-  'src/data/hing-items.js',
-  'src/data/hing-skills.js',
-  /* The coding-book rewrite and the playbook tracks translate into files of
-     their own, one per batch; later files win, so they load last. */
-  ...fs.readdirSync(p.join(R, 'src/data')).filter(f => /^hing-rw-.*\.js$/.test(f)).sort()
-    .map(f => 'src/data/' + f),
+  /* The Hinglish reading layer (src/data/hing/). Keyed on the English line, so
+     it loads after the content it translates and is merged into one lookup. */
+  ...fs.readdirSync(p.join(R, 'src/data/hing')).filter(f => f.endsWith('.js')).sort().map(f => 'src/data/hing/' + f),
   'src/remote.js',
   'src/llm.js',
   'src/pyrun.js',
@@ -131,7 +92,7 @@ const js = [
   'src/rewards.js',
   'src/answers.js',
   'src/player.js',
-  'src/app.js'
+  'src/app'
 ];
 /* The reading edition (book/) is built beside the app. The app only needs to
    know which book chapter retells which course chapter, so it can offer the
@@ -186,7 +147,15 @@ const bridgeJs = 'window.BRIDGE=' + JSON.stringify({ story: BRIDGE.STORY, you: B
 const certJs = '(function(){\nconst CERT=window.CERT=' + JSON.stringify(CERTM.CERT) + ';\n' +
   [CERTM.capEvidence, CERTM.skillsProven, CERTM.certHours, CERTM.certStatus, CERTM.makeId].map(f => f.toString()).join('\n') +
   '\nwindow.CERT_STATUS=certStatus;window.CERT_HOURS=certHours;window.CERT_SKILLS=skillsProven;window.CERT_EVIDENCE=capEvidence;window.CERT_ID=makeId;\n})();';
-const jsSource = js.map(f => f === 'src/app.js' ? bookJs + '\n' + routeJs + '\n' + whatsnewJs + '\n' + bridgeJs + '\n' + certJs + '\n' + read(f) : read(f)).join('\n');
+const jsSource = js.map(f => f === 'src/app' ? bookJs + '\n' + routeJs + '\n' + whatsnewJs + '\n' + bridgeJs + '\n' + certJs + '\n' + appSource() : read(f)).join('\n');
+
+/* The hosted app splits what the single-file copies keep in one: the code and
+   styles are cached on their own, and the Hinglish dictionary (half the bytes)
+   is fetched only by someone who reads in Hinglish. */
+const isHing = f => f.startsWith('src/data/hing/');
+const siteSource = js.filter(f => !isHing(f)).map(f => f === 'src/app' ? bookJs + '\n' + routeJs + '\n' + whatsnewJs + '\n' + bridgeJs + '\n' + certJs + '\n' + appSource() : read(f)).join('\n') +
+  "\nif('serviceWorker' in navigator&&!/AIFZApp\\//.test(navigator.userAgent))addEventListener('load',function(){navigator.serviceWorker.register('../sw.js').catch(function(){});});\n";
+const hingSource = js.filter(isHing).map(read).join('\n');
 
 const TITLE = 'AI From Zero';
 const DESC = 'A skill tracker for AI product managers: measured competencies, ' +
@@ -373,13 +342,12 @@ const APP_DIR = 'app';
 const SITE_HEAD =
 `<link rel="manifest" href="../manifest.webmanifest">
 <script src="../apishim.js"></script>
-<script src="../dock.js" defer></script>
-<script>
-if('serviceWorker' in navigator&&!/AIFZApp\\//.test(navigator.userAgent))addEventListener('load',function(){
-  navigator.serviceWorker.register('../sw.js').catch(function(){});
-});
-</script>`;
-out(`dist/site/${APP_DIR}/index.html`, head(SITE_HEAD, '../icon-180.png', bodyWith(FONTS_SITE)));
+<script src="../dock.js" defer></script>`;
+out(`dist/site/${APP_DIR}/app.css`, css);
+out(`dist/site/${APP_DIR}/app.js`, siteSource);
+out(`dist/site/${APP_DIR}/hing.js`, hingSource);
+out(`dist/site/${APP_DIR}/index.html`, head(SITE_HEAD, '../icon-180.png',
+  `<title>${TITLE}</title>\n${FONTS_SITE}\n<link rel="stylesheet" href="app.css">\n<script src="app.js"></script>`));
 /* the fonts every hosted page reads (assets/fonts, SIL OFL 1.1) */
 for (const f of fs.readdirSync(p.join(R, 'assets/fonts'))) outBin('dist/site/fonts/' + f, fs.readFileSync(p.join(R, 'assets/fonts', f)));
 out('dist/site/index.html',
@@ -452,7 +420,7 @@ const VERSION = 'aifz-' + crypto.createHash('sha1')
 out('dist/site/sw.js',
 `/* generated by build.js — cache name changes whenever the app changes */
 const C = '${VERSION}';
-const ASSETS = ['./${APP_DIR}/', './manifest.webmanifest', './icon.svg',
+const ASSETS = ['./${APP_DIR}/', './${APP_DIR}/app.js', './${APP_DIR}/app.css', './manifest.webmanifest', './icon.svg',
   './icon-180.png', './icon-192.png', './icon-512.png', './icon-maskable-512.png'];
 
 self.addEventListener('install', e => {
@@ -694,6 +662,9 @@ console.log('content/defaults.json ' + kb('content/defaults.json') + ' (' +
    airplane mode, with its size and a short hash, so #/offline can download
    it once and later fetch only what changed. Grouped so the page can say
    what each part is. ---- */
+/* every page's script policy, before the offline list records sizes */
+console.log('script policy on ' + addPolicies(p.join(R, 'dist/site')) + ' pages');
+
 {
   const root = p.join(R, 'dist/site'), files = [];
   const walk = d => fs.readdirSync(d, { withFileTypes: true }).forEach(e => {

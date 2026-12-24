@@ -1,12 +1,13 @@
 import { query, send, readJson } from './_lib/db.js';
 import { guard } from './_lib/auth.js';
-import { allowedEndpoint, istParts, lastRun, messageFor, pushEach, vapid } from './_lib/nudge.js';
+import { allowedEndpoint, istParts, lastRun, messageFor, pushEach, runDaily, vapid } from './_lib/nudge.js';
+import { limited } from './_lib/limit.js';
 
-/* The daily 12:00 reminder, switched off (10 Nov 2026): nothing schedules it
-   any more (no Vercel cron, no GitHub workflow), the bell is gone from every
-   page, and ?run=1 sends nothing, so it cannot come back by being called.
+/* The daily reminder for browsers, at about 12:00 India time (a Vercel cron in
+   vercel.json calls ?run=1). The Android app has its own, set on the phone.
    GET  ?today=1  the day's message (the service worker asks for it when a push arrives)
-   GET  ?run=1    the old scheduled send; now answers { sent: 0, off: true }
+   GET  ?run=1    send today's reminder; only the first call of a day sends.
+                  With CRON_SECRET set, only a call carrying it (Vercel's cron does)
    GET            { key, devices, known, last } for the signed-in person (key is public;
                   ?endpoint=… asks whether that device is on file)
    POST { subscription }  remember this device
@@ -26,7 +27,11 @@ export default guard(async (req, res, user) => {
       }
       return send(res, 200, messageFor(istParts().date, st));
     }
-    if (q.get('run')) return send(res, 200, { sent: 0, off: true });
+    if (q.get('run')) {
+      const secret = process.env.CRON_SECRET;
+      if (secret && req.headers.authorization !== 'Bearer ' + secret) return send(res, 401, { error: 'unauthorized' });
+      return send(res, 200, await runDaily());
+    }
     const keys = await vapid();
     const devices = user ? Number((await query('SELECT COUNT(*) AS n FROM push_subs WHERE user_id=$1', [user.id]))[0].n) : 0;
     /* known: whether this browser's own subscription is on file, so the bell
@@ -52,6 +57,7 @@ export default guard(async (req, res, user) => {
     return send(res, 200, { ok: true });
   }
   if (body && body.test === true) {
+    if (await limited(res, 'test:' + user.id, 10, 3600)) return;
     const rows = await query('SELECT endpoint FROM push_subs WHERE user_id=$1', [user.id]);
     const r = await pushEach(rows);
     return send(res, 200, { sent: r.sent, devices: rows.length, statuses: r.statuses });

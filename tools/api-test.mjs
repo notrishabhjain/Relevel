@@ -36,6 +36,8 @@ ok(r.status === 200 && r.body.content.items.data.length === EXPECT.items.length,
   'content reads without a session');
 ok(r.body.editor === false, 'anonymous is not an editor');
 const v0 = r.body.content.items.version;
+{ const e = await api('/api/content?edited=1');
+  ok(e.status === 200 && e.body.content.items.version === v0 && e.body.content.items.data === undefined, 'the app asks only for edited content, and gets no copy of what it already carries', JSON.stringify(e.body).slice(0, 200)); }
 r = await api('/api/content', { method: 'PUT', body: { kind: 'items', baseVersion: v0, data: [] } });
 ok(r.status === 403, 'anonymous cannot write content', r.status);
 
@@ -191,12 +193,10 @@ console.log('\n— daily reminder —');
   ok(MESSAGES.length === 30 && MESSAGES.every((m, i) => m.startsWith('Day ' + (i + 1) + '. ')), 'there are thirty messages, numbered in order');
   ok(START === '2026-10-19' && istParts(Date.parse('2026-10-19T06:30:00Z')).minutes === 720, '06:30 UTC is 12:00 in India');
   {
-    /* switched off on 10 Nov 2026: nothing may schedule it again */
     const V = JSON.parse(readFileSync(new URL('../vercel.json', import.meta.url), 'utf8'));
-    ok(!(V.crons || []).some(c => /\/api\/nudge/.test(c.path)), 'no Vercel cron schedules the daily reminder', JSON.stringify(V.crons));
-    ok(!existsSync(new URL('../.github/workflows/nudge.yml', import.meta.url)), 'and no GitHub workflow does either');
+    ok((V.crons || []).some(c => c.path === '/api/nudge?run=1' && c.schedule === '30 6 * * *'), 'a Vercel cron sends the daily reminder at 12:00 India time', JSON.stringify(V.crons));
     const inWin = iso => { const m = istParts(Date.parse(iso)).minutes; return m >= SEND_FROM_MINUTE && m <= SEND_UNTIL_MINUTE; };
-    ok(inWin('2026-10-21T06:00:00Z') && inWin('2026-10-21T06:59:00Z'), 'the message library still knows its old send window (11:30–12:29 in India)');
+    ok(inWin('2026-10-21T06:00:00Z') && inWin('2026-10-21T06:59:00Z'), 'the cron’s hour falls inside the send window (11:30–12:29 in India)');
   }
   ok(messageFor('2026-10-19').n === 1 && messageFor('2026-10-23').n === 5 && messageFor('2026-10-26').n === 6, 'weekdays count up from day 1, skipping weekends');
   ok(weekdaysSince(START, '2026-10-25') === 5 && messageFor('2026-10-24').n === 5, 'a weekend repeats the last weekday');
@@ -252,7 +252,12 @@ console.log('\n— daily reminder —');
   r = await api('/api/nudge');
   ok(r.body.devices === 0, 'and can be removed', r.body);
   r = await api('/api/nudge?run=1');
-  ok(r.status === 200 && r.body.sent === 0 && r.body.off === true, 'the old scheduled send is switched off and sends nothing', r.body);
+  ok(r.status === 200 && typeof r.body.sent === 'number', 'the scheduled send runs', r.body);
+  r = await api('/api/nudge?run=1');
+  ok(r.status === 200 && r.body.sent === 0, 'and a second call the same day sends nothing', r.body);
+  let last = 0;
+  for (let i = 0; i < 11; i++) last = (await api('/api/nudge', { method: 'POST', body: { test: true } })).status;
+  ok(last === 429, 'asking for test sends over and over is slowed down', last);
 }
 
 console.log('\n— signing out —');
@@ -362,6 +367,30 @@ console.log('\n— the certificate —');
   r = await api('/api/plan-status?cert=' + cid, { method: 'POST', body: {} });
   ok(r.status === 405, 'a credential cannot be changed through its public id', r.status);
 }
+
+console.log('\n— bad input, and deleting an account —');
+cookie = '';
+await api('/api/dev/login?login=localdev');
+r = await api('/api/restore', { method: 'POST', headers: { 'content-type': 'application/json' }, body: '{' });
+ok(r.status === 400, 'malformed JSON is the caller’s fault, not a server error', r.status);
+const mine = cookie;
+cookie = '';
+r = await api('/api/me', { headers: { cookie: 'aifz_sess=%E0%A4' } });
+ok(r.status === 200 && r.body.user === null, 'a garbled cookie reads as signed out', r.status);
+cookie = mine;
+await api('/api/dev/login?login=leaver');
+await api('/api/state', { method: 'PUT', body: { baseVersion: 0, data: { done: { ch1: 1 } } } });
+const theirs = cookie;
+r = await api('/api/me', { method: 'DELETE', headers: { 'x-aifz': '' } });
+ok(r.status === 403, 'deleting an account needs the site header', r.status);
+r = await api('/api/me', { method: 'DELETE' });
+ok(r.status === 200, 'an account can be deleted', r.status);
+cookie = theirs;
+r = await api('/api/state');
+ok(r.status === 401, 'its session and progress are gone with it', r.status);
+cookie = mine;
+r = await api('/api/state');
+ok(r.status === 200 && r.body.version > 0, 'nobody else’s progress is touched', r.body && r.body.version);
 
 await api('/api/auth/logout', { method: 'POST' });
 r = await api('/api/me');

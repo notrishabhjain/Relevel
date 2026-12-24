@@ -445,14 +445,14 @@ src/
 │   ├── items1-8.js     265-item assessment bank
 │   ├── work.js         exercises with rubrics, 5 processes
 │   ├── part1-4.js      Chapters 0-20 (the library)
-│   ├── hing-*.js       the Hinglish reading layer, keyed on the English line
+│   ├── hing/           the Hinglish reading layer, keyed on the English line
 │   └── reference.js    Setup, glossary, vendor deck, LATER page, red-map nodes
 ├── engine.js           Mastery + decay, SM-2, calibration, session building
 ├── remote.js           Account-backed storage client
 ├── sync.js             Backup, export/import, Gist sync, storage diagnostics
 ├── views.js            Dashboard, practice runner, matrix, analytics, work trackers
 ├── labs.js             16 interactive labs
-├── app.js              Routing, persistence, chapter rendering, language switch
+├── app/                Routing, persistence, chapter rendering, language switch
 ├── content.js          Loads the curriculum: server, then cache, then built-in
 ├── studio.js           The Content Studio
 └── styles.css          Design tokens and layout

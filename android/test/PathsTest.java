@@ -39,6 +39,10 @@ public final class PathsTest {
         ok(Paths.quote("a\"</script>").equals("\"a\\\"\\u003c/script\\u003e\""), "a quoted value cannot close the script it sits in");
         ok(Paths.fileName("../../etc/passwd").equals("_.._etc_passwd") || Paths.fileName("../../etc/passwd").indexOf('/') < 0, "a saved file's name has no folders in it");
         ok(Paths.fileName("").equals("download") && Paths.fileName("notes (1).md").equals("notes _1_.md"), "a saved file always has a plain name");
+        java.util.TimeZone ist = java.util.TimeZone.getTimeZone("Asia/Kolkata");
+        long noon = 1798093800000L;   /* 24 Dec 2026, 12:00 in India */
+        ok(When.next(noon - 60000, 12, 0, ist) == noon, "the daily reminder is set for today while the time is still ahead");
+        ok(When.next(noon, 12, 0, ist) == noon + 86400000L, "and for tomorrow once it has passed");
         System.out.println(pass + " passed, " + fail + " failed");
         if (fail > 0) System.exit(1);
     }

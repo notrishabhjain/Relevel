@@ -12,6 +12,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { APP_FILES } from './app-files.mjs';
 
 const ROOT = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const file = path.join(ROOT, 'content/defaults.json');
@@ -325,7 +326,6 @@ C.skills.forEach(x => { wantAdd(x.core); wantWalk(x.L); });
     .filter(f => f.endsWith('.js'))
     .map(f => [f, fs.readFileSync(path.join(ROOT, 'src', f), 'utf8')]);
   for (const [name, src] of srcs) {
-    if (name === 'app.js') continue;          // the store and the reset live here
     if (/removeItem\s*\(\s*(window\.)?STORE\.KEY/.test(src))
       fail(`src/${name} deletes the progress key directly — progress also lives` +
            ' in the account and the gist, so clearing one store is the bug that' +
@@ -618,7 +618,7 @@ if (tumForm.length)
    Hinglish too. Thirty labels and help texts once showed English inside the
    Hinglish view because nothing checked this side. */
 {
-  const UI = ['src/player.js', 'src/answers.js', 'src/rewards.js', 'src/focus.js', 'src/tutor.js', 'src/app.js', 'src/atlas.js', 'src/play.js', 'src/views.js', 'src/sheets.js', 'src/labs.js', 'src/studio.js', 'src/engine.js', 'src/playground.js', 'src/install.js'];
+  const UI = ['src/player.js', 'src/answers.js', 'src/rewards.js', 'src/focus.js', 'src/tutor.js', ...APP_FILES, 'src/atlas.js', 'src/play.js', 'src/views.js', 'src/sheets.js', 'src/labs.js', 'src/studio.js', 'src/engine.js', 'src/playground.js', 'src/install.js'];
   const missing = [];
   for (const f of UI) {
     if (!fs.existsSync(path.join(ROOT, f))) continue;
@@ -664,7 +664,7 @@ const unescapeU = s => s.replace(/\\u([0-9a-fA-F]{4})/g,
   (_, h) => String.fromCharCode(parseInt(h, 16)));
 /* views.js wraps T() as TR() and studio.js carries chrome of its own; leaving
    either out reports live translations as dead. */
-const chrome = ['src/player.js', 'src/answers.js', 'src/labs.js', 'src/labs2.js', 'src/tutor.js', 'src/focus.js', 'src/rewards.js', 'src/data/whatsnew.mjs', 'src/app.js', 'src/atlas.js', 'src/play.js', 'src/views.js', 'src/studio.js', 'src/engine.js', 'src/pyrun.js', 'src/playground.js', 'src/llm.js', 'src/sheets.js', 'src/recorder.js', 'src/data/route.mjs', 'plan/data.mjs', 'plan/ship.md']
+const chrome = ['src/player.js', 'src/answers.js', 'src/labs.js', 'src/labs2.js', 'src/tutor.js', 'src/focus.js', 'src/rewards.js', 'src/data/whatsnew.mjs', ...APP_FILES, 'src/atlas.js', 'src/play.js', 'src/views.js', 'src/studio.js', 'src/engine.js', 'src/pyrun.js', 'src/playground.js', 'src/llm.js', 'src/sheets.js', 'src/recorder.js', 'src/data/route.mjs', 'plan/data.mjs', 'plan/ship.md']
   /* the plan's Markdown writes the route length as {{weeks}}; the build fills it in */
   .map(f => unescapeU(fs.readFileSync(path.join(ROOT, f), 'utf8')).replace(/\{\{weeks\}\}/g, String(ROUTE_WEEKS))).join('');
 const stale = Object.keys(hing).filter(k => !need.has(k) && !chrome.includes(k));

@@ -24,11 +24,7 @@
    in this browser between visits, at /home/pyodide/files, which is where the
    code starts, so open("policy.txt") just works.                           */
 window.PY = (function(){
-const h=(t,a,c)=>{const e=document.createElement(t);
-  if(a)for(const k in a){if(k==='html')e.innerHTML=a[k];else if(k==='text')e.textContent=a[k];
-    else if(k.startsWith('on'))e.addEventListener(k.slice(2),a[k]);else if(a[k]!=null&&a[k]!==false)e.setAttribute(k,a[k]);}
-  if(c)(Array.isArray(c)?c:[c]).forEach(x=>{if(x)e.appendChild(typeof x==='string'?document.createTextNode(x):x);});
-  return e;};
+const h=window.DOM.h;
 const T=s=>window.T?window.T(s):s;
 const VERSION='0.27.7';
 const CDN='https://cdn.jsdelivr.net/pyodide/v'+VERSION+'/full/';

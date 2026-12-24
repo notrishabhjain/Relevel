@@ -10,11 +10,7 @@
    notification shade (android/.../FocusNotice.java), which opens the next step
    when tapped. Everything else works in a browser too. */
 window.FOCUS = (function(){
-const h=(t,a,c)=>{const e=document.createElement(t);
-  if(a)for(const k in a){if(k==='html')e.innerHTML=a[k];else if(k==='text')e.textContent=a[k];
-    else if(k.startsWith('on'))e.addEventListener(k.slice(2),a[k]);else if(a[k]!=null&&a[k]!==false)e.setAttribute(k,a[k]);}
-  if(c)(Array.isArray(c)?c:[c]).forEach(x=>{if(x!=null)e.appendChild(typeof x==='string'?document.createTextNode(x):x);});
-  return e;};
+const h=window.DOM.h;
 const S=()=>window.STORE.S;
 /* Reading never writes: an empty focus entry would count as unsent work in the
    shared progress record and hold back its sync. It joins the record on save. */
@@ -159,6 +155,83 @@ function bar(){
 }
 function stop(){ const f=F(); f.run={until:Date.now()-1}; save(); bar(); }
 
+/* The daily reminder (Android app only): a notification at one time each day,
+   set by the app itself (android/.../Reminder.java). */
+const reminds=()=>window.AIFZAndroid&&window.__AIFZ_TOKEN&&window.AIFZAndroid.reminder;
+function reminderAt(){ try{ return reminds()?String(window.AIFZAndroid.reminderState()||''):''; }catch(e){ return ''; } }
+function setReminder(time){
+  const m=/^(\d\d):(\d\d)$/.exec(time||''); if(!reminds()) return;
+  try{ window.AIFZAndroid.reminder(window.__AIFZ_TOKEN, m?+m[1]:-1, m?+m[2]:0); }catch(e){}
+}
+function reminderBox(){
+  const box=h('div',{class:'fremind'});
+  const draw=()=>{
+    box.innerHTML='';
+    const at=reminderAt(), st=notifyState();
+    const time=h('input',{type:'time',value:at||'12:00','aria-label':T('Reminder time')});
+    const go=()=>{ setReminder(time.value||'12:00');
+      if(notifyState()!=='on'){ window.__aifzNotify=()=>setTimeout(draw,300); try{ window.AIFZAndroid.askNotify(window.__AIFZ_TOKEN); }catch(e){} }
+      setTimeout(draw,300); };
+    if(at) time.addEventListener('change',go);
+    box.append(...[h('p',{class:at?'small ok':'small dim',text:at?'\u2713 '+T('You will be reminded every day at {t}.').replace('{t}',at):T('No reminder is set.')}),
+      at&&st!=='on'?h('p',{class:'small warn',text:T('Notifications are off for this app in the phone’s settings. The button opens them.')}):null,
+      h('div',{class:'fnbtns'},[time,
+        !at?h('button',{class:'primary',type:'button',onclick:go},T('Remind me daily')):null,
+        at&&st!=='on'?h('button',{class:'primary',type:'button',onclick:go},T('Open notification settings')):null,
+        at?h('button',{class:'sm',type:'button',onclick:()=>{ setReminder(''); setTimeout(draw,300); }},T('Turn it off')):null].filter(Boolean))].filter(Boolean));
+  };
+  draw();
+  return box;
+}
+
+/* In a browser the reminder is a web push from the site (api/nudge.js), at about
+   12:00 India time. It needs sign-in, so the site knows where to send it. */
+const canPush=()=>'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window;
+const b64=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+async function nudge(body, query){
+  const r=await fetch('/api/nudge'+(query||''),{method:body?'POST':'GET',credentials:'same-origin',
+    headers:{'x-aifz':'1','content-type':'application/json'},body:body?JSON.stringify(body):undefined});
+  if(!r.ok) throw new Error('nudge '+r.status);
+  return r.json();
+}
+/* `ready` never settles when no service worker could be registered, so give up after a while. */
+const mySub=async()=>{
+  const reg=await Promise.race([navigator.serviceWorker.ready, new Promise((_,no)=>setTimeout(()=>no(new Error('no service worker')),5000))]);
+  return {reg, sub:await reg.pushManager.getSubscription()};
+};
+function webReminderBox(){
+  const box=h('div',{class:'fremind'}, h('p',{class:'dim small',text:T('Checking…')}));
+  const say=(text,cls)=>h('p',{class:cls||'small dim',text});
+  const draw=async note=>{
+    let info, sub;
+    try{
+      info=await nudge();
+      if(info.signedIn){ ({sub}=await mySub()); if(sub) info=await nudge(null,'?endpoint='+encodeURIComponent(sub.endpoint)); }
+    }
+    catch(e){ box.replaceChildren(say(T('Reminders need the hosted site and a connection.'))); return; }
+    if(!info.signedIn){ box.replaceChildren(say(T('Sign in first, so the site knows where to send it.')), h('a',{href:'#/data',text:T('Sign in')+' \u2192'})); return; }
+    const on=!!sub&&info.known;
+    const turnOn=async()=>{
+      try{
+        if(await Notification.requestPermission()!=='granted'){ draw(T('Notifications are blocked for this site in your browser’s settings.')); return; }
+        const {reg}=await mySub();
+        const s=await reg.pushManager.subscribe({userVisibleOnly:true, applicationServerKey:b64(info.key)});
+        await nudge({subscription:s.toJSON()}); draw();
+      }catch(e){ draw(T('This browser could not turn the reminder on.')); }
+    };
+    const turnOff=async()=>{ try{ await nudge({unsubscribe:sub.endpoint}); await sub.unsubscribe(); }catch(e){} draw(); };
+    const test=async()=>{ try{ const r=await nudge({test:true}); draw(r.sent?T('Sent. It should arrive in a moment.'):T('It did not go through. Turn the reminder off and on again.')); }
+      catch(e){ draw(T('Could not send a test just now.')); } };
+    box.replaceChildren(...[
+      say(on?'\u2713 '+T('This browser gets a reminder every day at about 12:00 India time.'):T('No reminder is set.'), on?'small ok':'small dim'),
+      note?say(note,'small warn'):null,
+      h('div',{class:'fnbtns'},on?[h('button',{class:'sm',type:'button',onclick:test},T('Send a test')),h('button',{class:'sm',type:'button',onclick:turnOff},T('Turn it off'))]
+        :[h('button',{class:'primary',type:'button',onclick:turnOn},T('Remind me daily'))])].filter(Boolean));
+  };
+  draw();
+  return box;
+}
+
 /* Today: one compact strip, for anyone who has begun */
 function strip(){
   const s=S(), f=F(), R=window.ROUTE;
@@ -170,6 +243,7 @@ function strip(){
     h('div',{class:'fsx'},[h('b',{text:nx?nx.title:T('Open the course')}),h('span',{class:'dim small',text:(f.note?T('Start with')+': '+f.note+' \u00b7 ':'')+mood()})]),
     h('a',{class:'fslink',href:'#/focus',text:T('Focus')+' \u2192'})]);
   if(native()) sec.appendChild(notifyBox(true));
+  if(reminds()&&!reminderAt()) sec.appendChild(h('a',{class:'fslink',href:'#/focus',text:T('Set a daily reminder')+' \u2192'}));
   return sec;
 }
 
@@ -213,6 +287,11 @@ function page(){
     h('span',{class:'cplbl',text:T('Where to start next time')}),
     h('p',{text:T('Stop in the middle of a step and write the next small move. An unfinished step pulls you back; a blank page pushes you away.')}),
     note]));
+  /* the daily reminder */
+  w.appendChild(h('section',{class:'fcard','aria-label':T('Daily reminder')},[
+    h('span',{class:'cplbl',text:T('Daily reminder')}),
+    h('p',{text:reminds()?T('One notification a day at the time you choose. It works without the internet.'):T('One notification a day.')}),
+    reminds()?reminderBox():canPush()?webReminderBox():h('p',{class:'dim small',text:T('This browser cannot show reminders. On an iPhone, add the app to your home screen first.')})]));
   /* the notification */
   w.appendChild(h('section',{class:'fcard'},[
     h('span',{class:'cplbl',text:T('A quiet card in your notifications')}),

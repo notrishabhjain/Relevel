@@ -104,6 +104,11 @@ async function devicePoll(deviceCode){
   return {status:'error', error: b.error || r.status};
 }
 
+/* remove the account and everything the server holds for it */
+async function deleteAccount(){
+  try{ const r=await api('/api/me', {method:'DELETE'}); if(!r.ok) return false; }catch(e){ return false; }
+  setToken(null); clearMeta(); user=null; return true;
+}
 async function logout(){
   try{ await api('/api/auth/logout', {method:'POST'}); }catch(e){}
   setToken(null);
@@ -140,7 +145,7 @@ async function restore(version){
   return r.body;
 }
 
-return { probe, me, logout, loginUrl, isApp, deviceStart, devicePoll, pull, push, history, restore,
+return { probe, me, logout, deleteAccount, loginUrl, isApp, deviceStart, devicePoll, pull, push, history, restore,
          meta, setMeta, clearMeta, deviceName,
          get user(){ return user; },
          get available(){ return available; } };

@@ -8,6 +8,7 @@
 import crypto from 'node:crypto';
 import { query, send } from './db.js';
 import { cors } from './cors.js';
+import { limited, caller } from './limit.js';
 
 export const COOKIE = 'aifz_sess';
 export const OAUTH_COOKIE = 'aifz_oauth';
@@ -21,7 +22,9 @@ export function readCookie(req, name) {
   for (const part of raw.split(';')) {
     const i = part.indexOf('=');
     if (i < 0) continue;
-    if (part.slice(0, i).trim() === name) return decodeURIComponent(part.slice(i + 1));
+    if (part.slice(0, i).trim() === name) {
+      try { return decodeURIComponent(part.slice(i + 1)); } catch { return null; }
+    }
   }
   return null;
 }
@@ -57,7 +60,8 @@ export async function currentUser(req) {
       WHERE s.token_hash = $1`, [sha256(token)]);
   const row = rows[0];
   if (!row) return null;
-  if (Number(row.expires_at) < Date.now()) {
+  /* a session ends when it expires, or when its owner is taken off ALLOWED_LOGINS */
+  if (Number(row.expires_at) < Date.now() || !maySignIn(row.login)) {
     await query('DELETE FROM sessions WHERE token_hash = $1', [sha256(token)]);
     return null;
   }
@@ -104,6 +108,8 @@ export function guard(handler, opts = {}) {
       const { ready, configured } = await import('./db.js');
       if (!configured()) return send(res, 503, { error: 'no_database' });
       await ready();
+      /* reads of a person's own data are cheap; changes and public look-ups are counted */
+      if (req.method !== 'GET' && req.method !== 'HEAD' && await limited(res, 'write:' + caller(req), 240, 60)) return;
       const user = await currentUser(req);
       if (opts.auth && !user) return send(res, 401, { error: 'unauthorized' });
       /* Only mutating methods need it, so a GET stays inspectable in a browser. */
@@ -114,6 +120,7 @@ export function guard(handler, opts = {}) {
         return send(res, 403, { error: 'not_an_editor' });
       return await handler(req, res, user);
     } catch (err) {
+      if (err instanceof SyntaxError) return send(res, 400, { error: 'bad_json' });
       console.error('api error', req.url, err && err.message);
       const code = err && err.message === 'no_database' ? 503 : 500;
       return send(res, code, { error: code === 503 ? 'no_database' : 'server_error' });

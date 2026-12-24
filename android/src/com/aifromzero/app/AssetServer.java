@@ -74,7 +74,9 @@ final class AssetServer {
 
     private static WebResourceResponse response(int code, String reason, String mime, InputStream body) {
         Map<String, String> h = new HashMap<String, String>();
-        h.put("Access-Control-Allow-Origin", "*");
+        /* Never for pages: they carry the bridge's token, and a frame from
+           another site must not be able to read it. */
+        if (!"text/html".equals(mime)) h.put("Access-Control-Allow-Origin", "*");
         h.put("Cache-Control", "no-cache");
         h.put("X-Content-Type-Options", "nosniff");
         return new WebResourceResponse(mime, Paths.encoding(mime), code, reason, h, body);
