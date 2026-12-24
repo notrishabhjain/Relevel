@@ -23,7 +23,7 @@ const C = JSON.parse(fs.readFileSync(file, 'utf8'));
 
 /* The same test the page uses to decide which blocks get a Run button. */
 const ctx = { window: {}, location: { href: 'http://x/' } }; vm.createContext(ctx);
-vm.runInContext(fs.readFileSync(path.join(ROOT, 'src/pyrun.js'), 'utf8'), ctx);
+['src/dom.js', 'src/pyrun.js'].forEach(f => vm.runInContext(fs.readFileSync(path.join(ROOT, f), 'utf8'), ctx));
 const isPy = ctx.window.PY.isPython;
 
 /* The warm-up cell that runs before the first cell of any chapter. */

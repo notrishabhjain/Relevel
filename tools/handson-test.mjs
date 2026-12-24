@@ -47,7 +47,7 @@ if (FAKE_PORT) await new Promise(r => fake.listen(FAKE_PORT, '127.0.0.1', r));
 console.log('\n— which code blocks are Python —');
 {
   const ctx = { window: {}, location: { href: 'http://x/' } }; vm.createContext(ctx);
-  vm.runInContext(fs.readFileSync(p.join(ROOT, 'src/pyrun.js'), 'utf8'), ctx);
+  ['src/dom.js', 'src/pyrun.js'].forEach(f => vm.runInContext(fs.readFileSync(p.join(ROOT, f), 'utf8'), ctx));
   const isPy = ctx.window.PY.isPython;
   const C = JSON.parse(fs.readFileSync(p.join(ROOT, 'content/defaults.json'), 'utf8'));
   const blocks = [];
@@ -63,7 +63,7 @@ console.log('\n— which code blocks are Python —');
 console.log('\n— the formulas Sheets understands —');
 {
   const ctx = { window: {} }; vm.createContext(ctx);
-  vm.runInContext(fs.readFileSync(p.join(ROOT, 'src/sheets.js'), 'utf8'), ctx);
+  ['src/dom.js', 'src/sheets.js'].forEach(f => vm.runInContext(fs.readFileSync(p.join(ROOT, f), 'utf8'), ctx));
   const SH = ctx.window.SHEETS;
   const rows = [['q', 'in', 'out', 'cost'], ['a', '1200', '300', '=(B2*0.2+C2*0.6)/1000000'], ['b', '800', '200', '=(B3*0.2+C3*0.6)/1000000'],
     ['', '', 'total', '=SUM(D2:D3)'], ['', '', 'per month', '=ROUND(D4*10000*30, 2)'], ['', '', 'loop', '=D6'], ['', '', 'text', '=A2*2']];
