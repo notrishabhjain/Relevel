@@ -37,6 +37,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { literals, encode } from './jslit.mjs';
+import { APP_FILES } from './app-files.mjs';
 
 const ROOT = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const rd = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
@@ -186,7 +187,7 @@ function usage(D) {
   const ref = walker();
   ['GLOSSARY', 'SETUP', 'PROJECT', 'PARTS', 'APPENDIX', 'LATER', 'DOMAINS'].forEach(k => ref.walk(k, D.W[k]));
   ref.list.forEach(l => bump('reference', l.en));
-  const chrome = ['src/app.js', 'src/views.js', 'src/labs.js', 'src/studio.js', 'src/engine.js', 'src/playground.js', 'src/sheets.js', 'src/pyrun.js', 'src/llm.js']
+  const chrome = [...APP_FILES, 'src/views.js', 'src/labs.js', 'src/studio.js', 'src/engine.js', 'src/playground.js', 'src/sheets.js', 'src/pyrun.js', 'src/llm.js']
     .map(rd).join('\n');
   return { count, chrome };
 }

@@ -452,7 +452,7 @@ src/
 ├── sync.js             Backup, export/import, Gist sync, storage diagnostics
 ├── views.js            Dashboard, practice runner, matrix, analytics, work trackers
 ├── labs.js             16 interactive labs
-├── app.js              Routing, persistence, chapter rendering, language switch
+├── app/                Routing, persistence, chapter rendering, language switch
 ├── content.js          Loads the curriculum: server, then cache, then built-in
 ├── studio.js           The Content Studio
 └── styles.css          Design tokens and layout

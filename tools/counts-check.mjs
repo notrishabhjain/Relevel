@@ -21,6 +21,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { COUNTS, WEEKS, STEPS, EXP_WEEKS } from '../src/data/route.mjs';
 import { loadBook } from '../book/build.mjs';
+import { APP_FILES } from './app-files.mjs';
 
 const ROOT = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const rd = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
@@ -50,7 +51,7 @@ for (const [name, ws] of [['full', WEEKS], ['experienced', EXP_WEEKS]]) {
 
 /* 2. No hand-typed totals in the pages' sources. Comments are skipped: a
    comment may explain the number; only shown text matters. */
-const SOURCES = ['src/app.js', 'src/views.js', 'src/sheets.js', 'src/progress.js', 'worksheet/build.mjs', 'worksheet/worksheet.js',
+const SOURCES = [...APP_FILES, 'src/views.js', 'src/sheets.js', 'src/progress.js', 'worksheet/build.mjs', 'worksheet/worksheet.js',
   'worksheet/data.mjs', 'plan/build.mjs', 'plan/tracker.js', 'plan/data.mjs', 'plan/weekly.md', 'plan/ship.md', 'plan/curriculum.md',
   'book/build.mjs', 'tools/route-gen.mjs'];
 const WORDS = { 28: 'twenty-eight', 16: 'sixteen', 26: 'twenty-six' };

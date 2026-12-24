@@ -18,6 +18,7 @@ import * as ROUTE from './src/data/route.mjs';
 import * as WN from './src/data/whatsnew.mjs';
 import * as BRIDGE from './src/data/bridge.mjs';
 import { chapterScript } from './src/data/speak.mjs';
+import { appSource } from './tools/app-files.mjs';
 import * as CERTM from './src/data/cert.mjs';
 import * as PLAN from './plan/data.mjs';
 
@@ -131,7 +132,7 @@ const js = [
   'src/rewards.js',
   'src/answers.js',
   'src/player.js',
-  'src/app.js'
+  'src/app'
 ];
 /* The reading edition (book/) is built beside the app. The app only needs to
    know which book chapter retells which course chapter, so it can offer the
@@ -186,7 +187,7 @@ const bridgeJs = 'window.BRIDGE=' + JSON.stringify({ story: BRIDGE.STORY, you: B
 const certJs = '(function(){\nconst CERT=window.CERT=' + JSON.stringify(CERTM.CERT) + ';\n' +
   [CERTM.capEvidence, CERTM.skillsProven, CERTM.certHours, CERTM.certStatus, CERTM.makeId].map(f => f.toString()).join('\n') +
   '\nwindow.CERT_STATUS=certStatus;window.CERT_HOURS=certHours;window.CERT_SKILLS=skillsProven;window.CERT_EVIDENCE=capEvidence;window.CERT_ID=makeId;\n})();';
-const jsSource = js.map(f => f === 'src/app.js' ? bookJs + '\n' + routeJs + '\n' + whatsnewJs + '\n' + bridgeJs + '\n' + certJs + '\n' + read(f) : read(f)).join('\n');
+const jsSource = js.map(f => f === 'src/app' ? bookJs + '\n' + routeJs + '\n' + whatsnewJs + '\n' + bridgeJs + '\n' + certJs + '\n' + appSource() : read(f)).join('\n');
 
 const TITLE = 'AI From Zero';
 const DESC = 'A skill tracker for AI product managers: measured competencies, ' +
