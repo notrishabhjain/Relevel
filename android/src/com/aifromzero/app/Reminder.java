@@ -9,6 +9,7 @@ import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
 import android.os.Build;
+import android.os.PowerManager;
 
 import java.util.Locale;
 import java.util.TimeZone;
@@ -127,6 +128,28 @@ final class Reminder {
         }
     }
 
+    /** What could stop the reminder on this phone, for the Focus page to show. */
+    static String info(Context c) {
+        SharedPreferences p = prefs(c);
+        boolean exact = true, battery = true;
+        try {
+            if (Build.VERSION.SDK_INT >= 31) {
+                Object am = c.getSystemService(Context.ALARM_SERVICE);
+                exact = (Boolean) AlarmManager.class.getMethod("canScheduleExactAlarms").invoke(am);
+            }
+            if (Build.VERSION.SDK_INT >= 23) {
+                PowerManager pm = (PowerManager) c.getSystemService(Context.POWER_SERVICE);
+                battery = pm == null || pm.isIgnoringBatteryOptimizations(c.getPackageName());
+            }
+        } catch (Exception e) {
+            /* unknown counts as fine: the test button is the proof */
+        }
+        boolean on = p.getBoolean("on", false);
+        return "{\"allowed\":" + allowed(c) + ",\"exact\":" + exact + ",\"unrestricted\":" + battery
+            + ",\"next\":" + (on ? p.getLong("due", 0) : 0) + ",\"shown\":" + p.getLong("shown", 0)
+            + ",\"android\":" + Build.VERSION.SDK_INT + "}";
+    }
+
     /** "Send a test now": the same notification, straight away. False when the phone blocks it. */
     static boolean test(Context c) {
         if (!channel(c) || !allowed(c)) return false;
@@ -166,6 +189,7 @@ final class Reminder {
             .setDefaults(Notification.DEFAULT_ALL);
         try {
             nm.notify(ID, b.build());
+            prefs(c).edit().putLong("shown", System.currentTimeMillis()).apply();
         } catch (SecurityException e) {
             /* notifications are off for this app: the Focus page says how to turn them on */
         }

@@ -2643,3 +2643,28 @@ button:active,.btnlink:active{transform:translateY(1px)}
 .rwlv{background:var(--accent-wash);border-color:var(--accent)}.rwlv .rwlvn{color:var(--accent)}.rewards .rwhero .dim,.rewards .rwlv .dim{color:var(--muted)!important}
 .rwname{color:var(--ink)}.rwxp{color:var(--accent)}.rwhero .bar{background:var(--sunk)}.rwhero .bar i{background:var(--accent)!important}
 .rwcert{border-color:var(--rule)!important}
+
+/* AIGP exam preparation (src/aigp.js) */
+.aigp .aigpdom{padding:1.1rem 1.2rem;margin:1rem 0}
+.aigp h2{font-size:1.15rem;margin:.2rem 0 .6rem}
+.aigp ul{padding-left:1.1rem;display:grid;gap:.4rem}
+.aigp .aigpls{list-style:none;padding:0;gap:.1rem}
+.aigpls a{display:grid;grid-template-columns:3.2rem 1fr auto;gap:.5rem;padding:.55rem .5rem;border-radius:8px;text-decoration:none;color:var(--ink)}
+.aigpls a:hover{background:var(--sunk)}.aigpdone{color:var(--verified);font-size:.85rem;white-space:nowrap}
+.aigpmeter{display:flex;align-items:center;gap:.6rem;margin-bottom:.4rem}
+.aigpbtns{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1rem;margin:1rem 0}
+.aigpbtns .btnlink{display:inline-block;padding:.6rem 1rem;border:1px solid;text-decoration:none}
+.aigplink{font-weight:600}
+.aigpbody{margin:1.4rem 0}
+.aigp .aigpq{font-size:1.08rem;line-height:1.5}
+.aigpopts{display:grid;gap:.5rem;margin:.8rem 0}
+.aigpopt{text-align:left;padding:.75rem .9rem;background:var(--raised);border:1px solid var(--rule);line-height:1.45;font-weight:400}
+.aigp .aigpopt.chosen{border-color:var(--accent)!important;background:var(--accent-wash)!important;box-shadow:inset 0 0 0 1px var(--accent)}
+.aigp .aigpopt.right{border-color:var(--verified)!important;background:var(--verified-wash)!important;opacity:1!important;box-shadow:inset 0 0 0 1px var(--verified)}
+.aigp .aigpopt.wrong{border-color:var(--red)!important;background:var(--red-wash)!important;opacity:1!important;box-shadow:inset 0 0 0 1px var(--red)}
+.aigptop{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem}
+.aigpclock{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.aigpnote{margin-top:1.5rem}
+.phonecheck{margin-top:.6rem;font-size:.9rem}.phonecheck summary{cursor:pointer;font-weight:600}
+.phonecheck ul{list-style:none;padding:0;margin:.5rem 0;display:grid;gap:.4rem}.phonecheck li{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+.phonecheck li.ok{color:var(--verified)}.phonecheck li.warn{color:var(--red)}

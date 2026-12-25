@@ -165,7 +165,8 @@ function renderRail(){
   r.appendChild(sec('Learn',[
     ['#/','home','Today'],
     ['#/start','map','The course'],
-    ['#/project','rocket','Your project']]));
+    ['#/project','rocket','Your project'],
+    ['#/aigp','shield','AIGP exam prep']]));
 
   r.appendChild(sec('Practise',[
     ['#/practice','target','Practice questions'],

@@ -82,6 +82,24 @@ final class Bridge {
         return token.equals(tok) && Reminder.test(activity);
     }
 
+    /** What could be stopping the reminder, as JSON (Reminder.info). */
+    @JavascriptInterface
+    public String reminderInfo() {
+        return Reminder.info(activity);
+    }
+
+    /** This app's page in the phone's settings: notifications, or everything else. */
+    @JavascriptInterface
+    public void settings(String tok, final String which) {
+        if (!token.equals(tok)) return;
+        activity.runOnUiThread(new Runnable() {
+            @Override
+            public void run() {
+                activity.openSettings("notifications".equals(which));
+            }
+        });
+    }
+
     /** "on", "off" (blocked in the phone's settings) or "ask" (Android 13+, not asked yet). */
     @JavascriptInterface
     public String notifyState() {

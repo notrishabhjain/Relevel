@@ -32,4 +32,15 @@ Object.assign(window.HING = window.HING || {}, {
     "Bhej diya. Screen ke upar dekhiye.",
   "The phone is blocking notifications from this app.":
     "Phone ne is app ke notifications band kar rakhe hain.",
+  "Phone check": "Phone ki jaanch",
+  "Open settings": "Settings kholiye",
+  "Notifications are allowed": "Notifications chalu hain",
+  "Notifications are blocked": "Notifications band hain",
+  "Exact alarms are allowed": "Exact alarm chalu hain",
+  "Exact alarms are off: it may arrive late": "Exact alarm band hain: reminder der se aa sakta hai",
+  "Battery use is unrestricted": "Battery use par koi rok nahi",
+  "The phone may hold it back to save battery: set battery use to Unrestricted": "Battery bachane ke liye phone ise rok sakta hai: battery use ko Unrestricted kijiye",
+  "Next reminder": "Agla reminder",
+  "Last one shown": "Pichhli baar dikha",
+  "never": "kabhi nahi",
 });
