@@ -68,29 +68,31 @@ function levelOf(xp){
     pct:nx?Math.round((xp-cur[0])*100/(nx[0]-cur[0])):100};
 }
 
+const badgeIcon=n=>window.FIGS&&window.FIGS.iconSvg?window.FIGS.iconSvg(n,'rwsvg'):'';
+
 /* badges: each says what it takes, and how far you are */
 function badges(f){
   const working=f.lv.filter(x=>x>=2).length, prof=f.lv.filter(x=>x>=3).length, auth=f.lv.filter(x=>x>=4).length;
   const B=[
-    ['first','\u{1F331}','First step','Tick any step on your route.',Math.min(f.steps+f.done,1),1,'#/start'],
-    ['ch1','\u{1F4D6}','First chapter','Finish one chapter.',f.done,1,'#/start'],
-    ['ch10','\u{1F4DA}','Ten chapters','Finish ten chapters.',f.done,10,'#/start'],
-    ['half','\u{1F3D4}','Halfway','Reach half of your route.',f.pr.pct,50,'#/start'],
-    ['quiz5','\u2705','Quiz regular','Pass five chapter quizzes.',f.quizzes,5,'#/start'],
-    ['quiz20','\u{1F3AF}','Quiz expert','Pass twenty chapter quizzes.',f.quizzes,20,'#/start'],
-    ['work1','\u{1F9E9}','Working level','Earn the Working level in any skill.',working,1,'#/skills'],
-    ['prof5','\u{1F527}','Proficient in five','Earn Proficient in five skills.',prof,5,'#/skills'],
-    ['auth1','\u{1F393}','Authoritative','Earn the top level in any skill.',auth,1,'#/skills'],
-    ['boss1','\u2B50','First boss level','Win any boss level.',f.boss,1,'#/scenarios'],
-    ['bossall','\u{1F3C6}','All boss levels','Win every boss level.',f.boss,f.bossN||1,'#/scenarios'],
-    ['streak3','\u{1F525}','Three in a row','Start on three days in a row.',f.best,3,'#/focus'],
-    ['streak7','\u26A1','A full week','Start on seven days in a row.',f.best,7,'#/focus'],
-    ['streak30','\u{1F48E}','Thirty days','Start on thirty days in a row.',f.best,30,'#/focus'],
-    ['gloss50','\u{1F5E3}','Fluent','Hold fifty glossary terms.',f.held,50,'#/glossary'],
-    ['capstone','\u{1F6E1}','Capstone shipped','Finish the Bharat Privacy Guard capstone.',f.st.capstone&&f.st.capstone.chapter?1:0,1,'#/ch/'+(C()?C().capstone:'')],
-    ['exit','\u{1F9ED}','Exit test passed','Tick all thirteen abilities in the exit test.',f.exit,C()?C().exitN:13,'#/evidence'],
-    ['cert','\u{1F396}','Certified','Earn the professional certificate.',f.cert?1:0,1,'#/certificate']];
-  f.parts.forEach(x=>B.splice(B.length-3,0,['part'+x.p.n,'\u{1F4D8}',T('Finished')+': '+T(x.p.title),'Finish every chapter in this part.',x.d,x.n,'#/library']));
+    ['first','flag','First step','Tick any step on your route.',Math.min(f.steps+f.done,1),1,'#/start'],
+    ['ch1','book','First chapter','Finish one chapter.',f.done,1,'#/start'],
+    ['ch10','layers','Ten chapters','Finish ten chapters.',f.done,10,'#/start'],
+    ['half','map','Halfway','Reach half of your route.',f.pr.pct,50,'#/start'],
+    ['quiz5','check','Quiz regular','Pass five chapter quizzes.',f.quizzes,5,'#/start'],
+    ['quiz20','target','Quiz expert','Pass twenty chapter quizzes.',f.quizzes,20,'#/start'],
+    ['work1','tool','Working level','Earn the Working level in any skill.',working,1,'#/skills'],
+    ['prof5','gear','Proficient in five','Earn Proficient in five skills.',prof,5,'#/skills'],
+    ['auth1','star','Authoritative','Earn the top level in any skill.',auth,1,'#/skills'],
+    ['boss1','bolt','First boss level','Win any boss level.',f.boss,1,'#/scenarios'],
+    ['bossall','trophy','All boss levels','Win every boss level.',f.boss,f.bossN||1,'#/scenarios'],
+    ['streak3','calendar','Three in a row','Start on three days in a row.',f.best,3,'#/focus'],
+    ['streak7','calendar','A full week','Start on seven days in a row.',f.best,7,'#/focus'],
+    ['streak30','trend','Thirty days','Start on thirty days in a row.',f.best,30,'#/focus'],
+    ['gloss50','chat','Fluent','Hold fifty glossary terms.',f.held,50,'#/glossary'],
+    ['capstone','shield','Capstone shipped','Finish the Bharat Privacy Guard capstone.',f.st.capstone&&f.st.capstone.chapter?1:0,1,'#/ch/'+(C()?C().capstone:'')],
+    ['exit','key','Exit test passed','Tick all thirteen abilities in the exit test.',f.exit,C()?C().exitN:13,'#/evidence'],
+    ['cert','doc','Certified','Earn the professional certificate.',f.cert?1:0,1,'#/certificate']];
+  f.parts.forEach(x=>B.splice(B.length-3,0,['part'+x.p.n,'book',T('Finished')+': '+T(x.p.title),'Finish every chapter in this part.',x.d,x.n,'#/library']));
   return B.map(([id,ic,name,how,have,need,href])=>({id,ic,name,how,have:Math.min(have,need),need,href,won:have>=need}));
 }
 
@@ -104,7 +106,7 @@ function check(){
     const fresh=won.filter(b=>!s.ach[b.id]);
     if(!fresh.length) return;
     fresh.forEach(b=>s.ach[b.id]=Date.now()); save();
-    const b=fresh[0], el=h('a',{class:'achtoast',href:'#/rewards',role:'status'},[h('span',{class:'achic',text:b.ic}),
+    const b=fresh[0], el=h('a',{class:'achtoast',href:'#/rewards',role:'status'},[h('span',{class:'achic',html:badgeIcon(b.ic)}),
       h('span',{},[h('b',{text:T('Badge earned')}),h('span',{text:T(b.name)+(fresh.length>1?' +'+(fresh.length-1):'')})])]);
     document.body.appendChild(el); setTimeout(()=>el.classList.add('on'),30); setTimeout(()=>{el.classList.remove('on');setTimeout(()=>el.remove(),400);},4200);
   }catch(e){}
@@ -150,7 +152,7 @@ function page(){
   /* badges */
   const grid=h('div',{class:'rwbadges',id:'rwbadges'});
   B.forEach(b=>grid.appendChild(h('a',{class:'rwbadge'+(b.won?' won':''),href:b.href},[
-    h('span',{class:'rwbic',text:b.won?b.ic:'\u{1F512}'}),h('b',{text:T(b.name)}),h('span',{class:'small dim',text:T(b.how)}),
+    h('span',{class:'rwbic',html:badgeIcon(b.won?b.ic:'lock')}),h('b',{text:T(b.name)}),h('span',{class:'small dim',text:T(b.how)}),
     b.won?h('span',{class:'small rwok',text:'\u2713 '+T('Earned')}):h('div',{class:'bar thin'},[h('i',{style:'width:'+Math.round(b.have*100/b.need)+'%'})]),
     b.won?null:h('span',{class:'small dim',text:fmt(b.have)+' / '+fmt(b.need)})])));
   w.appendChild(h('h2',{text:T('Badges')})); w.appendChild(grid);

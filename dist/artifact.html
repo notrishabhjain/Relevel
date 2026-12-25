@@ -2640,6 +2640,14 @@ button:active,.btnlink:active{transform:translateY(1px)}
 .rnstar{display:inline-grid;place-items:center;width:1rem}
 .card.act.startpick{background:var(--accent-wash)!important;border-color:var(--accent)!important}
 .card.act .go{color:var(--muted)}
+.rwsvg{width:1.6rem;height:1.6rem;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.rwbadge .rwbic{color:var(--muted)}.rwbadge.won .rwbic{color:var(--accent)}.achtoast .achic .rwsvg{color:#E9C46A}
+.rwbadge.won{border-color:var(--accent);box-shadow:none}
+/* the level panel and the certificate card: flat, like every other card */
+.rewards .rwhero{background:var(--raised);color:var(--ink);border:1px solid var(--rule);border-radius:12px;box-shadow:var(--shadow)}
+.rwlv{background:var(--accent-wash);border-color:var(--accent)}.rwlv .rwlvn{color:var(--accent)}.rewards .rwhero .dim,.rewards .rwlv .dim{color:var(--muted)!important}
+.rwname{color:var(--ink)}.rwxp{color:var(--accent)}.rwhero .bar{background:var(--sunk)}.rwhero .bar i{background:var(--accent)!important}
+.rwcert{border-color:var(--rule)!important}
 
 </style>
 <script>
@@ -59100,60 +59108,56 @@ window.FIGPLACE = Object.assign(window.FIGPLACE || {}, {
   };
   var CAST = [
     { name: 'Anaya Deshmukh', role: ['Product manager', 'Product manager'], line: ['Checks the facts first. This is her story.', 'Pehle facts check karti hain. Yeh unki kahani hai.'],
-      bg: '#F6C9A0', skin: '#B9784F', hair: '#2A1A14', shirt: '#D25A10', style: 'long' },
+      bg: '#DCE4FA', skin: '#B9784F', hair: '#2A1A14', shirt: '#2B55C9', style: 'long' },
     { name: 'Imran Qureshi', role: ['Lead engineer', 'Lead engineer'], line: ['Does not trust any plan with the word “just” in it.', '“Bas itna sa” wale kisi plan par bharosa nahi karte.'],
-      bg: '#BFDCD3', skin: '#A86B45', hair: '#1E1A18', shirt: '#1F6F5C', style: 'beard' },
+      bg: '#D8EDE4', skin: '#A86B45', hair: '#1E1A18', shirt: '#17704F', style: 'beard' },
     { name: 'Lakshmi Iyer', role: ['Head of compliance', 'Compliance ki head'], line: ['Twenty years in banking. Always asks: how would we know?', 'Banking mein bees saal. Hamesha poochti hain: humein kaise pata chalega?'],
-      bg: '#D9D2EE', skin: '#8E5A3C', hair: '#18120F', shirt: '#5B4B9A', style: 'bun' },
+      bg: '#E7E5F4', skin: '#8E5A3C', hair: '#18120F', shirt: '#5B4B9A', style: 'bun' },
     { name: 'Farah Sheikh', role: ['Support lead', 'Support lead'], line: ['Reads more customer messages than anyone else.', 'Sabse zyada customer messages wahi padhti hain.'],
-      bg: '#F3D7DE', skin: '#C08660', hair: '#3B2418', shirt: '#B4436C', style: 'bob' },
+      bg: '#F3E1E6', skin: '#C08660', hair: '#3B2418', shirt: '#B4436C', style: 'bob' },
     { name: 'Dr. Meenakshi Rao', role: ['Retired linguist', 'Retired bhasha expert'], line: ['Anaya’s old teacher. Advice on Sunday mornings.', 'Anaya ki purani teacher. Itwaar subah salah deti hain.'],
       bg: '#F1E3B5', skin: '#9C6644', hair: '#BDB8B2', shirt: '#7A5C2E', style: 'grey' }
   ];
   var faceN = 0;
-  /* a drawn portrait, one per person: a face, a haircut, a collar */
+  /* a drawn portrait, one per person: flat shapes on a soft ground, told apart
+     by hair, glasses and beard rather than by decoration */
   function face(p) {
     if (typeof p === 'number') p = CAST[p];
-    var id = 'tf' + (++faceN), s = p.style, hr = p.hair;
-    var back = s === 'long' ? '<path d="M19 30c0-10 5.5-17 13-17s13 7 13 17v20H19z" fill="' + hr + '"/>'
-      : s === 'bob' ? '<path d="M19.5 31c0-10 5.5-16.5 12.5-16.5S44.5 21 44.5 31v8.5h-25z" fill="' + hr + '"/>' : '';
-    var bun = s === 'bun' || s === 'grey' ? '<circle cx="32" cy="14.6" r="5.3" fill="' + hr + '"/>' : '';
-    var beard = s === 'beard' ? '<path d="M22.4 30.5c.6 7.6 4.6 11.3 9.6 11.3s9-3.7 9.6-11.3c-1.8 2.9-4.6 3.9-9.6 3.9s-7.8-1-9.6-3.9z" fill="' + hr + '"/>' : '';
-    var specs = s === 'grey' ? '<g fill="none" stroke="#3a2c22" stroke-width="1.2"><circle cx="28" cy="29.6" r="3.1"/><circle cx="36" cy="29.6" r="3.1"/><path d="M31.1 29.6h1.8"/></g>' : '';
+    var id = 'tf' + (++faceN), s = p.style, hr = p.hair, ink = '#18181B';
+    var back = s === 'long' ? '<path d="M17 34c0-13 6-21 15-21s15 8 15 21v22H17z" fill="' + hr + '"/>'
+      : s === 'bob' ? '<path d="M18 33c0-12 6-19.5 14-19.5S46 21 46 33v11c0 2-2 3-4 3H22c-2 0-4-1-4-3z" fill="' + hr + '"/>' : '';
+    var bun = s === 'bun' || s === 'grey' ? '<circle cx="32" cy="13" r="6" fill="' + hr + '"/>' : '';
+    var beard = s === 'beard' ? '<path d="M21 29v4c0 8 5 13 11 13s11-5 11-13v-4c-2 5-5 6-11 6s-9-1-11-6z" fill="' + hr + '"/>' : '';
+    var specs = s === 'grey' ? '<g fill="none" stroke="' + ink + '" stroke-width="1.3"><rect x="23.6" y="27" width="7.4" height="6" rx="2.6"/><rect x="33" y="27" width="7.4" height="6" rx="2.6"/><path d="M31 29.4h2"/></g>' : '';
+    var top = s === 'beard' ? 'M21 29c-1-11 4-16 11-16s12 5 11 16c-2-5-3-7-5-8-4 2-10 2-14 0-1 2-2 4-3 8z'
+      : 'M21 30c-1-11 4-17 11-17s12 6 11 17c-3-2-5-5-6-9-4 4-9 6-16 9z';
     return '<svg class="sfc" viewBox="0 0 64 64" aria-hidden="true"><defs><clipPath id="' + id + '"><circle cx="32" cy="32" r="32"/></clipPath></defs><g clip-path="url(#' + id + ')">' +
       '<rect width="64" height="64" fill="' + p.bg + '"/>' + back + bun +
-      '<path d="M7 68c1.5-12.5 11.5-19 25-19s23.5 6.5 25 19z" fill="' + p.shirt + '"/>' +
-      '<path d="M28 38h8v9.5c-1.2 1.4-2.6 2-4 2s-2.8-.6-4-2z" fill="' + p.skin + '"/>' +
-      '<ellipse cx="32" cy="29.5" rx="10" ry="11.6" fill="' + p.skin + '"/>' +
-      '<path d="M21.6 29c-.6-8.6 4.2-14 10.4-14s11 5.4 10.4 14c-2.6-4.6-6.6-6.8-10.4-6.8S24.2 24.4 21.6 29z" fill="' + hr + '"/>' + beard +
-      '<circle cx="28.3" cy="30" r="1.05" fill="#231a15"/><circle cx="35.7" cy="30" r="1.05" fill="#231a15"/>' +
-      '<path d="M29 35.4q3 2.1 6 0" fill="none" stroke="' + (s === 'beard' ? '#E9B79A' : '#5a2f22') + '" stroke-width="1.2" stroke-linecap="round"/>' + specs + '</g></svg>';
+      '<path d="M9 66c0-12 10-18 23-18s23 6 23 18z" fill="' + p.shirt + '"/>' +
+      '<path d="M27.5 39h9v9a4.5 4.5 0 0 1-9 0z" fill="' + p.skin + '"/><path d="M27.5 41c2.5 2 6.5 2 9 0v3c-2.5 2-6.5 2-9 0z" fill="#000" opacity=".1"/>' +
+      '<rect x="21" y="17" width="22" height="27" rx="11" fill="' + p.skin + '"/>' +
+      '<path d="' + top + '" fill="' + hr + '"/>' + beard +
+      '<circle cx="27.4" cy="30" r="1.3" fill="' + ink + '"/><circle cx="36.6" cy="30" r="1.3" fill="' + ink + '"/>' +
+      '<path d="M29 37q3 2 6 0" fill="none" stroke="' + (s === 'beard' ? '#F4F4F5' : ink) + '" stroke-width="1.4" stroke-linecap="round"/>' + specs + '</g></svg>';
   }
-  /* the opening scene: Pune at night, a phone with the chat, a number caught and masked, the guard */
+  /* the opening scene: a support chat, an identity number caught and hidden, and
+     the guard that did it. Colours come from the page, so it works in the dark. */
   function heroArt() {
-    var stars = [[22, 26, 1.4], [64, 54, 1], [40, 96, 1.2], [272, 98, 1.1], [222, 16, 1], [290, 160, 1.3], [12, 150, 1], [180, 10, 1.1]]
-      .map(function (s) { return '<circle cx="' + s[0] + '" cy="' + s[1] + '" r="' + s[2] + '"/>'; }).join('');
-    var win = [[14, 208], [30, 214], [50, 200], [56, 222], [238, 206], [252, 216], [270, 196], [284, 214], [76, 216], [222, 222]]
-      .map(function (w) { return '<rect x="' + w[0] + '" y="' + w[1] + '" width="4" height="5" rx="1"/>'; }).join('');
-    return '<svg class="sh-art" viewBox="0 0 300 240" aria-hidden="true">' +
-      '<g class="sh-stars" fill="#F8F8F9" opacity=".6">' + stars + '</g>' +
-      '<circle cx="252" cy="46" r="27" fill="#B8C8F5" opacity=".14"/><circle cx="252" cy="46" r="14" fill="#B8C8F5"/>' +
-      '<path d="M0 240v-50h12v-14h18v20h14v-34h22v42h14v-12h10v48zM214 240v-44h14v-18h20v26h12v-36h24v30h16v42z" fill="#151518" opacity=".75"/>' +
-      '<g fill="#93ADF0" opacity=".8">' + win + '</g>' +
-      '<rect x="96" y="24" width="116" height="206" rx="20" fill="#151518"/>' +
-      '<rect x="102" y="32" width="104" height="190" rx="15" fill="#F8F8F9"/>' +
-      '<path d="M102 47a15 15 0 0 1 15-15h74a15 15 0 0 1 15 15v11H102z" fill="#E4E4E7"/>' +
-      '<circle cx="117" cy="46" r="6" fill="#1F3478"/><rect x="128" y="42" width="40" height="5" rx="2.5" fill="#7696E8"/>' +
-      '<rect x="110" y="68" width="66" height="11" rx="5.5" fill="#E4E4E7"/>' +
-      '<rect x="110" y="85" width="88" height="24" rx="9" fill="#DCE4FA" stroke="#2B55C9" stroke-width="1.4" stroke-dasharray="3 2.4"/>' +
-      '<text x="154" y="101" text-anchor="middle" font-size="10.5" font-weight="700" font-family="ui-monospace,Menlo,monospace" fill="#1F3478">4821 •••• ••••</text>' +
-      '<rect x="126" y="120" width="72" height="32" rx="10" fill="#1F3478"/>' +
-      '<rect x="134" y="129" width="52" height="5" rx="2.5" fill="#fff" opacity=".8"/><rect x="134" y="139" width="34" height="5" rx="2.5" fill="#fff" opacity=".55"/>' +
-      '<rect x="110" y="162" width="54" height="11" rx="5.5" fill="#E4E4E7"/>' +
-      '<g class="sh-dots" fill="#7696E8"><circle cx="118" cy="190" r="3"/><circle cx="128" cy="190" r="3"/><circle cx="138" cy="190" r="3"/></g>' +
-      '<g class="sh-shield"><path d="M212 120l24 9v17c0 16-10.4 27-24 32.5-13.6-5.5-24-16.5-24-32.5v-17z" fill="#4C74DB" stroke="#F8F8F9" stroke-width="3"/>' +
-      '<path d="M201 149l8 8 15-16" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></g>' +
-      '<g class="sh-spark" fill="#B8C8F5"><path d="M246 112l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/><path d="M184 186l1.5 3.5 3.5 1.5-3.5 1.5-1.5 3.5-1.5-3.5-3.5-1.5 3.5-1.5z"/></g>' +
+    var dots = '';
+    for (var y = 12; y < 240; y += 24) for (var x = 12; x < 300; x += 24) dots += '<circle cx="' + x + '" cy="' + y + '" r="1"/>';
+    var bar = function (x, y, w, o) { return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="7" rx="3.5" style="fill:var(--muted,#63636B)" opacity="' + o + '"/>'; };
+    return '<svg class="sh-art" viewBox="26 18 256 198" aria-hidden="true">' +
+      '<g style="fill:var(--muted,#63636B)" opacity=".22">' + dots + '</g>' +
+      '<rect x="34" y="28" width="220" height="180" rx="14" style="fill:var(--raised,#fff);stroke:var(--rule,#E4E4E7)"/>' +
+      '<circle cx="58" cy="52" r="10" style="fill:var(--sunk,#F4F4F5);stroke:var(--rule,#E4E4E7)"/>' + bar(76, 44, 68, '.55') + bar(76, 56, 40, '.25') +
+      '<path d="M34 74h220" style="stroke:var(--rule,#E4E4E7)"/>' +
+      '<rect x="50" y="88" width="166" height="62" rx="10" style="fill:var(--sunk,#F4F4F5)"/>' + bar(64, 100, 112, '.45') +
+      '<rect x="64" y="118" width="138" height="20" rx="5" style="fill:var(--raised,#fff);stroke:var(--accent,#2B55C9)" stroke-width="1.2"/>' +
+      '<text x="133" y="132" text-anchor="middle" font-size="11" font-weight="600" letter-spacing="1" font-family="Geist Mono,ui-monospace,monospace" style="fill:var(--accent,#2B55C9)">•••• •••• 4821</text>' +
+      '<rect x="112" y="162" width="126" height="30" rx="10" style="fill:var(--accent-fill,#2B55C9)"/><rect x="126" y="173" width="84" height="7" rx="3.5" fill="#fff" opacity=".85"/>' +
+      '<g class="sh-shield"><circle cx="246" cy="92" r="27" style="fill:var(--raised,#fff);stroke:var(--rule,#E4E4E7)"/>' +
+      '<path d="M246 76l13 5v10c0 9-5.500 14.500-13 17.500-7.500-3-13-8.500-13-17.500V81z" fill="none" style="stroke:var(--accent,#2B55C9)" stroke-width="2.4" stroke-linejoin="round"/>' +
+      '<path d="M240 91l4.500 4.500 8-8.500" fill="none" style="stroke:var(--accent,#2B55C9)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g>' +
       '</svg>';
   }
   function hero(box, cfg) {
@@ -62885,29 +62889,31 @@ function levelOf(xp){
     pct:nx?Math.round((xp-cur[0])*100/(nx[0]-cur[0])):100};
 }
 
+const badgeIcon=n=>window.FIGS&&window.FIGS.iconSvg?window.FIGS.iconSvg(n,'rwsvg'):'';
+
 /* badges: each says what it takes, and how far you are */
 function badges(f){
   const working=f.lv.filter(x=>x>=2).length, prof=f.lv.filter(x=>x>=3).length, auth=f.lv.filter(x=>x>=4).length;
   const B=[
-    ['first','\u{1F331}','First step','Tick any step on your route.',Math.min(f.steps+f.done,1),1,'#/start'],
-    ['ch1','\u{1F4D6}','First chapter','Finish one chapter.',f.done,1,'#/start'],
-    ['ch10','\u{1F4DA}','Ten chapters','Finish ten chapters.',f.done,10,'#/start'],
-    ['half','\u{1F3D4}','Halfway','Reach half of your route.',f.pr.pct,50,'#/start'],
-    ['quiz5','\u2705','Quiz regular','Pass five chapter quizzes.',f.quizzes,5,'#/start'],
-    ['quiz20','\u{1F3AF}','Quiz expert','Pass twenty chapter quizzes.',f.quizzes,20,'#/start'],
-    ['work1','\u{1F9E9}','Working level','Earn the Working level in any skill.',working,1,'#/skills'],
-    ['prof5','\u{1F527}','Proficient in five','Earn Proficient in five skills.',prof,5,'#/skills'],
-    ['auth1','\u{1F393}','Authoritative','Earn the top level in any skill.',auth,1,'#/skills'],
-    ['boss1','\u2B50','First boss level','Win any boss level.',f.boss,1,'#/scenarios'],
-    ['bossall','\u{1F3C6}','All boss levels','Win every boss level.',f.boss,f.bossN||1,'#/scenarios'],
-    ['streak3','\u{1F525}','Three in a row','Start on three days in a row.',f.best,3,'#/focus'],
-    ['streak7','\u26A1','A full week','Start on seven days in a row.',f.best,7,'#/focus'],
-    ['streak30','\u{1F48E}','Thirty days','Start on thirty days in a row.',f.best,30,'#/focus'],
-    ['gloss50','\u{1F5E3}','Fluent','Hold fifty glossary terms.',f.held,50,'#/glossary'],
-    ['capstone','\u{1F6E1}','Capstone shipped','Finish the Bharat Privacy Guard capstone.',f.st.capstone&&f.st.capstone.chapter?1:0,1,'#/ch/'+(C()?C().capstone:'')],
-    ['exit','\u{1F9ED}','Exit test passed','Tick all thirteen abilities in the exit test.',f.exit,C()?C().exitN:13,'#/evidence'],
-    ['cert','\u{1F396}','Certified','Earn the professional certificate.',f.cert?1:0,1,'#/certificate']];
-  f.parts.forEach(x=>B.splice(B.length-3,0,['part'+x.p.n,'\u{1F4D8}',T('Finished')+': '+T(x.p.title),'Finish every chapter in this part.',x.d,x.n,'#/library']));
+    ['first','flag','First step','Tick any step on your route.',Math.min(f.steps+f.done,1),1,'#/start'],
+    ['ch1','book','First chapter','Finish one chapter.',f.done,1,'#/start'],
+    ['ch10','layers','Ten chapters','Finish ten chapters.',f.done,10,'#/start'],
+    ['half','map','Halfway','Reach half of your route.',f.pr.pct,50,'#/start'],
+    ['quiz5','check','Quiz regular','Pass five chapter quizzes.',f.quizzes,5,'#/start'],
+    ['quiz20','target','Quiz expert','Pass twenty chapter quizzes.',f.quizzes,20,'#/start'],
+    ['work1','tool','Working level','Earn the Working level in any skill.',working,1,'#/skills'],
+    ['prof5','gear','Proficient in five','Earn Proficient in five skills.',prof,5,'#/skills'],
+    ['auth1','star','Authoritative','Earn the top level in any skill.',auth,1,'#/skills'],
+    ['boss1','bolt','First boss level','Win any boss level.',f.boss,1,'#/scenarios'],
+    ['bossall','trophy','All boss levels','Win every boss level.',f.boss,f.bossN||1,'#/scenarios'],
+    ['streak3','calendar','Three in a row','Start on three days in a row.',f.best,3,'#/focus'],
+    ['streak7','calendar','A full week','Start on seven days in a row.',f.best,7,'#/focus'],
+    ['streak30','trend','Thirty days','Start on thirty days in a row.',f.best,30,'#/focus'],
+    ['gloss50','chat','Fluent','Hold fifty glossary terms.',f.held,50,'#/glossary'],
+    ['capstone','shield','Capstone shipped','Finish the Bharat Privacy Guard capstone.',f.st.capstone&&f.st.capstone.chapter?1:0,1,'#/ch/'+(C()?C().capstone:'')],
+    ['exit','key','Exit test passed','Tick all thirteen abilities in the exit test.',f.exit,C()?C().exitN:13,'#/evidence'],
+    ['cert','doc','Certified','Earn the professional certificate.',f.cert?1:0,1,'#/certificate']];
+  f.parts.forEach(x=>B.splice(B.length-3,0,['part'+x.p.n,'book',T('Finished')+': '+T(x.p.title),'Finish every chapter in this part.',x.d,x.n,'#/library']));
   return B.map(([id,ic,name,how,have,need,href])=>({id,ic,name,how,have:Math.min(have,need),need,href,won:have>=need}));
 }
 
@@ -62921,7 +62927,7 @@ function check(){
     const fresh=won.filter(b=>!s.ach[b.id]);
     if(!fresh.length) return;
     fresh.forEach(b=>s.ach[b.id]=Date.now()); save();
-    const b=fresh[0], el=h('a',{class:'achtoast',href:'#/rewards',role:'status'},[h('span',{class:'achic',text:b.ic}),
+    const b=fresh[0], el=h('a',{class:'achtoast',href:'#/rewards',role:'status'},[h('span',{class:'achic',html:badgeIcon(b.ic)}),
       h('span',{},[h('b',{text:T('Badge earned')}),h('span',{text:T(b.name)+(fresh.length>1?' +'+(fresh.length-1):'')})])]);
     document.body.appendChild(el); setTimeout(()=>el.classList.add('on'),30); setTimeout(()=>{el.classList.remove('on');setTimeout(()=>el.remove(),400);},4200);
   }catch(e){}
@@ -62967,7 +62973,7 @@ function page(){
   /* badges */
   const grid=h('div',{class:'rwbadges',id:'rwbadges'});
   B.forEach(b=>grid.appendChild(h('a',{class:'rwbadge'+(b.won?' won':''),href:b.href},[
-    h('span',{class:'rwbic',text:b.won?b.ic:'\u{1F512}'}),h('b',{text:T(b.name)}),h('span',{class:'small dim',text:T(b.how)}),
+    h('span',{class:'rwbic',html:badgeIcon(b.won?b.ic:'lock')}),h('b',{text:T(b.name)}),h('span',{class:'small dim',text:T(b.how)}),
     b.won?h('span',{class:'small rwok',text:'\u2713 '+T('Earned')}):h('div',{class:'bar thin'},[h('i',{style:'width:'+Math.round(b.have*100/b.need)+'%'})]),
     b.won?null:h('span',{class:'small dim',text:fmt(b.have)+' / '+fmt(b.need)})])));
   w.appendChild(h('h2',{text:T('Badges')})); w.appendChild(grid);

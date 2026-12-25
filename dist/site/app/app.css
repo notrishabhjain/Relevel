@@ -2635,3 +2635,11 @@ button:active,.btnlink:active{transform:translateY(1px)}
 .rnstar{display:inline-grid;place-items:center;width:1rem}
 .card.act.startpick{background:var(--accent-wash)!important;border-color:var(--accent)!important}
 .card.act .go{color:var(--muted)}
+.rwsvg{width:1.6rem;height:1.6rem;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.rwbadge .rwbic{color:var(--muted)}.rwbadge.won .rwbic{color:var(--accent)}.achtoast .achic .rwsvg{color:#E9C46A}
+.rwbadge.won{border-color:var(--accent);box-shadow:none}
+/* the level panel and the certificate card: flat, like every other card */
+.rewards .rwhero{background:var(--raised);color:var(--ink);border:1px solid var(--rule);border-radius:12px;box-shadow:var(--shadow)}
+.rwlv{background:var(--accent-wash);border-color:var(--accent)}.rwlv .rwlvn{color:var(--accent)}.rewards .rwhero .dim,.rewards .rwlv .dim{color:var(--muted)!important}
+.rwname{color:var(--ink)}.rwxp{color:var(--accent)}.rwhero .bar{background:var(--sunk)}.rwhero .bar i{background:var(--accent)!important}
+.rwcert{border-color:var(--rule)!important}

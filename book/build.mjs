@@ -291,18 +291,22 @@ const UI = {
 const SECTION_HUES = ['#2B55C9'];   // one accent (DESIGN.md)
 
 function cover(book, ui) {
-  /* a chat message with the personal details covered, and a shield: the book in one picture */
+  /* a support chat with the identity number hidden, and the guard: the book in one picture */
+  const bar = (x, y, w, o) => `<rect x="${x}" y="${y}" width="${w}" height="9" rx="4.5" fill="var(--muted)" opacity="${o}"/>`;
+  let dots = '';
+  for (let y = 16; y < 320; y += 30) for (let x = 16; x < 420; x += 30) dots += `<circle cx="${x}" cy="${y}" r="1.3"/>`;
   return `<svg class="art" viewBox="0 0 420 320" role="img" aria-label="${esc(book.artLabel || 'A chat message with the personal details hidden behind bars')}">
-<defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--a1)"/><stop offset="1" stop-color="var(--a2)"/></linearGradient></defs>
-<rect x="18" y="26" width="300" height="190" rx="22" fill="var(--card)" stroke="var(--rule)"/>
-<circle cx="52" cy="62" r="14" fill="url(#g1)"/><rect x="76" y="54" width="92" height="9" rx="4.5" fill="var(--rule)"/><rect x="76" y="68" width="56" height="7" rx="3.5" fill="var(--rule)" opacity=".6"/>
-<rect x="44" y="96" width="228" height="74" rx="16" fill="var(--wash)"/>
-<rect x="60" y="112" width="84" height="9" rx="4.5" fill="var(--ink2)" opacity=".55"/><rect x="152" y="112" width="52" height="9" rx="4.5" fill="var(--ink2)" opacity=".55"/>
-<rect x="60" y="136" width="64" height="12" rx="3" fill="var(--ink)"/><rect x="130" y="136" width="64" height="12" rx="3" fill="var(--ink)"/><rect x="200" y="136" width="48" height="12" rx="3" fill="var(--accent)"/>
-<rect x="92" y="188" width="226" height="64" rx="16" fill="url(#g1)"/><rect x="112" y="206" width="150" height="8" rx="4" fill="#fff" opacity=".85"/><rect x="112" y="224" width="98" height="8" rx="4" fill="#fff" opacity=".6"/>
-<path d="M352 120l52 18v44c0 34-22 58-52 70-30-12-52-36-52-70v-44z" fill="var(--card)" stroke="url(#g1)" stroke-width="5"/>
-<path d="M330 184l16 16 30-34" fill="none" stroke="var(--accent)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="378" cy="48" r="7" fill="var(--a2)" opacity=".5"/><circle cx="398" cy="78" r="4" fill="var(--a1)" opacity=".5"/><circle cx="40" cy="282" r="6" fill="var(--a1)" opacity=".4"/>
+<g fill="var(--muted)" opacity=".2">${dots}</g>
+<rect x="36" y="34" width="310" height="248" rx="16" fill="var(--card)" stroke="var(--rule)"/>
+<circle cx="70" cy="68" r="14" fill="var(--panel)" stroke="var(--rule)"/>${bar(96, 56, 92, '.55')}${bar(96, 72, 56, '.25')}
+<path d="M36 98h310" stroke="var(--rule)"/>
+<rect x="58" y="118" width="234" height="86" rx="12" fill="var(--panel)"/>${bar(76, 134, 160, '.45')}
+<rect x="76" y="158" width="196" height="28" rx="6" fill="var(--card)" stroke="var(--accent)" stroke-width="1.5"/>
+<text x="174" y="177" text-anchor="middle" font-size="15" font-weight="600" letter-spacing="1.5" font-family="Geist Mono,ui-monospace,monospace" fill="var(--accent)">•••• •••• 4821</text>
+<rect x="142" y="222" width="182" height="40" rx="12" fill="var(--accent)"/><rect x="162" y="237" width="120" height="9" rx="4.5" fill="var(--card)" opacity=".9"/>
+<circle cx="344" cy="124" r="40" fill="var(--card)" stroke="var(--rule)"/>
+<path d="M344 100l19 7v15c0 14-8 22-19 26-11-4-19-12-19-26v-15z" fill="none" stroke="var(--accent)" stroke-width="3.5" stroke-linejoin="round"/>
+<path d="M335 123l7 7 12-13" fill="none" stroke="var(--accent)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>`;
 }
 
