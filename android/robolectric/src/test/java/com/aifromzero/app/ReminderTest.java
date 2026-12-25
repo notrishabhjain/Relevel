@@ -92,6 +92,18 @@ public class ReminderTest {
         assertFalse(Reminder.test(app));
         assertEquals(0, shown());
     }
+    @Test public void thePhoneCheckSaysWhatIsBlocking() throws Exception {
+        Reminder.set(app, 9, 30);
+        org.json.JSONObject ok = new org.json.JSONObject(Reminder.info(app));
+        assertTrue(ok.getBoolean("allowed") && ok.getBoolean("exact"));
+        assertTrue(ok.getLong("next") > System.currentTimeMillis());
+        assertEquals(0, ok.getLong("shown"));
+        Reminder.test(app);
+        shadowOf(app).denyPermissions("android.permission.POST_NOTIFICATIONS");
+        org.json.JSONObject no = new org.json.JSONObject(Reminder.info(app));
+        assertFalse(no.getBoolean("allowed"));
+        assertTrue(no.getLong("shown") > 0);
+    }
     @Config(sdk = 23) @Test public void onAnOlderPhoneToo() {
         Reminder.set(app, 9, 30);
         alarm();

@@ -129,6 +129,18 @@ public final class MainActivity extends Activity {
         tellPage("on");
     }
 
+    /* the two places a reminder gets switched off */
+    void openSettings(boolean notifications) {
+        try {
+            Intent i = notifications
+                ? new Intent("android.settings.APP_NOTIFICATION_SETTINGS").putExtra("android.provider.extra.APP_PACKAGE", getPackageName())
+                : new Intent("android.settings.APPLICATION_DETAILS_SETTINGS", Uri.parse("package:" + getPackageName()));
+            startActivity(i);
+        } catch (ActivityNotFoundException e) {
+            Toast.makeText(this, "Open the phone's settings, then Apps, then AI From Zero.", Toast.LENGTH_LONG).show();
+        }
+    }
+
     private void tellPage(String state) {
         if (web != null) web.evaluateJavascript("window.__aifzNotify&&window.__aifzNotify('" + state + "')", null);
     }

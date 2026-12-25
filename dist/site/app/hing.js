@@ -29502,6 +29502,46 @@ Object.assign(window.HING = window.HING || {}, {
     "Release, rollback aur vendor chhodne ke criteria tay kijiye.",
 });
 
+/* Hinglish: the AIGP page's controls. The study material stays in English, the exam's language. */
+Object.assign(window.HING = window.HING || {}, {
+  "AIGP exam prep": "AIGP exam ki taiyari",
+  "Continue studying": "Padhai jaari rakhiye",
+  "Resume the mock exam": "Mock exam jaari rakhiye",
+  "Start the mock exam": "Mock exam shuru kijiye",
+  "Mock exam": "Mock exam",
+  "Check yourself": "Khud ko parakhiye",
+  "Practise this domain": "Is domain ki practice kijiye",
+  "Exam tip": "Exam tip",
+  "You should be able to": "Aapko yeh aana chahiye",
+  "Previous": "Pichhla",
+  "Finish": "Khatam kijiye",
+  "Correct.": "Sahi.",
+  "Not quite.": "Abhi nahi.",
+  "Preparation for the IAPP Artificial Intelligence Governance Professional exam: four domains, thirteen competencies, practice questions and a timed mock.": "IAPP ke Artificial Intelligence Governance Professional exam ki taiyari: chaar domains, terah competencies, practice sawaal aur ek timed mock.",
+  "Lessons read": "Padhe gaye lessons",
+  "Questions answered correctly": "Sahi jawab diye gaye sawaal",
+  "Mock exam: 100 questions, 165 minutes": "Mock exam: 100 sawaal, 165 minute",
+  "Domain": "Domain",
+  "scored questions on the exam": "scored sawaal exam mein",
+  "read": "padh liya",
+  "Your mock exams": "Aapke mock exams",
+  "Follows the structure of IAPP’s Body of Knowledge version 2.1; law as of December 2026. The questions are original practice questions, not real exam items. This is not affiliated with or endorsed by IAPP: check their current Body of Knowledge and candidate handbook before you book.": "IAPP ke Body of Knowledge version 2.1 ke dhaanche par bana hai; kanoon December 2026 tak ka. Sawaal nayi banayi gayi practice ke hain, asli exam ke nahi. Iska IAPP se koi sambandh ya manzoori nahi hai: book karne se pehle unka taaza Body of Knowledge aur candidate handbook dekhiye.",
+  "Next": "Agla",
+  "Practice": "Practice",
+  "Questions you missed come back first next time.": "Jo sawaal chhoot gaye, woh agli baar pehle aayenge.",
+  "Another set": "Ek aur set",
+  "Back to the domains": "Domains par wapas",
+  "100 questions in 165 minutes, weighted like the exam. No feedback until you finish.": "165 minute mein 100 sawaal, exam jaisa vazan. Khatam hone tak koi feedback nahi.",
+  "The real exam reports a scaled score from 100 to 500, with 300 to pass. A percentage here cannot be converted into it.": "Asli exam 100 se 500 tak ka scaled score deta hai, pass ke liye 300. Yahan ka percentage usme badla nahi ja sakta.",
+  "You chose": "Aapne chuna",
+  "Answer": "Jawab",
+  "Answered": "Jawab diye",
+  "Question": "Sawaal",
+  "Some questions are unanswered. Press Finish again to submit anyway.": "Kuch sawaal baaki hain. Phir bhi jama karne ke liye Khatam kijiye dobara dabaiye.",
+  "Loading…": "Load ho raha hai…",
+  "This part needs a connection the first time you open it.": "Pehli baar kholne ke liye is hisse ko connection chahiye.",
+});
+
 /* Hinglish: reminders. */
 Object.assign(window.HING = window.HING || {}, {
   "One notification a day.":
@@ -29536,4 +29576,15 @@ Object.assign(window.HING = window.HING || {}, {
     "Bhej diya. Screen ke upar dekhiye.",
   "The phone is blocking notifications from this app.":
     "Phone ne is app ke notifications band kar rakhe hain.",
+  "Phone check": "Phone ki jaanch",
+  "Open settings": "Settings kholiye",
+  "Notifications are allowed": "Notifications chalu hain",
+  "Notifications are blocked": "Notifications band hain",
+  "Exact alarms are allowed": "Exact alarm chalu hain",
+  "Exact alarms are off: it may arrive late": "Exact alarm band hain: reminder der se aa sakta hai",
+  "Battery use is unrestricted": "Battery use par koi rok nahi",
+  "The phone may hold it back to save battery: set battery use to Unrestricted": "Battery bachane ke liye phone ise rok sakta hai: battery use ko Unrestricted kijiye",
+  "Next reminder": "Agla reminder",
+  "Last one shown": "Pichhli baar dikha",
+  "never": "kabhi nahi",
 });

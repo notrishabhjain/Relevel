@@ -716,7 +716,7 @@ const top = await railLinks(nav.page);
 ok(top.includes('#/setup'), 'the setup page is in the main nav, not the drawer', top.join(' | '));
 ok(['#/', '#/start', '#/project', '#/practice', '#/skills'].every(h => top.includes(h)),
    'the daily places are in the main nav', top.join(' '));
-ok(top.length >= 6 && top.length <= 8, 'the main nav is trimmed to about seven places', String(top.length));
+ok(top.includes('#/aigp') && top.length >= 6 && top.length <= 9, 'the main nav stays short, with the exam module in it', String(top.length));
 ok(top.length === new Set(top).size, 'no page is listed twice in the sidebar');
 ok(!top.includes('#/glossary'), 'the drawer is closed until asked for');
 {
@@ -1880,6 +1880,35 @@ console.log('\n— what loads first, what may run, and the reminder —');
   await p.reload();
   await p.waitForFunction(() => /Reminders need|cannot show reminders/.test((document.querySelector('.fremind, .focuspage') || {}).textContent || ''), null, { timeout: 10000 });
   ok(true, 'and says so, rather than checking for ever, where it cannot be set up');
+  await cx.close();
+}
+
+console.log('\n— AIGP exam preparation —');
+{
+  const cx = await browser.newContext({ serviceWorkers: 'block' });
+  await cx.route('**/*', r => r.request().url().startsWith(B) ? r.continue() : r.abort());
+  const p = await cx.newPage(), asked = [], errors = [];
+  p.on('request', r => asked.push(new URL(r.url()).pathname)); p.on('pageerror', e => errors.push(e.message));
+  await p.goto(B + '/app/'); await p.waitForFunction(() => window.STORE && document.querySelector('#main h1, #main h2'));
+  ok(!asked.includes('/app/aigp.js'), 'the question bank is not downloaded until it is wanted');
+  await p.goto(B + '/app/#/aigp'); await p.waitForSelector('.aigpdom');
+  ok(await p.locator('.aigpls a').count() === 13, 'the four domains list their thirteen competencies');
+  const bank = await p.evaluate(() => ({ n: window.AIGP.domains.map(d => d.qs.length), bad: window.AIGP.domains.flatMap(d => d.qs.filter(q => q.length !== 7 || new Set(q.slice(2, 6)).size !== 4 || !d.lessons.some(l => l.id === q[0]))).length }));
+  ok(bank.bad === 0 && bank.n.every((n, i) => n >= [21, 25, 27, 27][i]), 'every question is complete and there are enough for a weighted mock', JSON.stringify(bank));
+  await p.goto(B + '/app/#/aigp/II.C'); await p.waitForSelector('.aigpbody');
+  ok(/2 December 2027/.test(await p.textContent('.aigp')), 'the AI Act lesson carries the current high-risk date');
+  await p.click('.aigpbtns .btnlink'); await p.waitForSelector('.aigpopt');
+  const right = await p.evaluate(() => { const q = document.querySelector('.aigpq').textContent; return window.AIGP.domains.flatMap(d => d.qs).find(x => x[1] === q)[2]; });
+  await p.locator('.aigpopt', { hasText: right }).first().click();
+  ok((await p.textContent('.aigpfb')).startsWith('Correct.') && await p.evaluate(() => window.STORE.S.aigp.read['II.C'] === 1 && Object.values(window.STORE.S.aigp.q).includes(1)), 'a right answer is explained and remembered');
+  await p.goto(B + '/app/#/aigp/mock'); await p.click('.aigp button.primary'); await p.waitForSelector('.aigpclock');
+  const mock = await p.evaluate(() => { const r = window.STORE.S.aigp.run, d = window.AIGP.domains; const of = id => d.find(x => x.qs.some(q => id.startsWith(q[0] + '.'))).id; return r.ids.reduce((m, id) => { m[of(id)] = (m[of(id)] || 0) + 1; return m; }, { n: r.ids.length, u: new Set(r.ids).size }); });
+  ok(mock.n === 100 && mock.u === 100 && mock.I === 21 && mock.II === 25 && mock.III === 27 && mock.IV === 27, 'the mock is 100 different questions, weighted by domain', JSON.stringify(mock));
+  await p.locator('.aigpopt').first().click(); await p.reload(); await p.waitForSelector('.aigpclock');
+  ok(await p.locator('.aigpopt.chosen').count() === 1 && /Answered 1 \/ 100/.test(await p.textContent('.aigp')), 'a reload keeps the mock and its answers');
+  const fin = p.locator('.aigpbtns button', { hasText: 'Finish' }); await fin.click(); await fin.click();
+  ok(/\/ 100 \(\d+%\)/.test(await p.textContent('.aigp')) && await p.evaluate(() => !window.STORE.S.aigp.run && window.STORE.S.aigp.mocks.length === 1), 'finishing scores it by domain and keeps the result');
+  ok(errors.length === 0, 'no page errors on the AIGP pages', errors[0]);
   await cx.close();
 }
 

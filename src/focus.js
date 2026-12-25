@@ -163,6 +163,21 @@ function setReminder(time){
   const m=/^(\d\d):(\d\d)$/.exec(time||''); if(!reminds()) return;
   try{ window.AIFZAndroid.reminder(window.__AIFZ_TOKEN, m?+m[1]:-1, m?+m[2]:0); }catch(e){}
 }
+/* everything on this phone that can stop the reminder, said plainly */
+function phoneCheck(){
+  if(!window.AIFZAndroid.reminderInfo) return null;
+  let i; try{ i=JSON.parse(window.AIFZAndroid.reminderInfo()); }catch(e){ return null; }
+  const open=which=>()=>{ try{ window.AIFZAndroid.settings(window.__AIFZ_TOKEN, which); }catch(e){} };
+  const when=t=>t?new Date(t).toLocaleString([], {weekday:'short',hour:'2-digit',minute:'2-digit'}):T('never');
+  const row=(ok,good,bad,which)=>h('li',{class:ok?'ok':'warn'},[h('span',{text:(ok?'\u2713 ':'\u2717 ')+T(ok?good:bad)}),
+    !ok&&which?h('button',{class:'sm',type:'button',onclick:open(which)},T('Open settings')):null]);
+  return h('details',{class:'phonecheck',open:i.allowed?null:'open'},[h('summary',{text:T('Phone check')}),
+    h('ul',{},[
+      row(i.allowed,'Notifications are allowed','Notifications are blocked','notifications'),
+      row(i.exact,'Exact alarms are allowed','Exact alarms are off: it may arrive late','app'),
+      row(i.unrestricted,'Battery use is unrestricted','The phone may hold it back to save battery: set battery use to Unrestricted','app')]),
+    h('p',{class:'small dim',text:T('Next reminder')+': '+when(i.next)+' · '+T('Last one shown')+': '+when(i.shown)+' · Android API '+i.android})]);
+}
 function reminderBox(){
   const box=h('div',{class:'fremind'});
   const draw=()=>{
@@ -185,7 +200,7 @@ function reminderBox(){
           said.textContent=T('The phone is blocking notifications from this app.'); window.__aifzNotify=()=>setTimeout(draw,300);
           try{ window.AIFZAndroid.askNotify(window.__AIFZ_TOKEN); }catch(e){} }},T('Send a test now')):null,
         at?h('button',{class:'sm',type:'button',onclick:()=>{ setReminder(''); setTimeout(draw,300); }},T('Turn it off')):null].filter(Boolean)),
-      said].filter(Boolean));
+      said, phoneCheck()].filter(Boolean));
   };
   draw();
   return box;
