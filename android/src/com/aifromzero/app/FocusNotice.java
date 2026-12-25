@@ -105,7 +105,8 @@ final class FocusNotice {
             .addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP);
         int flags = PendingIntent.FLAG_UPDATE_CURRENT | (Build.VERSION.SDK_INT >= 23 ? 0x04000000 /* FLAG_IMMUTABLE */ : 0);
         PendingIntent pi = PendingIntent.getActivity(c, ID, i, flags);
-        b.setSmallIcon(android.R.drawable.ic_media_play)
+        int icon = c.getResources().getIdentifier("ic_fg", "drawable", c.getPackageName());
+        b.setSmallIcon(icon != 0 ? icon : android.R.drawable.ic_popup_reminder)
             .setContentTitle(title)
             .setContentText(text)
             .setStyle(new Notification.BigTextStyle().bigText(text))

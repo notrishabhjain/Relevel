@@ -84,6 +84,18 @@ It needs three things on your side, none of them in this repository:
 Signing in needs the internet; offline, everything still works and progress stays on the phone.
 Because the pages carry their own copy of the course, only the account calls leave the app.
 
+## Updating and reminders
+
+**Updates.** The app looks for a newer release when it opens (at most twice a
+day), and from **More → Check for updates**. It downloads the APK from the
+latest release, checks its SHA-256 and hands it to Android's installer. Android
+asks you to confirm (the first time, also to allow installs from this app) and
+accepts only a file signed with the same key.
+
+**Reminders** use an exact alarm. One the phone held back is shown the next time
+the app runs. `mvn -q -f android/robolectric/pom.xml test` checks this against
+real Android code.
+
 ## Releases
 
 `.github/workflows/android.yml` builds and checks the app on every pull request,

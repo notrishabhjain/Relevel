@@ -24,6 +24,18 @@ final class Bridge {
         return version;
     }
 
+    /** The reader asked whether there is a newer app. */
+    @JavascriptInterface
+    public void update(String tok) {
+        if (!token.equals(tok)) return;
+        activity.runOnUiThread(new Runnable() {
+            @Override
+            public void run() {
+                Updater.check(activity, true);
+            }
+        });
+    }
+
     /** Save a file the page made (a backup, notes, a CSV, a notebook) to the phone. */
     @JavascriptInterface
     public void saveFile(String tok, String name, String mime, String base64) {
@@ -62,6 +74,12 @@ final class Bridge {
     @JavascriptInterface
     public String reminderState() {
         return Reminder.state(activity);
+    }
+
+    /** Show the reminder now, so the reader can see that it works. False when the phone blocks it. */
+    @JavascriptInterface
+    public boolean reminderTest(String tok) {
+        return token.equals(tok) && Reminder.test(activity);
     }
 
     /** "on", "off" (blocked in the phone's settings) or "ask" (Android 13+, not asked yet). */

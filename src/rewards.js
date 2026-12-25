@@ -68,29 +68,31 @@ function levelOf(xp){
     pct:nx?Math.round((xp-cur[0])*100/(nx[0]-cur[0])):100};
 }
 
+const badgeIcon=n=>window.FIGS&&window.FIGS.iconSvg?window.FIGS.iconSvg(n,'rwsvg'):'';
+
 /* badges: each says what it takes, and how far you are */
 function badges(f){
   const working=f.lv.filter(x=>x>=2).length, prof=f.lv.filter(x=>x>=3).length, auth=f.lv.filter(x=>x>=4).length;
   const B=[
-    ['first','\u{1F331}','First step','Tick any step on your route.',Math.min(f.steps+f.done,1),1,'#/start'],
-    ['ch1','\u{1F4D6}','First chapter','Finish one chapter.',f.done,1,'#/start'],
-    ['ch10','\u{1F4DA}','Ten chapters','Finish ten chapters.',f.done,10,'#/start'],
-    ['half','\u{1F3D4}','Halfway','Reach half of your route.',f.pr.pct,50,'#/start'],
-    ['quiz5','\u2705','Quiz regular','Pass five chapter quizzes.',f.quizzes,5,'#/start'],
-    ['quiz20','\u{1F3AF}','Quiz expert','Pass twenty chapter quizzes.',f.quizzes,20,'#/start'],
-    ['work1','\u{1F9E9}','Working level','Earn the Working level in any skill.',working,1,'#/skills'],
-    ['prof5','\u{1F527}','Proficient in five','Earn Proficient in five skills.',prof,5,'#/skills'],
-    ['auth1','\u{1F393}','Authoritative','Earn the top level in any skill.',auth,1,'#/skills'],
-    ['boss1','\u2B50','First boss level','Win any boss level.',f.boss,1,'#/scenarios'],
-    ['bossall','\u{1F3C6}','All boss levels','Win every boss level.',f.boss,f.bossN||1,'#/scenarios'],
-    ['streak3','\u{1F525}','Three in a row','Start on three days in a row.',f.best,3,'#/focus'],
-    ['streak7','\u26A1','A full week','Start on seven days in a row.',f.best,7,'#/focus'],
-    ['streak30','\u{1F48E}','Thirty days','Start on thirty days in a row.',f.best,30,'#/focus'],
-    ['gloss50','\u{1F5E3}','Fluent','Hold fifty glossary terms.',f.held,50,'#/glossary'],
-    ['capstone','\u{1F6E1}','Capstone shipped','Finish the Bharat Privacy Guard capstone.',f.st.capstone&&f.st.capstone.chapter?1:0,1,'#/ch/'+(C()?C().capstone:'')],
-    ['exit','\u{1F9ED}','Exit test passed','Tick all thirteen abilities in the exit test.',f.exit,C()?C().exitN:13,'#/evidence'],
-    ['cert','\u{1F396}','Certified','Earn the professional certificate.',f.cert?1:0,1,'#/certificate']];
-  f.parts.forEach(x=>B.splice(B.length-3,0,['part'+x.p.n,'\u{1F4D8}',T('Finished')+': '+T(x.p.title),'Finish every chapter in this part.',x.d,x.n,'#/library']));
+    ['first','flag','First step','Tick any step on your route.',Math.min(f.steps+f.done,1),1,'#/start'],
+    ['ch1','book','First chapter','Finish one chapter.',f.done,1,'#/start'],
+    ['ch10','layers','Ten chapters','Finish ten chapters.',f.done,10,'#/start'],
+    ['half','map','Halfway','Reach half of your route.',f.pr.pct,50,'#/start'],
+    ['quiz5','check','Quiz regular','Pass five chapter quizzes.',f.quizzes,5,'#/start'],
+    ['quiz20','target','Quiz expert','Pass twenty chapter quizzes.',f.quizzes,20,'#/start'],
+    ['work1','tool','Working level','Earn the Working level in any skill.',working,1,'#/skills'],
+    ['prof5','gear','Proficient in five','Earn Proficient in five skills.',prof,5,'#/skills'],
+    ['auth1','star','Authoritative','Earn the top level in any skill.',auth,1,'#/skills'],
+    ['boss1','bolt','First boss level','Win any boss level.',f.boss,1,'#/scenarios'],
+    ['bossall','trophy','All boss levels','Win every boss level.',f.boss,f.bossN||1,'#/scenarios'],
+    ['streak3','calendar','Three in a row','Start on three days in a row.',f.best,3,'#/focus'],
+    ['streak7','calendar','A full week','Start on seven days in a row.',f.best,7,'#/focus'],
+    ['streak30','trend','Thirty days','Start on thirty days in a row.',f.best,30,'#/focus'],
+    ['gloss50','chat','Fluent','Hold fifty glossary terms.',f.held,50,'#/glossary'],
+    ['capstone','shield','Capstone shipped','Finish the Bharat Privacy Guard capstone.',f.st.capstone&&f.st.capstone.chapter?1:0,1,'#/ch/'+(C()?C().capstone:'')],
+    ['exit','key','Exit test passed','Tick all thirteen abilities in the exit test.',f.exit,C()?C().exitN:13,'#/evidence'],
+    ['cert','doc','Certified','Earn the professional certificate.',f.cert?1:0,1,'#/certificate']];
+  f.parts.forEach(x=>B.splice(B.length-3,0,['part'+x.p.n,'book',T('Finished')+': '+T(x.p.title),'Finish every chapter in this part.',x.d,x.n,'#/library']));
   return B.map(([id,ic,name,how,have,need,href])=>({id,ic,name,how,have:Math.min(have,need),need,href,won:have>=need}));
 }
 
@@ -104,7 +106,7 @@ function check(){
     const fresh=won.filter(b=>!s.ach[b.id]);
     if(!fresh.length) return;
     fresh.forEach(b=>s.ach[b.id]=Date.now()); save();
-    const b=fresh[0], el=h('a',{class:'achtoast',href:'#/rewards',role:'status'},[h('span',{class:'achic',text:b.ic}),
+    const b=fresh[0], el=h('a',{class:'achtoast',href:'#/rewards',role:'status'},[h('span',{class:'achic',html:badgeIcon(b.ic)}),
       h('span',{},[h('b',{text:T('Badge earned')}),h('span',{text:T(b.name)+(fresh.length>1?' +'+(fresh.length-1):'')})])]);
     document.body.appendChild(el); setTimeout(()=>el.classList.add('on'),30); setTimeout(()=>{el.classList.remove('on');setTimeout(()=>el.remove(),400);},4200);
   }catch(e){}
@@ -118,7 +120,7 @@ function todayLine(){
   const f=facts(), X=xpOf(f), L=levelOf(X.total), won=badges(f).filter(b=>b.won).length, st=f.st;
   if(!X.total) return null;
   const pct=st.route?Math.floor((st.route.d/(st.route.n||1)*0.5+st.skills.d/st.skills.n*0.3+st.exit.d/st.exit.n*0.1+st.capstone.d/st.capstone.n*0.1)*100):0;
-  return h('a',{class:'rwline',href:'#/rewards'},[h('span',{class:'rwlic',text:'\u{1F3C6}'}),
+  return h('a',{class:'rwline',href:'#/rewards'},[h('span',{class:'rwlic',html:window.FIGS&&window.FIGS.iconSvg?window.FIGS.iconSvg('trophy','rnsvg'):''}),
     h('span',{},[h('b',{text:T('Level')+' '+L.n+' \u00b7 '+T(L.name)}),' \u00b7 '+fmt(X.total)+' XP \u00b7 '+won+' '+T('badges')]),
     h('span',{class:'rwlcert',text:f.cert?T('Certified')+' \u2713':T('Certificate')+': '+pct+'%'}),
     h('span',{class:'fslink',text:T('Achievements')+' \u2192'})]);
@@ -150,7 +152,7 @@ function page(){
   /* badges */
   const grid=h('div',{class:'rwbadges',id:'rwbadges'});
   B.forEach(b=>grid.appendChild(h('a',{class:'rwbadge'+(b.won?' won':''),href:b.href},[
-    h('span',{class:'rwbic',text:b.won?b.ic:'\u{1F512}'}),h('b',{text:T(b.name)}),h('span',{class:'small dim',text:T(b.how)}),
+    h('span',{class:'rwbic',html:badgeIcon(b.won?b.ic:'lock')}),h('b',{text:T(b.name)}),h('span',{class:'small dim',text:T(b.how)}),
     b.won?h('span',{class:'small rwok',text:'\u2713 '+T('Earned')}):h('div',{class:'bar thin'},[h('i',{style:'width:'+Math.round(b.have*100/b.need)+'%'})]),
     b.won?null:h('span',{class:'small dim',text:fmt(b.have)+' / '+fmt(b.need)})])));
   w.appendChild(h('h2',{text:T('Badges')})); w.appendChild(grid);
@@ -182,11 +184,11 @@ let sealN=0;
 function seal(size){
   const id='sl'+(++sealN), line=Array.from({length:60},(_,i)=>{ const a=i*Math.PI/30; return 'M'+(60+53*Math.cos(a)).toFixed(1)+' '+(60+53*Math.sin(a)).toFixed(1)+'L'+(60+57*Math.cos(a)).toFixed(1)+' '+(60+57*Math.sin(a)).toFixed(1); }).join('');
   return '<svg viewBox="0 0 120 120" width="'+size+'" height="'+size+'" role="img" aria-label="Norvane Institute seal"><defs><path id="'+id+'" d="M60 60m-39.5 0a39.5 39.5 0 1 1 79 0a39.5 39.5 0 1 1 -79 0"/></defs>'+
-    '<circle cx="60" cy="60" r="58" fill="none" stroke="#A67C2D" stroke-width="1.4"/><path d="'+line+'" stroke="#A67C2D" stroke-width="1"/><circle cx="60" cy="60" r="51" fill="#0B1B2E"/><circle cx="60" cy="60" r="33" fill="none" stroke="#D9B565" stroke-width=".8"/>'+
-    '<text font-family="Newsreader,Georgia,serif" font-size="8.4" letter-spacing="1.1" fill="#EBD9AE"><textPath href="#'+id+'" textLength="244">NORVANE INSTITUTE \u2022 AI PRODUCT LEADERSHIP \u2022 </textPath></text>'+mark(43.5,43.5,33,'#EBD9AE')+'</svg>';
+    '<circle cx="60" cy="60" r="58" fill="none" stroke="#2A47A8" stroke-width="1.4"/><path d="'+line+'" stroke="#2A47A8" stroke-width="1"/><circle cx="60" cy="60" r="51" fill="#18181B"/><circle cx="60" cy="60" r="33" fill="none" stroke="#D9B565" stroke-width=".8"/>'+
+    '<text font-family="Geist,Georgia,serif" font-size="8.4" letter-spacing="1.1" fill="#EBD9AE"><textPath href="#'+id+'" textLength="244">NORVANE INSTITUTE \u2022 AI PRODUCT LEADERSHIP \u2022 </textPath></text>'+mark(43.5,43.5,33,'#EBD9AE')+'</svg>';
 }
 /* the mark: an N built from two pillars and a rising line */
-function mark(x,y,w,col){ return '<g transform="translate('+x+' '+y+') scale('+(w/32)+')"><path d="M3 29V3h4.6l16.8 19.4V3H29v26h-4.6L7.6 9.6V29z" fill="'+col+'"/><path d="M24.4 3H29v4.6z" fill="#A67C2D"/></g>'; }
+function mark(x,y,w,col){ return '<g transform="translate('+x+' '+y+') scale('+(w/32)+')"><path d="M3 29V3h4.6l16.8 19.4V3H29v26h-4.6L7.6 9.6V29z" fill="'+col+'"/><path d="M24.4 3H29v4.6z" fill="#2A47A8"/></g>'; }
 
 /* ---------- the certificate itself ----------
    A quiet, left-aligned sheet in the way modern professional certificates are
@@ -200,7 +202,7 @@ function sheet(o){
   const qr=ok&&window.QR?window.QR.svg(verifyUrlOf(o.id),'Scan to check this certificate'):'<div class="cs-noqr"><span>'+(sample?'Your QR code<br>appears here':'QR code appears<br>after sign-in')+'</span></div>';
   return h('div',{class:'certwrap',tabindex:'0',role:'group','aria-label':T('Certificate')},h('div',{class:'certsheet'+(sample?' sample':''),html:
     '<div class="cs-side" aria-hidden="true"></div><div class="cs-inner">'+
-    '<div class="cs-top"><svg class="cs-logo" viewBox="0 0 32 32" aria-hidden="true">'+mark(0,0,32,'#0B1B2E')+'</svg><div><b>Norvane Institute</b><small>for AI Product Leadership</small></div><span class="cs-kind">'+esc(c.level)+' certificate</span></div>'+
+    '<div class="cs-top"><svg class="cs-logo" viewBox="0 0 32 32" aria-hidden="true">'+mark(0,0,32,'#18181B')+'</svg><div><b>Norvane Institute</b><small>for AI Product Leadership</small></div><span class="cs-kind">'+esc(c.level)+' certificate</span></div>'+
     '<div class="cs-main"><div class="cs-left">'+
       '<p class="cs-kicker">This certifies that</p><h2 class="cs-name">'+esc(o.name||'Your Name')+'</h2>'+
       '<p class="cs-body">has completed the requirements of the</p><h3 class="cs-title">'+esc(c.title)+'</h3>'+

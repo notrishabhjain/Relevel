@@ -172,10 +172,10 @@ export function md(src, expand = () => '') {
 }
 
 export const CSS = `
-:root{--paper:#FAF7F2;--raised:#FFFFFF;--sunk:#F2EDE4;--ink:#1D2125;--ink-2:#434A52;--muted:#5F656B;--rule:#E5DDD0;--rule-soft:#EEE8DE;--accent:#0C6E61;--accent-wash:#0C6E6114;--hot:#B84C0C;--hot-wash:#D25A1016;--good:#246a40;--good-bg:#e1f0e6;--warn:#8a5a00;--warn-bg:#fbf0d4;--crit:#b3342b;--crit-bg:#f9e0dd;
---serif:'Newsreader',Georgia,'Times New Roman',serif;--sans:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif;--mono:'IBM Plex Mono',ui-monospace,Menlo,monospace}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#121517;--raised:#191D20;--sunk:#0D1012;--ink:#E4E7E2;--ink-2:#B4BBB6;--muted:#8A928C;--rule:#2E3438;--rule-soft:#232A2D;--accent:#4FB89A;--accent-wash:#4FB89A1A;--hot:#F08A4B;--hot-wash:#F08A4B1F;--good:#6fcf97;--good-bg:#1a2e22;--warn:#e8b84a;--warn-bg:#33290f;--crit:#ff8a80;--crit-bg:#3a1c19;color-scheme:dark}}
-:root[data-theme="dark"]{--paper:#121517;--raised:#191D20;--sunk:#0D1012;--ink:#E4E7E2;--ink-2:#B4BBB6;--muted:#8A928C;--rule:#2E3438;--rule-soft:#232A2D;--accent:#4FB89A;--accent-wash:#4FB89A1A;--hot:#F08A4B;--hot-wash:#F08A4B1F;--good:#6fcf97;--good-bg:#1a2e22;--warn:#e8b84a;--warn-bg:#33290f;--crit:#ff8a80;--crit-bg:#3a1c19;color-scheme:dark}
+:root{--paper:#F4F4F5;--raised:#FFFFFF;--sunk:#ECECEF;--ink:#1F1F23;--ink-2:#3F3F46;--muted:#5B5B64;--rule:#D4D4D8;--rule-soft:#E4E4E7;--accent:#2B55C9;--accent-wash:#2B55C914;--hot:#2B55C9;--hot-wash:#2B55C916;--good:#246a40;--good-bg:#e1f0e6;--warn:#8a5a00;--warn-bg:#fbf0d4;--crit:#b3342b;--crit-bg:#f9e0dd;
+--serif:'Geist',system-ui,-apple-system,'Segoe UI',sans-serif;--sans:'Geist',system-ui,-apple-system,'Segoe UI',sans-serif;--mono:'Geist Mono',ui-monospace,Menlo,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#151518;--raised:#18181B;--sunk:#0F0F11;--ink:#E4E4E7;--ink-2:#C4C4CB;--muted:#8B8B94;--rule:#333339;--rule-soft:#1F1F23;--accent:#93ADF0;--accent-wash:#93ADF01A;--hot:#93ADF0;--hot-wash:#93ADF01F;--good:#6fcf97;--good-bg:#1a2e22;--warn:#e8b84a;--warn-bg:#33290f;--crit:#ff8a80;--crit-bg:#3a1c19;color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#151518;--raised:#18181B;--sunk:#0F0F11;--ink:#E4E4E7;--ink-2:#C4C4CB;--muted:#8B8B94;--rule:#333339;--rule-soft:#1F1F23;--accent:#93ADF0;--accent-wash:#93ADF01A;--hot:#93ADF0;--hot-wash:#93ADF01F;--good:#6fcf97;--good-bg:#1a2e22;--warn:#e8b84a;--warn-bg:#33290f;--crit:#ff8a80;--crit-bg:#3a1c19;color-scheme:dark}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 [id]{scroll-margin-top:5.5rem}
@@ -307,6 +307,13 @@ button.nav.inst.ready{background:var(--accent);border-color:var(--accent);color:
 .st.next{background:var(--accent-wash)}
 .wstate{margin-left:auto;font:400 .72rem var(--mono);color:var(--muted)}
 @media (max-width:560px){.st{flex-direction:column;gap:.15rem}.st .chk{width:auto}}
+
+/* Design system (see DESIGN.md) */
+h1,h2,h3{letter-spacing:-.022em;text-wrap:balance}
+body{font-size:16px}
+blockquote{font-style:normal}
+details.idea,.panel,article.wk,.toc{border-radius:12px}
+.code button,input[type=text],input[type=url]{border-radius:8px}
 `;
 
 /* ---------- two languages ----------
@@ -343,8 +350,8 @@ function page({ title, desc, panels }) {
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="AI PM Plan">
-<meta name="theme-color" content="#ECEEEA" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#121517" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ECECEF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#151518" media="(prefers-color-scheme: dark)">
 <link rel="stylesheet" href="/fonts/fonts.css">
 <style>${CSS}</style>
 <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('aipm-plan-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>

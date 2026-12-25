@@ -35,12 +35,12 @@
       plan: 'The plan', practice: 'Practice', labs: 'Labs', glossary: 'Glossary', project: 'Your project',
       interview: 'Interview', notes: 'My notes', data: 'Backups', language: 'Language', paths: 'Paths by goal',
       listen: 'Listen', offline: 'Works offline: every chapter, story, lab and Python are on this phone.', version: 'Version',
-      latest: 'Get the latest app', close: 'Close', saved: 'Saved', nav: 'Main sections' },
+      latest: 'Get the latest app', check: 'Check for updates', close: 'Close', saved: 'Saved', nav: 'Main sections' },
     hi: { today: 'Aaj', course: 'Course', story: 'Kahani', worksheet: 'Worksheet', more: 'Aur',
       plan: 'Plan', practice: 'Practice', labs: 'Labs', glossary: 'Glossary', project: 'Aapka project',
       interview: 'Interview', notes: 'Mere notes', data: 'Backup', language: 'Bhasha', paths: 'Goal se path',
       listen: 'Suniye', offline: 'Offline chalta hai: har chapter, kahani, lab aur Python isi phone par hai.', version: 'Version',
-      latest: 'Naya app lijiye', close: 'Band kijiye', saved: 'Save ho gaya', nav: 'Mukhya hisse' }
+      latest: 'Naya app lijiye', check: 'Update dekhein', close: 'Band kijiye', saved: 'Save ho gaya', nav: 'Mukhya hisse' }
   };
   var lg = lang(), T = L[lg];
   var IC = {
@@ -81,37 +81,38 @@
   }
 
   /* light or dark follows the page itself, not the phone: each module keeps its own theme setting */
-  var CSS = ':root{--dk-bg:rgba(253,248,241,.94);--dk-sheet:#FDF8F1;--dk-ink:#1d2125;--dk-mute:#5d655f;--dk-pill:rgba(240,138,60,.2);--dk-acc:#C2510D;--dk-rule:rgba(29,33,37,.1);--dk-tile:#fff;--dk-h:64px}' +
-    ':root.aifz-dark{--dk-bg:rgba(18,21,23,.94);--dk-sheet:#191D20;--dk-ink:#E4E7E2;--dk-mute:#9AA39C;--dk-pill:rgba(240,138,60,.24);--dk-acc:#F49A52;--dk-rule:rgba(255,255,255,.09);--dk-tile:#22272B}' +
+  var CSS = ':root{--dk-bg:rgba(248,248,249,.94);--dk-sheet:#F8F8F9;--dk-ink:#1F1F23;--dk-mute:#5B5B64;--dk-pill:rgba(76,116,219,.2);--dk-acc:#2A47A8;--dk-rule:rgba(31,31,35,.1);--dk-tile:#fff;--dk-h:64px}' +
+    ':root.aifz-dark{--dk-bg:rgba(21,21,24,.94);--dk-sheet:#18181B;--dk-ink:#E4E4E7;--dk-mute:#A1A1AA;--dk-pill:rgba(76,116,219,.24);--dk-acc:#7696E8;--dk-rule:rgba(255,255,255,.09);--dk-tile:#1F1F23}' +
     'html.aifz-app body{padding-bottom:calc(var(--dk-h) + env(safe-area-inset-bottom,0px))!important}' +
     'html.aifz-app .nextbar,html.aifz-app .player,html.aifz-app .lbar{bottom:calc(var(--dk-h) + env(safe-area-inset-bottom,0px))!important}' +
     'html.aifz-app .to-top{bottom:calc(var(--dk-h) + 1rem + env(safe-area-inset-bottom,0px))!important}' +
     'html.aifz-app .cheer{bottom:calc(var(--dk-h) + 1.2rem + env(safe-area-inset-bottom,0px))!important}' +
     'html.aifz-app [data-install],html.aifz-app .acct,html.aifz-app #ws-acct{display:none!important}' +
-    '.aifz-dock{position:fixed;left:0;right:0;bottom:0;z-index:45;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));height:var(--dk-h);padding:0 6px env(safe-area-inset-bottom,0px);box-sizing:content-box;background:var(--dk-bg);-webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px);border-top:1px solid var(--dk-rule);box-shadow:0 -10px 28px -22px rgba(0,0,0,.55)}' +
-    '.aifz-dock a,.aifz-dock button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:0;padding:0;border:0;background:none;color:var(--dk-mute);font:600 11.5px/1.15 "IBM Plex Sans",system-ui,sans-serif;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent}' +
+    '.aifz-dock{position:fixed;left:0;right:0;bottom:0;z-index:45;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));height:var(--dk-h);padding:0 6px env(safe-area-inset-bottom,0px);box-sizing:content-box;background:var(--dk-bg);-webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px);border-top:1px solid var(--dk-rule);box-shadow:0 -10px 28px -22px rgba(9,9,11,.55)}' +
+    '.aifz-dock a,.aifz-dock button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:0;padding:0;border:0;background:none;color:var(--dk-mute);font:600 11.5px/1.15 "Geist",system-ui,sans-serif;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent}' +
     '.aifz-dock .dk-ic{display:grid;place-items:center;width:58px;height:30px;border-radius:999px;transition:background .2s,color .2s}' +
     '.aifz-dock svg,.aifz-sheet svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}' +
     '.aifz-dock .on{color:var(--dk-ink)}.aifz-dock .on .dk-ic{background:var(--dk-pill);color:var(--dk-acc)}' +
     '.aifz-dock a:focus-visible,.aifz-dock button:focus-visible,.aifz-sheet a:focus-visible,.aifz-sheet button:focus-visible{outline:3px solid var(--dk-acc);outline-offset:2px;border-radius:12px}' +
     '.aifz-dock .dk-l{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}' +
-    '.aifz-sheet{position:fixed;inset:0;z-index:95;display:flex;align-items:flex-end;justify-content:center;background:rgba(5,15,13,.42);opacity:0;pointer-events:none;transition:opacity .2s}' +
+    '.aifz-sheet{position:fixed;inset:0;z-index:95;display:flex;align-items:flex-end;justify-content:center;background:rgba(15,15,17,.42);opacity:0;pointer-events:none;transition:opacity .2s}' +
     '.aifz-sheet.open{opacity:1;pointer-events:auto}' +
-    '.aifz-sheet .dk-pan{width:100%;max-width:560px;max-height:85vh;overflow:auto;box-sizing:border-box;background:var(--dk-sheet);color:var(--dk-ink);border-radius:24px 24px 0 0;padding:8px 16px calc(18px + env(safe-area-inset-bottom,0px));transform:translateY(100%);transition:transform .26s cubic-bezier(.2,.8,.2,1);font:400 14px/1.4 "IBM Plex Sans",system-ui,sans-serif}' +
+    '.aifz-sheet .dk-pan{width:100%;max-width:560px;max-height:85vh;overflow:auto;box-sizing:border-box;background:var(--dk-sheet);color:var(--dk-ink);border-radius:24px 24px 0 0;padding:8px 16px calc(18px + env(safe-area-inset-bottom,0px));transform:translateY(100%);transition:transform .26s cubic-bezier(.2,.8,.2,1);font:400 14px/1.4 "Geist",system-ui,sans-serif}' +
     '.aifz-sheet.open .dk-pan{transform:none}' +
     '.aifz-sheet .dk-grab{width:42px;height:4px;border-radius:2px;background:var(--dk-rule);margin:6px auto 12px}' +
     '.aifz-sheet .dk-head{display:flex;align-items:center;gap:12px;margin:0 2px 14px}' +
-    '.aifz-sheet .dk-logo{flex:none;width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(140deg,#0C3731,#1D6B5A);color:#FFE3BC}' +
+    '.aifz-sheet .dk-logo{flex:none;width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(140deg,#1F1F23,#1F3478);color:#B8C8F5}' +
     '.aifz-sheet .dk-logo svg{width:24px;height:24px}' +
-    '.aifz-sheet .dk-name{font:600 17px/1.2 Newsreader,Georgia,serif}.aifz-sheet .dk-off{font-size:12.5px;color:var(--dk-mute);margin-top:2px}' +
+    '.aifz-sheet .dk-foot .dk-upd{flex-direction:row;font:600 13px/1.2 Geist,system-ui,sans-serif;color:var(--dk-acc);background:none;border:1px solid var(--dk-rule);border-radius:8px;padding:8px 12px;cursor:pointer}' +
+    '.aifz-sheet .dk-name{font:600 17px/1.2 Geist,Georgia,serif}.aifz-sheet .dk-off{font-size:12.5px;color:var(--dk-mute);margin-top:2px}' +
     '.aifz-sheet .dk-x{margin-left:auto;width:38px;height:38px;border-radius:50%;border:1px solid var(--dk-rule);background:none;color:var(--dk-ink);font:500 20px/1 system-ui;cursor:pointer}' +
     '.aifz-sheet .dk-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}' +
-    '.aifz-sheet .dk-tile{display:flex;flex-direction:column;align-items:center;gap:7px;padding:12px 4px 11px;border-radius:16px;background:var(--dk-tile);border:1px solid var(--dk-rule);color:var(--dk-ink);text-decoration:none;font:500 12.5px/1.25 "IBM Plex Sans",system-ui,sans-serif;text-align:center}' +
-    '.aifz-sheet .dk-tile .dk-ti{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:linear-gradient(140deg,#14544A,#1D6B5A);color:#fff}' +
+    '.aifz-sheet .dk-tile{display:flex;flex-direction:column;align-items:center;gap:7px;padding:12px 4px 11px;border-radius:16px;background:var(--dk-tile);border:1px solid var(--dk-rule);color:var(--dk-ink);text-decoration:none;font:500 12.5px/1.25 "Geist",system-ui,sans-serif;text-align:center}' +
+    '.aifz-sheet .dk-tile .dk-ti{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:linear-gradient(140deg,#18254D,#1F3478);color:#fff}' +
     '.aifz-sheet .dk-tile.on{border-color:var(--dk-acc)}' +
     '.aifz-sheet .dk-foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 12px;margin:14px 2px 0;font-size:12.5px;color:var(--dk-mute)}' +
     '.aifz-sheet .dk-foot a{color:var(--dk-acc);font-weight:600}' +
-    '.aifz-toast{position:fixed;left:50%;bottom:calc(var(--dk-h) + 16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:96;max-width:86vw;padding:10px 16px;border-radius:999px;background:#14544A;color:#fff;font:500 13.5px/1.3 "IBM Plex Sans",system-ui,sans-serif;box-shadow:0 10px 24px -12px rgba(0,0,0,.6)}' +
+    '.aifz-toast{position:fixed;left:50%;bottom:calc(var(--dk-h) + 16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:96;max-width:86vw;padding:10px 16px;border-radius:999px;background:#18254D;color:#fff;font:500 13.5px/1.3 "Geist",system-ui,sans-serif;box-shadow:0 10px 24px -12px rgba(9,9,11,.6)}' +
     '@media (min-width:900px){.aifz-dock{left:50%;right:auto;width:560px;transform:translateX(-50%);bottom:12px;border-radius:20px;border:1px solid var(--dk-rule);padding-bottom:0}html.aifz-app body{padding-bottom:calc(var(--dk-h) + 24px)!important}}' +
     '@media print{.aifz-dock,.aifz-sheet,.aifz-toast{display:none!important}}' +
     '@media (prefers-reduced-motion:reduce){.aifz-sheet,.aifz-sheet .dk-pan,.aifz-dock .dk-ic{transition:none}}';
@@ -130,8 +131,12 @@
     sheet.innerHTML = '<div class="dk-pan"><div class="dk-grab"></div><div class="dk-head"><span class="dk-logo">' + svg('paths') + '</span><div><div class="dk-name">AI From Zero</div>' +
       '<div class="dk-off">' + esc(T.offline) + '</div></div><button type="button" class="dk-x" aria-label="' + esc(T.close) + '">×</button></div>' +
       '<div class="dk-tiles">' + SHEET.map(function (t) { return '<a class="dk-tile" href="' + t[1] + '" data-tile="' + t[0] + '"><span class="dk-ti">' + svg(t[0]) + '</span>' + esc(T[t[0]]) + '</a>'; }).join('') + '</div>' +
-      '<div class="dk-foot"><span>' + esc(T.version) + ' ' + esc(VERSION) + '</span><a href="https://github.com/notrishabhjain/Relevel/releases/latest">' + esc(T.latest) + ' ↗</a></div></div>';
+      '<div class="dk-foot"><span>' + esc(T.version) + ' ' + esc(VERSION) + '</span>' +
+      (NATIVE && NATIVE.update ? '<button type="button" class="dk-upd">' + esc(T.check) + '</button>'
+        : '<a href="https://github.com/notrishabhjain/Relevel/releases/latest">' + esc(T.latest) + ' ↗</a>') + '</div></div>';
     document.body.appendChild(sheet);
+    var upd = sheet.querySelector('.dk-upd');
+    if (upd) upd.addEventListener('click', function () { open(false); try { NATIVE.update(window.__AIFZ_TOKEN || ''); } catch (e) { } });
     dock.querySelector('[data-tab="more"]').addEventListener('click', function () { open(true); });
     sheet.addEventListener('click', function (e) { if (e.target === sheet || e.target.closest('.dk-x') || e.target.closest('.dk-tile')) open(false); });
     /* the bar's links are plain page changes: the worksheet's reading panel must not catch them */

@@ -79,6 +79,9 @@ jobs:
         run: |
           npx playwright install chromium
           node tools/apk-test.mjs
+      - name: The reminder, run against real Android code
+        # Java 17: the runner's newest Java is ahead of what Robolectric can read
+        run: JAVA_HOME="${JAVA_HOME_17_X64:?}" mvn -q -B -f android/robolectric/pom.xml test
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: ai-from-zero-apk
@@ -123,7 +126,7 @@ jobs:
             fi
           } > "$RUNNER_TEMP/notes.md"
           if gh release view "$TAG" > /dev/null 2>&1; then gh release delete "$TAG" --yes --cleanup-tag; fi
-          gh release create "$TAG" build/ai-from-zero.apk --title "AI From Zero for Android ($V)" \
+          gh release create "$TAG" build/ai-from-zero.apk build/ai-from-zero.json --title "AI From Zero for Android ($V)" \
             --notes-file "$RUNNER_TEMP/notes.md" --target "$GITHUB_SHA" --latest
           # keep the five newest app releases
           gh release list --limit 100 --json tagName,createdAt \

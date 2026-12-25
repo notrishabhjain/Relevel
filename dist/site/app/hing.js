@@ -29530,4 +29530,10 @@ Object.assign(window.HING = window.HING || {}, {
     "Test bhejein",
   "This browser cannot show reminders. On an iPhone, add the app to your home screen first.":
     "Yeh browser reminder nahi dikha sakta. iPhone par pehle app ko home screen par jodiye.",
+  "Send a test now":
+    "Abhi test bhejein",
+  "Sent. Look at the top of your screen.":
+    "Bhej diya. Screen ke upar dekhiye.",
+  "The phone is blocking notifications from this app.":
+    "Phone ne is app ke notifications band kar rakhe hain.",
 });

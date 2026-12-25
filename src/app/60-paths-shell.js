@@ -130,16 +130,17 @@ function renderRail(){
     h('a',{class:'prog',href:'#/',style:'display:block;text-decoration:none;color:inherit'},[h('div',{class:'bar'},[h('i',{style:'width:'+(pr?pr.pct:0)+'%'})]),
       h('span',{class:'pct',text:pr?progressText(pr):''})])]));
   /* what is new, one tap from anywhere (Dec 2026) */
+  const railIc=n=>h('span',{class:'rnstar',html:window.FIGS&&window.FIGS.iconSvg?window.FIGS.iconSvg(n,'rnsvg'):''});
   if(window.WHATSNEW) r.appendChild(h('a',{class:'railnewpill',href:'#/new'},[
-    h('span',{class:'rnstar',html:window.FIGS&&window.FIGS.iconSvg?window.FIGS.iconSvg('star','rnsvg'):''}),
+    railIc('star'),
     h('span',{text:T('What’s new')}),h('b',{text:String(window.WHATSNEW.sections.length)})]));
-  if(window.PLAYER) r.appendChild(h('a',{class:'railnewpill raillisten',href:'#/listen'},[h('span',{class:'rnstar',text:'\u{1F3A7}'}),h('span',{text:T('Listen hands-free')})]));
+  if(window.PLAYER) r.appendChild(h('a',{class:'railnewpill raillisten',href:'#/listen'},[railIc('headphones'),h('span',{text:T('Listen hands-free')})]));
   if(window.FOCUS) r.appendChild(h('a',{class:'railnewpill railfocus',href:'#/focus'},[
-    h('span',{class:'rnstar',text:'\u25B6'}),h('span',{text:T('Just 5 minutes')}),h('b',{text:String(window.FOCUS.streak())})]));
+    railIc('play'),h('span',{text:T('Just 5 minutes')}),h('b',{text:String(window.FOCUS.streak())})]));
   /* achievements: level and XP, one tap to the badges and the certificate */
   if(window.REWARDS){ try{ const sm=window.REWARDS.summary();
     r.appendChild(h('a',{class:'railnewpill railrw',href:'#/rewards'},[
-      h('span',{class:'rnstar',text:'\u{1F3C6}'}),h('span',{text:T('Level')+' '+sm.level.n+' \u00b7 '+T(sm.level.name)}),h('b',{text:(sm.xp>=1000?(sm.xp/1000).toFixed(1)+'k':String(sm.xp))})])); }catch(e){} }
+      railIc('trophy'),h('span',{text:T('Level')+' '+sm.level.n+' \u00b7 '+T(sm.level.name)}),h('b',{text:(sm.xp>=1000?(sm.xp/1000).toFixed(1)+'k':String(sm.xp))})])); }catch(e){} }
   /* line icons in the menu, not text symbols (Dec 2026, "make it welcoming") */
   const ico=n=>window.FIGS&&window.FIGS.iconSvg?window.FIGS.iconSvg(n,'navsvg'):'';
   const here0='#'+(location.hash.split('#')[1]||'/');

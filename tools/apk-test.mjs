@@ -25,7 +25,7 @@ const javac = spawnSync('javac', ['-version'], { encoding: 'utf8' });
 if (javac.status !== 0) { console.log('  skip: no Java compiler here'); done(); }
 const CLS = path.join(R, 'build/apk-test-classes');
 fs.rmSync(CLS, { recursive: true, force: true });
-const c = spawnSync('javac', ['-encoding', 'UTF-8', '-d', CLS, 'android/src/com/aifromzero/app/Paths.java', 'android/src/com/aifromzero/app/When.java', 'android/test/PathsTest.java', 'android/test/SimServer.java'], { cwd: R, encoding: 'utf8' });
+const c = spawnSync('javac', ['-encoding', 'UTF-8', '-d', CLS, 'android/src/com/aifromzero/app/Paths.java', 'android/src/com/aifromzero/app/When.java', 'android/src/com/aifromzero/app/Updates.java', 'android/test/PathsTest.java', 'android/test/SimServer.java'], { cwd: R, encoding: 'utf8' });
 ok(c.status === 0, 'the rules and their tests compile', c.stderr);
 if (c.status !== 0) done();
 const t = spawnSync('java', ['-cp', CLS, 'com.aifromzero.app.PathsTest'], { encoding: 'utf8' });
