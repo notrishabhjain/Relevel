@@ -288,7 +288,7 @@ const UI = {
   }
 };
 
-const SECTION_HUES = ['#a84224', '#2f6f73', '#6b5ca5', '#7d6314', '#386f43', '#a2455e', '#2d5d8f'];
+const SECTION_HUES = ['#2B55C9'];   // one accent (DESIGN.md)
 
 function cover(book, ui) {
   /* a chat message with the personal details covered, and a shield: the book in one picture */
@@ -349,8 +349,8 @@ export function buildBook(root, outDir, opts = {}) {
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#f7f2e8" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#14110e" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ECECEF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0F0F11" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="manifest" href="/book/manifest.webmanifest">
 <link rel="apple-touch-icon" sizes="180x180" href="/book/icon-180.png">

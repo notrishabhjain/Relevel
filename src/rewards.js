@@ -118,7 +118,7 @@ function todayLine(){
   const f=facts(), X=xpOf(f), L=levelOf(X.total), won=badges(f).filter(b=>b.won).length, st=f.st;
   if(!X.total) return null;
   const pct=st.route?Math.floor((st.route.d/(st.route.n||1)*0.5+st.skills.d/st.skills.n*0.3+st.exit.d/st.exit.n*0.1+st.capstone.d/st.capstone.n*0.1)*100):0;
-  return h('a',{class:'rwline',href:'#/rewards'},[h('span',{class:'rwlic',text:'\u{1F3C6}'}),
+  return h('a',{class:'rwline',href:'#/rewards'},[h('span',{class:'rwlic',html:window.FIGS&&window.FIGS.iconSvg?window.FIGS.iconSvg('trophy','rnsvg'):''}),
     h('span',{},[h('b',{text:T('Level')+' '+L.n+' \u00b7 '+T(L.name)}),' \u00b7 '+fmt(X.total)+' XP \u00b7 '+won+' '+T('badges')]),
     h('span',{class:'rwlcert',text:f.cert?T('Certified')+' \u2713':T('Certificate')+': '+pct+'%'}),
     h('span',{class:'fslink',text:T('Achievements')+' \u2192'})]);
@@ -182,11 +182,11 @@ let sealN=0;
 function seal(size){
   const id='sl'+(++sealN), line=Array.from({length:60},(_,i)=>{ const a=i*Math.PI/30; return 'M'+(60+53*Math.cos(a)).toFixed(1)+' '+(60+53*Math.sin(a)).toFixed(1)+'L'+(60+57*Math.cos(a)).toFixed(1)+' '+(60+57*Math.sin(a)).toFixed(1); }).join('');
   return '<svg viewBox="0 0 120 120" width="'+size+'" height="'+size+'" role="img" aria-label="Norvane Institute seal"><defs><path id="'+id+'" d="M60 60m-39.5 0a39.5 39.5 0 1 1 79 0a39.5 39.5 0 1 1 -79 0"/></defs>'+
-    '<circle cx="60" cy="60" r="58" fill="none" stroke="#A67C2D" stroke-width="1.4"/><path d="'+line+'" stroke="#A67C2D" stroke-width="1"/><circle cx="60" cy="60" r="51" fill="#0B1B2E"/><circle cx="60" cy="60" r="33" fill="none" stroke="#D9B565" stroke-width=".8"/>'+
-    '<text font-family="Newsreader,Georgia,serif" font-size="8.4" letter-spacing="1.1" fill="#EBD9AE"><textPath href="#'+id+'" textLength="244">NORVANE INSTITUTE \u2022 AI PRODUCT LEADERSHIP \u2022 </textPath></text>'+mark(43.5,43.5,33,'#EBD9AE')+'</svg>';
+    '<circle cx="60" cy="60" r="58" fill="none" stroke="#2A47A8" stroke-width="1.4"/><path d="'+line+'" stroke="#2A47A8" stroke-width="1"/><circle cx="60" cy="60" r="51" fill="#18181B"/><circle cx="60" cy="60" r="33" fill="none" stroke="#D9B565" stroke-width=".8"/>'+
+    '<text font-family="Geist,Georgia,serif" font-size="8.4" letter-spacing="1.1" fill="#EBD9AE"><textPath href="#'+id+'" textLength="244">NORVANE INSTITUTE \u2022 AI PRODUCT LEADERSHIP \u2022 </textPath></text>'+mark(43.5,43.5,33,'#EBD9AE')+'</svg>';
 }
 /* the mark: an N built from two pillars and a rising line */
-function mark(x,y,w,col){ return '<g transform="translate('+x+' '+y+') scale('+(w/32)+')"><path d="M3 29V3h4.6l16.8 19.4V3H29v26h-4.6L7.6 9.6V29z" fill="'+col+'"/><path d="M24.4 3H29v4.6z" fill="#A67C2D"/></g>'; }
+function mark(x,y,w,col){ return '<g transform="translate('+x+' '+y+') scale('+(w/32)+')"><path d="M3 29V3h4.6l16.8 19.4V3H29v26h-4.6L7.6 9.6V29z" fill="'+col+'"/><path d="M24.4 3H29v4.6z" fill="#2A47A8"/></g>'; }
 
 /* ---------- the certificate itself ----------
    A quiet, left-aligned sheet in the way modern professional certificates are
@@ -200,7 +200,7 @@ function sheet(o){
   const qr=ok&&window.QR?window.QR.svg(verifyUrlOf(o.id),'Scan to check this certificate'):'<div class="cs-noqr"><span>'+(sample?'Your QR code<br>appears here':'QR code appears<br>after sign-in')+'</span></div>';
   return h('div',{class:'certwrap',tabindex:'0',role:'group','aria-label':T('Certificate')},h('div',{class:'certsheet'+(sample?' sample':''),html:
     '<div class="cs-side" aria-hidden="true"></div><div class="cs-inner">'+
-    '<div class="cs-top"><svg class="cs-logo" viewBox="0 0 32 32" aria-hidden="true">'+mark(0,0,32,'#0B1B2E')+'</svg><div><b>Norvane Institute</b><small>for AI Product Leadership</small></div><span class="cs-kind">'+esc(c.level)+' certificate</span></div>'+
+    '<div class="cs-top"><svg class="cs-logo" viewBox="0 0 32 32" aria-hidden="true">'+mark(0,0,32,'#18181B')+'</svg><div><b>Norvane Institute</b><small>for AI Product Leadership</small></div><span class="cs-kind">'+esc(c.level)+' certificate</span></div>'+
     '<div class="cs-main"><div class="cs-left">'+
       '<p class="cs-kicker">This certifies that</p><h2 class="cs-name">'+esc(o.name||'Your Name')+'</h2>'+
       '<p class="cs-body">has completed the requirements of the</p><h3 class="cs-title">'+esc(c.title)+'</h3>'+

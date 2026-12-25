@@ -165,14 +165,14 @@ const DESC = 'A skill tracker for AI product managers: measured competencies, ' 
 const FONTS =
 `<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">`;
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:ital,wght@0,100..900;1,100..900&family=Geist+Mono:wght@400..600&display=swap">`;
 
 /* the mark: a filled square on a rule, the "measured" green */
 const ICON = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-<rect width="64" height="64" rx="10" fill="#14181C"/>
-<rect x="14" y="40" width="36" height="3" rx="1.5" fill="#3D454A"/>
-<rect x="14" y="30" width="9" height="9" fill="#1F6F5C"/>
-<rect x="27" y="24" width="9" height="15" fill="#4FB89A"/>
+<rect width="64" height="64" rx="10" fill="#151518"/>
+<rect x="14" y="40" width="36" height="3" rx="1.5" fill="#3F3F46"/>
+<rect x="14" y="30" width="9" height="9" fill="#1F3478"/>
+<rect x="27" y="24" width="9" height="15" fill="#2B55C9"/>
 <rect x="40" y="16" width="9" height="23" fill="#B33A2B"/>
 </svg>`;
 
@@ -185,12 +185,12 @@ const ICON = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
    supersample four times, average down, deflate, wrap in a PNG. */
 const HEX = h => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)];
 const BARS = [               // x, y, w, h, colour — in the SVG's 64-unit space
-  [14, 40, 36, 3, '#3D454A'],
-  [14, 30, 9, 9, '#1F6F5C'],
-  [27, 24, 9, 15, '#4FB89A'],
+  [14, 40, 36, 3, '#3F3F46'],
+  [14, 30, 9, 9, '#1F3478'],
+  [27, 24, 9, 15, '#2B55C9'],
   [40, 16, 9, 23, '#B33A2B']
 ].map(([x, y, w, hh, c]) => [x, y, w, hh, HEX(c)]);
-const GROUND = HEX('#14181C');
+const GROUND = HEX('#151518');
 
 /* Inside the rounded square? Radius 10 in 64-unit space; 0 for maskable icons,
    which the launcher masks to its own shape and would clip twice. */
@@ -251,23 +251,23 @@ function chunk(type, data) {
 /* The book and the plan install as apps of their own, so each gets its own
    mark: an open book on the book's terracotta, a calendar on the plan's green. */
 const design = (ground, bars) => ({ ground: HEX(ground), bars: bars.map(([x, y, w, hh, c]) => [x, y, w, hh, HEX(c)]) });
-const BOOK_ICON = design('#B4492A', [
-  [12, 44, 40, 4, '#8C3720'],
-  [12, 16, 19, 30, '#F7F2E8'], [33, 16, 19, 30, '#F7F2E8'],
-  ...[22, 26, 30, 34, 38].flatMap(y => [[15, y, 13, 1.6, '#CDB99A'], [36, y, 13, 1.6, '#CDB99A']])
+const BOOK_ICON = design('#2A47A8', [
+  [12, 44, 40, 4, '#1F3478'],
+  [12, 16, 19, 30, '#ECECEF'], [33, 16, 19, 30, '#ECECEF'],
+  ...[22, 26, 30, 34, 38].flatMap(y => [[15, y, 13, 1.6, '#7696E8'], [36, y, 13, 1.6, '#7696E8']])
 ]);
-const PLAN_ICON = design('#1F6F5C', [
-  [14, 18, 36, 30, '#F6F7F4'], [14, 18, 36, 7, '#14181C'],
-  [20, 14, 3, 8, '#14181C'], [41, 14, 3, 8, '#14181C'],
+const PLAN_ICON = design('#1F3478', [
+  [14, 18, 36, 30, '#F4F4F5'], [14, 18, 36, 7, '#151518'],
+  [20, 14, 3, 8, '#151518'], [41, 14, 3, 8, '#151518'],
   ...[29, 35, 41].flatMap((y, ri) => [18, 28, 38].map((x, ci) => [x, y, 8, 4,
-    ri * 3 + ci < 4 ? '#4FB89A' : ri * 3 + ci === 4 ? '#B33A2B' : '#C9CDC5']))
+    ri * 3 + ci < 4 ? '#2B55C9' : ri * 3 + ci === 4 ? '#B33A2B' : '#C4C4CB']))
 ]);
 /* the worksheet: a sheet of paper with a ticked list, on a blue-grey ground */
 const WORKSHEET_ICON = design('#2F5D8A', [
-  [16, 12, 32, 42, '#F6F7F4'],
-  [20, 19, 5, 5, '#4FB89A'], [28, 20, 16, 3, '#14181C'],
-  [20, 29, 5, 5, '#4FB89A'], [28, 30, 16, 3, '#14181C'],
-  [20, 39, 5, 5, '#C9CDC5'], [28, 40, 16, 3, '#C9CDC5']
+  [16, 12, 32, 42, '#F4F4F5'],
+  [20, 19, 5, 5, '#2B55C9'], [28, 20, 16, 3, '#151518'],
+  [20, 29, 5, 5, '#2B55C9'], [28, 30, 16, 3, '#151518'],
+  [20, 39, 5, 5, '#C4C4CB'], [28, 40, 16, 3, '#C4C4CB']
 ]);
 function png(size, maskable, d) {
   const px = iconPixels(size, maskable, d);
@@ -311,8 +311,8 @@ const head = (extra, appleIcon, b = body) =>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="${DESC}">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#ECEEEA" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#121517" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ECECEF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#151518" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="${TITLE}">
@@ -357,7 +357,7 @@ out('dist/site/index.html',
 <title>${TITLE}</title>
 <script>location.replace('${APP_DIR}/' + location.search + location.hash);</script>
 <noscript><meta http-equiv="refresh" content="0; url=${APP_DIR}/"></noscript>
-<style>body{font:16px/1.5 system-ui,sans-serif;margin:2rem 1rem;background:#ECEEEA;color:#1D2125}a{color:inherit}</style>
+<style>body{font:16px/1.5 system-ui,sans-serif;margin:2rem 1rem;background:#ECECEF;color:#1F1F23}a{color:inherit}</style>
 </head><body><p><a href="${APP_DIR}/">Open ${TITLE}</a></p></body></html>`);
 out('dist/site/icon.svg', ICON);
 out('dist/site/reminder.js', fs.readFileSync(p.join(R, 'src/reminder.js'), 'utf8'));
@@ -402,8 +402,8 @@ out('dist/site/manifest.webmanifest', JSON.stringify({
   scope: APP_DIR + '/',
   display: 'standalone',
   orientation: 'any',
-  background_color: '#ECEEEA',
-  theme_color: '#ECEEEA',
+  background_color: '#ECECEF',
+  theme_color: '#ECECEF',
   icons: [
     { src: 'icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
     { src: 'icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },
@@ -620,9 +620,9 @@ try { new Function(read('dist/site/apishim.js')); } catch (e) { throw new Error(
    three separate apps next to the playbook. They share the site's one
    service worker (scope "/"), which keeps pages for reading offline. */
 for (const [dir, name, short, desc, bg, theme, d] of [
-  ['book', 'AI From Zero: the book', 'AFZ Book', 'The reading edition: the course told as one story, in English and Hinglish.', '#F7F2E8', '#F7F2E8', BOOK_ICON],
-  ['plan', 'Applied AI PM plan', 'AI PM Plan', 'The 28-week route, week by week, with shared progress.', '#ECEEEA', '#ECEEEA', PLAN_ICON],
-  ['worksheet', 'AI From Zero: worksheet', 'AFZ Worksheet', 'The whole course by topic: your next step, your notes and shared progress, in English and Hinglish.', '#ECEEEA', '#ECEEEA', WORKSHEET_ICON]
+  ['book', 'AI From Zero: the book', 'AFZ Book', 'The reading edition: the course told as one story, in English and Hinglish.', '#ECECEF', '#ECECEF', BOOK_ICON],
+  ['plan', 'Applied AI PM plan', 'AI PM Plan', 'The 28-week route, week by week, with shared progress.', '#ECECEF', '#ECECEF', PLAN_ICON],
+  ['worksheet', 'AI From Zero: worksheet', 'AFZ Worksheet', 'The whole course by topic: your next step, your notes and shared progress, in English and Hinglish.', '#ECECEF', '#ECECEF', WORKSHEET_ICON]
 ]) {
   outBin(`dist/site/${dir}/icon-180.png`, png(180, false, d));
   outBin(`dist/site/${dir}/icon-192.png`, png(192, false, d));

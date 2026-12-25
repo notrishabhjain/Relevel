@@ -14,8 +14,8 @@
     }
   ],
   "prefer_related_applications": false,
-  "background_color": "#ECEEEA",
-  "theme_color": "#ECEEEA",
+  "background_color": "#ECECEF",
+  "theme_color": "#ECECEF",
   "icons": [
     {
       "src": "/plan/icon-192.png",
