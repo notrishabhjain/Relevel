@@ -79,9 +79,26 @@ jobs:
         run: |
           npx playwright install chromium
           node tools/apk-test.mjs
+      # the test's libraries, kept between runs so Maven Central is asked once
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: ~/.m2/repository
+          key: robolectric-${{ hashFiles('android/robolectric/pom.xml') }}
+          restore-keys: robolectric-
       - name: The reminder, run against real Android code
-        # Java 17: the runner's newest Java is ahead of what Robolectric can read
-        run: JAVA_HOME="${JAVA_HOME_17_X64:?}" mvn -q -B -f android/robolectric/pom.xml test
+        # Java 17: the runner's newest Java is ahead of what Robolectric can read.
+        # Maven Central sometimes answers 429 (too many requests); what did arrive
+        # is kept, so each try has less left to fetch.
+        run: |
+          for attempt in 1 2 3 4; do
+            if JAVA_HOME="${JAVA_HOME_17_X64:?}" mvn -q -B -f android/robolectric/pom.xml test; then exit 0; fi
+            # a failing test is a real failure: only a download problem is retried
+            if ls android/robolectric/target/surefire-reports/*.xml > /dev/null 2>&1 \
+              && ! grep -q "Too Many Requests\|Failed to fetch maven artifact" android/robolectric/target/surefire-reports/*.xml; then exit 1; fi
+            echo "::warning::Maven could not fetch a library (attempt $attempt of 4)"
+            sleep $((attempt * 60))
+          done
+          exit 1
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: ai-from-zero-apk
