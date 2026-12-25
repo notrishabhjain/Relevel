@@ -80,7 +80,8 @@ jobs:
           npx playwright install chromium
           node tools/apk-test.mjs
       - name: The reminder, run against real Android code
-        run: mvn -q -B -f android/robolectric/pom.xml test
+        # Java 17: the runner's newest Java is ahead of what Robolectric can read
+        run: JAVA_HOME="${JAVA_HOME_17_X64:?}" mvn -q -B -f android/robolectric/pom.xml test
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: ai-from-zero-apk
