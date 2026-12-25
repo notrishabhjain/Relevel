@@ -167,30 +167,31 @@ const FONTS =
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:ital,wght@0,100..900;1,100..900&family=Geist+Mono:wght@400..600&display=swap">`;
 
-/* the mark: a filled square on a rule, the "measured" green */
+/* the mark: a zero left open, with the first point setting out from it (also
+   android/art/glyph.svg) */
 const ICON = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-<rect width="64" height="64" rx="10" fill="#151518"/>
-<rect x="14" y="40" width="36" height="3" rx="1.5" fill="#3F3F46"/>
-<rect x="14" y="30" width="9" height="9" fill="#1F3478"/>
-<rect x="27" y="24" width="9" height="15" fill="#2B55C9"/>
-<rect x="40" y="16" width="9" height="23" fill="#B33A2B"/>
+<rect width="64" height="64" rx="15" fill="#2B55C9"/>
+<path d="M49.1 29.9A17.1 17.1 0 1 1 34.1 15" fill="none" stroke="#fff" stroke-width="8.75" stroke-linecap="round"/>
+<circle cx="44.8" cy="19.2" r="5.5" fill="#fff"/>
 </svg>`;
 
 /* ---- the same mark as PNG ----
 
    iOS ignores an SVG in apple-touch-icon, and a home-screen icon it cannot
    read is drawn as a grey screenshot of the page. Android's install prompt
-   wants a 192 and a 512 as well. The mark is nothing but axis-aligned
-   rectangles, so it rasterises exactly here rather than needing a toolchain:
-   supersample four times, average down, deflate, wrap in a PNG. */
+   wants a 192 and a 512 as well. The shapes are simple enough to rasterise here
+   rather than needing a toolchain: supersample four times, average down,
+   deflate, wrap in a PNG. */
 const HEX = h => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)];
-const BARS = [               // x, y, w, h, colour — in the SVG's 64-unit space
-  [14, 40, 36, 3, '#3F3F46'],
-  [14, 30, 9, 9, '#1F3478'],
-  [27, 24, 9, 15, '#2B55C9'],
-  [40, 16, 9, 23, '#B33A2B']
-].map(([x, y, w, hh, c]) => [x, y, w, hh, HEX(c)]);
-const GROUND = HEX('#151518');
+const GROUND = HEX('#2B55C9'), WHITE = HEX('#FFFFFF');
+/* is this point (64-unit space) on the mark? The ring runs clockwise from -7 to
+   277 degrees with round ends; then the dot. */
+const onMark = (x, y) => {
+  const near = (cx, cy, r) => (x - cx) ** 2 + (y - cy) ** 2 <= r * r;
+  const d = Math.hypot(x - 32, y - 32), a = (Math.atan2(y - 32, x - 32) * 180 / Math.PI + 360) % 360;
+  const onRing = Math.abs(d - 17.1) <= 4.375 && (a <= 277 || a >= 353);
+  return onRing || near(49.1, 29.9, 4.375) || near(34.1, 15, 4.375) || near(44.8, 19.2, 5.5);
+};
 
 /* Inside the rounded square? Radius 10 in 64-unit space; 0 for maskable icons,
    which the launcher masks to its own shape and would clip twice. */
@@ -205,8 +206,8 @@ function inGround(x, y, r) {
 /* A design is a ground colour and rectangles drawn in order. A maskable icon
    fills the whole square and shrinks the drawing to the launcher's safe zone
    (the middle 80%), so a round or squircle mask never cuts into it. */
-function iconPixels(size, maskable, design = { ground: GROUND, bars: BARS }) {
-  const SS = 4, r = maskable ? 0 : 10, k = maskable ? 0.8 : 1;
+function iconPixels(size, maskable, design = { ground: GROUND, bars: [], mark: onMark }) {
+  const SS = 4, r = maskable ? 0 : 15, k = maskable ? 0.8 : 1;
   const px = Buffer.alloc(size * size * 4);
   for (let py = 0; py < size; py++) for (let pxi = 0; pxi < size; pxi++) {
     let R2 = 0, G = 0, B = 0, A = 0;
@@ -218,6 +219,7 @@ function iconPixels(size, maskable, design = { ground: GROUND, bars: BARS }) {
       let col = design.ground;
       for (const [bx, by, bw, bh, c] of design.bars)
         if (dx >= bx && dx < bx + bw && dy >= by && dy < by + bh) col = c;
+      if (design.mark && design.mark(dx, dy)) col = WHITE;
       R2 += col[0]; G += col[1]; B += col[2]; A += 255;
     }
     const n = SS * SS, o = (py * size + pxi) * 4;
@@ -249,21 +251,21 @@ function chunk(type, data) {
 }
 
 /* The book and the plan install as apps of their own, so each gets its own
-   mark: an open book on the book's terracotta, a calendar on the plan's green. */
+   mark on the same ink blue: an open book, a calendar, a ticked sheet. */
 const design = (ground, bars) => ({ ground: HEX(ground), bars: bars.map(([x, y, w, hh, c]) => [x, y, w, hh, HEX(c)]) });
-const BOOK_ICON = design('#2A47A8', [
+const BOOK_ICON = design('#2B55C9', [
   [12, 44, 40, 4, '#1F3478'],
   [12, 16, 19, 30, '#ECECEF'], [33, 16, 19, 30, '#ECECEF'],
   ...[22, 26, 30, 34, 38].flatMap(y => [[15, y, 13, 1.6, '#7696E8'], [36, y, 13, 1.6, '#7696E8']])
 ]);
-const PLAN_ICON = design('#1F3478', [
+const PLAN_ICON = design('#2B55C9', [
   [14, 18, 36, 30, '#F4F4F5'], [14, 18, 36, 7, '#151518'],
   [20, 14, 3, 8, '#151518'], [41, 14, 3, 8, '#151518'],
   ...[29, 35, 41].flatMap((y, ri) => [18, 28, 38].map((x, ci) => [x, y, 8, 4,
     ri * 3 + ci < 4 ? '#2B55C9' : ri * 3 + ci === 4 ? '#B33A2B' : '#C4C4CB']))
 ]);
-/* the worksheet: a sheet of paper with a ticked list, on a blue-grey ground */
-const WORKSHEET_ICON = design('#2F5D8A', [
+/* the worksheet: a sheet of paper with a ticked list */
+const WORKSHEET_ICON = design('#2B55C9', [
   [16, 12, 32, 42, '#F4F4F5'],
   [20, 19, 5, 5, '#2B55C9'], [28, 20, 16, 3, '#151518'],
   [20, 29, 5, 5, '#2B55C9'], [28, 30, 16, 3, '#151518'],
@@ -311,8 +313,8 @@ const head = (extra, appleIcon, b = body) =>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="${DESC}">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#ECECEF" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#151518" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#FAFAFA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0F0F11" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="${TITLE}">
@@ -402,8 +404,8 @@ out('dist/site/manifest.webmanifest', JSON.stringify({
   scope: APP_DIR + '/',
   display: 'standalone',
   orientation: 'any',
-  background_color: '#ECECEF',
-  theme_color: '#ECECEF',
+  background_color: '#FAFAFA',
+  theme_color: '#FAFAFA',
   icons: [
     { src: 'icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
     { src: 'icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },
@@ -620,9 +622,9 @@ try { new Function(read('dist/site/apishim.js')); } catch (e) { throw new Error(
    three separate apps next to the playbook. They share the site's one
    service worker (scope "/"), which keeps pages for reading offline. */
 for (const [dir, name, short, desc, bg, theme, d] of [
-  ['book', 'AI From Zero: the book', 'AFZ Book', 'The reading edition: the course told as one story, in English and Hinglish.', '#ECECEF', '#ECECEF', BOOK_ICON],
-  ['plan', 'Applied AI PM plan', 'AI PM Plan', 'The 28-week route, week by week, with shared progress.', '#ECECEF', '#ECECEF', PLAN_ICON],
-  ['worksheet', 'AI From Zero: worksheet', 'AFZ Worksheet', 'The whole course by topic: your next step, your notes and shared progress, in English and Hinglish.', '#ECECEF', '#ECECEF', WORKSHEET_ICON]
+  ['book', 'AI From Zero: the book', 'AFZ Book', 'The reading edition: the course told as one story, in English and Hinglish.', '#FAFAFA', '#FAFAFA', BOOK_ICON],
+  ['plan', 'Applied AI PM plan', 'AI PM Plan', 'The 28-week route, week by week, with shared progress.', '#FAFAFA', '#FAFAFA', PLAN_ICON],
+  ['worksheet', 'AI From Zero: worksheet', 'AFZ Worksheet', 'The whole course by topic: your next step, your notes and shared progress, in English and Hinglish.', '#FAFAFA', '#FAFAFA', WORKSHEET_ICON]
 ]) {
   outBin(`dist/site/${dir}/icon-180.png`, png(180, false, d));
   outBin(`dist/site/${dir}/icon-192.png`, png(192, false, d));

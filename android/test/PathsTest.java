@@ -43,6 +43,10 @@ public final class PathsTest {
         long noon = 1798093800000L;   /* 24 Dec 2026, 12:00 in India */
         ok(When.next(noon - 60000, 12, 0, ist) == noon, "the daily reminder is set for today while the time is still ahead");
         ok(When.next(noon, 12, 0, ist) == noon + 86400000L, "and for tomorrow once it has passed");
+        ok(Updates.newer(10, 11) && !Updates.newer(11, 11) && !Updates.newer(12, 11), "only a higher version number is offered as an update");
+        ok((Updates.BASE + "download/app-2026-12-25.abc1234/ai-from-zero.apk").equals(Updates.apkUrl("2026-12-25.abc1234")), "the update is fetched from its own release");
+        ok(Updates.apkUrl("../../evil") == null && Updates.apkUrl("a b") == null && Updates.apkUrl(null) == null, "a version name cannot steer the address elsewhere");
+        ok(!Updates.sha256("abc") && !Updates.sha256(null), "a release with no proper checksum is ignored");
         System.out.println(pass + " passed, " + fail + " failed");
         if (fail > 0) System.exit(1);
     }

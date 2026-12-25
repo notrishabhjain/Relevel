@@ -3315,7 +3315,7 @@ console.log('\n— the worksheet, encouraging —');
   });
   ok(a.heads >= 4 && a.open.length === 1 && a.open[0] === 0 && /^0 of \d+ done$/.test(a.count) && a.vis < a.all, 'each week in a topic is a fold, with the week you are on open and its count', JSON.stringify(a));
   ok(/^(Read|Do|Try|Check)$/.test(a.tag) && a.tt === 'none' && !a.mono && a.h3 === 'none', 'steps say Read, Do, Try or Check in plain words, and headings are in sentence case', JSON.stringify(a));
-  ok(a.plan && a.next === 'rgb(184, 76, 12)', 'each week still links its plan week, and the next topic is the one orange button', JSON.stringify(a));
+  ok(a.plan && a.next === 'rgb(43, 85, 201)', 'each week still links its plan week, and the next topic is the one filled button', JSON.stringify(a));
   await pg.click('#t1 .wkh:nth-of-type(2) .wkt').catch(async () => { await pg.locator('#t1 .wkt').nth(1).click(); });
   ok(await pg.evaluate(() => document.querySelectorAll('#t1 .wkh.open').length === 2), 'one tap opens another week');
   /* the Next tag is readable: white on orange */

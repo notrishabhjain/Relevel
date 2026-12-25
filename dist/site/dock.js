@@ -35,12 +35,12 @@
       plan: 'The plan', practice: 'Practice', labs: 'Labs', glossary: 'Glossary', project: 'Your project',
       interview: 'Interview', notes: 'My notes', data: 'Backups', language: 'Language', paths: 'Paths by goal',
       listen: 'Listen', offline: 'Works offline: every chapter, story, lab and Python are on this phone.', version: 'Version',
-      latest: 'Get the latest app', close: 'Close', saved: 'Saved', nav: 'Main sections' },
+      latest: 'Get the latest app', check: 'Check for updates', close: 'Close', saved: 'Saved', nav: 'Main sections' },
     hi: { today: 'Aaj', course: 'Course', story: 'Kahani', worksheet: 'Worksheet', more: 'Aur',
       plan: 'Plan', practice: 'Practice', labs: 'Labs', glossary: 'Glossary', project: 'Aapka project',
       interview: 'Interview', notes: 'Mere notes', data: 'Backup', language: 'Bhasha', paths: 'Goal se path',
       listen: 'Suniye', offline: 'Offline chalta hai: har chapter, kahani, lab aur Python isi phone par hai.', version: 'Version',
-      latest: 'Naya app lijiye', close: 'Band kijiye', saved: 'Save ho gaya', nav: 'Mukhya hisse' }
+      latest: 'Naya app lijiye', check: 'Update dekhein', close: 'Band kijiye', saved: 'Save ho gaya', nav: 'Mukhya hisse' }
   };
   var lg = lang(), T = L[lg];
   var IC = {
@@ -103,6 +103,7 @@
     '.aifz-sheet .dk-head{display:flex;align-items:center;gap:12px;margin:0 2px 14px}' +
     '.aifz-sheet .dk-logo{flex:none;width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(140deg,#1F1F23,#1F3478);color:#B8C8F5}' +
     '.aifz-sheet .dk-logo svg{width:24px;height:24px}' +
+    '.aifz-sheet .dk-foot .dk-upd{flex-direction:row;font:600 13px/1.2 Geist,system-ui,sans-serif;color:var(--dk-acc);background:none;border:1px solid var(--dk-rule);border-radius:8px;padding:8px 12px;cursor:pointer}' +
     '.aifz-sheet .dk-name{font:600 17px/1.2 Geist,Georgia,serif}.aifz-sheet .dk-off{font-size:12.5px;color:var(--dk-mute);margin-top:2px}' +
     '.aifz-sheet .dk-x{margin-left:auto;width:38px;height:38px;border-radius:50%;border:1px solid var(--dk-rule);background:none;color:var(--dk-ink);font:500 20px/1 system-ui;cursor:pointer}' +
     '.aifz-sheet .dk-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}' +
@@ -130,8 +131,12 @@
     sheet.innerHTML = '<div class="dk-pan"><div class="dk-grab"></div><div class="dk-head"><span class="dk-logo">' + svg('paths') + '</span><div><div class="dk-name">AI From Zero</div>' +
       '<div class="dk-off">' + esc(T.offline) + '</div></div><button type="button" class="dk-x" aria-label="' + esc(T.close) + '">×</button></div>' +
       '<div class="dk-tiles">' + SHEET.map(function (t) { return '<a class="dk-tile" href="' + t[1] + '" data-tile="' + t[0] + '"><span class="dk-ti">' + svg(t[0]) + '</span>' + esc(T[t[0]]) + '</a>'; }).join('') + '</div>' +
-      '<div class="dk-foot"><span>' + esc(T.version) + ' ' + esc(VERSION) + '</span><a href="https://github.com/notrishabhjain/Relevel/releases/latest">' + esc(T.latest) + ' ↗</a></div></div>';
+      '<div class="dk-foot"><span>' + esc(T.version) + ' ' + esc(VERSION) + '</span>' +
+      (NATIVE && NATIVE.update ? '<button type="button" class="dk-upd">' + esc(T.check) + '</button>'
+        : '<a href="https://github.com/notrishabhjain/Relevel/releases/latest">' + esc(T.latest) + ' ↗</a>') + '</div></div>';
     document.body.appendChild(sheet);
+    var upd = sheet.querySelector('.dk-upd');
+    if (upd) upd.addEventListener('click', function () { open(false); try { NATIVE.update(window.__AIFZ_TOKEN || ''); } catch (e) { } });
     dock.querySelector('[data-tab="more"]').addEventListener('click', function () { open(true); });
     sheet.addEventListener('click', function (e) { if (e.target === sheet || e.target.closest('.dk-x') || e.target.closest('.dk-tile')) open(false); });
     /* the bar's links are plain page changes: the worksheet's reading panel must not catch them */

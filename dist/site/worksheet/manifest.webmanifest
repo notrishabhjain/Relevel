@@ -14,8 +14,8 @@
     }
   ],
   "prefer_related_applications": false,
-  "background_color": "#ECECEF",
-  "theme_color": "#ECECEF",
+  "background_color": "#FAFAFA",
+  "theme_color": "#FAFAFA",
   "icons": [
     {
       "src": "/worksheet/icon-192.png",

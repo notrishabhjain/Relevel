@@ -167,6 +167,7 @@ function reminderBox(){
   const box=h('div',{class:'fremind'});
   const draw=()=>{
     box.innerHTML='';
+    const said=h('p',{class:'small dim',role:'status'});
     const at=reminderAt(), st=notifyState();
     const time=h('input',{type:'time',value:at||'12:00','aria-label':T('Reminder time')});
     const go=()=>{ setReminder(time.value||'12:00');
@@ -178,7 +179,13 @@ function reminderBox(){
       h('div',{class:'fnbtns'},[time,
         !at?h('button',{class:'primary',type:'button',onclick:go},T('Remind me daily')):null,
         at&&st!=='on'?h('button',{class:'primary',type:'button',onclick:go},T('Open notification settings')):null,
-        at?h('button',{class:'sm',type:'button',onclick:()=>{ setReminder(''); setTimeout(draw,300); }},T('Turn it off')):null].filter(Boolean))].filter(Boolean));
+        window.AIFZAndroid.reminderTest?h('button',{class:'sm',type:'button',onclick:()=>{
+          let sent=false; try{ sent=!!window.AIFZAndroid.reminderTest(window.__AIFZ_TOKEN); }catch(e){}
+          if(sent){ said.textContent=T('Sent. Look at the top of your screen.'); return; }
+          said.textContent=T('The phone is blocking notifications from this app.'); window.__aifzNotify=()=>setTimeout(draw,300);
+          try{ window.AIFZAndroid.askNotify(window.__AIFZ_TOKEN); }catch(e){} }},T('Send a test now')):null,
+        at?h('button',{class:'sm',type:'button',onclick:()=>{ setReminder(''); setTimeout(draw,300); }},T('Turn it off')):null].filter(Boolean)),
+      said].filter(Boolean));
   };
   draw();
   return box;

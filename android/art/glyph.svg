@@ -1,7 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108">
-  <!-- The mark: a road from zero (the ring) through one step (the node) to the spark of a working product. Safe zone: the 66-unit circle in the middle. -->
-  <path d="M38.5 69.5C47 69.5 46 54 54 54s7-15.5 15.5-15.5" fill="none" stroke="#FDF8F1" stroke-width="5.2" stroke-linecap="round"/>
-  <circle cx="38.5" cy="69.5" r="6.6" fill="#0C3731" stroke="#F08A3C" stroke-width="4.6"/>
-  <circle cx="54" cy="54" r="4.4" fill="#FDF8F1"/>
-  <path d="M70 29.5l2.3 6.2 6.2 2.3-6.2 2.3L70 46.5l-2.3-6.2-6.2-2.3 6.2-2.3z" fill="#FFD9A8"/>
+  <!-- The mark: a zero left open, with the first point setting out from it. Safe zone: the 66-unit circle in the middle. -->
+  <path d="M74.5 51.5A20.5 20.5 0 1 1 56.5 33.6" fill="none" stroke="#FFFFFF" stroke-width="10.5" stroke-linecap="round"/>
+  <circle cx="69.4" cy="38.6" r="6.6" fill="#FFFFFF"/>
 </svg>

@@ -59,7 +59,7 @@ public final class MainActivity extends Activity {
         AssetServer server = new AssetServer(getAssets(), token);
 
         web = new WebView(this);
-        web.setBackgroundColor(night() ? 0xFF121517 : 0xFFFAF7F2);
+        web.setBackgroundColor(night() ? 0xFF0F0F11 : 0xFFFAFAFA);
         web.setVisibility(View.INVISIBLE);
         WebSettings s = web.getSettings();
         s.setJavaScriptEnabled(true);
@@ -81,6 +81,7 @@ public final class MainActivity extends Activity {
         /* the focus card comes back if it was swiped away */
         FocusNotice.restore(this);
         Reminder.schedule(this);
+        Updater.check(this, false);
     }
 
     /* A tap on the focus card while the app is open: go to the step it names. */
@@ -104,12 +105,15 @@ public final class MainActivity extends Activity {
     }
 
     void askNotify() {
-        if (Build.VERSION.SDK_INT >= 33 && checkSelfPermission(POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
+        /* asked before and Android will not ask again: only the settings screen can turn it on */
+        boolean refused = Build.VERSION.SDK_INT >= 33 && askedNotify() && !shouldShowRequestPermissionRationale(POST_NOTIFICATIONS)
+            && checkSelfPermission(POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED;
+        if (Build.VERSION.SDK_INT >= 33 && !refused && checkSelfPermission(POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
             getSharedPreferences("focus", MODE_PRIVATE).edit().putBoolean("asked", true).apply();
             requestPermissions(new String[] { POST_NOTIFICATIONS }, REQ_NOTIFY);
             return;
         }
-        boolean app = !FocusNotice.enabled(this), channel = !app && FocusNotice.channelBlocked(this);
+        boolean app = refused || !FocusNotice.enabled(this), channel = !app && FocusNotice.channelBlocked(this);
         if (app || channel) {
             /* blocked in settings: open this app's notification settings, or the focus card's own channel */
             try {
@@ -155,7 +159,7 @@ public final class MainActivity extends Activity {
         if (shown) return;
         shown = true;
         web.setVisibility(View.VISIBLE);
-        getWindow().setBackgroundDrawable(new ColorDrawable(night() ? 0xFF121517 : 0xFFFAF7F2));
+        getWindow().setBackgroundDrawable(new ColorDrawable(night() ? 0xFF0F0F11 : 0xFFFAFAFA));
     }
 
     private final class Client extends WebViewClient {
