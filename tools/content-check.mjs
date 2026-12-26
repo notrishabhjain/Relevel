@@ -634,9 +634,20 @@ if (tumForm.length)
 
 const untranslated = [...need].filter(k => hing[k] === undefined);
 if (untranslated.length && process.env.HING_MISSING_OUT) fs.appendFileSync(process.env.HING_MISSING_OUT, untranslated.join('\n') + '\n');
-if (untranslated.length) {
-  fail(`${untranslated.length} line(s) of ${need.size} have no Hinglish translation` +
-       ` — first: "${untranslated[0].slice(0, 70)}…"`);
+/* Lines rewritten in English that are waiting for their Hinglish. The owner asked
+   for the English course to be put right first (Dec 2026), so these are listed by
+   name in tools/hing-pending.json: they show in English on a Hinglish page, the
+   count is printed on every run, and no line outside the list may join them.
+   `HING_PENDING=write node tools/content-check.mjs` rewrites the list. */
+const PENDING_FILE = path.join(ROOT, 'tools/hing-pending.json');
+if (process.env.HING_PENDING === 'write') fs.writeFileSync(PENDING_FILE, JSON.stringify(untranslated, null, 1) + '\n');
+const pending = new Set(fs.existsSync(PENDING_FILE) ? JSON.parse(fs.readFileSync(PENDING_FILE, 'utf8')) : []);
+const unlisted = untranslated.filter(k => !pending.has(k)), waiting = new Set(untranslated), settled = [...pending].filter(k => !waiting.has(k));
+if (pending.size) console.log(`${pending.size} rewritten line(s) wait for their Hinglish (tools/hing-pending.json)`);
+if (settled.length) fail(`${settled.length} line(s) in tools/hing-pending.json are translated or gone; run HING_PENDING=write node tools/content-check.mjs`);
+if (unlisted.length) {
+  fail(`${unlisted.length} line(s) of ${need.size} have no Hinglish translation` +
+       ` — first: "${unlisted[0].slice(0, 70)}…"`);
 }
 /* The haystack must not contain the translation map, whose keys are the very
    strings being tested: with C.hinglish in here every key matched itself and
@@ -664,7 +675,7 @@ const unescapeU = s => s.replace(/\\u([0-9a-fA-F]{4})/g,
   (_, h) => String.fromCharCode(parseInt(h, 16)));
 /* views.js wraps T() as TR() and studio.js carries chrome of its own; leaving
    either out reports live translations as dead. */
-const chrome = ['src/player.js', 'src/answers.js', 'src/labs.js', 'src/labs2.js', 'src/tutor.js', 'src/focus.js', 'src/rewards.js', 'src/data/whatsnew.mjs', ...APP_FILES, 'src/atlas.js', 'src/play.js', 'src/views.js', 'src/studio.js', 'src/engine.js', 'src/pyrun.js', 'src/playground.js', 'src/llm.js', 'src/sheets.js', 'src/recorder.js', 'src/aigp.js', 'src/data/route.mjs', 'plan/data.mjs', 'plan/ship.md']
+const chrome = ['src/player.js', 'src/answers.js', 'src/labs.js', 'src/labs2.js', 'src/tutor.js', 'src/focus.js', 'src/rewards.js', 'src/data/whatsnew.mjs', ...APP_FILES, 'src/atlas.js', 'src/play.js', 'src/views.js', 'src/studio.js', 'src/engine.js', 'src/pyrun.js', 'src/playground.js', 'src/llm.js', 'src/sheets.js', 'src/recorder.js', 'src/aigp.js', 'src/data/route.mjs', 'src/data/thread.mjs', 'plan/data.mjs', 'plan/ship.md']
   /* the plan's Markdown writes the route length as {{weeks}}; the build fills it in */
   .map(f => unescapeU(fs.readFileSync(path.join(ROOT, f), 'utf8')).replace(/\{\{weeks\}\}/g, String(ROUTE_WEEKS))).join('');
 const stale = Object.keys(hing).filter(k => !need.has(k) && !chrome.includes(k));

@@ -476,8 +476,6 @@ Object.assign(window.HING = window.HING || {}, {
     "Score",
   "Meaning":
     "Matlab",
-  "Prove it now":
-    "Abhi karke dekhiye",
   "Block":
     "Block",
   "What you produce":
@@ -1090,8 +1088,6 @@ Object.assign(window.HING = window.HING || {}, {
     "Shikayaton ka intezaar kijiye",
   "The AI project lifecycle: phases, gates and who owns what":
     "AI project lifecycle: charan, gates aur kaun kiska maalik hai",
-  "An AI project is not a normal software project with a model added. Its data can be wrong, its answers vary, and it keeps changing after launch. You will learn the phases that two well-known methods use. You will set gates that stop a project before it wastes months. And you will write down who owns each AI job, including the one at 2 a.m.":
-    "AI project ek saadharan software project nahi hai jismein bas model jod diya gaya ho. Iska data galat ho sakta hai, iske jawaab badalte hain, aur yeh launch ke baad bhi badalta rehta hai. Aap woh charan seekhenge jo do jaane-maane tareeke use karte hain. Aap aise gates rakhenge jo project ko mahine barbaad karne se pehle rok dein. Aur aap likhenge ki har AI kaam ka maalik kaun hai, raat 2 baje wala kaam bhi.",
   "A system card says what the system is for and what it gets wrong":
     "System card batata hai ki system kis liye hai aur kya galat karta hai",
   "You wrote one in Chapter 17.":
@@ -1108,12 +1104,8 @@ Object.assign(window.HING = window.HING || {}, {
     "AI RACI likhiye: har AI kaam ke liye kaun zimmedar, jawaabdeh, salaahkaar aur soochit hai.",
   "Say when a project must go to a responsible-AI review board.":
     "Bataiye ki project ko kab responsible-AI review board ke paas jaana chahiye.",
-  "So far you have built an AI product. Track C is about delivering one: on time, safely, and inside an organisation that already has its own systems and rules. The course has two halves, the product and the project. This is the project half.":
-    "Ab tak aapne ek AI product banaya hai. Track C ek ko deliver karne ke baare mein hai: samay par, surakshit tareeke se, aur ek aisi sanstha ke andar jiske apne systems aur niyam pehle se hain. Course ke do aadhe hain, product aur project. Yeh project wala aadha hai.",
   "Why an AI project is different":
     "AI project alag kyun hai",
-  "Think of building a road and running a bus service. A road is finished when it is built. A bus service is never finished: buses age, routes change, and drivers need checking. A normal software feature is more like the road. An AI feature is more like the bus service.":
-    "Sochiye ek sadak banana aur ek bus seva chalana. Sadak ban jaane par poori ho jaati hai. Bus seva kabhi poori nahi hoti: buses purani hoti hain, raaste badalte hain, aur drivers ki jaanch karni padti hai. Saadharan software feature sadak jaisa hai. AI feature bus seva jaisa hai.",
   "<strong>It depends on data.</strong> If the data is thin, wrong or not allowed, no amount of engineering saves the project.":
     "<strong>Yeh data par nirbhar hai.</strong> Agar data kam, galat ya anumati ke bina hai, to koi bhi engineering project ko nahi bacha sakti.",
   "<strong>Its answers vary.</strong> So “done” is a score on a test set, not a feature that works once.":
@@ -1124,8 +1116,6 @@ Object.assign(window.HING = window.HING || {}, {
     "AI project ko ek chalte rehne wale loop ki tarah plan kijiye, launch par khatam hone wali line ki tarah nahi.",
   "Two maps of the same journey":
     "Ek hi yatra ke do naqshe",
-  "Two methods are worth knowing by name. They describe the same journey in slightly different words, like two maps of one city.":
-    "Do tareekon ke naam jaanna faydemand hai. Woh ek hi yatra ko thode alag shabdon mein batate hain, jaise ek shehar ke do naqshe.",
   "PMI-CPMAI":
     "PMI-CPMAI",
   "CRISP-ML(Q)":
@@ -1174,8 +1164,6 @@ Object.assign(window.HING = window.HING || {}, {
     "Dono naqshe loop karte hain. Evaluation aapko data par wapas bhej sakta hai. Monitoring aapko shuruaat par wapas bhej sakti hai. Yeh saadharan hai, aur plan ko iski ummeed rakhni chahiye.",
   "Gates that stop a project early":
     "Gates jo project ko jaldi rokte hain",
-  "A gate is a check between phases, like a ticket checker between platforms. Its job is to stop a project before it spends months on data that was never good enough. Three data gates matter most.":
-    "Gate do charanon ke beech ek jaanch hai, jaise platforms ke beech ticket checker. Iska kaam project ko us data par mahine kharch karne se pehle rokna hai jo kabhi kaafi achha tha hi nahi. Teen data gates sabse zyada maayne rakhte hain.",
   "<strong>Allowed.</strong> We may use this data for this purpose, and the data owner has said so in writing.":
     "<strong>Anumati.</strong> Hum is data ko is uddeshya ke liye use kar sakte hain, aur data ke maalik ne likh kar kaha hai.",
   "<strong>Enough.</strong> There are enough real examples of each case, including the rare ones that matter most.":
@@ -1192,8 +1180,6 @@ Object.assign(window.HING = window.HING || {}, {
     "Jo gate kabhi mana nahi karta, woh gate nahi hai. Woh number likhiye jo use paar karwayega.",
   "Who owns what: the AI RACI":
     "Kaun kiska maalik hai: AI RACI",
-  "A RACI is a table of jobs and people. For each job, one letter says what each person does. <strong>R</strong> is responsible: they do the work. <strong>A</strong> is accountable: they answer for it, and there is only one. <strong>C</strong> is consulted before. <strong>I</strong> is informed after.":
-    "RACI kaamon aur logon ki ek table hai. Har kaam ke liye ek akshar batata hai ki har insaan kya karta hai. <strong>R</strong> responsible hai: woh kaam karte hain. <strong>A</strong> accountable hai: woh uske liye jawaab dete hain, aur sirf ek hota hai. <strong>C</strong> se pehle salaah li jaati hai. <strong>I</strong> ko baad mein bataya jaata hai.",
   "An ordinary RACI misses the jobs that only AI projects have. These four cause the most trouble when nobody owns them.":
     "Saadharan RACI un kaamon ko chhod deta hai jo sirf AI projects mein hote hain. Jab inka koi maalik nahi hota, to yeh chaar sabse zyada pareshani dete hain.",
   "AI job":
@@ -1230,8 +1216,6 @@ Object.assign(window.HING = window.HING || {}, {
     "Har AI kaam ke liye theek ek jawaabdeh insaan chahiye, launch se pehle naamit.",
   "When to call the review board":
     "Review board ko kab bulayein",
-  "Many organisations have a responsible-AI review board: a small group from legal, data protection, security and the business, like a bridge inspector who signs before traffic flows. It costs time, so do not send everything. Send a project when any of these is true.":
-    "Kai sansthaon mein ek responsible-AI review board hota hai: legal, data protection, security aur business se ek chhota samooh, jaise pul ka inspector jo traffic chalne se pehle sign karta hai. Ismein samay lagta hai, isliye sab kuch mat bhejiye. Project tab bhejiye jab inmein se koi bhi sach ho.",
   "It makes or shapes a decision about a person: a loan, a job, a benefit or a school place.":
     "Yeh kisi insaan ke baare mein faisla leta ya aakaar deta hai: loan, naukri, labh ya school mein jagah.",
   "It handles personal data in a new way, or children’s data at all.":
@@ -1244,12 +1228,8 @@ Object.assign(window.HING = window.HING || {}, {
     "Agar ek hi insaan chaaron ke liye jawaabdeh hai, to table ek ichchha hai, plan nahi. Agar kill switch ke liye koi naam nahi hai, to use apna sabse bada khatra likhiye.",
   "An AI project loops: data, model, evaluation, operation, and back again. Gates stop it early when the data is not allowed, not enough or not ready. The AI RACI names one accountable person for the jobs only AI projects have. And the review board is for the projects that touch people’s lives or data in new ways.":
     "AI project loop karta hai: data, model, evaluation, sanchaalan, aur phir wapas. Gates ise jaldi rokte hain jab data anumati ke bina, kaafi nahi ya taiyaar nahi hota. AI RACI un kaamon ke liye ek jawaabdeh insaan ka naam rakhta hai jo sirf AI projects mein hote hain. Aur review board un projects ke liye hai jo logon ki zindagi ya data ko naye tareekon se chhoote hain.",
-  "Next, in C2, you plan work that may not work at all, and decide in advance when to stop it.":
-    "Aage, C2 mein, aap aise kaam ki planning karenge jo shayad bilkul na chale, aur pehle se tay karenge ki use kab rokna hai.",
   "Write the charter and the AI RACI for Bharat Privacy Guard":
     "Bharat Privacy Guard ke liye charter aur AI RACI likhiye",
-  "A state department wants to add Bharat Privacy Guard to its citizen portal. Before anyone builds, it asks for a one-page project charter with data gates, and a RACI that names who owns each AI job.":
-    "Ek rajya vibhaag apne nagrik portal mein Bharat Privacy Guard jodna chahta hai. Koi kuch banaye usse pehle, woh data gates ke saath ek page ka project charter, aur ek RACI maangta hai jo bataye ki har AI kaam ka maalik kaun hai.",
   "Use the AI RACI & Review Board template on the Workbench. Short version for the route, about 20 minutes: steps 1, 3 and 4.":
     "Workbench par AI RACI & Review Board template use kijiye. Route ke liye chhota version, lagbhag 20 minute: kadam 1, 3 aur 4.",
   "Write the goal as a score: what the tool must reach on the golden dataset before go-live.":
@@ -1268,8 +1248,6 @@ Object.assign(window.HING = window.HING || {}, {
     "Review board ka ek line ka faisla, uske trigger ke saath.",
   "Discovery spikes and kill criteria: planning work that may not work":
     "Discovery spikes aur kill criteria: aise kaam ki planning jo shayad na chale",
-  "Some AI work cannot be estimated, because nobody knows yet whether it is possible. You will plan it as a spike: a short, time-boxed experiment with a question, a threshold and a rule for stopping. Then you will plan sprints that promise learning, not dates, and keep a log of what you stopped and why.":
-    "Kuch AI kaam ka andaaza nahi lagaya ja sakta, kyunki abhi kisi ko nahi pata ki woh sambhav hai ya nahi. Aap use spike ki tarah plan karenge: ek chhota, samay-seemit experiment jismein ek sawaal, ek seema aur rukne ka niyam ho. Phir aap aise sprints plan karenge jo taareekhon ka nahi, seekhne ka vaada karte hain, aur jo roka uska aur kyun roka uska log rakhenge.",
   "A thin slice tests your biggest fear first":
     "Thin slice aapke sabse bade darr ko pehle jaanchta hai",
   "Chapter A7 showed you how to cut one.":
@@ -1286,12 +1264,8 @@ Object.assign(window.HING = window.HING || {}, {
     "Aise sprint plan kijiye jismein fail ho sakne wale experiments ki jagah ho.",
   "Keep a kill-criterion log, so stopping counts as progress.":
     "Kill-criterion log rakhiye, taaki rukna bhi pragati gina jaaye.",
-  "A manager asks, “How long will the handwriting feature take?” Nobody knows, because nobody knows yet if the model can read handwriting well enough. Any date you give is a guess dressed as a promise.":
-    "Ek manager poochhte hain, “Handwriting feature mein kitna samay lagega?” Kisi ko nahi pata, kyunki abhi kisi ko nahi pata ki model haath ki likhaai kaafi achhe se padh sakta hai ya nahi. Aap jo bhi taareekh dein, woh vaade ke kapde pehna andaaza hai.",
   "A spike: a short experiment with an end":
     "Spike: ek chhota experiment jiska ant ho",
-  "A spike is a short experiment that answers one question, like a doctor’s test before the operation. It has four parts, and all four are written before it starts.":
-    "Spike ek chhota experiment hai jo ek sawaal ka jawaab deta hai, jaise operation se pehle doctor ka test. Iske chaar hisse hain, aur chaaron shuru hone se pehle likhe jaate hain.",
   "<strong>The question.</strong> One question, answered yes or no. “Can the model find handwritten Aadhaar numbers in our scans?”":
     "<strong>Sawaal.</strong> Ek sawaal, jiska jawaab haan ya nahi ho. “Kya model hamare scans mein haath se likhe Aadhaar numbers dhoondh sakta hai?”",
   "<strong>The time box.</strong> A fixed limit, such as five working days. When it ends, the spike ends.":
@@ -1314,14 +1288,10 @@ Object.assign(window.HING = window.HING || {}, {
     "“Bas ek hafta aur” AI delivery ka sabse mehenga vaakya hai. Iska jawaab niyam se dijiye, ummeed se nahi.",
   "Estimating work that may not work":
     "Aise kaam ka andaaza jo shayad na chale",
-  "For ordinary work, a single estimate is fine. For AI work, give a range and a confidence, like a weather forecast. “Two to four weeks, 70% sure, if the spike passes. If it fails, zero weeks, because we stop.”":
-    "Saadharan kaam ke liye ek andaaza theek hai. AI kaam ke liye range aur confidence dijiye, jaise mausam ka anumaan. “Do se chaar hafte, 70% pakka, agar spike pass ho. Agar fail ho, to zero hafte, kyunki hum ruk jaate hain.”",
   "This sounds less sure than a date, and it is. But it is honest, and it gives your manager a real choice: fund the spike, or not.":
     "Yeh taareekh se kam pakka lagta hai, aur hai bhi. Par yeh imaandaar hai, aur yeh aapke manager ko asli vikalp deta hai: spike ko paisa dein, ya nahi.",
   "Sprints that promise learning":
     "Aise sprints jo seekhne ka vaada karte hain",
-  "In a sprint (a fixed block of work, often two weeks), mix two kinds of work. Delivery work has a known result. Experiment work has a known question. Promise the delivery work. For the experiments, promise only the answer.":
-    "Sprint (kaam ka ek pakka block, aksar do hafte) mein do tarah ka kaam milaiye. Delivery kaam ka nateeja pata hota hai. Experiment kaam ka sawaal pata hota hai. Delivery kaam ka vaada kijiye. Experiments ke liye sirf jawaab ka vaada kijiye.",
   "Keep about a fifth of the sprint for experiments, so one failed spike does not sink the whole sprint.":
     "Sprint ka lagbhag paanchva hissa experiments ke liye rakhiye, taaki ek fail spike poora sprint na dooba de.",
   "Write the sprint goal as a decision you will be able to make at the end: “We will know whether handwriting is in or out.”":
@@ -1330,14 +1300,10 @@ Object.assign(window.HING = window.HING || {}, {
     "Review mein score dikhaiye, mehnat nahi.",
   "The kill-criterion log":
     "Kill-criterion log",
-  "Keep a short log of every idea you stopped: the question, the result, the date and what you learned. It turns a stopped idea into evidence, and it stops the same idea coming back every quarter.":
-    "Har roke gaye idea ka chhota log rakhiye: sawaal, nateeja, taareekh aur aapne kya seekha. Yeh roke gaye idea ko saboot bana deta hai, aur usi idea ko har quarter wapas aane se rokta hai.",
   "If your threshold has no number, the spike cannot end. If your kill criterion is “we will discuss”, it will never be used.":
     "Agar aapke threshold mein number nahi hai, to spike khatam nahi ho sakta. Agar aapka kill criterion “hum charcha karenge” hai, to woh kabhi use nahi hoga.",
   "When nobody knows if something is possible, run a spike: one question, a time box, a threshold and a kill criterion, all written first. Estimate with a range and a confidence. Promise learning for experiments and results for delivery work. And log what you stop, so stopping counts.":
     "Jab kisi ko nahi pata ki kuch sambhav hai ya nahi, to spike chalaiye: ek sawaal, samay-seema, threshold aur kill criterion, sab pehle likhe hue. Range aur confidence ke saath andaaza lagaiye. Experiments ke liye seekhne ka aur delivery kaam ke liye nateejon ka vaada kijiye. Aur jo rokein uska log rakhiye, taaki rukna bhi gina jaaye.",
-  "Next, in C3, the spike has passed. Now you connect the tool to systems that already exist, and roll it out without breaking them.":
-    "Aage, C3 mein, spike pass ho gaya hai. Ab aap tool ko pehle se maujood systems se jodenge, aur unhe tode bina roll out karenge.",
   "Run a spike plan for handwritten Aadhaar numbers":
     "Haath se likhe Aadhaar numbers ke liye spike plan banaiye",
   "The department’s forms are partly handwritten. Before anyone promises a date, plan the spike that decides whether handwriting is in the first release.":
@@ -1360,8 +1326,6 @@ Object.assign(window.HING = window.HING || {}, {
     "Kill-criterion log ki pehli line.",
   "Rollout and Day-2 operations: adding AI to systems that already exist":
     "Rollout aur Day-2 operations: pehle se maujood systems mein AI jodna",
-  "Most AI work adds a new part to an old product. You will connect the tool to existing systems without breaking them. You will roll it out in safe steps: shadow mode, then a canary, with a rule-based fallback. And you will plan the work after launch, when models are retired, quality drifts and test sets go stale.":
-    "Zyadatar AI kaam ek purane product mein ek naya hissa jodta hai. Aap tool ko maujood systems se unhe tode bina jodenge. Aap ise surakshit kadamon mein roll out karenge: shadow mode, phir canary, ek rule-based fallback ke saath. Aur aap launch ke baad ke kaam ki planning karenge, jab models retire hote hain, quality khisakti hai aur test sets purane padte hain.",
   "Traces show what each request did":
     "Traces dikhate hain ki har request ne kya kiya",
   "Chapter 30 set up watching after launch.":
@@ -1378,12 +1342,8 @@ Object.assign(window.HING = window.HING || {}, {
     "Us din ke liye model-migration checklist likhiye jab provider aapka model retire kare.",
   "Schedule eval refreshes so silent drift shows up as a number.":
     "Eval refresh schedule kijiye taaki chup-chaap hone wala drift ek number ki tarah dikhe.",
-  "Building on empty land is called greenfield. Building next to old buildings that people still live in is called brownfield. Almost all AI work in a bank, a ministry or a large company is brownfield. The old system matters more than the new model.":
-    "Khaali zameen par banana greenfield kehlata hai. Un purani imaaraton ke paas banana jinmein log ab bhi rehte hain, brownfield kehlata hai. Bank, mantralaya ya badi company mein lagbhag saara AI kaam brownfield hota hai. Purana system naye model se zyada maayne rakhta hai.",
   "Connecting to what already exists":
     "Jo pehle se hai usse judna",
-  "Old systems were not built for a part whose answers vary. So connect carefully, like adding a new pipe to old plumbing: small, with a valve you can close.":
-    "Purane systems aise hisse ke liye nahi bane the jiske jawaab badalte hain. Isliye dhyaan se jodiye, jaise purani plumbing mein naya pipe jodna: chhota, aur ek valve ke saath jise aap band kar sakein.",
   "<strong>Read before you write.</strong> Let the AI part read from the old system first. Let it write back only after it has proved itself.":
     "<strong>Likhne se pehle padhiye.</strong> AI hisse ko pehle purane system se padhne dijiye. Use tabhi wapas likhne dijiye jab woh khud ko saabit kar de.",
   "<strong>One narrow door.</strong> All calls go through one small interface you own, so you can switch the AI part off in one place.":
@@ -1392,16 +1352,10 @@ Object.assign(window.HING = window.HING || {}, {
     "<strong>Purani seemaon ka samman kijiye.</strong> Purane databases ke dheeme ghante aur rate limits hote hain. Unhe launch ke dauraan nahi, pehle dhoondhiye.",
   "Rolling out in safe steps":
     "Surakshit kadamon mein rollout",
-  "Do not switch the AI part on for everyone at once. Move in steps, and at each step have a way back.":
-    "AI hissa ek saath sabke liye chalu mat kijiye. Kadamon mein badhiye, aur har kadam par wapas aane ka raasta rakhiye.",
-  "<strong>Shadow mode.</strong> The AI part runs on real traffic, but nobody sees its answers. You log them and compare with what really happened, like a trainee driver who watches before driving.":
-    "<strong>Shadow mode.</strong> AI hissa asli traffic par chalta hai, par uske jawaab koi nahi dekhta. Aap unhe log karte hain aur asal mein jo hua usse milaate hain, jaise ek trainee driver jo chalane se pehle dekhta hai.",
   "<strong>Canary.</strong> A small share of real users, such as 5%, see the AI part. You watch the numbers closely. If they drop, you switch back.":
     "<strong>Canary.</strong> Asli users ka ek chhota hissa, jaise 5%, AI hissa dekhta hai. Aap numbers ko dhyaan se dekhte hain. Agar woh girein, to aap wapas badal dete hain.",
   "<strong>Everyone.</strong> Only when the canary holds for long enough, set in advance, does everyone get it.":
     "<strong>Sab.</strong> Sirf jab canary pehle se tay samay tak tika rahe, tabhi sabko milta hai.",
-  "At every step, keep a rule-based fallback: the plain pattern rules from Chapter 4, or the old manual process. If the model is slow, down or wrong, the fallback answers instead. A tool that fails safe keeps the trust of the people who depend on it.":
-    "Har kadam par ek rule-based fallback rakhiye: Chapter 4 ke saade pattern rules, ya purani manual prakriya. Agar model dheema, band ya galat ho, to fallback jawaab deta hai. Jo tool surakshit tareeke se fail hota hai, woh un logon ka bharosa banaye rakhta hai jo us par nirbhar hain.",
   "Never launch an AI part without a switch that turns it off and a fallback that takes over.":
     "AI hissa kabhi bhi bina off karne wale switch aur kaam sambhalne wale fallback ke launch mat kijiye.",
   "Go on, or go back":
@@ -1414,8 +1368,6 @@ Object.assign(window.HING = window.HING || {}, {
     "Canary ko har us number par aanka jaata hai jo aapne likha, sirf us par nahi jise sudhaarne ki ummeed thi.",
   "Day 2: the work after launch":
     "Day 2: launch ke baad ka kaam",
-  "Launch is day 1. Everything after is day 2, and it lasts for years. Three things will happen whether you plan for them or not.":
-    "Launch day 1 hai. Uske baad sab day 2 hai, aur yeh saalon chalta hai. Teen cheezein hongi, chahe aap unki planning karein ya nahi.",
   "<strong>Your model will be retired.</strong> Providers give notice, often a few months, and then the old model stops answering. Treat the new model as a new release: run the golden dataset and the regression suite before you switch.":
     "<strong>Aapka model retire hoga.</strong> Providers soochna dete hain, aksar kuch mahine pehle, aur phir purana model jawaab dena band kar deta hai. Naye model ko nayi release ki tarah maaniye: badalne se pehle golden dataset aur regression suite chalaiye.",
   "<strong>Quality will drift without a sound.</strong> Users start sending new kinds of text, and the score slowly drops. Nobody notices unless something measures it.":
@@ -1426,12 +1378,8 @@ Object.assign(window.HING = window.HING || {}, {
     "Achhi checklists mein sirf model nahi, prompt bhi hota hai: naye model ko aksar prompt mein badlaav chahiye. Woh badalne ki aisi taareekh bhi tay karti hain jo canary ke liye samay chhode, purane model ke rukne se kaafi pehle.",
   "Most AI work is brownfield: a new part in an old system. Connect through one narrow door, read before you write, and respect the old limits. Roll out through shadow mode and a canary, always with a switch and a fallback. Then plan day 2: model retirements, silent drift and test-set refreshes.":
     "Zyadatar AI kaam brownfield hai: purane system mein ek naya hissa. Ek patle darwaze se jodiye, likhne se pehle padhiye, aur purani seemaon ka samman kijiye. Shadow mode aur canary se roll out kijiye, hamesha ek switch aur fallback ke saath. Phir day 2 ki planning kijiye: model retirements, chup-chaap drift aur test-set refresh.",
-  "Next, in C4, a question that should come even earlier: is a language model the right tool at all?":
-    "Aage, C4 mein, ek sawaal jo aur bhi pehle aana chahiye: kya language model sahi tool hai bhi?",
   "Plan the rollout of Bharat Privacy Guard into the citizen portal":
     "Nagrik portal mein Bharat Privacy Guard ke rollout ka plan banaiye",
-  "The department’s citizen portal already takes free-text complaints. Plan how the guard joins it without breaking it, and what happens on day 2.":
-    "Vibhaag ka nagrik portal pehle se khule text wali shikayatein leta hai. Plan kijiye ki guard use tode bina kaise judta hai, aur day 2 par kya hota hai.",
   "Use the Integration and rollout plan template on the Workbench. Short version for the route, about 25 minutes: steps 1, 2 and 4.":
     "Workbench par Integration and rollout plan template use kijiye. Route ke liye chhota version, lagbhag 25 minute: kadam 1, 2 aur 4.",
   "Draw the one narrow door: where the portal calls the guard, and where the switch sits.":
@@ -1450,8 +1398,6 @@ Object.assign(window.HING = window.HING || {}, {
     "Model-migration checklist aur eval refresh ki taareekh.",
   "Is an LLM the right tool? Rules, classical ML or a language model":
     "Kya LLM sahi tool hai? Rules, classical ML ya language model",
-  "A language model is not always the best tool. Sometimes plain rules or a small classical model are cheaper, faster and easier to audit. You will compare the three on cost, speed, auditability and the data they need, choose between fine-tuning and RAG, and record the choice so it can be checked later.":
-    "Language model hamesha sabse achha tool nahi hota. Kabhi saade rules ya ek chhota classical model saste, tez aur audit karne mein aasaan hote hain. Aap teenon ko kharche, speed, auditability aur unhe chahiye data par milayenge, fine-tuning aur RAG ke beech chunenge, aur chunaav ko record karenge taaki baad mein jaancha ja sake.",
   "Pattern rules can beat a model on some cases":
     "Pattern rules kuch cases par model ko hara sakte hain",
   "You scored them by hand in Chapter 4.":
@@ -1470,8 +1416,6 @@ Object.assign(window.HING = window.HING || {}, {
     "Ek tool-choice decision record likhiye jo bataye ki kya cheez faisla badlegi.",
   "Track C, optional, no code. Keep your Chapter 4 pattern rules and their scores nearby.":
     "Track C, vaikalpik, bina code. Apne Chapter 4 ke pattern rules aur unke scores paas rakhiye.",
-  "When a team has a new hammer, everything looks like a nail. Language models are a very good hammer. But a delivery manager is paid to pick the right tool, and sometimes the right tool is twenty lines of rules.":
-    "Jab team ke paas naya hathauda hota hai, to har cheez keel jaisi dikhti hai. Language models bahut achha hathauda hain. Par delivery manager ko sahi tool chunne ke liye paisa milta hai, aur kabhi sahi tool bees lines ke rules hote hain.",
   "Three kinds of tool":
     "Teen tarah ke tool",
   "An Aadhaar number is a good example. It has a fixed shape: twelve digits, and the last digit is a checksum (a check digit worked out from the others). A rule can test that exactly, for free, in a millionth of a second, and explain every answer. A model adds nothing there.":
@@ -1500,8 +1444,6 @@ Object.assign(window.HING = window.HING || {}, {
     "Agar aap number nahi bata paaye, to aapne abhi naapa nahi hai. Pehle sabse sasta vikalp apne golden dataset par chalaiye: woh seema tay karta hai jise baaki ko paar karna hai.",
   "Rules are cheap, fast and explainable, and right for fixed formats. Classical ML is right for sorting into known groups when you have many labelled examples. A language model is right for messy language, at a higher cost. Use them together, rules first. Choose RAG for missing facts and fine-tuning for wrong habits. And write down what would change your choice.":
     "Rules saste, tez aur samjhane laayak hain, aur pakke formats ke liye sahi hain. Classical ML jaane-maane samoohon mein chhantne ke liye sahi hai jab aapke paas kai label kiye udaharan hon. Language model bikhri bhasha ke liye sahi hai, zyada kharche par. Inhe saath use kijiye, pehle rules. Gayab tathyon ke liye RAG aur galat aadaton ke liye fine-tuning chuniye. Aur likhiye ki kya cheez aapka chunaav badlegi.",
-  "That completes the first half of Track C. The second half covers buying AI, human review and incidents, delivering in government, and a delivery plan that brings it all together.":
-    "Isse Track C ka pehla aadha poora hota hai. Doosra aadha AI khareedna, insaani review aur incidents, sarkar mein delivery, aur ek delivery plan cover karta hai jo sab ko saath laata hai.",
   "Record the tool choice for each part of Bharat Privacy Guard":
     "Bharat Privacy Guard ke har hisse ke liye tool ka chunaav record kijiye",
   "The guard has several jobs: finding IDs with a fixed shape, finding names and places, and judging unclear context. Choose the right tool for each, with numbers.":
@@ -1522,16 +1464,12 @@ Object.assign(window.HING = window.HING || {}, {
     "Aise decision records jo bataayein ki kya cheez chunaav badlegi.",
   "Buying AI: the RFP, the SOW and the SLA":
     "AI khareedna: RFP, SOW aur SLA",
-  "Often you will buy an AI system rather than build one. Buying well means asking the right questions before you sign. You will write RFP questions that test a vendor on your own cases. You will list the deliverables a statement of work must name. And you will draft the service-level clauses that matter for AI: accuracy, speed, data handling, notice of model changes and a way out.":
-    "Aksar aap AI system banane ke bajaye khareedenge. Achhi tarah khareedne ka matlab hai sign karne se pehle sahi sawaal poochhna. Aap aise RFP sawaal likhenge jo vendor ko aapke apne cases par jaanchein. Aap woh deliverables list karenge jo statement of work mein hone chahiye. Aur aap AI ke liye zaroori service-level clauses likhenge: sateekta, speed, data ka sambhaal, model badlaav ki soochna aur nikalne ka raasta.",
   "Build or buy is a decision you can measure":
     "Build ya buy ek aisa faisla hai jise naapa ja sakta hai",
   "Chapter 18.5 compared a vendor with your own build.":
     "Chapter 18.5 ne vendor ko aapke apne build se milaya.",
   "Write down what would change a decision":
     "Likhiye ki kya cheez faisla badlegi",
-  "Your C4 decision record has a revisit line.":
-    "Aapke C4 decision record mein dobara-dekhne wali line hai.",
   "Write RFP questions a vendor can only answer with evidence from your own cases.":
     "Aise RFP sawaal likhiye jinka jawaab vendor sirf aapke apne cases ke saboot se de sake.",
   "Name the deliverables an AI statement of work must include.":
@@ -1540,12 +1478,8 @@ Object.assign(window.HING = window.HING || {}, {
     "Sateekta, latency, data sambhaal, model-badlaav soochna aur exit ke SLA clauses likhiye.",
   "Score vendors on measured results, not on demos.":
     "Vendors ko demo par nahi, naape gaye nateejon par score kijiye.",
-  "Three documents shape most purchases. An RFP (request for proposal) is the list of questions you send to vendors. A SOW (statement of work) says what the vendor will deliver. An SLA (service-level agreement) says how well the service must run, and what happens when it does not.":
-    "Zyadatar khareed teen documents se aakaar leti hai. RFP (request for proposal) sawaalon ki woh list hai jo aap vendors ko bhejte hain. SOW (statement of work) batata hai ki vendor kya deliver karega. SLA (service-level agreement) batata hai ki seva kitni achhi chalni chahiye, aur na chalne par kya hota hai.",
   "RFP questions that need evidence":
     "Aise RFP sawaal jinhe saboot chahiye",
-  "A demo is a vendor’s best day. Your questions should show you their ordinary day, on your data. Think of hiring a cook: you do not ask for their best dish, you ask them to cook your family’s meal.":
-    "Demo vendor ka sabse achha din hai. Aapke sawaal unka saadharan din dikhane chahiye, aapke data par. Sochiye ek rasoiya rakhna: aap unki sabse achhi dish nahi maangte, aap unse apne parivaar ka khana banwate hain.",
   "<strong>Run our test set.</strong> “Here are 50 cases we have labelled. Return your answers. We will score them.”":
     "<strong>Hamara test set chalaiye.</strong> “Yeh 50 cases hain jo humne label kiye hain. Apne jawaab lautaiye. Hum unhe score karenge.”",
   "<strong>Show the failures.</strong> “Which of our cases did you get wrong, and why?”":
@@ -1556,8 +1490,6 @@ Object.assign(window.HING = window.HING || {}, {
     "<strong>Kya badalta hai, bataiye.</strong> “Seva ke peechhe ka model badalne se pehle aap kitni soochna dete hain?”",
   "What the statement of work must name":
     "Statement of work mein kya hona zaroori hai",
-  "An ordinary SOW lists features. An AI SOW must also list the things that prove the features work, and keep working.":
-    "Saadharan SOW features list karta hai. AI SOW ko woh cheezein bhi list karni chahiye jo saabit karein ki features kaam karte hain, aur karte rehte hain.",
   "The evaluation report on the agreed golden dataset, before go-live and after every model change.":
     "Tay golden dataset par evaluation report, go-live se pehle aur har model badlaav ke baad.",
   "A runbook: how to switch the AI part off, and what the fallback is.":
@@ -1600,8 +1532,6 @@ Object.assign(window.HING = window.HING || {}, {
     "30 din mein data, labels aur prompts lautaye; phir mitaye",
   "You must be able to leave":
     "Aapko chhod sakne ki azaadi chahiye",
-  "An AI contract without an accuracy clause on your own test set is a contract for uptime, not for quality.":
-    "Aapke apne test set par sateekta clause ke bina AI contract uptime ka contract hai, quality ka nahi.",
   "Which vendor, and why":
     "Kaunsa vendor, aur kyun",
   "Vendor A gave the best demo and the lowest price, but will not run your 50-case test set before signing. Vendor B costs 20% more, ran your test set and scored 93%, with its failures listed. Which do you shortlist?":
@@ -1612,14 +1542,10 @@ Object.assign(window.HING = window.HING || {}, {
     "Har vendor ko ek hi cases par, ek hi niyamon se score kijiye, jo bids aane se pehle likhe gaye hon.",
   "Buying for government":
     "Sarkar ke liye khareedna",
-  "Government buyers in India follow the General Financial Rules. Under Rule 149 of GFR 2017, goods and services that are available on GeM, the Government e-Marketplace, must be bought through it. So check GeM first, and write your evaluation criteria so they can be used there too.":
-    "India mein sarkari khareedaar General Financial Rules maante hain. GFR 2017 ke Rule 149 ke tahat, jo goods aur services GeM, yaani Government e-Marketplace, par uplabdh hain, unhe wahin se khareedna hota hai. Isliye pehle GeM dekhiye, aur apne evaluation criteria aise likhiye ki woh wahan bhi use ho sakein.",
   "GFR 2017 Rule 149 (as amended) and the Department of Expenditure’s office memoranda on GeM, listed on gem.gov.in. Procurement rules change, so check the current text with your finance team before a purchase.":
     "GFR 2017 Rule 149 (sanshodhit) aur GeM par Department of Expenditure ke office memoranda, gem.gov.in par listed. Khareed ke niyam badalte hain, isliye khareedne se pehle apni finance team ke saath maujooda text jaanchiye.",
   "Buy on evidence, not demos. Ask vendors to run your test set and show their failures. Make the SOW name the evaluation report, the runbook, trace access and a handover pack. Put accuracy, latency, data handling, model-change notice and exit into the SLA. In government, check GeM first.":
     "Demo par nahi, saboot par khareediye. Vendors se apna test set chalwaiye aur unki galtiyan dekhiye. SOW mein evaluation report, runbook, trace access aur handover pack likhwaiye. SLA mein sateekta, latency, data sambhaal, model-badlaav soochna aur exit daaliye. Sarkar mein pehle GeM dekhiye.",
-  "Next, in C6, the system is live. People review its answers, and one day something goes wrong.":
-    "Aage, C6 mein, system live hai. Log iske jawaab review karte hain, aur ek din kuch galat ho jaata hai.",
   "Write the buying pack for an outside masking service":
     "Bahari masking seva ke liye khareed pack likhiye",
   "The department may buy a masking service instead of running Bharat Privacy Guard itself. Write the pack it would send to vendors.":
@@ -1660,8 +1586,6 @@ Object.assign(window.HING = window.HING || {}, {
     "Ghadi ke saath incident runbook likhiye: pakdna, rokna, report karna aur review karna.",
   "Designing the review queue":
     "Review queue design karna",
-  "A person in the loop is like a senior checking a junior’s work. It helps only if the senior sees the right files, has time to read them, and is checked too.":
-    "Loop mein insaan ek senior jaisa hai jo junior ka kaam jaanchta hai. Yeh tabhi madad karta hai jab senior sahi files dekhe, unhe padhne ka samay ho, aur unki bhi jaanch ho.",
   "<strong>What goes in.</strong> Only the cases the model is unsure about, plus a small random sample of the sure ones, so you learn whether “sure” can be trusted.":
     "<strong>Kya jaata hai.</strong> Sirf woh cases jinke baare mein model pakka nahi hai, aur pakke cases ka ek chhota random sample, taaki aap jaanein ki “pakka” par bharosa ho sakta hai ya nahi.",
   "<strong>How fast.</strong> A target time for each case, set by what waiting costs the citizen, and a plan for when the queue is full.":
@@ -1672,12 +1596,8 @@ Object.assign(window.HING = window.HING || {}, {
     "Jo reviewer sab kuch manzoor kare, woh rubber stamp hai. Naapiye ki reviewers kitni baar model ka jawaab badalte hain.",
   "Helping staff adopt it":
     "Staff ko ise apnane mein madad",
-  "A tool nobody uses has a perfect score and no value. Plan the change for the staff as carefully as the software. Show them what changes in their day, and train them on real cases. Give them one easy way to report a wrong answer. Then measure real use, not logins.":
-    "Jise koi use nahi karta, us tool ka score poora aur value shunya hai. Staff ke liye badlaav ki planning software jitni dhyaan se kijiye. Unhe dikhaiye ki unke din mein kya badalta hai, aur asli cases par training dijiye. Galat jawaab report karne ka ek aasaan raasta dijiye. Phir logins nahi, asli use naapiye.",
   "The incident runbook, with a clock":
     "Ghadi ke saath incident runbook",
-  "An incident runbook is a fire drill on paper. Write it before the fire. In India, two clocks may start at once. One is CERT-In’s 6 hours for listed cyber incidents. The other is the DPDP duty to tell affected people and the Board without delay, with a full report to the Board within 72 hours.":
-    "Incident runbook kaagaz par fire drill hai. Aag lagne se pehle likhiye. India mein do ghadiyan ek saath shuru ho sakti hain. Ek hai listed cyber incidents ke liye CERT-In ke 6 ghante. Doosri hai prabhavit logon aur Board ko bina der kiye batane ki DPDP duty, Board ko 72 ghante mein poori report ke saath.",
   "Minute 0":
     "Minute 0",
   "Someone notices; the on-call person is paged":
@@ -1720,12 +1640,8 @@ Object.assign(window.HING = window.HING || {}, {
     "Report ki ghadiyan is course ke liye jaanchi gayin. 28 April 2022 ke CERT-In Directions 6 ghante tay karte hain. DPDP Rules 2025 kehte hain ki prabhavit logon aur Board ko bina der kiye bataiye, 72 ghante mein poori report ke saath; mukhya duties 13 May 2027 se shuru hoti hain. Apni sanstha ke liye har ek ko apni legal team ke saath jaanchiye.",
   "A review queue needs the right cases, a time target and checks on the checkers. Staff adoption is planned like software and measured by real use. And an incident runbook, written in advance, runs on a clock: contain in minutes, report within 6 hours where CERT-In applies, tell people without delay when data leaks, and review without blame.":
     "Review queue ko sahi cases, samay ka lakshya aur jaanchne walon ki jaanch chahiye. Staff ka apnana software ki tarah plan hota hai aur asli use se naapa jaata hai. Aur pehle se likha incident runbook ghadi par chalta hai: minuton mein rokiye, jahan CERT-In laagu ho wahan 6 ghante mein report kijiye, data leak hone par logon ko bina der kiye bataiye, aur bina dosh ke review kijiye.",
-  "Next, in C7, everything comes together inside a government department, with its own approvals and audits.":
-    "Aage, C7 mein, sab kuch ek sarkari vibhaag ke andar saath aata hai, uske apne approvals aur audits ke saath.",
   "Write the HITL procedure and the incident runbook for the guard":
     "Guard ke liye HITL procedure aur incident runbook likhiye",
-  "The guard is live on the portal. Write how people review its unsure cases, and what happens, minute by minute, when something leaks.":
-    "Guard portal par live hai. Likhiye ki log iske anishchit cases kaise review karte hain, aur kuch leak hone par minute dar minute kya hota hai.",
   "Use the HITL operating procedure template on the Workbench. Short version for the route, about 25 minutes: steps 1 and 3.":
     "Workbench par HITL operating procedure template use kijiye. Route ke liye chhota version, lagbhag 25 minute: kadam 1 aur 3.",
   "Write the queue rule: which cases go to people, the sample of sure cases, and the time target.":
@@ -1758,8 +1674,6 @@ Object.assign(window.HING = window.HING || {}, {
     "Aisa audit trail rakhiye jo dikhaye ki kisne kya manzoor kiya, aur kis saboot par.",
   "Plan the long lead items early: the security audit, accessibility and hosting.":
     "Lambe samay wale kaam jaldi plan kijiye: security audit, accessibility aur hosting.",
-  "In a company, a launch can move fast if the team agrees. In government, a launch moves when the file moves. Every decision needs a written approval at the right level, and an auditor may read the file years later.":
-    "Company mein team sehmat ho to launch tezi se ho sakta hai. Sarkar mein launch tab hota hai jab file aage badhti hai. Har faisle ko sahi star par likhit approval chahiye, aur saalon baad koi auditor file padh sakta hai.",
   "The gates before go-live":
     "Go-live se pehle ke gates",
   "<strong>Approval and audit trail.</strong> The decision to use AI, its purpose and its limits are approved in writing, with the evaluation report attached. Every later change is approved the same way.":
@@ -1786,14 +1700,10 @@ Object.assign(window.HING = window.HING || {}, {
     "Aakhri din padhi gayi checklist deri ke kaaranon ki list hai. Ise pehle din padhiye.",
   "A sector example: banking":
     "Ek sector ka udaharan: banking",
-  "Sector regulators add their own expectations. For banks and lenders, the Reserve Bank of India’s FREE-AI report of August 2025 sets out seven principles and 26 recommendations. A public-sector bank would read it alongside everything above.":
-    "Sector regulators apni ummeedein jodte hain. Banks aur lenders ke liye, Reserve Bank of India ki August 2025 ki FREE-AI report saat siddhant aur 26 sifarishein rakhti hai. Ek sarkari bank ise upar likhi har cheez ke saath padhega.",
   "GIGW 3.0 and its security guideline 5.3.1, on guidelines.india.gov.in; STQC website quality certification; GFR 2017 Rule 149 and the GeM office memoranda; MeitY cloud empanelment through STQC audits. Rules differ by department and change over time, so confirm each gate with the department’s own IT and finance teams.":
     "GIGW 3.0 aur uski security guideline 5.3.1, guidelines.india.gov.in par; STQC website quality certification; GFR 2017 Rule 149 aur GeM office memoranda; STQC audits ke zariye MeitY cloud empanelment. Niyam vibhaag ke hisaab se alag hote hain aur samay ke saath badalte hain, isliye har gate ko vibhaag ki apni IT aur finance teams se pakka kijiye.",
   "Government delivery adds gates: written approvals and an audit trail, buying through GeM, hosting and data in India, DPDP duties, GIGW accessibility and a security audit before hosting. Book the long ones early, name an owner for each, and keep the file complete enough for an auditor to follow years later.":
     "Sarkari delivery gates jodti hai: likhit approvals aur audit trail, GeM se khareed, India mein hosting aur data, DPDP duties, GIGW accessibility aur hosting se pehle security audit. Lambe walon ko jaldi book kijiye, har ek ka maalik tay kijiye, aur file itni poori rakhiye ki saalon baad auditor use samajh sake.",
-  "Next, in C8, you bring all of Track C together into one delivery plan.":
-    "Aage, C8 mein, aap poore Track C ko ek delivery plan mein jodenge.",
   "Build the go-live readiness checklist for the department":
     "Vibhaag ke liye go-live readiness checklist banaiye",
   "Before the guard goes live on the state portal, the department needs a checklist that names every gate, its owner and its lead time.":
@@ -1814,8 +1724,6 @@ Object.assign(window.HING = window.HING || {}, {
     "Approval file mein jaane wali cheezon ki list.",
   "Track C capstone: a delivery plan for a government portal":
     "Track C capstone: sarkari portal ke liye delivery plan",
-  "This is the project for Track C. You write one delivery plan for adding Bharat Privacy Guard to an existing government portal, using everything from C1 to C7. A plan a department could approve, fund and audit is worth more in an interview than any single template.":
-    "Yeh Track C ka project hai. Aap Bharat Privacy Guard ko ek maujood sarkari portal mein jodne ke liye ek delivery plan likhenge, C1 se C7 tak sab kuch use karte hue. Aisa plan jise vibhaag manzoor kar sake, paisa de sake aur audit kar sake, interview mein kisi bhi ek template se zyada keemti hai.",
   "Every Track C template":
     "Track C ka har template",
   "You filled them in C1 to C7.":
@@ -2300,22 +2208,6 @@ Object.assign(window.HING = window.HING || {}, {
     "Dobara dekhiye agar",
   "A number or an event, not “if things change”":
     "Ek number ya ghatna, “agar cheezein badlein” nahi",
-  "Think of a driving licence for AI projects. PMI-CPMAI is the Project Management Institute’s certification for managing AI projects, built on six phases from business understanding to putting the model into operation.":
-    "Sochiye, AI projects ke liye driving licence. PMI-CPMAI Project Management Institute ka AI projects sambhalne ka certification hai, jo business samajhne se lekar model ko kaam mein lagane tak chhe charanon par bana hai.",
-  "Think of a recipe with a taste check at every step. CRISP-ML(Q) is a six-phase method for machine-learning projects that names the risks to quality in each phase and how to reduce them.":
-    "Sochiye, ek recipe jismein har kadam par swaad ki jaanch ho. CRISP-ML(Q) machine-learning projects ka chhe charanon wala tareeka hai jo har charan mein quality ke khatre aur unhe kam karne ke tareeke batata hai.",
-  "Think of a wedding list that says who cooks, who pays, who is asked and who is told. A RACI is a table that says, for each job, who is responsible, who is accountable (only one), who is consulted and who is informed.":
-    "Sochiye, shaadi ki list jo bataye kaun pakata hai, kaun paise deta hai, kisse poochha jaata hai aur kise bataya jaata hai. RACI ek table hai jo har kaam ke liye batati hai kaun responsible, kaun accountable (sirf ek), kisse consult aur kise inform kiya jaata hai.",
-  "Think of a doctor’s test before an operation. A spike is a short, time-boxed experiment that answers one question, with a threshold that means yes and a kill criterion that means stop, both written first.":
-    "Sochiye, operation se pehle doctor ka test. Spike ek chhota, samay-seemit experiment hai jo ek sawaal ka jawaab deta hai, haan batane wale threshold aur rukne wale kill criterion ke saath, dono pehle likhe hue.",
-  "Think of a trainee driver who watches before driving. In shadow mode, a new AI part runs on real traffic but nobody sees its answers; they are logged and compared with what really happened.":
-    "Sochiye, ek trainee driver jo chalane se pehle dekhta hai. Shadow mode mein naya AI hissa asli traffic par chalta hai par uske jawaab koi nahi dekhta; unhe log karke asal mein hue se milaya jaata hai.",
-  "Think of tasting a new dish with a few guests before serving everyone. A canary release shows a change to a small share of real users first, and goes back if the numbers drop.":
-    "Sochiye, sabko parosne se pehle kuch mehmaanon ke saath naya pakwaan chakhna. Canary release badlaav ko pehle asli users ke chhote hisse ko dikhata hai, aur numbers girne par wapas jaata hai.",
-  "Think of a bus route being withdrawn with a notice on the stop. Model deprecation is a provider announcing that a model will stop answering on a date, so every product using it must move to another model.":
-    "Sochiye, stop par soochna ke saath ek bus route band hona. Model deprecation provider ka yeh elaan hai ki ek model ek taareekh ko jawaab dena band karega, isliye use use karne wale har product ko doosre model par jaana hoga.",
-  "Think of a sorting machine trained on many labelled parcels. Classical machine learning learns from many labelled examples to sort or score new ones, cheaply and fast, without writing text.":
-    "Sochiye, bahut se label kiye parcels par sikhaayi gayi chhantne wali machine. Classical machine learning kai label kiye udaharanon se seekh kar naye ko chhant’ti ya score karti hai, sasta aur tez, bina text likhe.",
   "AI project and delivery":
     "AI project aur delivery",
   "Optional. Delivering AI inside a real organisation: the project lifecycle and who owns what, spikes and kill criteria, rolling out into existing systems, choosing the right tool, buying AI, people in the loop and incidents, delivering in government, and a delivery plan that brings it all together.":
@@ -2754,22 +2646,6 @@ Object.assign(window.HING = window.HING || {}, {
     "Teen sabse bade khatre",
   "Each with the gate or test that catches it":
     "Har ek ke saath woh gate ya test jo use pakadta hai",
-  "Think of a shopping list sent to several shops, asking each for a quote. An RFP is the set of questions a buyer sends to vendors before choosing one; for AI, the best questions make the vendor run your own test cases.":
-    "Sochiye, kai dukaanon ko bheji gayi khareed ki list, har ek se quote maangte hue. RFP sawaalon ka woh set hai jo khareedaar vendor chunne se pehle unhe bhejta hai; AI ke liye sabse achhe sawaal vendor se aapke apne test cases chalwate hain.",
-  "Think of the work order you give a builder: what will be built, by when. A SOW lists what a vendor will deliver; for AI it also names the evaluation report, the runbook and the handover pack.":
-    "Sochiye, builder ko diya gaya work order: kya banega, kab tak. SOW batata hai ki vendor kya deliver karega; AI ke liye isme evaluation report, runbook aur handover pack bhi hote hain.",
-  "Think of one official market where government offices shop. GeM is India’s online marketplace for government buying; under GFR 2017 Rule 149, goods and services available on it must be bought through it.":
-    "Sochiye, ek sarkari bazaar jahan sarkari daftar khareedte hain. GeM sarkari khareed ka India ka online bazaar hai; GFR 2017 Rule 149 ke tahat, us par uplabdh goods aur services wahin se khareedni hoti hain.",
-  "Think of a tray of files waiting for a senior’s signature. A review queue holds the cases a model is unsure about until a trained person checks them, with a time target and a sample of sure cases checked too.":
-    "Sochiye, senior ke sign ka intezaar karti files ki tray. Review queue un cases ko rakhti hai jinke baare mein model pakka nahi hai, jab tak koi trained insaan unhe jaanch na le, samay ke lakshya aur pakke cases ke sample ke saath.",
-  "Think of a fire drill written on paper. An incident runbook says, step by step and against a clock, who contains a problem, who reports it to whom, and how it is reviewed afterwards.":
-    "Sochiye, kaagaz par likhi fire drill. Incident runbook kadam dar kadam aur ghadi ke hisaab se batata hai ki samasya kaun rokta hai, kise kaun report karta hai, aur baad mein review kaise hota hai.",
-  "Think of the building code for government websites. The Guidelines for Indian Government Websites (GIGW 3.0) set rules for quality, accessibility (WCAG 2.1 AA) and security, including a security audit before hosting.":
-    "Sochiye, sarkari websites ka building code. Guidelines for Indian Government Websites (GIGW 3.0) quality, accessibility (WCAG 2.1 AA) aur security ke niyam rakhti hain, hosting se pehle security audit samet.",
-  "Think of a government testing lab that stamps “checked”. STQC (Standardisation Testing and Quality Certification) is MeitY’s directorate that certifies government websites and audits empanelled cloud services.":
-    "Sochiye, ek sarkari testing lab jo “jaancha gaya” ki mohar lagata hai. STQC (Standardisation Testing and Quality Certification) MeitY ka directorate hai jo sarkari websites ko certify karta hai aur empanelled cloud services ka audit karta hai.",
-  "Think of a wedding plan that covers the venue, the food, the permits and who handles what. A delivery plan puts the charter, spikes, rollout, tool choices, buying, operations and government gates on one timeline with owners.":
-    "Sochiye, shaadi ka plan jo jagah, khana, anumatiyan aur kaun kya sambhalega sab cover kare. Delivery plan charter, spikes, rollout, tool chunaav, khareed, operations aur sarkari gates ko maalikon ke saath ek timeline par rakhta hai.",
   "Build it":
     "Banaiye",
   "You are done when you have:":
@@ -2866,44 +2742,20 @@ Object.assign(window.HING = window.HING || {}, {
     "Embedding model ko <code>extra_body={\"input_type\": …}</code> chahiye",
   "Write down the exact red text. Come back with fresh eyes tomorrow":
     "Laal text bilkul waisa ka waisa note kar lijiye. Kal taaza nazar se wapas aaiye",
-  "A score from 0 to 3 for each item above, using this chapter’s scale, like marking your own homework. Move on only when every score is 2 or more.":
-    "Upar ke har item ke liye 0 se 3 tak ka score, is chapter ke scale se, jaise apna homework khud jaanchna. Aage tabhi badhiye jab har score 2 ya usse zyada ho.",
-  "First, go through it quickly, in about twenty minutes: read it and answer the boxes. The long “Build it” work can wait until later.":
-    "Pehle ise jaldi se ek baar dekhiye, lagbhag bees minute mein: padhiye aur boxes ke jawab dijiye. Lamba “Build it” kaam baad mein ho sakta hai.",
-  "This cell (one box of code) needs something from a cell above it. That cell has not run yet. It is like doing step 3 of a recipe before step 2. Run the cells above it in order, from the top. If you ran them before the page reloaded, press <strong>Restore</strong> in the notebook bar. This is the most common notebook problem. It happens to everyone, and it does not mean your code is wrong.":
-    "Is cell (code ka ek dabba) ko upar ke kisi cell se kuch chahiye. Woh cell abhi chala nahi hai. Yeh aisa hai jaise recipe mein step 2 se pehle step 3 kar dena. Upar ke cells ko order mein, shuru se chalaiye. Agar aapne unhe page reload hone se pehle chalaya tha, toh notebook bar mein <strong>Restore</strong> dabaiye. Notebook mein yeh sabse common dikkat hai. Yeh sabke saath hota hai, aur iska matlab yeh nahi ki aapka code galat hai.",
   "An authentication error, or the number 401 (your key was not accepted)":
     "Authentication error, ya 401 number (aapki key nahi maani gayi)",
-  "Your key (your secret password for the model) did not reach the code. Run the cell that loads the key again. Then check the name you saved it under. It must match <a href=\"#/setup\">Setup</a> exactly, like a password. Capital letters count.":
-    "Aapki key (model ke liye aapka secret password) code tak nahi pahunchi. Key load karne wala cell dobara chalaiye. Phir woh naam check kijiye jis naam se aapne key save ki thi. Woh <a href=\"#/setup\">Setup</a> se bilkul match hona chahiye, password ki tarah. Capital letters ka bhi farq padta hai.",
-  "A message that a module (a piece of ready-made code) was not found":
-    "Aisa message ki ek module (ready-made code ka ek hissa) nahi mila",
-  "The code imports (brings in) a library this page does not have. A library is ready-made code someone else wrote, like a borrowed recipe book. <code>openai</code> is built in. numpy and the other common libraries load by themselves the first time a cell imports them. A library that needs PyTorch cannot run inside a web page. The chapter tells you when that happens.":
-    "Code ek aisi library import kar raha hai (andar la raha hai) jo is page mein nahi hai. Library yaani kisi aur ka likha ready-made code, jaise maangi hui recipe ki kitaab. <code>openai</code> built-in hai. numpy aur doosri common libraries pehli baar import hote hi khud load ho jaati hain. Jis library ko PyTorch chahiye, woh web page ke andar nahi chal sakti. Jahan aisa hota hai, chapter aapko bata deta hai.",
   "It runs, but your numbers are different from the ones printed above":
     "Code chal gaya, lekin aapke numbers upar chhape numbers se alag hain",
-  "That is normal, not a mistake. Models change over time, and your text is not the same as ours. It is like two cooks making the same dish: the taste is close, never exactly the same. Look at which way your numbers move, and roughly by how much. You do not need the exact number. If your numbers move the same way, the experiment worked.":
-    "Yeh normal hai, galti nahi. Models samay ke saath badalte hain, aur aapka text hamare text jaisa nahi hai. Yeh aisa hai jaise do log ek hi dish banayein: swaad milta-julta hota hai, bilkul ek jaisa nahi. Dekhiye ki aapke numbers kis taraf jaate hain, aur lagbhag kitna. Exact number milna zaroori nahi. Agar aapke numbers bhi usi taraf jaate hain, toh experiment kaam kar gaya.",
   "Models write new text; they do not look it up":
     "Models naya text likhte hain; woh use kahin se dekh kar nahi laate",
-  "This chapter’s starter cell (the first box of code, which sets things up) has not run. Run it first. Then run the cell that failed again. If the page reloaded, press <strong>Restore</strong> in the notebook bar before you start.":
-    "Is chapter ka starter cell (code ka pehla dabba, jo sab set karta hai) abhi chala nahi hai. Pehle use chalaiye. Phir jo cell fail hua tha, use dobara chalaiye. Agar page reload hua tha, toh shuru karne se pehle notebook bar mein <strong>Restore</strong> dabaiye.",
-  "First run this starter cell. It gets everything ready, like laying out the ingredients before you cook. It sets up the helper and the values that this chapter’s cells use. You can change them later if you like.":
-    "Pehle yeh starter cell chalaiye. Yeh sab kuch taiyaar karta hai, jaise khana banane se pehle saara saamaan rakh lena. Yeh woh helper aur values set karta hai jo is chapter ke cells use karte hain. Chaahein toh baad mein inhe badal sakte hain.",
-  "Documents are cut into chunks, like index cards":
-    "Documents chunks mein kaate jaate hain, jaise index cards",
   "The code runs right here, on this page. Press <strong>Run</strong> under each block, in order, from the top.":
     "Code yahin, isi page par chalta hai. Har block ke neeche <strong>Run</strong> dabaiye, order mein, upar se.",
   "Keyword search and meaning search fail in different ways":
     "Keyword search aur meaning search alag-alag tarah se fail hote hain",
   "Fetching more chunks also brings more chunks that do not help":
     "Zyada chunks laane par aise chunks bhi zyada aate hain jo kaam ke nahi",
-  "A kill switch (an off button) is not a rollback (going back to the old version)":
-    "Kill switch (band karne ka button) rollback (purane version par wapas jaana) nahi hai",
   "This cell sets up everything it uses. So run the whole cell, not a part of it.":
     "Yeh cell jo kuch use karta hai, sab khud set karta hai. Isliye poora cell chalaiye, uska ek hissa nahi.",
-  "A score from 0 to 3 for each item above, using this chapter’s scale, like marking your own homework. Move on only when every score is 2 or more, and no safety, privacy or evidence item scores 0.":
-    "Upar ke har item ke liye 0 se 3 tak ka score, is chapter ke scale se, jaise apna homework khud jaanchna. Aage tabhi badhiye jab har score 2 ya usse zyada ho, aur safety, privacy ya evidence ke kisi item ka score 0 na ho.",
   "Value":
     "Value",
   "Input tokens per call":

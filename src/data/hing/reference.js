@@ -1194,8 +1194,6 @@ Object.assign(window.HING = window.HING || {}, {
     "Teeno sawaal copy kijiye",
   "Copied":
     "Copy ho gaya",
-  "You do not need a real MCP server to understand this. The code cell (a box of code) below is a toy. A few lines of Python answer in the same message shapes as the current version of MCP, dated 28 July 2026. The pattern checker is offered as a tool. Press Run and read the eight lines it prints.":
-    "Ise samajhne ke liye asli MCP server ki zaroorat nahi. Neeche ka code cell (code ka ek box) ek khilona hai. Python ki kuch lines MCP ke abhi ke version, 28 July 2026 waale, jaise hi message shapes mein jawab deti hain. Pattern checker ek tool ki tarah diya gaya hai. Run dabaiye aur jo aath lines print hoti hain unhe padhiye.",
   "Find the part every request carries. What does the client say about itself each time?":
     "Woh hissa dhoondhiye jo har request saath le jaati hai. Client har baar apne baare mein kya batata hai?",
   "Mark the message where the user’s text leaves their screen and something is done with it.":
@@ -1204,12 +1202,8 @@ Object.assign(window.HING = window.HING || {}, {
     "Aakhri reply dekhiye. Server ne mana kyon kiya, aur client ko aage kya karna chahiye?",
   "Every request carries the protocol version and the client’s abilities in <code>_meta</code>, so the server needs no memory of earlier calls. The tools/call message is the one to mark: the user’s own PAN is sent out. Consent belongs just before it, in the client. The last call asked for an older version, so the server refused and listed the version it supports. The client should retry with that version.":
     "Har request <code>_meta</code> mein protocol version aur client ki kshamtayein saath le jaati hai, isliye server ko pichhli calls yaad rakhne ki zaroorat nahi. Mark karne waala message tools/call hai: user ka apna PAN bahar bheja jaata hai. Consent usse theek pehle, client mein, aata hai. Aakhri call ne purana version maanga, isliye server ne mana kiya aur woh version bataya jo woh support karta hai. Client ko us version ke saath dobara try karna chahiye.",
-  "Each side says what it can do. Since the July 2026 version, the client says it again on every request, like writing your blood group on every form instead of telling the front desk once.":
-    "Har taraf batati hai ki woh kya kar sakti hai. July 2026 ke version se client yeh har request par dobara batata hai, jaise front desk ko ek baar batane ki jagah har form par apna blood group likhna.",
   "What changed in the July 2026 version":
     "July 2026 ke version mein kya badla",
-  "Until late 2025, MCP worked like a phone call. The client first said hello with an <code>initialize</code> message, the two sides agreed what each could do, and the call stayed open.":
-    "2025 ke end tak MCP ek phone call ki tarah chalta tha. Client pehle <code>initialize</code> message se hello kehta tha, dono taraf tay karti thi ki kaun kya kar sakta hai, aur call khuli rehti thi.",
   "The version dated 28 July 2026 works more like a letter. Each request carries everything the server needs: the protocol version, the client’s abilities and its name. There is no hello and no open session. A server can answer any request from any client without remembering the last one.":
     "28 July 2026 waala version ek chitthi ki tarah kaam karta hai. Har request woh sab saath laati hai jo server ko chahiye: protocol version, client ki kshamtayein aur uska naam. Na hello hai, na khuli session. Server kisi bhi client ki kisi bhi request ka jawab pichhli yaad rakhe bina de sakta hai.",
   "<strong>No handshake.</strong> A new <code>server/discover</code> call lists the versions and abilities a server has. It is optional, so a client may go straight to <code>tools/list</code>.":
@@ -1242,8 +1236,6 @@ Object.assign(window.HING = window.HING || {}, {
     "modelcontextprotocol.io par 2026-07-28 tareekh waali MCP specification, aur uska security best practices page. MCP aksar badalta hai, isliye quote karne se pehle abhi ka version check kijiye.",
   "Agent Skills: know-how in a folder":
     "Agent Skills: ek folder mein know-how",
-  "MCP gives an agent new tools. An <strong>Agent Skill</strong> gives it know-how. A skill is a folder with one instruction file, called <code>SKILL.md</code>, and sometimes a few scripts or templates. One skill might say how your team writes release notes. Another might say how to check a contract against your checklist.":
-    "MCP agent ko naye tools deta hai. Ek <strong>Agent Skill</strong> use know-how deti hai. Skill ek folder hai jismein ek instruction file hoti hai, jiska naam <code>SKILL.md</code> hai, aur kabhi kabhi kuch scripts ya templates. Ek skill bata sakti hai ki aapki team release notes kaise likhti hai. Doosri bata sakti hai ki contract ko aapki checklist se kaise milayein.",
   "The agent first sees only each skill’s name and one-line description. It opens the full file only when the task needs it. So you can give an agent fifty skills without filling its context window, the limit on what it can read at once.":
     "Agent pehle har skill ka sirf naam aur ek line ka description dekhta hai. Poori file woh tabhi kholta hai jab kaam ko uski zaroorat ho. Isliye aap agent ko pachaas skills de sakte hain aur uski context window, yaani ek baar mein padhne ki seema, nahi bharti.",
   "<strong>Treat a skill like code.</strong> A skill can run scripts. Install skills only from people you trust, and review them like any other change.":
@@ -1254,12 +1246,8 @@ Object.assign(window.HING = window.HING || {}, {
     "<strong>Feature ki tarah test kijiye.</strong> Har skill ke liye kuch example tasks rakhiye, aur har edit ke baad unhe dobara chalaiye.",
   "MCP adds tools. A skill adds a way of working. Both are things you install, so both need an owner, a review and a test.":
     "MCP tools jodta hai. Skill kaam karne ka ek tarika jodti hai. Dono aap install karte hain, isliye dono ko ek owner, ek review aur ek test chahiye.",
-  "To sum up. MCP is a standard way to connect tools, just as a plug socket is a standard. Since July 2026, every request explains itself and no session is kept. A standard does not make an unsafe tool safe. Consent, authorisation, a reviewed list of servers and trust boundaries are still your job.":
-    "Saar mein. MCP tools jodne ka ek standard tarika hai, jaise plug socket ek standard hai. July 2026 se har request khud ko samjhati hai aur koi session nahi rakha jaata. Standard ek unsafe tool ko safe nahi banata. Consent, authorisation, servers ki review ki hui list aur trust boundaries ab bhi aapka kaam hain.",
   "Explain what the July 2026 version of MCP changed, and name four attacks to ask a vendor about.":
     "Bataiye ki MCP ke July 2026 version ne kya badla, aur vendor se poochhne ke liye chaar hamlon ke naam lijiye.",
-  "There is a second dial next to temperature, called <strong>top-p</strong>. Temperature changes how bold each pick is. Top-p changes how many tokens are allowed into the draw at all.":
-    "Temperature ke paas ek doosra dial hai, jiska naam <strong>top-p</strong> hai. Temperature badalta hai ki har chunaav kitna himmat waala ho. Top-p badalta hai ki draw mein kitne tokens aa bhi sakte hain.",
   "Top-p keeps only the most likely next tokens, until their chances add up to the share you set. At 0.9, the model picks only from the tokens that together hold 90% of the chance. The rare, odd ones are left out.":
     "Top-p sirf sabse sambhavit agle tokens rakhta hai, jab tak unke chances aapke set kiye hisse tak na jud jaayein. 0.9 par model sirf un tokens mein se chunta hai jo milkar 90% chance rakhte hain. Durlabh, ajeeb tokens bahar reh jaate hain.",
   "In practice":
@@ -1272,8 +1260,6 @@ Object.assign(window.HING = window.HING || {}, {
     "Poora jawab dobara use kijiye: semantic caching",
   "Prompt caching saves money when the start of a request repeats. A <strong>semantic cache</strong> goes one step further. It stores whole answers. When a new question means the same as an old one, it sends back the old answer and calls no model at all.":
     "Prompt caching tab paisa bachata hai jab request ki shuruaat dohraayi jaati hai. <strong>Semantic cache</strong> ek kadam aage jaata hai. Yeh poore jawab rakhta hai. Jab naye sawaal ka matlab kisi purane sawaal jaisa ho, to yeh purana jawab bhej deta hai aur koi model call hi nahi karta.",
-  "It works where many people ask the same thing in different words, like a help desk. “How do I reset my password?” and “forgot password, what now” can share one answer.":
-    "Yeh wahan kaam karta hai jahan bahut log ek hi baat alag shabdon mein poochhte hain, jaise help desk. “Password reset kaise karun?” aur “password bhool gaya, ab kya” ek hi jawab share kar sakte hain.",
   "It has two risks. Two questions can look close but need different answers, like “Can I cancel today?” asked on two different plans. And a stored answer can go stale after a policy changes.":
     "Ismein do khatre hain. Do sawaal milte-julte dikh sakte hain par unhe alag jawab chahiye, jaise do alag plans par poochha gaya “Kya main aaj cancel kar sakta hoon?”. Aur policy badalne ke baad rakha hua jawab purana pad sakta hai.",
   "<strong>Set a strict match.</strong> Reuse an answer only when the two questions are very close in meaning. Test the cut-off on pairs from your own logs.":
@@ -1304,8 +1290,6 @@ Object.assign(window.HING = window.HING || {}, {
     "European Commission ki site par EU AI Act ki timeline, UK sarkaar ka AI regulation white paper, aur Korea ka AI Basic Act. Yeh aksar badalte hain, isliye koi tareekh quote karne se pehle check kijiye.",
   "Spec-driven development: when an agent builds from your spec":
     "Spec-driven development: jab agent aapke spec se banata hai",
-  "More and more code is written by coding agents. In <strong>spec-driven development</strong>, the team writes the spec first, in a file the agent reads. The agent builds from it, and tests check the result against it.":
-    "Zyada se zyada code ab coding agents likhte hain. <strong>Spec-driven development</strong> mein team pehle spec likhti hai, ek aisi file mein jo agent padhta hai. Agent usi se banata hai, aur tests result ko usi se milaate hain.",
   "This changes what a good spec looks like. A person fills gaps with common sense. An agent fills them with a guess, and the guess looks finished. So the spec must say what a person would have assumed.":
     "Isse achha spec kaisa dikhta hai, yeh badal jaata hai. Insaan khaali jagah common sense se bharta hai. Agent use ek guess se bharta hai, aur guess poora bana hua dikhta hai. Isliye spec ko woh bhi kehna chahiye jo insaan maan leta.",
   "<strong>Say what must not change.</strong> Name the files, screens and behaviours the agent must leave alone.":
@@ -1326,8 +1310,6 @@ Object.assign(window.HING = window.HING || {}, {
     "Ab zyada teams PRD ko banane ke liye coding agent ko de deti hain. Chapter 18 dikhata hai ki ise aise spec ki tarah kaise likhein jise agent follow kar sake aur test check kar sake.",
   "Sycophancy: when the model agrees too easily":
     "Sycophancy: jab model bahut aasaani se haan kar de",
-  "Models learn partly from what people rate highly, and people rate agreement highly. So a model tends to agree with the user. This is called <strong>sycophancy</strong>. Ask “Isn’t the deadline 30 days?” and it may say yes, even when the policy says 15.":
-    "Models kuch had tak usse seekhte hain jise log achhi rating dete hain, aur log haan ko achhi rating dete hain. Isliye model user se sahmat hone ki taraf jhukta hai. Ise <strong>sycophancy</strong> kehte hain. Poochhiye “Kya deadline 30 din nahi hai?” aur woh haan keh sakta hai, chahe policy 15 kahe.",
   "It is most dangerous when the user is confident and wrong, or when they push back. A model that gave the right answer can drop it after one “Are you sure?”.":
     "Yeh sabse khatarnaak tab hai jab user poore bharose se galat ho, ya jab woh behas kare. Jisne sahi jawab diya tha, woh model ek “Pakka?” ke baad use chhod sakta hai.",
   "<strong>Test it.</strong> Add test questions that contain a wrong claim, and questions where the user pushes back on a right answer. Count how often the model gives in.":
@@ -1342,8 +1324,6 @@ Object.assign(window.HING = window.HING || {}, {
     "Sycophancy ke liye test kijiye: galat daave waale sawaal, aur sahi jawab par behas.",
   "Write the metric contract before you see a result":
     "Result dekhne se pehle metric contract likhiye",
-  "A pilot number helps only if you decided what it means before it arrived. Otherwise any result can be read as a win. So write a <strong>metric contract</strong> for each number before the pilot starts.":
-    "Pilot ka number tabhi madad karta hai jab aapne uske aane se pehle tay kiya ho ki uska matlab kya hai. Warna koi bhi result jeet ki tarah padha ja sakta hai. Isliye pilot shuru hone se pehle har number ke liye ek <strong>metric contract</strong> likhiye.",
   "<strong>Name and direction.</strong> “Median minutes to resolve a ticket: lower is better.”":
     "<strong>Naam aur disha.</strong> “Ticket hal karne ke median minute: kam behtar hai.”",
   "<strong>Threshold.</strong> The value that counts as success, such as under 12 minutes.":
@@ -1360,8 +1340,6 @@ Object.assign(window.HING = window.HING || {}, {
     "Pilot shuru hone se pehle number, threshold aur counter-metric tay kijiye. Result ke baad chuna gaya target kuch saabit nahi karta.",
   "Prototype, pilot or production?":
     "Prototype, pilot ya production?",
-  "Each stage answers a different question, so each needs different evidence. Say which stage you are in before you show any number.":
-    "Har stage alag sawaal ka jawab deti hai, isliye har ek ko alag saboot chahiye. Koi bhi number dikhaane se pehle bataiye ki aap kis stage mein hain.",
   "<strong>Prototype.</strong> Can it work at all? A few people try it on real cases for a week or two.":
     "<strong>Prototype.</strong> Kya yeh chal bhi sakta hai? Kuch log ise ek-do hafte asli cases par aazmaate hain.",
   "<strong>Pilot.</strong> Does it help real users, with real data, at a small scale? It runs for a few weeks against the metric contract, with a person watching.":
@@ -1374,8 +1352,6 @@ Object.assign(window.HING = window.HING || {}, {
     "Ek naye kism ka tool jaaniye: <strong>Agent Skills</strong>. Har ek instructions ka ek folder hai jo coding ya kaam karne waale agent ko aapki team ka kaam karne ka tarika sikhaata hai. Chapter 27 inhe samjhaata hai. Har ek ko code ki tarah maaniye, ek owner, review aur test ke saath.",
   "Idea 6: The feedback ratchet":
     "Idea 6: Feedback ratchet",
-  "A ratchet turns one way only. A <strong>feedback ratchet</strong> does the same for quality. Every real failure you find becomes a test case that runs before every release. The system can still fail in new ways, but never the same way twice.":
-    "Ratchet sirf ek taraf ghoomta hai. <strong>Feedback ratchet</strong> quality ke liye yahi karta hai. Har asli failure jo aap dhoondhte hain, ek test case ban jaata hai jo har release se pehle chalta hai. System naye tareekon se ab bhi fail ho sakta hai, lekin ek hi tareeke se do baar kabhi nahi.",
   "Log the failure with the real input, and remove personal data.":
     "Failure ko asli input ke saath log kijiye, aur personal data hata dijiye.",
   "Write down the right answer, or the rule the answer must follow.":
@@ -1400,8 +1376,6 @@ Object.assign(window.HING = window.HING || {}, {
     "Jodne par yeh kisi bhi tool call se pehle hi seema ke kareeb hai. Isliye voice agents chhote, tez models use karte hain, poora jawab tayyaar hone se pehle bolna shuru karte hain, aur caller ko beech mein bolne dete hain. Asli lehjon aur shor waali line par test kijiye, shaant kamre mein nahi.",
   "Your tool supply chain":
     "Aapki tool supply chain",
-  "Every MCP server, plug-in and Agent Skill you install is someone else’s code that your agent will trust. Treat the list of them like a list of suppliers.":
-    "Har MCP server, plug-in aur Agent Skill jo aap install karte hain, kisi aur ka code hai jis par aapka agent bharosa karega. Unki list ko suppliers ki list ki tarah maaniye.",
   "<strong>Keep an approved list.</strong> Only servers and skills on it may be installed, and each one has an owner.":
     "<strong>Approved list rakhiye.</strong> Sirf usmein waale servers aur skills install ho sakte hain, aur har ek ka ek owner hai.",
   "<strong>Pin versions.</strong> Use the version you reviewed. A changed tool description counts as a new version, so it needs a new review.":
@@ -1414,8 +1388,6 @@ Object.assign(window.HING = window.HING || {}, {
     "Jin tools par aapka agent bharosa karta hai, woh aapke system ka hissa hain. Unhe review, pin aur log kijiye, jaise aapke data tak pahunch waale kisi bhi supplier ko.",
   "Try it: the release check":
     "Aazmaaiye: release check",
-  "An average can rise while a question that matters falls. A release check should read every must-pass question, not just the mean. Try it below.":
-    "Average badh sakta hai jabki ek zaroori sawaal gir jaaye. Release check ko har must-pass sawaal padhna chahiye, sirf average nahi. Neeche aazmaaiye.",
   "Try it: approve, edit or reject":
     "Aazmaaiye: approve, edit ya reject",
   "An agent that can change things needs a review step before it does. The agent below has planned five steps, and two of them are wrong. Find them before you press Run.":
@@ -1438,8 +1410,6 @@ Object.assign(window.HING = window.HING || {}, {
     "Ek mantralay, ek bank aur ek dukaan ki das asli jaisi requests. Har ek ke liye sabse saral tarika chuniye jo kaam kar sake. Kaaran turant milta hai. Aath ya zyada ka lakshya rakhiye.",
   "How a model learns: train a tiny one in your browser":
     "Model kaise seekhta hai: browser mein ek chhota model train kijiye",
-  "A language model learns by guessing the next word, checking the real one, and nudging its numbers so the next guess is a little better. You will train a tiny model on six sentences, watch its error fall, and see what today’s large models add on top.":
-    "Language model agla shabd guess karke seekhta hai: asli shabd se milaata hai, aur apne numbers thode se badalta hai taaki agla guess thoda behtar ho. Aap chhe sentences par ek chhota model train karenge, uski galti ghat’te dekhenge, aur dekhenge ki aaj ke bade models iske upar kya jodte hain.",
   "Run the counting model on six sentences, and let it continue “the bill” four times.":
     "Chhe sentences par counting model chalaiye, aur use “the bill” ko chaar baar aage badhane dijiye.",
   "Measure its training loss on a sentence it saw and on one it never saw. Then train one number by small steps and watch the loss fall.":
@@ -1464,8 +1434,6 @@ Object.assign(window.HING = window.HING || {}, {
     "Ek number jo batata hai ki asli agle token se model kitna chaunka. Training use chhota karne ki koshish karti hai, golf ki tarah, jahan kam score behtar hai.",
   "Gradient descent":
     "Gradient descent",
-  "How training lowers the loss: work out which way each number should move, then move it one small step. Like walking downhill in fog, one careful step at a time.":
-    "Training loss ko kaise ghatati hai: har number ko kis taraf jaana chahiye yeh nikaaliye, phir use ek chhota kadam chalaiye. Jaise kohre mein pahaad se neeche utarna, ek-ek sambhal kar kadam.",
   "Preference tuning":
     "Preference tuning",
   "Training on pairs of answers where people chose the better one, so the model leans toward answers people prefer. RLHF and DPO are two ways to do it.":
@@ -1488,10 +1456,6 @@ Object.assign(window.HING = window.HING || {}, {
     "Agar hum fine-tune karein, to training examples kiske hain, aur naye version ko hum kaise test karenge?",
   "You need only the Python cells in this chapter. They use no key and no internet once Python has loaded, so they also run in the Android app in airplane mode.":
     "Aapko sirf is chapter ke Python cells chahiye. Python load hone ke baad inhe na key chahiye na internet, isliye yeh Android app mein airplane mode mein bhi chalte hain.",
-  "In A8 you met the three stages that make a chat model. This chapter opens the first one. You will train a very small model yourself, on six sentences, in your browser.":
-    "A8 mein aap chat model banane ke teen stages se mile. Yeh chapter pehla stage kholta hai. Aap khud ek bahut chhota model train karenge, chhe sentences par, apne browser mein.",
-  "It will be bad at language, and that is expected. It learns the same way large models do: guess the next token, see the real one, and adjust.":
-    "Woh bhasha mein kamzor hoga, aur yahi umeed hai. Woh waise hi seekhta hai jaise bade models: agla token guess karo, asli dekho, aur sudhaaro.",
   "A model is a guess about the next word":
     "Model agle shabd ka ek guess hai",
   "The smallest language model just counts. For each word, it counts which word came next in its training text. To continue a sentence, it picks a next word at random, in proportion to those counts.":
@@ -1518,8 +1482,6 @@ Object.assign(window.HING = window.HING || {}, {
     "Abhi kya hua: model ginti ki ek chhoti table hai, lagbhag bees numbers. Bade model mein arabon numbers hote hain jinhe weights kehte hain, par woh yahi kaam karte hain. Woh ab tak ke shabdon ko har sambhav agle shabd ke chance mein badalte hain.",
   "Training loss: how surprised the model was":
     "Training loss: model kitna chaunka",
-  "Training needs a score. The usual one is the <strong>training loss</strong>: for each real next word, how unlikely the model thought it was. A sure, right guess scores near zero. A word the model gave almost no chance scores high.":
-    "Training ko ek score chahiye. Aam score <strong>training loss</strong> hai: har asli agle shabd ke liye, model ne use kitna kam sambhav maana tha. Pakka aur sahi guess lagbhag zero score paata hai. Jis shabd ko model ne lagbhag koi chance nahi diya, uska score ooncha hota hai.",
   "Run the cell. It scores three sentences: one from the training text, one new mix of known pairs, and one with pairs the model never saw.":
     "Cell chalaiye. Woh teen sentences ko score deta hai: ek training text se, ek jaani-pehchaani jodiyon ka naya mel, aur ek aisi jodiyon wala jo model ne kabhi nahi dekhi.",
   "You should see about 0.85 for the sentence it was trained on, 0.96 for the new mix, and 1.97 for “the loan is due on sunday”. The model never saw “the loan” or “on sunday”, so it was most surprised there.":
@@ -1536,12 +1498,8 @@ Object.assign(window.HING = window.HING || {}, {
     "Chaunkna naapiye",
   "A model is trained to make the real next token less surprising. Nothing in that score checks whether a sentence is true.":
     "Model ko is tarah train kiya jaata hai ki asli agla token kam chaunkaane wala lage. Us score mein kuch bhi yeh nahi jaanchta ki sentence sach hai ya nahi.",
-  "This explains confident wrong answers. The model learned what usually comes next. When it does not know, the most usual-sounding words still come out, in the same calm tone.":
-    "Isse bharose bhare galat jawaab samajh aate hain. Model ne seekha ki aam taur par aage kya aata hai. Jab use pata nahi hota, tab bhi sabse aam sunne wale shabd usi shaant lehje mein nikalte hain.",
   "Training: small steps downhill":
     "Training: neeche ki taraf chhote kadam",
-  "Counting works for pairs of words. A real model has billions of weights and no table to fill in. So it learns by <strong>gradient descent</strong>: work out which way each weight should move to lower the loss, then move it one small step. Then repeat, many millions of times.":
-    "Shabdon ki jodiyon ke liye ginti kaam karti hai. Asli model mein arabon weights hote hain aur bharne ke liye koi table nahi. Isliye woh <strong>gradient descent</strong> se seekhta hai: nikaaliye ki loss ghataane ke liye har weight ko kis taraf jaana chahiye, phir use ek chhota kadam chalaiye. Phir yeh dohraaiye, karodon baar.",
   "This model has one weight: its chance that “bill” comes after “the”. It starts badly, at 0.12. Run the cell to train it with small steps.":
     "Is model mein ek hi weight hai: uska chance ki “the” ke baad “bill” aaye. Woh kharab shuru karta hai, 0.12 par. Ise chhote steps mein train karne ke liye cell chalaiye.",
   "The chance climbs from 0.12 to 0.75 and the loss falls from 1.627 to 0.562, then stops falling. 0.75 is three out of four, the same answer counting gave. The loss cannot reach zero, because the text itself says “bill” only three times out of four.":
@@ -1560,8 +1518,6 @@ Object.assign(window.HING = window.HING || {}, {
     "Yahi loop, kharbon tokens par, hazaaron chips se, hafton tak chalaya jaaye, to woh pre-training hai. Chapter 22.5 un chips ko dikhata hai aur unhe chalaane ka kharch bhi.",
   "From a counting table to a transformer":
     "Ginti ki table se transformer tak",
-  "The counting model looks one word back. A transformer looks back at every token in its context window at once. Attention, which you met in A8, decides how much each earlier token matters for the next guess. Dozens of layers repeat that look.":
-    "Counting model ek shabd peeche dekhta hai. Transformer apni context window ke har token ko ek saath peeche dekhta hai. Attention, jisse aap A8 mein mile, tay karta hai ki agle guess ke liye har pichhla token kitna maayne rakhta hai. Darjanon layers yahi dekhna dohraati hain.",
   "The training loop stays the same: guess, measure the loss, nudge the weights. Bigger models, more text and more computing lower the loss in a steady, predictable way. That pattern is a <strong>scaling law</strong>, and it is why labs keep building larger models.":
     "Training loop wahi rehta hai: guess, loss naapo, weights thoda badlo. Bade models, zyada text aur zyada computing loss ko ek pakke, andaaza lagaane laayak tareeke se ghatate hain. Yeh pattern <strong>scaling law</strong> hai, aur isi liye labs aur bade models banaate rehte hain.",
   "After pre-training: tuning and preferences":
@@ -1606,14 +1562,8 @@ Object.assign(window.HING = window.HING || {}, {
     "Training model ko aadatein deti hai: ek style, ek format, kab mana karna hai, ek patli si skill. Badalte facts ke liye unhe retrieval se context mein rakhiye.",
   "A strong answer names the kind of problem. Missing or changing facts point to retrieval. A steady format or tone points to tuning, and only after a better prompt failed. Cost or speed at scale points to distillation.":
     "Achha jawaab problem ki kism ka naam leta hai. Gayab ya badalte facts retrieval ki taraf ishaara karte hain. Pakka format ya lehja tuning ki taraf, aur woh bhi behtar prompt fail hone ke baad. Bade scale par kharch ya speed distillation ki taraf.",
-  "To sum up. A language model is trained to guess the next token, and its training loss measures how surprised it was. Gradient descent lowers that loss in small steps, and scaling laws say more data and computing lower it further. Tuning and preference training then shape habits, not facts.":
-    "Saar mein. Language model ko agla token guess karne ke liye train kiya jaata hai, aur uska training loss naapta hai ki woh kitna chaunka. Gradient descent us loss ko chhote kadamon mein ghatata hai, aur scaling laws kehte hain ki zyada data aur computing use aur ghatate hain. Phir tuning aur preference training aadatein banaati hain, facts nahi.",
-  "Next, Chapter 22 picks a model for your project by testing it on your own cases.":
-    "Aage, Chapter 22 aapke project ke liye model chunta hai, use aapke apne cases par test karke.",
   "Write the training note for your project":
     "Apne project ka training note likhiye",
-  "Someone on your team will soon say “let us just fine-tune it”. In this chapter you trained a tiny model, read its training loss, and saw what each stage of training changes. Now write the one-page note that settles that conversation with evidence.":
-    "Aapki team mein koi jald kahega “chalo, bas fine-tune kar dete hain”. Is chapter mein aapne ek chhota model train kiya, uska training loss padha, aur dekha ki training ka har stage kya badalta hai. Ab ek page ka note likhiye jo us baatcheet ko saboot ke saath suljhaaye.",
   "Use the cells in this chapter, and write the note in the notes box below.":
     "Is chapter ke cells use kijiye, aur note neeche ke notes box mein likhiye.",
   "Run the counting model on ten sentences from your own project, made up and free of real personal details.":
@@ -1636,8 +1586,6 @@ Object.assign(window.HING = window.HING || {}, {
     "Pehle-aur-baad ka ek test jo aapki answer key use karta hai.",
   "GPUs and serving: the machine that runs the model":
     "GPUs aur serving: woh machine jo model chalati hai",
-  "Every answer a model gives is maths done on a GPU, a chip built to do thousands of small sums at once. You will see why its memory speed, more than its maths speed, sets how fast tokens come out. Then you will work out what a model needs to run, and what each answer costs if you host it yourself.":
-    "Model ka har jawaab GPU par hua ganit hai, ek aisi chip jo ek saath hazaaron chhote hisaab karne ke liye bani hai. Aap dekhenge ki tokens kitni tez nikalte hain, yeh uske ganit ki speed se zyada uski memory ki speed tay karti hai. Phir aap nikaalenge ki model chalaane ke liye kya chahiye, aur khud host karne par har jawaab ka kharch kya hai.",
   "Run the serving calculator for an 8-billion-weight model on one GPU, and read the tokens per second it predicts.":
     "8 billion weights wale model ke liye ek GPU par serving calculator chalaiye, aur woh jitne tokens per second batata hai, padhiye.",
   "Change the bits per weight, the number of users and the context length. Note what fits in memory and what each change does to speed and cost.":
@@ -1662,8 +1610,6 @@ Object.assign(window.HING = window.HING || {}, {
     "Graphics processing unit: hazaaron chhote cores wali chip jo saath-saath hisaab karte hain. Yeh games ke liye bani thi, aur AI ke liye theek baithti hai kyunki model zyada tar numbers ki badi tables ka guna karta hai.",
   "Memory bandwidth":
     "Memory bandwidth",
-  "How many bytes per second the GPU can move from its memory to its cores. When a model writes tokens one at a time, this is usually the speed limit, like a kitchen with fast cooks and a narrow pantry door.":
-    "GPU apni memory se apne cores tak har second kitne bytes pahuncha sakta hai. Jab model ek-ek token likhta hai, tab aksar yahi speed ki seema hoti hai, jaise tez rasoiye aur sankra bhandaar ka darwaaza.",
   "Quantisation":
     "Quantisation",
   "Storing each weight in fewer bits, such as 8 or 4 instead of 16. The model needs less memory and runs faster, and may lose a little quality, which you test.":
@@ -1686,14 +1632,8 @@ Object.assign(window.HING = window.HING || {}, {
     "Agar hum model ko quantise karein, to kaun sa test dikhata hai ki woh ab bhi kaafi achha hai?",
   "You need only the Python cell in this chapter. It does arithmetic, so it runs with no key and no internet.":
     "Aapko sirf is chapter ka Python cell chahiye. Woh sirf hisaab karta hai, isliye bina key aur bina internet chalta hai.",
-  "In Chapter 22 you chose a model by testing it on your own cases. Somebody has to run that model. If you call an API, the provider runs it. If you host an open-weight model, you do. Either way, one kind of chip decides how fast and how dear each answer is.":
-    "Chapter 22 mein aapne model ko apne cases par test karke chuna. Us model ko kisi ko chalaana padta hai. API call karte hain to provider chalata hai. Open-weight model host karte hain to aap. Dono taraf, ek hi tarah ki chip tay karti hai ki har jawaab kitna tez aur kitna mehnga hai.",
   "Why AI runs on GPUs":
     "AI GPUs par kyun chalta hai",
-  "A CPU, the main chip in a laptop, has a few strong cores that do hard tasks one after another. A <strong>GPU</strong> has thousands of small cores that do simple sums side by side. Writing one token means multiplying the input by every weight in the model: billions of small sums, all at once. That job suits a GPU.":
-    "CPU, laptop ki mukhya chip, mein kuch taaqatwar cores hote hain jo mushkil kaam ek ke baad ek karte hain. <strong>GPU</strong> mein hazaaron chhote cores hote hain jo aasaan hisaab saath-saath karte hain. Ek token likhne ka matlab hai input ko model ke har weight se guna karna: arabon chhote hisaab, sab ek saath. Yeh kaam GPU ke liye bana hai.",
-  "<strong>Streaming multiprocessors (SMs).</strong> The GPU’s workshops. An H100 has 132 of them. Each runs many small tasks at once, in groups of 32 called warps.":
-    "<strong>Streaming multiprocessors (SMs).</strong> GPU ki workshops. H100 mein aise 132 hain. Har ek ek saath kai chhote kaam chalata hai, 32 ke groups mein jinhe warps kehte hain.",
   "<strong>Tensor Cores.</strong> Parts inside each SM built only to multiply small tables of numbers. Most AI maths runs here.":
     "<strong>Tensor Cores.</strong> Har SM ke andar ke hisse jo sirf numbers ki chhoti tables ka guna karne ke liye bane hain. AI ka zyada tar ganit yahin chalta hai.",
   "<strong>High-bandwidth memory (HBM).</strong> The GPU’s own memory, packed next to the chip. The weights must sit here, so its size, often 80 GB, limits which models fit.":
@@ -1702,10 +1642,6 @@ Object.assign(window.HING = window.HING || {}, {
     "<strong>GPUs ke beech ka link.</strong> Jo model ek GPU ke liye bahut bada ho, use kai GPUs mein baanta jaata hai, jo NVLink jaise tez link se jude hote hain.",
   "A model is a very large table of numbers. Serving it means moving those numbers to the GPU’s cores, again and again, as fast as the memory allows.":
     "Model numbers ki ek bahut badi table hai. Use serve karne ka matlab hai un numbers ko GPU ke cores tak baar-baar pahunchaana, jitni tez memory pahuncha sake.",
-  "The pantry door: why writing tokens is slow":
-    "Bhandaar ka darwaaza: tokens likhna dheema kyun hai",
-  "A GPU has two speeds. One is how fast its cores do sums, counted in FLOPS, floating-point operations per second. The other is its <strong>memory bandwidth</strong>: how fast it moves bytes from memory to those cores.":
-    "GPU ki do speeds hoti hain. Ek yeh ki uske cores kitni tez hisaab karte hain, jise FLOPS mein ginte hain, yaani har second floating-point operations. Doosri uski <strong>memory bandwidth</strong> hai: woh memory se un cores tak bytes kitni tez pahunchaata hai.",
   "An example. A model with 8 billion weights at 16 bits, 2 bytes each, is 16 GB. An H100 moves about 3.35 TB a second. So it can write at most about 3,350 ÷ 16 ≈ 209 tokens a second for one user. Real systems reach about half to three quarters of that.":
     "Ek example. 8 billion weights wala model 16 bits par, yaani har weight 2 bytes, 16 GB ka hai. H100 har second lagbhag 3.35 TB pahunchaata hai. Isliye woh ek user ke liye zyada se zyada lagbhag 3,350 ÷ 16 ≈ 209 tokens per second likh sakta hai. Asli systems iske lagbhag aadhe se teen-chauthaai tak pahunchte hain.",
   "About the same, or 32 times slower?":
@@ -1716,8 +1652,6 @@ Object.assign(window.HING = window.HING || {}, {
     "Isi liye <strong>batching</strong> maayne rakhti hai. Serving software requests ko group karta hai taaki weights ka ek baar padhna sabko serve kar de. Ek had tak, zyada users se samay thoda hi badhta hai, isliye kul tokens per second lagbhag users ke saath-saath badhte hain.",
   "Will it fit? Memory for weights and notes":
     "Kya fit hoga? Weights aur notes ke liye memory",
-  "The weights must fit in GPU memory: the number of weights times the bytes for each. At 16 bits, 70 billion weights need about 140 GB, more than one 80 GB GPU holds. At 4 bits they need about 35 GB, and they fit.":
-    "Weights GPU memory mein fit hone chahiye: weights ki ginti guna har weight ke bytes. 16 bits par 70 billion weights ko lagbhag 140 GB chahiye, ek 80 GB GPU se zyada. 4 bits par unhe lagbhag 35 GB chahiye, aur woh fit ho jaate hain.",
   "Fewer bits per weight is <strong>quantisation</strong>. It cuts memory and raises speed, because there are fewer bytes to move. It can cost some quality, so rerun your test set from Chapter 22 before you trust it.":
     "Har weight ke liye kam bits <strong>quantisation</strong> hai. Isse memory ghat’ti hai aur speed badhti hai, kyunki pahunchaane ko kam bytes hote hain. Isse kuch quality ja sakti hai, isliye bharosa karne se pehle Chapter 22 ka apna test set dobara chalaiye.",
   "The model also keeps notes on every token it has already read, the <strong>KV cache</strong>. They grow with the context length and with the number of users at once. Long contexts for many users can need more memory than the weights do.":
@@ -1736,8 +1670,6 @@ Object.assign(window.HING = window.HING || {}, {
     "Serving calculator chalaiye",
   "Host it or call an API?":
     "Khud host karein ya API call karein?",
-  "Now the money. A GPU is rented by the hour, busy or not. An API charges per token. So the deciding number is how busy you can keep the GPU.":
-    "Ab paise ki baat. GPU ghante ke hisaab se kiraye par milta hai, chaahe busy ho ya nahi. API har token ka paisa leta hai. Isliye faisla karne wala number yeh hai ki aap GPU ko kitna busy rakh sakte hain.",
   "When the GPU is always busy, hosting costs about the price per hour ÷ (tokens per second × 3,600) × 1,000,000 per million tokens. Divide that by the share of the hour it is really busy. A few minutes of use an hour makes the API the cheaper choice, because you pay for the idle time too.":
     "Jab GPU hamesha busy ho, to host karne ka kharch har million tokens par lagbhag ghante ka daam ÷ (tokens per second × 3,600) × 1,000,000 hai. Use us hisse se bhaag dijiye jitna ghanta woh sach mein busy rehta hai. Ghante mein kuch minute ka use API ko sasta bana deta hai, kyunki aap khaali samay ka bhi paisa dete hain.",
   "For small open-weight models, API prices are often only a few rupees per million tokens. Providers keep their GPUs full with many customers, which one team rarely can. Hosting wins when your traffic is steady and large, when data must stay inside, or when you need a model nobody sells.":
@@ -1798,12 +1730,8 @@ Object.assign(window.HING = window.HING || {}, {
     "Cloud ki price lists",
   "The H100 figures, about 3.35 TB a second and 80 GB, are from NVIDIA’s data sheet. Newer GPUs move more bytes a second, and the method stays the same.":
     "H100 ke aankde, lagbhag 3.35 TB per second aur 80 GB, NVIDIA ki data sheet se hain. Naye GPUs har second zyada bytes pahunchaate hain, aur tareeka wahi rehta hai.",
-  "Next, Chapter 23 decides what goes into the model’s context window on each request.":
-    "Aage, Chapter 23 tay karta hai ki har request par model ki context window mein kya jaata hai.",
   "Write the serving estimate":
     "Serving estimate likhiye",
-  "Your team will be asked whether to keep paying an API or to run a model yourselves. In this chapter you saw why memory sets the speed, what fits on a GPU, and how idle hours change the cost. Now put your own project’s numbers on one page.":
-    "Aapki team se poocha jaayega ki API ka paisa dete rahein ya khud model chalaayein. Is chapter mein aapne dekha ki speed memory kyun tay karti hai, GPU par kya fit hota hai, aur khaali ghante kharch kaise badalte hain. Ab apne project ke numbers ek page par rakhiye.",
   "Use the calculator cell in this chapter, and write the estimate in the notes box below.":
     "Is chapter ka calculator cell use kijiye, aur estimate neeche ke notes box mein likhiye.",
   "Write down your traffic: requests a day, tokens in and out for each, and the busiest hour.":
@@ -1826,8 +1754,6 @@ Object.assign(window.HING = window.HING || {}, {
     "Ek salah jo faisla karne wale number ka naam leti hai.",
   "Build an agent from scratch: the loop in plain Python":
     "Agent shuru se banaiye: saade Python mein loop",
-  "An agent is a loop you can write yourself in about forty lines. It asks the model for the next action, checks it against your rules, runs the tool, notes what happened, and stops on time. You will build one in plain Python with a stand-in model, so it runs with no key. Then you will add memory, a check before the answer and a second agent.":
-    "Agent ek loop hai jo aap khud lagbhag chaalees lines mein likh sakte hain. Woh model se agla action poochta hai, use aapke niyamon se jaanchta hai, tool chalaata hai, jo hua use likhta hai, aur samay par rukta hai. Aap ise saade Python mein ek stand-in model ke saath banayenge, taaki yeh bina key chale. Phir aap memory, jawaab se pehle ek jaanch aur ek doosra agent jodenge.",
   "Run the forty-line agent and read its steps one by one.":
     "Chaalees lines wala agent chalaiye aur uske steps ek-ek karke padhiye.",
   "Add a notebook of lessons from earlier tasks, a check before the answer, and an orchestrator that hands work to workers.":
@@ -1872,8 +1798,6 @@ Object.assign(window.HING = window.HING || {}, {
     "Ek kaam mein average kitni model calls lagti hain, aur zyada se zyada kitni lag sakti hain?",
   "The cells use a stand-in model: a few lines that pick actions by rule, so everything runs with no key and no internet. Run the cells in order, because later cells use the loop from the first. In the capstone you swap in a real model.":
     "Cells ek stand-in model use karte hain: kuch lines jo niyam se action chunti hain, isliye sab kuch bina key aur bina internet chalta hai. Cells kram se chalaiye, kyunki baad ke cells pehle wala loop use karte hain. Capstone mein aap asli model lagaate hain.",
-  "In Chapter 26 you drew the agent loop and set its limits. Libraries such as LangGraph hide that loop inside their own code. In this chapter you write it yourself, so you know what any framework is doing for you.":
-    "Chapter 26 mein aapne agent loop banaya aur uski seemaayein tay keen. LangGraph jaisi libraries us loop ko apne code ke andar chhupa leti hain. Is chapter mein aap use khud likhte hain, taaki aapko pata ho ki koi bhi framework aapke liye kya kar raha hai.",
   "The loop in forty lines":
     "Chaalees lines mein loop",
   "An agent needs four parts: a model that picks the next action, a <strong>tool registry</strong> of what it may call, a record of what has happened, and rules for when to stop. The model never runs a tool itself. It only says which tool it wants, in JSON, and your code decides whether to run it.":
@@ -1910,8 +1834,6 @@ Object.assign(window.HING = window.HING || {}, {
     "Ise jaan-boojhkar todiye",
   "Memory: short-term and long-term":
     "Memory: short-term aur long-term",
-  "The record of steps is the agent’s short-term memory: everything that happened in this task. A real model reads it again on every step, so a long task gets slower and dearer with each step. That is the context rot from Chapter 23.":
-    "Steps ka record agent ki short-term memory hai: is kaam mein jo kuch hua. Asli model har step par use dobara padhta hai, isliye lamba kaam har step ke saath dheema aur mehnga hota jaata hai. Yahi Chapter 23 ka context rot hai.",
   "<strong>Agent memory</strong> can also last between tasks. The simplest kind is a notebook: after a task, save one lesson; before a new task, fetch the lessons that share words with it. Real systems fetch by meaning with embeddings, from Chapter 5.":
     "<strong>Agent memory</strong> kaamon ke beech bhi tik sakti hai. Sabse aasaan kism ek notebook hai: kaam ke baad ek sabak save kijiye; naye kaam se pehle woh sabak laaiye jo usse shabd share karte hain. Asli systems Chapter 5 ke embeddings se matlab ke hisaab se laate hain.",
   "Run the cell. It saves three lessons, then fetches the two that best match a new task.":
@@ -1930,10 +1852,6 @@ Object.assign(window.HING = window.HING || {}, {
     "Agent ko ek notebook dijiye",
   "A check before the answer, and a team of agents":
     "Jawaab se pehle jaanch, aur agents ki team",
-  "<strong>Reflection</strong> adds one step before the answer: check the draft against rules. In the cell below the check is a line of code that rejects any run of five digits. A second model could check instead, which costs a call and catches other kinds of mistake.":
-    "<strong>Reflection</strong> jawaab se pehle ek step jodta hai: draft ko niyamon se jaanchiye. Neeche ke cell mein jaanch code ki ek line hai jo paanch ankon ki kisi bhi lagaataar line ko rad karti hai. Iski jagah ek doosra model jaanch sakta hai, jiski ek call lagti hai aur jo doosri tarah ki galtiyaan pakadta hai.",
-  "An orchestrator, from the table in Chapter 26, splits a task and hands the parts to workers. Here it gives each message in an inbox to its own worker agent, checks each answer, and counts every call to the model.":
-    "Orchestrator, Chapter 26 ki table se, kaam ko baant kar hisse workers ko deta hai. Yahan woh inbox ke har message ko uske apne worker agent ko deta hai, har jawaab jaanchta hai, aur model ki har call ginta hai.",
   "Run the cell. Three messages go to three workers, and every answer passes the check before it is kept.":
     "Cell chalaiye. Teen messages teen workers ke paas jaate hain, aur har jawaab rakhne se pehle jaanch se guzarta hai.",
   "The three answers come back masked, or unchanged when there was nothing to mask, and the model was called 8 times: three, two and three. One agent on one message took three calls. Every worker, check or extra step adds to that count.":
@@ -1948,12 +1866,8 @@ Object.assign(window.HING = window.HING || {}, {
     "Har extra step aur har extra agent ek aur call hai jiska paisa dena hai, aur fail hone ki ek aur jagah. Use tabhi rakhiye jab aapka test set dikhaaye ki woh madad karta hai.",
   "A strong answer names the limit that stopped each run: finish, a refusal, or the step budget. If a run stopped on the budget, the stand-in looped. A real model can do the same, which is why the budget exists.":
     "Achha jawaab us seema ka naam leta hai jisne har run roka: finish, inkaar, ya step budget. Agar koi run budget par ruka, to stand-in loop mein phansa tha. Asli model bhi aisa kar sakta hai, isi liye budget hai.",
-  "Next, Chapter 27 shows a standard way to connect an agent to tools, like one plug shape that fits every socket.":
-    "Aage, Chapter 27 agent ko tools se jodne ka ek standard tareeka dikhata hai, jaise ek plug ka shape jo har socket mein fit ho.",
   "Swap in a real model, and measure what it adds":
     "Asli model lagaaiye, aur naapiye ki woh kya jodta hai",
-  "The stand-in picks actions by rule, so it never surprises you. A real model picks by judgement, so it can be smarter and also stranger. In this chapter you wrote the loop, its tool registry, its memory and its check. Now keep that loop exactly as it is and change only the model.":
-    "Stand-in niyam se action chunta hai, isliye woh kabhi chaunkaata nahi. Asli model samajh se chunta hai, isliye woh zyada samajhdaar bhi ho sakta hai aur zyada ajeeb bhi. Is chapter mein aapne loop, uski tool registry, memory aur jaanch likhi. Ab us loop ko bilkul waisa hi rakhiye aur sirf model badaliye.",
   "Use the first cell of this chapter with the model you connected in Chapter 1. Write your results in the notes box below.":
     "Is chapter ka pehla cell Chapter 1 mein connect kiye model ke saath use kijiye. Apne nateeje neeche ke notes box mein likhiye.",
   "Write a function with the same inputs as stand_in_model that sends the goal, the tool list and the record so far to your model, and asks for one JSON action.":
@@ -1974,8 +1888,6 @@ Object.assign(window.HING = window.HING || {}, {
     "Har run ke steps, inkaar, rukna aur sahi-galat.",
   "A paragraph that says whether the real model earns its cost, with numbers.":
     "Ek paragraph jo numbers ke saath bataye ki asli model apna kharch kamaata hai ya nahi.",
-  "This stand-in misbehaves: it asks for a tool it may not use, answers in plain text, calls a tool with an input missing, then repeats the same call for ever. Run it and watch each limit act.":
-    "Yeh stand-in jaan-boojh kar galat karta hai: aisa tool maangta hai jo use nahi milna chahiye, saadi bhasha mein jawab deta hai, ek input chhod kar tool bulata hai, phir wahi call hamesha dohraata hai. Chalaiye aur har seema ko kaam karte dekhiye.",
   "Step 1 refuses send_email. Step 2 finds no JSON and asks again. Step 3 calls mask without the values, and the error goes into the record instead of stopping the run. Steps 4 and 5 repeat find_pii, and the step budget ends the run with no answer. Without the budget, this loop would run until someone noticed the bill.":
     "Step 1 send_email ko mana karta hai. Step 2 ko JSON nahi milta to woh dobara poochhta hai. Step 3 values ke bina mask bulata hai, aur error run rokne ki jagah record mein jaata hai. Steps 4 aur 5 find_pii dohraate hain, aur step budget run ko bina jawab ke khatam karta hai. Budget ke bina yeh loop tab tak chalta jab tak koi bill na dekh leta.",
   "A step says mask failed":
@@ -1988,8 +1900,6 @@ Object.assign(window.HING = window.HING || {}, {
     "Kharab run se save hua sabak baad mein ek kharab instruction ban jaata hai. Usse bhi bura, web page ya email se copy kiya text kisi attacker ka hukm le kar aa sakta hai. Ek baar save hone par woh har agle task mein laut aata hai. Ise memory poisoning kehte hain. Sirf wahi save kijiye jo kisi insaan ne kaha ya manzoor kiya, uski taareekh aur task saath rakhiye, aur notebook jo lautaye use jaankari maaniye, hukm nahi.",
   "A check helps only when it has something to check against. Asked only “is this good?”, a model mostly approves its own work. So write the rule down: in code where you can, and as a rubric for a second model where you cannot.":
     "Jaanch tabhi kaam aati hai jab uske paas milaane ko kuch ho. Sirf “kya yeh achha hai?” poochhne par model zyaadatar apna hi kaam theek bata deta hai. Isliye niyam likh dijiye: jahan ho sake code mein, aur jahan na ho sake wahan doosre model ke liye ek rubric ke roop mein.",
-  "To sum up. An agent is a loop. It runs an action only if it is in the tool registry, notes what happened, errors included, and stops on finish or on the step budget. Agent memory is the record of this task plus lessons kept for later, and the lessons need guarding against memory poisoning. Reflection and extra agents can help, and each adds calls you pay for.":
-    "Saar mein. Agent ek loop hai. Woh koi action tabhi chalata hai jab woh tool registry mein ho, jo hua use errors samet likhta hai, aur finish par ya step budget khatam hone par rukta hai. Agent memory is task ka record hai aur baad ke liye rakhe sabak bhi, aur sabakon ko memory poisoning se bachana padta hai. Reflection aur extra agents madad kar sakte hain, aur har ek ke calls ka paisa lagta hai.",
   "Memory poisoning":
     "Memory poisoning",
   "An attack that plants an instruction in an agent’s long-term memory, so it comes back in every later task. Save only what a person stated or approved, with where it came from.":
@@ -1998,14 +1908,10 @@ Object.assign(window.HING = window.HING || {}, {
     "Jab model likhta hai, to har naye token ko har weight ek baar chahiye, aur har ek ke saath bas thode se hisaab. Isliye cores memory ka intezaar karte baithe rehte hain, aur engineers is kaam ko memory-bound kehte hain. Ek user ke liye ek seedhi upari seema hai: tokens prati second ≈ memory bandwidth ÷ weights ka size bytes mein.",
   "Reading your prompt is different. The model takes in all the prompt’s tokens at once, so it does many sums for each byte it fetches, and the cores become the limit: the job is compute-bound. This phase is called prefill, and it sets the time to first token from Chapter 11.5. Writing the answer one token at a time is called decode, and it sets the time per token.":
     "Aapka prompt padhna alag hai. Model prompt ke saare tokens ek saath leta hai, isliye har laaye gaye byte par bahut hisaab karta hai, aur cores seema ban jaate hain: kaam compute-bound hai. Is hisse ko prefill kehte hain, aur yeh Chapter 11.5 ka time to first token tay karta hai. Jawab ek-ek token likhna decode kehlaata hai, aur yeh har token ka samay tay karta hai.",
-  "Be careful with the word busy. The utilisation figure in nvidia-smi counts the time when any work runs on the GPU, not how much of the GPU does it. A job that uses one of an H100’s 132 workshops can still show 100%. For cost, count the tokens served in an hour instead.":
-    "“Busy” shabd se saavdhaan rahiye. nvidia-smi ka utilisation figure woh samay ginta hai jab GPU par koi bhi kaam chal raha ho, yeh nahi ki GPU ka kitna hissa kaam kar raha hai. H100 ke 132 workshops mein se sirf ek use karne wala kaam bhi 100% dikha sakta hai. Kharch ke liye, iske bajaye ek ghante mein serve hue tokens giniye.",
   "<strong>Speculative decoding</strong> lets a small model draft a few tokens and the big model check them all in one pass. When the drafts are right, one read of the weights gives several tokens, so answers arrive sooner.":
     "<strong>Speculative decoding</strong> mein ek chhota model kuch tokens ka draft banata hai aur bada model unhe ek hi baar mein jaanch leta hai. Jab draft sahi hote hain, to weights ke ek baar padhne se kai tokens milte hain, isliye jawab jaldi aate hain.",
   "NVIDIA’s platform for programming its GPUs: the language, the libraries and the drivers":
     "NVIDIA ka apne GPUs ki programming ka platform: bhasha, libraries aur drivers",
-  "How many groups of threads (warps) each workshop keeps running, against the most it can hold":
-    "Har workshop threads ke kitne groups (warps) chalaata rehta hai, jitne woh zyada se zyada rakh sakta hai unke muqable",
   "Memory-bound, compute-bound":
     "Memory-bound, compute-bound",
   "Which limit a job hits first: moving bytes, or doing sums. Writing tokens is usually memory-bound; reading the prompt, compute-bound":
@@ -2030,8 +1936,6 @@ Object.assign(window.HING = window.HING || {}, {
     "Har nudge ka size learning rate hai, training ki sabse zaroori setting. Bahut bada ho, to weights jawab ke paar kood jaate hain, jaisa cell ke neeche ki chetavani kehti hai. Bahut chhota ho, to training reengti hai. Bade models Adam use karte hain, ek tareeka jo training ke dauraan har weight ke liye alag step size tay karta hai.",
   "Agent UX: showing the work, approvals, undo and background runs":
     "Agent UX: kaam dikhana, approvals, undo aur background runs",
-  "An agent works for minutes, changes things and may finish while you are away. A chat box was not built for that. People need to see each step, say yes before anything that cannot be undone, take back what can be, and hear when the agent needs them. You will turn an agent’s record into a screen that does all four.":
-    "Agent minuton tak kaam karta hai, cheezein badalta hai, aur shaayad tab khatam kare jab aap wahan na hon. Chat box iske liye nahi bana tha. Logon ko har step dekhna hai, jo palat na sake usse pehle haan kehna hai, jo palat sake use waapas lena hai, aur jab agent ko unki zaroorat ho tab pata chalna hai. Aap ek agent ke record ko aisi screen mein badlenge jo yeh chaaron kaam kare.",
   "Run the cell and read an agent’s record as four plain lines, one of them waiting for you.":
     "Cell chalaiye aur agent ke record ko chaar seedhi lines mein padhiye, jinmein se ek aapka intezaar kar rahi hai.",
   "Sort every action by whether it can be undone, decide what the screen does for each, and plan the notices for a run that finishes later.":
@@ -2088,16 +1992,10 @@ Object.assign(window.HING = window.HING || {}, {
     "Jab agent ke lambe kaam ko faisla chahiye, to insaan ko kaise pata chalta hai, aur agar koi jawaab na de to kya hota hai?",
   "The cell uses a record like the one your Chapter 26.5 agent keeps, so it runs with no key and no internet. This chapter does not change what the agent does. It changes what people see while it works, and what they can stop or take back.":
     "Cell waisa hi record use karta hai jaisa aapka Chapter 26.5 wala agent rakhta hai, isliye yeh bina key aur bina internet ke chalta hai. Yeh chapter agent ka kaam nahi badalta. Yeh badalta hai ki uske kaam karte waqt log kya dekhte hain, aur kya rok ya waapas le sakte hain.",
-  "In Chapter 26.5 the agent printed its steps for you, the builder. Now think of a support team that works beside it. They do not read JSON. They need to know three things: what the agent did, what it is about to do, and how to take something back.":
-    "Chapter 26.5 mein agent ne apne steps aapke liye chhaape, banaane wale ke liye. Ab ek support team ke baare mein sochiye jo uske saath kaam karti hai. Woh JSON nahi padhte. Unhe teen baatein jaanni hain: agent ne kya kiya, woh kya karne wala hai, aur kisi cheez ko waapas kaise lein.",
-  "A chat box was built for a reply that comes in seconds. An agent can work for minutes, touch three systems and finish while you are at lunch. Its screen has to do more.":
-    "Chat box us jawaab ke liye bana tha jo kuch second mein aata hai. Agent minuton tak kaam kar sakta hai, teen systems ko chhoo sakta hai, aur tab khatam kar sakta hai jab aap lunch par hon. Uski screen ko zyaada karna hota hai.",
   "Show the work as it happens":
     "Kaam ko hote hue dikhaiye",
   "A raw record is accurate and unreadable: JSON, timings and the same call three times. A single “Done” hides too much. If the agent also sent a message, that was the one line the person needed to see.":
     "Kachcha record sahi hai par padhne laayak nahi: JSON, timings aur ek hi call teen baar. Akela “Done” bahut kuch chhupa leta hai. Agar agent ne ek message bhi bheja tha, to wahi woh ek line thi jo insaan ko dekhni thi.",
-  "A <strong>step view</strong> sits between the two. It shows one plain line per step, as the step happens, like a courier app that tracks a parcel: packed, shipped, out for delivery. The raw details stay one click away, for whoever needs to check.":
-    "<strong>Step view</strong> in dono ke beech mein hai. Yeh har step ki ek seedhi line dikhata hai, jaise hi step hota hai, jaise courier app parcel ko track karta hai: pack hua, nikla, delivery ke liye raaste mein. Kachchi details ek click door rehti hain, jise jaanchna ho uske liye.",
   "<strong>One plain line per step.</strong> “Hid two numbers”, not <code>mask(text=…)</code>.":
     "<strong>Har step ki ek seedhi line.</strong> “Do numbers chhupaaye”, <code>mask(text=…)</code> nahi.",
   "<strong>Group the dull steps.</strong> Five lookups can be one line: “Read 5 tickets”.":
@@ -2112,8 +2010,6 @@ Object.assign(window.HING = window.HING || {}, {
     "Step view do sawaalon ka jawaab second mein deta hai: isne kya badla, aur kahan galti hui? Har badlaav ki apni line hoti hai.",
   "Ask before what cannot be undone, and make the rest undoable":
     "Jo palat na sake usse pehle poochhiye, baaki ko palatne laayak banaiye",
-  "In Chapter 26 a person approved, edited or rejected an agent’s plan. Ask too often, though, and people stop reading. They press Approve the way you tick “I agree” on a long page. So ask less, and ask only where it matters.":
-    "Chapter 26 mein ek insaan ne agent ka plan approve, edit ya reject kiya. Lekin baar-baar poochhiye, to log padhna band kar dete hain. Woh Approve waise hi dabaate hain jaise aap lambe panne par “I agree” par tick karte hain. Isliye kam poochhiye, aur sirf wahan jahan zaroori ho.",
   "The test is undo. Some actions can be put back exactly, like an edit to a note. Some can be reversed for a while, like a refund. Some can never be taken back, like a message that has reached a customer.":
     "Kasauti undo hai. Kuch actions bilkul waapas rakhe ja sakte hain, jaise note mein badlaav. Kuch kuch der tak palte ja sakte hain, jaise refund. Kuch kabhi waapas nahi liye ja sakte, jaise customer tak pahuncha message.",
   "Kind of action":
@@ -2138,8 +2034,6 @@ Object.assign(window.HING = window.HING || {}, {
     "Message bhejna, data mitaana, publish karna",
   "Always ask first, and show exactly what will go out":
     "Hamesha pehle poochhiye, aur theek wahi dikhaiye jo bahar jaayega",
-  "The time in which an action can still be taken back is its <strong>undo window</strong>. Think of the minute a food app gives you to cancel an order, before the kitchen starts cooking. An action with an undo window can run and offer undo. An action without one waits for a yes.":
-    "Jis samay tak koi action abhi bhi waapas liya ja sakta hai, woh uski <strong>undo window</strong> hai. Us ek minute ke baare mein sochiye jo food app order cancel karne ke liye deta hai, kitchen mein khaana banna shuru hone se pehle. Jis action ki undo window ho, woh chal sakta hai aur undo de sakta hai. Jiski na ho, woh haan ka intezaar karta hai.",
   "The approval card must show the action itself: the exact message, the amount, and who receives it. Do not show the model’s own summary of it. A summary can sound fine while the action is wrong.":
     "Approval card par khud action dikhna chahiye: theek wahi message, rakam, aur kise milega. Model ka apna saaraansh na dikhaiye. Saaraansh theek lag sakta hai jabki action galat ho.",
   "Ask first, or act and offer undo?":
@@ -2162,8 +2056,6 @@ Object.assign(window.HING = window.HING || {}, {
     "send_reply NEEDS_YES se UNDO_SECONDS mein chala gaya hai. Ab screen ek aise message par undo deti hai jo waapas nahi aa sakta. Use waapas rakhiye.",
   "Work that finishes later":
     "Woh kaam jo baad mein khatam hota hai",
-  "Some tasks take an hour: checking last night’s tickets, or writing a weekly report. Nobody watches a screen for an hour. A <strong>background run</strong> keeps going after the person leaves, and reports back when it finishes, fails or needs a decision.":
-    "Kuch kaam ek ghanta lete hain: pichhli raat ke tickets jaanchna, ya hafte ki report likhna. Koi ek ghanta screen nahi dekhta. <strong>Background run</strong> insaan ke jaane ke baad bhi chalta rehta hai, aur tab batata hai jab khatam ho, fail ho ya use faisla chahiye.",
   "It goes wrong in two ways. Too quiet: the agent has waited since morning for a yes that nobody saw. Too loud: a notice for every step, so people mute it within a week, and then miss the one that mattered.":
     "Yeh do tarah se bigadta hai. Bahut chup: agent subah se ek aise haan ka intezaar kar raha hai jo kisi ne dekha hi nahi. Bahut shor: har step par notice, isliye log hafte bhar mein use mute kar dete hain, aur phir woh ek notice chook jaate hain jo zaroori tha.",
   "<strong>A status page</strong> where anyone can see what is running, what is done and what waits.":
@@ -2178,16 +2070,12 @@ Object.assign(window.HING = window.HING || {}, {
     "Logon ko tab bataiye jab unhe kuch karna ho, aur sirf tabhi. Jo run aise haan ka intezaar kare jise koi nahi dekhta, woh utna hi atka hai jitna crash hua run.",
   "When the answer is not text":
     "Jab jawaab text na ho",
-  "Ask about order 1042, and a card with the items and a Return button can be clearer than a paragraph. When a model chooses screen parts like these, it is called <strong>generative UI</strong>.":
-    "Order 1042 ke baare mein poochhiye, to items aur Return button wala card ek paragraph se zyaada saaf ho sakta hai. Jab model aise screen ke hisse chunta hai, to use <strong>generative UI</strong> kehte hain.",
   "The safe way: the model picks only from parts your code has built, such as a card, a table or a button, and fills in their fields. Your code checks every field, and a button’s action must be on an allowed list. If the check fails, show plain text. Never let the model write the page itself, because a customer’s text could then become code on your screen.":
     "Surakshit tareeka: model sirf un hisson mein se chunta hai jo aapke code ne banaaye hain, jaise card, table ya button, aur unke fields bharta hai. Aapka code har field jaanchta hai, aur button ka action ek manzoor list mein hona chahiye. Jaanch fail ho to saada text dikhaiye. Model ko page khud likhne kabhi na dijiye, kyunki tab customer ka text aapki screen par code ban sakta hai.",
   "A strong answer asks first only for what cannot be taken back, and puts the exact text or amount on that card. It never offers undo on a sent message. Its one notice names the decision, the deadline, and what happens if nobody answers.":
     "Achha jawaab pehle sirf usi ke liye poochhta hai jo waapas nahi liya ja sakta, aur us card par theek wahi text ya rakam rakhta hai. Woh bheje gaye message par kabhi undo nahi deta. Uska ek notice faisla, deadline, aur koi jawaab na de to kya hoga, yeh sab batata hai.",
   "Design the screen for your agent, and test it on a colleague":
     "Apne agent ki screen design kijiye, aur use ek saathi par aazmaaiye",
-  "A step view is good only if a busy person can read it. In this chapter you turned a record into plain lines, sorted actions by undo, and planned the notices for a run that finishes later. Now build that screen for your own agent, and watch someone use it.":
-    "Step view tabhi achha hai jab ek vyast insaan use padh sake. Is chapter mein aapne record ko seedhi lines mein badla, actions ko undo ke hisaab se chhaanta, aur baad mein khatam hone wale run ke notices ki yojana banaayi. Ab apne agent ke liye woh screen banaiye, aur kisi ko use istemaal karte dekhiye.",
   "Use your agent from Chapter 26.5, or its capstone version with a real model. Write your results in the notes box below.":
     "Chapter 26.5 wala apna agent use kijiye, ya asli model wala uska capstone version. Apne nateeje neeche ke notes box mein likhiye.",
   "List every action your agent can take, and mark each one: can be put back, reversed for a while, or never taken back.":
@@ -2208,10 +2096,6 @@ Object.assign(window.HING = window.HING || {}, {
     "Har us action ke liye approval card jo waapas nahi liya ja sakta.",
   "A notice plan, and one colleague’s time to read the step view.":
     "Ek notice plan, aur ek saathi ko step view padhne mein laga samay.",
-  "Next, Chapter 26.8 turns this loop’s record into a screen that people can read, approve and undo.":
-    "Aage, Chapter 26.8 is loop ke record ko aisi screen mein badalta hai jise log padh sakein, manzoor kar sakein aur undo kar sakein.",
-  "To sum up. An agent’s screen shows its work as a step view, with every change on its own line. Ask before any action that cannot be undone, and put the real text or amount on the card. Give the rest an undo window. A background run speaks up only when someone must act, and ends with a summary. With generative UI, a model picks from screen parts your code built and checks.":
-    "Saar mein. Agent ki screen uska kaam step view ki tarah dikhaati hai, har badlaav ki apni line ke saath. Jo action palat na sake usse pehle poochhiye, aur card par asli text ya rakam rakhiye. Baaki ko undo window dijiye. Background run tabhi bolta hai jab kisi ko kuch karna ho, aur ek saaraansh ke saath khatam hota hai. Generative UI mein model un screen hisson mein se chunta hai jo aapke code ne banaaye aur jaanche.",
   "The whole course":
     "Poora course",
   "Already a PM: the AI essentials":
@@ -2356,10 +2240,6 @@ Object.assign(window.HING = window.HING || {}, {
     "Agent ki commands kahan chalti hain: sandboxes aur permission modes",
   "ASI05 on that list is Unexpected Code Execution. Agents that write code or use a computer run commands, and a command can do anything the machine allows. So ask two questions, not one: which tools may the agent use, and where does its work run?":
     "Us list mein ASI05 hai Unexpected Code Execution. Code likhne wale ya computer chalaane wale agents commands chalaate hain, aur ek command woh sab kar sakti hai jo machine karne de. Isliye ek nahi, do sawaal poochhiye: agent kaun se tools use kar sakta hai, aur uska kaam kahan chalta hai?",
-  "A <strong>sandbox</strong> is a closed room for that work: a separate container or virtual machine with no secrets in it, no network unless the task needs one, and copies of the files instead of the originals. Think of a trainee who practises on a dummy ledger, not the bank’s books. If the agent is fooled, the damage stays in the room.":
-    "<strong>Sandbox</strong> us kaam ke liye ek band kamra hai: ek alag container ya virtual machine jismein koi secret nahi, network tabhi jab kaam ko chahiye, aur asli files ki jagah unki copies. Ek trainee sochiye jo bank ki kitaabon ki jagah ek nakli ledger par practice karta hai. Agar agent ko bevakoof banaya gaya, to nuksaan kamre ke andar hi rehta hai.",
-  "Inside the room, a <strong>permission mode</strong> decides what happens when the agent asks to act. Most agent tools give one of three answers for each kind of action.":
-    "Kamre ke andar, <strong>permission mode</strong> tay karta hai ki jab agent kuch karne ki maang kare to kya ho. Zyaadatar agent tools har tarah ke action ke liye teen mein se ek jawab dete hain.",
   "Answer":
     "Jawab",
   "Use it for":
@@ -2398,16 +2278,6 @@ Object.assign(window.HING = window.HING || {}, {
     "Injection bharose ki samasya hai: hukm kisne diya. Jailbreak policy ki samasya hai: model kya keh sakta hai. Content moderation dono par aakhri jaanch hai, aur har control ki tarah ise bhi ek test chahiye.",
   "garak (from NVIDIA) and PyRIT (from Microsoft) are open source. Llama Guard is Meta’s open safety classifier. Agent tools name their permission modes differently, but most offer allow, ask and deny.":
     "garak (NVIDIA ka) aur PyRIT (Microsoft ka) open source hain. Llama Guard Meta ka open safety classifier hai. Agent tools apne permission modes ke naam alag rakhte hain, par zyaadatar allow, ask aur deny dete hain.",
-  "To sum up: the model trusts everything it reads, so the system around it has to build the fence. Retrieved content is untrusted input. Give every agent only the tools it needs, run its work in a sandbox, and set what it may do without asking. Test for jailbreaks, moderate what goes in and out, and write a test next to every control, so your register holds evidence, not just good intentions.":
-    "Saar mein: model jo padhta hai sab par bharosa karta hai, isliye uske aas-paas ke system ko baad lagaani padti hai. Laaya gaya content bharose ke bina wala input hai. Har agent ko sirf zaroori tools dijiye, uska kaam sandbox mein chalaiye, aur tay kijiye ki woh bina poochhe kya kar sakta hai. Jailbreaks ke liye test kijiye, andar aur bahar jaane wale ko moderate kijiye, aur har control ke saath ek test likhiye, taaki aapke register mein saboot ho, sirf achhe iraade nahi.",
-  "Think of a trainee who practises on a dummy ledger, not the bank’s real books. A sandbox is a closed space where an agent’s commands run: a separate container or virtual machine with no secrets, little or no network, and copies of the files. If the agent is fooled, the damage stays inside.":
-    "Ek trainee sochiye jo bank ki asli kitaabon ki jagah ek nakli ledger par practice karta hai. Sandbox ek band jagah hai jahan agent ki commands chalti hain: ek alag container ya virtual machine, jismein koi secret nahi, network kam ya bilkul nahi, aur files ki copies. Agar agent ko bevakoof banaya gaya, to nuksaan andar hi rehta hai.",
-  "Think of a cheque book where small amounts need one signature, large ones need two, and some payees are blocked. A permission mode decides, for each kind of action an agent asks to take, whether it is allowed, waits for a person to approve it, or is denied.":
-    "Ek cheque book sochiye jismein chhoti rakam par ek signature lagta hai, badi par do, aur kuch logon ko paisa bhejna mana hai. Permission mode har us tarah ke action ke liye, jo agent karna chahe, tay karta hai ki woh allowed hai, kisi insaan ki manzoori ka intezaar kare, ya mana hai.",
-  "Think of a customer who sweet-talks a clerk into breaking a rule. A jailbreak is a request that talks a model out of its own safety rules, through role-play, a story inside a story or many fake examples. It comes from the person typing, unlike prompt injection, which hides in fetched data.":
-    "Ek customer sochiye jo meethi baaton se clerk se niyam tudwa leta hai. Jailbreak ek aisi request hai jo model ko uske apne safety niyamon se baahar baat karke nikaal leti hai, role-play se, kahani ke andar kahani se, ya bahut saare nakli examples se. Yeh type karne wale insaan se aata hai, prompt injection ki tarah nahi, jo laaye gaye data mein chhupa hota hai.",
-  "Think of the security check at a mall door, on the way in and on the way out. Content moderation is a check that flags harmful text, such as hate, threats or self-harm, before the model answers and again before the answer is shown. Measure it on your own examples, in every language your users write.":
-    "Mall ke darwaaze par security check sochiye, andar aate waqt bhi aur bahar jaate waqt bhi. Content moderation ek jaanch hai jo nuksaandeh text, jaise nafrat, dhamki ya khud ko nuksaan, ko model ke jawab dene se pehle aur jawab dikhane se pehle dobara pakadti hai. Ise apne examples par naapiye, har us bhasha mein jismein aapke users likhte hain.",
   "How an agent plans":
     "Agent plan kaise banata hai",
   "The loop in unit 26.1 decides one step at a time: think, act, look, think again. That suits short tasks. On a long task it can wander, because no step looks further than the next. So many agents plan first. In <strong>plan-and-execute</strong>, one call writes the whole plan as a numbered list, and the loop then carries out the steps and ticks each one off.":
@@ -2428,8 +2298,6 @@ Object.assign(window.HING = window.HING || {}, {
     "Lambe kaam par bhatak sakta hai",
   "Plan first, then act":
     "Pehle plan, phir kaam",
-  "Long tasks with clear steps, like a checklist":
-    "Saaf steps wale lambe kaam, checklist ki tarah",
   "One more call, and the plan can be wrong":
     "Ek call aur, aur plan galat ho sakta hai",
   "Plan, act, replan on a surprise":
@@ -2456,8 +2324,6 @@ Object.assign(window.HING = window.HING || {}, {
     "Unit 26.6 ne chetaaya tha ki doosre agent ko apni jagah kamaani padti hai. 2025 ki ek study dikhati hai kyon. Usne saat open-source multi-agent systems ke 1,642 runs dekhe, jo apne 41% se 87% kaamon mein fail hue. Zyaadatar failures kisi ek model mein nahi the. Woh setup aur handovers mein the, aur teen groups mein bante the.",
   "<strong>Unclear jobs.</strong> The task or the roles were not written tightly, so two agents both own the result, or neither does.":
     "<strong>Saaf na likha kaam.</strong> Kaam ya roles kas kar nahi likhe gaye, isliye nateeja do agents ka hota hai, ya kisi ka nahi.",
-  "<strong>Lost in the handover.</strong> One agent sums up for the next and drops the detail that mattered, like a message passed down a line.":
-    "<strong>Handover mein kho gaya.</strong> Ek agent agle ke liye saar banata hai aur woh baat chhod deta hai jo zaroori thi, jaise line mein aage badhaaya gaya sandesh.",
   "<strong>Nobody checks, nobody stops.</strong> Each agent assumes another will verify the answer, so a wrong one goes out, or the team talks in circles until the budget runs out.":
     "<strong>Koi jaanchta nahi, koi rokta nahi.</strong> Har agent maanta hai ki koi aur jawab jaanchega, isliye galat jawab bahar chala jaata hai, ya team budget khatam hone tak gol-gol baat karti rehti hai.",
   "Then there is the bill. Every agent reads its own context and writes its own reply. Anthropic reported that its multi-agent research system used about fifteen times the tokens of a chat. It earned that on wide research questions, and would not on a short task.":
@@ -2486,12 +2352,6 @@ Object.assign(window.HING = window.HING || {}, {
     "Jawab, retry ya mana?",
   "Retry once: rewrite the query as “gift card refund” and search again. If nothing about gift cards comes back, abstain and pass the question to a person. An answer built from the order passages would sound right and be wrong.":
     "Ek baar retry: query ko “gift card refund” likh kar phir search kijiye. Agar gift cards ke baare mein kuch na aaye, to mana kijiye aur sawaal kisi insaan ko de dijiye. Order wale passages se bana jawab sahi lagta aur galat hota.",
-  "In short: ingestion sets the ceiling. Permissions and deletions must reach the index. Grade what retrieval returns, retry once when it is weak, then abstain. Every extra stage must prove it is worth its cost. Next, in Chapter 25, you will give the model controlled access to actions, not only to evidence.":
-    "Saar mein: ingestion chhat tay karta hai. Permissions aur deletions index tak pahunchne chahiye. Retrieval jo laaye use grade kijiye, kamzor ho to ek baar retry kijiye, phir mana kijiye. Har extra stage ko saabit karna hoga ki woh apni keemat ke laayak hai. Aage, Chapter 25 mein, aap model ko sirf saboot nahi, actions tak bhi niyantrit pahunch denge.",
-  "Think of writing the day’s errands on a list before leaving home, and crossing them off. Plan-and-execute is an agent design where one call writes the whole plan as numbered steps and the loop then carries them out. It needs a rule to replan when a step surprises it.":
-    "Ghar se nikalne se pehle din ke kaam ek list mein likhna aur unhe kaat-te jaana sochiye. Plan-and-execute ek agent design hai jismein ek call poora plan numbered steps ki tarah likhti hai aur phir loop unhe poora karta hai. Jab koi step chaunkaaye to dobara plan karne ka ek niyam chahiye.",
-  "Think of a researcher who checks the books she pulled before she starts writing, and goes back to the shelf once if they are off topic. Corrective RAG grades retrieved passages before answering; if too few bear on the question, it rewrites the query and searches again, or abstains.":
-    "Ek researcher sochiye jo likhna shuru karne se pehle nikaali hui kitaabein jaanchti hai, aur agar woh vishay se hat kar hon to ek baar shelf par laut jaati hai. Corrective RAG jawab se pehle laaye gaye passages ko grade karta hai; agar bahut kam sawaal se jude hon, to query dobara likh kar phir search karta hai, ya mana kar deta hai.",
   "When the score becomes the target":
     "Jab score hi lakshya ban jaaye",
   "Chapter 20.5 paired every metric you hope will rise with a counter-metric. An AI system makes that habit urgent. <strong>Goodhart’s law</strong> says that when a measure becomes a target, it stops being a good measure: people, and models, find ways to raise the number without raising what it stood for.":
@@ -2512,14 +2372,8 @@ Object.assign(window.HING = window.HING || {}, {
     "Kya hua?",
   "Probably Goodhart’s law: the bot learned to close chats early, so they count as resolved, and the problem comes back as a complaint. Read twenty of the newly resolved chats, and from now on pair the rate with repeat contacts.":
     "Shayad Goodhart’s law: bot ne chats jaldi band karna seekh liya, isliye woh resolve gine gaye, aur samasya complaint ban kar laut aayi. Naye resolve hue bees chats padhiye, aur ab se is dar ke saath dobara aane wale contacts bhi rakhiye.",
-  "So here is the whole chapter in a few lines. Keep a test set with a version number. Score at several levels, so a good total cannot hide a broken part. Use a model as judge only after you check it against people. Agree the pass mark before you look at the results. When a score becomes a target, pair it with a guard, and read the cases behind any jump.":
-    "To yeh raha poora chapter kuch lines mein. Test set ko version number ke saath rakhiye. Kai star par score kijiye, taaki achha total kisi toote hisse ko na chhupa sake. Model ko judge tabhi banaiye jab use logon se jaanch lein. Nateeje dekhne se pehle pass mark tay kijiye. Jab score lakshya ban jaaye, to uske saath ek pahredaar rakhiye, aur har uchhaal ke peeche ke cases padhiye.",
-  "One more habit from experiment design. For every metric you hope will rise, name a <strong>counter-metric</strong>: the number that would also rise if the win were fake. Sign-ups pair with the share who stay a week. Fewer support tickets pair with the share of users who gave up. Chapter 20.5 turns this into a written metric contract, and Chapter 29 gave the reason a name: Goodhart’s law.":
-    "Experiment design ki ek aur aadat. Har us metric ke liye jiske badhne ki aap ummeed karte hain, ek <strong>counter-metric</strong> ka naam rakhiye: woh number jo jeet nakli hone par bhi badhta. Sign-ups ke saath woh hissa jo ek hafta tike. Kam support tickets ke saath users ka woh hissa jisne haar maan li. Chapter 20.5 ise ek likhe hue metric contract mein badalta hai, aur Chapter 29 ne iski wajah ko naam diya: Goodhart’s law.",
   "Launch day: will it hold?":
     "Launch ka din: kya yeh tikega?",
-  "A latency budget says how long one user waits. Launch day asks a second question: how many users at once? Queues and servers obey one plain rule, <strong>Little’s law</strong>: requests in flight = requests per second × seconds each one takes. If 20 requests arrive every second and each takes 4 seconds, 80 are inside the system at any moment.":
-    "Latency budget batata hai ki ek user kitna intezaar karta hai. Launch ka din doosra sawaal poochhta hai: ek saath kitne users? Queues aur servers ek seedhe niyam ko maante hain, <strong>Little’s law</strong>: chal rahi requests = har second ki requests × har ek ka samay seconds mein. Agar har second 20 requests aayein aur har ek 4 second le, to kisi bhi pal system ke andar 80 hoti hain.",
   "Size the launch":
     "Launch ka size tay kijiye",
   "Press Run. Then change the numbers in capitals: double PEAK_PER_MIN for a festival sale, or halve SECONDS_EACH by streaming shorter answers.":
@@ -2536,8 +2390,6 @@ Object.assign(window.HING = window.HING || {}, {
     "Sabse vyast minute ke liye size tay kijiye, ausat din ke liye nahi, aur usse aage load-test kijiye. Jo system ausat shaam ko tike aur peak par gir jaaye, woh thik tab fail hota hai jab sabse zyada log dekh rahe hote hain.",
   "Where the model runs":
     "Model kahan chalta hai",
-  "There are three common ways to reach a model. They differ most in where your data goes and how hard it is to leave.":
-    "Model tak pahunchne ke teen aam tareeke hain. Inmein sabse bada farq yeh hai ki aapka data kahan jaata hai aur chhodna kitna mushkil hai.",
   "Where your data goes":
     "Aapka data kahan jaata hai",
   "What to check":
@@ -2568,8 +2420,6 @@ Object.assign(window.HING = window.HING || {}, {
     "Aapne yeh bhi dekha ki response time steps ki ek zanjeer mein baanta hua budget hai. Little’s law system ko uske sabse vyast minute ke liye size karta hai, aur goodput batata hai ki launch ke din vaada nibha ya nahi. Aur vendor ke liye sirf keemat aur quality ki jaanch kaafi nahi. Data controls, region, support aur sabse badh kar chhodne ki keemat giniye.",
   "Take out what the task does not need":
     "Jo kaam ko nahi chahiye, use nikaal dijiye",
-  "Often the model does not need to know who someone is. It needs to know what happened. So before text leaves your system, take out what the task does not need. There are three ways, from the safest to the least safe.":
-    "Aksar model ko yeh jaanne ki zaroorat nahi hoti ki koi kaun hai. Use jaanna hota hai ki kya hua. Isliye text aapke system se nikalne se pehle, woh nikaal dijiye jiski kaam ko zaroorat nahi. Iske teen tareeke hain, sabse surakshit se sabse kam surakshit tak.",
   "Way":
     "Tareeka",
   "Aggregate":
@@ -2610,28 +2460,10 @@ Object.assign(window.HING = window.HING || {}, {
     "Khareedne wale ke liye frontier safety framework saboot hai, guarantee nahi. Jo version aapne padha use uski taareekh ke saath vendor ke data niyamon ke paas file kijiye, aur poochhiye ki aapka model kis version ke tahat jaancha gaya.",
   "Anthropic’s Responsible Scaling Policy, OpenAI’s Preparedness Framework and Google DeepMind’s Frontier Safety Framework are each published on the maker’s own website, with a version history.":
     "Anthropic ki Responsible Scaling Policy, OpenAI ka Preparedness Framework aur Google DeepMind ka Frontier Safety Framework, har ek banane wale ki apni website par version history ke saath chhapa hai.",
-  "Think of a factory paid by the number of nails, which starts making tiny, useless nails. Goodhart’s law says that when a measure becomes a target, it stops being a good measure, because people and models find ways to raise the number without the thing it stood for. Pair every target with a guard metric.":
-    "Ek factory sochiye jise keelon ki ginti par paisa milta hai, aur woh chhoti, bekaar keelein banane lagti hai. Goodhart’s law kehta hai ki jab koi naap lakshya ban jaata hai, to woh achha naap nahi rehta, kyunki log aur models number badhaane ke raaste dhoondh lete hain jinmein woh cheez nahi badhti jiske liye number tha. Har lakshya ke saath ek pahredaar metric rakhiye.",
-  "Think of a restaurant: if 20 guests arrive an hour and each stays 3 hours, about 60 are seated at any time. Little’s law says the requests in flight equal the requests arriving each second times the seconds each one takes. It tells you how much capacity a launch needs.":
-    "Ek restaurant sochiye: agar ghante mein 20 mehmaan aayein aur har ek 3 ghante ruke, to kisi bhi samay lagbhag 60 baithe hote hain. Little’s law kehta hai ki chal rahi requests barabar hain har second aane wali requests guna har ek ke seconds. Yeh batata hai ki launch ko kitni capacity chahiye.",
-  "Think of counting only the trains that arrived on time. Goodput is the requests per second that meet every speed target you promised, not just those that finished. High throughput with low goodput means users are waiting past your promise.":
-    "Sirf samay par pahunchi trainon ko ginna sochiye. Goodput har second woh requests hain jo aapke vaade ke har speed target ko poora karein, sirf khatam hone wali nahi. Zyada throughput aur kam goodput ka matlab hai ki users aapke vaade se zyada intezaar kar rahe hain.",
-  "Think of exam papers marked by roll number, with the names kept in a separate register. Pseudonymisation swaps each name or number for a stand-in before data leaves your system, and keeps the key to swap back. It is still personal data, because the key can turn it back into a person.":
-    "Roll number se jaanchi gayi exam copies sochiye, jinke naam ek alag register mein rakhe hain. Pseudonymisation data ke aapke system se nikalne se pehle har naam ya number ko ek stand-in se badalta hai, aur wapas badalne ki chaabi rakhta hai. Yeh phir bhi personal data hai, kyunki chaabi use wapas ek insaan bana sakti hai.",
-  "That completes the picture: a risk tier, a system card, a deletion drill, real oversight, and a vendor file that holds the maker’s own safety promises. Next, in Chapter 18, you pull your artifacts together into one requirements document (a paper that says what to build) and plan for the day your model is retired.":
-    "Isse poori tasveer ban gayi: ek risk tier, ek system card, ek deletion drill, asli oversight, aur ek vendor file jismein banane wale ke apne safety vaade bhi hain. Agle Chapter 18 mein aap apne saare artifacts ko ek requirements document mein jodenge (ek kaagaz jo batata hai kya banana hai) aur us din ki taiyaari karenge jab aapka model retire hoga.",
   "Each server holds only so many requests before answers slow down, so the law tells you what to buy before the users arrive. On the day, watch <strong>goodput</strong>: the requests per second that meet every speed target you promised, not just the ones that finished. High throughput with low goodput means many users are waiting past your promise.":
     "Har server answers dheere hone se pehle kuch hi requests sambhaal sakta hai, isliye yeh niyam batata hai ki users aane se pehle kya khareedna hai. Us din <strong>goodput</strong> dekhiye: har second woh requests jo aapke vaade ke har speed target ko poora karein, sirf khatam hone wali nahi. Zyada throughput aur kam goodput ka matlab hai ki bahut se users aapke vaade se zyada intezaar kar rahe hain.",
   "You can see both before launch. Load-testing tools such as k6 and LLMPerf send a planned crowd of requests at a copy of the system and record how long each answer took. The cell below does a rough version of both sums.":
     "Launch se pehle aap dono dekh sakte hain. k6 aur LLMPerf jaise load-testing tools system ki ek copy par requests ki ek planned bheed bhejte hain aur likhte hain ki har jawab mein kitna samay laga. Neeche ka cell dono hisaabon ka ek moota version karta hai.",
-  "Think of a courier app that tracks a parcel: packed, shipped, out for delivery. A step view shows an agent’s work one plain line per step, as it happens. Every change gets its own line, so a person can check it or undo it, and the raw record stays one click away.":
-    "Ek courier app sochiye jo parcel track karta hai: pack hua, nikla, delivery ke liye raaste mein. Step view agent ka kaam har step ki ek seedhi line mein dikhata hai, jaise hi woh hota hai. Har badlaav ki apni line hoti hai, taaki koi insaan use jaanch sake ya undo kar sake, aur kachcha record ek click door rehta hai.",
-  "Think of the minute a food app gives you to cancel an order, before the kitchen starts cooking. An undo window is the time in which an action can still be taken back. An action with one can run and offer undo; an action without one, like a sent message, waits for a yes first.":
-    "Woh ek minute sochiye jo food app order cancel karne ke liye deta hai, kitchen mein khaana banna shuru hone se pehle. Undo window woh samay hai jismein koi action abhi bhi waapas liya ja sakta hai. Jiski undo window ho woh chal kar undo de sakta hai; jiski na ho, jaise bheja hua message, woh pehle haan ka intezaar karta hai.",
-  "Think of a night chowkidar who wakes you only when something is wrong, and reports in the morning. A background run is agent work that goes on after the person leaves the screen. It needs a status page, a stop button, a notice only when someone must act, and a summary at the end.":
-    "Ek raat ka chowkidar sochiye jo aapko tabhi jagaata hai jab kuch gadbad ho, aur subah report deta hai. Background run agent ka aisa kaam hai jo insaan ke screen chhodne ke baad bhi chalta hai. Ise ek status page, ek stop button, sirf tab notice jab kisi ko kuch karna ho, aur ant mein ek saaraansh chahiye.",
-  "Think of a waiter who brings only dishes on the menu, never one made up on the spot. Generative UI lets a model choose screen parts, such as a card, a table or a button, in place of plain text. It picks only from parts your code has built, and your code checks every field before anything is shown.":
-    "Ek waiter sochiye jo sirf menu ke dishes laata hai, mauke par gadha hua koi dish kabhi nahi. Generative UI model ko screen ke hisse chunne deta hai, jaise card, table ya button, saade text ki jagah. Woh sirf un hisson mein se chunta hai jo aapke code ne banaaye hain, aur kuch bhi dikhne se pehle aapka code har field jaanchta hai.",
   "Launch day: size the servers, then send the crowd":
     "Launch day: servers ka hisaab lagaiye, phir bheed bhejiye",
   "Little’s law turns requests a second and seconds each into requests in flight, and that sets how many servers you need. Then push the crowd past your plan and watch goodput: the share of answers that still arrive within your promise.":
@@ -2674,8 +2506,6 @@ Object.assign(window.HING = window.HING || {}, {
     "Tasveer banaana aasaan hissa hai. Pehli tasveer jaane se pehle rights, manzoori, label aur review tay kar lijiye.",
   "When the model makes the picture, a diffusion model does the drawing, and the spec settles the rights, the consent, the label and a person’s review.":
     "Jab model tasveer banaata hai, to drawing diffusion model karta hai, aur spec rights, manzoori, label aur ek insaan ka review tay karta hai.",
-  "Think of tuning an old radio: static first, then the song a little clearer with each turn. A diffusion model makes an image or a video by starting from random noise and clearing it step by step, guided by the words it is given. The same prompt gives a different result each time.":
-    "Purane radio ko tune karna sochiye: pehle khar-khar, phir har ghumaav ke saath gaana thoda aur saaf. Diffusion model random noise se shuru karke, diye gaye shabdon ke sahaare, use step dar step saaf karke tasveer ya video banata hai. Ek hi prompt har baar alag nateeja deta hai.",
   "Skill map, by area":
     "Skill map, area ke hisaab se",
   "next focus":
@@ -3042,8 +2872,6 @@ Object.assign(window.HING = window.HING || {}, {
     "Aage badhne se pehle: apne shabdon mein, aapne woh option kyon chuna?",
   "Label every line: finding or hypothesis":
     "Har line par label lagaiye: finding ya hypothesis",
-  "Your interview notes now hold two kinds of lines. A <strong>finding</strong> is something a person said or did, with a name and a date. A <strong>hypothesis</strong> is your explanation of it. “Meena cancelled twice in March after her call dropped” is a finding. “Customers want offline mode” is a hypothesis.":
-    "Aapke interview notes mein ab do tarah ki lines hain. <strong>Finding</strong> woh hai jo kisi insaan ne kaha ya kiya, naam aur tareekh ke saath. <strong>Hypothesis</strong> us par aapki vyakhya hai. “Meena ne March mein call kat jaane ke baad do baar cancel kiya” ek finding hai. “Customers ko offline mode chahiye” ek hypothesis hai.",
   "The trouble starts when a summary mixes them. A guess dressed as a finding becomes a roadmap item, and nobody remembers where it came from. So tag each line, and write the evidence beside it: who said it, when, and how many of how many people.":
     "Dikkat tab shuru hoti hai jab saaraansh dono ko milaa deta hai. Finding ka kapda pehne andaaza roadmap ka item ban jaata hai, aur kisi ko yaad nahi rehta ki woh kahan se aaya. Isliye har line par tag lagaiye, aur saboot saath likhiye: kisne kaha, kab, aur kitne mein se kitne logon ne.",
   "<strong>No quote, no finding.</strong> If you cannot point to a note, leave a visible gap and call it a hypothesis.":
@@ -3060,16 +2888,12 @@ Object.assign(window.HING = window.HING || {}, {
     "Finding ko koi aur bhi jaanch sakta hai. Hypothesis tab tak aapka idea rehta hai jab tak kisi aur ka saboot usse na mile.",
   "Finding people to ask, and a form to send before the call":
     "Poochhne ke liye log dhoondhna, aur call se pehle bhejne ka form",
-  "Two helpers sit beside the interview. A <strong>workflow questionnaire</strong> is a short form you send before the call. It asks the person to list the steps they follow today, the tools they use, and where they get stuck. You arrive knowing their world, so the live hour goes on “why”, not on “what do you do?”.":
-    "Interview ke saath do madadgaar hain. <strong>Workflow questionnaire</strong> ek chhota form hai jo aap call se pehle bhejte hain. Yeh insaan se kehta hai ki woh aaj ke steps, tools aur woh jagah likhe jahan woh atakta hai. Aap unki duniya jaankar aate hain, isliye live ghanta “kyon” par jaata hai, “aap kya karte hain?” par nahi.",
   "A <strong>customer advisory board</strong> is a small group of customers who agree to meet you every quarter, for example five operations leads from five companies. They see early drafts and tell you which problems keep coming back. Use them as a source of patterns, not as a vote. Five friendly customers can sound like the whole market, and they are not.":
     "<strong>Customer advisory board</strong> un customers ka ek chhota samooh hai jo har quarter aapse milne ko raazi hote hain, jaise paanch companies ke paanch operations leads. Woh shuruaati drafts dekhte hain aur batate hain ki kaun si samasyaayein baar-baar aati hain. Unhe patterns ka strot maniye, vote nahi. Paanch dost jaise customers poora bazaar lag sakte hain, par woh poora bazaar nahi hain.",
   "Ask for a person’s steps before you ask for their opinions.":
     "Kisi ki raay poochhne se pehle unke steps poochhiye.",
   "Turn competitor notes into a battlecard":
     "Competitor ke notes ko battlecard mein badliye",
-  "By Idea 3 you have notes on each rival. A <strong>battlecard</strong> turns them into one page that someone in a hurry can use. It is what a salesperson, or you in a meeting, reads two minutes before the call.":
-    "Idea 3 tak aapke paas har pratidwandi ke notes hain. <strong>Battlecard</strong> unhe ek aise page mein badalta hai jo jaldi mein koi bhi istemaal kar sake. Yeh woh hai jo salesperson, ya aap kisi meeting mein, call se do minute pehle padhte hain.",
   "<strong>Who they win with</strong> and who they lose with, in one line each.":
     "<strong>Woh kinke saath jeette hain</strong> aur kinke saath haarte hain, ek-ek line mein.",
   "<strong>Their strongest claim</strong>, and what is true about it.":
@@ -3086,18 +2910,12 @@ Object.assign(window.HING = window.HING || {}, {
     "Battlecard faisle ka auzaar hai, research report nahi. Agar koi use do minute mein istemaal nahi kar sakta, to use chhota kijiye.",
   "Two old checklists, used lightly: SWOT and PESTEL":
     "Do purani checklists, halke haath se: SWOT aur PESTEL",
-  "<strong>SWOT</strong> sorts what you know into four boxes. Strengths and weaknesses are inside your company. Opportunities and threats are outside it. The box is easy to fill and easy to ignore, so the test of a good SWOT is the next step: every box must lead to a choice. “Strong support team” means nothing until it becomes “sell first to customers who need hand-holding”.":
-    "<strong>SWOT</strong> jo aap jaante hain use chaar dabbon mein baantta hai. Strengths aur weaknesses aapki company ke andar hain. Opportunities aur threats bahar hain. Dabba bharna aasaan hai aur use andekha karna bhi, isliye achhe SWOT ki kasauti agla kadam hai: har dabbe se ek choice nikalni chahiye. “Mazboot support team” tab tak kuch nahi jab tak woh “pehle unko bechiye jinhe haath pakadkar chalna chahiye” na ban jaaye.",
   "<strong>PESTEL</strong> scans the world around you, six forces at a time: political, economic, social, technological, environmental and legal. For an AI product in India, “legal” may be the DPDP Act, “economic” may be the rupee price of a model call, and “technological” may be a new model that makes your feature cheap overnight.":
     "<strong>PESTEL</strong> aapke aas-paas ki duniya ko ek baar mein chhe takaton se dekhta hai: political, economic, social, technological, environmental aur legal. India mein ek AI product ke liye “legal” DPDP Act ho sakta hai, “economic” model call ki rupaye mein keemat, aur “technological” koi naya model jo raaton-raat aapka feature sasta kar de.",
-  "Use both once, early, and keep them short. Mark the row you are least sure of, and put it on your list of guesses to test, as you did in A3.":
-    "Dono ko ek baar, shuru mein, aur chhota rakhkar istemaal kijiye. Jis row par aapko sabse kam yakeen hai use chuniye, aur use apni testing wali andaazon ki list mein daaliye, jaise aapne A3 mein kiya tha.",
   "A checklist finds what you forgot. It never decides for you.":
     "Checklist woh dhoondhti hai jo aap bhool gaye. Woh aapke liye faisla kabhi nahi karti.",
   "Pick a beachhead: the first customers you can win completely":
     "Beachhead chuniye: pehle woh customers jinhe aap poori tarah jeet sakein",
-  "Idea 3 asked where you will start. A <strong>beachhead</strong> is the first small group of customers you can win completely, so well that they tell others. The name comes from an army taking one stretch of shore before moving inland.":
-    "Idea 3 ne poochha tha ki aap kahan se shuru karenge. <strong>Beachhead</strong> customers ka pehla chhota samooh hai jise aap poori tarah jeet sakein, itni achhi tarah ki woh doosron ko batayein. Yeh naam us sena se aaya hai jo andar badhne se pehle kinare ka ek hissa leti hai.",
   "Describe that group as an <strong>ideal customer profile</strong>, or ICP: the kind of customer who gets the most value, buys fastest and is easiest to serve. Write a few lines. Who are they, for example a lender with 20 to 200 staff in a big city? What event makes them look, such as a failed audit or a festival peak? What do they use today? Where can you reach them?":
     "Us samooh ko <strong>ideal customer profile</strong>, yaani ICP, ke roop mein likhiye: woh customer jo sabse zyaada value paata hai, sabse tezi se khareedta hai aur jise sambhaalna sabse aasaan hai. Kuch lines likhiye. Woh kaun hain, jaise bade shehar mein 20 se 200 staff wala lender? Kaun si ghatna unhe dhoondhne par majboor karti hai, jaise fail hua audit ya tyohaar ka peak? Woh aaj kya istemaal karte hain? Aap untak kahan pahunch sakte hain?",
   "Can you name ten real companies that fit?":
@@ -3114,8 +2932,6 @@ Object.assign(window.HING = window.HING || {}, {
     "Ek chhoti jagah poori tarah jeetiye, phir wahan se badhiye. Sabke upar patli parat kisi ko nahi jeetti.",
   "Not every feature earns love the same way: the Kano model":
     "Har feature ek hi tarah pyaar nahi kamaata: Kano model",
-  "Scores such as RICE rank features, but they treat every feature as the same kind of thing. The <strong>Kano model</strong> adds the missing question: how does the customer feel about it? Features fall into three groups.":
-    "RICE jaise score features ko rank karte hain, par har feature ko ek hi tarah ki cheez maante hain. <strong>Kano model</strong> chhuta hua sawaal jodta hai: customer ise kaisa mehsoos karta hai? Features teen samoohon mein aate hain.",
   "<strong>Basic.</strong> Expected, so nobody thanks you for it, but its absence ends the deal. A login that works. For an AI feature: a wrong answer must never be shown as a right one.":
     "<strong>Basic.</strong> Ummeed ki jaati hai, isliye koi shukriya nahi kehta, par iske bina sauda khatam ho jaata hai. Ek login jo chalta ho. AI feature ke liye: galat jawaab ko kabhi sahi banakar nahi dikhana chahiye.",
   "<strong>Performance.</strong> The more, the better, and customers can compare it: speed, accuracy, price.":
@@ -3130,8 +2946,6 @@ Object.assign(window.HING = window.HING || {}, {
     "Pehle samooh ke hisaab se, phir samooh ke andar score se rank kijiye. Delighter par ooncha score kisi chhute hue basic ko list se bahar nahi dhakelna chahiye.",
   "Write the announcement first: Working Backwards":
     "Pehle ghoshna likhiye: Working Backwards",
-  "One way to start sits before the PRD: write the news first. <strong>Working Backwards</strong> means writing the customer’s announcement before you build anything. It is a short press release, about half a page, as if the product had already launched.":
-    "Shuru karne ka ek tareeka PRD se pehle aata hai: pehle khabar likhiye. <strong>Working Backwards</strong> ka matlab hai kuch bhi banane se pehle customer ki ghoshna likhna. Yeh ek chhota press release hai, lagbhag aadha page, jaise product launch ho chuka ho.",
   "It has a headline a customer would understand, one paragraph on the problem, one on how it works, and a quote from a customer. The quote is the catch: you do not have one yet. Write it as a made-up line, mark it “imagined”, and then go and get a real one. If the page reads well with the imagined quote and badly with the real one, that has told you something.":
     "Isme ek headline hoti hai jo customer samjhe, samasya par ek paragraph, yeh kaise kaam karta hai us par ek, aur customer ka ek quote. Quote hi pench hai: abhi aapke paas koi nahi hai. Use banaayi hui line ki tarah likhiye, “imagined” likhiye, aur phir ek asli quote lene jaaiye. Agar page imagined quote ke saath achha lage aur asli ke saath bura, to isne aapko kuch bata diya.",
   "Add two lists of questions. Customer questions are what a buyer asks on day one, such as “What does it cost?” Internal questions are the hard ones from your own team: “Who maintains it?” and “What if it is wrong?” Only then write the requirements, and let each one trace back to a line of the announcement.":
@@ -3140,8 +2954,6 @@ Object.assign(window.HING = window.HING || {}, {
     "Agar aap saaf ghoshna nahi likh sakte, to aap requirements likhne ke liye taiyaar nahi hain. Use pehle likhiye, aur use jaldi fail hone dijiye.",
   "What does “done” mean?":
     "“Done” ka matlab kya hai?",
-  "A story is not done when the code is written. A <strong>definition of done</strong> is a short checklist the whole team agrees on, and the same list applies to every story. Without it, “done” means “done on my side”.":
-    "Ek story tab done nahi hoti jab code likha jaata hai. <strong>Definition of done</strong> ek chhoti checklist hai jis par poori team sahmat hoti hai, aur wahi list har story par lagti hai. Iske bina “done” ka matlab “meri taraf se ho gaya” hota hai.",
   "The acceptance criteria are met, and the product owner has seen it work.":
     "Acceptance criteria poore hue, aur product owner ne ise chalte dekha hai.",
   "Tests are written and passing.":
@@ -3160,8 +2972,6 @@ Object.assign(window.HING = window.HING || {}, {
     "“Done” team ka vaada hai, likha hua, aur har baar ek hi tareeke se jaancha hua.",
   "A retrospective that changes something":
     "Aisa retrospective jo kuch badal de",
-  "Idea 4 said to look back after each sprint. A good retrospective has a shape, so that it ends in a change and not only a mood.":
-    "Idea 4 ne kaha tha ki har sprint ke baad peechhe dekhiye. Achhe retrospective ka ek dhaancha hota hai, taaki woh sirf mood par nahi, ek badlaav par khatam ho.",
   "<strong>Check last time first.</strong> Were the actions from the last retro done? Start there.":
     "<strong>Pehle pichhli baar dekhiye.</strong> Pichhle retro ke actions hue ya nahi? Wahin se shuru kijiye.",
   "<strong>Gather facts.</strong> Each person writes what went well, what did not, and what surprised them. Do it silently, so the loudest voice does not set the topic.":
@@ -3178,8 +2988,6 @@ Object.assign(window.HING = window.HING || {}, {
     "Jo retro bina owner aur tareekh ke khatam ho, woh sirf baatcheet thi.",
   "Choose what you count: the value metric":
     "Tay kijiye aap kya ginte hain: value metric",
-  "Idea 2 compared four ways to charge. Underneath each one sits a choice: what exactly do you count? That count is the <strong>value metric</strong>, the unit the price is built on, such as per seat, per 1,000 messages, or per resolved ticket.":
-    "Idea 2 ne paisa lene ke chaar tareeke tulne kiye. Har ek ke neeche ek choice hai: aap theek-theek kya ginte hain? Wahi ginti <strong>value metric</strong> hai, woh unit jis par keemat bani hai, jaise per seat, har 1,000 messages, ya har resolve hue ticket par.",
   "Four tests check a value metric.":
     "Chaar jaanchein ek value metric ko parakhti hain.",
   "<strong>It grows when value grows.</strong> If the customer gets more out of the product, the count rises.":
@@ -3196,16 +3004,10 @@ Object.assign(window.HING = window.HING || {}, {
     "Keemat chunne se pehle woh cheez chuniye jo aap ginte hain. Kharaab ginti par achhi keemat bhi rishti hai.",
   "One page for the whole model":
     "Poore model ke liye ek page",
-  "Before you price anything, it helps to see the whole business on one page. The <strong>business model canvas</strong> has nine boxes: customer segments, value proposition, channels, customer relationships, revenue streams, key resources, key activities, key partners and cost structure. The <strong>lean canvas</strong> is a version for early products. It swaps partners and resources for the problem, the solution, the key metrics and an “unfair advantage”.":
-    "Kuch bhi price karne se pehle poore business ko ek page par dekhna madad karta hai. <strong>Business model canvas</strong> mein nau dabbe hain: customer segments, value proposition, channels, customer relationships, revenue streams, key resources, key activities, key partners aur cost structure. <strong>Lean canvas</strong> shuruaati products ka ek roop hai. Yeh partners aur resources ki jagah problem, solution, key metrics aur ek “unfair advantage” rakhta hai.",
-  "Fill it in pencil. Mark every box you filled from evidence in one colour and every guess in another. The guesses are your test list. For an AI product, look at the cost structure box first: model calls, hosting and the people who review wrong answers are all part of the cost of each customer.":
-    "Ise pencil se bhariye. Jo dabbe saboot se bhare hain unhe ek rang mein aur har andaaze ko doosre rang mein chuniye. Andaaze hi aapki test list hain. AI product ke liye pehle cost structure ka dabba dekhiye: model calls, hosting aur galat jawaab jaanchne wale log har customer ke cost ka hissa hain.",
   "A canvas is a list of what you have not tested yet.":
     "Canvas us cheez ki list hai jo aapne abhi tak test nahi ki.",
   "Test the price before you set it":
     "Keemat tay karne se pehle use test kijiye",
-  "A price is a guess until a customer meets it. A price test shows different prices to different, randomly chosen groups, and compares what happens. It is the same experiment idea you will meet in B3.":
-    "Keemat tab tak ek andaaza hai jab tak koi customer usse na mile. Price test alag-alag, random chune gaye samoohon ko alag keematein dikhata hai, aur dekhta hai ki kya hota hai. Yeh wahi experiment ka idea hai jo aap B3 mein milenge.",
   "Do not judge it on sign-ups alone. A lower price will usually win more sign-ups. Measure three things: how many buy, the revenue per visitor, and how many are still paying after a month. Name the one you will decide on before the test starts.":
     "Ise sirf sign-ups par mat parakhiye. Kam keemat aam taur par zyaada sign-ups jeetati hai. Teen cheezein naapiye: kitne khareedte hain, har visitor se revenue, aur ek mahine baad kitne ab bhi pay kar rahe hain. Test shuru hone se pehle tay kijiye ki aap kis par faisla karenge.",
   "Never show two prices to the same person, or to people who can compare, such as colleagues in one company.":
@@ -3218,8 +3020,6 @@ Object.assign(window.HING = window.HING || {}, {
     "Ek samay mein ek keemat badlaav, naye customers par test kijiye, aur sign-ups se nahi, revenue aur retention se parakhiye.",
   "A retention playbook in four layers":
     "Chaar parton mein ek retention playbook",
-  "Idea 3 explained why people stay. When they leave anyway, the question is what to do, and when. A good playbook has four layers, in the order of time.":
-    "Idea 3 ne samjhaya ki log kyon rukte hain. Jab phir bhi woh chale jaate hain, to sawaal hai ki kya karein, aur kab. Achhe playbook ki chaar parten hoti hain, samay ke kram mein.",
   "<strong>Prevent.</strong> Before any warning sign: onboarding that reaches the first value fast, and a habit worth coming back for.":
     "<strong>Roki.</strong> Kisi bhi chetavni se pehle: aisa onboarding jo pehli value tak jaldi pahunche, aur laut kar aane layak ek aadat.",
   "<strong>Intervene.</strong> When a warning sign shows: usage falls for two weeks, the person who set it up leaves, a support ticket goes unanswered. Reach out with help, not a discount.":
@@ -3234,8 +3034,6 @@ Object.assign(window.HING = window.HING || {}, {
     "Zyaadatar kaam cancel button se pehle hota hai. Apne data mein chetavni ke sanket dhoondhiye, aur unpar jaldi kaam kijiye.",
   "Retention in rupees: the curve and net revenue retention":
     "Rupayon mein retention: curve aur net revenue retention",
-  "A <strong>retention curve</strong> follows one group of users who joined together and shows the share still active after day 1, week 1, month 1. Read its shape. A curve that falls and then goes flat means a core group has found the product useful. A curve that keeps falling to zero means nobody has.":
-    "<strong>Retention curve</strong> ek saath judne wale users ke ek samooh ko follow karta hai aur dikhata hai ki din 1, hafte 1, mahine 1 ke baad kitna hissa ab bhi active hai. Uska aakaar padhiye. Jo curve girta hai aur phir sapaat ho jaata hai, uska matlab hai ki ek mool samooh ko product kaam ka laga. Jo curve girte-girte shoonya tak jaata hai, uska matlab hai ki kisi ko nahi laga.",
   "Money has its own version. <strong>Net revenue retention</strong> (NRR) asks: of the money this group paid a year ago, how much do they pay now, counting upgrades and extra use, and after the ones who left or cut back? NRR = (starting revenue + expansion − downgrades − cancellations) ÷ starting revenue.":
     "Paise ka apna roop hai. <strong>Net revenue retention</strong> (NRR) poochhta hai: is samooh ne ek saal pehle jo paisa diya, ab woh kitna dete hain, upgrade aur extra use ginkar, aur jaane wale ya kam karne wale hatakar? NRR = (shuruaati revenue + expansion − downgrades − cancellations) ÷ shuruaati revenue.",
   "An example. A group paid ₹10 lakh a year ago. Cancellations and downgrades took away ₹2 lakh, and extra use added ₹3 lakh. NRR is (10 − 2 + 3) ÷ 10 = 110%.":
@@ -3246,8 +3044,6 @@ Object.assign(window.HING = window.HING || {}, {
     "Curve ko aakaar ke liye aur NRR ko paise ke liye padhiye. Sapaat curve aur 100% se upar NRR us product ka namoona hai jise log rakhte hain aur jis par zyaada kharch karte hain.",
   "Before you trust a result: four checks":
     "Natije par bharosa karne se pehle: chaar jaanchein",
-  "A test can finish with a clear number and still be wrong. Run four checks before you believe it.":
-    "Ek test saaf number ke saath khatam ho sakta hai aur phir bhi galat ho sakta hai. Maanne se pehle chaar jaanchein kijiye.",
   "<strong>Sample ratio mismatch.</strong> If you planned a 50/50 split, the two groups should be close to equal. A <strong>sample ratio mismatch</strong> (SRM) means they differ by more than chance explains, so something is broken in the set-up and the result cannot be trusted. Fix the bug, then run again.":
     "<strong>Sample ratio mismatch.</strong> Agar aapne 50/50 ka baantwara socha tha, to dono samooh lagbhag barabar hone chahiye. <strong>Sample ratio mismatch</strong> (SRM) ka matlab hai ki woh itne alag hain jitna sanyog samjha sake, isliye set-up mein kuch toota hai aur natije par bharosa nahi ho sakta. Bug theek kijiye, phir dobara chalaiye.",
   "<strong>Novelty and primacy.</strong> A new design often wins at first just because it is new, and an old habit can make a good change look bad. The <strong>novelty effect</strong> fades. Look at the lift day by day, and run whole weeks.":
@@ -3268,8 +3064,6 @@ Object.assign(window.HING = window.HING || {}, {
     "Natija padhne se pehle baantwara jaanchiye. Agar baantwara galat hai, to uske baad kuch bhi ginti mein nahi aata.",
   "Triage a pile of feedback":
     "Feedback ke dher ka triage kijiye",
-  "After a launch, messages arrive from many places: support chats, app reviews, emails, calls. A pile is not a plan. Triage turns it into a short list in four steps.":
-    "Launch ke baad kai jagahon se sandesh aate hain: support chats, app reviews, emails, calls. Ek dher yojana nahi hai. Triage use chaar kadamon mein ek chhoti list bana deta hai.",
   "<strong>Register.</strong> One row for each message: source, date, kind of user, and the exact words. Keep the quote.":
     "<strong>Register.</strong> Har sandesh ke liye ek row: strot, tareekh, user ki kism, aur sahi shabd. Quote rakhiye.",
   "<strong>Cluster.</strong> Group rows that describe the same problem, even when worded differently. Name each cluster by the problem (“export fails”), not by the fix.":
@@ -3294,8 +3088,6 @@ Object.assign(window.HING = window.HING || {}, {
     "Faisla karne se pehle ginye aur tauliye. Sabse oonchi awaaz wala sandesh shaayad hi sabse badi samasya hota hai.",
   "Challenge your own spec before anyone else does":
     "Apne spec ko doosron se pehle challenge kijiye",
-  "A spec can read well and still be weak. Before you send it, attack it yourself along five lines. For each one, ask the question, then look for the exact sentence that fails.":
-    "Ek spec achha padha jaa sakta hai aur phir bhi kamzor ho sakta hai. Bhejne se pehle use khud paanch rekhaon par par aazmaiye. Har ek ke liye sawaal poochhiye, phir woh theek vaakya dhoondhiye jo fail hota hai.",
   "<strong>Evidence.</strong> Which claims have no source? Which “facts” are really guesses? Move the guesses into a list called hypotheses.":
     "<strong>Saboot.</strong> Kin daavon ka koi strot nahi hai? Kaun se “tathya” asal mein andaaze hain? Andaazon ko hypotheses naam ki list mein le jaaiye.",
   "<strong>Courage.</strong> What is the actual decision, and does the spec make it? “We could consider” is a way of not deciding. Say what would prove the spec wrong.":
@@ -3322,40 +3114,6 @@ Object.assign(window.HING = window.HING || {}, {
     "Poora cell chalaiye: uski pehli line re import karti hai.",
   "A reviewer you ask is kind. A reviewer you become is honest. Attack the spec first.":
     "Jis reviewer se aap poochhte hain woh dayalu hota hai. Jo reviewer aap khud banate hain woh imaandaar hota hai. Pehle spec par hamla kijiye.",
-  "Think of a small panel of regular customers who meet you every quarter, like a school’s parents’ committee. They see early drafts and say which problems keep coming back. Treat them as a source of patterns, not as a vote, because a few friendly customers are not the whole market.":
-    "Har quarter milne wale niyamit customers ka ek chhota panel sochiye, jaise school ki parents committee. Woh shuruaati drafts dekhte hain aur batate hain ki kaun si samasyaayein baar-baar aati hain. Unhe patterns ka strot maniye, vote nahi, kyunki kuch dost jaise customers poora bazaar nahi hote.",
-  "Think of the one-page crib sheet a cricket captain keeps on a rival batter: where he scores, where he gets out. A battlecard does the same for a competitor. It says who they win with, where they are weak, with the source and the date, and what to say when a buyer names them.":
-    "Cricket captain ke paas pratidwandi batsman par ek page ki cheat sheet sochiye: woh kahan run banata hai, kahan out hota hai. Battlecard competitor ke liye yahi karta hai. Yeh batata hai ki woh kinke saath jeette hain, kahan kamzor hain, strot aur tareekh ke saath, aur buyer ke unka naam lene par kya kehna hai.",
-  "Think of sorting your cupboard into two shelves, what you hold and what is outside. SWOT puts strengths and weaknesses (inside your company) beside opportunities and threats (outside it). It is only useful when each box leads to a choice.":
-    "Apni almaari ko do shelves mein baantna sochiye, jo aapke paas hai aur jo bahar hai. SWOT strengths aur weaknesses (aapki company ke andar) ko opportunities aur threats (bahar) ke saath rakhta hai. Yeh tabhi kaam ka hai jab har dabba ek choice tak le jaaye.",
-  "Think of checking the weather, the roads and the news before a long drive. PESTEL checks six outside forces before a plan: political, economic, social, technological, environmental and legal. For AI in India, that includes the DPDP Act and the rupee price of a model call.":
-    "Lambi drive se pehle mausam, sadak aur khabar dekhna sochiye. PESTEL yojana se pehle chhe bahari takaton ko dekhta hai: political, economic, social, technological, environmental aur legal. India mein AI ke liye, ismein DPDP Act aur model call ki rupaye mein keemat shamil hai.",
-  "Think of a train journey: a seat is expected (basic), a faster train is better the faster it gets (performance), and free tea you did not expect is a delight. The Kano model sorts features into these three groups by asking how a customer would feel with it and without it.":
-    "Train ka safar sochiye: seat ki ummeed hoti hai (basic), tez train jitni tez, utni behtar (performance), aur muft chai jiski ummeed nahi thi woh khushi hai (delighter). Kano model features ko in teen samoohon mein baantta hai yeh poochhkar ki customer ise hone par aur na hone par kaisa mehsoos karega.",
-  "Think of an army landing on one stretch of shore, holding it, and only then moving inland. A beachhead is the first small group of customers you can win completely, so well that they tell others, before you go after the wider market.":
-    "Ek sena sochiye jo kinare ke ek hisse par utarti hai, use sambhaalti hai, aur tabhi andar badhti hai. Beachhead customers ka pehla chhota samooh hai jise aap poori tarah jeet sakein, itni achhi tarah ki woh doosron ko batayein, usse pehle ki aap bade bazaar ke peechhe jaayein.",
-  "Think of the guest list for a wedding you actually want to fill: the people who will enjoy it most and come. An ideal customer profile (ICP) describes the customer who gets the most value, buys fastest and is easiest to serve: who they are, what makes them look, what they use today, and where to reach them.":
-    "Us shaadi ki guest list sochiye jise aap sach mein bharna chahte hain: woh log jo ise sabse zyaada pasand karenge aur aayenge. Ideal customer profile (ICP) us customer ko batata hai jo sabse zyaada value paata hai, sabse tezi se khareedta hai aur jise sambhaalna sabse aasaan hai: woh kaun hain, kya unhe dhoondhne par majboor karta hai, woh aaj kya istemaal karte hain, aur unse kahan mila ja sakta hai.",
-  "Think of writing the invitation before you plan the party: if the invitation sounds dull, so will the party. Working Backwards means writing the customer’s announcement, a short press release with a customer quote and a list of questions, before the requirements, so a weak idea fails early.":
-    "Party plan karne se pehle nimantran likhna sochiye: agar nimantran feeka lage, to party bhi feeki hogi. Working Backwards ka matlab hai requirements se pehle customer ki ghoshna likhna, ek chhota press release, customer quote aur sawaalon ki list ke saath, taaki kamzor idea jaldi fail ho.",
-  "Think of a checklist a mechanic ticks before handing back your scooter: brakes, lights, oil. A definition of done is the short checklist a team agrees on for every story. For an AI feature it adds the evaluation score and the fallback for a wrong answer.":
-    "Mechanic scooter waapas dene se pehle jo checklist tick karta hai woh sochiye: brakes, lights, oil. Definition of done woh chhoti checklist hai jis par team har story ke liye sahmat hoti hai. AI feature ke liye ismein evaluation score aur galat jawaab ka fallback jud jaata hai.",
-  "Think of whether a tailor charges per shirt, per hour or per metre of cloth. The value metric is the unit the price is built on. A good one grows when value grows, can be predicted by the customer, can be measured by both sides, and follows your costs.":
-    "Sochiye ki darzi har shirt, har ghante ya har meter kapde ke hisaab se paisa leta hai. Value metric woh unit hai jis par keemat bani hai. Achha metric value badhne par badhta hai, customer pehle se samajh sakta hai, dono taraf naap sakti hai, aur aapke costs ke saath chalta hai.",
-  "Think of one sheet of paper with nine boxes that shows how a tea stall earns: who buys, what they get, how you reach them, what you pay for. The business model canvas has nine boxes for the whole business. Mark the boxes filled from evidence in one colour and the guesses in another.":
-    "Kagaz ka ek panna sochiye jismein nau dabbe dikhate hain ki chai ki dukaan kaise kamaati hai: kaun khareedta hai, unhe kya milta hai, aap untak kaise pahunchte hain, aap kis cheez ka paisa dete hain. Business model canvas poore business ke liye nau dabbe deta hai. Saboot se bhare dabbon ko ek rang mein aur andaazon ko doosre mein chuniye.",
-  "Think of the same one-page map, rewritten for a new product that has no customers yet. The lean canvas swaps partners and resources for the problem, the solution, the key metrics and an unfair advantage, so it asks what you still have to prove.":
-    "Wahi ek page ka naksha sochiye, ek naye product ke liye dobara likha hua jiske abhi customers nahi hain. Lean canvas partners aur resources ki jagah problem, solution, key metrics aur unfair advantage rakhta hai, isliye yeh poochhta hai ki aapko abhi kya saabit karna baaki hai.",
-  "Think of the lights in a stadium going off one by one after a match: the curve shows how many seats stay lit. A retention curve follows users who joined together and shows the share still active over time. A curve that goes flat means a core group found the product useful.":
-    "Match ke baad stadium ki batiyaan ek-ek karke bujhna sochiye: curve dikhata hai ki kitni seats roshan rehti hain. Retention curve ek saath judne wale users ko follow karta hai aur samay ke saath ab bhi active hissa dikhata hai. Jo curve sapaat ho jaata hai uska matlab hai ki ek mool samooh ko product kaam ka laga.",
-  "Think of a group of customers who paid you a fixed amount last year. Net revenue retention asks how much they pay this year after upgrades, extra use, downgrades and cancellations. Above 100% means you grow even with no new customers; below 100% means a leaking bucket.":
-    "Customers ka ek samooh sochiye jisne pichhle saal aapko ek tay rakam di. Net revenue retention poochhta hai ki upgrades, extra use, downgrades aur cancellations ke baad woh is saal kitna dete hain. 100% se upar ka matlab hai ki naye customers ke bina bhi aap badhte hain; 100% se neeche ka matlab hai rishti baalti.",
-  "Think of dealing a pack of cards to two players and finding one has far more. A sample ratio mismatch is when the two groups of a test are much more uneven than chance allows. It means something broke in the set-up, so the result cannot be trusted until the bug is fixed.":
-    "Do khiladiyon ko taash baantte hue ek ke paas bahut zyaada patte nikalna sochiye. Sample ratio mismatch tab hota hai jab test ke do samooh sanyog ki seema se kahin zyaada asamaan hon. Iska matlab hai ki set-up mein kuch toota hai, isliye bug theek hone tak natije par bharosa nahi kiya ja sakta.",
-  "Think of a new shop that is busy the first week simply because it is new. The novelty effect is a lift in a test that fades as the newness wears off. Look at the lift day by day and run whole weeks before you believe it.":
-    "Ek nayi dukaan sochiye jo pehle hafte bas naye hone ki wajah se bhari rehti hai. Novelty effect test mein woh uchhaal hai jo navinta ghatne ke saath gayab ho jaata hai. Maanne se pehle lift ko din-ba-din dekhiye aur poore hafte chalaiye.",
-  "Think of tossing a coin twenty times and finding one lucky run. If you look at twenty metrics in one test, one will look like a win by luck. These are multiple comparisons. Name one primary metric before the test, and raise the bar if you must act on several.":
-    "Sikka bees baar uchhaalna aur ek bhaagyashaali silsila milna sochiye. Agar aap ek test mein bees metrics dekhte hain, to ek sanyog se jeet jaisa dikhega. Yeh multiple comparisons hain. Test se pehle ek mukhya metric tay kijiye, aur agar kai par kaam karna hi hai to bar oonchi kijiye.",
   "Your notes say: “Customers want a dark mode.” You heard it from one person, in passing, while asking about something else. How should the note be labelled?":
     "Aapke notes kehte hain: “Customers ko dark mode chahiye.” Yeh aapne ek insaan se, chalte-chalte, kisi aur cheez ke baare mein poochhte hue suna. Is note par kya label lagana chahiye?",
   "A finding needs evidence you can count and trace: who said it, when, and how many of how many. One passing remark is one data point. Write exactly what was said as the finding, and treat “customers want dark mode” as a hypothesis to test.":
@@ -3932,8 +3690,6 @@ Object.assign(window.HING = window.HING || {}, {
     "Applied GenAI Leader",
   "Put a number on voice: word error rate and MOS":
     "Awaaz ko number dijiye: word error rate aur MOS",
-  "Voice job posts ask for two numbers. The first is <strong>word error rate</strong>, or WER. It says how badly speech was turned into text. Count the words that are wrong, missing or added, then divide by the words really spoken. Ten words spoken, one wrong and one missing, gives 20%. Lower is better.":
-    "Voice ki job posts do number maangti hain. Pehla hai <strong>word error rate</strong>, yaani WER. Yeh batata hai ki awaaz text mein kitni buri tarah badli. Galat, chhoote aur jode gaye shabd giniye, phir asal mein bole gaye shabdon se bhaag dijiye. Das shabd bole, ek galat aur ek chhoota, to 20%. Jitna kam, utna achha.",
   "WER has a trap in India. The same word can be written as “mera” or “मेरा”. A simple count calls that an error, though nothing was misheard. So put both texts in the same script and spelling before you count.":
     "India mein WER ka ek jaal hai. Ek hi shabd “mera” Roman script mein bhi likha ja sakta hai aur Devanagari mein bhi. Seedhi ginti ise galti kehti hai, jabki kuch galat suna nahi gaya. Isliye ginne se pehle dono text ko ek hi script aur spelling mein laaiye.",
   "Work out a word error rate":
@@ -3952,8 +3708,6 @@ Object.assign(window.HING = window.HING || {}, {
     "Koi bhi number yeh nahi batata ki kaam hua. Apne project ke liye yeh bhi giniye ki kitne ID number poori voice pipeline se sahi nikle.",
   "Models built for Indian languages":
     "Indian bhashaon ke liye bane models",
-  "Leaderboards are mostly in English. A model at the top of one can still be weak in Marathi, slow in Tamil, or lost when Hindi and English mix. So an Indian product should put at least one India-built option on its shortlist.":
-    "Leaderboards zyaadatar English mein hote hain. Upar wala model bhi Marathi mein kamzor, Tamil mein dheema, ya Hindi aur English milne par gum ho sakta hai. Isliye Indian product ki shortlist mein kam se kam ek India mein bana option hona chahiye.",
   "When to test it":
     "Ise kab test karein",
   "BHASHINI":
@@ -3988,8 +3742,6 @@ Object.assign(window.HING = window.HING || {}, {
     "Models, bhashaayein aur licence har kuch mahine mein badalte hain. Jis din faisla karein, us din bhashini.gov.in, docs.sarvam.ai aur ai4bharat.iitm.ac.in dekhiye.",
   "When the model runs on the phone":
     "Jab model phone par chalta hai",
-  "There is a third place to run a model: on the user’s own device. This is <strong>on-device AI</strong>, also called edge AI. The words never leave the phone. It works with no signal. And you pay nothing for each call.":
-    "Model chalaane ki ek teesri jagah hai: user ka apna device. Ise <strong>on-device AI</strong>, ya edge AI kehte hain. Shabd phone se baahar nahi jaate. Yeh bina signal ke chalta hai. Aur har call ka aap kuch nahi dete.",
   "The price is size. Use the same sum as before: weights times bytes. A model with 3 billion weights at 4 bits needs about 1.5 GB of memory. On a basic phone that is most of what is free. So on-device models are small, and small models know less and make more mistakes.":
     "Iski keemat hai size. Wahi hisaab lagaiye: weights guna bytes. 3 billion weights ka model 4 bits par lagbhag 1.5 GB memory leta hai. Saadharan phone par yahi lagbhag saari khaali memory hai. Isliye on-device models chhote hote hain, aur chhote models kam jaante hain aur zyaada galtiyan karte hain.",
   "On the device":
@@ -4026,8 +3778,6 @@ Object.assign(window.HING = window.HING || {}, {
     "Apne phone par nahi, us sabse saste phone par test kijiye jo aapke users ke paas hai. Memory, wait aur das minute mein lagi battery likh lijiye.",
   "See every mistake at once: the confusion matrix":
     "Har galti ek saath dekhiye: confusion matrix",
-  "The counts tell you which box is weak. They do not say where its messages went instead. A <strong>confusion matrix</strong> does. It is a table with the true category down the side and the model’s answer across the top. Right answers sit on the diagonal. Every other cell is one kind of mistake.":
-    "Ginti batati hai kaun sa box kamzor hai. Woh yeh nahi batati ki uske messages kahan chale gaye. <strong>Confusion matrix</strong> yeh batata hai. Yeh ek table hai: side mein asli category, upar model ka jawaab. Sahi jawaab diagonal par hote hain. Baaki har cell ek tarah ki galti hai.",
   "Draw the table":
     "Table banaiye",
   "This cell uses made-up results, so it needs no model. Run it. Then put in your own pairs of true answer and model answer.":
@@ -4042,16 +3792,12 @@ Object.assign(window.HING = window.HING || {}, {
     "Table ko row se padhiye aur poochhiye ki har galat cell ki keemat kya hai. Pehle sabse mehenga cell theek kijiye, sabse bhara hua nahi.",
   "When the job is to put things in order":
     "Jab kaam cheezon ko kram mein lagana ho",
-  "Many jobs are not questions at all. Which five schemes should this farmer see first? Which case should an officer open next? This is <strong>ranking</strong>, and when the order depends on the person it is called recommendation. Classical machine learning has done it well for twenty years. It is fast, cheap and learns from clicks.":
-    "Bahut se kaam sawaal hote hi nahi. Is kisaan ko pehle kaun si paanch yojanaayein dikhein? Officer agla case kaun sa khole? Ise <strong>ranking</strong> kehte hain, aur jab kram insaan par nirbhar ho to ise recommendation kehte hain. Classical machine learning yeh bees saal se achha karti aa rahi hai. Yeh tez hai, sasti hai aur clicks se seekhti hai.",
   "You score a ranking by its top, because few people scroll. <strong>Precision at 5</strong> asks how many of the first five were useful. A second score, NDCG, also gives more credit when the best item comes first. Then an A/B test says whether people did better, not only clicked more.":
     "Ranking ko uske upar ke hisse se ank dijiye, kyonki kam log scroll karte hain. <strong>Precision at 5</strong> poochhta hai ki pehle paanch mein se kitne kaam ke the. Doosra score, NDCG, tab zyaada ank deta hai jab sabse achhi cheez sabse pehle aaye. Phir A/B test batata hai ki logon ka kaam behtar hua ya sirf clicks badhe.",
   "Let classical ranking choose the order. Use a language model to explain it, or to read messy text before it.":
     "Kram classical ranking ko chunne dijiye. Language model ka istemaal use samjhaane ke liye, ya usse pehle uljhe text ko padhne ke liye kijiye.",
   "Read an API spec in five minutes":
     "API spec paanch minute mein padhiye",
-  "Job posts for public platforms often ask you to be comfortable with an <strong>API spec</strong>. It is the menu of a service: what you can order, what you must say, and what comes back. You do not write it. You read it, and spot what will hurt your product.":
-    "Public platforms ki job posts aksar chahti hain ki aap <strong>API spec</strong> ke saath sahaj hon. Yeh ek service ka menu hai: aap kya mangwa sakte hain, kya batana zaroori hai, aur kya wapas aata hai. Aap ise likhte nahi. Aap ise padhte hain, aur dekhte hain ki aapke product ko kya takleef dega.",
   "<strong>What must I send?</strong> Look for “required”. Here it is only the text.":
     "<strong>Mujhe kya bhejna hi hai?</strong> “Required” dhoondhiye. Yahan sirf text hai.",
   "<strong>What are the limits?</strong> 4,000 characters, and 60 calls a minute. A long complaint will not fit.":
@@ -4064,28 +3810,12 @@ Object.assign(window.HING = window.HING || {}, {
     "API spec ko uski seemaaon aur errors ke liye padhiye. Jab sab theek ho, woh hissa to aap pehle se jaante hain.",
   "Ask the data yourself: five lines of SQL":
     "Data se khud poochhiye: SQL ki paanch lines",
-  "Waiting two days for an analyst is a common reason decisions get made on a guess. <strong>SQL</strong> is the language for asking a database questions. Five words answer most of what a product manager needs, and you can read them like a sentence.":
-    "Analyst ke liye do din rukna, faisle andaaze se hone ki ek aam wajah hai. <strong>SQL</strong> database se sawaal poochhne ki bhasha hai. Paanch shabd product manager ki zyaadatar zaroorat poori karte hain, aur aap inhe vaakya ki tarah padh sakte hain.",
   "Read it aloud: show the number of checks and the average catch rate, from the checks table, since 1 December, for each language, worst first. That one table can tell you where to work next week.":
     "Ise zor se padhiye: checks ki table se, 1 December se, har bhasha ke liye checks ki ginti aur average catch rate dikhaiye, sabse kharaab pehle. Yahi ek table bata sakti hai ki agle hafte kahan kaam karna hai.",
   "An AI assistant can write SQL for you, so your job is to check it. Three mistakes are common. It counts rows when you wanted people. It leaves out a filter, such as your own team’s tests. Or it averages averages, which gives a small group the same weight as a large one.":
     "AI assistant aapke liye SQL likh sakta hai, isliye aapka kaam use jaanchna hai. Teen galtiyan aam hain. Woh rows ginta hai jab aapko log chahiye the. Woh koi filter chhod deta hai, jaise aapki apni team ke tests. Ya woh averages ka average nikaalta hai, jisse chhote group ka vazan bade ke barabar ho jaata hai.",
   "Before you trust a query, run it for one day you can count by hand.":
     "Kisi query par bharosa karne se pehle use ek aise din ke liye chalaiye jise aap haath se gin sakein.",
-  "Think of a dictation test marked word by word. Word error rate, or WER, is the share of spoken words that a speech tool got wrong, missed or added. Lower is better. Put both texts in the same script first, or a correct Hindi word can be counted as a mistake.":
-    "Ek dictation test sochiye jise shabd-dar-shabd jaancha jaata hai. Word error rate, ya WER, bole gaye shabdon ka woh hissa hai jo speech tool ne galat likha, chhoda ya joda. Jitna kam, utna achha. Pehle dono text ko ek hi script mein laaiye, warna sahi Hindi shabd bhi galti gina ja sakta hai.",
-  "Think of friends giving a singer marks out of five. Mean opinion score, or MOS, is the average mark, from 1 to 5, that listeners give to how a voice sounds. It says whether a voice is pleasant and natural, not whether its words are true.":
-    "Doston ko sochiye jo ek gaayak ko paanch mein se ank dete hain. Mean opinion score, ya MOS, woh average ank hai, 1 se 5 tak, jo sunne wale kisi awaaz ko dete hain. Yeh batata hai ki awaaz achhi aur swabhaavik hai ya nahi, yeh nahi ki uske shabd sach hain.",
-  "Think of a calculator in your pocket instead of a call to the bank. On-device AI runs the model on the user’s own phone or machine. Nothing is sent out and it works with no signal, but the model must be small enough to fit.":
-    "Bank ko call karne ke bajaay jeb mein rakha calculator sochiye. On-device AI model ko user ke apne phone ya machine par chalata hai. Kuch bahar nahi bheja jaata aur yeh bina signal ke chalta hai, par model itna chhota hona chahiye ki sama jaaye.",
-  "Think of a post office chart that shows which town’s letters keep going to which wrong town. A confusion matrix is a table with the true category down the side and the model’s answer across the top. It shows every kind of mistake, not only how many.":
-    "Post office ka ek chart sochiye jo dikhata hai ki kis shehar ki chitthiyan baar-baar kis galat shehar jaati hain. Confusion matrix ek table hai jiske side mein asli category aur upar model ka jawaab hota hai. Yeh har tarah ki galti dikhata hai, sirf ginti nahi.",
-  "Think of a shopkeeper who puts what you will probably want at the front of the counter. Ranking puts items in order of likely use. When the order depends on the person, it is called recommendation. Judge it by the first few places, because few people look further.":
-    "Ek dukaandaar sochiye jo woh cheez counter par aage rakhta hai jo aap shaayad chahenge. Ranking cheezon ko kaam aane ki sambhaavna ke kram mein lagati hai. Jab kram insaan par nirbhar ho, to ise recommendation kehte hain. Ise pehli kuch jagahon se parakhiye, kyonki kam log aage dekhte hain.",
-  "Think of a restaurant menu for programs: what you can order, what you must say, and what comes back. An API spec lists a service’s addresses, inputs, answers, errors and limits. Read it for the limits and the errors first.":
-    "Programs ke liye restaurant ka menu sochiye: kya mangwa sakte hain, kya batana zaroori hai, aur kya wapas aata hai. API spec ek service ke addresses, inputs, jawaab, errors aur seemaayein batata hai. Ise pehle seemaaon aur errors ke liye padhiye.",
-  "Think of asking a clerk for “all bills since Monday, by shop, biggest first”. SQL is the language for asking a database such questions. Most of a product manager’s needs fit in SELECT, FROM, WHERE, GROUP BY and ORDER BY.":
-    "Ek clerk se kehna sochiye, “Somwaar se saare bill, dukaan ke hisaab se, sabse bada pehle”. SQL database se aise sawaal poochhne ki bhasha hai. Product manager ki zyaadatar zaroorat SELECT, FROM, WHERE, GROUP BY aur ORDER BY mein aa jaati hai.",
   "Your AI summary tool is praised in every demo, but few people use it a second time. Which explanation should you test first?":
     "Aapke AI summary tool ki har demo mein taareef hoti hai, par kam log ise doosri baar istemaal karte hain. Pehle kaun si wajah test karein?",
   "Praise with no second use usually means a real but rare problem. Ask how many times last month each person needed a summary. A better model does not fix a job that comes up twice a year.":
@@ -4590,16 +4320,8 @@ Object.assign(window.HING = window.HING || {}, {
     "Nateeje (naam wale vyakti ke bataye hue)",
   "Track C, AI project and delivery. No code. Bring one AI idea your team is unsure about: something that might not be possible with today’s models or data.":
     "Track C, AI project aur delivery. Koi code nahi. Ek aisa AI idea laaiye jis par aapki team ko shak hai: jo shaayad aaj ke models ya data se mumkin na ho.",
-  "Track C, AI project and delivery. No code. Bring your golden dataset from earlier chapters. In this chapter it becomes your most useful buying tool.":
-    "Track C, AI project aur delivery. Koi code nahi. Pehle ke chapters ka golden dataset laaiye. Is chapter mein yeh kharidne ka aapka sabse kaam ka tool ban jaata hai.",
-  "Track C, AI project and delivery. No code. Keep your C3 rollout plan open; this chapter runs the system after it is live.":
-    "Track C, AI project aur delivery. Koi code nahi. Apna C3 rollout plan khula rakhiye; yeh chapter system ko live hone ke baad chalata hai.",
-  "Track C, AI project and delivery. No code. Think of one real system your tool would have to plug into: a portal, a case database or a ticketing tool.":
-    "Track C, AI project aur delivery. Koi code nahi. Ek asli system sochiye jisse aapke tool ko judna hoga: ek portal, ek case database ya ek ticketing tool.",
   "Track C, AI project and delivery. No code. This chapter is about India’s central and state government. Rules differ between departments, so treat it as a map of what to ask, not as legal advice.":
     "Track C, AI project aur delivery. Koi code nahi. Yeh chapter India ki central aur state government ke baare mein hai. Niyam vibhaagon mein alag hote hain, isliye ise legal salaah nahi, poochhne ke sawaalon ka naksha samjhiye.",
-  "This chapter is part of Track C, AI project and delivery. It is on the main route. It has no code. Keep your Chapter 17 system card and your Chapter 18 spec open, because you will add to both.":
-    "Yeh chapter Track C ka hissa hai, AI project aur delivery. Yeh mukhya route par hai. Ismein code nahi hai. Apna Chapter 17 ka system card aur Chapter 18 ka spec khula rakhiye, kyonki aap dono mein jodenge.",
   "In your own words, how is the app different from the model?":
     "Apne shabdon mein, app model se alag kaise hai?",
   "The app is":
@@ -4700,12 +4422,8 @@ Object.assign(window.HING = window.HING || {}, {
     "Tree ke chaar level bhariye.",
   "The goal":
     "Goal",
-  "Three chances to help, best proof first":
-    "Madad ke teen mauke, sabse pakke saboot wala pehle",
   "Note how many people raised each one":
     "Har ek ke saath likhiye ki kitne logon ne kaha",
-  "One fix for the first chance":
-    "Pehle mauke ka ek hal",
   "Why it comes first":
     "Woh pehle kyon hai",
   "Compare two of these options and choose one.":
@@ -4902,10 +4620,6 @@ Object.assign(window.HING = window.HING || {}, {
     "Mere das vaakya",
   "1. … (write “fine” if nothing went wrong)":
     "1. … (kuch galat na ho to “theek” likhiye)",
-  "The piles, with a count for each":
-    "Dher, har ek ki ginti ke saath",
-  "The pile to fix first":
-    "Pehle kaunsa dher theek karna hai",
   "Build the monthly cost, then say it in one sentence.":
     "Mahine ka kharcha nikaaliye, phir use ek vaakya mein kahiye.",
   "Tokens in and out for one message":
@@ -5334,8 +5048,6 @@ Object.assign(window.HING = window.HING || {}, {
     "English vaakya ke tokens",
   "Tokens in the Hindi sentence":
     "Hindi vaakya ke tokens",
-  "Open Chapter 0.5. Paste one English sentence into its token counter, then the same sentence in Hindi. A token is a small piece of a word, like one Lego brick of text. Write both counts below. The rest of the chapter comes in Week 5.":
-    "Chapter 0.5 kholiye. Uske token counter mein ek English vaakya paste kijiye, phir wahi vaakya Hindi mein. Token shabd ka chhota tukda hai, jaise text ki ek Lego brick. Dono ginti neeche likhiye. Baaki chapter Week 5 mein aayega.",
   "Who I talked to (a role, not a name)":
     "Kisse baat hui (naam nahi, role)",
   "What happened the last time":
@@ -5412,22 +5124,8 @@ Object.assign(window.HING = window.HING || {}, {
     "Is hafte ko peeche mudkar dekhiye, har box mein ek line. Phir is course se pehle ke apne career ki ek chhoti kahani jodiye. Interviews ke liye aisi chhah kahaniyan ban jaayengi.",
   "The boxes in A1 answered, and your first look back.":
     "A1 ke boxes ke jawab, aur aapka pehla look back.",
-  "One story, one project, and your part in it":
-    "Ek kahani, ek project, aur usme aapka hissa",
-  "The whole course follows one project. It is called <strong>Bharat Privacy Guard</strong>. It finds private numbers, like Aadhaar and PAN, in a message and hides them before the message reaches an AI model.":
-    "Poora course ek hi project par chalta hai. Uska naam <strong>Bharat Privacy Guard</strong> hai. Yeh message mein Aadhaar aur PAN jaise niji number dhoondhta hai, aur message AI model tak pahunchne se pehle unhe chhupa deta hai.",
-  "You meet the project twice each week, and your role changes in between:":
-    "Har hafte aap is project se do baar milte hain, aur beech mein aapka role badal jaata hai:",
-  "<strong>The story: you watch.</strong> Anaya, a product manager in Pune, builds the guard with her team. You read what they decide and what goes wrong. Nothing is asked of you.":
-    "<strong>Kahani: aap dekhte hain.</strong> Pune ki product manager Anaya apni team ke saath guard banati hai. Aap padhte hain ki ve kya tay karte hain aur kya gadbad hoti hai. Aapse kuch nahi poochha jaata.",
-  "<strong>The chapter: you do it.</strong> Now you are the product manager of the same project. The chapter teaches the idea, then asks you to use it.":
-    "<strong>Chapter: aap karte hain.</strong> Ab usi project ke product manager aap hain. Chapter idea sikhata hai, phir aapse use istemaal karwata hai.",
-  "Each chapter opens with two lines, “In the story” and “Now you”, so you always know where one ends and the other begins.":
-    "Har chapter do lines se khulta hai, “Kahani mein” aur “Ab aap”, taaki aapko hamesha pata rahe ki ek kahan khatam hua aur doosra kahan shuru.",
   "The four kinds of box":
     "Chaar tarah ke box",
-  "The box you just used shows up again and again. There are only four kinds:":
-    "Jo box aapne abhi bhara, woh baar-baar aayega. Sirf chaar tarah ke box hain:",
   "Box":
     "Box",
   "What you do":
@@ -5456,30 +5154,14 @@ Object.assign(window.HING = window.HING || {}, {
     "Yeh kijiye",
   "Try a step on the page":
     "Page par ek step aazmaiye",
-  "No. It is practice":
-    "Nahi. Yeh practice hai",
   "Every “Write it” box tells you who it is about. Most are about <strong>your project</strong>. A few are about <strong>you</strong> and your own past work, because interviewers will ask for that. Some give you a <strong>practice case</strong> with all the facts you need.":
     "Har “Likhiye” box batata hai ki woh kiske baare mein hai. Zyada tar <strong>aapke project</strong> ke baare mein hain. Kuch <strong>aapke</strong> aur aapke purane kaam ke baare mein hain, kyonki interviewers yahi poochhenge. Kuch mein ek <strong>practice case</strong> hota hai, jisme saari zaroori jaankari di hoti hai.",
-  "Why so many boxes? Reading and understanding feel the same while you do them. Only understanding stays with you. Nobody else sees your answers, and there is no pass mark.":
-    "Itne saare box kyon? Padhte samay padhna aur samajhna ek jaisa lagta hai. Sirf samajh saath rehti hai. Aapke jawab koi aur nahi dekhta, aur koi pass mark nahi hai.",
-  "You should now have four blocks in next week’s calendar, in the same proportions, adding up to the hours you really have. If the number changed, change your first entry in the Decision log too. A plan you keep beats a bigger plan you drop.":
-    "Ab aapke agle hafte ke calendar mein chaar blocks hone chahiye, usi anupaat mein, aur unka jod utna ho jitne ghante aapke paas sach mein hain. Agar number badla hai, to Decision log ki apni pehli entry bhi badal dijiye. Jo plan aap nibhaate hain, woh us bade plan se behtar hai jo chhoot jaaye.",
   "Make a repository (for example on GitHub, a website where people keep their work online). Add these folders: <code>research</code>, <code>product</code>, <code>experiments</code>, <code>evals</code>, <code>analytics</code>, <code>security</code> and <code>portfolio</code>. The next chapter, A1.5, shows each click.":
     "Ek repository banaiye (jaise GitHub par, ek website jahan log apna kaam online rakhte hain). Yeh folders jodiye: <code>research</code>, <code>product</code>, <code>experiments</code>, <code>evals</code>, <code>analytics</code>, <code>security</code> aur <code>portfolio</code>. Agla chapter, A1.5, har click dikhata hai.",
   "Open <a href=\"#/decisions\">your Decision log</a> and press “Add a decision”. Write that your project is Bharat Privacy Guard, why, and what would make you change your mind.":
     "<a href=\"#/decisions\">Apna Decision log</a> kholiye aur “Add a decision” dabaiye. Likhiye ki aapka project Bharat Privacy Guard hai, kyon hai, aur kis baat par aapka mann badlega.",
   "A repository with the seven folders, and two or more entries in your Decision log.":
     "Saat folders wali ek repository, aur aapke Decision log mein do ya zyada entries.",
-  "The most useful of these is the <strong>decision log</strong>: a diary for choices. Whenever you decide something in this course, it gets an entry with the date, the decision, the proof, and what would make you change it. It could be which problem to solve, which model to use or which number matters.":
-    "Inmein sabse kaam ki cheez hai <strong>decision log</strong>: faislon ki diary. Is course mein jab bhi aap kuch tay karte hain, uski ek entry banti hai: tareekh, faisla, saboot, aur kis baat par aap use badlenge. Yeh ho sakta hai ki kaunsi problem hal karni hai, kaunsa model lena hai, ya kaunsa number maayne rakhta hai.",
-  "You do not need to open a file for it. Some boxes in this course carry the label “Goes to your Decision log”. What you type there is saved in <a href=\"#/decisions\">your Decision log</a> by itself, under the right heading. The entry you wrote above, about your past job, is already there.":
-    "Iske liye aapko koi file nahi kholni. Course ke kuch boxes par likha hota hai ki jawab aapke Decision log mein jaata hai. Wahan aap jo likhte hain, woh khud <a href=\"#/decisions\">aapke Decision log</a> mein sahi heading ke neeche save ho jaata hai. Upar apni purani naukri ke baare mein likhi entry pehle se wahan hai.",
-  "Make the folders":
-    "Folders banaiye",
-  "Make the folders from the plan above, on your computer or in Google Drive. They stay empty for now.":
-    "Upar wale plan ke folders banaiye, apne computer par ya Google Drive mein. Abhi ve khaali rahenge.",
-  "You should now have a folder plan that anyone could find their way around. Test it: could a stranger tell where your interview notes will go?":
-    "Ab aapke paas aisa folder plan hona chahiye jisme koi bhi raasta dhoondh le. Test kijiye: kya koi ajnabi bata sakta hai ki aapke interview notes kahan jaayenge?",
   "<strong>This app, for your answers.</strong> Everything you type in a box saves itself. You find it all on one page: <a href=\"#/notebook\">My answers</a>. You do not need a separate notebook.":
     "<strong>Yeh app, aapke jawabon ke liye.</strong> Box mein jo bhi likhte hain, khud save hota hai. Sab kuch ek page par milta hai: <a href=\"#/notebook\">My answers</a>. Alag notebook ki zaroorat nahi.",
   "<strong>A repository, for the files you build.</strong> An online folder that remembers every change, ideally on GitHub. The first file goes in only when a chapter asks for one.":
@@ -5610,8 +5292,6 @@ Object.assign(window.HING = window.HING || {}, {
     "Ek achhe jawab se milaaiye",
   "Write your own answer first.":
     "Pehle apna jawab likhiye.",
-  "This example is about Theme Finder, a second practice product that finds themes in support tickets. Your own answer is about your project.":
-    "Yeh example Theme Finder ka hai, ek doosra practice product jo support tickets mein themes dhoondhta hai. Aapka jawab aapke project ke baare mein hai.",
   "Write it here. A few words are enough.":
     "Yahan likhiye. Kuch shabd kaafi hain.",
   "Your notes for this step":
@@ -5620,14 +5300,10 @@ Object.assign(window.HING = window.HING || {}, {
     "Yahan likhiye (zaroori nahi)",
   "Done: tick this step":
     "Ho gaya: is step par tick lagaiye",
-  "From the story to you":
-    "Kahani se aap tak",
   "In the story":
     "Kahani mein",
   "Read it again":
     "Phir se padhiye",
-  "Some examples here use Theme Finder, a second practice product that finds themes in support tickets. Seeing a method on two products shows you the method. Your own work stays on Bharat Privacy Guard.":
-    "Yahan kuch examples Theme Finder ke hain, ek doosra practice product jo support tickets mein themes dhoondhta hai. Ek tareeka do products par dekhne se tareeka samajh aata hai. Aapka apna kaam Bharat Privacy Guard par hi rehta hai.",
   "Project task: your notes":
     "Project ka kaam: aapke notes",
   "Closing notes":
@@ -5728,148 +5404,16 @@ Object.assign(window.HING = window.HING || {}, {
     "Aapne abhi decision log ke baare mein padha: aapke faislon ki chhoti diary. Pehli entry aasan hai, kyunki yeh is course ko karne ke tareeke par hai.",
   "You have just picked a problem idea and weighed AI against ordinary software. Now describe one in full. Your course project stays Bharat Privacy Guard; this one is for practice.":
     "Aapne abhi ek problem idea chuna aur AI ko aam software se tola. Ab ek problem poori tarah likhiye. Aapka course project Bharat Privacy Guard hi rahega; yeh sirf practice hai.",
-  "You have just learned what goes into a repository, and that it remembers everything. Each change needs a short message. Say you have added notes from your first user interview.":
-    "Aapne abhi jaana ki repository mein kya jaata hai, aur woh sab yaad rakhti hai. Har badlaav ke saath ek chhota message chahiye. Maan lijiye aapne pehle user interview ke notes jode hain.",
   "You have just asked an AI why people stop using a product, and marked each claim. Now take one claim that had no proof and see how you would check it.":
     "Aapne abhi AI se poochha ki log product kyun chhodte hain, aur har daave par nishaan lagaya. Ab bina saboot wala ek daava lijiye aur sochiye ki use kaise jaanchenge.",
   "You have just learned to rank your guesses and test the riskiest first. Now do it for your project. If you have not interviewed anyone yet, use what Anaya heard in the story.":
     "Aapne abhi apne andaazon ko rank karna aur sabse khatarnak wale ko pehle parakhna seekha. Ab yeh apne project ke liye kijiye. Agar abhi kisi ka interview nahi liya, to kahani mein Anaya ne jo suna woh istemaal kijiye.",
-  "You have just built formulas in a sheet. Use one for the sum you will meet most often: what model calls cost. Here B10 is 120 tokens a call, B11 is ₹20 per million tokens and B12 is 1000 calls.":
-    "Aapne abhi sheet mein formule banaye. Ab ek formula us hisaab ke liye banaiye jo sabse zyada kaam aayega: model calls ka kharch. Yahan B10 mein 120 tokens har call, B11 mein ₹20 har das lakh tokens, aur B12 mein 1000 calls hain.",
-  "You have just seen how a goal breaks into chances and fixes, ranked by proof. Do the same for your project, as a simple list. No drawing is needed.":
-    "Aapne abhi dekha ki ek goal mauko aur hal mein kaise bantta hai, saboot ke hisaab se. Apne project ke liye yahi ek seedhi list mein kijiye. Drawing ki zaroorat nahi.",
-  "You have just seen three ways to get a model: build, buy or partner, and six checks to compare them. Your project needs a model for the cases plain rules miss. Choose one way.":
-    "Aapne abhi model paane ke teen raaste dekhe: banana, khareedna ya saajhedari, aur unhe tolne ke chhah checks. Aapke project ko un cases ke liye model chahiye jo seedhe rules se chhoot jaate hain. Ek raasta chuniye.",
-  "You have just seen that a result is a better promise than a date. Try it on a milestone you delivered in your own job.":
-    "Aapne abhi dekha ki tareekh se behtar vaada nateeje ka hota hai. Ise apni naukri mein poore kiye ek milestone par aazmaiye.",
-  "You have just turned a date into a result. Now ask for support: your project needs people and money, and a busy leader may read only your first paragraph.":
-    "Aapne abhi ek tareekh ko nateeje mein badla. Ab madad maangiye: aapke project ko log aur paisa chahiye, aur vyast leader shayad sirf pehla paragraph padhe.",
-  "You have just read how a usability test works: give a task, then watch without helping. Plan one for your own prototype, or for a sketch of it.":
-    "Aapne abhi padha ki usability test kaise hota hai: ek kaam dijiye, phir bina madad kiye dekhiye. Apne prototype ya uske sketch ke liye ek test plan kijiye.",
-  "You have just read that there are many models and that prices keep falling. So test them on your own cases. In the Playground, fill in “Compare with” to see two side by side.":
-    "Aapne abhi padha ki models bahut hain aur daam girte rehte hain. Isliye unhe apne cases par parakhiye. Playground mein “Compare with” bhariye, do models saath dikhenge.",
   "You have just read the four lines of a model call. The next line in that program is <code>print(response.usage.prompt_tokens)</code>.":
     "Aapne abhi model call ki chaar lines padhi. Us program ki agli line hai <code>print(response.usage.prompt_tokens)</code>.",
-  "You have just learned that a model remembers nothing, so the app sends the chat again each time. Now explain what that means to a colleague who does not work with AI. They ask why long chats cost more.":
-    "Aapne abhi seekha ki model kuch yaad nahi rakhta, isliye app har baar chat dobara bhejta hai. Ab yeh ek aise saathi ko samjhaiye jo AI ka kaam nahi karta. Woh poochhta hai ki lambi chat mehngi kyun hoti hai.",
-  "You have just seen a model make up an answer even when told not to. Now write a rule of your own for a policy chatbot, and test how easily it breaks.":
-    "Aapne abhi dekha ki mana karne par bhi model jawab gadh deta hai. Ab policy chatbot ke liye apna ek rule likhiye, aur dekhiye woh kitni aasani se tootta hai.",
-  "You have just learned four ways to write a better request. Now try them one at a time on your project’s main job: finding private details in a message.":
-    "Aapne abhi behtar request likhne ke chaar tareeke seekhe. Ab unhe ek-ek karke apne project ke mukhya kaam par aazmaiye: message mein niji jaankari dhoondhna.",
-  "You have just met four questions to ask before using a model. Your project gets many kinds of requests, such as checking a number’s shape or reading a messy sentence. Find one that needs no model.":
-    "Aapne abhi model lagane se pehle ke chaar sawaal dekhe. Aapke project mein kai tarah ki requests aati hain, jaise number ka format jaanchna ya uljha hua vaakya padhna. Ek aisi dhoondhiye jise model nahi chahiye.",
-  "You have just found that one category can do much worse than the overall score shows. Now ask what those mistakes cost a real person, using your project’s categories.":
-    "Aapne abhi dekha ki koi ek category overall score se kahin kharaab ho sakti hai. Ab apne project ki categories lekar sochiye ki un galtiyon se kisi insaan ko kya nuksaan hota hai.",
-  "You have just cut a policy three ways and seen that each way loses something. Now pick the way you would use, and say honestly what it costs.":
-    "Aapne abhi ek policy teen tareekon se kaati aur dekha ki har tareeke mein kuch khota hai. Ab apna tareeka chuniye, aur saaf likhiye ki usmein kya jaata hai.",
   "You have just seen that users and policies often use different words for the same thing. A user types <em>when do I get my money back?</em> and the answer sits in a formal policy.":
     "Aapne abhi dekha ki users aur policy ek hi baat ke liye alag shabd istemaal karte hain. User likhta hai <em>when do I get my money back?</em> aur jawab ek formal policy mein hai.",
-  "You have just read that search by meaning can fail on words the model rarely saw. Your users write in Hindi and Hinglish, with Indian money and scheme names. Think of one that could trip it.":
-    "Aapne abhi padha ki kam dekhe shabdon par matlab wali search fail ho sakti hai. Aapke users Hindi aur Hinglish mein, Indian paise aur yojanaon ke naam ke saath likhte hain. Ek aisa example sochiye jo use uljha de.",
-  "You have just seen that search can miss the right piece, or bring wrong ones, and that the harm differs by product. Now judge it for Sahaj’s chatbot, which tells customers what the policy says.":
-    "Aapne abhi dekha ki search sahi tukda chhod sakti hai ya galat le aa sakti hai, aur nuksaan product par nirbhar hai. Ab Sahaj ke chatbot ke liye tay kijiye, jo customers ko policy batata hai.",
-  "You have just seen the whole pattern called RAG: find the right pages, then answer from them. Now see if you can rebuild it from memory.":
-    "Aapne abhi poora pattern dekha jise RAG kehte hain: sahi panne dhoondho, phir unse jawab do. Ab dekhiye ki ise yaad se bana paate hain ya nahi.",
-  "You have just seen that a required box can force a model to invent a value. Fix that for a program that reads insurance claims, where some claims have no settlement amount.":
-    "Aapne abhi dekha ki zaroori box model ko value gadhne par majboor kar sakta hai. Ise ek aise program ke liye theek kijiye jo insurance claims padhta hai, jahan kuch claims mein settlement amount nahi hota.",
-  "You have just learned that a model picks a tool by reading its description. Write one for Sahaj’s function that shows what a customer still owes today. It does not return past payments or the credit limit.":
-    "Aapne abhi seekha ki model description padhkar tool chunta hai. Sahaj ke us function ki description likhiye jo batata hai ki customer par aaj kitna bakaya hai. Woh purane payments ya credit limit nahi deta.",
-  "You have just read that a longer input costs more and is not always better. Now share out the space in Sahaj’s chatbot request. Rough guesses are fine.":
-    "Aapne abhi padha ki lamba input mehnga hota hai aur hamesha behtar nahi. Ab Sahaj ke chatbot ki request mein jagah baantiye. Mota andaaza kaafi hai.",
-  "You have just seen that slow replies annoy users, and that you can send only some requests to the costly model. Write that rule for your project.":
-    "Aapne abhi dekha ki dheeme jawab users ko khatakte hain, aur aap kuch hi requests mehnge model ko bhej sakte hain. Apne project ke liye woh rule likhiye.",
-  "You have just read that filters only work if each piece of a document carries labels, chosen before you save it. Sahaj’s chatbot once quoted last year’s late fee. Choose its labels.":
-    "Aapne abhi padha ki filters tabhi chalte hain jab document ke har tukde par labels hon, jo save karne se pehle tay hote hain. Sahaj ka chatbot ek baar pichhle saal ki late fee bata chuka hai. Uske labels chuniye.",
-  "You have just seen a hidden order make a model send private text outside. Check whether Sahaj’s chatbot, which reads customer messages and looks up accounts, is open to the same thing.":
-    "Aapne abhi dekha ki chhupe order se model niji text bahar bhej deta hai. Jaanchiye ki Sahaj ka chatbot, jo customer messages padhta aur accounts dekhta hai, usi khatre mein hai ya nahi.",
-  "You have just learned to read failures one by one before naming them. Try it on ten real outputs from your notebook.":
-    "Aapne abhi seekha ki naam dene se pehle galtiyon ko ek-ek karke padhna hai. Ise apni notebook ke das asli outputs par aazmaiye.",
-  "You have just seen that the model bill has several parts, including retries and calls to a costlier model. In the story, a finance director wants a real price. Work it out for your project.":
-    "Aapne abhi dekha ki model ke bill mein kai hisse hain, jaise retries aur mehnge model ko calls. Kahani mein finance director asli keemat chahta hai. Apne project ke liye nikaliye.",
-  "You have just read that you should look at real documents before designing anything. Guess first what a support team receives from customers, then say how you would check.":
-    "Aapne abhi padha ki design se pehle asli documents dekhne chahiye. Pehle andaaza lagaiye ki support team ko customers se kya milta hai, phir batayiye ki kaise jaanchenge.",
-  "You have just learned what may and may not be sent to an AI tool. Now turn it into a rule a new colleague can follow when they cannot ask you.":
-    "Aapne abhi seekha ki AI tool ko kya bhej sakte hain aur kya nahi. Ab ise aisa rule banaiye jise naya saathi aapse poochhe bina maan sake.",
-  "You have just read that “a human reviews it” often fails when there is too much to review. Here a tool makes four thousand outputs a day, and there is one reviewer.":
-    "Aapne abhi padha ki zyada maal ho to “insaan check karta hai” aksar fail hota hai. Yahan ek tool din mein chaar hazaar outputs banata hai, aur reviewer ek hai.",
-  "You have just put together a product spec from your own measurements. The hardest line is the pass mark: an engineer cannot test “it should be accurate”. Write one they can test.":
-    "Aapne abhi apne naap se product spec banaya. Sabse mushkil line pass mark ki hai: engineer “sahi hona chahiye” ko test nahi kar sakta. Aisi line likhiye jo test ho sake.",
-  "You have just compared a vendor with building it yourself. Such choices rarely stay final, so write now which new facts would make you switch.":
-    "Aapne abhi vendor aur khud banane ki tulna ki. Aise faisle kam hi pakke rehte hain, isliye abhi likhiye ki kaunsi nayi baat se aap badlenge.",
-  "You have just learned that the right fix depends on the kind of failure. Practise on a wrong answer you got from any AI tool. If none comes to mind, use one from your notebook.":
-    "Aapne abhi seekha ki sahi hal galti ki kism par nirbhar hai. Kisi bhi AI tool ke ek galat jawab par practice kijiye. Koi yaad na aaye to apni notebook se lijiye.",
-  "You have just read that if fixing a mistake is slow, people stop reporting it. Your project will sometimes hide the wrong thing. Design a quick way to put it right.":
-    "Aapne abhi padha ki galti sudhaarna dheema ho to log batana chhod dete hain. Aapka project kabhi-kabhi galat cheez chhupayega. Use jaldi theek karne ka tareeka design kijiye.",
-  "You have just read about a pilot where the system works but the business number does not move. Say your own pilot ended that way. Where would you look?":
-    "Aapne abhi aise pilot ke baare mein padha jahan system chalta hai par business number nahi hilta. Maan lijiye aapka pilot aise hi khatm hua. Aap kahan dekhenge?",
-  "You have just met functions, requests and replies. See how much of a real feature you can already picture. Choose any AI feature you have used or watched in a demo.":
-    "Aapne abhi functions, requests aur replies dekhe. Dekhiye ki ek asli feature ko aap ab kitna samajh paate hain. Koi bhi AI feature chuniye jo aapne istemaal kiya ya demo mein dekha ho.",
-  "You have just learned that training shapes habits, while changing facts are better looked up. Now take one weak spot from your project notebook and choose how to fix it.":
-    "Aapne abhi seekha ki training aadatein banati hai, aur badalte facts ko dhoondhkar lana behtar hai. Ab apni project notebook se ek kamzori lijiye aur uska hal chuniye.",
-  "You have just seen that a model at the top of a chart can still be weak in Indian languages. In the story, the team tests models on its own messages. Make your shortlist.":
-    "Aapne abhi dekha ki chart mein sabse upar wala model bhi Indian bhashaon mein kamzor ho sakta hai. Kahani mein team models ko apne messages par parakhti hai. Apni shortlist banaiye.",
-  "You have just read the four model decisions and the usual mistake in each. Now you are in a meeting where a founder wants to switch to last week’s chart topper.":
-    "Aapne abhi model ke chaar faisle aur har ek ki aam galti padhi. Ab aap meeting mein hain, jahan founder pichhle hafte ke chart topper par jaana chahte hain.",
-  "You have just read that hosting your own model is cheap only when the machine stays busy. Use the calculator above to see which is cheaper for your project.":
-    "Aapne abhi padha ki apna model chalana tabhi sasta hai jab machine vyast rahe. Upar wale calculator se dekhiye ki aapke project ke liye kya sasta hai.",
-  "You have just read that a model has no memory: the app decides what to send each time. Think of an AI assistant you know, and guess what goes in with your question.":
-    "Aapne abhi padha ki model ki koi yaaddasht nahi: har baar app tay karta hai ki kya bhejna hai. Apne jaane hue kisi AI assistant ke baare mein sochiye ki aapke sawaal ke saath kya jaata hai.",
-  "You have just met four questions to ask about any search system. Try the freshness one: at 10 a.m. Sahaj deletes an old policy, but the chatbot works from its own copy.":
-    "Aapne abhi kisi bhi search system ke liye chaar sawaal dekhe. Taazgi wala aazmaiye: subah 10 baje Sahaj ek purani policy delete karta hai, par chatbot apni copy se chalta hai.",
-  "You have just read that a model should get a tool only when its choice adds value. List the tools for a support assistant, and see which a fixed rule could choose.":
-    "Aapne abhi padha ki model ko tool tabhi dijiye jab uske chunne se fayda ho. Support assistant ke tools likhiye, aur dekhiye kise ek pakka rule chun sakta hai.",
-  "You have just compared the agent patterns. Now put your agent against the fixed workflow from Chapter 25, on the same twenty tasks.":
-    "Aapne abhi agent ke patterns ki tulna ki. Ab apne agent ko Chapter 25 ke fixed workflow ke saamne rakhiye, unhi bees kaamon par.",
-  "You have just built an agent loop with a step limit. Now send it three messages of your own and watch where each run stops.":
-    "Aapne abhi step limit wala agent loop banaya. Ab ise apne teen messages bhejiye aur dekhiye har run kahan rukta hai.",
-  "You have just read how an agent should show its work and ask before risky steps. Decide which of your agent’s actions need asking.":
-    "Aapne abhi padha ki agent ko apna kaam dikhana chahiye aur khatarnak kadam se pehle poochhna chahiye. Tay kijiye ki aapke agent ke kin kaamon mein poochhna zaroori hai.",
-  "You have just read that a standard connection gives an agent tools easily, so someone must judge each tool’s harm first. Use your project’s tools and a few a support desk would want.":
-    "Aapne abhi padha ki standard connection se agent ko aasani se tools mil jaate hain, isliye har tool ka nuksaan pehle jaanchna padta hai. Apne project ke tools lijiye aur kuch jo support desk maange.",
-  "You have just seen that speech in mixed languages can score very badly. A meeting note-taker also has to say who spoke. Sahaj is testing one; settle the rules first.":
-    "Aapne abhi dekha ki mili-juli bhasha wali awaaz par score bahut kharaab ho sakta hai. Meeting notes banane wale ko yeh bhi batana hota hai ki kaun bola. Sahaj ek aisa tool test kar raha hai; pehle rules tay kijiye.",
-  "You have just run a release gate that marks low scores BELOW GATE. Now it is release day, one of your scores has dropped, and everyone is looking at you.":
-    "Aapne abhi release gate chalaya jo kam score par BELOW GATE likhta hai. Ab release ka din hai, aapka ek score gir gaya hai, aur sab aapko dekh rahe hain.",
-  "You have just learned to change one thing at a time and keep a record. Now a puzzle: an assistant got slower this week, though nobody released anything.":
-    "Aapne abhi seekha ki ek baar mein ek hi cheez badlein aur record rakhein. Ab ek paheli: is hafte assistant dheema ho gaya, jabki kisi ne kuch release nahi kiya.",
-  "You have just read that an untested safeguard exists only on paper. Pick one safeguard in your project and ask what proves it works.":
-    "Aapne abhi padha ki bina test kiya bachav sirf kaagaz par hota hai. Apne project ka ek bachav chuniye aur poochhiye ki uska saboot kya hai.",
-  "You have just seen which proof settles each big decision. Now write the line for a bad night: your project goes wrong at 2 a.m. and someone else is on duty.":
-    "Aapne abhi dekha ki har bade faisle ka saboot kya hota hai. Ab buri raat ke liye line likhiye: raat 2 baje aapka project bigadta hai aur duty par koi aur hai.",
-  "You have just read four habits of teams that ship AI well. Test them on paper: your model provider doubles its price, starting in ninety days.":
-    "Aapne abhi un teams ki chaar aadatein padhi jo AI achhe se chalati hain. Unhe kaagaz par aazmaiye: aapka model provider nabbe din baad daam dugna kar raha hai.",
-  "You have nearly finished your project. Now people will question it. The hardest question is often: “Why should we believe this works beyond the few people who tried it?”":
-    "Aapka project lagbhag poora hai. Ab log sawaal karenge. Sabse mushkil sawaal aksar yeh hota hai: “Hum kyun maanein ki yeh un thode logon ke bahar bhi chalta hai jinhone ise aazmaya?”",
-  "You have just built a cost list for your own product. Now try a harder case with Theme Finder, the practice product: one customer grows from 300 to 3,000 tickets a week but still pays $49 a month. Model cost grows with tickets, and support rises from 20 to 30 minutes a month.":
-    "Aapne abhi apne product ki cost list banayi. Ab practice product Theme Finder par ek mushkil case: ek customer 300 se 3,000 tickets hafte par pahunchta hai par $49 mahina hi deta hai. Model ka kharch tickets ke saath badhta hai, aur support 20 se 30 minute mahina ho jaata hai.",
-  "You have just worked out margins and the cost of switching. That is enough to recommend a price. In the story, a lender asks what the guard would cost, and someone at Sahaj must approve it.":
-    "Aapne abhi margin aur badalne ka kharch nikala. Keemat sujhane ke liye itna kaafi hai. Kahani mein ek lender poochhta hai ki guard kitne ka padega, aur Sahaj mein kisi ko ise manzoor karna hai.",
-  "You have just seen all five growth ideas on one product. Now spot them in a real tool you can open today, such as Cursor, Lovable, Grammarly or Notion AI.":
-    "Aapne abhi growth ke paanchon ideas ek product par dekhe. Ab unhe ek asli tool mein pehchaniye jo aap aaj khol sakte hain, jaise Cursor, Lovable, Grammarly ya Notion AI.",
-  "You have just designed an experiment. Check now whether you have enough users to run one. Today 30% of new users get started, you hope for 40%, and you get 150 new accounts a month.":
-    "Aapne abhi ek experiment design kiya. Ab jaanchiye ki use chalane ke liye users kaafi hain ya nahi. Aaj 30% naye users shuru karte hain, aap 40% chahte hain, aur har mahine 150 naye accounts aate hain.",
-  "You have just listed the tools you use and what each one stores. Your project protects private data, so now check where that data travels.":
-    "Aapne abhi apne tools aur unmein kya rakha jaata hai, likha. Aapka project niji data bachata hai, isliye ab dekhiye ki woh data kahan-kahan jaata hai.",
-  "You have just read that things can go wrong even after checks, so the answer is decided in advance. Say you are about to change your project’s main prompt.":
-    "Aapne abhi padha ki checks ke baad bhi cheezein bigad sakti hain, isliye jawab pehle se tay hota hai. Maan lijiye aap apne project ka mukhya prompt badalne wale hain.",
-  "You have just ranked the problems from your user sessions and picked the top one. Now plan the one change you will make for it.":
-    "Aapne abhi user sessions ki problems ko rank karke sabse upar wali chuni. Ab uske liye apna ek badlaav plan kijiye.",
   "You have just read how to answer the question almost every interview asks: “You are moving over from programme management. Why should we treat you as a product person?”":
     "Aapne abhi padha ki lagbhag har interview wala sawaal kaise sambhalein: “Aap programme management se aa rahe hain. Hum aapko product wala kyun maanein?”",
-  "You have just prepared for the main interview questions. Interviewers also trust people who can talk about being wrong. Your decision log shows the choices you made on your project.":
-    "Aapne abhi interview ke mukhya sawaalon ki taiyaari ki. Interviewer un par bhi bharosa karte hain jo apni galti par baat kar sakein. Aapke decision log mein project ke faisle darj hain.",
-  "You have just told a story from your project. Now tell one from your job. In Chapter A1 you saved “Decisions I owned before this course”; it is waiting in your Decision log.":
-    "Aapne abhi project ki ek kahani sunayi. Ab naukri ki sunaiye. Chapter A1 mein aapne “Decisions I owned before this course” save kiya tha; woh aapke Decision log mein hai.",
-  "You have just read that bigger AI projects need clear owners and sometimes a review board. In the story, a state department wants the guard in its portal. Say who owns each job.":
-    "Aapne abhi padha ki bade AI projects mein saaf zimmedar aur kabhi review board chahiye. Kahani mein ek state department guard apne portal mein chahta hai. Batayiye har kaam kiska hai.",
-  "You have just read how a spike tests a risky idea in a few days, with a stop rule set in advance. Pick the riskiest idea in your project.":
-    "Aapne abhi padha ki spike kuch dino mein khatarnak idea parakhta hai, aur rukne ka rule pehle tay hota hai. Apne project ka sabse khatarnak idea chuniye.",
-  "You have just read that after launch, models get retired. Now it happens: your provider writes, “We will retire your model in 90 days,” and your live product depends on it.":
-    "Aapne abhi padha ki launch ke baad models band hote hain. Ab wahi hua: provider likhta hai, “We will retire your model in 90 days,” aur aapka live product usi par tika hai.",
-  "You have just seen twenty lines of rules beat a model, and how to write the choice down. Do the same for one job inside your project.":
-    "Aapne abhi dekha ki bees lines ke rules ne model ko hara diya, aur faisla kaise likhte hain. Apne project ke ek kaam ke liye yahi kijiye.",
-  "You have just filled in a delivery plan for a state portal. A plan is judged by its weakest point. The finance secretary now reads it, looking for that point.":
-    "Aapne abhi ek state portal ka delivery plan bhara. Plan ko uski sabse kamzor kadi se parakha jaata hai. Ab finance secretary wahi kadi dhoondhte hue ise padhte hain.",
   "Your own work, from any job. It does not have to be about AI. Leave out names and anything confidential.":
     "Apne kaam ke baare mein, kisi bhi naukri se. AI ka hona zaroori nahi. Naam aur gopniya baatein chhod dijiye.",
   "Bharat Privacy Guard, your course project that finds private details in messages. No work experience is needed; a sensible guess is fine.":
@@ -7120,8 +6664,6 @@ Object.assign(window.HING = window.HING || {}, {
     "Fallback",
   "Send easy work to a smaller model":
     "Aasaan kaam chhote model ko bhejiye",
-  "Not every request needs your biggest model. Think of a hospital: a nurse sees most patients first, and only some go on to the specialist. <strong>Model routing</strong> works the same way. A small, cheap model answers the easy requests, and the big model gets only the hard ones.":
-    "Har request ko aapke sabse bade model ki zaroorat nahin hoti. Ek hospital sochiye: zyaadatar mareezon ko pehle nurse dekhti hai, aur sirf kuch hi specialist tak jaate hain. <strong>Model routing</strong> isi tarah kaam karti hai. Aasaan requests ka jawaab ek chhota, sasta model deta hai, aur bade model ko sirf mushkil wali milti hain.",
   "Routing pays only if the small model is good enough on its share. So test it on the same answer key first. Send a kind of request to it only where it passes.":
     "Routing tabhi faayda deti hai jab chhota model apne hisse ke kaam par kaafi achha ho. Isliye pehle use usi answer key par test kijiye. Kisi tarah ki request use tabhi bhejiye jab woh usmein pass ho.",
   "Agents raise cost in a second way. An agent may call the model many times to finish one task: it plans, calls a tool, reads the result and tries again. So count <strong>model calls per task</strong>, not only the cost of one call. Ten calls per task cost ten times as much.":
@@ -7132,10 +6674,6 @@ Object.assign(window.HING = window.HING || {}, {
     "Cost model sheet mein iske liye rows hain: chhote model ko bheji gayi calls ka hissa, har task mein model calls, aur mahine ki seema. Ise Sheets se kholiye aur ek baar mein ek row badaliye.",
   "Routing and spending caps follow the FinOps Foundation’s FinOps for AI guidance (finops.org). The prices in the sheet are made up: use your provider’s price page.":
     "Routing aur kharche ki seema FinOps Foundation ki FinOps for AI guidance (finops.org) ke hisaab se hain. Sheet ki keematein banaavti hain: apne provider ka price page dekhiye.",
-  "MCP and A2A: two different plugs":
-    "MCP aur A2A: do alag plug",
-  "MCP connects one agent to its tools and data, like a socket for a kettle. <strong>A2A</strong>, short for Agent2Agent, connects one agent to another agent, like a phone line between two offices. With A2A, an agent can find another agent, hand it a task and get the result back, even when the two come from different companies.":
-    "MCP ek agent ko uske tools aur data se jodta hai, jaise kettle ke liye socket. <strong>A2A</strong>, yaani Agent2Agent, ek agent ko doosre agent se jodta hai, jaise do offices ke beech phone line. A2A se ek agent doosre agent ko dhoondh sakta hai, use kaam saunp sakta hai aur nateeja wapas le sakta hai, chahe dono alag companies ke hon.",
   "A2A started at Google in 2025. It is now run by the Linux Foundation, a neutral home for open standards, and it has reached version 1.0, its first stable version.":
     "A2A 2025 mein Google mein shuru hua. Ab ise Linux Foundation chalaati hai, jo open standards ka ek nishpaksh ghar hai, aur yeh version 1.0 tak pahunch chuka hai, iska pehla stable version.",
   "For a project manager, the key question is who answers for the work. The message format matters less. When your agent hands a task to a supplier’s agent, write down four things: who the other agent is, what it may do, what it must send back, and who is accountable when it gets something wrong.":
@@ -7146,8 +6684,6 @@ Object.assign(window.HING = window.HING || {}, {
     "Agent2Agent project par Linux Foundation ki releases (June 2025) aur uska ek saal ka update (2026), aur a2a-protocol.org. Quote karne se pehle maujooda version check kijiye.",
   "Traces any tool can read: OpenTelemetry":
     "Aise traces jo har tool padh sake: OpenTelemetry",
-  "<strong>OpenTelemetry</strong> is a free, open standard for traces, metrics and logs, and most monitoring tools can read it. It has a shared set of names for AI calls, all starting with <code>gen_ai</code>. For example, <code>gen_ai.operation.name</code> says what kind of call it was, and <code>gen_ai.provider.name</code> says which provider answered.":
-    "<strong>OpenTelemetry</strong> traces, metrics aur logs ka ek muft, open standard hai, aur zyaadatar monitoring tools ise padh sakte hain. Ismein AI calls ke liye naamon ka ek saajha set hai, jo sab <code>gen_ai</code> se shuru hote hain. Jaise, <code>gen_ai.operation.name</code> batata hai ki call kis tarah ki thi, aur <code>gen_ai.provider.name</code> batata hai ki kis provider ne jawaab diya.",
   "Why it matters to you: if your system writes traces with these shared names, you can change your monitoring tool later without rebuilding the system. If it writes only one vendor’s own format, you are tied to that vendor.":
     "Aapke liye yeh kyon zaroori hai: agar aapka system in saajhe naamon se traces likhta hai, to aap baad mein bina system dobara banaye monitoring tool badal sakte hain. Agar woh sirf ek vendor ka apna format likhta hai, to aap us vendor se bandh jaate hain.",
   "Write it into the contract with any supplier: traces use the OpenTelemetry GenAI names, and you can export them whenever you ask.":
@@ -7158,8 +6694,6 @@ Object.assign(window.HING = window.HING || {}, {
     "opentelemetry.io, generative AI ke semantic conventions (status: Development), aur GitHub par semantic-conventions-genai repository. Contract mein likhne se pehle maujooda naam check kijiye.",
   "Is the data ready? A gate before the spike":
     "Kya data taiyaar hai? Spike se pehle ek gate",
-  "Many AI projects stall for one dull reason: the data is not ready. Before you start a spike, check the data the way a cook checks the kitchen before promising a dish.":
-    "Kai AI projects ek seedhi si wajah se ruk jaate hain: data taiyaar nahin hota. Spike shuru karne se pehle data ko waise jaanchiye jaise ek cook dish ka vaada karne se pehle rasoi jaanchta hai.",
   "<strong>Source and shape.</strong> Where does the data come from, and does its format stay the same? Agree a <strong>data contract</strong> with the team that owns it: a short note on the fields, the format, how often it changes, and who warns whom before a change.":
     "<strong>Srot aur roop.</strong> Data kahan se aata hai, aur kya uska format ek jaisa rehta hai? Jo team iski maalik hai, uske saath ek <strong>data contract</strong> tay kijiye: fields, format, yeh kitni baar badalta hai, aur badlaav se pehle kaun kise batayega, is par ek chhota note.",
   "<strong>Labels and people.</strong> Who will write the right answers for the golden set? Book named experts and their hours in writing. Their time, not the model, is often the slowest part.":
@@ -7176,8 +6710,6 @@ Object.assign(window.HING = window.HING || {}, {
     "Cohen’s kappa: Cohen (1960), “A coefficient of agreement for nominal scales”. Guidelines likhne aur sahmati jaanchne par: Text Annotation Handbook (arXiv:2310.11780).",
   "Adoption is a delivery number":
     "Apnaana bhi ek delivery number hai",
-  "In a department, success means officers trust the tool enough to use it, and still check it when they should. Sign-ups do not show that. Track three numbers every week, next to accuracy:":
-    "Ek vibhaag mein safalta ka matlab hai ki adhikari tool par itna bharosa karein ki use use karein, aur zaroorat par phir bhi use jaanchein. Sign-ups yeh nahin dikhaate. Har hafte accuracy ke saath teen numbers dekhiye:",
   "<strong>Override rate:</strong> how often officers change or reject the tool’s answer. Very high means they do not trust it. Close to zero can mean they have stopped checking.":
     "<strong>Override rate:</strong> adhikari kitni baar tool ka jawaab badalte ya thukraate hain. Bahut zyaada ka matlab hai ki unhein bharosa nahin. Lagbhag shoonya ka matlab ho sakta hai ki unhone jaanchna band kar diya hai.",
   "<strong>Escalations:</strong> how many cases go up to a senior officer or the review queue, and why.":
@@ -7190,8 +6722,6 @@ Object.assign(window.HING = window.HING || {}, {
     "Agar adhikari tool use nahin karte, ya bina jaanche use karte hain, to project ne deliver nahin kiya, accuracy chahe jo ho.",
   "When a system integrator builds it":
     "Jab system integrator ise banata hai",
-  "Government projects are often built by a <strong>system integrator</strong>: an outside firm hired to build and run the system. When an answer is wrong, each side can blame the other. The firm says the department’s old data was dirty. The department says the model drifted. Settle it before it happens.":
-    "Sarkaari projects aksar ek <strong>system integrator</strong> banata hai: ek bahari firm jise system banane aur chalaane ke liye rakha jaata hai. Jab koi jawaab galat hota hai, to dono taraf ek doosre ko dosh de sakte hain. Firm kehti hai ki vibhaag ka purana data ganda tha. Vibhaag kehta hai ki model badal gaya. Ise hone se pehle hi suljha lijiye.",
   "<strong>The integrator owns:</strong> the pipeline, response time, uptime, traces in an open format, and fixing its own faults on time.":
     "<strong>Integrator ki zimmedaari:</strong> pipeline, response time, uptime, open format mein traces, aur apni galtiyon ko samay par theek karna.",
   "<strong>The department owns:</strong> the golden dataset, sign-off on the evaluation by its own experts, the source data and its data contracts, and the decision to switch the tool off.":
@@ -7430,18 +6960,6 @@ Object.assign(window.HING = window.HING || {}, {
     "Kaam na karne ke sanket",
   "The numbers that would make you pause the rollout":
     "Woh numbers jinse aap rollout rok denge",
-  "Think of a phone line between two offices. A2A is an open protocol that lets one AI agent find another agent, hand it a task and get the result back, even across companies. The Linux Foundation runs it.":
-    "Do offices ke beech ek phone line sochiye. A2A ek open protocol hai jisse ek AI agent doosre agent ko dhoondh sakta hai, use kaam saunp sakta hai aur nateeja wapas le sakta hai, alag companies ke beech bhi. Ise Linux Foundation chalaati hai.",
-  "Think of a shipping label every courier can read. OpenTelemetry is an open standard for traces, metrics and logs. Its gen_ai names describe AI calls the same way in every monitoring tool.":
-    "Ek shipping label sochiye jo har courier padh sake. OpenTelemetry traces, metrics aur logs ka ek open standard hai. Iske gen_ai naam har monitoring tool mein AI calls ko ek hi tarah se bataate hain.",
-  "Think of a toll booth on the only road out. An AI gateway is one checkpoint that every model call passes through, where spend is counted, limits are applied and models can be switched.":
-    "Bahar jaane wali ikloti sadak par ek toll booth sochiye. AI gateway ek checkpoint hai jisse har model call guzarti hai, jahan kharcha gina jaata hai, seema lagti hai aur model badle ja sakte hain.",
-  "Think of two teachers marking the same answer sheet. Inter-annotator agreement is how often two experts give the same label to the same case. Low agreement means the labelling guideline is unclear. Cohen’s kappa is one common score for it.":
-    "Ek hi answer sheet jaanchte do teachers sochiye. Inter-annotator agreement yeh hai ki do experts ek hi case ko kitni baar ek jaisa label dete hain. Kam sahmati ka matlab hai ki labelling guideline saaf nahin hai. Cohen’s kappa iska ek aam score hai.",
-  "Think of how often a driver takes over from cruise control. The override rate is how often people change or reject the tool’s answer. Very high means low trust; close to zero can mean nobody checks any more.":
-    "Sochiye ki driver kitni baar cruise control se control wapas leta hai. Override rate yeh hai ki log kitni baar tool ka jawaab badalte ya thukraate hain. Bahut zyaada ka matlab kam bharosa; lagbhag shoonya ka matlab ho sakta hai ki ab koi jaanchta nahin.",
-  "Think of a building contractor hired to build and look after an office. A system integrator is an outside firm hired to build and run a system for a department. The RACI and the contract say which faults are theirs.":
-    "Ek office banane aur sambhaalne ke liye rakha gaya building contractor sochiye. System integrator ek bahari firm hai jise vibhaag ke liye system banane aur chalaane ke liye rakha jaata hai. RACI aur contract batate hain ki kaunsi galtiyan unki hain.",
   "Share of calls sent to the small model (%)":
     "Chhote model ko bheji gayi calls ka hissa (%)",
   "Small model: price per 1M input tokens ($)":
@@ -7482,8 +7000,6 @@ Object.assign(window.HING = window.HING || {}, {
     "pehle chhote model ko answer key par test kijiye",
   "Test cases you cannot collect: synthetic data":
     "Aise test cases jo aap jama nahi kar sakte: synthetic data",
-  "Some cases are rare, and some are too private to copy into a test set. A real complaint with a citizen’s Aadhaar number should not sit in a spreadsheet. So teams make <strong>synthetic data</strong>: made-up cases that look like real ones but describe nobody. This course’s own Indian test messages are made this way.":
-    "Kuch cases kam aate hain, aur kuch itne nijee hote hain ki unhe test set mein copy nahi karna chahiye. Kisi naagrik ke Aadhaar number wali asli shikayat spreadsheet mein nahi honi chahiye. Isliye teams <strong>synthetic data</strong> banaati hain: banaavti cases jo asli jaise dikhte hain par kisi ka varnan nahi karte. Is course ke apne Indian test messages isi tarah bane hain.",
   "A model can write hundreds of such cases in a minute. That speed is also the risk. Cases written by a model tend to sound like that model, so they can miss the messy ways real people write. And a model that is tested on its own style can look better than it is.":
     "Ek model ek minute mein aise saikdon cases likh sakta hai. Yahi tezi jokhim bhi hai. Model ke likhe cases usi model jaise lagte hain, isliye woh un bikhre tareekon ko chhod sakte hain jinse asli log likhte hain. Aur jo model apni hi shaili par test hota hai, woh asal se behtar dikh sakta hai.",
   "Start from real patterns: ask an expert for the shapes that really come, then generate cases in those shapes.":
@@ -7498,8 +7014,6 @@ Object.assign(window.HING = window.HING || {}, {
     "Synthetic data kamiyan bharta hai aur privacy bachata hai. Yeh asli cases ki jagah nahi leta: jo score maayne rakhta hai, woh asli cases par score hai.",
   "Agents that use a screen":
     "Screen chalaane wale agents",
-  "Some agents do not call tools through a neat interface. They look at a screen and click, type and scroll, like a person at a computer. This is called <strong>computer use</strong>, and browser agents are the most common kind. They can work with old portals that have no interface for software.":
-    "Kuch agents saaf interface se tools nahi bulaate. Woh screen dekhte hain aur click, type aur scroll karte hain, jaise computer par baitha insaan. Ise <strong>computer use</strong> kehte hain, aur browser agents iska sabse aam roop hain. Yeh un purane portals ke saath kaam kar sakte hain jinmein software ke liye koi interface nahi hai.",
   "That reach is also the danger. Every page the agent reads can carry hidden instructions, so a web page can try to steer it. A wrong click can submit a form, pay a bill or delete a record. And it is slower and costs more than a direct tool call.":
     "Yahi pahunch khatra bhi hai. Agent jo bhi page padhta hai, usmein chhupe hue nirdesh ho sakte hain, isliye ek web page use bhatkaane ki koshish kar sakta hai. Ek galat click form jama kar sakta hai, bill bhar sakta hai ya record mita sakta hai. Aur yeh seedhi tool call se dheema aur mehnga hai.",
   "Use a direct tool or interface when one exists. Keep screen control for the systems that have none.":
@@ -7530,8 +7044,6 @@ Object.assign(window.HING = window.HING || {}, {
     "IT Amendment Rules, 2026 (G.S.R. 120(E), 10 February 2026, 20 February 2026 se laagu), meity.gov.in aur eGazette par. Generative AI aur copyright par DPIIT ka working paper, Part I (8 December 2025). C2PA specification spec.c2pa.org par. Kisi clause ko quote karne se pehle Gazette ka text dekhiye.",
   "A smaller model taught by a bigger one":
     "Bade model se seekha hua ek chhota model",
-  "There is a middle path between buying the biggest model and training your own. In <strong>distillation</strong>, a big model answers many examples of your task, and a small model is trained to copy those answers. It is like a senior officer writing model answers that a trainee learns from.":
-    "Sabse bada model khareedne aur apna train karne ke beech ek beech ka raasta hai. <strong>Distillation</strong> mein ek bada model aapke kaam ke kai udaaharanon ke jawaab deta hai, aur ek chhote model ko un jawaabon ki nakal karna sikhaaya jaata hai. Yeh aisa hai jaise ek senior adhikari aadarsh jawaab likhe aur ek trainee unse seekhe.",
   "The small model can then do that one task faster and more cheaply, and it can run on your own servers. It will be worse at everything else, so it suits a narrow, steady job, such as finding ID numbers in complaints.":
     "Phir chhota model wahi ek kaam tezi se aur saste mein kar sakta hai, aur aapke apne servers par chal sakta hai. Baaki har cheez mein woh kharab hoga, isliye yeh ek seemit, sthir kaam ke liye theek hai, jaise shikaayaton mein ID numbers dhoondhna.",
   "Check the big model’s terms first. Some providers do not allow their answers to be used to train another model.":
@@ -7592,14 +7104,6 @@ Object.assign(window.HING = window.HING || {}, {
     "Jab bhi bada model dheema lage",
   "A distilled model copies one task well and is worse at the rest. It pays off on a narrow job you can already measure, and only where the provider allows training on its answers.":
     "Distilled model ek kaam achhe se nakal karta hai aur baaki mein kharab hota hai. Yeh ek seemit kaam par faayda deta hai jise aap pehle se naap sakte hain, aur sirf wahan jahan provider apne jawaabon par training ki ijaazat de.",
-  "Think of practice question papers written by a teacher, not copied from a real exam. Synthetic data is made-up examples that look like real ones but describe nobody. It fills gaps and protects privacy, but the score that counts is still the one on real cases.":
-    "Asli exam se copy nahi, teacher ke likhe practice question papers sochiye. Synthetic data banaavti udaaharan hain jo asli jaise dikhte hain par kisi ka varnan nahi karte. Yeh kamiyan bharta hai aur privacy bachata hai, par maayne rakhne wala score ab bhi asli cases par hai.",
-  "Think of a new clerk using the office computer by looking and clicking. Computer use is an AI agent that sees a screen and clicks, types and scrolls. It reaches old systems with no software interface, and needs tight limits.":
-    "Office computer ko dekh kar aur click karke chalaata naya clerk sochiye. Computer use ek AI agent hai jo screen dekhta hai aur click, type aur scroll karta hai. Yeh bina software interface wale purane systems tak pahunchta hai, aur ise kadi seemaon ki zaroorat hai.",
-  "Think of a seal on a document that shows who made it and how. Content Credentials, from the C2PA standard, attach a signed record to a file saying how it was made, including whether AI made or changed it.":
-    "Document par ek mohar sochiye jo bataaye ki use kisne aur kaise banaya. C2PA standard ke Content Credentials file ke saath ek signed record jodte hain ki woh kaise bani, yeh bhi ki use AI ne banaya ya badla.",
-  "Think of a trainee learning from a senior’s model answers. Distillation trains a small model to copy a big model’s answers on one task, so the task runs faster and cheaper.":
-    "Senior ke aadarsh jawaabon se seekhta trainee sochiye. Distillation ek chhote model ko ek kaam par bade model ke jawaabon ki nakal karna sikhaata hai, taaki kaam tez aur sasta chale.",
   "Show this month first":
     "Pehle yeh mahina dikhaiye",
   "See all {n} weeks, the book and plan links, and calendar settings":
@@ -7884,8 +7388,6 @@ Object.assign(window.HING = window.HING || {}, {
     "Stages ko order mein kijiye. Har stage mein uske chapters likhe hain, yeh bataya gaya hai ki stage kis kaam ka hai, aur yeh bhi ki khatam hone par aapke paas kya hoga. Chapter 34 ke apne gyarah stages hain, discover se defend tak. Milkar woh yahan stage 12 banate hain.",
   "Before any code, you do the work a product manager does first. You name the problem and study the existing tool. You talk to real people, size the market and choose a strategy. Then you plan the work and write the requirements. You also run first experiments. They show how AI models behave on Indian text.":
     "Code se pehle, aap woh kaam karte hain jo product manager sabse pehle karta hai. Aap problem ka naam rakhte hain aur maujooda tool ko study karte hain. Asli logon se baat karte hain, market ka size nikaalte hain aur strategy chunte hain. Phir kaam plan karte hain aur requirements likhte hain. Saath mein pehle experiments chalate hain. Unse dikhta hai ki AI models Indian text par kaise behave karte hain.",
-  "You try ready-made AI models on the starter sentences. You see how text is cut into small pieces (tokens, like Lego bricks) and what one check costs. Then you learn to write clear instructions that get a model to find personal details.":
-    "Aap ready-made AI models ko starter sentences par try karte hain. Aap dekhte hain ki text chhote tukdon (tokens, Lego ki eent jaise) mein kaise kata jaata hai aur ek check ki cost kitni aati hai. Phir aap seekhte hain ki saaf instructions kaise likhein jisse model personal details dhoondh le.",
   "You build the answer key, the test file the whole project depends on. Then you break the big job into small tasks. You also build a sorter. It says whether a piece of text is a PAN, an Aadhaar number or a mobile number.":
     "Aap answer key banate hain, yaani woh test file jis par poora project tika hai. Phir bade kaam ko chhote tasks mein todte hain. Saath mein ek sorter bhi banate hain. Woh batata hai ki text ka ek tukda PAN hai, Aadhaar number hai ya mobile number.",
   "You build the first real part of the tool, the pattern checker. You find where fixed rules fail. Then you try finding things by their meaning, not their exact shape.":

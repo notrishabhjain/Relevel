@@ -17,6 +17,7 @@ import { buildWorksheet } from './worksheet/build.mjs';
 import * as ROUTE from './src/data/route.mjs';
 import * as WN from './src/data/whatsnew.mjs';
 import * as BRIDGE from './src/data/bridge.mjs';
+import { WORLD, THREAD } from './src/data/thread.mjs';
 import { chapterScript } from './src/data/speak.mjs';
 import { appSource } from './tools/app-files.mjs';
 import { addPolicies } from './tools/csp.mjs';
@@ -147,7 +148,9 @@ const routeJs = '(function(){\nconst START=' + JSON.stringify(ROUTE.START) + ', 
 /* what is new (src/data/whatsnew.mjs): the same list the worksheet reads */
 const whatsnewJs = 'window.WHATSNEW=' + JSON.stringify(WN.WHATSNEW) + ';\nwindow.WN={slug:' + WN.slug.toString() + ',id:function(s){return "sec-"+this.slug(s.head);},of:function(ch){return window.WHATSNEW.sections.filter(function(s){return s.ch===ch;});}};';
 /* what the story's team did, and what the reader does next (src/data/bridge.mjs) */
-const bridgeJs = 'window.BRIDGE=' + JSON.stringify({ story: BRIDGE.STORY, you: BRIDGE.YOU }) + ';';
+const bridgeJs = 'window.BRIDGE=' + JSON.stringify({ story: BRIDGE.STORY, you: BRIDGE.YOU }) + ';' +
+  /* what links one chapter to the next, and the one company they share (src/data/thread.mjs) */
+  '\nwindow.THREAD=' + JSON.stringify({ world: WORLD, ch: THREAD }) + ';';
 /* the certificate's rules (src/data/cert.mjs), the same ones the server checks */
 const certJs = '(function(){\nconst CERT=window.CERT=' + JSON.stringify(CERTM.CERT) + ';\n' +
   [CERTM.capEvidence, CERTM.skillsProven, CERTM.certHours, CERTM.certStatus, CERTM.makeId].map(f => f.toString()).join('\n') +
@@ -385,6 +388,15 @@ out('dist/site/reminder.js', fs.readFileSync(p.join(R, 'src/reminder.js'), 'utf8
     .replace('/*PROGRESS_OF*/null', '(' + ROUTE.progressOf.toString() + ')'));
   /* the made-up Indian data the course tests with: never real numbers */
   out('dist/site/data/synthetic-indian-pii.csv', read('src/data/datasets/synthetic-indian-pii.csv'));
+  /* the policy Sahaj's help assistant answers from: the retrieval chapters cut,
+     search and question this one document. As text, and as a page to print. */
+  const policy = read('src/data/datasets/sahaj-late-payment-policy.txt');
+  out('dist/site/data/sahaj-policy.txt', policy);
+  const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  const [ptitle, pby, pdate, , ...plines] = policy.trim().split('\n');
+  out('dist/site/data/sahaj-policy.html', '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' + esc(ptitle) +
+    '</title><style>body{font:16px/1.65 system-ui,sans-serif;max-width:42rem;margin:0 auto;padding:1.5rem 1rem 4rem;color:#18181b;background:#fff}h1{font-size:1.6rem;margin:0}h2{font-size:1.1rem;margin:1.8rem 0 .4rem}p{margin:.5rem 0}.by{color:#63636b}@media print{body{font-size:12pt}}</style></head><body><h1>' + esc(ptitle) + '</h1><p class="by">' + esc(pby) + '<br>' + esc(pdate) + '</p>' +
+    plines.filter(Boolean).map(l => /^\d+\. /.test(l) ? '<h2>' + esc(l) + '</h2>' : '<p>' + esc(l) + '</p>').join('') + '</body></html>');
 }
 /* The figures, for the pages that are not the app: the book, the plan and
    the worksheet load this one file. */
@@ -590,7 +602,7 @@ const bookFigs = (() => {
 const askOf = Object.fromEntries(defaults.chapters.map(c => [c.id, c.ask || []]));
 const pathsFor = tx => (W.PATHS || []).map(x => ({ ...x, title: tx(x.title), who: tx(x.who) }));
 const builtBook = buildBook(p.join(R, 'book'), p.join(R, 'dist/site/book'),
-  { siteBase: '/book/', appUrl: '/' + APP_DIR + '/', hasOther: hasHi, courseTitle: id => courseTitles[id], courseNum: id => courseNums[id], you: id => (BRIDGE.YOU[id] || [])[0], figs: bookFigs,
+  { siteBase: '/book/', appUrl: '/' + APP_DIR + '/', hasOther: hasHi, courseTitle: id => courseTitles[id], courseNum: id => courseNums[id], you: id => THREAD[id] ? THREAD[id].here : (BRIDGE.YOU[id] || [])[0], figs: bookFigs,
     ask: id => askOf[id], paths: pathsFor(x => x) });
 const hingTitles = defaults.hinglish || {};
 const builtHi = hasHi ? buildBook(HI_ROOT, p.join(R, 'dist/site/book/hi'),
@@ -606,7 +618,7 @@ const builtHi = hasHi ? buildBook(HI_ROOT, p.join(R, 'dist/site/book/hi'),
   const bookOfN = {}; for (const [id, b] of Object.entries(BOOK_MAP.chapters)) bookOfN[id] = b.n;
   order.forEach((id, k) => {
     const c = defaults.chapters.find(x => x.id === id);
-    const bridge = { story: (BRIDGE.STORY[bookOfN[id]] || [])[0], you: (BRIDGE.YOU[id] || [])[0] };
+    const bridge = { story: (BRIDGE.STORY[bookOfN[id]] || [])[0], you: (BRIDGE.YOU[id] || [])[0], ...(THREAD[id] || {}) };
     out(`dist/site/app/say/${id}.json`, JSON.stringify({ ...chapterScript(c, items, bridge), order: k }));
   });
 }

@@ -9,7 +9,7 @@
 window.ITEMS1 = [
 
 /* ================= S01 Token & cost arithmetic ================= */
-['I001','S01',1,'mcq','A 300-word English answer is about how many tokens? (A token is a small piece of a word, like one Lego brick of text.)',
+['I001','S01',1,'mcq',"A 300-word English answer is about how many tokens? (A token is a small piece of a word.)",
  ['About 150','About 225','About 400','Exactly 300'],2,
  'Use this rule: 1 token is about ¾ of an English word. So multiply the words by 1.33. That makes 300 words about 400 tokens. Watch the trap answer, 225. You get it when you divide instead of multiply.'],
 ['I002','S01',2,'num','A RAG query (an open-book exam: find the right page, then answer from it) sends 1,800 input tokens and gets 240 output tokens. Input costs ₹0.20 per million tokens. Output costs ₹0.60 per million. These prices are made up. Look up today’s price before you use a number at work. What does one query cost, in paise (1 rupee = 100 paise)?',
@@ -41,7 +41,7 @@ window.ITEMS1 = [
 /* ================= S03 Statelessness ================= */
 ['I010','S03',1,'mcq','Between two separate API requests, what does the model remember about you?',
  ['Your conversation history','Nothing','A summary of prior turns','Your preferences only'],1,
- 'Nothing. The model is like a goldfish: it starts fresh every time. When a chat seems to remember you, the application sends the history again inside a bigger envelope.'],
+ "Nothing. The model keeps nothing: it starts fresh every time. When a chat seems to remember you, the application sends the history again."],
 ['I011','S03',2,'mcq','Why does the 50th message in a chat cost far more than the 2nd?',
  ['Later messages are longer','Each new message re-sends the earlier ones, unless the app trims or summarises them.','The model works harder as context builds','Rate limits raise the price'],1,
  'Message 50 has to pay to re-read messages 1 to 49. So the cost follows the length of the whole conversation so far. It does not follow the number of messages.'],
@@ -53,7 +53,7 @@ window.ITEMS1 = [
 ['I013','S04',1,'mcq','A vendor says, “We customized the AI for your organization.” What does that most often mean in practice?',
  ['The model was retrained on your data','A system prompt was written','A new model was built','Your documents were embedded in the weights'],1,
  'Most of the time they wrote a good briefing page (a system prompt) for the model. No weights changed. It is the same letter with a cover note added.'],
-['I014','S04',2,'mcq','How should you manage a system prompt (the standing instructions on the shop wall)? Which of these is it most like?',
+['I014','S04',2,'mcq',"How should you manage a system prompt? Which of these is it most like?",
  ['A UI copy string','An SOP or policy document, with versions, tests and an owner','A configuration constant','A code comment'],1,
  'The system prompt is the product’s behaviour. So it needs an owner, a version and a test. Changing it also invalidates the prompt caches downstream (they must be filled again).'],
 ['I015','S04',3,'mcq','For which of these is temperature 0 (the model plays safe) the right default?',

@@ -63,6 +63,8 @@ function blocks(list){
     /* A practice sheet placed in the text, right where the steps use it:
        ['sheet', name]. The chapter then gets no second sheet at its end. */
     else if(k==='sheet'){ if(window.SHEETS&&CTX){ CTX.sheet=true; f.appendChild(window.SHEETS.panel(CTX.ch,r[0]||'Practice sheet')); } }
+    /* the one company every example comes from (src/data/thread.mjs) */
+    else if(k==='world'){ const wb=window.ANSWERS&&window.ANSWERS.world?window.ANSWERS.world():null; if(wb) f.appendChild(wb); }
     /* The Connect panel and the Files panel, placed by content (the setup page). */
     else if(k==='connect'){ if(window.PLAYGROUND) f.appendChild(window.PLAYGROUND.connect()); }
     else if(k==='files'){ if(window.PY) f.appendChild(window.PY.filesPanel()); }

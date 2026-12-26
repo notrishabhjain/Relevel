@@ -22,7 +22,8 @@ export function chapterScript(c, items, bridge) {
   say(`Chapter ${String(c.num).replace('.', ' point ')}. ${clean(c.title)}`);
   say(c.concept);
   if ((c.takeaway || []).length) say('By the end of this chapter you can do these things. ' + join(c.takeaway));
-  if (bridge) { if (bridge.story) say('In the story: ' + bridge.story); if (bridge.you) say('Now you: ' + bridge.you); }
+  if (bridge && bridge.from) { say('Where you are: ' + bridge.from); say('What you do now: ' + bridge.here); if (bridge.story) say('In the story: ' + bridge.story); }
+  else if (bridge) { if (bridge.story) say('In the story: ' + bridge.story); if (bridge.you) say('Now you: ' + bridge.you); }
 
   const answer = it => {
     const [, , , type, stem, opts, ans, why] = it;

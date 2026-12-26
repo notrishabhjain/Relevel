@@ -286,7 +286,7 @@ window.FIGDATA = Object.assign(window.FIGDATA || {}, {
     title: ['Why message 10 costs more than message 1', 'Message 10, message 1 se mehnga kyun'],
     items: [['Message 1', 'Message 1'], ['Message 3', 'Message 3'], ['Message 5', 'Message 5'], ['Message 10', 'Message 10']],
     sets: [
-      { l: ['Whole history sent', 'Poori history bheji'], v: [120, 520, 980, 2100], hi: 3, d: ['The model is like a goldfish: it remembers nothing. So the app resends every earlier turn, every time.', 'Model goldfish jaisa hai: use kuch yaad nahi rehta. Isliye app har baar har pichhli baat dobara bhejta hai.'] },
+      { l: ['Whole history sent', 'Poori history bheji'], v: [120, 520, 980, 2100], hi: 3, d: ["The model keeps nothing: it remembers nothing between calls. So the app resends every earlier turn, every time.", 'Model goldfish jaisa hai: use kuch yaad nahi rehta. Isliye app har baar har pichhli baat dobara bhejta hai.'] },
       { l: ['History summarised', 'History ka saar'], v: [120, 400, 520, 640], hi: 3, d: ['Replacing old turns with a short summary keeps the bill flat.', 'Purani baaton ki jagah chhota saar rakhne se bill seedha rehta hai.'] }
     ],
     unit: ['tokens sent', 'tokens bheje'],
@@ -635,8 +635,8 @@ window.FIGDATA = Object.assign(window.FIGDATA || {}, {
     title: ['Same answer, different path', 'Jawaab wahi, raasta alag'],
     rows: [['Tools called, in order', 'Tools, kram se'], ['Final answer', 'Aakhri jawaab'], ['Answer score', 'Jawaab ka score'], ['Path score', 'Path ka score'], ['Calls paid for', 'Kitni calls ke paise']],
     cols: [
-      { l: ['Run A', 'Run A'], tone: 'good', ic: 'check', v: [['get_policy_limit, get_exchange_rate', 'get_policy_limit, get_exchange_rate'], ['283 USD', '283 USD'], ['Right', 'Sahi'], ['Right', 'Sahi'], ['2', '2']], d: ['The task was "What is the travel limit in USD?" This run called exactly the two tools it needed.', 'Kaam tha "USD mein travel limit kya hai?" Is run ne theek wahi do tools call kiye jinki zaroorat thi.'] },
-      { l: ['Run B', 'Run B'], tone: 'warn', ic: 'warn', v: [['get_policy_limit, get_policy_limit, get_exchange_rate', 'get_policy_limit, get_policy_limit, get_exchange_rate'], ['283 USD', '283 USD'], ['Right', 'Sahi'], ['Wrong: a repeated call', 'Galat: ek call dohrayi'], ['3', '3']], d: ['Same task and same answer, but one call was wasted. Checking only the answer would never show it.', 'Kaam aur jawaab wahi, par ek call barbaad hui. Sirf jawaab dekhne se yeh kabhi nahi dikhta.'] }
+      { l: ['Run A', 'Run A'], tone: 'good', ic: 'check', v: [['find_order, get_late_fee', 'find_order, get_late_fee'], ['₹1,390', '₹1,390'], ['Right', 'Sahi'], ['Right', 'Sahi'], ['2', '2']], d: ['The task was "This order was paid late. What is the total?" This run called exactly the two tools it needed.', 'Kaam tha "Yeh order late pay hua. Total kitna hai?" Is run ne theek wahi do tools call kiye jinki zaroorat thi.'] },
+      { l: ['Run B', 'Run B'], tone: 'warn', ic: 'warn', v: [['find_order, find_order, get_late_fee', 'find_order, find_order, get_late_fee'], ['₹1,390', '₹1,390'], ['Right', 'Sahi'], ['Wrong: a repeated call', 'Galat: ek call dohrayi'], ['3', '3']], d: ['Same task and same answer, but one call was wasted. Checking only the answer would never show it.', 'Kaam aur jawaab wahi, par ek call barbaad hui. Sirf jawaab dekhne se yeh kabhi nahi dikhta.'] }
     ],
     cap: ['Check only the answer and both runs pass. The path score shows that Run B paid for a call it did not need.', 'Sirf jawaab dekhein to dono run paas ho jaate hain. Path score dikhata hai ki Run B ne ek faltu call ke paise diye.'] },
 
@@ -910,7 +910,7 @@ window.FIGDATA = Object.assign(window.FIGDATA || {}, {
     title: ['The capstone, start to finish', 'Capstone, shuru se ant tak'],
     steps: [
       { l: ['Discover', 'Discover'], ic: 'people', d: ['Real users, a real problem, evidence written down.', 'Asli users, asli problem, likha hua saboot.'] },
-      { l: ['Specify', 'Spec'], ic: 'doc', d: ['A PRD (the recipe card for your product) with an answer key and a kill switch (a way to stop it).', 'PRD (product ka recipe card), answer key aur kill switch (ise rokne ka tareeka) ke saath.'] },
+      { l: ['Specify', 'Spec'], ic: 'doc', d: ["A PRD with an answer key and a kill switch (a way to stop it).", 'PRD (product ka recipe card), answer key aur kill switch (ise rokne ka tareeka) ke saath.'] },
       { l: ['Build', 'Banaiye'], ic: 'tool', d: ['A thin slice that works end to end.', 'Patli slice jo shuru se ant tak chale.'] },
       { l: ['Break', 'Todiye'], ic: 'warn', d: ['Attack it: injection (hidden orders in the input), bad inputs, edge cases (odd, rare inputs).', 'Hamla kijiye: injection (input mein chhupe aadesh), bure inputs, kinaare ke cases (ajeeb, kam aane wale inputs).'] },
       { l: ['Measure', 'Naapiye'], ic: 'chart', d: ['Quality, cost and speed, reported together.', 'Quality, kharch aur raftaar, ek saath.'] },

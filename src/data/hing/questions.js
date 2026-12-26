@@ -1938,8 +1938,6 @@ Object.assign(window.HING = window.HING || {}, {
     "Prototype bana sakta hai, users ke saath test kar sakta hai, aur unhone jo kiya uske hisaab se spec badal sakta hai",
   "Add tracking to a product, read funnels and cohorts, and run an experiment that can really answer a question.":
     "Product mein tracking jodiye, funnels aur cohorts padhiye, aur aisa experiment chalaiye jo sach mein ek sawaal ka jawaab de sake.",
-  "A 300-word English answer is about how many tokens? (A token is a small piece of a word, like one Lego brick of text.)":
-    "300 shabd ke English jawaab mein lagbhag kitne tokens hote hain? (Token shabd ka ek chhota tukda hai, jaise text ki ek Lego eent.)",
   "Use this rule: 1 token is about ¾ of an English word. So multiply the words by 1.33. That makes 300 words about 400 tokens. Watch the trap answer, 225. You get it when you divide instead of multiply.":
     "Yeh rule yaad rakhiye: 1 token lagbhag English word ka ¾ hota hai. Isliye words ko 1.33 se multiply kijiye. Is tarah 300 words lagbhag 400 tokens hue. Trap wale jawaab 225 se bachiye. Woh tab aata hai jab aap multiply ki jagah divide kar dete hain.",
   "A RAG query (an open-book exam: find the right page, then answer from it) sends 1,800 input tokens and gets 240 output tokens. Input costs ₹0.20 per million tokens. Output costs ₹0.60 per million. These prices are made up. Look up today’s price before you use a number at work. What does one query cost, in paise (1 rupee = 100 paise)?":
@@ -1970,8 +1968,6 @@ Object.assign(window.HING = window.HING || {}, {
     "Aapke feature ka envelope 24,000 tokens ka hai. Usmein 1,200 system prompt ke liye, 3,400 tool schemas ke liye, 14,000 laaye gaye chunks ke liye, 4,800 conversation history ke liye aur 600 jawaab ke liye hain. Cost bahut zyada hai. Pehle kya kaatenge, aur kya toot jaayega?",
   "Retrieved chunks are the biggest line, and the easiest to squeeze. Cut k. Or add reranking, so a smaller k carries better chunks (Ch 12 shows how to cut volume and raise precision). What breaks is recall on questions that span several sections. So measure again against your ground truth after the cut. Cutting history comes next, but it breaks follow-up questions. Cutting tool schemas removes a capability. A strong answer names the cut, the metric it puts at risk, and the new measurement.":
     "Laaye gaye chunks sabse badi line hain, aur inhein dabana sabse aasaan hai. k ghataiye. Ya reranking jodiye, taaki chhota k behtar chunks laaye (Ch 12 dikhata hai ki volume kaise ghatayen aur precision kaise badhayen). Jo toot-ta hai woh hai un sawaalon par recall jo kai sections mein phaile hain. Isliye cut ke baad ground truth se dobara naapiye. History kaatna agla kadam hai, lekin isse follow-up sawaal toot-te hain. Tool schemas kaatne se ek capability hat jaati hai. Ek majboot jawaab cut ka naam leta hai, us metric ka jo khatre mein hai, aur nayi naap ka.",
-  "Nothing. The model is like a goldfish: it starts fresh every time. When a chat seems to remember you, the application sends the history again inside a bigger envelope.":
-    "Kuch nahin. Model goldfish jaisa hai: har baar naye sire se shuru karta hai. Jab chat aapko yaad rakhti lagti hai, tab application history ko ek bade envelope mein dobara bhejti hai.",
   "Message 50 has to pay to re-read messages 1 to 49. So the cost follows the length of the whole conversation so far. It does not follow the number of messages.":
     "Message 50 ko message 1 se 49 dobara padhne ka paisa dena padta hai. Isliye cost ab tak ki poori baatcheet ki lambai ke saath badhti hai. Messages ki ginti ke saath nahin.",
   "A vendor says, “Our assistant remembers each user’s full history.” Which questions really test that claim?":
@@ -1982,8 +1978,6 @@ Object.assign(window.HING = window.HING || {}, {
     "Ek vendor kehta hai, “Humne AI ko aapke organization ke liye customize kiya hai.” Practice mein iska matlab aksar kya hota hai?",
   "Most of the time they wrote a good briefing page (a system prompt) for the model. No weights changed. It is the same letter with a cover note added.":
     "Zyadatar waqt unhone model ke liye ek achha briefing page (system prompt) likha hota hai. Koi weights nahin badle. Yeh wahi chitthi hai, bas upar ek cover note laga diya gaya hai.",
-  "How should you manage a system prompt (the standing instructions on the shop wall)? Which of these is it most like?":
-    "System prompt (deewar par lage niyam) ko kaise sambhalna chahiye? Inmein se yeh sabse zyada kiske jaisa hai?",
   "The system prompt is the product’s behaviour. So it needs an owner, a version and a test. Changing it also invalidates the prompt caches downstream (they must be filled again).":
     "System prompt product ka vyavhaar hai. Isliye ise ek malik, ek version aur ek test chahiye. Ise badalne se aage ke prompt caches bhi bekaar ho jaate hain (unhein dobara bharna padta hai).",
   "For which of these is temperature 0 (the model plays safe) the right default?":
@@ -2280,8 +2274,6 @@ Object.assign(window.HING = window.HING || {}, {
     "Ek assistant ka “memory” feature zyada kaam ka hota jaata hai. Kaun si cost sabse tez badhti hai?",
   "Storage is cheap and paid once. Re-sending is paid on every query, for as long as the feature runs. It grows with both use and usefulness.":
     "Storage sasta hai aur ek baar dena padta hai. Dobara bhejne ka paisa har query par lagta hai, jab tak feature chalta hai. Yeh use aur kaam ki baat, dono ke saath badhta hai.",
-  "Your team edits the system prompt (the standing instructions on the shop wall) every week to tune the tone. What hidden cost are they running up?":
-    "Aapki team har hafte system prompt (deewar par lage niyam) ko edit karti hai taaki lehja theek ho. Woh kaun si chhupi cost badha rahi hai?",
   "With caching, the system prompt is the stable prefix (the part that stays the same at the start). So a casual edit wipes the caches. It also changes behaviour quietly. Nothing tests for that (regression testing).":
     "Caching mein system prompt stable prefix hota hai (shuru ka woh hissa jo wahi rehta hai). Isliye ek halka sa edit caches saaf kar deta hai. Yeh vyavhaar bhi chup-chaap badal deta hai. Koi regression testing us par nazar nahin rakhti.",
   "Throwing out candidates that are out of scope before scoring helps more than any clever ranking technique. And it is ordinary database work.":
@@ -2518,8 +2510,6 @@ Object.assign(window.HING = window.HING || {}, {
     "RICE dependencies, deadlines aur un risks ko nazarandaaz karta hai jo product ko khatam kar sakte hain. Theek un haalaton mein strategy ko use paar karna chahiye. Privacy review reach aur impact par kam score paata hai. Par uske bina koi enterprise customer kharid nahi sakta. Team ki dilchaspi score ko paar karne ki wajah nahi hai.",
   "Which of these is an outcome key result (what changes for users), and not an output or an activity?":
     "In mein se kaun sa outcome key result (users ke liye kya badlaa) hai, output ya activity nahi?",
-  "An outcome describes what changes for users. Shipping alerts and writing a PRD (a recipe card for a product) are outputs, things the team makes. Weekly meetings are an activity. Outputs are useful steps. But you can deliver all of them and still change nothing for users.":
-    "Outcome batata hai ki users ke liye kya badalta hai. Alerts ship karna aur PRD (product ka recipe card) likhna outputs hain, jo team banati hai. Weekly meetings ek activity hain. Outputs kaam ke kadam hain. Par aap sab pahuncha kar bhi users ke liye kuch nahi badal sakte.",
   "Your key result is \"alerts sent per week\". Which guardrail metric (a number that warns you of a fall) best stops a team from gaming it?":
     "Aapka key result \"alerts sent per week\" hai. Kaun sa guardrail metric (girne se pehle chetaane wala number) team ko ise tikdam se jeetne se sabse achhe se rokta hai?",
   "The easy way to send more alerts is to send useless ones. A guardrail on how many alerts users dismiss closes that loophole. Then the only way to hit the key result is to send alerts people value. Latency and velocity do not measure usefulness. The third option just repeats the key result.":

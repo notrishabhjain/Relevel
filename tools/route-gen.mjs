@@ -23,7 +23,7 @@ const FIRST_PASS = id => /^[ab]\d$/.test(id) || id === 'ch21cap';
 
 const TRY = {
   'tokens':  { title: 'Count tokens in Hindi and English', mins: 10, app: '#/ch/ch05',
-    what: "Open Chapter 0.5. Paste one English sentence into its token counter, then the same sentence in Hindi. A token is a small piece of a word, like one Lego brick of text. Write both counts below. The rest of the chapter comes in Week 5.", about: "course", f: [["Tokens in the English sentence"], ["Tokens in the Hindi sentence"]] },
+    what: "Open Chapter 0.5. Paste one English sentence into its token counter, then the same sentence in Hindi. A token is a small piece of a word. Write both counts below. The rest of the chapter comes in Week 5.", about: "course", f: [["Tokens in the English sentence"], ["Tokens in the Hindi sentence"]] },
   'conversation': { title: 'One real conversation', mins: 20, app: '#/ch/a3',
     what: "Pick one person who handles other people’s personal details at work. Ask them two questions from Chapter A3 about the last time the problem came up. Write what you heard below. Leave out real names and numbers.", about: "project", f: [["Who I talked to (a role, not a name)"], ["What happened the last time"], ["What they do about it today"]] },
   'postings': { title: 'Three postings, one table, a first door', mins: 30, app: '#/ch/b7',
@@ -125,7 +125,7 @@ const W = [
     'Interviewers ask what one model call costs. You have the number from your own run.'],
   ['Why it forgets, and giving instructions', 'A system prompt that stops the model from making things up. You test it on one trick question.', ['first-pass'],
     ['bk:10', 'ch:ch15b', 'bk:11', 'ch:ch2', 'ch:ch21', 'review'], false,
-    'Your first call raises a question. The model starts from zero each time, so how does a chat remember? You find out. Then you use the answer to give the model standing instructions, like rules on a shop wall.',
+    'Your first call raises a question. The model starts from zero each time, so how does a chat remember? You find out. Then you use the answer to give the model standing instructions.',
     'Prompt design is the first thing an AI-native company tests. You write a system prompt and test it on a trick question.'],
   ['Checking it, and sorting', 'Your first answer key, and a sorter with a score.', ['first-pass', 'small-publish'],
     ['bk:12', 'ch:ch22', 'ch:ch23', 'bk:13', 'ch:ch24', 'try:post-key', 'review'], false,
