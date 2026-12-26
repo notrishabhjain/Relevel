@@ -2187,8 +2187,8 @@ window.PART5 = [
     ['p',"In the story, the festival season is three weeks away, and somebody asks whether the guard will cope. Your requirements say how good it must be. They do not say what happens when a provider is down, a server is full or a release goes wrong."],
     ['p',"Everything you have built so far works because you are the only user, and you forgive it when it fails. Production takes away both. So first you list what is missing."],
     ['p',"Think of a small kitchen that gets a big wedding order. The food is good and the recipe stays the same. What it needs now is steady supplies, more cooks who can make the dish, and a plan for the night when four hundred people eat at once."],
-    ['p',"The eight units below close that gap in order. You make the list, prepare for failures, move slow work out of the way, release safely, test automatically, and write down your decisions. The last two compare vendors and pack everything for a review."],
     ['h','Hands-on units'],
+    ['p',"The eight units below close that gap in order. You make the list, prepare for failures, move slow work out of the way, release safely, test automatically, and write down your decisions. The last two compare vendors and pack everything for a review."],
     [
       'unit',
       '33.1',

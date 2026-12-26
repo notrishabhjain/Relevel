@@ -2073,7 +2073,7 @@ window.FIGPLACE = Object.assign(window.FIGPLACE || {}, {
   /* the heading says what a section is about; its text only breaks a tie */
   function pickFor(head, text) { for (var i = 0; i < PICK.length; i++) if (PICK[i][0].test(head)) return PICK[i][1]; return pick(String(text || '').slice(0, 400)); }
   function iconSvg(name, cls) { return '<svg class="' + (cls || 'sc-svg') + '" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="100" d="' + iconPath(ICONS[name] ? name : 'idea') + '"/></svg>'; }
-  var SL = { pic: ['Picture it', 'Aise sochiye'], key: ['In one line', 'Ek line mein'] };
+  var SL = { pic: ['Picture it', 'Aise sochiye'], word: ['In plain words', 'Seedhe shabdon mein'], key: ['In one line', 'Ek line mein'] };
   var first = function (s) { s = String(s || '').replace(/\s+/g, ' ').trim(); var m = s.match(/^(.{20,220}?[.!?])(\s|$)/); s = m ? m[1] : s; return s.length > 230 ? s.slice(0, 227).replace(/\s+\S*$/, '') + '…' : s; };
   var revealIO = null;
   function reveal(el) {
@@ -2093,17 +2093,35 @@ window.FIGPLACE = Object.assign(window.FIGPLACE || {}, {
       while (n && !(n.matches && n.matches(opts.heads))) { nodes.push(n); n = n.nextElementSibling; }
       var text = nodes.map(function (x) { return x.textContent || ''; }).join(' ');
       var picEl = null, keyEl = null;
-      nodes.some(function (x) { picEl = (x.matches && opts.term && x.matches(opts.term)) ? x : (opts.term ? x.querySelector(opts.term) : null); return !!picEl; });
+      /* The card explains the word this section is about: the one in the heading,
+         or else one the section teaches, in bold. It used to take the first marked
+         word, so a section on one thing could open with the meaning of another. */
+      var marked = [], inHead = false;
+      if (opts.term) nodes.forEach(function (x) { if (x.matches && x.matches(opts.term)) marked.push(x); if (x.querySelectorAll) marked.push.apply(marked, x.querySelectorAll(opts.term)); });
+      var headLow = (hd.textContent || '').toLowerCase();
+      marked.forEach(function (t) {
+        var w = (t.textContent || '').trim().toLowerCase(); if (w.length < 3 || inHead) return;
+        if (new RegExp('(^|[^a-z])' + w.replace(/s$/, '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + 's?([^a-z]|$)').test(headLow)) { picEl = t; inHead = true; return; }
+        if (!picEl && t.closest && t.closest('strong, em, i, b')) picEl = t;
+      });
       nodes.some(function (x) { keyEl = x.classList && (x.classList.contains('keyline') || x.classList.contains('box-key')) ? x : null; return !!keyEl; });
+      if (keyEl && !inHead) picEl = null;
       var pic = picEl ? (picEl.getAttribute('data-pic') || picEl.getAttribute('title') || '') : '';
-      var line = pic ? first(pic) : keyEl ? first(keyEl.textContent) : first((nodes.map(function (x) { return x.tagName === 'P' ? x : (x.querySelector ? x.querySelector('p') : null); }).filter(Boolean)[0] || {}).textContent);
+      /* with neither a word nor a key line: the fullest sentence of the opening
+         paragraph, which is where that paragraph makes its point */
+      var own = nodes.filter(function (x) { return x.tagName === 'P' && (x.textContent || '').trim().length > 20; });
+      var para = own[0] || nodes.map(function (x) { return x.querySelector ? x.querySelector('p, .prose, li, td') : null; }).filter(function (x) { return x && (x.textContent || '').trim().length > 20; })[0] || {};
+      var whole = String(para.textContent || '').replace(/\s+/g, ' ').trim(), full = '';
+      (whole.match(/[^.!?]+[.!?]+(?=\s|$)/g) || []).forEach(function (t) { t = t.trim(); if (t.length > full.length && t.length <= 220) full = t; });
+      var line = pic ? first(pic) : keyEl ? first(keyEl.textContent) : full || first(whole);
       if (!line) return;
-      if (pic && !/^(think of|like|imagine|sochiye|jaise)/i.test(line)) line = (picEl.textContent.trim() + ': ' + line);
+      var asPic = /^(think of|like|imagine|sochiye|jaise)/i.test(line);
+      if (pic && !asPic) line = (picEl.textContent.trim() + ': ' + line);
       var card = document.createElement('div');
       card.className = 'sc-card' + (pic ? ' pic' : '');
       card.setAttribute('aria-hidden', 'true');
       card.innerHTML = '<div class="sc-art"><span class="sc-ring"></span>' + iconSvg(pickFor(hd.textContent, text)) + '</div>' +
-        '<div class="sc-txt"><span class="sc-k">' + SL[pic ? 'pic' : 'key'][hi] + '</span><span class="sc-line"></span></div>';
+        '<div class="sc-txt"><span class="sc-k">' + SL[pic ? (asPic ? 'pic' : 'word') : 'key'][hi] + '</span><span class="sc-line"></span></div>';
       card.querySelector('.sc-line').textContent = line;
       hd.parentNode.insertBefore(card, hd.nextSibling);
       reveal(card);

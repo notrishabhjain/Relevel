@@ -1841,14 +1841,16 @@ const hiCh = await navp.page.evaluate(() => ({
   /* .prose > p (direct child) skips the "Before you start" callout's own
      nested <p>, which is a short logistics line that may contain no "hai"
      at all, and reaches the first real prose paragraph instead. */
-  body: (document.querySelector('.prose > p') || {}).textContent || '',
+  /* English first (Dec 2026): a rewritten paragraph waits for its Hinglish in
+     tools/hing-pending.json, so read the ones that have a translation. */
+  body: [...document.querySelectorAll('.prose > p')].map(p => p.textContent).filter(t => /\b(hai|hain|kijiye|aapne)\b/.test(t)).join(' '),
   notice: document.body.innerText.includes('English-only for now')
 }));
 ok(/Pehle lab/.test(hiCh.labels),
    'the lab-first plan labels are translated', hiCh.labels.slice(0, 40));
 ok(/banaiye|kijiye|karo/.test(hiCh.plan),
    'and so is the plan itself, which used to stay English', hiCh.plan.slice(0, 50));
-ok(/aata hai|sahyogi|hai/.test(hiCh.body), 'the chapter body reads in Hinglish');
+ok(hiCh.body.length > 400, 'the chapter body reads in Hinglish wherever a line has its translation', String(hiCh.body.length));
 ok(!hiCh.notice, 'and the English-only notice is gone, because it is no longer true');
 await boot(navp.page, '#/appendix');
 const hiAp = await navp.page.evaluate(() => ({
@@ -2722,8 +2724,8 @@ console.log('\n— every section opens with a picture —');
   }
   ok(!bare.length, 'every section of all 75 app chapters opens with a drawing and its picture-word or key line', bare.join(', '));
   await boot(d.page, '#/ch/ch5');
-  const pic = await d.page.evaluate(() => [...document.querySelectorAll('.sc-card.pic .sc-line')].map(e => e.textContent).find(t => /^Think of/.test(t)) || '');
-  ok(pic.length > 20, 'a section that teaches a word shows its everyday comparison', pic);
+  const pic = await d.page.evaluate(() => [...document.querySelectorAll('.sc-card.pic .sc-line')].map(e => e.textContent).find(t => /^embeddings?: /i.test(t)) || '');
+  ok(pic.length > 20, 'a section that teaches a word opens with that word in plain words', pic);
   for (const f of ['03-asking-about-yesterday.html', 'hi/03-asking-about-yesterday.html']) {
     await d.page.goto(B + '/book/' + f); await d.page.waitForSelector('.sc-card');
     const r = await d.page.evaluate(() => ({ s: document.querySelectorAll('.prose > h2[id]').length, c: document.querySelectorAll('.prose > .sc-card').length, lists: document.querySelectorAll('ol.sc-steps, ul.sc-cards').length }));
