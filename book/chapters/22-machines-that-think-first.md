@@ -17,13 +17,13 @@ In late May, Anaya was coming home by train from a meeting with the company's ba
 
 The news was not good. Forty minutes were gone, and more were coming. Yet the whole carriage relaxed. The wait was not shorter. But now it had a shape.
 
-She was still thinking about this when Imran Qureshi phoned. He had run an experiment on the hardest sentences in the answer key (the list of questions with the right answers written down). You will see what he found. You will also see what the train had to do with it.
+She was still thinking about this when Imran Qureshi phoned. He had run an experiment on the hardest sentences in the answer key. You will see what he found. You will also see what the train had to do with it.
 
 ## The case: eleven seconds
 
 For a month, Imran had studied the sentences that the cheap model kept getting wrong. One was an Aadhaar number spoken in words. One was a set of twelve digits that might be an order number. One was a sentence that points to a person without any number in it.
 
-That day he tried them on a different kind of model. It is like a student who works on rough paper before writing the final answer. The model tries a way. It checks it. It backs up if it must. Only then does it reply. The rough paper is usually hidden from the user. But you are charged for it.
+That day he tried them on a different kind of model. The model tries a way. It checks it. It backs up if it must. Only then does it reply. The rough paper is usually hidden from the user. But you are charged for it.
 
 Such a model is called a *reasoning model*. Here is why it matters. A model's accuracy (how often it is right) is not fixed when the model is made. You can buy more of it for each question. You do this by letting the machine work for longer.
 
@@ -54,7 +54,7 @@ Table: Three cautions about reasoning models
 | --- | --- |
 | Reasoning does not create evidence | Given the wrong document, the model thinks hard and long about the wrong document. It gives a more convincing wrong answer than a cheap model would |
 | Waiting is a product problem | The user feels a slow answer, whatever the reason for it |
-| It is not all or nothing | Most providers (the companies that sell the models) let the developer pick how much reasoning to use. So you can choose for each kind of request, not once for the whole product |
+| It is not all or nothing | Most providers let the developer pick how much reasoning to use. So you can choose for each kind of request, not once for the whole product |
 
 ## The decision that cannot wait
 
@@ -62,7 +62,7 @@ The train reached Pune, and the problem had taken shape. On Saturday morning, An
 
 The guard sits at the door of a shop. A customer types a message. The guard checks it. Only then does the message go on. If the guard took eleven seconds, the customer would wait eleven seconds for every reply. The rule was that the guard may add at most a third of a second.
 
-The waiting time between asking and getting an answer is called *latency*. It is like waiting for your chai after you order. Users feel it more than almost anything else in a product. Anaya saw a second problem too. The guard's answer could not be shown to the customer in pieces.
+The waiting time between asking and getting an answer is called *latency*. Users feel it more than almost anything else in a product. Anaya saw a second problem too. The guard's answer could not be shown to the customer in pieces.
 
 ## Easier ways to wait
 
@@ -101,7 +101,7 @@ Neither of them said the question that worried them both. Where would the carefu
 
 Before they left, Imran split the wait into two numbers. He wrote them on the whiteboard.
 
-The first was **TTFT**, the time to first token. It is how long the customer waits before the first word appears. It is like the wait before the chai-wala starts pouring. The model must first read the whole prompt. That reading step is called prefill. So every page added to the prompt adds to this wait.
+The first was **TTFT**, the time to first token. It is how long the customer waits before the first word appears. The model must first read the whole prompt. That reading step is called prefill. So every page added to the prompt adds to this wait.
 
 The second was **TPOT**, the time per output token. It is the gap between one word and the next, once the words begin to flow. It is how fast the chai-wala pours. Some tools call it inter-token latency.
 

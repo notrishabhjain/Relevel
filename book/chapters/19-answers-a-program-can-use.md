@@ -43,11 +43,11 @@ Table: The thirty-two failures
 
 Anaya said that 96.8 percent sounded fine. Imran wrote the next sum on a napkin. Say ten thousand messages arrive in a day. At ninety-seven percent, that is three hundred failures a day. They are silent. They go into a field that another system trusts.
 
-A feature that fails a few times in a hundred fails all day long, if nobody watches those hundred. It is like a bus that is late three times in a hundred. Ride it ten thousand times and you wait three hundred times.
+A feature that fails a few times in a hundred fails all day long, if nobody watches those hundred. Ride it ten thousand times and you wait three hundred times.
 
 ## Constrain instead of asking
 
-The reliable fix is to stop asking and start constraining. Constrain means to leave no other choice. The providers (the companies that run the models) let the developer give a *schema*. A schema is the blank form itself. It names every box. It says what type each box holds. It says which boxes must be filled.
+The reliable fix is to stop asking and start constraining. Constrain means to leave no other choice. The providers let the developer give a *schema*. A schema is the blank form itself. It names every box. It says what type each box holds. It says which boxes must be filled.
 
 While the model writes, the provider’s own software stops it from writing anything that does not fit. An apology cannot appear before the brace. A stray comma cannot appear. An answer made this way is called *structured output*. It is not "very probably well formed". It cannot be anything else.
 
@@ -82,12 +82,12 @@ Think about what the third technique does. A model that makes up a detail must n
 
 ```
 {
-  "findings": [
-    { "kind": "name",
-      "quote": "Suresh",
-      "action": "hide" }
-  ],
-  "address_present": false
+ "findings": [
+   { "kind": "name",
+     "quote": "Suresh",
+     "action": "hide" }
+ ],
+ "address_present": false
 }
 ```
 
@@ -95,11 +95,11 @@ It was shorter than Anaya had feared. And there was no room in it for "Pune".
 
 ## Checking what arrives
 
-Imran still did not trust it completely. Not every provider’s model can be held to a schema while it writes. So for those models, he added *validation*. He kept it for the other models too, as a second line of defence. Validation means checking an answer against rules after it arrives. Think of a clerk who checks your filled form before stamping it.
+Imran still did not trust it completely. Not every provider’s model can be held to a schema while it writes. So for those models, he added *validation*. He kept it for the other models too, as a second line of defence. Validation means checking an answer against rules after it arrives.
 
 The rules are plain questions. Is every required field there? Is the kind one of the allowed ones? Does every quotation appear in the message? If anything fails, the system asks again once, and says what the error was. If that fails too, it hands the message to a person. Imran called this a net under the wire, like the net under a circus rope walker. He said he hoped it would never catch anything.
 
-Anaya added a column to the answer key headed "what a quote should be". She added a new row too. It was for a message with an address-shaped phrase inside quotation marks. Say a customer writes that the building is near "Sector 15", in a sentence about something else. A tool that found it would have to decide what to do. A month earlier, this edge case (a rare, odd one) would never have occurred to her.
+Anaya added a column to the answer key headed "what a quote should be". She added a new row too. It was for a message with an address-shaped phrase inside quotation marks. Say a customer writes that the building is near "Sector 15", in a sentence about something else. A tool that found it would have to decide what to do. A month earlier, this edge case would never have occurred to her.
 
 Then she named what the design still could not catch. A quote may really be in the message, in the right shape, and still not be personal at all. An order number is one example. The form cannot know that. Imran said that this is what the answer key is for.
 

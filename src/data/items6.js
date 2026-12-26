@@ -133,7 +133,7 @@ window.ITEMS6 = [
   'Report preparation drops from about 3 hours to under 30 minutes for 8 of 10 design partners',
   'Hold weekly meetings with the support team'],
  2,
- 'An outcome describes what changes for users. Shipping alerts and writing a PRD (a recipe card for a product) are outputs, things the team makes. Weekly meetings are an activity. Outputs are useful steps. But you can deliver all of them and still change nothing for users.'],
+ "An outcome describes what changes for users. Shipping alerts and writing a PRD are outputs, things the team makes. Weekly meetings are an activity. Outputs are useful steps. But you can deliver all of them and still change nothing for users."],
 
 ['I516','S37',2,'mcq',
  'Your key result is "alerts sent per week". Which guardrail metric (a number that warns you of a fall) best stops a team from gaming it?',

@@ -286,7 +286,7 @@ window.FIGDATA = Object.assign(window.FIGDATA || {}, {
     title: ['Why message 10 costs more than message 1', 'Message 10, message 1 se mehnga kyun'],
     items: [['Message 1', 'Message 1'], ['Message 3', 'Message 3'], ['Message 5', 'Message 5'], ['Message 10', 'Message 10']],
     sets: [
-      { l: ['Whole history sent', 'Poori history bheji'], v: [120, 520, 980, 2100], hi: 3, d: ['The model is like a goldfish: it remembers nothing. So the app resends every earlier turn, every time.', 'Model goldfish jaisa hai: use kuch yaad nahi rehta. Isliye app har baar har pichhli baat dobara bhejta hai.'] },
+      { l: ['Whole history sent', 'Poori history bheji'], v: [120, 520, 980, 2100], hi: 3, d: ["The model keeps nothing: it remembers nothing between calls. So the app resends every earlier turn, every time.", 'Model goldfish jaisa hai: use kuch yaad nahi rehta. Isliye app har baar har pichhli baat dobara bhejta hai.'] },
       { l: ['History summarised', 'History ka saar'], v: [120, 400, 520, 640], hi: 3, d: ['Replacing old turns with a short summary keeps the bill flat.', 'Purani baaton ki jagah chhota saar rakhne se bill seedha rehta hai.'] }
     ],
     unit: ['tokens sent', 'tokens bheje'],
@@ -635,8 +635,8 @@ window.FIGDATA = Object.assign(window.FIGDATA || {}, {
     title: ['Same answer, different path', 'Jawaab wahi, raasta alag'],
     rows: [['Tools called, in order', 'Tools, kram se'], ['Final answer', 'Aakhri jawaab'], ['Answer score', 'Jawaab ka score'], ['Path score', 'Path ka score'], ['Calls paid for', 'Kitni calls ke paise']],
     cols: [
-      { l: ['Run A', 'Run A'], tone: 'good', ic: 'check', v: [['get_policy_limit, get_exchange_rate', 'get_policy_limit, get_exchange_rate'], ['283 USD', '283 USD'], ['Right', 'Sahi'], ['Right', 'Sahi'], ['2', '2']], d: ['The task was "What is the travel limit in USD?" This run called exactly the two tools it needed.', 'Kaam tha "USD mein travel limit kya hai?" Is run ne theek wahi do tools call kiye jinki zaroorat thi.'] },
-      { l: ['Run B', 'Run B'], tone: 'warn', ic: 'warn', v: [['get_policy_limit, get_policy_limit, get_exchange_rate', 'get_policy_limit, get_policy_limit, get_exchange_rate'], ['283 USD', '283 USD'], ['Right', 'Sahi'], ['Wrong: a repeated call', 'Galat: ek call dohrayi'], ['3', '3']], d: ['Same task and same answer, but one call was wasted. Checking only the answer would never show it.', 'Kaam aur jawaab wahi, par ek call barbaad hui. Sirf jawaab dekhne se yeh kabhi nahi dikhta.'] }
+      { l: ['Run A', 'Run A'], tone: 'good', ic: 'check', v: [['find_order, get_late_fee', 'find_order, get_late_fee'], ['₹1,390', '₹1,390'], ['Right', 'Sahi'], ['Right', 'Sahi'], ['2', '2']], d: ['The task was "This order was paid late. What is the total?" This run called exactly the two tools it needed.', 'Kaam tha "Yeh order late pay hua. Total kitna hai?" Is run ne theek wahi do tools call kiye jinki zaroorat thi.'] },
+      { l: ['Run B', 'Run B'], tone: 'warn', ic: 'warn', v: [['find_order, find_order, get_late_fee', 'find_order, find_order, get_late_fee'], ['₹1,390', '₹1,390'], ['Right', 'Sahi'], ['Wrong: a repeated call', 'Galat: ek call dohrayi'], ['3', '3']], d: ['Same task and same answer, but one call was wasted. Checking only the answer would never show it.', 'Kaam aur jawaab wahi, par ek call barbaad hui. Sirf jawaab dekhne se yeh kabhi nahi dikhta.'] }
     ],
     cap: ['Check only the answer and both runs pass. The path score shows that Run B paid for a call it did not need.', 'Sirf jawaab dekhein to dono run paas ho jaate hain. Path score dikhata hai ki Run B ne ek faltu call ke paise diye.'] },
 
@@ -910,7 +910,7 @@ window.FIGDATA = Object.assign(window.FIGDATA || {}, {
     title: ['The capstone, start to finish', 'Capstone, shuru se ant tak'],
     steps: [
       { l: ['Discover', 'Discover'], ic: 'people', d: ['Real users, a real problem, evidence written down.', 'Asli users, asli problem, likha hua saboot.'] },
-      { l: ['Specify', 'Spec'], ic: 'doc', d: ['A PRD (the recipe card for your product) with an answer key and a kill switch (a way to stop it).', 'PRD (product ka recipe card), answer key aur kill switch (ise rokne ka tareeka) ke saath.'] },
+      { l: ['Specify', 'Spec'], ic: 'doc', d: ["A PRD with an answer key and a kill switch (a way to stop it).", 'PRD (product ka recipe card), answer key aur kill switch (ise rokne ka tareeka) ke saath.'] },
       { l: ['Build', 'Banaiye'], ic: 'tool', d: ['A thin slice that works end to end.', 'Patli slice jo shuru se ant tak chale.'] },
       { l: ['Break', 'Todiye'], ic: 'warn', d: ['Attack it: injection (hidden orders in the input), bad inputs, edge cases (odd, rare inputs).', 'Hamla kijiye: injection (input mein chhupe aadesh), bure inputs, kinaare ke cases (ajeeb, kam aane wale inputs).'] },
       { l: ['Measure', 'Naapiye'], ic: 'chart', d: ['Quality, cost and speed, reported together.', 'Quality, kharch aur raftaar, ek saath.'] },
@@ -2073,7 +2073,7 @@ window.FIGPLACE = Object.assign(window.FIGPLACE || {}, {
   /* the heading says what a section is about; its text only breaks a tie */
   function pickFor(head, text) { for (var i = 0; i < PICK.length; i++) if (PICK[i][0].test(head)) return PICK[i][1]; return pick(String(text || '').slice(0, 400)); }
   function iconSvg(name, cls) { return '<svg class="' + (cls || 'sc-svg') + '" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="100" d="' + iconPath(ICONS[name] ? name : 'idea') + '"/></svg>'; }
-  var SL = { pic: ['Picture it', 'Aise sochiye'], key: ['In one line', 'Ek line mein'] };
+  var SL = { pic: ['Picture it', 'Aise sochiye'], word: ['In plain words', 'Seedhe shabdon mein'], key: ['In one line', 'Ek line mein'] };
   var first = function (s) { s = String(s || '').replace(/\s+/g, ' ').trim(); var m = s.match(/^(.{20,220}?[.!?])(\s|$)/); s = m ? m[1] : s; return s.length > 230 ? s.slice(0, 227).replace(/\s+\S*$/, '') + '…' : s; };
   var revealIO = null;
   function reveal(el) {
@@ -2093,17 +2093,35 @@ window.FIGPLACE = Object.assign(window.FIGPLACE || {}, {
       while (n && !(n.matches && n.matches(opts.heads))) { nodes.push(n); n = n.nextElementSibling; }
       var text = nodes.map(function (x) { return x.textContent || ''; }).join(' ');
       var picEl = null, keyEl = null;
-      nodes.some(function (x) { picEl = (x.matches && opts.term && x.matches(opts.term)) ? x : (opts.term ? x.querySelector(opts.term) : null); return !!picEl; });
+      /* The card explains the word this section is about: the one in the heading,
+         or else one the section teaches, in bold. It used to take the first marked
+         word, so a section on one thing could open with the meaning of another. */
+      var marked = [], inHead = false;
+      if (opts.term) nodes.forEach(function (x) { if (x.matches && x.matches(opts.term)) marked.push(x); if (x.querySelectorAll) marked.push.apply(marked, x.querySelectorAll(opts.term)); });
+      var headLow = (hd.textContent || '').toLowerCase();
+      marked.forEach(function (t) {
+        var w = (t.textContent || '').trim().toLowerCase(); if (w.length < 3 || inHead) return;
+        if (new RegExp('(^|[^a-z])' + w.replace(/s$/, '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + 's?([^a-z]|$)').test(headLow)) { picEl = t; inHead = true; return; }
+        if (!picEl && t.closest && t.closest('strong, em, i, b')) picEl = t;
+      });
       nodes.some(function (x) { keyEl = x.classList && (x.classList.contains('keyline') || x.classList.contains('box-key')) ? x : null; return !!keyEl; });
+      if (keyEl && !inHead) picEl = null;
       var pic = picEl ? (picEl.getAttribute('data-pic') || picEl.getAttribute('title') || '') : '';
-      var line = pic ? first(pic) : keyEl ? first(keyEl.textContent) : first((nodes.map(function (x) { return x.tagName === 'P' ? x : (x.querySelector ? x.querySelector('p') : null); }).filter(Boolean)[0] || {}).textContent);
+      /* with neither a word nor a key line: the fullest sentence of the opening
+         paragraph, which is where that paragraph makes its point */
+      var own = nodes.filter(function (x) { return x.tagName === 'P' && (x.textContent || '').trim().length > 20; });
+      var para = own[0] || nodes.map(function (x) { return x.querySelector ? x.querySelector('p, .prose, li, td') : null; }).filter(function (x) { return x && (x.textContent || '').trim().length > 20; })[0] || {};
+      var whole = String(para.textContent || '').replace(/\s+/g, ' ').trim(), full = '';
+      (whole.match(/[^.!?]+[.!?]+(?=\s|$)/g) || []).forEach(function (t) { t = t.trim(); if (t.length > full.length && t.length <= 220) full = t; });
+      var line = pic ? first(pic) : keyEl ? first(keyEl.textContent) : full || first(whole);
       if (!line) return;
-      if (pic && !/^(think of|like|imagine|sochiye|jaise)/i.test(line)) line = (picEl.textContent.trim() + ': ' + line);
+      var asPic = /^(think of|like|imagine|sochiye|jaise)/i.test(line);
+      if (pic && !asPic) line = (picEl.textContent.trim() + ': ' + line);
       var card = document.createElement('div');
       card.className = 'sc-card' + (pic ? ' pic' : '');
       card.setAttribute('aria-hidden', 'true');
       card.innerHTML = '<div class="sc-art"><span class="sc-ring"></span>' + iconSvg(pickFor(hd.textContent, text)) + '</div>' +
-        '<div class="sc-txt"><span class="sc-k">' + SL[pic ? 'pic' : 'key'][hi] + '</span><span class="sc-line"></span></div>';
+        '<div class="sc-txt"><span class="sc-k">' + SL[pic ? (asPic ? 'pic' : 'word') : 'key'][hi] + '</span><span class="sc-line"></span></div>';
       card.querySelector('.sc-line').textContent = line;
       hd.parentNode.insertBefore(card, hd.nextSibling);
       reveal(card);

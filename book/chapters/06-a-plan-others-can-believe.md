@@ -36,7 +36,7 @@ The sections below take those three in turn. Then comes a fourth step. It is a m
 
 ## The outcome roadmap
 
-A *roadmap* is a plan of what a team will work on, and roughly when. It is like a family's plan for the week. Tonight's dinner is fixed. Next week's shopping is likely. A holiday someday is a wish. Anaya's roadmap has three columns and no calendar.
+A *roadmap* is a plan of what a team will work on, and roughly when. Tonight's dinner is fixed. Next week's shopping is likely. A holiday someday is a wish. Anaya's roadmap has three columns and no calendar.
 
 - *Now* holds the work the team is doing. It is a firm promise.
 - *Next* holds what the team expects to do afterwards. It is likely, but it may change.
@@ -126,7 +126,7 @@ In four sentences, it states the ask, the proof, the main risk and the stopping 
 
 Before the founders' meeting, Anaya held a gathering. Imran had dreaded it. Farah had looked forward to it. Everyone was to pretend it was six months later and the project had failed. Then each person wrote down, alone and without talking, why it failed.
 
-This is a *pre-mortem*. It is like tasting the dish in your head and finding it burnt before you cook. It works for a simple reason. People will name risks in a pretend failure that they would not raise against a plan they are expected to back.
+This is a *pre-mortem*. It works for a simple reason. People will name risks in a pretend failure that they would not raise against a plan they are expected to back.
 
 Farah wrote that agents had switched the tool off. It had hidden a customer's callback number in the middle of a talk. Nobody had told agents how to get it back. Lakshmi wrote that it had missed an address written in Hinglish. A screenshot had gone out in an export. A regulator had asked how that was possible. A regulator is the official body that checks that firms follow the law.
 

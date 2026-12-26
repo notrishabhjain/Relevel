@@ -28,7 +28,7 @@ The evening before, Neha had read the outputs of all four versions on five messa
 
 ## Why a feeling is not enough
 
-Reading a few outputs and choosing the one that feels right is the most natural way to judge a system. It is also the least reliable. It is like a teacher who marks only the three best-looking answer sheets. The outputs you read are only the ones that happened to be read. A demonstration that goes well shows what the tool can do on a good day. And a longer, more careful-sounding answer tends to feel better, whether or not it is.
+Reading a few outputs and choosing the one that feels right is the most natural way to judge a system. It is also the least reliable. The outputs you read are only the ones that happened to be read. A demonstration that goes well shows what the tool can do on a good day. And a longer, more careful-sounding answer tends to feel better, whether or not it is.
 
 The remedy is a *test set*. Think of the question paper for an exam. It is a collection of real or realistic examples. Each one has the correct answer written down beforehand.
 
@@ -70,7 +70,7 @@ Table: The first scoreboard
 | 3. Add worked examples | 15 | 2 | 2 |
 | 4. Add steps and a warning | 14 | 3 | 1 |
 
-A table like this, with one row for each version, is a *scoreboard*. It is like the board at a cricket match. It has no opinions. It does not care that the fourth answer reads beautifully.
+A table like this, with one row for each version, is a *scoreboard*. It has no opinions. It does not care that the fourth answer reads beautifully.
 
 Look at what it says about version four, the one Neha chose. Version three found one more detail and raised one more false alarm. You could fairly discuss that trade. But version four was not the best, and it was almost twice as long. "We would have shipped it," Anaya said.
 
@@ -78,7 +78,7 @@ Look at what it says about version four, the one Neha chose. Version three found
 
 Then Imran spotted a flaw in his own method. Between versions two and four he had changed three things at once. They were the job, the steps and the warning. So he could not say which one had helped. One of them might even be making results worse, while the other two made up for it.
 
-He wrote "one change at a time" on the board, under the red line. It is like a cook changing only the salt, then tasting. It is slower, and it is the only way to know. Next time somebody says they tuned a prompt, ask how many things they changed.
+He wrote "one change at a time" on the board, under the red line. It is slower, and it is the only way to know. Next time somebody says they tuned a prompt, ask how many things they changed.
 
 ## What kind of job is this
 

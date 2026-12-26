@@ -46,7 +46,7 @@ The six jobs ask for different proof, Anaya said. So one resume cannot serve all
 
 Rhea's six years sat closest to the third. Then Anaya asked her to do something dull. Put the ten advertisements across the top of a sheet. Down the left side, write every skill any of them names. Tick the box wherever a role asks for a skill.
 
-When the sheet is full, the rows with the most ticks show what the market wants. The rows with no ticks are noise. This sheet is a *role matrix*. It is like a shopping list ticked against shops. Rhea then added one more mark per row, and it had to be honest. For her, was the skill proven, partly proven or missing?
+When the sheet is full, the rows with the most ticks show what the market wants. The rows with no ticks are noise. This sheet is a *role matrix*. Rhea then added one more mark per row, and it had to be honest. For her, was the skill proven, partly proven or missing?
 
 It took Rhea three evenings. She sent the sheet back with a note. She had done most of what they wanted. She had just not said it in a way anyone could check. Anaya told her to say it as what she had proved. "I shipped an AI product to ten real users. I raised its useful-result rate from fifty-eight percent to seventy-one." That is a sentence, she said. "Passionate about AI" is a mood.
 
@@ -101,7 +101,7 @@ That night she rehearsed a metrics question. Daily users had fallen ten percent.
 
 ## Designing a system out loud
 
-The question most special to the new kind of job was the design interview. Rhea feared it. The interviewer says: design a support assistant for our product. This is the *system-design interview*. It asks for no code. It is like planning a house aloud, not laying the bricks. It asks for a sign that the candidate can think about an AI feature as a whole.
+The question most special to the new kind of job was the design interview. Rhea feared it. The interviewer says: design a support assistant for our product. This is the *system-design interview*. It asks for no code. It asks for a sign that the candidate can think about an AI feature as a whole.
 
 Anaya gave her six steps. Rhea wrote them in the order she would say them.
 
@@ -145,7 +145,7 @@ Then Rhea turned her history into an asset. Six years in a regulated sector mean
 
 ## Building while they watch
 
-Some loops add a live build round. The candidate builds something small with a coding assistant while the interviewer watches. It tests judgement more than typing. It is like a cooking round where they taste as you go.
+Some loops add a live build round. The candidate builds something small with a coding assistant while the interviewer watches. It tests judgement more than typing.
 
 Anaya's advice came from the verifier idea earlier in the book. Before you ask the assistant for anything, say how you will check its work. Say the check aloud, such as "the result must hide every number in my ten sample messages". Ask for small steps.
 

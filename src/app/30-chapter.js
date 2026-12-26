@@ -368,7 +368,8 @@ function renderChapter(c){
     h('div',{class:'chnum',text:String(c.num).padStart(2,'0')}),
     h('h1',{text:T(c.title)}),
     /* on a phone the summary shows three lines; a tap shows the rest */
-    h('p',{class:'concept',text:T(c.concept),onclick:e=>e.currentTarget.classList.toggle('open')}),
+    /* the thread box below says where this chapter starts from; two openings would say it twice */
+    window.ANSWERS&&window.ANSWERS.threaded(c)?null:h('p',{class:'concept',text:T(c.concept),onclick:e=>e.currentTarget.classList.toggle('open')}),
     h('a',{class:'tutorchip',href:'#/tutor/'+c.id,text:T('Learn this chapter by questions, with an AI tutor')+' \u2192'}),
     window.PLAYER?window.PLAYER.button(c.id):null]));
   { const nw=window.WN?window.WN.of(c.id):[];
@@ -447,7 +448,7 @@ function renderChapter(c){
      when they have got there. */
   if((c.takeaway||[]).length){
     w.appendChild(h('section',{class:'learn'},[
-      h('span',{class:'cplbl',text:T('In this chapter')}),
+      h('span',{class:'cplbl',text:T('By the end you can')}),
       h('ul',{class:'plain'},c.takeaway.map(t=>h('li',{html:T(t)})))]));
   }
   /* What you keep (Dec 2026, from the outside audit: every lesson ends in an
@@ -835,6 +836,9 @@ function renderChapter(c){
   cs.appendChild(further);
   w.appendChild(cs);
 
+  /* the open question that leads to the next chapter: the same words that open it */
+  if(window.ANSWERS&&window.ANSWERS.after){ const af=window.ANSWERS.after(c); if(af) cs.insertBefore(af,doneRow); }
+
   CTX=null;
   w.appendChild(h('div',{class:'foot'},[
     CH[CH.indexOf(c)-1]?h('a',{href:'#/ch/'+CH[CH.indexOf(c)-1].id,
@@ -1061,6 +1065,7 @@ function lessonize(w,c){
       h('div',{class:'ldstats'},[
         pr?h('div',{class:'ldstat'},[h('b',{text:pr.done+' / '+pr.total}),h('span',{text:T('steps done on your route')}),h('span',{class:'cpbar big'},h('i',{style:'width:'+pr.pct+'%'}))]):null,
         h('div',{class:'ldstat'},[h('b',{text:String(sd.days||1)}),h('span',{text:T(sd.days>1?'days in a row':'day in a row: come back tomorrow to make it two')})])]),
+      window.ANSWERS&&window.ANSWERS.after?window.ANSWERS.after(c):null,
       h('div',{class:'ldact'},[
         nx?h('a',{class:'btnlink ldnext',href:R.stepHref(nx,hi).replace(/^\/app\/(#\/)/,'$1')},T('Next')+': '+stepTitle(nx)+' →'):h('a',{class:'btnlink',href:'#/'},T('Back to your home')+' →'),
         h('button',{class:'linkbtn ldagain',onclick:()=>show(0,true)},T('Look back over the chapter'))]),

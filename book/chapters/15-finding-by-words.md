@@ -25,7 +25,7 @@ Anaya and Farah acted out how the oldest, most common kind of search works. Thin
 
 ## Spelling, not meaning
 
-The oldest way to find things in a pile of text is to match words. Someone types "refund". The system finds every chunk (every piece cut from a document) that has "refund" in it. Search boxes have worked this way for decades. It is fast, cheap and well understood. It is called *keyword search*. It is like finding a page by looking for the exact word.
+The oldest way to find things in a pile of text is to match words. Someone types "refund". The system finds every chunk (every piece cut from a document) that has "refund" in it. Search boxes have worked this way for decades. It is fast, cheap and well understood. It is called *keyword search*.
 
 Its flaw is built in. It compares spelling, not meaning. Two sentences can mean the same thing and share no words. Then they do not match at all. The failure is not random. It happens in three places, and all three matter to a business.
 
@@ -60,7 +60,7 @@ It is an Aadhaar number (a twelve-digit identity number), in groups of four, spo
 
 The pattern checker would not see it. There are no digits in the message. A rule that looks for twelve digits finds nothing.
 
-So the shape is there, but the spelling is not. It is the weakness of finding by words, turned inside out. Any person can see the meaning. A method that compares characters cannot. Anaya added it to the answer key (the list of questions with known right answers) as row twelve: spoken numbers.
+So the shape is there, but the spelling is not. It is the weakness of finding by words, turned inside out. Any person can see the meaning. A method that compares characters cannot. Anaya added it to the answer key as row twelve: spoken numbers.
 
 ## The silent failure
 

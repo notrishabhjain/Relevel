@@ -556,6 +556,8 @@ function pageProject(){
   w.appendChild(h('header',{class:'phead'},[
     h('div',{class:'eyebrow'},[h('span',{text:T(P.eyebrow)})]),
     h('h1',{text:T(P.title)})].concat((P.lead||[]).map(t=>h('p',{html:T(t)})))));
+  /* where the project sits: one chat, three tools (src/data/thread.mjs) */
+  { const wb=window.ANSWERS&&window.ANSWERS.world?window.ANSWERS.world():null; if(wb) w.appendChild(wb); }
   w.appendChild(synthBanner());
 
   const tbl=(head,rows,tr)=>{

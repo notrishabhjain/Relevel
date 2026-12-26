@@ -184,7 +184,7 @@ export const WEEKS = [
     "title": "Count tokens in Hindi and English",
     "mins": 10,
     "app": "#/ch/ch05",
-    "what": "Open Chapter 0.5. Paste one English sentence into its token counter, then the same sentence in Hindi. A token is a small piece of a word, like one Lego brick of text. Write both counts below. The rest of the chapter comes in Week 5.",
+    "what": "Open Chapter 0.5. Paste one English sentence into its token counter, then the same sentence in Hindi. A token is a small piece of a word. Write both counts below. The rest of the chapter comes in Week 5.",
     "about": "course",
     "f": [
      [
@@ -580,7 +580,7 @@ export const WEEKS = [
    "first-pass"
   ],
   "light": false,
-  "why": "Your first call raises a question. The model starts from zero each time, so how does a chat remember? You find out. Then you use the answer to give the model standing instructions, like rules on a shop wall.",
+  "why": "Your first call raises a question. The model starts from zero each time, so how does a chat remember? You find out. Then you use the answer to give the model standing instructions.",
   "job": "Prompt design is the first thing an AI-native company tests. You write a system prompt and test it on a trick question.",
   "mins": 151,
   "steps": [

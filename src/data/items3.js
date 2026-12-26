@@ -18,7 +18,7 @@ window.ITEMS3 = [
  'Storage is cheap and paid once. Re-sending is paid on every query, for as long as the feature runs. It grows with both use and usefulness.'],
 
 /* ---- S04 System prompt ---- */
-['I122','S04',3,'mcq','Your team edits the system prompt (the standing instructions on the shop wall) every week to tune the tone. What hidden cost are they running up?',
+['I122','S04',3,'mcq',"Your team edits the system prompt every week to tune the tone. What hidden cost are they running up?",
  ['The model needs retraining','Every prompt cache after the edited prefix is invalidated on each edit','Temperature drifts','Embeddings must be recomputed'],1,
  'With caching, the system prompt is the stable prefix (the part that stays the same at the start). So a casual edit wipes the caches. It also changes behaviour quietly. Nothing tests for that (regression testing).'],
 

@@ -2668,3 +2668,14 @@ button:active,.btnlink:active{transform:translateY(1px)}
 .phonecheck{margin-top:.6rem;font-size:.9rem}.phonecheck summary{cursor:pointer;font-weight:600}
 .phonecheck ul{list-style:none;padding:0;margin:.5rem 0;display:grid;gap:.4rem}.phonecheck li{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
 .phonecheck li.ok{color:var(--verified)}.phonecheck li.warn{color:var(--red)}
+
+/* the thread (Dec 2026): how a chapter follows, what comes next, and the one company */
+.bridge.brnext{margin-top:1.4rem;background:transparent;border-color:var(--rule)}
+.bridge .brstory{font-size:.92rem;color:var(--ink-soft,inherit)}
+.worldbox{margin:1rem 0;padding:1rem;border:1px solid var(--rule);border-radius:var(--r)}
+.worldpath{list-style:none;display:flex;flex-wrap:wrap;gap:.5rem;margin:.8rem 0;padding:0;counter-reset:w}
+.worldpath li{counter-increment:w;flex:1 1 8.5rem;padding:.55rem .7rem;border:1px solid var(--rule);border-radius:var(--r);font-size:.92rem;line-height:1.4}
+.worldpath li::before{content:counter(w);display:block;font-weight:600;color:var(--accent)}
+.worldpath li.mine{border-color:var(--accent);background:var(--accent-wash)}
+.worldparts dt{font-weight:600;margin-top:.6rem}
+.worldparts dd{margin:.1rem 0 0}

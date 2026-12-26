@@ -27,7 +27,7 @@ Anaya thought of Farah's twenty cards on the table. Each one did not know what i
 A machine does, said Imran. It is a separate, smaller model made only for this job. You give it a piece of text. It gives back a long list of numbers. Those numbers are the text's address on the map.
 
 ::: def Embedding
-Think of an address for meaning. An embedding is a long list of numbers that puts a piece of text on a map. Texts with similar meanings get similar numbers, even when they share no words. The machine does not have to understand the question. It only has to put it in a place.
+An embedding is a long list of numbers that puts a piece of text on a map. Texts with similar meanings get similar numbers, even when they share no words. The machine does not have to understand the question. It only has to put it in a place.
 :::
 
 Every card now has a place. So finding the right ones is no longer about spelling. It is about distance. The customer's question is put on the map. The nearest cards are found. Those cards go to the model.
@@ -56,7 +56,7 @@ A similarity score means little until you know two things. What do clearly good 
 
 ## What the map does badly
 
-The map is only as good as the text the embedding model learned from. That text was mostly English from the internet. Words that were rare there get odd places on the map. Two things that users see as different can end up as neighbours. Two things they see as the same can end up far apart. It is like a new shop assistant who has only ever worked in one city. Local words confuse him.
+The map is only as good as the text the embedding model learned from. That text was mostly English from the internet. Words that were rare there get odd places on the map. Two things that users see as different can end up as neighbours. Two things they see as the same can end up far apart. Local words confuse him.
 
 Imran asked Anaya to think about the words Sahaj's customers use. The table lists where the map is likely to go wrong.
 

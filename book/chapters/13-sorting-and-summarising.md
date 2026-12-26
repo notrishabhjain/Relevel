@@ -51,7 +51,7 @@ So the overall figure had averaged a perfect result on three boxes with a poor o
 ::: key The two errors are not the same size
 Say the sorter calls an order number an Aadhaar number. The guard hides something that is not secret. (The guard is the tool that finds and hides personal details.) The agent sees a blank where the order number was. The agent asks the customer to type it again. That costs about thirty seconds and some irritation.
 
-Now say the sorter calls an Aadhaar number "none of these". The number goes through. It enters the chat history. It enters the logs (the tool's written diary of what happened). It enters the weekly export (a copy of the data sent out of the system). It enters the outside company's system. And it stays there. One error is an annoyance. The other is the very thing the project exists to prevent.
+Now say the sorter calls an Aadhaar number "none of these". The number goes through. It enters the chat history. It enters the logs. It enters the weekly export. It enters the outside company's system. And it stays there. One error is an annoyance. The other is the very thing the project exists to prevent.
 :::
 
 The rule that followed was simple. When the sorter is unsure, it treats the number as sensitive. The team accepts more false alarms in return for fewer misses.

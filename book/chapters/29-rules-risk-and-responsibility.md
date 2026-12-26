@@ -17,7 +17,7 @@ terms:
   - frontier safety framework | a model maker's published promise about its most capable models: the dangerous abilities it tests for, and the safeguards it needs before release | frontier safety frameworks
 ---
 
-On the first Tuesday of August, Lakshmi Iyer began a long afternoon with a saying from her bank days. If it is not written down, it did not happen. Imran Qureshi had brought a laptop. Anaya had brought the answer key (the teacher's list of right answers). It now had two hundred and four rows. Farah Sheikh came with a bag of roasted peanuts and no reason to be there. She was allowed to stay.
+On the first Tuesday of August, Lakshmi Iyer began a long afternoon with a saying from her bank days. If it is not written down, it did not happen. Imran Qureshi had brought a laptop. Anaya had brought the answer key. It now had two hundred and four rows. Farah Sheikh came with a bag of roasted peanuts and no reason to be there. She was allowed to stay.
 
 Lakshmi had spent twenty years as the person who asked for paperwork. People thought she slowed things down. She did not see it that way. She wanted one thing. When something goes wrong, someone must be able to say what the system was for. They must say what it should do, and what was tested.
 
@@ -87,7 +87,7 @@ The out-of-scope line is the most useful of all. It stops the use from sliding i
 
 Lakshmi then set a drill. She slid a card across the table. It had a real customer's name on it. Mr. Deshpande was an old man in Satara. In June he had written to Sahaj and asked for his data to be removed. He had been promised it would be. It had not been done. Anaya was to pretend the request had just come in. She had to find every place he lived.
 
-That is a **deletion drill**. It is like a fire drill, but for data. You find every place where one person's data is kept. Then you learn which places you cannot reach. A person's data may sit in seven places. They are the original documents and the chunks (index cards) cut from them. Then the search index and the cache (a short-term copy). Then the provider's logs (its diary of every request) and the company's own logs. Last, any test set built from real traffic. Many teams find that at least two of these are out of reach.
+That is a **deletion drill**. You find every place where one person's data is kept. Then you learn which places you cannot reach. A person's data may sit in seven places. They are the original documents and the chunks (index cards) cut from them. Then the search index and the cache (a short-term copy). Then the provider's logs (its diary of every request) and the company's own logs. Last, any test set built from real traffic. Many teams find that at least two of these are out of reach.
 
 Table: Where Mr. Deshpande's data could be
 | Place | Could Sahaj delete it? |
@@ -109,7 +109,7 @@ Anaya shredded the printouts that evening, with Farah as a witness. She wrote th
 
 Lakshmi had two more matters, and she took them quickly.
 
-The first was **human oversight**. Everyone writes "a human reviews every output". Anaya had written it in the first draft of the PRD (the recipe card for the product). Lakshmi asked how long one reviewer would last with four thousand outputs a day. In her experience, about two weeks. After that the reviewer approves without reading. The document still says a human checks everything, but really nobody does. That is worse than not making the claim.
+The first was **human oversight**. Everyone writes "a human reviews every output". Anaya had written it in the first draft of the PRD. Lakshmi asked how long one reviewer would last with four thousand outputs a day. In her experience, about two weeks. After that the reviewer approves without reading. The document still says a human checks everything, but really nobody does. That is worse than not making the claim.
 
 Think of a gatekeeper at a railway crossing. If he only watches the trains pass, he is no use. He is useful because he can lower the bar. Oversight that works is the same. It sends a person only some outputs. These are the uncertain ones and the ones that could do the most harm. Also the ones where what was found does not match what was answered. It shows the reviewer the proof as well as the answer. And it lets the reviewer reject, not only watch.
 

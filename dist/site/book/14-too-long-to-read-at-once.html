@@ -110,7 +110,7 @@
 <header class="chead">
 <p class="eyebrow"><span class="num">14</span><span>Story 14 <i>·</i> Finding things, and the whole machine</span></p>
 <h1 data-s="0">Too Long to Read at Once</h1><p class="dek">Anaya wants to know how the chatbot answers from Sahaj's own documents. She cuts a policy with scissors, three times. You learn why long documents are cut into pieces, what chunking is, and why no way of cutting is the right one.</p>
-<p class="meta"><span>7 min read</span><span>3 new words</span><button type="button" class="listen" id="listen" hidden><span class="li" aria-hidden="true">▶</span><span class="lt">Listen</span></button></p>
+<p class="meta"><span>6 min read</span><span>3 new words</span><button type="button" class="listen" id="listen" hidden><span class="li" aria-hidden="true">▶</span><span class="lt">Listen</span></button></p>
 <p class="retells">Retells app chapter <a href="/app/#/ch/ch3" title="Chunking: splitting documents into pieces">3</a></p>
 </header>
 <aside class="goals"><h2>In this story</h2><ul><li>see why you cannot hand a model a whole library with every question</li><li>know what chunks and chunking are, and how big, small and structure-based chunks each fail</li><li>spot an orphaned chunk</li><li>take the same care with text that the guard has to cut</li></ul></aside>
@@ -119,7 +119,7 @@
 <p data-s="2">&quot;It is shown the right pages,&quot; said Imran. &quot;That is the whole trick. It is harder to see than it sounds. It is much harder to do well.&quot;</p>
 <p data-s="3">This chapter shows how the right pages get chosen. It starts with the first step: cutting long documents into pieces. Anaya learned it with a pair of scissors and a twelve-page printout.</p>
 <h2 id="s-14-1" data-s="4"><span class="sn">14.1</span>The case: a policy on the carpet</h2>
-<p data-s="5">Sahaj's <em>Late Payment and Refund Policy</em> ran to twelve pages. Imran put a stapled printout on the floor of the glass room. Next to it he put a pair of scissors with orange handles. He wanted Anaya to cut by hand, with no software. That way she would feel the work. It is like cutting a long book into index cards with your own hands.</p>
+<p data-s="5">Sahaj's <em>Late Payment and Refund Policy</em> ran to twelve pages. Imran put a stapled printout on the floor of the glass room. Next to it he put a pair of scissors with orange handles. He wanted Anaya to cut by hand, with no software. That way she would feel the work.</p>
 <p data-s="6">Farah Sheikh was passing by. She sat down on the carpet as if she had waited for an excuse. The three rounds that followed are the heart of this chapter.</p>
 <div class="bookfig" data-fig="chunk-size" data-label="Figure 14.1"></div>
 <h2 id="s-14-2" data-s="7"><span class="sn">14.2</span>Why not send everything</h2>
@@ -139,7 +139,7 @@
 <p data-s="20">A person reading a page also has the paragraph before it. A chunk does not. When the model is shown an orphan, it does what it always does with a gap. It fills the gap in. That is why round three had an overlap. The end of each section was repeated at the start of the next.</p>
 <h2 id="s-14-4" data-s="21"><span class="sn">14.4</span>There is no right size</h2>
 <p data-s="22">Anaya had hoped to learn the correct size for a chunk. She learned there is none. Each way of cutting fails in its own way.</p>
-<p data-s="23">Large pieces are costly and blurry. Small pieces are cheap and sharp, but they lose their context. Cutting along the structure keeps the meaning inside each piece. But it loses answers that cross a boundary. It is like cutting a cake: every cut leaves crumbs somewhere. The right choice depends on what your documents look like. It also depends on what people really ask.</p>
+<p data-s="23">Large pieces are costly and blurry. Small pieces are cheap and sharp, but they lose their context. Cutting along the structure keeps the meaning inside each piece. But it loses answers that cross a boundary. The right choice depends on what your documents look like. It also depends on what people really ask.</p>
 <aside class="box box-key"><p class="boxlabel" data-s="24">Key idea</p><h4>Name the failure you chose</h4>
 <p data-s="25">Imran had a rule for design reviews. Say which failure you chose, and why. A team that cannot name the loss in its own method has not made a choice. It has taken a default.</p>
 <p data-s="26">Farah wrote the line for the Sahaj policy and pinned it to the board. Cut by section, with two sentences of overlap. This gains sharp answers to questions about one clause. It loses answers that need a clause and its exception from different sections. So those are tested on purpose.</p>

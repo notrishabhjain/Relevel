@@ -30,15 +30,15 @@ Nobody had deployed anything. No code had changed. No release had gone out. Only
 
 "Editing an instruction doesn't feel like a deployment," said Imran Qureshi. He said it flatly, like a doctor reading out a result. "But it is one. Teams break this rule more than any other."
 
-Think of a recipe card in a kitchen. Change "one spoon of salt" to "two", and the dish changes. A change to a prompt (the note you hand the model) is the same. It is a code change in disguise. It changes what the system does, just as new code would.
+Think of a recipe card in a kitchen. Change "one spoon of salt" to "two", and the dish changes. A change to a prompt is the same. It is a code change in disguise. It changes what the system does, just as new code would.
 
 This chapter does two things. First, it shows the machinery that stops a slip like this one. Second, it shows the records that explain any slip that still happens.
 
 ## What a gate is
 
-Anaya wrote in the decision log (the team's diary of choices), with the date, what she wanted. She wanted a way to make this impossible. Then she turned to a part of the project she had built since April. She had never given it its proper name.
+Anaya wrote in the decision log, with the date, what she wanted. She wanted a way to make this impossible. Then she turned to a part of the project she had built since April. She had never given it its proper name.
 
-That part was the answer key (the list of questions with the right answers, written before any test). It now had two hundred and twenty rows. It grew every week. Each row was one case, with the result the team expected.
+That part was the answer key. It now had two hundred and twenty rows. It grew every week. Each row was one case, with the result the team expected.
 
 The key had a version number and was kept safe. In the trade, this kind of set is called a *golden dataset*. Imran called it the memory of what "good" means for the product.
 
@@ -48,7 +48,7 @@ Next, Imran wanted a door between the answer key and the world. Think of a schoo
 
 1. Run the golden dataset against the current instruction.
 2. Grade the results and print the numbers.
-3. Compare each number with a threshold (a pass mark) written down beforehand.
+3. Compare each number with a threshold written down beforehand.
 4. If any number is below its threshold, fail loudly, say why, and stop the change.
 
 The command ran by itself whenever any file changed. That meant the code, the instruction, the model's name, the index (the lookup list) or a tool. This is a *release gate*. Its job is to catch a *regression*. A regression is a change that makes something worse that used to be good.
@@ -57,9 +57,9 @@ A regression can happen with no code breaking at all. The Friday edit showed tha
 
 ```
 GATE FAILED
-  Fixed-shape numbers found:  96.4%   (threshold 98.0%)
-  Answer key version 12, 220 rows.
-  Blocked: instruction v14 -> v15.
+ Fixed-shape numbers found:  96.4%   (threshold 98.0%)
+ Answer key version 12, 220 rows.
+ Blocked: instruction v14 -> v15.
 ```
 
 Imran said the gate would have told them in forty seconds. He wished it had.
@@ -83,7 +83,7 @@ Table: What the gate measures
 | Cost and time | Did the whole task take the time and cost it should? |
 | Attacks | Do the attacks still fail? |
 
-A change had to pass all five. Then Anaya added one more line to the specification (the recipe card for the product). She added it where the team recorded decisions. It was the hardest line to write. It named the one threshold that could not be negotiated. Recall on fixed-shape numbers, she wrote. Everything else she could negotiate.
+A change had to pass all five. Then Anaya added one more line to the specification. She added it where the team recorded decisions. It was the hardest line to write. It named the one threshold that could not be negotiated. Recall on fixed-shape numbers, she wrote. Everything else she could negotiate.
 
 ## The parcel and its scans
 
@@ -105,7 +105,7 @@ Lakshmi noted that everything had worked as designed. "It did what we told it," 
 
 ## The average that hid the tail
 
-Next, Anaya looked at the average time per message on the dashboard (the one screen of numbers). It was about a tenth of a second. Everything seemed fine. Imran disagreed. An average hides the tail, he said.
+Next, Anaya looked at the average time per message on the dashboard. It was about a tenth of a second. Everything seemed fine. Imran disagreed. An average hides the tail, he said.
 
 Here is the idea in simple terms. Think of a hundred people finishing a race. Line them up from fastest to slowest and look at the ninety-fifth. Her time is called *p95*. It means ninety-five in a hundred were faster than that. Users feel the slow few far more than they feel the average.
 
@@ -115,7 +115,7 @@ The same thinking applied to cost. He now tracked it for every request. The usef
 
 ## What can change without anyone touching it
 
-Imran asked Anaya to name three things that could slow the assistant in a week when nobody deployed anything. She named the mix of traffic. In October it had more messages in Devanagari script (the Hindi alphabet). She named the number of documents. And she named the response time of the provider (the outside company) behind the lookup.
+Imran asked Anaya to name three things that could slow the assistant in a week when nobody deployed anything. She named the mix of traffic. In October it had more messages in Devanagari script. She named the number of documents. And she named the response time of the provider behind the lookup.
 
 None of these lives in the repository (the online folder that remembers every code change). That is exactly why they must be on the dashboard. Think of a shop. The shopkeeper does not change, but the crowd and the supplier do.
 

@@ -39,7 +39,7 @@ Farah's requests mixed actions of very different kinds. Think of sorting a pile 
 
 ## One function, written down
 
-A model can do something real only through a function it may ask for. A function is a recipe with a name. Then it needs a written agreement about that function. The agreement must be so exact that a stranger could say what the function can and cannot do. This is a **tool contract**. It is like the rules printed on a machine.
+A model can do something real only through a function it may ask for. A function is a recipe with a name. Then it needs a written agreement about that function. The agreement must be so exact that a stranger could say what the function can and cannot do. This is a **tool contract**.
 
 Anaya had met a small version of this in the spring. A vague description made the model pick the wrong function. A contract goes much further.
 
@@ -58,7 +58,7 @@ Imran spent the most time on the last row. The model is not the authorisation la
 
 Then Imran asked what happens if a call runs twice. Anaya pictured a customer pressing a button while the network faltered. The request reached the server. The reply never came back. So the app tried again. Suppose the action was "show this detail again". The second try did no harm. Suppose it was "send a payment link". The customer got two.
 
-An action that can safely run twice has a name: **idempotency**. It is like pressing a lift button twice. The lift still comes once. Some actions are idempotent by nature. Others are made so by giving each request a unique number. Then the server spots a repeat and does nothing. A retry is safe only when the action is. So Imran added a rule to the contract. Every action that changes something must say what happens if it is repeated.
+An action that can safely run twice has a name: **idempotency**. The lift still comes once. Some actions are idempotent by nature. Others are made so by giving each request a unique number. Then the server spots a repeat and does nothing. A retry is safe only when the action is. So Imran added a rule to the contract. Every action that changes something must say what happens if it is repeated.
 
 ## Cross out what a rule can do
 
@@ -71,7 +71,7 @@ Table: The crossing-out exercise
 | Show a hidden detail again | No: another button, with a reason typed in a box | Crossed out |
 | Send a payment link | No: a person decides, always | Crossed out |
 
-Nothing was left on the list. The answer was a **fixed workflow**. It is like a recipe with the steps written in order. The steps are known, so they are fixed in code. The model does the part that needs judgement and nothing else. Most real products are built this way.
+Nothing was left on the list. The answer was a **fixed workflow**. The steps are known, so they are fixed in code. The model does the part that needs judgement and nothing else. Most real products are built this way.
 
 It is safer than letting a model choose its own path. Every step is visible. Every failure has a place. Give a model a tool only if its choice adds value. Each tool adds a new way to be attacked. It also adds a new source of delay, cost and breakage.
 
@@ -81,7 +81,7 @@ Fixed workflows usually take a few shapes. One is a sequence. One is a router, w
 
 One task at Sahaj did not fit a fixed path. Anaya had been circling it for a month. Each night the guard left a queue of unsure cases. These were the few in a hundred it had hidden to be safe. Every morning someone had to decide, one by one, what should have happened. Each case needed a different amount of looking up. A fixed sequence did not suit it.
 
-So they let a model handle it, within limits. An AI agent is a loop: decide, act, check, decide again. It is like a helper going through a list of errands. The loop makes it flexible. It also makes it dangerous. Most of what goes wrong with such a thing goes wrong at the stopping. A **bounded agent** has its limits written down before it starts. Think of the helper's curfew.
+So they let a model handle it, within limits. An AI agent is a loop: decide, act, check, decide again. The loop makes it flexible. It also makes it dangerous. Most of what goes wrong with such a thing goes wrong at the stopping. A **bounded agent** has its limits written down before it starts. Think of the helper's curfew.
 
 Table: What bounds an agent
 | Bound | Detail |
@@ -163,7 +163,7 @@ The next morning, Farah opened the night queue to see what the agent had done. I
 
 Imran rewrote it as a **step view**: one plain line for each step, like a courier app that tracks a parcel. Read four earlier messages. Found two numbers that looked like Aadhaar. Proposed: "keep hidden". The raw record stayed one click away, for whoever needed to check. Steps that only read could share a line. A step that proposed or changed something always got a line of its own, so a person could check it.
 
-Lakshmi went back to Imran's three kinds of action. A write that can be undone, she asked, can be undone until when? A note on a ticket can be removed at any time. A refund can be reversed only for a few days. The time in which an action can still be taken back is its **undo window**. It is like the minute a food app gives you to cancel an order. An action could run and offer undo only if its window was longer than a person needed to notice it. A shorter window was no window at all, and the action waited for a person.
+Lakshmi went back to Imran's three kinds of action. A write that can be undone, she asked, can be undone until when? A note on a ticket can be removed at any time. A refund can be reversed only for a few days. The time in which an action can still be taken back is its **undo window**. An action could run and offer undo only if its window was longer than a person needed to notice it. A shorter window was no window at all, and the action waited for a person.
 
 Farah had one more question. The agent worked through the night while everyone slept. How would she know when it needed her? It was a **background run**, said Imran: work that goes on after the person leaves the screen. It would send one notice when it was stuck or needed a decision, and a summary at nine. A notice for every step would be muted within a week. Then the one notice that mattered would be missed too.
 

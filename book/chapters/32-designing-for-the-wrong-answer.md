@@ -35,7 +35,7 @@ Table: Four things the screen should do about a wrong answer
 
 Say fixing a wrong answer takes longer than doing the job by hand. Then nobody will fix it. The feedback table (the list where fixes are saved) stays empty, and an empty table looks like happy users.
 
-A thumbs-down only says "something was wrong". It is like a teacher marking a cross with no comment. A corrected record says what the answer should have been. That is a test case, and Farah's team wrote it for free.
+A thumbs-down only says "something was wrong". A corrected record says what the answer should have been. That is a test case, and Farah's team wrote it for free.
 
 Farah asked again what she should say about the tenth answer. Anaya had three things to tell her. First, the guard would show when it was unsure, and say why. Second, fixing it would be faster than the agent doing the job alone. Third, the wrong answers the agents never saw would be found another way.
 
@@ -61,11 +61,11 @@ By the end of the month the screens were done. Lakshmi asked for a pilot. She di
 
 Until now the team had measured only the system. Was the finder right? Could the judge be trusted? Did the sorter work in every box? None of this answered the question that decides the next quarter's money. Did the feature help the business?
 
-A system can be ninety-four percent accurate and change nothing. Maybe nobody uses it. Or the step it speeds up was never the slow part. It is like buying a faster oven when the queue is at the billing counter.
+A system can be ninety-four percent accurate and change nothing. Maybe nobody uses it. Or the step it speeds up was never the slow part.
 
 So the first job was to find the slow part. Anaya and Farah timed a week of work in the support office. They changed nothing. The agents spent almost no time on identity numbers. They did not read them, copy them or care about them.
 
-The slow part was somewhere else, and it worried Lakshmi. Every month she ran a privacy sweep. She took a spot check of five hundred chats from the logs (the written record of every chat). She counted how many still held an identity number that was not hidden. In July, forty-six of the five hundred did.
+The slow part was somewhere else, and it worried Lakshmi. Every month she ran a privacy sweep. She took a spot check of five hundred chats from the logs. She counted how many still held an identity number that was not hidden. In July, forty-six of the five hundred did.
 
 A **pilot** rests on four decisions. Think of a trial batch before a wedding feast. You pick one dish, one tasting group, a pass mark and enough days to be sure.
 
@@ -81,11 +81,11 @@ Lakshmi read the page. She did not sign it. She handed it back and asked for one
 
 ## The pilot that worked
 
-The pilot began on the first of September. By the end of week two, Anaya read the dashboard (one screen of numbers). She did not trust the feeling it gave her. The guard was working. In Pune it hid forty to fifty details a day. The button was seldom used. The scoreboard against the answer key was the best ever. Handling time was flat.
+The pilot began on the first of September. By the end of week two, Anaya read the dashboard. She did not trust the feeling it gave her. The guard was working. In Pune it hid forty to fifty details a day. The button was seldom used. The scoreboard against the answer key was the best ever. Handling time was flat.
 
 Lakshmi ran the sweep early, to be sure. Pune had forty-one in five hundred. Nashik had forty-three. Nothing had changed.
 
-Anaya looked at the two numbers for a long minute. The system worked. The business number had not moved. She had been told in advance this could happen. It is the most confusing result in the field. It is like a student who studies hard and the marks stay the same. The urge is to go back and improve the system. Teams know how to measure that.
+Anaya looked at the two numbers for a long minute. The system worked. The business number had not moved. She had been told in advance this could happen. It is the most confusing result in the field. The urge is to go back and improve the system. Teams know how to measure that.
 
 She held back. Lakshmi's extra line was on the page. Under it, Anaya had written three questions. They were in the order most likely to find the answer.
 
@@ -98,7 +98,7 @@ Table: Three questions to ask when it works and the number does not move
 
 The second question took her eleven minutes. She asked Imran where the sweep took its five hundred chats from. He frowned. He opened a diagram and went quiet.
 
-The nightly job copied from the raw table. That table was there before the guard was. The guard cleaned the messages the agents saw. It also cleaned the history sent onward. But the logs the sweep read came from the original messages. They were written before the guard ran. Nobody had touched that table. The guard had protected everything except the one place Lakshmi looked. It is like locking every door in the house and leaving the window open.
+The nightly job copied from the raw table. That table was there before the guard was. The guard cleaned the messages the agents saw. It also cleaned the history sent onward. But the logs the sweep read came from the original messages. They were written before the guard ran. Nobody had touched that table. The guard had protected everything except the one place Lakshmi looked.
 
 "Clean before it is stored," said Anaya. "I wrote that in April." Imran said she had written it for the history. He had not applied it to the log.
 
@@ -107,7 +107,7 @@ It took him two days to move the guard in front of the raw table. In the third w
 ::: key What you can now say
 Fill each N from your own project.
 - My feature has a specification with one table. It holds the measurement, an answer key of N rows, a threshold of N, and the action when a number falls short.
-- Before a vendor (an outside company we pay) sees a message, I ask three questions in order. My written rule names N things that are never sent.
+- Before a vendor sees a message, I ask three questions in order. My written rule names N things that are never sent.
 - I ran a pilot on one number the business already tracked. It had a comparison group and a failure threshold written before it began. The number moved from N to N.
 :::
 

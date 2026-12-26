@@ -173,7 +173,7 @@ window.PROJECT = {
       ] },
     { id: 's2', title: 'First contact: what does an AI model do with Indian text?',
       chapters: ['ch05', 'ch1', 'ch15b', 'ch2', 'ch21'],
-      plain: 'You try ready-made AI models on the starter sentences. You see how text is cut into small pieces (tokens, like Lego bricks) and what one check costs. Then you learn to write clear instructions that get a model to find personal details.',
+      plain: "You try ready-made AI models on the starter sentences. You see how text is cut into small pieces (tokens) and what one check costs. Then you learn to write clear instructions that get a model to find personal details.",
       endWith: [
         'Token counts for English, Hindi and Hinglish side by side',
         'The measured cost of checking one message, and a thousand',
