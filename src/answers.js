@@ -238,5 +238,5 @@ function decisionPage(download,big){
   };
   draw(); return w;
 }
-window.ANSWERS={ask,doBox,stepBox,bridge,after,world,page,markdown,decisionPage,decisionsMarkdown,written,ABOUT};
+window.ANSWERS={ask,doBox,stepBox,bridge,after,world,threaded:c=>spoken(window.THREAD&&window.THREAD.ch[c.id]),page,markdown,decisionPage,decisionsMarkdown,written,ABOUT};
 })();

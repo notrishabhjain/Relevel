@@ -23,7 +23,7 @@ At breakfast he told Anaya that this is what "ready" means. Something went wrong
 
 ## The case: ready, and owned
 
-It took Anaya most of the week before to see the point. A demo works while someone watches. A product must work while nobody watches. It is like a shop on opening day. The goods are the small part. The locks, the lights and the fire exit matter just as much.
+It took Anaya most of the week before to see the point. A demo works while someone watches. A product must work while nobody watches. The goods are the small part. The locks, the lights and the fire exit matter just as much.
 
 Imran gave her a short list. She turned it into a table. It stayed taped above his desk for the rest of the year.
 
@@ -45,7 +45,7 @@ Every system also needs an owner. This is a named person who answers when it bre
 
 The first people to try the kit were not strangers. They were Anaya's sister's friend and two old colleagues. One more was a boy from her building who was good with computers. All of them were kind. "It's lovely," said her friend. "Very clever."
 
-After a few days Anaya saw something. Nothing in the product changed because of what any of them said. Friends are too polite to be useful. It is like asking guests at dinner if the food is good. They say "lovely", and they do not come back for more. They tell the maker what the maker hopes to hear.
+After a few days Anaya saw something. Nothing in the product changed because of what any of them said. Friends are too polite to be useful. They say "lovely", and they do not come back for more. They tell the maker what the maker hopes to hear.
 
 So she did what she had learned in the second month. She went back to the people she had interviewed in the spring, and to people they knew. She looked for people who had the problem now and who used the same kind of software.
 
@@ -74,13 +74,13 @@ In return, Anaya offered early access and a lower price for the first year. She 
 
 ## Sitting on her hands
 
-In the first week of May, Anaya watched six people use the kit. She had watched five developers in January the same way, with her hands behind her back. This is called an *observation session*. It is like watching a friend cook in your kitchen without helping. The observer gives someone a real task and stays silent. Each time, she writes down the same few things. How long did it take? Where did the person pause? What did they say aloud? What unexpected thing did they try? Did they finish?
+In the first week of May, Anaya watched six people use the kit. She had watched five developers in January the same way, with her hands behind her back. This is called an *observation session*. The observer gives someone a real task and stays silent. Each time, she writes down the same few things. How long did it take? Where did the person pause? What did they say aloud? What unexpected thing did they try? Did they finish?
 
 She found it almost painful. A man in Indore stared for forty seconds at one setting. It decided which kinds of detail were hidden. He clearly did not know what it did. She wanted to speak so badly that she bit the inside of her cheek.
 
 By the end of the week she had proof of something she had long suspected. What people say and what they do are two separate sources, and they disagree. Joseph, in Kochi, told her on a call that the guard was "too aggressive". He said it hid too many things.
 
-The analytics (the numbers on what users do) told a different story. His team had pressed the restore button twice in three weeks. (That button brings a hidden detail back.) Another partner said she loved it. She had made one call to the kit in twelve days.
+The analytics told a different story. His team had pressed the restore button twice in three weeks. (That button brings a hidden detail back.) Another partner said she loved it. She had made one call to the kit in twelve days.
 
 ::: key When they differ, believe the behaviour
 Karan had joined her for the dull part. He put the rule this way: believe the behaviour, then ask why. The behaviour tells you what is true. The reason you have to ask for. Anaya asked Joseph why he thought it hid too much. He laughed. "I think I saw it hide a postcode once," he said, "and decided it was keen."
@@ -90,7 +90,7 @@ Karan had joined her for the dull part. He put the rule this way: believe the be
 
 After two weeks she had a page of troubles. Some were failures of the machine. Some were a button nobody could find. She did not want to keep them in two lists. A wrong judgement and a confusing screen cost the user the same trust.
 
-It is like sorting complaints into piles at a help desk. She scored each problem on three things. How many people met it? How bad was it when they did? What would it cost to fix?
+She scored each problem on three things. How many people met it? How bad was it when they did? What would it cost to fix?
 
 Table: Problems scored by frequency, severity and cost
 | Problem | How often | How bad | Cost to fix | Order |
@@ -108,7 +108,7 @@ Last came a score: how many people, how bad, and whether they paid, with a payin
 
 ## One change, and what she expected from it
 
-The top row was easy to say and hard to do well. Four of six teams had asked, in one way or another, why a detail was hidden. The guard knew the reason and had never said. Anaya wrote the plan on one card. It is like a recipe card. It says what we make, for whom, and how we know it came out right. She used the form Imran had taught her for all plans.
+The top row was easy to say and hard to do well. Four of six teams had asked, in one way or another, why a detail was hidden. The guard knew the reason and had never said. Anaya wrote the plan on one card. It says what we make, for whom, and how we know it came out right. She used the form Imran had taught her for all plans.
 
 ::: example The card
 We saw four of six teams ask why a detail was hidden. Only 58 in a hundred of the hidden details were marked as right by the people who reviewed them. We will add a "why this was hidden" link that shows the three phrases that decided it.
@@ -128,7 +128,7 @@ New: "Why was this hidden?" Click the small question mark beside any masked deta
 
 The entry said what was new. It said how to use it. It said what to do if it misbehaved. It did not say "improved the explainability of the masking subsystem". Tanvi proofread it. She crossed out only one word and put a shorter one in its place.
 
-Anaya did one more thing that week that was not about shipping. She started a *support log*. It is like a register at the help desk. Every request for help, from any partner, went into one sheet with a category and an account. It cost nothing. After a month she saw it was the cheapest research she had ever done. The users told her what they needed without being asked.
+Anaya did one more thing that week that was not about shipping. She started a *support log*. Every request for help, from any partner, went into one sheet with a category and an account. It cost nothing. After a month she saw it was the cheapest research she had ever done. The users told her what they needed without being asked.
 
 On Mondays she and Karan read the log beside the analytics. Some trouble showed up in all three places at once: the support log, the observation sessions and the numbers. That was almost surely real. Trouble in only one of them, she kept watching.
 

@@ -29,7 +29,7 @@ About the third she was unsure. She had already measured what hand cleaning miss
 
 Think of a post office. Before a parcel goes out, the clerk asks what is inside, whose it is, and where it is going. Lakshmi had three questions like that.
 
-Every chapter so far assumed the text could be sent to the model. In real life, that means an outside company. It may be the one that wrote the answers. It may be the one that made the maps of meaning. It may be the one that stored the logs (the written record of what happened).
+Every chapter so far assumed the text could be sent to the model. In real life, that means an outside company. It may be the one that wrote the answers. It may be the one that made the maps of meaning. It may be the one that stored the logs.
 
 For most features, Lakshmi said, that guess is either perfectly fine or a serious problem. The technology does not decide which. Three questions decide it. She was not giving a lecture on law. She did not plan to teach Anaya the law. She wanted Anaya to know which questions to ask, and who owned the answer to each.
 
@@ -102,7 +102,7 @@ Imran had one more idea for what did travel. The model did not need to know who 
 The guard enforces the written rule. The rule says never to send an identity number. The guard is what stops anyone from doing it by accident. Lakshmi said a rule that depends on people remembering it is only a wish.
 :::
 
-Then Anaya added a line to the specification (the written plan for the tool). It was about where the careful judge would run. The rule had already given the answer. The judge reads sentences that might hold an identity number.
+Then Anaya added a line to the specification. It was about where the careful judge would run. The rule had already given the answer. The judge reads sentences that might hold an identity number.
 
 So nobody outside the building could be allowed to read them, unless the terms said otherwise in writing. At present they did not. So the judge would have to be a model that Sahaj ran itself. There were such models, she understood. Later chapters would show how that worked.
 

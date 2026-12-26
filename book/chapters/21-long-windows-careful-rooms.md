@@ -77,12 +77,12 @@ The pieces of policy were the biggest part. They were also the easiest to shrink
 The conversation history (the chat so far) came next. Cutting it broke follow-up questions. The function descriptions could go only if she took away things the machine could do. Anaya saw that everything she could cut broke something.
 
 ::: key A budget needs an owner
-Name what each cut puts at risk. Then measure it with the answer key (the teacher’s list of questions and right answers). A budget with no owner keeps growing.
+Name what each cut puts at risk. Then measure it with the answer key. A budget with no owner keeps growing.
 :::
 
 ## The same start, a cheaper bill
 
-One technique pleased Anaya because it was almost free. Providers (the companies that run the models) can remember the start of a request they have already read. If the front part is the same every time, later requests are cheaper and faster. This is *caching*. It is like a shop keeping your usual order ready.
+One technique pleased Anaya because it was almost free. Providers can remember the start of a request they have already read. If the front part is the same every time, later requests are cheaper and faster. This is *caching*.
 
 It rewards a simple habit. Put the parts that never change first. These are the standing instructions and reference text. Put the parts that change last, such as the customer’s question. Caching also made the guard’s long instructions cheaper than she had feared. Four hundred tokens sit at the front, the same on every call. That is a good use of the cache.
 

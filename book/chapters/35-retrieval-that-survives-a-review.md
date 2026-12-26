@@ -86,7 +86,7 @@ A snapshot is a saved copy, like a photo of the store before the change.
 
 The third question had the most techniques. Think of finding one page in a huge book. Imran went through them quickly. The room had met most of them already.
 
-Keyword search is still useful for identifiers, names, codes and exact phrases. It is like Ctrl+F. A team that drops it because meaning-based search is fashionable has thrown away a strong signal. Meaning-based search helps when the wording differs. Running both had proved best.
+Keyword search is still useful for identifiers, names, codes and exact phrases. A team that drops it because meaning-based search is fashionable has thrown away a strong signal. Meaning-based search helps when the wording differs. Running both had proved best.
 
 A cutting rule is a guess. It guesses what size of evidence users will need, like how thick to slice a loaf. So test it on a question whose answer crosses a boundary between two pieces.
 
@@ -94,7 +94,7 @@ Reranking puts the results in a better order. It costs time and money. Think of 
 
 Two ideas were newer to Anaya. The first is that the question can be rewritten before the search. An unclear question becomes a clear one. That is fine, as long as the rewrite keeps what the customer meant. Imran showed one where it did not. A customer asked about a "late charge". The question was rewritten as "late fee". In the partner's terms, that was a different thing.
 
-The second was **abstention**, which he had saved for last. A system practises abstention when it chooses not to answer, and says so, because it lacks the evidence. It is like a student who writes "I don't know" instead of guessing. Imran called it a product behaviour. It is not a line in an instruction. What does the chatbot do when the answer is not in the documents? Does it ask what the customer meant? Or does it say it does not know, and offer a person?
+The second was **abstention**, which he had saved for last. A system practises abstention when it chooses not to answer, and says so, because it lacks the evidence. Imran called it a product behaviour. It is not a line in an instruction. What does the chatbot do when the answer is not in the documents? Does it ask what the customer meant? Or does it say it does not know, and offer a person?
 
 He had designed it with Farah to do the second, in three languages. The rule for giving up was a number. It was tested with questions that had no answer. The earlier searches had never been able to do that.
 
@@ -102,7 +102,7 @@ There was one step between answering and giving up. Before the model wrote a wor
 
 ## Can we show where it came from?
 
-The last question was the shortest. It is like the source line under a newspaper story. Every answer carried the identity of the piece it was written from. That gave its document, version and section. The link opened the page. If the page did not support the answer, a person could see that in a moment. A citation that names a document but does not open it is worse than nothing. It looks checkable, and it is not.
+The last question was the shortest. Every answer carried the identity of the piece it was written from. That gave its document, version and section. The link opened the page. If the page did not support the answer, a person could see that in a moment. A citation that names a document but does not open it is worse than nothing. It looks checkable, and it is not.
 
 ## And the guard
 

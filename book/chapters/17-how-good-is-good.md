@@ -28,7 +28,7 @@ Imran had been building a measurement of this kind. It was not for the guard. It
 
 ## A demonstration is not evidence
 
-The method has three ideas. The first is to write the answers before you test. It is like a teacher's answer key: the right answers are fixed before the exam.
+The method has three ideas. The first is to write the answers before you test.
 
 You cannot judge a system by asking it questions and seeing if the answers look right. They will look right. Believable text is exactly what the machine makes. So the work starts with a list of real questions. Each has a checked right answer. This is the answer key Anaya had already built. It was written before the test, not after.
 

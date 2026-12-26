@@ -126,7 +126,7 @@ Someone says a problem is solved because a rule was added. Ask one question. Did
 
 There was one more thing to count. With the examples, the steps and the warning, the system prompt had grown. It was one line before. Now it was four hundred tokens. And it goes with every message.
 
-Say there are a hundred thousand chats a month. That is forty million tokens of instruction. It makes no difference whether the customer writes one word or a thousand. It is like paying for an SMS where the same long note is stuck on every one. Imran said the cost was worth paying. But it should be a decision, not an accident.
+Say there are a hundred thousand chats a month. That is forty million tokens of instruction. It makes no difference whether the customer writes one word or a thousand. Imran said the cost was worth paying. But it should be a decision, not an accident.
 
 ## Summary
 

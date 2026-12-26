@@ -18,7 +18,7 @@ terms:
   - goodput | like counting only the trains that arrived on time: the requests a second that meet every speed promise, not just those that finished | 
 ---
 
-In the first week of November, Mr. Bhatia asked whether the guard was finished. The answer left him looking faintly let down. Anaya had been explaining her specification (the recipe card for the product) with a comparison.
+In the first week of November, Mr. Bhatia asked whether the guard was finished. The answer left him looking faintly let down. Anaya had been explaining her specification with a comparison.
 
 A railway cannot promise a train at exactly four minutes past nine, she said. So it publishes the share of trains that arrive within a few minutes of schedule, month by month. Passengers plan around that number.
 
@@ -40,7 +40,7 @@ She had kept that figure in front of her all year as a baseline. A baseline is t
 
 The model added names, addresses and Hinglish. It added the sentences that point to someone without saying who. Without those, the guard was only a rule. She wrote the difference, with figures, on the first page of the product requirements. It said what the model bought, and what it cost.
 
-She also wrote the acceptance criteria (the tests the work must pass) one last time. Think of them as a contract between product and engineering. Retrieval, generation, safety, speed and cost each had a number. Each number was tied to the golden dataset, with a way to measure it. The test of the contract was simple. Imran should be able to run it without once asking what "good" meant.
+She also wrote the acceptance criteria (the tests the work must pass) one last time. Retrieval, generation, safety, speed and cost each had a number. Each number was tied to the golden dataset, with a way to measure it. The test of the contract was simple. Imran should be able to run it without once asking what "good" meant.
 
 ## Four kinds of number
 
@@ -82,7 +82,7 @@ Backups are spare copies of your data. Rollback means going back to the last goo
 
 Festival week would be the real test. Farah's records showed what happened in the week of the last Diwali. Messages to the chatbot had been six times the usual. People paid bills early to avoid being caught short. They topped up loans for gifts. Many wrote to ask about late fees. Imran said to plan for ten times, to be safe.
 
-At ten times the volume, which part would fail first? The answer was the careful judge. It handled six in a hundred messages, and each one took longer than the rest. At ten times the load, it would have a queue. A queue in a live chat is a delay the customer feels. It is like a long line at the station ticket window.
+At ten times the volume, which part would fail first? The answer was the careful judge. It handled six in a hundred messages, and each one took longer than the rest. At ten times the load, it would have a queue. A queue in a live chat is a delay the customer feels.
 
 Not every job belongs in the path between a customer pressing send and getting a reply. So the judge was moved out of that path. The quick parts decided live. The unsure messages were hidden to be safe, as before, and put on a queue (a waiting line).
 
@@ -92,7 +92,7 @@ How much would the live path need on the night itself? Imran used a rule older t
 
 Lakshmi asked how they would know on the night whether it was working. Not by counting replies, said Imran. By counting replies that arrived on time. The replies a second that meet every speed promise are the **goodput**. A system can look busy and healthy while half its replies are late. They agreed to watch the goodput, and to load-test the copy at twelve times the usual traffic before Diwali.
 
-Some failures were certain to come. For those, the team wrote a table that Imran called the reliability matrix. For each dependency (a part the system leans on), it said what would happen if that part was slow, down or rate-limited. Rate-limited means told to slow down. Here is part of it.
+Some failures were certain to come. For those, the team wrote a table that Imran called the reliability matrix. For each dependency, it said what would happen if that part was slow, down or rate-limited. Rate-limited means told to slow down. Here is part of it.
 
 Table: Part of the reliability matrix
 | If this fails | The system does this |
@@ -109,7 +109,7 @@ Think of a shop where the card machine is down. It does not close. It takes cash
 
 The last third of the list was about how changes reach the world. This was where the Friday-night edit had taught the team the most. They set up a *staging* system. It is a practice copy of the live one, where every change is tried first. Think of a dress rehearsal before the real show.
 
-And they agreed a rule. Anything that can change behaviour goes to staging first. That means a prompt, a model name, an index or a configuration. It passes the gate. Only then does it reach production (the real live system).
+And they agreed a rule. Anything that can change behaviour goes to staging first. That means a prompt, a model name, an index or a configuration. It passes the gate. Only then does it reach production.
 
 Imran proved the rule with a small game. He pushed a bad instruction to staging on purpose, and checked that production did not move. Then he changed a model name and watched the gate stop it.
 
@@ -154,14 +154,14 @@ Anaya did not drop them quietly. She wrote the reversal in the format of the fir
 ```
 20 November
 Decision:  Reverse two Won'ts from March. Offer the guard to other
-           companies as a small library, with a demonstration page
-           where a developer pastes a message and sees it cleaned.
+          companies as a small library, with a demonstration page
+          where a developer pastes a message and sees it cleaned.
 Evidence:  The lending partner asked for it. Pune's sweep fell from
            46 in 500 to 9. Farah's team still paste Hinglish into a
-           translation site, so people want a safe paste box.
+          translation site, so people want a safe paste box.
 I would change my mind if:  fewer than half of the developers who
-           try it get it working in an hour, or Lakshmi finds that
-           the page keeps what people paste.
+          try it get it working in an hour, or Lakshmi finds that
+          the page keeps what people paste.
 ```
 :::
 

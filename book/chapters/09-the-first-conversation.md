@@ -21,7 +21,7 @@ This chapter shows it again. Every product built on a language model rests on th
 
 ## The case: a round trip
 
-Think of a postal round trip: a letter goes out, a reply comes back. The demonstration had four parts. There was the request that goes out, and the key that allows it. There was the reply that comes back with its bill. And there was a question the machine could not possibly answer. The fourth part taught more than the first three.
+The demonstration had four parts. There was the request that goes out, and the key that allows it. There was the reply that comes back with its bill. And there was a question the machine could not possibly answer. The fourth part taught more than the first three.
 
 ## An order slip across a counter
 
@@ -35,14 +35,14 @@ A way for one program to ask another for something in a fixed format, like an or
 
 Sahaj's chatbot used one. A customer pressed send. The app filled in a slip and sent it to the outside company that ran the model. When the plate came back, the app showed it.
 
-The slip was written in *JSON*. JSON is a plain way to write information as labels and values inside curly braces. It is like a form with named boxes. Imran pasted one into the window. It was shorter than Anaya had expected.
+The slip was written in *JSON*. JSON is a plain way to write information as labels and values inside curly braces. Imran pasted one into the window. It was shorter than Anaya had expected.
 
 ```
 {
-  "messages": [
-    { "role": "user",
-      "content": "What is the late fee on an electricity bill?" }
-  ]
+ "messages": [
+   { "role": "user",
+     "content": "What is the late fee on an electricity bill?" }
+ ]
 }
 ```
 
@@ -52,13 +52,13 @@ Nothing else is on the slip. Anaya had pictured a mind. It came down to a list. 
 
 In the program itself, the slip was a few lines of Python. Python is a programming language, the language most AI work is written in. Anaya had never read code. Imran did not ask her to write any. He asked her to read it the way she would read a form.
 
-Square brackets held a list: several things, in order. Curly braces held labels and their values, like the boxes on the slip. A name followed by an equals sign gave something a name, so the next line could use it. It is like putting a label on a box. A dot reached inside something. So `response.usage` meant the bill part of the reply. Four shapes covered almost every line on the screen. None of them needed a programmer to explain.
+Square brackets held a list: several things, in order. Curly braces held labels and their values, like the boxes on the slip. A name followed by an equals sign gave something a name, so the next line could use it. A dot reached inside something. So `response.usage` meant the bill part of the reply. Four shapes covered almost every line on the screen. None of them needed a programmer to explain.
 
 ## The key to the till
 
 Every request carries one more thing. Imran turned the monitor slightly away before he showed it. It is the most dangerous line in the whole arrangement.
 
-It was a long string of letters and digits called an *API key*. Think of it as a secret password for the model. It tells the provider (the company that runs the model) who is asking and whom to bill. Anyone who holds it can send requests and spend the owner's money. The provider's records will say the owner did it.
+It was a long string of letters and digits called an *API key*. It tells the provider (the company that runs the model) who is asking and whom to bill. Anyone who holds it can send requests and spend the owner's money. The provider's records will say the owner did it.
 
 ::: watch Where a key must never be
 A key must not appear in the code of an app. Anyone who opens the page can read it there. It must not sit in a shared folder. It must not go in a message to a colleague.
@@ -76,12 +76,12 @@ Under the answer was a block of numbers.
 
 ```
 "usage": {
-  "tokens_in": 19,
-  "tokens_out": 47
+ "tokens_in": 19,
+ "tokens_out": 47
 }
 ```
 
-This is the *usage block*. Think of it as the bill that comes with each reply. It comes with every reply. It says how many tokens (small pieces of text) went in and how many came out. The customer is billed on this. Providers quote prices per million tokens. Often they charge one rate for what you send and a higher rate for what comes back.
+This is the *usage block*. It comes with every reply. It says how many tokens (small pieces of text) went in and how many came out. The customer is billed on this. Providers quote prices per million tokens. Often they charge one rate for what you send and a higher rate for what comes back.
 
 The table turns the numbers into rupees.
 
@@ -97,7 +97,7 @@ The prices are Imran's. He chose them to keep the sums easy. They are not any pr
 
 A realistic call is different. The chatbot's instructions go with every call, and the customer's message goes on top. Such a call costs about 28 paise. A hundred thousand such calls a month come to ₹27,500. For a company of Sahaj's size, somebody will ask about that figure. Imran wanted Anaya to be the person who could say it first.
 
-The same sums teach a second lesson. Every line of instruction you add to a request is charged again on every call. Whatever the model is told at the start is read, and paid for, each time. It is like paying for every word of an SMS, each time you send it.
+The same sums teach a second lesson. Every line of instruction you add to a request is charged again on every call. Whatever the model is told at the start is read, and paid for, each time.
 
 ## A question it could not answer
 
@@ -107,7 +107,7 @@ The answer came in under two seconds. It was polite and detailed. Rastogi Financ
 
 There was no such company. There was no such policy.
 
-Why does this happen? Think of the parrot that has read a whole library. After "what is the refund policy of", the likeliest next words are a refund policy. "I have no information about this" is also possible. But in the writing the model learned from, people rarely say it. Saying "I don't know" is a habit that has to be trained in and tested for. Even then it does not always hold.
+Why does this happen? After "what is the refund policy of", the likeliest next words are a refund policy. "I have no information about this" is also possible. But in the writing the model learned from, people rarely say it. Saying "I don't know" is a habit that has to be trained in and tested for. Even then it does not always hold.
 
 ::: key A confident tone proves nothing
 A correct answer and an invented one read exactly alike. That is why you must measure a tool's mistakes. They will not be obvious. Anaya thought of Pooja Nair, who had trusted the chatbot's request for "verification". She remembered how it had sounded: like a person who knew.
@@ -128,7 +128,7 @@ She read it back and saw what was missing. It said nothing about whether the mod
 
 ## Summary
 
-Think of the counter and the order slip once more. A program reaches a language model through an API. It works like a slip passed across a counter, in a fixed format.
+A program reaches a language model through an API. It works like a slip passed across a counter, in a fixed format.
 
 - JSON is the plain format for the slip: labels and values inside curly braces. A request is a list of messages, each with a role.
 - An API key says who is asking and which account to bill. Keep it secret. Anyone who holds it can spend the owner's money.

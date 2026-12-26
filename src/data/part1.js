@@ -1014,7 +1014,7 @@ window.PART1 = [
     ]
   },
   story:[
-    ['c','Before you start',"This chapter has no code. You cut Sahaj’s <a href=\"../data/sahaj-policy.html\" target=\"_blank\" rel=\"noopener\">Late Payment and Refund Policy</a>, which is two pages long. Print it three times, or copy the text into a document and cut it there. Keep the pieces, because the next four chapters use them. You can use a policy of your own instead, if you know it well."],
+    ['c','Before you start',"This chapter has no code. You cut a short version of Sahaj’s <a href=\"../data/sahaj-policy.html\" target=\"_blank\" rel=\"noopener\">Late Payment and Refund Policy</a>. It is two pages long, where the one in the story has twelve. Print it three times, or copy the text into a document and cut it there. Keep the pieces, because the next four chapters use them. You can use a policy of your own instead, if you know it well."],
     ['p',"Until now, every text you gave a model was short enough to paste into the message. In the story, Anaya asks how the chatbot knows Sahaj’s late-fee rules, because nobody ever taught it. Imran says it is shown the right pages each time. For the next five chapters you build that system yourself."],
     ['p',"The first step is cutting, and you do it by hand so that you feel what goes wrong. Everything in the later chapters depends on these cuts."],
     ['do',"Write the customers’ questions first",[

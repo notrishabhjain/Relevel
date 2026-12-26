@@ -1193,7 +1193,16 @@ console.log('\n— one clear path: the story, then you; every question says what
   const d = await newDevice(false); const g = d.page;
   await boot(g, '#/ch/a1'); await g.waitForSelector('.bridge');
   const br = await text(g, '.bridge');
-  ok(/In the story: Anaya/.test(br) && /Now you: You take the same project/.test(br) && await g.locator('.bridge a[href^="/book/01-"]').count() === 1, 'a chapter opens with what the team did, then what you do', br);
+  ok(/Where you are: /.test(br) && /What you do now: You score your skills/.test(br) && /In the story: Anaya/.test(br) && await g.locator('.bridge a[href^="/book/01-"]').count() === 1, 'a chapter opens with where you are, what you do now and what the team did', br);
+  /* the thread: the line that closes a chapter is the line that opens the next one on the route */
+  { const th = await g.evaluate(() => { const T = window.THREAD, R = window.ROUTE.STEPS.filter(x => x.kind === 'chapter' && T.ch[x.ch]).map(x => x.ch), bad = [];
+      R.forEach((id, i) => { const e = window.ANSWERS.after(window.CHAPTERS.find(c => c.id === id)), nx = R[i + 1]; if (!nx) { if (e) bad.push(id); return; } if (!e || e.textContent.indexOf(T.ch[nx].from) < 0 || !e.querySelector('a[href="#/ch/' + nx + '"]')) bad.push(id); });
+      return { n: R.length, bad }; });
+    ok(th.n >= 70 && !th.bad.length, 'every chapter ends with the question that opens the next one', JSON.stringify(th));
+    await boot(g, '#/ch/ch0'); const w0 = await g.locator('.worldbox').count(); await boot(g, '#/project'); const w1 = await text(g, '.worldbox');
+    ok(w0 === 1 && /help assistant/.test(w1) && /Bharat Privacy Guard/.test(w1) && /Theme Finder/.test(w1), 'the one company and its three tools are on the first chapter and the project page', w0 + ' ' + w1.slice(0, 120));
+    const pol = await g.evaluate(async () => { const r = await fetch('/data/sahaj-policy.html'); return r.ok ? r.text() : 'HTTP ' + r.status; });
+    ok(/late fee of ₹150/.test(pol) && /<h1>/.test(pol), 'the policy the retrieval chapters use is there to print', pol.slice(0, 80)); }
   const shape = await g.evaluate(async () => { const bad = []; let n = 0; const host = document.createElement('div'); document.body.appendChild(host);
     const walk = (b, c) => { if (!Array.isArray(b)) return; if (b[0] === 'try') { n++; const e = window.ANSWERS.ask(b[1]); host.appendChild(e);
       const labels = [...e.querySelectorAll('.wrl .wrn')].map(x => x.textContent);

@@ -187,7 +187,7 @@ if (base) {
   ok(page.url().endsWith(B.chapters[0].file), 'and Before comes back');
 
   await page.goto(base + '/book/' + B.chapters[8].file);          // chapter 9 retells ch1
-  ok(/Now you: .*You send your own first request/.test(await page.textContent('.inapp')), 'a story ends by saying what you do next', await page.textContent('.inapp'));
+  ok(/Now you: .*You send a message to a real model/.test(await page.textContent('.inapp')), 'a story ends by saying what you do next', await page.textContent('.inapp'));
   await page.click('.inapp a');
   await page.waitForFunction(() => window.CONTENT && document.querySelector('#main'));
   ok(/#\/ch\//.test(page.url()), 'the link to the course app opens a chapter there', page.url());

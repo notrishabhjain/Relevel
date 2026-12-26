@@ -64,7 +64,7 @@ Imran gave Tanvi two habits to carry from job to job. The first came from a mist
 
 The month before, Anaya had uploaded Mr. Menon's security questionnaire, forty pages long. She gave it to a research assistant that answers only from the documents it is given. It wrote a tidy summary and put a source beside every sentence. She was rather proud of it.
 
-Imran asked her to run a *claim audit*. It is like a teacher spot-checking a few answers. Pick ten claims from the summary. Check each one against the page it cites. Mark it supported, partly supported or unsupported.
+Imran asked her to run a *claim audit*. Pick ten claims from the summary. Check each one against the page it cites. Mark it supported, partly supported or unsupported.
 
 It took forty minutes. Seven claims were supported. Two were partly supported, because the page said something similar but narrower. One was unsupported. The summary said the lender required a certain certificate. Nothing in the document said so.
 
@@ -112,15 +112,15 @@ The task was the Monday email Anaya had described in the winter. It was one line
 
 ## How coding assistants are built
 
-To do the work, Tanvi would use a coding assistant. This is a program that reads a repository (an online folder that remembers every change), edits files and runs commands while a person watches. Imran said it was worth knowing how these are made. They are the most used agents. Their design holds patterns that any product can borrow.
+To do the work, Tanvi would use a coding assistant. This is a program that reads a repository, edits files and runs commands while a person watches. Imran said it was worth knowing how these are made. They are the most used agents. Their design holds patterns that any product can borrow.
 
 At the centre is a simple loop, like a helper running errands. The model chooses a tool. The harness runs it. The result goes back to the model. The cycle repeats until the work is done. The tools are few and general: read a file, change a file, search, run a command. A handful of flexible tools beats dozens of narrow ones.
 
-The project's rules live in a plain file kept with the code. The assistant reads it at the start of every run. This is the *project memory*. It is like a note pinned to the project wall. Tanvi opened it first and added a line: never write message text to a log.
+The project's rules live in a plain file kept with the code. The assistant reads it at the start of every run. This is the *project memory*. Tanvi opened it first and added a line: never write message text to a log.
 
 There are also permission modes. Reading is allowed freely. Changing a file or running a command can need someone to say yes.
 
-Imran called the most important part the verifier. A *verifier* is a check, such as a test or a type check. It tells the assistant if its change worked, so a person need not read every line. It is like the answer key at the back of a maths book. An assistant that can check its own work can take much larger jobs. One that cannot needs a human at every step, and then no speed is gained.
+Imran called the most important part the verifier. A *verifier* is a check, such as a test or a type check. It tells the assistant if its change worked, so a person need not read every line. An assistant that can check its own work can take much larger jobs. One that cannot needs a human at every step, and then no speed is gained.
 
 When a job is large, the work can be shared. A *sub-agent* takes one part. It works at its own separate desk (its own context) and hands back only the result. That keeps the main desk small and clear. None of this, Imran said, is about intelligence. It is about the loop, the memory and the check. All of it could be used in the report.
 
@@ -144,7 +144,7 @@ Imran added a rule. Start narrow. Widen only on evidence chosen in advance. "It 
 
 Tanvi's task had a catch, the kind Imran liked best. She was to build the report twice.
 
-The first version was a *state machine*. It is like a board game with fixed squares. Her code fixed every step and every allowed move from one step to the next. It gathered the numbers. It asked the model to draft. It checked the draft against the numbers. Then it sent the draft for approval. If the check failed, it tried once more. Then it stopped and said so.
+The first version was a *state machine*. Her code fixed every step and every allowed move from one step to the next. It gathered the numbers. It asked the model to draft. It checked the draft against the numbers. Then it sent the draft for approval. If the check failed, it tried once more. Then it stopped and said so.
 
 The second version was a bounded agent. It got a list of tools, a budget of steps and the task. The model chose what to do.
 
@@ -166,7 +166,7 @@ He asked where that would be here. Tanvi said: find out why one customer's count
 
 ## Letting it out
 
-The last part of the task frightened her. A report that goes to customers needs a release gate. It is like a railway signal that stays red until everything is checked. Imran gave her the list.
+The last part of the task frightened her. A report that goes to customers needs a release gate. Imran gave her the list.
 
 - The ordinary tests pass.
 - The twenty weeks score at or above the line, with nothing new failing in the safety cases.

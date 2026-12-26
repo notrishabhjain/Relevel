@@ -52,7 +52,7 @@ A vision may be grand. A plan is easy to write. The strategy is the hard part. I
 
 A strategy has three parts. Each is there for a reason.
 
-The first is the *diagnosis*. It is like a doctor's finding before any medicine. It is an honest account of the real problem. It is written so that someone could disagree with it. "We have a privacy problem" is not a diagnosis.
+The first is the *diagnosis*. It is an honest account of the real problem. It is written so that someone could disagree with it. "We have a privacy problem" is not a diagnosis.
 
 Anaya's version said this. Personal details reach places they should not. Customers type them freely. The chatbot asks for them. Nobody has a way to remove them. And today's tools are built for one writing system, so they fail on the way people here write. It took four drafts before it stopped sounding like a sales pitch.
 
@@ -96,7 +96,7 @@ They considered a dozen. Farah thinks in the language of her customers. She prop
 
 ## Ranking the work
 
-The strategy was now in place. Anaya needed an order for the nine items. She used a common scoring method called *RICE*. It is like marks in an exam. Each option gets a score, built from four questions.
+The strategy was now in place. Anaya needed an order for the nine items. She used a common scoring method called *RICE*. Each option gets a score, built from four questions.
 
 - Reach: how many people or messages does it touch in a set period?
 - Impact: how much does it change things for each of them?
@@ -125,7 +125,7 @@ A second method is better for agreeing scope with other people. Scope is how muc
 
 Anaya's Musts were the greeting and the finder of fixed-shape numbers. Her Shoulds were names and addresses. Her Coulds were photographs. Her Won'ts for the year were other Indian languages, voice notes, a browser version, and selling to anyone outside Sahaj. Imran read the last column twice. He said it was the first Won't list he had seen that was not embarrassed.
 
-One more idea came from a friend in finance. The *cost of delay* is what you lose for each week an option waits. It is like milk going sour on the shelf. For most items the answer was "a little". For the greeting it was another week of customers being asked for their details. That put it at the front, with no more arithmetic.
+One more idea came from a friend in finance. The *cost of delay* is what you lose for each week an option waits. For most items the answer was "a little". For the greeting it was another week of customers being asked for their details. That put it at the front, with no more arithmetic.
 
 Imran had one more worry about the ranking. The animated warning scored higher than the fix for the greeting that asked customers for "details". Anaya asked ten customers two questions about each feature: how would you feel if it were there, and how would you feel if it were missing?
 

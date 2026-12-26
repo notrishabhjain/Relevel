@@ -368,7 +368,8 @@ function renderChapter(c){
     h('div',{class:'chnum',text:String(c.num).padStart(2,'0')}),
     h('h1',{text:T(c.title)}),
     /* on a phone the summary shows three lines; a tap shows the rest */
-    h('p',{class:'concept',text:T(c.concept),onclick:e=>e.currentTarget.classList.toggle('open')}),
+    /* the thread box below says where this chapter starts from; two openings would say it twice */
+    window.ANSWERS&&window.ANSWERS.threaded(c)?null:h('p',{class:'concept',text:T(c.concept),onclick:e=>e.currentTarget.classList.toggle('open')}),
     h('a',{class:'tutorchip',href:'#/tutor/'+c.id,text:T('Learn this chapter by questions, with an AI tutor')+' \u2192'}),
     window.PLAYER?window.PLAYER.button(c.id):null]));
   { const nw=window.WN?window.WN.of(c.id):[];
