@@ -275,7 +275,7 @@ window.PART8 = [
      "opts": [
       "It needs no testing",
       "It is always faster to build, because the model does the hard part",
-      "It never needs a project manager",
+      "It never needs a project manager or a plan with dates",
       "It depends on data, and its answers vary"
      ],
      "a": 3,
@@ -529,7 +529,7 @@ window.PART8 = [
     {
      "q": "What are the four parts of a spike card?",
      "opts": [
-      "A budget, a team, a logo and a launch date",
+      "A budget, a team, a logo and the date on which it will be launched",
       "A model, a prompt, a server and a user",
       "A question, a time box, a threshold and a kill criterion",
       "A goal for the year, a vision, a strategy and a plan with dates"
@@ -579,7 +579,7 @@ window.PART8 = [
      "opts": [
       "Promise results for delivery, answers for experiments",
       "Promise that every experiment will succeed, so the sponsors stay on your side",
-      "Put only experiments in the sprint",
+      "Fill the sprint with experiments, and leave delivery work for later",
       "Never run experiments in a sprint"
      ],
      "a": 0,
@@ -776,7 +776,7 @@ window.PART8 = [
       "A project on empty land, with no old systems to think about",
       "A project about farming",
       "Adding a part to a system already in use",
-      "A project with no deadline"
+      "A project that has no deadline and no sponsor"
      ],
      "a": 2,
      "why": "Almost all AI work in banks, ministries and large companies is brownfield.",
@@ -798,7 +798,7 @@ window.PART8 = [
      "q": "In a canary, masking misses fall but “stuck form” complaints jump. What do you do?",
      "opts": [
       "Roll it out to everyone, since the number you cared about went down",
-      "Ignore complaints during a canary",
+      "Ignore the complaints, since a canary is only a test",
       "Switch off the old system",
       "Go back to the old flow and find the cause"
      ],
@@ -823,7 +823,7 @@ window.PART8 = [
      "opts": [
       "Test the new model like a new release",
       "Switch on the last day",
-      "Assume the new model is better",
+      "Assume it is better, because it is newer",
       "Ask users to report any problems after the switch"
      ],
      "a": 0,
@@ -997,7 +997,7 @@ window.PART8 = [
       "A large language model",
       "A rule, with the checksum test",
       "Fine-tuning a model on Aadhaar numbers",
-      "A human reading every one"
+      "A person who reads each number and checks it twice"
      ],
      "a": 1,
      "why": "A fixed shape is what rules do best: free, instant and explainable.",
@@ -1268,7 +1268,7 @@ window.PART8 = [
     {
      "q": "Which RFP question gives you the strongest evidence?",
      "opts": [
-      "“How accurate is your product?”",
+      "“How accurate is your product, in your own opinion?”",
       "“Here are 50 cases. Send us your answers.”",
       "“Can we see a demo?”",
       "“Which big clients use you, and may we call one of them?”"
@@ -1293,7 +1293,7 @@ window.PART8 = [
      "q": "Why does an AI SLA need an accuracy clause?",
      "opts": [
       "Because a good vendor’s accuracy is always 100%",
-      "Because lawyers require it",
+      "Because lawyers ask for one in every contract",
       "Uptime says nothing about wrong answers",
       "It does not need one"
      ],
@@ -1316,7 +1316,7 @@ window.PART8 = [
     {
      "q": "A vendor will not run your test set before signing. What does that tell you?",
      "opts": [
-      "They are the most accurate",
+      "They are the most accurate, and do not want to boast",
       "Test sets are not needed",
       "Their price must be the lowest one",
       "You would be buying a demo"
@@ -1539,7 +1539,7 @@ window.PART8 = [
       "The unsure ones, and a few of the sure ones",
       "Every single case, because a person should always have the last word",
       "None; the model is enough",
-      "Only the cases from VIP users"
+      "Only the cases that come from important people"
      ],
      "a": 0,
      "why": "The sample tells you whether “sure” can be trusted.",
@@ -1562,7 +1562,7 @@ window.PART8 = [
      "opts": [
       "By the number of training sessions held",
       "By real use in daily work",
-      "By the tool’s accuracy",
+      "By how accurate the tool is",
       "It cannot be measured"
      ],
      "a": 1,
@@ -1805,7 +1805,7 @@ window.PART8 = [
       "Because the files look neater and are easier to move between offices",
       "To slow the project down",
       "So an auditor can see who approved what",
-      "It is optional in government"
+      "It is a formality that few people in government read"
      ],
      "a": 2,
      "why": "Attach the evaluation report to every approval.",
@@ -1947,7 +1947,7 @@ window.PART8 = [
     {
      "q": "What is the Track C capstone?",
      "opts": [
-      "A new model trained from scratch",
+      "A new model, trained from scratch on complaints",
       "A marketing plan",
       "A list of job adverts that ask for delivery skills",
       "One delivery plan for a government portal"
@@ -1973,7 +1973,7 @@ window.PART8 = [
      "opts": [
       "The narrow door, shadow mode and the canary",
       "The RFP questions, and the way the bids will be scored",
-      "The review-board decision",
+      "The decision of the review board, with its reasons",
       "The GeM purchase"
      ],
      "a": 0,
@@ -1995,7 +1995,7 @@ window.PART8 = [
     {
      "q": "Who should you present the plan to?",
      "opts": [
-      "Only your friends",
+      "Only friends who already like it",
       "Someone who can say no",
       "Nobody; just publish it",
       "Only the vendor"
