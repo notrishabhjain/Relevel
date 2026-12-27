@@ -3016,7 +3016,8 @@ console.log('\n— tutoring by questions: earned levels, a narrower question, a 
     const sk = window.SKILLS.find(s => !(st.att || []).some(a => a.sk === s.id) && E.bySkill[s.id].some(i => i.type === 'mcq'));
     const it = E.bySkill[sk.id].find(i => i.type === 'mcq'); st.sk[sk.id] = { m: 90, n: 4, ok: 4, last: Date.now(), hist: [], peak: 90 };   // a high score with no evidence behind it yet
     const c = window.VIEWS.questionCard(it, { inline: true }); c.id = 'lvtest'; document.body.appendChild(c); return it.ans; });
-  await pg.locator('#lvtest .opt').nth(note).click(); await pg.locator('#lvtest .conf').nth(1).click(); await pg.locator('#lvtest .primary.big').click();
+  await pg.locator(`#lvtest .opt[data-i="${note}"]`).click();   /* options are shuffled: find the answer by its own number, not its place */
+  await pg.locator('#lvtest .conf').nth(1).click(); await pg.locator('#lvtest .primary.big').click();
   await pg.waitForSelector('#lvtest .lvnote', { timeout: 5000 });
   ok(/\u2192/.test(await pg.locator('#lvtest .lvnote.up').textContent()) && await pg.locator('#lvtest .lvnote.up').count() === 1, 'after a right answer it says the level moved, from one level to the next');
   await pg.locator('#rail').first().isVisible().catch(() => {});
@@ -3035,7 +3036,7 @@ console.log('\n— tutoring by questions: earned levels, a narrower question, a 
   await boot(pg, '#/'); await pg.waitForSelector('.lhtop', { timeout: 8000 });
   ok(await pg.locator('.lhtop li a').count() === 6 && await pg.evaluate(() => { const t = document.querySelector('.lhtop'); const f = document.querySelector('.focus'); return !f || !!(t.compareDocumentPosition(f) & Node.DOCUMENT_POSITION_FOLLOWING); }), 'Today opens with what is new, above the story, with six links into the chapters');
   await pg.locator('.lhtop > summary').click(); await pg.locator('.lhtop a.primary').click(); await pg.waitForSelector('.newpage');
-  ok(await pg.locator('.nwlist li').count() === 24 && await pg.locator('.nwlist .nbact a').count() === 72 && await pg.locator('.nwtools .lhcard').count() === 10, 'the What’s new page lists all twenty-four sections, each with three ways to act, and the study tools');
+  ok(await pg.locator('.nwlist li').count() === 24 && await pg.locator('.nwlist .nbact a').count() === 72 && await pg.locator('.nwtools .lhcard').count() === 13, 'the What’s new page lists all twenty-four sections, each with three ways to act, and the study tools');
   ok(await pg.locator('#rail a.railnewpill[href="#/new"]').count() === 1, 'and it is one tap from anywhere, in the sidebar header');
   await boot(pg, '#/'); await pg.waitForSelector('.lhtop'); await pg.locator('.lhtop > summary').click(); await pg.locator('.lhtop button').click();
   ok(await pg.locator('.lhtop').count() === 0 && await pg.evaluate(() => !!window.STORE.S.seen.pm1), '“Got it” puts the banner away for good');
