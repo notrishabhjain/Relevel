@@ -37,7 +37,7 @@ Here is the key fact. A model cannot run anything. It can only ask. Think of a c
 5. The model either asks for another call or writes its final answer. The loop goes on until the model stops or the program stops it. A loop is the same step done again and again.
 
 ::: def Tool calling
-The model asks a program to run a function. It names the function and the arguments. The program runs it and sends the result back. It is like asking a shopkeeper to check the stock. This is the trick behind every "AI taking actions". Looking something up, booking a slot and updating a record all work this way. Underneath, it is only text going back and forth. Ordinary code in the middle does the work.
+The model asks a program to run a function. It names the function and the arguments. The program runs it and sends the result back. This is the trick behind every "AI taking actions". Looking something up, booking a slot and updating a record all work this way. Underneath, it is only text going back and forth. Ordinary code in the middle does the work.
 :::
 
 Now put the parts together. A model, a set of functions it may ask for, a loop, and a rule for when to stop make an *AI agent*. Think of a helper with a list of errands and a curfew. The word already meant something at Sahaj, because Farah’s staff were support agents. Anaya settled it at once. Hers were support agents. The machine’s were AI agents.
@@ -62,7 +62,7 @@ A good *tool description* says what the function returns. It says what it does n
 
 The loop worked. A message arrived with a twelve-digit number. The finder said it might be an Aadhaar number or an order number. The model asked for a lookup, and the program ran it. The answer came back: an order exists with that number. The model decided it was an order number. The guard left it alone.
 
-Then Anaya asked what it cost. A single call is about twelve hundred tokens, said Imran. A token is one Lego brick of text, and you pay per brick. But this was more than one call. Each time round the loop, the whole conversation so far is sent again. The tool’s answer is added on the end. It is like paying for an SMS that gets longer each time you resend it.
+Then Anaya asked what it cost. A single call is about twelve hundred tokens, said Imran. A token is one Lego brick of text, and you pay per brick. But this was more than one call. Each time round the loop, the whole conversation so far is sent again. The tool’s answer is added on the end.
 
 Table: The tokens sent in a loop of six steps
 | Step | Tokens sent |

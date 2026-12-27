@@ -236,3 +236,30 @@ what "finished" means.
 
 `needs` names the two or three ideas the chapter stands on. `takeaway` is what
 you can do afterwards. Both render as part of the chapter.
+
+## One line of thought (Dec 2026)
+
+Readers said the chapters felt like separate talks. These rules keep them joined.
+`tools/flow-check.mjs` enforces the ones a program can check.
+
+1. **One company, one chat.** Every example comes from Sahaj's support chat and the
+   three tools around it: the help assistant, Bharat Privacy Guard (the project) and
+   Theme Finder. The text the retrieval chapters cut, search and question is
+   `src/data/datasets/sahaj-late-payment-policy.txt`. Do not bring in a new company,
+   a new document or a new product to make a point.
+2. **The thread is written once.** `src/data/thread.mjs` holds, per chapter and in
+   route order, where the reader is and what the chapter does about it. The app shows
+   it at the top of the chapter and at the end of the one before. Never type "Next, in
+   Chapter N" in a story: the app reads the next chapter from the route.
+3. **Open with the question left over** from the chapter before, or with what the team
+   met in the story. Close with the question this chapter cannot answer.
+4. **Each idea starts from the one above it.** The first sentence under a heading says
+   why the reader needs this now.
+5. **A step says what it is for.** Its title names what the reader makes or finds out,
+   and no two steps in the course share a title. The text says why now, what to do,
+   what to look for, and what it gives the guard.
+6. **Define a word once,** where it is first taught. After that the glossary tap does
+   the work, so no brackets.
+7. **A comparison only when it explains something,** once, after the plain statement.
+   Never use a comparison as a name for the thing afterwards.
+

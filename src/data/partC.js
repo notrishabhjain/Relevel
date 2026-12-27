@@ -19,7 +19,7 @@ window.PART8 = [
   "minutes": 35,
   "labs": [],
   "title": "The AI project lifecycle: phases, gates and who owns what",
-  "concept": "An AI project is not a normal software project with a model added. Its data can be wrong, its answers vary, and it keeps changing after launch. You will learn the phases that two well-known methods use. You will set gates that stop a project before it wastes months. And you will write down who owns each AI job, including the one at 2 a.m.",
+  "concept": "The requirements for the guard are written. Now somebody has to plan the project that delivers it. An AI project differs from an ordinary one: its data can be wrong, its answers vary, and it keeps changing after launch. You learn its phases, set gates that stop it before it wastes months, and write down who owns each job.",
   "needs": [
    [
     "A system card says what the system is for and what it gets wrong",
@@ -42,11 +42,11 @@ window.PART8 = [
    [
     "c",
     "Before you start",
-    "This chapter is part of Track C, AI project and delivery. It is on the main route. It has no code. Keep your Chapter 17 system card and your Chapter 18 spec open, because you will add to both."
+    "This chapter begins Track C, AI project and delivery, which is on the main route. It has no code. Keep your Chapter 17 system card and your Chapter 18 spec open, because you will add to both."
    ],
    [
     "p",
-    "So far you have built an AI product. Track C is about delivering one: on time, safely, and inside an organisation that already has its own systems and rules. The course has two halves, the product and the project. This is the project half."
+    "Until now you worked on what to build and how well it works. That is the product half of the job. The project half is about getting it delivered on time, safely, inside an organisation that already has its own systems and rules. You need it now, because the guard is about to involve people outside your team."
    ],
    [
     "h",
@@ -54,7 +54,7 @@ window.PART8 = [
    ],
    [
     "p",
-    "Think of building a road and running a bus service. A road is finished when it is built. A bus service is never finished: buses age, routes change, and drivers need checking. A normal software feature is more like the road. An AI feature is more like the bus service."
+    "Start with why your usual project plan will not fit. Think of building a road and running a bus service. A road is finished when it is built. A bus service is never finished: buses age, routes change, and drivers need checking. An ordinary software feature is more like the road, and an AI feature is more like the bus service."
    ],
    [
     "l",
@@ -74,7 +74,7 @@ window.PART8 = [
    ],
    [
     "p",
-    "Two methods are worth knowing by name. They describe the same journey in slightly different words, like two maps of one city."
+    "Others have planned this kind of project before you. Two methods are worth knowing by name, and they describe the same journey in slightly different words."
    ],
    [
     "tb",
@@ -130,7 +130,7 @@ window.PART8 = [
    ],
    [
     "p",
-    "A gate is a check between phases, like a ticket checker between platforms. Its job is to stop a project before it spends months on data that was never good enough. Three data gates matter most."
+    "The phases say what comes next. They do not say when you may move on. A gate does. It is a check between phases that stops a project before it spends months on data that was never good enough. Three data gates matter most."
    ],
    [
     "n",
@@ -157,7 +157,7 @@ window.PART8 = [
    ],
    [
     "p",
-    "A RACI is a table of jobs and people. For each job, one letter says what each person does. <strong>R</strong> is responsible: they do the work. <strong>A</strong> is accountable: they answer for it, and there is only one. <strong>C</strong> is consulted before. <strong>I</strong> is informed after."
+    "A gate only works if someone has the right to say no. A RACI is a table of jobs and people. For each job, one letter says what each person does. <strong>R</strong> is responsible: they do the work. <strong>A</strong> is accountable: they answer for it, and there is only one. <strong>C</strong> is consulted before. <strong>I</strong> is informed after."
    ],
    [
     "p",
@@ -203,7 +203,7 @@ window.PART8 = [
    ],
    [
     "p",
-    "Many organisations have a responsible-AI review board: a small group from legal, data protection, security and the business, like a bridge inspector who signs before traffic flows. It costs time, so do not send everything. Send a project when any of these is true."
+    "Some decisions are too big for one accountable person. Many organisations have a responsible-AI review board: a small group from legal, data protection, security and the business. It costs time, so send a project only when any of these is true."
    ],
    [
     "l",
@@ -216,7 +216,7 @@ window.PART8 = [
    ],
    [
     "try",
-    {"id": "c1-raci", "mins": 8, "min": 60, "about": "project", "bg": "You have just read that bigger AI projects need clear owners and sometimes a review board. In the story, a state department wants the guard in its portal. Say who owns each job.", "task": "For each AI job, name the role that answers for it and the role that does it.", "f": [["The answer key", "Answers for it: … Does it: …"], ["Saying yes to a release"], ["Checking a new model version"], ["The off switch"]], "after": "If one person is accountable for all four, the table is a wish, not a plan. If nobody is named for the kill switch, write that down as your biggest risk."}
+    {"id": "c1-raci", "mins": 8, "min": 60, "about": "project", "bg": "Now apply it to the guard. A state department has heard about Sahaj’s tool and wants it in its citizen portal. Say who owns each job.", "task": "For each AI job, name the role that answers for it and the role that does it.", "f": [["The answer key", "Answers for it: … Does it: …"], ["Saying yes to a release"], ["Checking a new model version"], ["The off switch"]], "after": "If one person is accountable for all four, the table is a wish, not a plan. If nobody is named for the kill switch, write that down as your biggest risk."}
    ],
    [
     "h",
@@ -224,7 +224,7 @@ window.PART8 = [
    ],
    [
     "p",
-    "A state department wants to add Bharat Privacy Guard to its citizen portal. Before anyone builds, it asks for a one-page project charter with data gates, and a RACI that names who owns each AI job."
+    "A state department wants to add Bharat Privacy Guard to its citizen portal. This request comes back in the rest of Track C. Before anyone builds, the department asks for a one-page project charter with data gates, and a RACI that names who owns each AI job."
    ],
    [
     "n",
@@ -263,7 +263,7 @@ window.PART8 = [
    ],
    [
     "p",
-    "Next, in C2, you plan work that may not work at all, and decide in advance when to stop it."
+    "One line in your charter will be hard to write. The department’s forms are partly filled in by hand, and nobody knows whether the guard can read handwriting."
    ]
   ],
   "selfcheck": {
@@ -361,7 +361,7 @@ window.PART8 = [
   "minutes": 35,
   "labs": [],
   "title": "Discovery spikes and kill criteria: planning work that may not work",
-  "concept": "Some AI work cannot be estimated, because nobody knows yet whether it is possible. You will plan it as a spike: a short, time-boxed experiment with a question, a threshold and a rule for stopping. Then you will plan sprints that promise learning, not dates, and keep a log of what you stopped and why.",
+  "concept": "Some AI work cannot be estimated, because nobody knows yet whether it is possible. Handwriting is such a case for the guard. You plan it as a spike: a short, time-boxed experiment with a question, a threshold and a rule for stopping. Then you plan sprints that promise learning, and keep a log of what you stopped and why.",
   "needs": [
    [
     "A thin slice tests your biggest fear first",
@@ -388,7 +388,7 @@ window.PART8 = [
    ],
    [
     "p",
-    "A manager asks, “How long will the handwriting feature take?” Nobody knows, because nobody knows yet if the model can read handwriting well enough. Any date you give is a guess dressed as a promise."
+    "The department from the last chapter asks, “How long will the handwriting feature take?” Nobody knows, because nobody knows yet if the model can read handwriting well enough. Any date you give would be a guess that sounds like a promise."
    ],
    [
     "h",
@@ -396,7 +396,7 @@ window.PART8 = [
    ],
    [
     "p",
-    "A spike is a short experiment that answers one question, like a doctor’s test before the operation. It has four parts, and all four are written before it starts."
+    "So first you find out. A spike is a short experiment that answers one question. You met the idea in A7 as a time-box for one story. Here it has four parts, and all four are written before it starts."
    ],
    [
     "n",
@@ -427,7 +427,7 @@ window.PART8 = [
     }
    ],
    ["h", "Is the data ready? A gate before the spike"],
-   ["p", "Many AI projects stall for one dull reason: the data is not ready. Before you start a spike, check the data the way a cook checks the kitchen before promising a dish."],
+   ["p", "A spike can also fail for a reason that has nothing to do with the model: the data is not ready. Before you start one, check the data the way a cook checks the kitchen before promising a dish."],
    ["n", ["<strong>Source and shape.</strong> Where does the data come from, and does its format stay the same? Agree a <strong>data contract</strong> with the team that owns it: a short note on the fields, the format, how often it changes, and who warns whom before a change.", "<strong>Labels and people.</strong> Who will write the right answers for the golden set? Book named experts and their hours in writing. Their time, not the model, is often the slowest part.", "<strong>Agreement.</strong> Give the same 50 cases to two experts. If they often disagree, the guideline is unclear, and the model cannot beat them. This check is called <strong>inter-annotator agreement</strong>. Fix the guideline before you label more.", "<strong>Change.</strong> Rules and circulars change. Decide who notices a new circular, how fast it reaches the documents the system searches, and when the search index is rebuilt."]],
    ["p", "Teams often score agreement with Cohen’s kappa. It runs from 0, agreement by chance, to 1, full agreement. There is no single pass mark, so agree one before you start."],
    ["key", "No data contract, no booked experts, or experts who disagree: the spike waits. Starting anyway only measures the mess."],
@@ -439,7 +439,7 @@ window.PART8 = [
    ],
    [
     "p",
-    "For ordinary work, a single estimate is fine. For AI work, give a range and a confidence, like a weather forecast. “Two to four weeks, 70% sure, if the spike passes. If it fails, zero weeks, because we stop.”"
+    "The spike will give you an answer. The department still wants an estimate today, so give a range and a confidence. “Two to four weeks, 70% sure, if the spike passes. If it fails, zero weeks, because we stop.”"
    ],
    [
     "p",
@@ -451,7 +451,7 @@ window.PART8 = [
    ],
    [
     "p",
-    "In a sprint (a fixed block of work, often two weeks), mix two kinds of work. Delivery work has a known result. Experiment work has a known question. Promise the delivery work. For the experiments, promise only the answer."
+    "The rest of the team is still building the parts you do understand. So each sprint mixes two kinds of work. Delivery work has a known result, and experiment work has a known question. Promise the delivery work. For the experiments, promise only the answer."
    ],
    [
     "l",
@@ -467,11 +467,11 @@ window.PART8 = [
    ],
    [
     "p",
-    "Keep a short log of every idea you stopped: the question, the result, the date and what you learned. It turns a stopped idea into evidence, and it stops the same idea coming back every quarter."
+    "Some answers will be “no”. Keep a short log of every idea you stopped: the question, the result, the date and what you learned. It turns a stopped idea into evidence, and it stops the same idea coming back every quarter."
    ],
    [
     "try",
-    {"id": "c2-card", "mins": 8, "min": 60, "about": "project", "log": "Spikes and when to stop", "bg": "You have just read how a spike tests a risky idea in a few days, with a stop rule set in advance. Pick the riskiest idea in your project.", "task": "Fill in the spike card.", "f": [["The question"], ["Days allowed"], ["It is a yes if", "At least …"], ["We stop if", "Less than …"], ["What we do in between"]], "after": "If your threshold has no number, the spike cannot end. If your kill criterion is “we will discuss”, it will never be used."}
+    {"id": "c2-card", "mins": 8, "min": 60, "about": "project", "log": "Spikes and when to stop", "bg": "Pick the riskiest idea in your own version of the guard, such as reading voice notes or finding names in Hindi.", "task": "Fill in the spike card.", "f": [["The question"], ["Days allowed"], ["It is a yes if", "At least …"], ["We stop if", "Less than …"], ["What we do in between"]], "after": "If your threshold has no number, the spike cannot end. If your kill criterion is “we will discuss”, it will never be used."}
    ],
    [
     "h",
@@ -519,7 +519,7 @@ window.PART8 = [
    ],
    [
     "p",
-    "Next, in C3, the spike has passed. Now you connect the tool to systems that already exist, and roll it out without breaking them."
+    "A spike answers one question: can you build it? When the answer is yes, someone will ask a second one. Why build it, if a company already sells it?"
    ]
   ],
   "selfcheck": {
@@ -617,7 +617,7 @@ window.PART8 = [
   "minutes": 40,
   "labs": [],
   "title": "Rollout and Day-2 operations: adding AI to systems that already exist",
-  "concept": "Most AI work adds a new part to an old product. You will connect the tool to existing systems without breaking them. You will roll it out in safe steps: shadow mode, then a canary, with a rule-based fallback. And you will plan the work after launch, when models are retired, quality drifts and test sets go stale.",
+  "concept": "The founders said yes. Sahaj’s chat already runs every day, and the state department has a portal that people depend on too. In both cases you add a new part to a system that must not stop. You connect it carefully, release it in safe steps with something to fall back on, and plan the work that comes after launch.",
   "needs": [
    [
     "Traces show what each request did",
@@ -640,11 +640,11 @@ window.PART8 = [
    [
     "c",
     "Before you start",
-    "Track C, AI project and delivery. No code. Think of one real system your tool would have to plug into: a portal, a case database or a ticketing tool."
+    "Track C, AI project and delivery. No code. Think of one real system the guard would have to plug into: a support chat, a citizen portal, a case database or a ticketing tool."
    ],
    [
     "p",
-    "Building on empty land is called greenfield. Building next to old buildings that people still live in is called brownfield. Almost all AI work in a bank, a ministry or a large company is brownfield. The old system matters more than the new model."
+    "Your ten slides described a new design. Nobody starts from an empty page, though. Building on empty land is called greenfield, and building next to old buildings that people still live in is called brownfield. Almost all AI work in a bank, a ministry or a large company is brownfield. The old system matters more than the new model."
    ],
    [
     "h",
@@ -652,7 +652,7 @@ window.PART8 = [
    ],
    [
     "p",
-    "Old systems were not built for a part whose answers vary. So connect carefully, like adding a new pipe to old plumbing: small, with a valve you can close."
+    "So the first question is where the guard touches the old system. That system was not built for a part whose answers vary, so keep the connection small and easy to close."
    ],
    [
     "l",
@@ -668,19 +668,19 @@ window.PART8 = [
    ],
    [
     "p",
-    "Do not switch the AI part on for everyone at once. Move in steps, and at each step have a way back."
+    "Once it is connected, do not switch it on for everyone at once. Move in steps, and at each step have a way back."
    ],
    [
     "n",
     [
-     "<strong>Shadow mode.</strong> The AI part runs on real traffic, but nobody sees its answers. You log them and compare with what really happened, like a trainee driver who watches before driving.",
+     "<strong>Shadow mode.</strong> The AI part runs on real traffic, but nobody sees its answers. You log them and compare with what really happened.",
      "<strong>Canary.</strong> A small share of real users, such as 5%, see the AI part. You watch the numbers closely. If they drop, you switch back.",
      "<strong>Everyone.</strong> Only when the canary holds for long enough, set in advance, does everyone get it."
     ]
    ],
    [
     "p",
-    "At every step, keep a rule-based fallback: the plain pattern rules from Chapter 4, or the old manual process. If the model is slow, down or wrong, the fallback answers instead. A tool that fails safe keeps the trust of the people who depend on it."
+    "Going back only works if there is something to go back to. At every step, keep a rule-based fallback: the plain pattern rules from Chapter 4, or the old manual process. If the model is slow, down or wrong, the fallback answers instead."
    ],
    [
     "key",
@@ -703,7 +703,7 @@ window.PART8 = [
    ],
    [
     "p",
-    "Launch is day 1. Everything after is day 2, and it lasts for years. Three things will happen whether you plan for them or not."
+    "The guard is live for everyone. That is day 1. Everything after it is day 2, and it lasts for years. Three things will happen whether you plan for them or not."
    ],
    [
     "l",
@@ -715,7 +715,7 @@ window.PART8 = [
    ],
    [
     "try",
-    {"id": "c3-migrate", "mins": 8, "min": 60, "about": "case", "bg": "You have just read that after launch, models get retired. Now it happens: your provider writes, “We will retire your model in 90 days,” and your live product depends on it.", "task": "Write the first steps you would take, in order.", "f": [["The steps, in order", "1. Pick the new model … 2. Run the answer key …"], ["The date to switch"]], "after": "Good checklists include the prompt, not only the model: a new model often needs the prompt adjusted. They also set a date to switch that leaves time for a canary, well before the old model stops."}
+    {"id": "c3-migrate", "mins": 8, "min": 60, "about": "case", "bg": "Your provider writes, “We will retire your model in 90 days,” and your live product depends on it. You planned for this in Chapter 18.", "task": "Write the first steps you would take, in order.", "f": [["The steps, in order", "1. Pick the new model … 2. Run the answer key …"], ["The date to switch"]], "after": "Good checklists include the prompt, not only the model: a new model often needs the prompt adjusted. They also set a date to switch that leaves time for a canary, well before the old model stops."}
    ],
    [
     "h",
@@ -723,7 +723,7 @@ window.PART8 = [
    ],
    [
     "p",
-    "The department’s citizen portal already takes free-text complaints. Plan how the guard joins it without breaking it, and what happens on day 2."
+    "The department from C1 is ready. Its citizen portal already takes free-text complaints. Plan how the guard joins it without breaking it, and what happens on day 2."
    ],
    [
     "n",
@@ -763,7 +763,7 @@ window.PART8 = [
    ],
    [
     "p",
-    "Next, in C4, a question that should come even earlier: is a language model the right tool at all?"
+    "You now have a plan for every stage, from the first interview to the work after launch. Each part has been written and tested by itself."
    ]
   ],
   "selfcheck": {
@@ -859,7 +859,7 @@ window.PART8 = [
   "minutes": 30,
   "labs": ["brief10"],
   "title": "Is an LLM the right tool? Rules, classical ML or a language model",
-  "concept": "A language model is not always the best tool. Sometimes plain rules or a small classical model are cheaper, faster and easier to audit. You will compare the three on cost, speed, auditability and the data they need, choose between fine-tuning and RAG, and record the choice so it can be checked later.",
+  "concept": "You have used pattern rules since Chapter 4 and language models since Chapter 1. Between them sits an older kind of model that is cheaper and easier to audit. In this chapter you compare all three on cost, speed, how well they can be explained and the data they need, and choose the right one for each of the guard’s jobs.",
   "needs": [
    [
     "Pattern rules can beat a model on some cases",
@@ -886,7 +886,7 @@ window.PART8 = [
    ],
    [
     "p",
-    "When a team has a new hammer, everything looks like a nail. Language models are a very good hammer. But a delivery manager is paid to pick the right tool, and sometimes the right tool is twenty lines of rules."
+    "In the story, a finance officer asks why every complaint goes to a model, when each call costs money. Anaya has no good answer. She and Imran sort the guard’s jobs into three piles, and only one of them really needs a language model. You can do the same with yours."
    ],
    [
     "h",
@@ -916,7 +916,7 @@ window.PART8 = [
     }
    ],
    ["h", "When the job is to put things in order"],
-   ["p", "Many jobs are not questions at all. Which five schemes should this farmer see first? Which case should an officer open next? This is <strong>ranking</strong>, and when the order depends on the person it is called recommendation. Classical machine learning has done it well for twenty years. It is fast, cheap and learns from clicks."],
+   ["p", "All of these jobs put a label on something. Other jobs put things in order. Which five schemes should this farmer see first? Which case should an officer open next? This is <strong>ranking</strong>, and when the order depends on the person it is called recommendation."],
    ["p", "You score a ranking by its top, because few people scroll. <strong>Precision at 5</strong> asks how many of the first five were useful. A second score, NDCG, also gives more credit when the best item comes first. Then an A/B test says whether people did better, not only clicked more."],
    ["key", "Let classical ranking choose the order. Use a language model to explain it, or to read messy text before it."],
    [
@@ -939,7 +939,7 @@ window.PART8 = [
    ],
    [
     "try",
-    {"id": "c4-record", "mins": 6, "min": 50, "about": "project", "log": "Which tool for which job", "bg": "You have just seen twenty lines of rules beat a model, and how to write the choice down. Do the same for one job inside your project.", "task": "Choose the tool for that job: fixed rules, a classic model or a language model.", "f": [["The job"], ["The tool I choose"], ["The number that decided it"], ["What would change my mind"]], "after": "If you could not name a number, you have not measured yet. Run the cheapest option on your golden dataset first: it sets the bar the others must beat."}
+    {"id": "c4-record", "mins": 6, "min": 50, "about": "project", "log": "Which tool for which job", "bg": "Do the same for one job inside the guard.", "task": "Choose the tool for that job: fixed rules, a classic model or a language model.", "f": [["The job"], ["The tool I choose"], ["The number that decided it"], ["What would change my mind"]], "after": "If you could not name a number, you have not measured yet. Run the cheapest option on your golden dataset first: it sets the bar the others must beat."}
    ],
    [
     "h",
@@ -984,7 +984,7 @@ window.PART8 = [
    ],
    [
     "p",
-    "That completes the first half of Track C. The second half covers buying AI, human review and incidents, delivering in government, and a delivery plan that brings it all together."
+    "Your tool choices now have reasons and numbers. If you want to put all of Track C to work, the other optional chapter joins it into one delivery plan."
    ]
   ],
   "selfcheck": {
@@ -1081,7 +1081,7 @@ window.PART8 = [
   "minutes": 35,
   "labs": [],
   "title": "Buying AI: the RFP, the SOW and the SLA",
-  "concept": "Often you will buy an AI system rather than build one. Buying well means asking the right questions before you sign. You will write RFP questions that test a vendor on your own cases. You will list the deliverables a statement of work must name. And you will draft the service-level clauses that matter for AI: accuracy, speed, data handling, notice of model changes and a way out.",
+  "concept": "For some part of the guard your answer was “buy”. A good test result does not protect you once the contract is signed, because the vendor’s model will change. You write questions that make vendors prove their claims, list what they must deliver, and draft the promises about accuracy, speed and data that belong in an AI contract.",
   "needs": [
    [
     "Build or buy is a decision you can measure",
@@ -1090,8 +1090,8 @@ window.PART8 = [
    ],
    [
     "Write down what would change a decision",
-    "Your C4 decision record has a revisit line.",
-    "C4"
+    "In Chapter 18.5 you wrote what would make you switch. A contract must leave that option open.",
+    18.5
    ]
   ],
   "takeaway": [
@@ -1104,11 +1104,11 @@ window.PART8 = [
    [
     "c",
     "Before you start",
-    "Track C, AI project and delivery. No code. Bring your golden dataset from earlier chapters. In this chapter it becomes your most useful buying tool."
+    "Track C, AI project and delivery. No code. Bring the guard’s answer key. In this chapter it becomes your most useful buying tool."
    ],
    [
     "p",
-    "Three documents shape most purchases. An RFP (request for proposal) is the list of questions you send to vendors. A SOW (statement of work) says what the vendor will deliver. An SLA (service-level agreement) says how well the service must run, and what happens when it does not."
+    "In Chapter 18.5 you tested a vendor and compared the costs. Now the vendor sends a contract. Three documents shape most purchases. An RFP (request for proposal) is the list of questions you send to vendors. A SOW (statement of work) says what the vendor will deliver. An SLA (service-level agreement) says how well the service must run, and what happens when it does not."
    ],
    [
     "h",
@@ -1116,7 +1116,7 @@ window.PART8 = [
    ],
    [
     "p",
-    "A demo is a vendor’s best day. Your questions should show you their ordinary day, on your data. Think of hiring a cook: you do not ask for their best dish, you ask them to cook your family’s meal."
+    "Start with the questions. A demo shows a vendor’s best day, and you need to see an ordinary day on your data. Think of hiring a cook: you do not ask for their best dish, you ask them to cook your family’s meal."
    ],
    [
     "l",
@@ -1133,7 +1133,7 @@ window.PART8 = [
    ],
    [
     "p",
-    "An ordinary SOW lists features. An AI SOW must also list the things that prove the features work, and keep working."
+    "You have chosen a vendor by its answers. Next, write down what it must hand over. An ordinary SOW lists features. An AI SOW must also list the things that prove the features work, and keep working."
    ],
    [
     "l",
@@ -1185,7 +1185,7 @@ window.PART8 = [
    ],
    [
     "key",
-    "An AI contract without an accuracy clause on your own test set is a contract for uptime, not for quality."
+    "An AI contract without an accuracy clause on your own test set promises that the service is on, not that it is right."
    ],
    [
     "pred",
@@ -1204,7 +1204,7 @@ window.PART8 = [
    ],
    [
     "p",
-    "Government buyers in India follow the General Financial Rules. Under Rule 149 of GFR 2017, goods and services that are available on GeM, the Government e-Marketplace, must be bought through it. So check GeM first, and write your evaluation criteria so they can be used there too."
+    "The state department from C1 buys under its own rules. Government buyers in India follow the General Financial Rules. Under Rule 149 of GFR 2017, goods and services that are available on GeM, the Government e-Marketplace, must be bought through it. So check GeM first, and write your evaluation criteria so they can be used there too."
    ],
    [
     "c",
@@ -1258,7 +1258,7 @@ window.PART8 = [
    ],
    [
     "p",
-    "Next, in C6, the system is live. People review its answers, and one day something goes wrong."
+    "You can now build a part or buy it. In both cases it will sometimes fall short, and then people suggest a third way: train the model on your own data."
    ]
   ],
   "selfcheck": {
@@ -1378,7 +1378,7 @@ window.PART8 = [
    [
     "c",
     "Before you start",
-    "Track C, AI project and delivery. No code. Keep your C3 rollout plan open; this chapter runs the system after it is live."
+    "Track C, AI project and delivery. No code. Keep your C3 rollout plan open. This chapter runs the guard after it is live."
    ],
    [
     "h",
@@ -1386,7 +1386,7 @@ window.PART8 = [
    ],
    [
     "p",
-    "A person in the loop is like a senior checking a junior’s work. It helps only if the senior sees the right files, has time to read them, and is checked too."
+    "In Chapter 8.5 you let the guard say “not sure”, and in Chapter 20 you designed what an agent sees then. With real users there are hundreds of such cases a day, and somebody has to look at them. A person in the loop is like a senior checking a junior’s work. It helps only if the senior sees the right files, has time to read them, and is checked too."
    ],
    [
     "l",
@@ -1406,10 +1406,10 @@ window.PART8 = [
    ],
    [
     "p",
-    "A tool nobody uses has a perfect score and no value. Plan the change for the staff as carefully as the software. Show them what changes in their day, and train them on real cases. Give them one easy way to report a wrong answer. Then measure real use, not logins."
+    "A good queue is of no use if the staff go around the tool. A tool nobody uses has a perfect score and no value. So plan the change for the staff as carefully as the software. Show them what changes in their day, and train them on real cases. Give them one easy way to report a wrong answer, and tell them what happened to each report."
    ],
    ["h", "Adoption is a delivery number"],
-   ["p", "In a department, success means officers trust the tool enough to use it, and still check it when they should. Sign-ups do not show that. Track three numbers every week, next to accuracy:"],
+   ["p", "To know whether they trust it, you have to measure that too. Success means officers trust the tool enough to use it, and still check it when they should. Track three numbers every week, next to accuracy:"],
    ["n", ["<strong>Override rate:</strong> how often officers change or reject the tool’s answer. Very high means they do not trust it. Close to zero can mean they have stopped checking.", "<strong>Escalations:</strong> how many cases go up to a senior officer or the review queue, and why.", "<strong>Time to trust:</strong> how many weeks pass before an officer uses the tool on most of the cases it is meant for."]],
    ["p", "Plan the change like a delivery, with owners and dates. Name a champion in each office. Train officers on their own real cases. Keep the old way of working ready as a fallback for the first weeks. And say clearly which public chat tools are not allowed for office files, with an approved tool to use instead, or shadow AI fills the gap."],
    ["key", "If officers do not use the tool, or use it without checking, the project has not delivered, whatever the accuracy."],
@@ -1422,7 +1422,7 @@ window.PART8 = [
    ],
    [
     "p",
-    "An incident runbook is a fire drill on paper. Write it before the fire. In India, two clocks may start at once. One is CERT-In’s 6 hours for listed cyber incidents. The other is the DPDP duty to tell affected people and the Board without delay, with a full report to the Board within 72 hours."
+    "Queues and training deal with ordinary mistakes. One day a mistake will be serious, such as private data leaking to the wrong place. An incident runbook is a fire drill on paper, and you write it before the fire. In India, two clocks may start at once. One is CERT-In’s 6 hours for listed cyber incidents. The other is the DPDP duty to tell affected people and the Board."
    ],
    [
     "tb",
@@ -1486,7 +1486,7 @@ window.PART8 = [
    ],
    [
     "p",
-    "The guard is live on the portal. Write how people review its unsure cases, and what happens, minute by minute, when something leaks."
+    "The guard is live on the state department’s portal. Write how people review its unsure cases, and what happens, minute by minute, when something leaks."
    ],
    [
     "n",
@@ -1526,7 +1526,7 @@ window.PART8 = [
    ],
    [
     "p",
-    "Next, in C7, everything comes together inside a government department, with its own approvals and audits."
+    "You can now run the guard day after day, including the bad days. The state department has been patient, and it now wants to go live. In government, a working system and a good runbook are only two of the things that must be ready."
    ]
   ],
   "selfcheck": {
@@ -1650,8 +1650,8 @@ window.PART8 = [
    ],
    [
     "p",
-    "In a company, a launch can move fast if the team agrees. In government, a launch moves when the file moves. Every decision needs a written approval at the right level, and an auditor may read the file years later."
-   ],
+    "In the story, a delivery lead from a state department asks whether the guard can sit in front of a portal that takes a lakh of complaints a month. Anaya says yes at once. The delivery lead laughs and says, “Good. Now we do it properly.”"
+   ], ['p','In a company, a launch can move fast if the team agrees. In government, a launch moves when the file moves. Every decision needs a written approval at the right level, and an auditor may read the file years later.'],
    [
     "h",
     "The gates before go-live"
@@ -1683,7 +1683,7 @@ window.PART8 = [
     }
    ],
    ["h", "When a system integrator builds it"],
-   ["p", "Government projects are often built by a <strong>system integrator</strong>: an outside firm hired to build and run the system. When an answer is wrong, each side can blame the other. The firm says the department’s old data was dirty. The department says the model drifted. Settle it before it happens."],
+   ["p", "Passing the gates is harder when several organisations share the work. Government projects are often built by a <strong>system integrator</strong>: an outside firm hired to build and run the system. When an answer is wrong, each side can blame the other. So write down who owns what before anyone starts."],
    ["n", ["<strong>The integrator owns:</strong> the pipeline, response time, uptime, traces in an open format, and fixing its own faults on time.", "<strong>The department owns:</strong> the golden dataset, sign-off on the evaluation by its own experts, the source data and its data contracts, and the decision to switch the tool off.", "<strong>Both write down:</strong> who may switch the tool off at 2 a.m., how a wrong answer is traced to the data or to the model, and who pays to fix each kind."]],
    ["p", "Hosting adds one more line. Government data usually stays on a MeitY-empanelled cloud in India. If any part, the model included, runs elsewhere, the RACI must say who approved that, and why."],
    ["key", "Put the split into the RACI and the contract on day one. A blame argument during an incident costs hours you do not have."],
@@ -1694,7 +1694,7 @@ window.PART8 = [
    ],
    [
     "p",
-    "Sector regulators add their own expectations. For banks and lenders, the Reserve Bank of India’s FREE-AI report of August 2025 sets out seven principles and 26 recommendations. A public-sector bank would read it alongside everything above."
+    "Gates also depend on the sector. For banks and lenders, the Reserve Bank of India’s FREE-AI report of August 2025 sets out seven principles and 26 recommendations. A public-sector bank would read it alongside everything above."
    ],
    [
     "c",
@@ -1744,7 +1744,7 @@ window.PART8 = [
    ],
    [
     "p",
-    "Next, in C8, you bring all of Track C together into one delivery plan."
+    "You have now taken one idea from a chat export to a government launch. All of it is in your repository. On your CV there is not yet a single line about it."
    ]
   ],
   "selfcheck": {
@@ -1845,7 +1845,7 @@ window.PART8 = [
   "minutes": 240,
   "labs": [],
   "title": "Track C capstone: a delivery plan for a government portal",
-  "concept": "This is the project for Track C. You write one delivery plan for adding Bharat Privacy Guard to an existing government portal, using everything from C1 to C7. A plan a department could approve, fund and audit is worth more in an interview than any single template.",
+  "concept": "You have planned phases, spikes, a rollout, purchases, reviews, incidents and government gates, each in its own chapter. In this project you join them into one delivery plan for adding Bharat Privacy Guard to a state portal. It must be a plan that a department could approve, fund and audit.",
   "needs": [
    [
     "Every Track C template",
@@ -1895,7 +1895,7 @@ window.PART8 = [
    ],
    [
     "try",
-    {"id": "c8-weak", "mins": 10, "min": 80, "about": "case", "bg": "You have just filled in a delivery plan for a state portal. A plan is judged by its weakest point. The finance secretary now reads it, looking for that point.", "task": "Write the question you fear most, and answer it.", "f": [["Their question"], ["My answer"], ["The proof"]], "after": "If your answer has no number in it, the evidence is missing. Go back to the template that should hold it."}
+    {"id": "c8-weak", "mins": 10, "min": 80, "about": "case", "bg": "A plan is judged by its weakest point. The finance secretary now reads yours, looking for that point.", "task": "Write the question you fear most, and answer it.", "f": [["Their question"], ["My answer"], ["The proof"]], "after": "If your answer has no number in it, the evidence is missing. Go back to the template that should hold it."}
    ],
    [
     "h",

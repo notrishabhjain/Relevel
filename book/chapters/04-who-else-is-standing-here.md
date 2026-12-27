@@ -61,7 +61,7 @@ Next Anaya asked who would want the tool. She answered with numbers. There are t
 
 The first way starts from an industry report. It sounds like this: "Customer-support software is a ten-billion-dollar market, so if we win one percent...". It is quick, and almost useless. Nobody can say how the one percent would be won.
 
-The second way starts from customers you can count, and adds upwards. It is like counting the shops in your own lane, and then adding up what each will pay. This is a *bottom-up estimate* (a size built from the ground up). Its great strength is that every guess sits on the page. Anyone can question it.
+The second way starts from customers you can count, and adds upwards. This is a *bottom-up estimate* (a size built from the ground up). Its great strength is that every guess sits on the page. Anyone can question it.
 
 She began with the biggest group she could defend. That was registered lenders and finance apps in India. A public list held about nine thousand names. That was a fact. Then she guessed that a small firm might pay about ₹1.2 lakh a year for such a tool. That was a guess, and she marked it as one.
 
@@ -88,7 +88,7 @@ The final number was not the point of the table. Every line raised a question. H
 
 ## Competition in three kinds
 
-Most people think of rivals as a list of other products. Anaya sorted hers into three kinds. It is like asking how a family could get a hot meal. They could order from a rival restaurant. They could use a tiffin service. Or they could keep cooking at home, as they always do.
+Most people think of rivals as a list of other products. Anaya sorted hers into three kinds. They could order from a rival restaurant. They could use a tiffin service. Or they could keep cooking at home, as they always do.
 
 Table: Three kinds of competition for the privacy tool
 | Kind | What it is | At Sahaj |
@@ -115,7 +115,7 @@ She left out one thing she believed and could not show. A card holds only what y
 
 ## Saying where it fits
 
-The teardown gave her the material for one sentence. The sentence places the product among the other choices. It is called a *positioning statement*. It is like the line on a shop board that says who the shop is for and why it is different. Writing one takes discipline. A vague sentence is easy to write. A sharp one is hard.
+The teardown gave her the material for one sentence. The sentence places the product among the other choices. It is called a *positioning statement*. Writing one takes discipline. A vague sentence is easy to write. A sharp one is hard.
 
 ::: example The guard's first positioning statement
 For companies that run customer chat in India and need to stop identity numbers travelling further than they should, the guard is a small privacy layer that understands English, Hindi and the two mixed. Unlike tools built for text in one writing system, it was made for the way people really type.
@@ -141,7 +141,7 @@ At the top of a page, she wrote the result she wanted: fewer personal details le
 
 Under each branch she listed a few ideas that might help.
 
-This kind of drawing is an *opportunity tree*. It is like a family tree for ideas. It starts from the result you want. It branches into the needs people described. It ends in possible fixes. Anaya then ranked the branches with four questions. How many people did the need touch? How much did it hurt? How strong was the proof? Did it move the result at the top? She took care to rank by proof, not by excitement.
+This kind of drawing is an *opportunity tree*. It starts from the result you want. It branches into the needs people described. It ends in possible fixes. Anaya then ranked the branches with four questions. How many people did the need touch? How much did it hurt? How strong was the proof? Did it move the result at the top? She took care to rank by proof, not by excitement.
 
 The tool she most wanted to build did not win. The greeting won. It had two conversations of proof, a free fix and a direct effect on the result. She wrote "rewrite the greeting this week" in the margin. She messaged Farah that afternoon.
 

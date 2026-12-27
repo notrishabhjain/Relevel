@@ -56,7 +56,7 @@ Under the table, in a different type, she wrote the line that most specs leave o
 
 ## Not the same as going back
 
-That line needed more thought than she expected, and Imran helped. He began with the usual way of undoing a change. A **rollback** goes back to the earlier code. It is like swapping back to last year's recipe. It is a new deployment (putting the code live again), so it takes time. It also does not help when both versions share the same bad behaviour. That is what happens when the provider changes the model underneath you. The old code on the new model is just as wrong.
+That line needed more thought than she expected, and Imran helped. He began with the usual way of undoing a change. A **rollback** goes back to the earlier code. It is a new deployment (putting the code live again), so it takes time. It also does not help when both versions share the same bad behaviour. That is what happens when the provider changes the model underneath you. The old code on the new model is just as wrong.
 
 Then you need something faster and blunter. Think of the main switch on the electricity board. You need a flag (an on/off setting) in a settings file. It sends traffic at once to a plain path. That path does not use the machine. This is a **kill switch**.
 
@@ -87,7 +87,7 @@ Table: What to rerun when a model is retired
 
 The work took the two of them one afternoon. Imran took that as proof that the spring had not been wasted. The new model wrote its summaries in a slightly different style. It put phone numbers in a format the old one never used. It had a plus sign, a country code and dashes, as in +91-98765-43210. The pattern checker had never seen that format. Eleven rows of the answer key went red.
 
-They found the problem in an afternoon, with a key. They did not find it in September from a customer. The answer key, Imran said, is not a paper written for launch. It is infrastructure (the pipes and wires under the product).
+They found the problem in an afternoon, with a key. They did not find it in September from a customer. The answer key, Imran said, is not a paper written for launch. It is infrastructure.
 
 ## Feedback that can be used
 
@@ -119,4 +119,4 @@ Think of the batting average once more. A spec for something that does not act t
 - When a provider retires a model, rerun everything measured against it, including the judge.
 - Feedback is useful only when it arrives with the full record of what happened. In a privacy tool, that record must itself be stored cleaned.
 
-Next, a vendor (a company that sells you a product) sends two people to Sahaj. Anaya has to decide whether to build the next piece or buy it.
+Next, a vendor sends two people to Sahaj. Anaya has to decide whether to build the next piece or buy it.

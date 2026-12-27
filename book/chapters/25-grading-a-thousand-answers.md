@@ -13,7 +13,7 @@ terms:
   - error analysis | reading wrong answers one by one and sorting them into piles, like sorting complaints; you read a hundred real outputs, write what went wrong in your own words, group the notes, name the groups and count them | 
 ---
 
-By the end of June, the answer key (the list of test questions with right answers) held a hundred and twenty rows. Anaya could no longer mark it by hand. She could, if she tried. It took about three hours with a pencil, and she did it every Friday. But the key kept growing. Every change to the guard needed the key run again. And the guard changed several times a week.
+By the end of June, the answer key held a hundred and twenty rows. Anaya could no longer mark it by hand. She could, if she tried. It took about three hours with a pencil, and she did it every Friday. But the key kept growing. Every change to the guard needed the key run again. And the guard changed several times a week.
 
 At a hundred and twenty rows, marking was a chore. At the thousands of answers a real product makes in a week, it would be impossible.
 
@@ -21,7 +21,7 @@ Imran Qureshi told her there are three ways to mark an answer. Every serious tea
 
 ## The case: a key too big to mark
 
-The growing key came from a good habit. Each real failure became a row. The price was that marking now took more time than the team had. It is like a teacher with a thousand copies and one pen. So the job had to be shared among three kinds of marker.
+The growing key came from a good habit. Each real failure became a row. The price was that marking now took more time than the team had. So the job had to be shared among three kinds of marker.
 
 ## Three markers
 
@@ -42,7 +42,7 @@ Anaya wanted a judge for a question no program could answer. After the guard has
 
 Imran wrote a judge in an afternoon. It read the cleaned message. It answered yes or no, with a reason. It looked excellent. It was fast. Its reasons were smooth and neat, often longer than the answers they marked.
 
-Before you trust it, said Imran, check it. Grade fifty yourself. Let the judge grade the same fifty. Then count how often you agree. It is like checking a new student's marking against the teacher's answer key.
+Before you trust it, said Imran, check it. Grade fifty yourself. Let the judge grade the same fifty. Then count how often you agree.
 
 On Saturday, Anaya and Farah graded fifty cleaned messages, each on her own. Then they compared. They agreed with each other on forty-eight of the fifty. The judge, on the same fifty, agreed with them on thirty-three. That is sixty-six percent.
 
@@ -65,7 +65,7 @@ Table: Biases of LLM judges and their remedies
 | When comparing two answers, favours the one it saw first | Compare two outputs instead of scoring one, then swap them and run again |
 | Drifts towards whatever sounds thorough | Require it to quote the exact words its verdict rests on, so a person can check in a moment |
 
-It is like a marker who gives more marks for a longer essay. Or one who likes the first paper in the pile. Anaya rewrote the instruction in those three ways. On the same fifty messages, the judge now agreed with her forty-four times. That is eighty-eight percent.
+Or one who likes the first paper in the pile. Anaya rewrote the instruction in those three ways. On the same fifty messages, the judge now agreed with her forty-four times. That is eighty-eight percent.
 
 A judge you have checked against your own marking is a measuring tool. A judge you have not checked tends to agree with the machine it marks. The two are the same kind of thing.
 
@@ -77,7 +77,7 @@ Over a weekend, he ran the guard over a month of exported chats (chats saved out
 
 Her job was to read them. For each one that went wrong, she wrote one sentence in her own words. What went wrong? She was not to pick categories first. Dr. Meenakshi Rao listened by phone that evening. She explained why. If you pick a category first, you start to see only what fits it. The notes come first. Only then do you ask what the sentences share.
 
-Anaya and Farah read for two hours. Of the hundred outputs, thirty-one had gone wrong. They spread the notes on the floor and sorted them into piles. It is like sorting complaints.
+Anaya and Farah read for two hours. Of the hundred outputs, thirty-one had gone wrong. They spread the notes on the floor and sorted them into piles.
 
 Table: What went wrong in thirty-one of a hundred outputs
 | What went wrong | Count |

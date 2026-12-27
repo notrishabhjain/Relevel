@@ -25,13 +25,13 @@ It was a joke, and it was also a rule. Think of a lock-maker who keeps a copy of
 
 ## The case: measuring without recording
 
-The sections below take four things in turn. First, the main number. Second, the list of events that feed it. Third, the views of that list. Fourth, a test that a young company could not run. It is like a shopkeeper who counts how many people walk in, without opening their bags.
+The sections below take four things in turn. First, the main number. Second, the list of events that feed it. Third, the views of that list. Fourth, a test that a young company could not run.
 
 ## One number, and the levers beneath it
 
 In the spring Anaya had chosen one sentence to say what value the guard gave. She had a number to go with it: messages leave the chat with nothing personal left in them. It was her North Star (the one number that shows the product is doing its job). It was a good one, because it could be counted. But it was no use as a daily guide.
 
-Karan said that you cannot push a North Star directly. It is like a star at night. You cannot move it, but you can steer by it. It moves through inputs. These are things a team can change this quarter. They wrote three. The table gives each one with its owner. It also shows how each one connects to the North Star.
+Karan said that you cannot push a North Star directly. You cannot move it, but you can steer by it. It moves through inputs. These are things a team can change this quarter. They wrote three. The table gives each one with its owner. It also shows how each one connects to the North Star.
 
 Table: Three input metrics
 | Input | Owner | Link to the North Star |
@@ -48,7 +48,7 @@ Anaya had heard the same warning at the gate review, under another name. It was 
 
 Next Karan described what he called the dull part. It was also the most important one. A product records things that happen. Each one is called an event, like a line in a visitor register at a gate. Without a rule, six people will name the same event six ways.
 
-The team chose a common rule. Write the object first, then the action. Use lower case and the past tense. The complete list is the *event taxonomy*. Think of it as labelled shelves, where every event has one place. Here is the guard's, with the question each event answers.
+The team chose a common rule. Write the object first, then the action. Use lower case and the past tense. The complete list is the *event taxonomy*. Here is the guard's, with the question each event answers.
 
 Table: The guard's event taxonomy
 | Event | Properties | The question it answers |
@@ -69,7 +69,7 @@ Karan explained why. Properties add detail to an event, so you can split the res
 A visitor to the demonstration page began as an anonymous number. Think of a token at a cloakroom. When the visitor signed up, the number was linked to an account. Their earlier visits then became part of their history. The buyers were companies, so every event also carried an account number for the company. Karan said a buyer cares about teams, not single developers. So the analysis must be able to see a team.
 :::
 
-All of this went into a shared document, the *tracking plan*. It is like the master register for the whole shop. It lists every event, its properties, when it fires (is sent) and who owns it. Engineers build from it. Analysts trust it.
+All of this went into a shared document, the *tracking plan*. It lists every event, its properties, when it fires (is sent) and who owns it. Engineers build from it. Analysts trust it.
 
 On the day the plan was agreed, Karan did a check. He triggered each event himself and confirmed that it arrived once, with the right properties. Then he compared the count of accounts created with the rows in the accounts table. They agreed. That was the proof he wanted. Bad data, he said, looks exactly like good data on a chart. So you have to check.
 
@@ -79,7 +79,7 @@ She ran it. Hindi typed in English letters was at the top of the list, which is 
 
 ## Three views
 
-Three views answer most questions. It is like looking at the same school from three windows.
+Three views answer most questions.
 
 A funnel shows the share of users who finish each step, in order. It shows where they fall away, like water leaking from a bucket. A *cohort* is a school batch: a group of users who began in the same period, followed together. A segment is a slice of users who share a property, such as the kind of writing they handle. It shows who the product suits.
 
@@ -106,7 +106,7 @@ Anaya had been waiting to use one idea. In the new onboarding, the kit could sho
 
 The proper tool is an *A/B test*. It is like two chai stalls side by side, with one small change at one of them. You show the change to a random half of the users. You compare them with the other half. The random split lets you say "the change caused the difference". Write a design before the test starts. It names the question and who is divided. It names the main number and one guardrail (a number that must not get worse). It gives the smallest change worth detecting, how many users you need and when to stop.
 
-The smallest change worth detecting is the *minimum detectable effect*. It sets everything else. Think of the smallest dent you want your net to catch. Karan gave her a rough rule for a yes-or-no measure. Take sixteen times the rate times its complement (one minus the rate). Divide by the square of the change worth detecting. That gives the users needed in each group.
+The smallest change worth detecting is the *minimum detectable effect*. It sets everything else. Karan gave her a rough rule for a yes-or-no measure. Take sixteen times the rate times its complement (one minus the rate). Divide by the square of the change worth detecting. That gives the users needed in each group.
 
 ::: example Anaya's sample-size sum
 Activation is thirty percent. She wanted to know if the preview takes it to forty. Sixteen times 0.30 times 0.70, divided by 0.01 (the ten-point change, squared), comes to 336 in each group. That is 672 in all. The company gets about forty new teams a month. At that rate the test would take about a year and a half.

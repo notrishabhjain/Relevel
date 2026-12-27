@@ -57,7 +57,7 @@ None of the new questions mentions her idea. A *user interview* done this way is
 
 ## Five conversations
 
-Over the next week, Anaya held five conversations of thirty minutes each. She took notes by hand. She numbered them, so that every line could be traced back to where it came from. It is like writing the page number beside every quote. The table sums up what she heard.
+Over the next week, Anaya held five conversations of thirty minutes each. She took notes by hand. She numbered them, so that every line could be traced back to where it came from. The table sums up what she heard.
 
 Table: What the five conversations showed
 | Number | Who | What they said | What it showed |

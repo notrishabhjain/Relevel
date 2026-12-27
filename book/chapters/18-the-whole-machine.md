@@ -32,12 +32,12 @@ Look at the two halves of the name. Generation is the model writing. You met it 
 RAG is the most used pattern in applied AI. Most products that answer questions about your own documents are built on it. So was Sahaj's chatbot.
 
 ::: key Why the pattern works
-Ask a model about something it has not seen, and it makes up an answer. It is like a parrot that has read a whole library. It sounds sure even when it is wrong. Give the model the evidence, and it writes from the evidence. Its answer can also point to where it came from. An answer written from evidence the system gave, with a path back to it, is a *grounded answer*. Think of a student who shows which page they copied from.
+Ask a model about something it has not seen, and it makes up an answer. It sounds sure even when it is wrong. Give the model the evidence, and it writes from the evidence. Its answer can also point to where it came from. An answer written from evidence the system gave, with a path back to it, is a *grounded answer*.
 :::
 
 ## Where it fails without a sound
 
-Imran asked Anaya to put a star on every box where a wrong answer could appear with no error. Think of a lift that shows no warning light but stops between floors. She went through the ten boxes. She starred nearly all of them.
+Imran asked Anaya to put a star on every box where a wrong answer could appear with no error. She went through the ten boxes. She starred nearly all of them.
 
 Table: Where a retrieval system goes wrong silently
 | Step | The failure | Why nothing reports it |
@@ -48,13 +48,13 @@ Table: Where a retrieval system goes wrong silently
 | Writing | The model writes fluently from an irrelevant piece | Fluent text is what the model always produces |
 | Showing the source | The page number shown does not support the answer | Nothing checks that the page matches the claim |
 
-In none of these cases does the program crash or shout. It writes nothing odd in its log (the diary a program keeps of what it did). Every part reports success. The answer is still wrong.
+In none of these cases does the program crash or shout. It writes nothing odd in its log. Every part reports success. The answer is still wrong.
 
 Imran said what he wanted Anaya to take from the room. A system like this does not break. It goes wrong quietly, while every part says all is fine. That is why the answer key matters. It is the teacher's list of questions with the right answers, written before you test. Nothing else will tell the team.
 
 ## What "bad answers" means
 
-People tell Imran the chatbot gives bad answers. He treats that as a symptom. It is like telling a doctor you feel unwell. At least four different faults look the same from outside.
+People tell Imran the chatbot gives bad answers. He treats that as a symptom. At least four different faults look the same from outside.
 
 The right page may never have been found. Or it was found, but cut so the key line landed in the next piece. Or it was found whole, and the model ignored it. Or the instructions told the model something a little different from what anyone meant. Each fault needs a different cure. Curing the wrong one wastes a whole quarter. A quarter is three months of the team's work.
 

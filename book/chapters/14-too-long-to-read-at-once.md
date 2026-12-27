@@ -21,7 +21,7 @@ This chapter shows how the right pages get chosen. It starts with the first step
 
 ## The case: a policy on the carpet
 
-Sahaj's *Late Payment and Refund Policy* ran to twelve pages. Imran put a stapled printout on the floor of the glass room. Next to it he put a pair of scissors with orange handles. He wanted Anaya to cut by hand, with no software. That way she would feel the work. It is like cutting a long book into index cards with your own hands.
+Sahaj's *Late Payment and Refund Policy* ran to twelve pages. Imran put a stapled printout on the floor of the glass room. Next to it he put a pair of scissors with orange handles. He wanted Anaya to cut by hand, with no software. That way she would feel the work.
 
 Farah Sheikh was passing by. She sat down on the carpet as if she had waited for an excuse. The three rounds that followed are the heart of this chapter.
 
@@ -62,7 +62,7 @@ A person reading a page also has the paragraph before it. A chunk does not. When
 
 Anaya had hoped to learn the correct size for a chunk. She learned there is none. Each way of cutting fails in its own way.
 
-Large pieces are costly and blurry. Small pieces are cheap and sharp, but they lose their context. Cutting along the structure keeps the meaning inside each piece. But it loses answers that cross a boundary. It is like cutting a cake: every cut leaves crumbs somewhere. The right choice depends on what your documents look like. It also depends on what people really ask.
+Large pieces are costly and blurry. Small pieces are cheap and sharp, but they lose their context. Cutting along the structure keeps the meaning inside each piece. But it loses answers that cross a boundary. The right choice depends on what your documents look like. It also depends on what people really ask.
 
 ::: key Name the failure you chose
 Imran had a rule for design reviews. Say which failure you chose, and why. A team that cannot name the loss in its own method has not made a choice. It has taken a default.

@@ -14,7 +14,7 @@ terms:
 
 For four months, Anaya pictured a customer's message as a few lines of text on a phone. She had never checked. The picture came from the transcripts (the saved chats), which are text. It also came from the answer key, which was a column of sentences. Everything the team had built stood on one quiet guess. Someone had already turned the customer's words into characters.
 
-On a Friday in July, Farah Sheikh put a sheet in front of her. It did not look like a sentence at all. It was a photograph of a bank passbook (the small book a bank gives you). It lay on a kitchen table. It was slightly tilted. Window light fell across one corner. A customer had sent it to the chatbot with the words "account number check karo".
+On a Friday in July, Farah Sheikh put a sheet in front of her. It did not look like a sentence at all. It was a photograph of a bank passbook. It lay on a kitchen table. It was slightly tilted. Window light fell across one corner. A customer had sent it to the chatbot with the words "account number check karo".
 
 Nothing in it was text. It was a grid of tiny coloured dots called pixels. To a person, it looked like a table with a name, an account number and a branch. "We get a lot of these," said Farah. Anaya asked how many. Farah did not know. She had thought Anaya would want to find out.
 
@@ -105,4 +105,4 @@ Real documents are pages and pictures far more often than clean text.
 - Voice changes the main limit from being right to being on time.
 - Before any document project starts, a document audit shows what is really involved. It takes fifty files picked at random and three counts.
 
-Next, Lakshmi puts three documents on her desk. She asks Anaya which may be sent to a vendor (an outside company), and why.
+Next, Lakshmi puts three documents on her desk. She asks Anaya which may be sent to a vendor, and why.

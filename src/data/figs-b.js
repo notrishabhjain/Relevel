@@ -150,7 +150,7 @@ window.FIGDATA = Object.assign(window.FIGDATA || {}, {
     title: ['The capstone, start to finish', 'Capstone, shuru se ant tak'],
     steps: [
       { l: ['Discover', 'Discover'], ic: 'people', d: ['Real users, a real problem, evidence written down.', 'Asli users, asli problem, likha hua saboot.'] },
-      { l: ['Specify', 'Spec'], ic: 'doc', d: ['A PRD (the recipe card for your product) with an answer key and a kill switch (a way to stop it).', 'PRD (product ka recipe card), answer key aur kill switch (ise rokne ka tareeka) ke saath.'] },
+      { l: ['Specify', 'Spec'], ic: 'doc', d: ["A PRD with an answer key and a kill switch (a way to stop it).", 'PRD (product ka recipe card), answer key aur kill switch (ise rokne ka tareeka) ke saath.'] },
       { l: ['Build', 'Banaiye'], ic: 'tool', d: ['A thin slice that works end to end.', 'Patli slice jo shuru se ant tak chale.'] },
       { l: ['Break', 'Todiye'], ic: 'warn', d: ['Attack it: injection (hidden orders in the input), bad inputs, edge cases (odd, rare inputs).', 'Hamla kijiye: injection (input mein chhupe aadesh), bure inputs, kinaare ke cases (ajeeb, kam aane wale inputs).'] },
       { l: ['Measure', 'Naapiye'], ic: 'chart', d: ['Quality, cost and speed, reported together.', 'Quality, kharch aur raftaar, ek saath.'] },

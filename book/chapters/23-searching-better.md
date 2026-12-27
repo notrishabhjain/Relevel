@@ -69,7 +69,7 @@ Lakshmi had stayed. She asked what else was on the labels. Imran listed them: th
 
 Lakshmi repeated the last one. There were internal documents in the folder, such as the collections playbook and the staff handbook. What would have happened before, she asked, if a customer's question matched the handbook? Imran said the search would have found the handbook. She asked him to show how that was now stopped. A filter before the search, he said. A customer's request can see only chunks labelled for customers.
 
-It is like a library with a staff-only shelf. The customer is simply never sent to that shelf.
+The customer is simply never sent to that shelf.
 
 She nodded. Anaya had not seen that look on her before. It was not quite approval. It was the look of someone who has found a firm floor. For the first time, a tool in the building did what Lakshmi had asked of every system for twenty years. It made the wrong thing impossible, not just unlikely.
 
@@ -81,7 +81,7 @@ Suppose the rule-keeper knows where a message came from before it decides. Then 
 
 One more technique was left. Imran described it and then put it off. A model can be allowed to run several searches by itself. It reads the results and rewrites its question. It uses the loop from Chapter 20. This is *agentic search*.
 
-It is like a helper sent on errands who keeps going back to the shelf. It can find better evidence. But it multiplies the cost, as that chapter showed. It brings the same risks too. He wrote it on the board under "later". That column had begun to look like a good place for many things.
+It can find better evidence. But it multiplies the cost, as that chapter showed. It brings the same risks too. He wrote it on the board under "later". That column had begun to look like a good place for many things.
 
 ## Summary
 

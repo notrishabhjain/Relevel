@@ -51,7 +51,7 @@ Table: What the finder needed
 
 ## Three for a drive
 
-The benchmark was a set of sixty cases. Anaya had built it over a weekend. A **benchmark** is a fixed set of cases with the right answers. It is like a practice paper with the answers at the back. You use it to compare options fairly on the same task. It was not the answer key.
+The benchmark was a set of sixty cases. Anaya had built it over a weekend. A **benchmark** is a fixed set of cases with the right answers. You use it to compare options fairly on the same task. It was not the answer key.
 
 It was drawn from the answer key. It was built on purpose to be hard in the ways that mattered. There were twenty English messages, twenty in Hinglish and ten in Devanagari. The last ten were the kinds a lazy test would never include. Some messages had no answer at all. Some were unclear. Some had an injected instruction (a hidden order slipped into the text).
 
@@ -59,7 +59,7 @@ It was drawn from the answer key. It was built on purpose to be hard in the ways
 A benchmark is a measuring tape. A tape made from easy cases gives easy answers. A product manager challenges the test set before the score. Anaya asked if her benchmark would catch the failure she feared most. Then she made sure that it would.
 :::
 
-They ran three models through it. Each time they changed only the model. The instructions and the cases stayed the same. That matters. Say you change the model and the instructions together, and the score goes up. Nobody can say which one helped. It is like changing the bat and the batsman together.
+They ran three models through it. Each time they changed only the model. The instructions and the cases stayed the same. That matters. Say you change the model and the instructions together, and the score goes up. Nobody can say which one helped.
 
 Table: Three models on sixty cases
 | | Model A | Model B | Model C |
@@ -80,7 +80,7 @@ The numbers pointed to a method the team already knew. **Routing** sends each re
 
 Anaya tried it on the benchmark. Together, the two found ninety-three in a hundred overall. They found eighty-nine in a hundred in Hinglish. The typical time was 0.17 seconds, at about four paise a message. It was not as good as Model C. But it met the specification, and it was allowed.
 
-Then she did something Imran had taught her. She turned the decision into a piece of paper. A **model selection card** is a short, versioned page. It is like the card at the end of a hospital bed. It records the task, the quality target, the limits on data, speed and cost, the options tried, the evidence and the fallback (the plan if it breaks).
+Then she did something Imran had taught her. She turned the decision into a piece of paper. A **model selection card** is a short, versioned page. It records the task, the quality target, the limits on data, speed and cost, the options tried, the evidence and the fallback (the plan if it breaks).
 
 A reviewer can then see exactly why a model was chosen. Hers fitted on one page. At the bottom she filled in the fallback line: rules-only safe mode, as in the specification.
 
@@ -114,7 +114,7 @@ For the session history, Anaya paused at the cell for what must never be injecte
 
 The last matter was a quiet one. When the guard hid a detail, it wrote down why. Every record carried the message's number. It carried the part of the guard that made the decision, and the version of that part. Anyone could look later and trace the decision to its source. That means the code that made it, and the instructions in force at the time.
 
-This is **provenance**. It is the paper trail that says where something came from. Think of the bill and the warranty card that come with a phone.
+This is **provenance**. It is the paper trail that says where something came from.
 
 It mattered more than she had expected. A citation helps only if the reader can reach the evidence. And a decision you cannot reproduce cannot be defended. In September, Lakshmi asked why a certain name had been hidden on a Tuesday in August. Anaya found the answer in forty seconds. She did not mention that nobody had asked before.
 

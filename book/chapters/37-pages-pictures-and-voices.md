@@ -32,7 +32,7 @@ Anaya knew this spoken number. She had put it in the answer key in June, as a ro
 
 Imran began with an object. Photograph a railway timetable, he said. Then read it down the telephone to a friend. Words only, in order. The friend hears every station and every time. Still, the friend does not know when the train leaves. The meaning was in the columns. The reader skipped straight over them.
 
-That is the first lesson of anything **multimodal**. The word means a system that takes in more than plain text. It takes in pages, pictures, tables and speech. It is like a person who reads, looks and listens. A PDF is not a text file. It is a page. It has layout, columns, headings and images. It also has information hidden behind what you see.
+That is the first lesson of anything **multimodal**. The word means a system that takes in more than plain text. It takes in pages, pictures, tables and speech. A PDF is not a text file. It is a page. It has layout, columns, headings and images. It also has information hidden behind what you see.
 
 Pull out only the words, and you silently throw away most of the structure. So a system built for this must change what it means by evidence. It must also change how it points back to it.
 
@@ -52,7 +52,7 @@ Anaya added a rule to the specification. If a card photograph is blurred or part
 
 ## A picture the model makes
 
-That week Mr. Bhatia asked for something new. The marketing team wanted the model to make a Diwali banner, not only read a photograph. Imran explained how such a model works. Most image and video models are a **diffusion model**. It starts from random noise and clears it a little at a time, guided by the words you give it. It is like tuning an old radio: first static, then the song comes through a little more with each turn.
+That week Mr. Bhatia asked for something new. The marketing team wanted the model to make a Diwali banner, not only read a photograph. Imran explained how such a model works. Most image and video models are a **diffusion model**. It starts from random noise and clears it a little at a time, guided by the words you give it.
 
 Lakshmi asked the question she always asked. How would they know it was safe to use? Anaya wrote four lines for the specification. The provider must say what the model was trained on, and stand behind its use for business. No real person's face or voice unless that person has agreed in writing. Every realistic image carries a visible label and Content Credentials. A person checks each image before it goes out, word by word, because text inside a picture can still come out wrong, above all in Hindi.
 
@@ -60,7 +60,7 @@ Mr. Bhatia said the banner was meant to save time. Imran said it would, once the
 
 ## The voice
 
-A voice note was a different problem. A system that hears is never one model. It is a chain. It is like a relay race with many runners. Imran drew it on the board, link by link.
+A voice note was a different problem. A system that hears is never one model. It is a chain. Imran drew it on the board, link by link.
 
 Table: The voice pipeline
 | Stage | What it does | How meaning can change |
@@ -84,7 +84,7 @@ Anaya asked what would happen if the customer said "do hazaar". That is not a ru
 
 Anaya raised one more matter, almost as an afterthought. A recording of a customer ringing the call centre might also hold the agent's voice. So whose words were whose?
 
-Working out who said what is called **speaker attribution**. It is like writing a name beside each line of a play script. It sounds like a technical detail. It behaves like a privacy decision. It decides whose words are kept, for how long, and under whose name. And what if two people talk at once? She wrote three questions beside it for Lakshmi. Who is named? How long is the transcript kept? What happens when voices overlap?
+Working out who said what is called **speaker attribution**. It sounds like a technical detail. It behaves like a privacy decision. It decides whose words are kept, for how long, and under whose name. And what if two people talk at once? She wrote three questions beside it for Lakshmi. Who is named? How long is the transcript kept? What happens when voices overlap?
 
 ## Counting the time
 
@@ -101,7 +101,7 @@ Table: Time per stage for the nine-second note
 | The guard | 0.15 seconds |
 | The model, if needed | About a second |
 
-His rule was simple. Do not speed up the fastest part while the person is waiting on a different one. It is like polishing the front door while the queue is stuck at the turnstile. The transcription was where the time went.
+His rule was simple. Do not speed up the fastest part while the person is waiting on a different one. The transcription was where the time went.
 
 They needed a number for the hearing itself. Imran used an old one, the word error rate. Take the words she really said. Count the ones the machine got wrong, missed or added. Divide. The woman from Kolhapur had spoken twenty-two words, and three came out wrong. That is fourteen in a hundred.
 
@@ -109,7 +109,7 @@ It sounded fair until Farah pointed at which three. Two of them were digits. So 
 
 ## A test that finds the broken link
 
-The last matter was the one Anaya cared about most. How do you know it worked? A test set made only of text would hide every failure in the pictures and the sound. It is like a school exam that tests only reading and never listening.
+The last matter was the one Anaya cared about most. How do you know it worked? A test set made only of text would hide every failure in the pictures and the sound.
 
 So she built a new grid. It had five text cases, five photographs and tables, and five voice notes. Each group held its hardest example: a poor scan, a noisy recording, and a note in several languages. She scored each case three ways. Was the evidence read correctly? Was the detail extracted correctly? Did the task succeed from start to finish?
 

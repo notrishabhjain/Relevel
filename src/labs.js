@@ -50,7 +50,7 @@ const LABS={};
 LABS.tokenizer={title:'The receipt, read live',k:'lab 1.1',
   note:'A close approximation of how models split text. The exact boundaries vary by model; the ratio does not. Notice which words survive whole and which shatter — and try a sentence in a second language.',
   render(el){
-    const ta=h('textarea',{rows:3,'aria-label':'Text to count'},'The reimbursement of approved claim amounts shall be effected within sixty days.');
+    const ta=h('textarea',{rows:3,'aria-label':'Text to count'},'If the same bill is paid twice, the second payment is credited within 7 working days.');
     const viz=h('div',{class:'toks'}), out=h('div');
     const rate=h('input',{type:'number',value:'0.20',step:'0.05',min:'0'});
     const rout=h('input',{type:'number',value:'0.60',step:'0.05',min:'0'});
@@ -168,11 +168,11 @@ LABS.temperature={title:'The variety dial',k:'lab 2.1',
 /* A back-reference anywhere near the opening of a chunk means the chunk depends on
    text that may no longer travel with it. Tested against the opening clause only — a back-reference later in a chunk
    usually has its antecedent inside the same chunk. */
-const ORPHAN=/(the aforesaid|the foregoing|notwithstanding|in continuation|as stated above|the same shall|thereof|therein|hereinabove|said (amount|limit|clause|section)|such (cases|requests|amount)|accordingly|as mentioned)/i;
+const ORPHAN=/(the aforesaid|the above|the foregoing|notwithstanding|in continuation|as stated above|the same shall|thereof|therein|hereinabove|said (amount|limit|clause|section)|such (cases|requests|amount)|accordingly|as mentioned)/i;
 LABS.chunker={title:'Scissors, with a damage report',k:'lab 3.1',
   note:'Paste your own document. The orphan test flags chunks opening with a back-reference; the boundary test flags chunks that begin or end mid-sentence. These are the two injuries Chapter 3 asks you to hunt by hand.',
   render(el){
-    const DEF=`4.1 Reimbursement of Travel Expenses. Employees shall be reimbursed for expenses incurred during authorised business travel. The maximum claimable amount for domestic travel is INR 25,000 per trip.\n\n4.2 Exceptions. Notwithstanding the foregoing, the aforesaid limit shall not apply where prior written approval has been obtained from the Head of Department. In such cases the limit shall be INR 60,000.\n\n4.3 Timelines. Disbursement of approved claim amounts shall be effected within sixty days of submission of a complete claim. Incomplete claims shall be returned within ten working days.\n\n5.1 Equipment. Requests for equipment exceeding INR 40,000 require procurement review. Such requests shall be submitted through the standard requisition form.`;
+    const DEF=`6. Duplicate payments. If the same bill is paid twice, the second payment is credited to the registered account within 7 working days. The above does not apply to the payments described in clause 9.\n\n9. Payments to a government utility. Money already passed to a government utility cannot be reversed by Sahaj. The customer must apply to the utility for reimbursement.\n\n12. Approval and payment of refunds. A refund request is checked by the support team within 10 working days. Requests above ₹10,000 are also checked by the finance team. The aforesaid amount shall be disbursed within 60 days of approval.\n\n14. How to ask for a refund. A refund request needs the order number, the date of payment and form RF-2. No identity number is needed.`;
     const ta=h('textarea',{rows:6,'aria-label':'Document to split'},DEF);
     const mode=h('select',{},[h('option',{value:'fixed'},'Fixed size'),
       h('option',{value:'semantic'},'Semantic (split on structure)')]);
@@ -280,11 +280,11 @@ LABS.meaningmap={title:'Meaning as geometry',k:'lab 5.1',
 
 /* ---------------- 6. Precision / recall dial ---------------- */
 const TOYQ=[
-  {q:'reimbursement timeline',rel:[2,7]},{q:'travel limit',rel:[0]},
-  {q:'approval exception',rel:[1]},{q:'equipment threshold',rel:[9]},
-  {q:'incomplete claim handling',rel:[7]},{q:'who approves overruns',rel:[1,3]},
-  {q:'when do I get money back',rel:[2]},{q:'procurement review trigger',rel:[9]},
-  {q:'notice for cancellation',rel:[5]}
+  {q:'refund timeline',rel:[2,7]},{q:'late fee amount',rel:[0]},
+  {q:'government utility',rel:[1]},{q:'finance check limit',rel:[9]},
+  {q:'failed payment',rel:[7]},{q:'who decides on a late fee',rel:[1,3]},
+  {q:'when do I get money back',rel:[2]},{q:'form for a refund',rel:[9]},
+  {q:'service cancelled',rel:[5]}
 ];
 // simulated ranking: correct chunks appear at varying depths
 const RANKS=[[1,4],[1],[2],[3],[6],[1,8],[4],[2],[7]];
@@ -381,24 +381,24 @@ LABS.agentloop={title:'Step through the loop',k:'lab 9.1',
       const steps=[]; let status='ok',tokens=0,base=420;
       const push=(s,t,d)=>{tokens+=base+steps.length*180;steps.push([s,t,d]);};
       if(vague.checked){
-        push('1','get_exchange_rate({"frm":"equipment","to":"INR"})','→ {"rate": null}');
-        push('2','get_exchange_rate({"frm":"USD","to":"policy"})','→ {"rate": null}');
-        push('3','final','"I was unable to determine the limit."');
+        push('1','find_order({"number":"electricity"})','→ {"order": null}');
+        push('2','find_order({"number":"late fee"})','→ {"order": null}');
+        push('3','final','"I was unable to find the late fee."');
         status='wrong-tool';
       } else if(fail.checked){
-        push('1','get_exchange_rate({"frm":"USD","to":"INR"})','→ {"error":"service unavailable"}');
-        push('2','get_policy_limit({"category":"equipment"})','→ {"limit": 60000}');
-        push('3','final','"USD 300 is approximately INR 26,460 — within the INR 60,000 limit."');
+        push('1','find_order({"number":"482915530276"})','→ {"error":"service unavailable"}');
+        push('2','get_late_fee({"bill_type":"electricity"})','→ {"fee": 150}');
+        push('3','final','"The bill was ₹1,100, so the total with the late fee is ₹1,250."');
         status='narrated';
       } else if(nobudget.checked){
         for(let i=1;i<=12;i++)
-          push(String(i),'get_policy_limit({"category":"interstellar travel"})','→ {"limit": null}');
+          push(String(i),'get_late_fee({"bill_type":"cinema ticket"})','→ {"fee": null}');
         push('…','budget would have stopped this at step 5','runaway');
         status='runaway';
       } else {
-        push('1','get_exchange_rate({"frm":"USD","to":"INR"})','→ {"rate": 88.2}');
-        push('2','get_policy_limit({"category":"equipment"})','→ {"limit": 60000}');
-        push('3','final','"USD 300 = INR 26,460, within the INR 60,000 equipment limit."');
+        push('1','find_order({"number":"482915530276"})','→ {"bill_type": "electricity", "amount": 1240}');
+        push('2','get_late_fee({"bill_type":"electricity"})','→ {"fee": 150}');
+        push('3','final','"The bill is ₹1,240 and the late fee is ₹150, so the total is ₹1,390."');
       }
       trace.innerHTML='';
       steps.forEach(([s,t,d])=>trace.appendChild(
@@ -498,7 +498,7 @@ LABS.cache={title:'Stable first, volatile last',k:'lab 10.2',
 LABS.reasoning={title:'What thought costs',k:'lab 11.1',
   note:'Two task types, two settings. The asymmetry is the entire chapter: on lookups you pay several times over for nothing, and on multi-step work you occasionally buy the only correct answer available.',
   render(el){
-    const task=h('select',{},[h('option',{value:'lookup'},'Lookup — "what is the travel limit?"'),
+    const task=h('select',{},[h('option',{value:'lookup'},'Lookup — "what is the late fee?"'),
       h('option',{value:'multi'},'Multi-step — eligibility across three conditions'),
       h('option',{value:'bad'},'Multi-step, but retrieval returned the wrong chunk')]);
     const eff=h('select',{},[h('option',{value:'off'},'Fast model, no reasoning'),
@@ -536,12 +536,12 @@ LABS.fusion={title:'Two scoreboards, one list',k:'lab 12.1',
   render(el){
     const qsel=h('select',{},[
       h('option',{value:'syn'},'Synonym query — "when do I get my money back?"'),
-      h('option',{value:'exact'},'Exact string — "clause 4.2"'),
-      h('option',{value:'plain'},'Plain language — "can my boss approve more?"')]);
+      h('option',{value:'exact'},'Exact string — "clause 9.1"'),
+      h('option',{value:'plain'},'Plain language — "can you return what I paid the electricity board?"')]);
     const out=h('div');
-    const DOCS=['4.1 travel limit INR 25,000','4.2 exception: HoD written approval, INR 60,000',
-      '4.3 disbursement of approved amounts within sixty days','4.3b incomplete claims returned in ten days',
-      '5.1 equipment over INR 40,000 needs procurement review','2.1 definitions and interpretation'];
+    const DOCS=['4.1 late fee of ₹150 after the due date','9.1 money passed to a government utility cannot be reversed',
+      '6.2 second payment credited within 7 working days','8.1 failed payment reversed within 5 working days',
+      '12.2 requests above ₹10,000 checked by finance','2.1 words used in this policy'];
     const R={syn:{sem:[2,3,0,1,4,5],key:[5,0,4,1,3,2]},
              exact:{sem:[0,5,1,2,4,3],key:[1,0,5,2,3,4]},
              plain:{sem:[1,0,4,2,5,3],key:[5,4,0,1,2,3]}};

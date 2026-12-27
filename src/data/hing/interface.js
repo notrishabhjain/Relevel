@@ -770,8 +770,6 @@ Object.assign(window.HING = window.HING || {}, {
     "Kai baithak",
   "Two numbers for the wait: TTFT and TPOT":
     "Intezaar ke do number: TTFT aur TPOT",
-  "Streaming splits one wait into two parts, and each part has its own name. Teams that run models measure both.":
-    "Streaming ek intezaar ko do hisson mein baant deta hai, aur har hisse ka apna naam hai. Models chalane wali teams dono ko naapti hain.",
   "<strong>TTFT (time to first token).</strong> How long until the first word arrives. The model must first read your whole prompt. This reading step is called <em>prefill</em>. So a longer prompt means a longer TTFT.":
     "<strong>TTFT (time to first token).</strong> Pehla shabd aane mein kitna samay lagta hai. Model ko pehle aapka poora prompt padhna padta hai. Is padhne wale kadam ko <em>prefill</em> kehte hain. Isliye lamba prompt, lamba TTFT.",
   "<strong>TPOT (time per output token).</strong> The average gap between one word and the next, once words start to flow. This writing step is called <em>decode</em>. Some tools call the same idea ITL (inter-token latency).":
@@ -792,8 +790,6 @@ Object.assign(window.HING = window.HING || {}, {
     "TTFT, TPOT aur ITL ke naam NVIDIA NIM aur vLLM ki benchmarking guides se liye gaye hain. Chunked prefill Sarathi-Serve paper (Agrawal aur saathi, 2024, arXiv:2403.02310) se aaya hai. Tools in numbers ka ausat thode alag tareeke se nikaalte hain, isliye apne tool ki definition padhiye.",
   "One try or every try: pass@k and pass^k":
     "Ek koshish ya har koshish: pass@k aur pass^k",
-  "A model or an agent does not give the same answer every time. So you often run each test case several times. There are two ways to score those runs, and they answer different questions.":
-    "Model ya agent har baar ek hi jawaab nahi deta. Isliye aap aksar har test case kai baar chalate hain. Un runs ko score karne ke do tareeke hain, aur dono alag sawaalon ka jawaab dete hain.",
   "<strong>pass@k.</strong> Did at least one of k tries succeed? Use it when one good answer is enough, for example when a person picks the best of three drafts.":
     "<strong>pass@k.</strong> Kya k koshishon mein se kam se kam ek safal hui? Ise tab use kijiye jab ek achha jawaab kaafi ho, jaise jab koi insaan teen drafts mein se sabse achha chunta hai.",
   "<strong>pass^k</strong> (say “pass hat k”). Did all k tries succeed? Use it when every user must get it right every time, for example an agent that files a refund.":
@@ -814,16 +810,12 @@ Object.assign(window.HING = window.HING || {}, {
     "pass^k τ-bench paper (arXiv:2406.12045) se aata hai. Anthropic ki engineering guide “Demystifying evals for AI agents” samjhati hai ki kab kaunsa use karein. 75% aur 80% ke udaharan is course ka apna hisaab hain.",
   "Cost per successful answer":
     "Cost per successful answer (har safal jawaab ka kharcha)",
-  "Cost per query counts every call. But a call that fails and must run again buys nothing. So also track the <strong>cost per successful answer</strong>: the cost of one try, divided by the share of tries that work.":
-    "Cost per query har call ko ginta hai. Par jo call fail ho aur dobara chalani pade, woh kuch nahi khareedti. Isliye <strong>cost per successful answer</strong> bhi track kijiye: ek koshish ka kharcha, bhaag safal koshishon ka hissa.",
   "The second model looks cheaper per try. Per good answer, the two cost the same. And the cheaper one makes more users wait for a retry.":
     "Doosra model har koshish par sasta dikhta hai. Har achhe jawaab par dono ka kharcha barabar hai. Aur sasta wala zyada users ko retry ka intezaar karwata hai.",
   "Cache prices changed in 2026, so check them each time. On Anthropic’s API, writing a prompt to the cache costs more than normal input: 1.25 times for a five-minute cache, or 2 times for a one-hour cache. Reading it back costs a tenth, and less on the newest models. On OpenAI’s API, from GPT-5.6, writing to the cache is charged too. An old rule like “cached input is half price” is now wrong.":
     "Cache ke daam 2026 mein badle, isliye har baar jaanchiye. Anthropic ke API par, prompt ko cache mein likhna normal input se mehenga hai: paanch minute ke cache ke liye 1.25 guna, ya ek ghante ke cache ke liye 2 guna. Wapas padhne ka kharcha dasvaan hissa hai, aur naye models par isse bhi kam. OpenAI ke API par, GPT-5.6 se, cache mein likhne ka bhi paisa lagta hai. “Cached input aadhe daam par” jaisa purana niyam ab galat hai.",
   "Agents add one more cost: the loop. An agent that retries a tool again and again can spend a month’s budget in an hour. Give every agent a hard cap on steps and on spend for each task. Stop it when it reaches the cap.":
     "Agents ek aur kharcha jodte hain: loop. Jo agent ek tool ko baar baar retry karta hai, woh ek ghante mein mahine ka budget kharch kar sakta hai. Har agent ko har task ke liye steps aur kharche ki pakki seema (cap) dijiye. Seema par pahunchte hi use rok dijiye.",
-  "Set budgets in three stages, like learning to ride a cycle. <strong>Crawl:</strong> a small daily cap, and a person reads every bill. <strong>Walk:</strong> a cap for each team and each feature, with an alert at 80%. <strong>Run:</strong> costs split by feature and by customer, and checked against value every week.":
-    "Budget teen charanon mein tay kijiye, jaise cycle chalana seekhna. <strong>Crawl:</strong> chhoti rozana seema, aur ek insaan har bill padhta hai. <strong>Walk:</strong> har team aur har feature ki seema, 80% par alert ke saath. <strong>Run:</strong> kharcha feature aur customer ke hisaab se baanta hua, aur har hafte value se milaya hua.",
   "To split costs by feature, many finance teams use one shared format for bills, the <strong>FOCUS billing format</strong> from the FinOps Foundation. Version 1.4 is current. Today AI calls appear in it like any other line on the bill. Version 1.5, planned for December 2026, is meant to add model names and token counts.":
     "Kharche ko feature ke hisaab se baantne ke liye kai finance teams ek saajha bill dhaancha use karti hain, FinOps Foundation ka <strong>FOCUS billing format</strong>. Version 1.4 abhi ka hai. Aaj AI calls usmein bill ki kisi bhi aur line jaisi dikhti hain. Version 1.5, jo December 2026 ke liye planned hai, model ke naam aur token counts jodne ke liye hai.",
   "Your working":
@@ -872,10 +864,6 @@ Object.assign(window.HING = window.HING || {}, {
     "EU ki taareekhein: EU AI Act Service Desk ki timeline, aur EUR-Lex par Regulation (EU) 2026/1744. Standards: ISO/IEC 42001 aur 42005 ke iso.org pages. India: guidelines par PIB ki 5 November 2025 ki release, aur RBI ki 13 August 2025 ki FREE-AI report. Niyam badalte hain, isliye interview se pehle har taareekh official source se milaiye, aur sirf wahi kahiye jo aapne jaancha.",
   "Standards, and India’s own guidance":
     "Standards, aur India ka apna margdarshan",
-  "Buyers often ask for a standard, not a law. Two ISO standards come up again and again.":
-    "Khareedne wale aksar kaanoon nahi, standard maangte hain. Do ISO standards baar baar saamne aate hain.",
-  "<strong>ISO/IEC 42001</strong> (2023), the <strong>AI management system standard (ISO 42001)</strong>. It sets out how an organisation runs its AI work: roles, risks, checks and steady improvement. An organisation can be certified against it, like a quality certificate.":
-    "<strong>ISO/IEC 42001</strong> (2023), <strong>AI management system standard (ISO 42001)</strong>. Yeh batata hai ki ek sanstha apna AI kaam kaise chalaye: bhoomikayein, khatre, jaanch aur lagatar sudhaar. Sanstha iske against certify ho sakti hai, jaise quality certificate.",
   "<strong>ISO/IEC 42005</strong> (2025), the <strong>AI impact assessment standard (ISO 42005)</strong>. It guides you to judge what one AI system could do to people and to society. It is guidance only, so nobody is certified against it.":
     "<strong>ISO/IEC 42005</strong> (2025), <strong>AI impact assessment standard (ISO 42005)</strong>. Yeh margdarshan deta hai ki ek AI system logon aur samaaj par kya asar daal sakta hai, ise kaise aankein. Yeh sirf margdarshan hai, isliye iske against koi certify nahi hota.",
   "India has chosen guidance first. In November 2025, MeitY published the <strong>India AI Governance Guidelines</strong>. They set out seven principles, starting with “Trust is the Foundation” and “People First”. They are not a law, and they favour voluntary steps such as standards and audits. Binding duties still come from laws such as the DPDP Act and the IT Act, and from sector regulators.":
@@ -894,10 +882,6 @@ Object.assign(window.HING = window.HING || {}, {
     "Jo zaroori hai aur jo apeksha hai, unhe alag rakhiye. Dono project plan ko aakaar dete hain.",
   "When the eval stops teaching you":
     "Jab eval sikhana band kar de",
-  "A test the whole class scores full marks on no longer tells you who is better. Evals (your sets of test cases) have the same problem. When your system passes nearly every case, the eval stops giving you new information. This is called <strong>eval saturation</strong>.":
-    "Jis test mein poori class ko poore number milte hain, woh ab nahi batata ki kaun behtar hai. Evals (aapke test cases ke set) ki bhi yahi samasya hai. Jab aapka system lagbhag har case pass kar leta hai, eval naya kuch batana band kar deta hai. Ise <strong>eval saturation</strong> kehte hain.",
-  "Do not delete a saturated eval. Move its cases into your regression suite (the checks every release must pass), where a score near 100% is exactly what you want. Then write new, harder cases for the capability eval, so it starts low again and has room to show progress.":
-    "Saturated eval ko mitaiye mat. Uske cases ko apne regression suite (woh checks jo har release ko pass karne hote hain) mein daaliye, jahan 100% ke paas ka score bilkul wahi hai jo aap chahte hain. Phir capability eval ke liye naye, mushkil cases likhiye, taaki woh phir neeche se shuru ho aur progress dikhane ki jagah ho.",
   "Kind of eval":
     "Eval ka prakaar",
   "Score you want":
@@ -920,8 +904,6 @@ Object.assign(window.HING = window.HING || {}, {
     "Aap kya rakhenge, aur kya jodenge",
   "Your answer key now scores 99% on every release, and the last three changes all scored the same. A teammate says “evals are done”. What do you do with the answer key, and what do you add?":
     "Aapki answer key ab har release par 99% score karti hai, aur pichhle teen badlaavon ka score bhi wahi raha. Ek saathi kehte hain “evals ho gaye”. Aap answer key ka kya karenge, aur kya jodenge?",
-  "The answer key is saturated, so it can no longer tell a good change from a bad one. Keep it as a regression suite, so a release that drops below about 99% is stopped. Then write new cases from real failures, such as your error-analysis piles from Chapter 14.5, so the capability eval starts low again. Also check pass^k on the hardest cases.":
-    "Answer key saturated hai, isliye ab woh achhe aur bure badlaav mein farq nahi bata sakti. Ise regression suite ki tarah rakhiye, taaki lagbhag 99% se neeche girne wali release ruk jaaye. Phir asli failures se naye cases likhiye, jaise Chapter 14.5 ke aapke error-analysis ke dher, taaki capability eval phir neeche se shuru ho. Sabse mushkil cases par pass^k bhi jaanchiye.",
   "A flat score is a signal to write harder cases, not a sign that the work is finished.":
     "Sapaat score mushkil cases likhne ka sanket hai, kaam khatam hone ka nahi.",
   "The split between capability evals and regression evals, and the idea of saturation, follow Anthropic’s engineering guide “Demystifying evals for AI agents”.":
@@ -1052,8 +1034,6 @@ Object.assign(window.HING = window.HING || {}, {
     "Ek message jo aap kisi aur user ko bhejte hain",
   "Which commit message will help you most a month from now?":
     "Ek mahine baad kaunsa commit message aapki sabse zyada madad karega?",
-  "A good message says what changed. Then the history reads like a diary you can search.":
-    "Achha message batata hai ki kya badla. Tab history ek aisi diary ki tarah padhi jaati hai jismein aap dhoondh sakte hain.",
   "update":
     "update",
   "asdf":
@@ -1100,8 +1080,6 @@ Object.assign(window.HING = window.HING || {}, {
     "Is course ke Connect page par, kabhi bhi repository mein nahi",
   "What does the cell address C5 mean?":
     "Cell address C5 ka kya matlab hai?",
-  "Columns have letters and rows have numbers, like a seat number in a cinema.":
-    "Columns ke akshar hote hain aur rows ke number, jaise cinema mein seat number.",
   "Row C, column 5":
     "Row C, column 5",
   "The fifth sheet in the file":
@@ -1202,8 +1180,6 @@ Object.assign(window.HING = window.HING || {}, {
     "Ek error",
   "message = {\"role\": \"user\", \"content\": \"Hi\"}. What does message[\"role\"] give?":
     "message = {\"role\": \"user\", \"content\": \"Hi\"}. message[\"role\"] kya deta hai?",
-  "A dictionary is looked up by its label, like a phone book. The label role holds user.":
-    "Dictionary ko uske label se dekha jaata hai, jaise phone book. role label mein user hai.",
   "Hi":
     "Hi",
   "role":
@@ -1246,8 +1222,6 @@ Object.assign(window.HING = window.HING || {}, {
     "Upar ke cells pehle chalaiye, ya spelling jaanchiye",
   "Why do the spaces at the start of a line matter in Python?":
     "Python mein line ki shuruaat ke spaces kyun maayne rakhte hain?",
-  "Lines pushed in under a for or an if belong to it, like a list under its heading.":
-    "for ya if ke neeche andar dhakeli gayi lines usi ki hoti hain, jaise heading ke neeche list.",
   "They tell Python which lines belong to a for, an if or a def":
     "Yeh Python ko batate hain ki kaunsi lines for, if ya def ki hain",
   "They make the code run faster":
@@ -1860,8 +1834,6 @@ Object.assign(window.HING = window.HING || {}, {
     "Model ki release date",
   "Why do AI roadmap items especially need a kill criterion?":
     "AI roadmap items ko khaas taur par kill criterion kyun chahiye?",
-  "Agree in advance what score would make you stop, like agreeing when to turn back on a trip.":
-    "Pehle se tay kijiye ki kaunsa score aapko rokega, jaise yatra par lautne ka samay pehle tay karna.",
   "Because AI work is always quick":
     "Kyunki AI kaam hamesha jaldi hota hai",
   "Because you may learn the model cannot reach the needed quality, and must stop early":
@@ -2008,8 +1980,6 @@ Object.assign(window.HING = window.HING || {}, {
     "Provider ke beche models ki list",
   "What is the difference between training and what you put in a prompt?":
     "Training aur prompt mein daali cheez mein kya farq hai?",
-  "The model does not learn from your prompt. It forgets it, like a goldfish.":
-    "Model aapke prompt se nahi seekhta. Woh use bhool jaata hai, goldfish ki tarah.",
   "There is no difference":
     "Koi farq nahi",
   "Training changes the model for everyone; a prompt shapes one answer and is then forgotten":
@@ -2154,8 +2124,6 @@ Object.assign(window.HING = window.HING || {}, {
     "Acquisition par kharch karne se pehle retention theek kijiye.",
   "It fixes retention":
     "Isse retention theek ho jaata hai",
-  "You lose people faster, like pouring water into a bucket with a hole":
-    "Aap log aur tezi se khote hain, jaise chhed wali baalti mein paani daalna",
   "It always grows revenue":
     "Isse revenue hamesha badhta hai",
   "It makes activation faster":
@@ -2546,8 +2514,6 @@ Object.assign(window.HING = window.HING || {}, {
     "Model se sirf khud ko grade karwaiye",
   "Who owns the AI feature when it breaks in production?":
     "Production mein AI feature tootne par uska maalik kaun hai?",
-  "Ready to run means owned, like a shopkeeper who answers when the shutter jams.":
-    "Chalne ke liye taiyaar ka matlab hai kisi ka hona, jaise dukaandaar jo shutter atakne par jawaab deta hai.",
   "Whoever wrote the prompt last year":
     "Jisne pichhle saal prompt likha",
   "The users":
@@ -2958,8 +2924,6 @@ Object.assign(window.HING = window.HING || {}, {
     "Course model se Python ki kuch lines mein baat karta hai. Isliye pehle aap unhe padhna seekhte hain. Paanch chhote roop hain, yaad karne ko kuch nahi. Phir aap apna pehla asli message bhejte hain aur uska bill padhte hain.",
   "A system prompt that stops the model from making things up. You test it on one trick question.":
     "Ek system prompt jo model ko baatein banane se rokta hai. Aap use ek chaalaak sawaal par jaanchte hain.",
-  "Your first call raises a question. The model starts from zero each time, so how does a chat remember? You find out. Then you use the answer to give the model standing instructions, like rules on a shop wall.":
-    "Aapki pehli call ek sawaal uthati hai. Model har baar zero se shuru karta hai, to chat ko yaad kaise rehta hai? Aap pata lagate hain. Phir us jawaab se model ko sthaayi instructions dete hain, jaise dukaan ki deewar par lage niyam.",
   "Instructions only help if you can tell whether they worked. So you build a small answer key, like a teacher’s key for a test. Then you use it on the job a model does most: sorting messages into kinds.":
     "Instructions tabhi kaam aate hain jab aap bata sakein ki woh chale ya nahi. Isliye aap ek chhoti answer key banate hain, jaise teacher ki test ki key. Phir use us kaam par lagate hain jo model sabse zyada karta hai: messages ko kism ke hisaab se chhaantna.",
   "Owning the evaluation is the strongest sign in a product interview. An answer key you made by hand is the smallest honest version.":
@@ -3090,8 +3054,6 @@ Object.assign(window.HING = window.HING || {}, {
     "Chapters ka kram",
   "Before this":
     "Isse pehle",
-  "In this chapter":
-    "Is chapter mein",
   "If any of these are unfamiliar, review them first. It saves time.":
     "Inmein se koi cheez nayi lage, toh pehle use dohra lijiye. Isse samay bachta hai.",
   "It also refers back to":
@@ -3186,10 +3148,31 @@ Object.assign(window.HING = window.HING || {}, {
     "Account mein save nahi ho paya: kholiye",
   "Learn AI from both sides: the product (what to build, and why) and the project (how to deliver it safely, on time and within the rules).":
     "AI ko dono taraf se seekhiye: product (kya banana hai, aur kyun) aur project (use surakshit, samay par aur niyamon ke andar kaise deliver karna hai).",
-  "This course teaches AI from two sides, and both count the same. The product side: what to build, and why. The project side: how to deliver it safely, on time and within the rules. To add AI to a real product, you need both.":
-    "Yeh course AI ko do taraf se sikhata hai, aur dono barabar hain. Product wali taraf: kya banana hai, aur kyun. Project wali taraf: use surakshit, samay par aur niyamon ke andar kaise deliver karna hai. Kisi asli product mein AI jodne ke liye dono chahiye.",
   "Delivery & Governance only":
     "Sirf Delivery & Governance",
   "What to study now":
     "Abhi kya padhna hai",
+});
+/* the thread and the one company (Dec 2026) */
+Object.assign(window.HING, {
+  "This example is about Theme Finder, the tool that reads the cleaned chats each week and reports the complaints. Your own answer is about the guard.": "Yeh example Theme Finder ke baare mein hai, yaani woh tool jo har hafte saaf ki hui chats padhkar complaints batata hai. Aapka apna jawaab guard ke baare mein hai.",
+  "How this chapter follows": "Yeh chapter pichhle se kaise juda hai",
+  "Where you are": "Aap kahan hain",
+  "What you do now": "Ab aap kya karenge",
+  "What comes next, and why": "Aage kya hai, aur kyun",
+  "So the next chapter is": "Isliye agla chapter hai",
+  "By the end you can": "Is chapter ke baad aap yeh kar sakenge",
+  "One company, one support chat": "Ek company, ek support chat",
+  "Every example in this course comes from one place: the support chat of Sahaj, a made-up company in Pune that collects bill and loan payments. Three tools work around that chat. You will meet all three, and you build one of them.": "Is course ka har example ek hi jagah se aata hai: Sahaj ki support chat se. Sahaj Pune ki ek kaalpanik company hai jo bill aur loan ke payments leti hai. Us chat ke aas-paas teen tools kaam karte hain. Aap teeno se milenge, aur ek khud banayenge.",
+  "The help assistant": "Help assistant",
+  "It answers customers from Sahaj’s own policy documents, such as the late-fee rules. You take it apart to learn how AI products find facts and use them.": "Yeh Sahaj ki apni policies se customers ko jawaab deta hai, jaise late fee ke niyam. Ise khol kar aap seekhte hain ki AI products facts kaise dhoondhte aur istemaal karte hain.",
+  "It hides Aadhaar numbers, PANs and other private details before a message goes anywhere else. This is your project. Every project task adds one piece to it.": "Message kahin aur jaane se pehle yeh Aadhaar number, PAN aur doosri niji details chhupa deta hai. Yahi aapka project hai. Har project task ismein ek hissa jodta hai.",
+  "Theme Finder": "Theme Finder",
+  "Once a week it reads the cleaned messages and tells Farah, the support lead, what customers complain about most. It is the second example, used when a method needs to be seen twice.": "Hafte mein ek baar yeh saaf kiye hue messages padhta hai aur support lead Farah ko batata hai ki customers sabse zyada kis baat ki shikayat karte hain. Yeh doosra example hai, jab koi tareeka do baar dekhna zaroori ho.",
+  "A customer types a message": "Customer message likhta hai",
+  "The guard hides private details": "Guard niji details chhupata hai",
+  "The help assistant finds the policy and answers": "Help assistant policy dhoondhkar jawaab deta hai",
+  "The cleaned chat is saved": "Saaf ki hui chat save hoti hai",
+  "Theme Finder reports the week’s complaints": "Theme Finder hafte ki shikayatein batata hai",
+  "So a chapter about search or about pricing is never a new subject. It is about one step on this path.": "Isliye search ya pricing ka chapter koi naya vishay nahi hai. Woh isi raaste ke ek step ke baare mein hai."
 });

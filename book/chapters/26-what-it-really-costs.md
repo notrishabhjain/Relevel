@@ -106,7 +106,7 @@ Think of buying a lock. The price of the lock is only half the sum. You also nee
 
 She had priced the first half with care. She had no number for the second. What does it cost Sahaj when an identity number leaks? There would be an investigation and a notice. Perhaps a customer would leave. The regulator's attention too, if things went badly. She had no figures. She suspected nobody did.
 
-She told the director she would find out. Or she would find out that nobody knew, and say so. The director accepted that and put the cap back on her pen. Anaya added a line to the specification (the written plan for the tool). It went in the part about what was not yet known: what does a leak cost? Ask Lakshmi.
+She told the director she would find out. Or she would find out that nobody knew, and say so. The director accepted that and put the cap back on her pen. Anaya added a line to the specification. It went in the part about what was not yet known: what does a leak cost? Ask Lakshmi.
 
 ::: key What you can now say
 Three sentences about giving a model work. Put your own numbers where N stands.

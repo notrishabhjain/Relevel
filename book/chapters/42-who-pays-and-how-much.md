@@ -45,7 +45,7 @@ Next she asked Mr. Menon what a price would be worth to him. Then she stopped. S
 
 In the first month of the project she had read why that question is wrong. People say yes to be polite. The answer predicts nothing. So she asked something else. What did he use today for this problem? What did it cost? Who had approved the spend?
 
-He paid a vendor (a company that sells him a service) about thirty-five thousand rupees a month. The tool blanked card numbers in chat logs (the saved copies of chats) and did nothing else. An analyst spent about a quarter of her time on a weekly sweep much like Lakshmi's. A sweep is a regular check of sample chats. At her pay, that came to about thirty thousand rupees a month.
+He paid a vendor about thirty-five thousand rupees a month. The tool blanked card numbers in chat logs and did nothing else. An analyst spent about a quarter of her time on a weekly sweep much like Lakshmi's. A sweep is a regular check of sample chats. At her pay, that came to about thirty thousand rupees a month.
 
 The head of compliance had signed the approval for the vendor. That person makes sure the rules are followed. All of this was fact. Past spending is evidence. A future wish is not.
 

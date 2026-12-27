@@ -21,7 +21,7 @@ This chapter follows what she did next. You will pick up three habits. The rest 
 
 ## The case: a week of chats
 
-Sahaj runs a mobile app. People use it to pay electricity bills. Since last year they can also apply for small loans. In one corner of the app, a support chatbot answers questions at any hour. It is like a help desk that never closes.
+Sahaj runs a mobile app. People use it to pay electricity bills. Since last year they can also apply for small loans. In one corner of the app, a support chatbot answers questions at any hour.
 
 Farah Sheikh leads the support team. She saved a week of the chatbot's conversations in a file. She sent the file to Anaya. Anaya had a reason to want it. By April, every product manager at Sahaj had to suggest one big piece of work for the year. Anaya was reading the chats to see where customers got stuck.
 
@@ -128,22 +128,22 @@ Once she had chosen, Anaya opened a new document. She wrote the choice in a fixe
 14 March
 Decision:  Work on the personal-details problem first. Ticket themes second.
 Evidence:  37 of 400 conversations in one week contained an identity number,
-           a tax number, a bank account or a full address. My count; Farah
-           can check it.
+          a tax number, a bank account or a full address. My count; Farah
+          can check it.
 I would change my mind if:  Lakshmi says this is a known, accepted risk, or
-           Imran says it cannot be fixed without rebuilding the chatbot.
+          Imran says it cannot be fixed without rebuilding the chatbot.
 ```
 :::
 
 The last line is what makes the log useful. A decision with no way out slowly hardens into a belief. Then the people who made it defend it out of pride. A decision that names its own reversal conditions can be reopened calmly. The question to ask is already written down.
 
-She did not keep the page on her laptop. Imran showed her where the engineers kept their work. It was a *repository* on GitHub. A repository is an online folder that remembers every version of every file. It is like a cupboard that keeps every old copy of your notes.
+She did not keep the page on her laptop. Imran showed her where the engineers kept their work. It was a *repository* on GitHub. A repository is an online folder that remembers every version of every file.
 
 Each time she saved a change, she wrote one line. It said what had changed and why. The old version stayed beside the new one. A decision log kept there cannot quietly change its mind. Every older version is still there for anyone to read.
 
 ## Measuring yourself
 
-There was one more task that evening. It grew out of the same habit of writing down proof. Anaya scored her own skills in seven areas of product work. It is like checking your own marksheet before the exam, not after.
+There was one more task that evening. It grew out of the same habit of writing down proof. Anaya scored her own skills in seven areas of product work.
 
 - Finding real problems by talking to people.
 - Choosing which problems to solve.

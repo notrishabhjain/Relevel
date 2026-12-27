@@ -187,7 +187,7 @@ if (base) {
   ok(page.url().endsWith(B.chapters[0].file), 'and Before comes back');
 
   await page.goto(base + '/book/' + B.chapters[8].file);          // chapter 9 retells ch1
-  ok(/Now you: .*You send your own first request/.test(await page.textContent('.inapp')), 'a story ends by saying what you do next', await page.textContent('.inapp'));
+  ok(/Now you: .*You send a message to a real model/.test(await page.textContent('.inapp')), 'a story ends by saying what you do next', await page.textContent('.inapp'));
   await page.click('.inapp a');
   await page.waitForFunction(() => window.CONTENT && document.querySelector('#main'));
   ok(/#\/ch\//.test(page.url()), 'the link to the course app opens a chapter there', page.url());
@@ -283,7 +283,12 @@ if (base) {
     const dur = segs.length * 0.4 + 1;
     let hashOk = true;
     await lc.route('**/audio/en/09-the-first-conversation.json', r => r.fulfill({ contentType: 'application/json', body: JSON.stringify({ v: 1, hash: hashOk ? say9.hash : 'old', src: 'test.wav', dur, segs, voice: 'asha' }) }));
-    await lc.route('**/audio/en/test.wav', r => r.fulfill({ contentType: 'audio/wav', body: wavOf(dur) }));
+    await lc.route('**/audio/en/test.wav', r => {   // answers byte ranges like the real host, so a jump works before the whole file is in
+      const wav = wavOf(dur), m = /bytes=(\d+)-(\d*)/.exec(r.request().headers().range || '');
+      if (!m) return r.fulfill({ contentType: 'audio/wav', headers: { 'accept-ranges': 'bytes' }, body: wav });
+      const from = +m[1], to = m[2] ? Math.min(+m[2], wav.length - 1) : wav.length - 1;
+      return r.fulfill({ status: 206, contentType: 'audio/wav', headers: { 'accept-ranges': 'bytes', 'content-range': `bytes ${from}-${to}/${wav.length}` }, body: wav.subarray(from, to + 1) });
+    });
     const rp = await lc.newPage();
     await rp.goto(base + '/book/' + f9);
     await rp.waitForSelector('#listen:not([hidden])');

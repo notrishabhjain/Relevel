@@ -31,7 +31,7 @@ Last year Sahaj noticed that customers kept forgetting to pay their bills. They 
 
 The work was careful. They tested the wording with a dozen customers. The messages arrived on time. Imran even checked that none were sent in the middle of the night.
 
-Three months after launch, fewer than two customers in a hundred had switched the reminder on. The switch sat in the settings, three screens down. Almost nobody went to the settings. It is like a fire exit sign hidden behind a door. The sign is fine. Nobody can see it.
+Three months after launch, fewer than two customers in a hundred had switched the reminder on. The switch sat in the settings, three screens down. Almost nobody went to the settings. The sign is fine. Nobody can see it.
 
 The team had asked if the reminder was good. It was. They had never asked if anyone knew it existed. Anaya wrote the lesson in one sentence. She would use it again later. A feature nobody finds has the same effect as a feature nobody built.
 
@@ -77,15 +77,15 @@ Software that reads and writes text adds one question to feasibility. It adds an
 
 The feasibility question is this. Is the software right often enough? A tool that is right four times in five is fine for suggesting titles for a birthday card. It is not fine when one mistake could cost a customer their savings. The same accuracy can be good enough for one job and useless for another. The tool will not tell you which.
 
-The viability question is about cost. An ordinary feature costs almost nothing each time a person clicks it. A feature that reads and writes text costs real money on every use. It is like a taxi meter, not a bus pass. So viability depends on how often people use the feature. It also depends on what you can charge for each use.
+The viability question is about cost. An ordinary feature costs almost nothing each time a person clicks it. A feature that reads and writes text costs real money on every use. So viability depends on how often people use the feature. It also depends on what you can charge for each use.
 
 ## Who pays, who uses, who can say no
 
 Think of a wedding. One person pays the caterer. Other people eat the food. And one elder can say "no, not this menu". They can be three different people. A product has the same three roles.
 
-Sahaj sells to individuals. A woman pays an electricity bill. A man applies for a loan. This is called *B2C*, business to consumer. It is like a shop selling to one customer at a time. The person who pays is the person who uses the product. The decision takes minutes. It mostly depends on whether the product feels easy.
+Sahaj sells to individuals. A woman pays an electricity bill. A man applies for a loan. This is called *B2C*, business to consumer. The person who pays is the person who uses the product. The decision takes minutes. It mostly depends on whether the product feels easy.
 
-Now suppose the privacy tool worked well. Other companies with chat windows would want it. Lenders, insurers, clinics and schools would ask. Selling to them would be *B2B*, business to business. It is like a shop selling to other shops. The shape of the sale is different. The table below puts the two side by side.
+Now suppose the privacy tool worked well. Other companies with chat windows would want it. Lenders, insurers, clinics and schools would ask. Selling to them would be *B2B*, business to business. The shape of the sale is different. The table below puts the two side by side.
 
 Table: How selling to people differs from selling to companies
 | | B2C | B2B |

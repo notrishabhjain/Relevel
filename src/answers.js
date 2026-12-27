@@ -64,7 +64,7 @@ function about(o){ const a=ABOUT[o.about]; return a?h('span',{class:'askwho ab-'
 const TF=/Theme Finder|ticket example/;
 /* a strong answer can be about it without naming it */
 const TFA=/Theme Finder|ticket example|\bthemes?\b|ticket batches|Tags are applied/i;
-const tfNote=()=>h('p',{class:'askex'},T('This example is about Theme Finder, a second practice product that finds themes in support tickets. Your own answer is about your project.'));
+const tfNote=()=>h('p',{class:'askex'},T('This example is about Theme Finder, the tool that reads the cleaned chats each week and reports the complaints. Your own answer is about the guard.'));
 
 /* one writing box in a chapter */
 function ask(o,onSaved){
@@ -103,15 +103,39 @@ function stepBox(x,onDone){
   return d;
 }
 
-/* ---- the bridge at the top of a chapter ---- */
+/* ---- the thread: how this chapter follows from the last one ----
+   The words live in src/data/thread.mjs. The same line that opens a chapter
+   closes the chapter before it, so the two ends always meet. Until the thread
+   is translated, a Hinglish page keeps the older two lines. */
+const spoken=o=>!!o&&(S().lang!=='hi'||(window.HING||{})[o.from]);
 function bridge(c){
-  const B=window.BRIDGE, hi=S().lang==='hi'?1:0; if(!B||!B.you[c.id]) return null;
-  const bk=window.BOOK&&window.BOOK.chapters[c.id], st=bk&&B.story[bk.n];
+  const B=window.BRIDGE, hi=S().lang==='hi'?1:0; if(!B) return null;
+  const t=window.THREAD&&window.THREAD.ch[c.id], bk=window.BOOK&&window.BOOK.chapters[c.id], st=bk&&B.story[bk.n];
   const read=bk&&(S().read||{})[bk.file];
-  return h('section',{class:'bridge','aria-label':T('From the story to you')},[
-    st?h('p',{},[h('b',{},T('In the story')+': '),h('span',{},st[hi]+' '),h('a',{href:(hi?'/book/hi/':'/book/')+bk.file},(read?T('Read it again'):T('Read the story first'))+' \u2192')]):null,
-    h('p',{class:'bryou'},[h('b',{},T('Now you')+': '),h('span',{},B.you[c.id][hi])]),
-    TF.test(JSON.stringify(c.story||''))?h('p',{class:'dim small'},T('Some examples here use Theme Finder, a second practice product that finds themes in support tickets. Seeing a method on two products shows you the method. Your own work stays on Bharat Privacy Guard.')):null]);
+  if(!t&&!B.you[c.id]) return null;
+  return h('section',{class:'bridge','aria-label':T('How this chapter follows')},[
+    spoken(t)?h('p',{class:'brfrom'},[h('b',{},T('Where you are')+': '),h('span',{},T(t.from))]):null,
+    h('p',{class:'bryou'},spoken(t)?[h('b',{},T('What you do now')+': '),h('span',{},T(t.here))]:[h('b',{},T('Now you')+': '),h('span',{},(B.you[c.id]||[])[hi]||'')]),
+    st?h('p',{class:'brstory'},[h('b',{},T('In the story')+': '),h('span',{},st[hi]+' '),h('a',{href:(hi?'/book/hi/':'/book/')+bk.file},(read?T('Read it again'):T('Read the story first'))+' \u2192')]):null]);
+}
+/* the chapter after this one on the route, and the open question that leads there */
+function after(c){
+  const R=window.ROUTE, W=window.THREAD; if(!R||!W) return null;
+  const i=R.STEPS.findIndex(x=>x.ch===c.id); if(i<0) return null;
+  const x=R.STEPS.slice(i+1).find(s=>s.kind==='chapter'&&W.ch[s.ch]); if(!x||!spoken(W.ch[x.ch])) return null;
+  const n=chapters().find(k=>k.id===x.ch); if(!n) return null;
+  return h('section',{class:'bridge brnext','aria-label':T('What comes next, and why')},[
+    h('p',{class:'brfrom'},[h('b',{},T('What comes next, and why')+': '),h('span',{},T(W.ch[x.ch].from))]),
+    h('p',{class:'bryou'},[h('b',{},T('So the next chapter is')+': '),h('a',{href:'#/ch/'+n.id},n.num+'. '+T(n.title)+' \u2192')])]);
+}
+/* the one company and the one chat that every example comes from */
+function world(){
+  const W=window.THREAD&&window.THREAD.world; if(!W) return null;
+  return h('section',{class:'worldbox','aria-label':T(W.title)},[
+    h('p',{},T(W.intro)),
+    h('ol',{class:'worldpath'},W.path.map((t,i)=>h('li',{class:i===1?'mine':''},T(t)))),
+    h('dl',{class:'worldparts'},W.parts.flatMap(([n,d])=>[h('dt',{},T(n)),h('dd',{},T(d))])),
+    h('p',{},T(W.why))]);
 }
 
 /* ---- everything written, by chapter ---- */
@@ -214,5 +238,5 @@ function decisionPage(download,big){
   };
   draw(); return w;
 }
-window.ANSWERS={ask,doBox,stepBox,bridge,page,markdown,decisionPage,decisionsMarkdown,written,ABOUT};
+window.ANSWERS={ask,doBox,stepBox,bridge,after,world,threaded:c=>spoken(window.THREAD&&window.THREAD.ch[c.id]),page,markdown,decisionPage,decisionsMarkdown,written,ABOUT};
 })();

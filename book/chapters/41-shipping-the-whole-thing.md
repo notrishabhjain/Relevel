@@ -120,7 +120,7 @@ Nobody spoke. Then Meenakshi's voice came thinly from the speaker. Behind it was
 
 Afterwards, in the corridor, the partner's technical lead asked a question. What could he look at, to check her claims himself? She had spent a week putting that together. It is called an *evidence pack*. Think of a box of receipts. It holds what lets someone else check, so they need not just trust.
 
-The box held the repository (the online folder that remembers every change), the specification, the answer key and its history, and the results of the gate. It also held the risk register, the findings, the dashboard and the cost model. And it held the decision log (the diary of choices) that began on the night of the fourteenth of March. Its first line was still at the top: nothing counts until someone else could check it.
+The box held the repository, the specification, the answer key and its history, and the results of the gate. It also held the risk register, the findings, the dashboard and the cost model. And it held the decision log that began on the night of the fourteenth of March. Its first line was still at the top: nothing counts until someone else could check it.
 
 She said you are done when anyone can rerun the work and get the same numbers. He nodded slowly. He said he would like to see the answer key. She smiled. She had hoped to hear that request for nine months.
 

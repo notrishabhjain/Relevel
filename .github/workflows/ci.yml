@@ -85,5 +85,6 @@ jobs:
         run: |
           node tools/content-check.mjs
           node tools/jargon-check.mjs
+          node tools/flow-check.mjs
       - name: Tests
         run: node tools/test.mjs

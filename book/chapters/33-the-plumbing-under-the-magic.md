@@ -21,7 +21,7 @@ terms:
 
 On the second Thursday of September, the guard hid every order number in Pune for two hours. Nobody noticed until a customer wrote in. She asked what had happened to her order number.
 
-Farah Sheikh's agents had been puzzled, then irritated, then inventive. For about forty minutes they asked customers to read their order numbers aloud on the phone. The dashboard (one screen of numbers) stayed green.
+Farah Sheikh's agents had been puzzled, then irritated, then inventive. For about forty minutes they asked customers to read their order numbers aloud on the phone. The dashboard stayed green.
 
 Imran Qureshi heard the story and said very little. He picked up a pen and began to draw. "Nothing raised an error," he said when the diagram was done. "That is why it took two hours."
 
@@ -31,7 +31,7 @@ This chapter explains what happened. Then it does what Imran did next. He taught
 
 The cause was ordinary, and that was the lesson. The guard looked up each twelve-digit number in the order system, as it was taught to do. Another team had updated the order system that morning. In the old version, the reply called the field "order_id". In the new one it was "orderId", with a capital I.
 
-The guard asked for "order_id" and found nothing. It did not stop. It did not shout. It was written, quite reasonably, to treat an empty answer as "no such order". It is like a clerk who finds an empty shelf and says "we never sold that". So the guard decided, politely and about four hundred times, that no order had that number. Then it hid each one as a suspected identity number.
+The guard asked for "order_id" and found nothing. It did not stop. It did not shout. It was written, quite reasonably, to treat an empty answer as "no such order". So the guard decided, politely and about four hundred times, that no order had that number. Then it hid each one as a suspected identity number.
 
 ::: def Data contract
 It is a quiet promise between two parts of a system, like "this form will always have a name box". One part assumes a field will be there, that it will be a number, that a list will not be empty. Every data contract gets broken in production (the live system) one day. A well-built system notices and stops. A badly built one carries on, and its answer rests on missing data.
@@ -68,7 +68,7 @@ Table: Status codes
 | Any 4xx | The request was wrong |
 | Any 5xx | The other side failed |
 
-"The API failed" is not an explanation, Imran said. It is only a place to start asking. Was it a bad request? A missing dependency (a part it needs from elsewhere)? A failure on their side? Each has a different cure. Only some are worth trying again.
+"The API failed" is not an explanation, Imran said. It is only a place to start asking. Was it a bad request? A missing dependency? A failure on their side? Each has a different cure. Only some are worth trying again.
 
 ## How to read an error
 
@@ -78,8 +78,8 @@ When a program fails loudly, it prints a long block called a trace. Think of a t
 
 ```
 Traceback (most recent call last):
-  File "guard.py", line 41, in clean_message
-    order = lookup["order_id"]
+ File "guard.py", line 41, in clean_message
+   order = lookup["order_id"]
 KeyError: 'order_id'
 ```
 
@@ -93,7 +93,7 @@ Imran taught her the last piece as a game. First, write a small test. Give the f
 
 Anaya thought it should stop and say something was wrong with the order system, not with the number. "Then write that as a test," said Imran. "Make it fail first, so you know it can."
 
-It is like pressing a fire alarm once to see that it rings. An alarm that never rang has never been shown to work.
+An alarm that never rang has never been shown to work.
 
 He wrote the test and ran it. It failed with a satisfying red line. He fixed the code to check for the missing field and refuse to carry on. He ran it again. It passed.
 
@@ -105,7 +105,7 @@ He made one more change. Every record of every message the guard handled would n
 
 ## The runner that remembers
 
-The last item was something Imran had built over two months and never shown anyone. It was an **experiment runner**. Think of a lab notebook that fills itself in. It is a reusable program. For every experiment it records the inputs, the outputs, the settings, the timings and the errors. All of it is in one standard form.
+The last item was something Imran had built over two months and never shown anyone. It was an **experiment runner**. It is a reusable program. For every experiment it records the inputs, the outputs, the settings, the timings and the errors. All of it is in one standard form.
 
 Its job was to cross a particular bridge. Between "I tried it" and "I measured it" there is a gap. Most of the gap is bookkeeping. With the runner you can run a prompt twice and save both runs. You change one thing. The logs show you at once what changed.
 

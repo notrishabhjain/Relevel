@@ -57,7 +57,7 @@ Table: How the size of a request grows over a conversation
 
 Look at the last row. The twentieth message costs more than six times the first. Add up a whole chat of twenty messages. About 25,800 tokens have been sent. If the chatbot remembered nothing, the total would be about 6,800.
 
-It is like paying for an SMS where the whole old chat is stuck on the end. So the cost of a chat is not the cost of what the person typed. It is the cost of everything the app carries along.
+So the cost of a chat is not the cost of what the person typed. It is the cost of everything the app carries along.
 
 ## When the conversation stops fitting
 
@@ -81,7 +81,7 @@ Anaya finished her jalebi in silence. Then she spoke slowly, as she worked it ou
 
 Imran nodded. It keeps going to the end of the chat. Say a customer types an Aadhaar number in message two of a twenty-message chat. That number travels to the outside company eighteen more times. Imran had seen this the night before, after Anaya left. He had waited for her to find it herself.
 
-It changed her picture of the guard. (The guard is the tool that finds and hides personal details.) She had thought it looked at each new message as it arrived. But say a number is caught only in the newest message. If it is left sitting in the history, it goes out again with every message after it. It is like a secret note stuck in the ledger. It is read out again with every customer.
+It changed her picture of the guard. (The guard is the tool that finds and hides personal details.) She had thought it looked at each new message as it arrived. But say a number is caught only in the newest message. If it is left sitting in the history, it goes out again with every message after it. It is read out again with every customer.
 
 ::: key Clean it before it is stored
 The guard cannot look only at the newest line. It has two ways to cope. It can treat the whole history as something that might hold a secret, and check it on every call.
@@ -93,7 +93,7 @@ As they got up to leave, the owner put a small paper bag on the counter. "For th
 
 ## Summary
 
-A language model is stateless. It is like a goldfish. It keeps nothing between requests, and every call starts from nothing.
+A language model is stateless. It keeps nothing between requests, and every call starts from nothing.
 
 - A chatbot seems to remember because the app sends the chat history again with each new message. The product builds this memory, and pays for it.
 - The history is sent again, so each message costs more than the one before. A chat's cost grows much faster than its length.

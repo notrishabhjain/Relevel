@@ -1,0 +1,66 @@
+Late Payment and Refund Policy
+Sahaj Payments (a made-up company for this course)
+In force from 1 January 2026
+
+1. What this policy covers
+1.1. This policy covers electricity, water, gas and phone bills, and loan instalments, paid through the Sahaj app or website.
+1.2. It does not cover payments made in cash at a partner shop. Those are covered by the partner's own terms.
+
+2. Words used in this policy
+2.1. "Biller" means the company or office that issued the bill.
+2.2. "Government utility" means a biller owned by the central government, a state government or a local body.
+2.3. "Registered account" means the bank account or card from which the payment was made.
+
+3. Due dates
+3.1. The due date is printed on every bill. A payment is on time if it reaches Sahaj before midnight on the due date.
+3.2. If the due date falls on a bank holiday, a payment made on the next working day is also on time.
+
+4. Late payment
+4.1. A late fee of ₹150 is charged when a bill is paid after the due date. This amount applies from 1 January 2026.
+4.2. The late fee is charged once for each bill, however late the payment is.
+4.3. The late fee is removed if the payment was late because of a fault in the Sahaj app. The customer must report the fault within 15 days.
+4.4. Such cases are decided by the support lead within three working days.
+
+5. Loan instalments
+5.1. An instalment paid after its due date also attracts interest at the rate given in the loan agreement.
+5.2. The late fee in clause 4 is not charged on loan instalments.
+
+6. Duplicate payments
+6.1. A duplicate payment means the same bill was paid more than once for the same period.
+6.2. If the same bill is paid twice, the second payment is credited to the registered account within 7 working days.
+6.3. The above does not apply to the payments described in clause 9.
+
+7. Wrong amount paid
+7.1. If a customer pays more than the bill, the extra amount is kept as credit for the next bill.
+7.2. The customer may ask for the credit to be reimbursed instead. Clause 12 then applies.
+
+8. Failed payments
+8.1. If money leaves the registered account but the bill still shows as unpaid, the amount is reversed within 5 working days.
+8.2. The customer should not pay again until the fifth working day has passed.
+
+9. Payments to a government utility
+9.1. Money already passed to a government utility cannot be reversed by Sahaj. The customer must apply to the utility for reimbursement.
+9.2. Sahaj gives the customer a payment certificate to support the application.
+
+10. Cancelled services
+10.1. If a biller ends a service, advance payments for the period after closure are reimbursed.
+10.2. This is the biller's duty. Sahaj passes on the request within two working days.
+
+11. What Sahaj does not reimburse
+11.1. The convenience fee charged by a card company is not reimbursed.
+11.2. Late fees charged directly by a biller are not reimbursed by Sahaj.
+
+12. Approval and payment of refunds
+12.1. A refund request is checked by the support team within 10 working days.
+12.2. Requests above ₹10,000 are also checked by the finance team.
+12.3. The customer is told the decision by message, with a reason if the request is refused.
+12.4. The aforesaid amount shall be disbursed within 60 days of approval.
+
+13. Complaints
+13.1. A customer who disagrees with a decision may write to the grievance officer within 30 days.
+13.2. The grievance officer replies within 15 days.
+
+14. How to ask for a refund
+14.1. Open the bill in the app and choose "Report a problem".
+14.2. A refund request needs the order number, the date of payment and form RF-2. No identity number is needed.
+14.3. Do not type an Aadhaar number, PAN or card number in the chat. The support team will never ask for one there.

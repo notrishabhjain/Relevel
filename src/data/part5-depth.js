@@ -28,7 +28,7 @@
   "minutes": 40,
   "labs": [],
   "title": "How a model learns: train a tiny one in your browser",
-  "concept": "A language model learns by guessing the next word, checking the real one, and nudging its numbers so the next guess is a little better. You will train a tiny model on six sentences, watch its error fall, and see what today’s large models add on top.",
+  "concept": "Every other part of the system is now open to you. In this chapter you open the model. You train a tiny one on six sentences in your browser and see how it learns: it guesses the next word, checks the real one, and adjusts. Then you see what large models add, and what training can and cannot do for the guard.",
   "plan": {
    "first": "Run the counting model on six sentences, and let it continue “the bill” four times.",
    "build": "Measure its training loss on a sentence it saw and on one it never saw. Then train one number by small steps and watch the loss fall.",
@@ -55,7 +55,7 @@
    ],
    [
     "Gradient descent",
-    "How training lowers the loss: work out which way each number should move, then move it one small step. Like walking downhill in fog, one careful step at a time."
+    "How training lowers the loss: work out which way each number should move, then move it one small step."
    ],
    [
     "Preference tuning",
@@ -84,11 +84,11 @@
    ],
    [
     "p",
-    "In A8 you met the three stages that make a chat model. This chapter opens the first one. You will train a very small model yourself, on six sentences, in your browser."
+    "In A8 you met the three stages that make a chat model, and in Chapter 19 you answered someone who wanted to train one. Both times you had to take it on trust. This chapter lets you see the first stage for yourself, with a very small model and six sentences about bills."
    ],
    [
     "p",
-    "It will be bad at language, and that is expected. It learns the same way large models do: guess the next token, see the real one, and adjust."
+    "It will be bad at language, and that is expected. It learns the same way large models do."
    ],
    [
     "h",
@@ -145,7 +145,7 @@
    ],
    [
     "p",
-    "Training needs a score. The usual one is the <strong>training loss</strong>: for each real next word, how unlikely the model thought it was. A sure, right guess scores near zero. A word the model gave almost no chance scores high."
+    "The model made a sentence that may be false. Did training punish it for that? To find out, look at how training keeps score. The usual score is the <strong>training loss</strong>: for each real next word, how unlikely the model thought it was. A sure, right guess scores near zero."
    ],
    [
     "do",
@@ -180,7 +180,7 @@
    ],
    [
     "p",
-    "This explains confident wrong answers. The model learned what usually comes next. When it does not know, the most usual-sounding words still come out, in the same calm tone."
+    "This is the reason for the confident wrong answers you have met since Chapter 1. The model learned what usually comes next. When it does not know, the most usual-sounding words still come out, in the same calm tone."
    ],
    [
     "h",
@@ -188,7 +188,7 @@
    ],
    [
     "p",
-    "Counting works for pairs of words. A real model has billions of weights and no table to fill in. So it learns by <strong>gradient descent</strong>: work out which way each weight should move to lower the loss, then move it one small step. Then repeat, many millions of times."
+    "You know what is being scored. Next, how does the score get better? Counting works for pairs of words. A real model has billions of weights and no table to fill in. So it learns by <strong>gradient descent</strong>: work out which way each weight should move to lower the loss, move it one small step, and repeat many millions of times."
    ],
    [
     "do",
@@ -231,7 +231,7 @@
    ],
    [
     "p",
-    "The counting model looks one word back. A transformer looks back at every token in its context window at once. Attention, which you met in A8, decides how much each earlier token matters for the next guess. Dozens of layers repeat that look."
+    "Your model looks one word back. A transformer looks back at every token in its context window at once. Attention, which you met in A8, decides how much each earlier token matters for the next guess. Dozens of layers repeat that look."
    ],
    [
     "p",
@@ -290,7 +290,7 @@
    ],
    [
     "try",
-    {"id": "ch215-fix", "mins": 6, "min": 60, "about": "project", "log": "How to fix the model", "bg": "You have just learned that training shapes habits, while changing facts are better looked up. Now take one weak spot from your project notebook and choose how to fix it.", "task": "Pick one weak spot and choose its fix.", "f": [["Where it falls short"], ["The fix", "Better prompt, retrieval, tuning or a smaller model"], ["Why this one"]], "after": "A strong answer names the kind of problem. Missing or changing facts point to retrieval. A steady format or tone points to tuning, and only after a better prompt failed. Cost or speed at scale points to distillation."}
+    {"id": "ch215-fix", "mins": 6, "min": 60, "about": "project", "log": "How to fix the model", "bg": "Training shapes habits, and changing facts are better looked up. Take one weak spot of the guard from your failure list and choose how to fix it.", "task": "Pick one weak spot and choose its fix.", "f": [["Where it falls short"], ["The fix", "Better prompt, retrieval, tuning or a smaller model"], ["Why this one"]], "after": "A strong answer names the kind of problem. Missing or changing facts point to retrieval. A steady format or tone points to tuning, and only after a better prompt failed. Cost or speed at scale points to distillation."}
    ],
    [
     "h",
@@ -298,16 +298,16 @@
    ],
    [
     "p",
-    "To sum up. A language model is trained to guess the next token, and its training loss measures how surprised it was. Gradient descent lowers that loss in small steps, and scaling laws say more data and computing lower it further. Tuning and preference training then shape habits, not facts."
+    "A language model is trained to guess the next token, and its loss measures how surprised it was. Gradient descent lowers that loss in small steps. Tuning and preference training then shape habits, not facts."
    ],
    [
     "p",
-    "Next, Chapter 22 picks a model for your project by testing it on your own cases."
+    "Two models with different training text and different tuning will have different habits. On paper they may look the same, and one of them may miss every Hindi name."
    ]
   ],
   "capstone": {
    "title": "Write the training note for your project",
-   "brief": "Someone on your team will soon say “let us just fine-tune it”. In this chapter you trained a tiny model, read its training loss, and saw what each stage of training changes. Now write the one-page note that settles that conversation with evidence.",
+   "brief": "Someone on your team will soon say “let us just fine-tune it”. You have now trained a model and seen what each stage changes. Write the one-page note that settles that conversation for the guard, with evidence from your failure list.",
    "where": "Use the cells in this chapter, and write the note in the notes box below.",
    "steps": [
     "Run the counting model on ten sentences from your own project, made up and free of real personal details.",
@@ -341,7 +341,7 @@
   "minutes": 45,
   "labs": [],
   "title": "GPUs and serving: the machine that runs the model",
-  "concept": "Every answer a model gives is maths done on a GPU, a chip built to do thousands of small sums at once. You will see why its memory speed, more than its maths speed, sets how fast tokens come out. Then you will work out what a model needs to run, and what each answer costs if you host it yourself.",
+  "concept": "Lakshmi would prefer that private messages never leave Sahaj. That means running a model on your own machines. In this chapter you see what those machines do, why their memory sets how fast a model can write, and which models fit. Then you work out what each answer costs if you host the model yourself.",
   "plan": {
    "first": "Run the serving calculator for an 8-billion-weight model on one GPU, and read the tokens per second it predicts.",
    "build": "Change the bits per weight, the number of users and the context length. Note what fits in memory and what each change does to speed and cost.",
@@ -368,7 +368,7 @@
    ],
    [
     "Memory bandwidth",
-    "How many bytes per second the GPU can move from its memory to its cores. When a model writes tokens one at a time, this is usually the speed limit, like a kitchen with fast cooks and a narrow pantry door."
+    "How many bytes per second the GPU can move from its memory to its cores. When a model writes tokens one at a time, this is usually the speed limit."
    ],
    [
     "Quantisation",
@@ -397,7 +397,7 @@
    ],
    [
     "p",
-    "In Chapter 22 you chose a model by testing it on your own cases. Somebody has to run that model. If you call an API, the provider runs it. If you host an open-weight model, you do. Either way, one kind of chip decides how fast and how dear each answer is."
+    "In Chapter 22 you chose a model by testing it on your own cases. Every message now goes to the company that runs it. In Chapter 16.5 you wrote the rule for what may leave, and the safest answer was always “nothing”. If you host an open-weight model yourself, nothing leaves. What would that take?"
    ],
    [
     "h",
@@ -405,12 +405,12 @@
    ],
    [
     "p",
-    "A CPU, the main chip in a laptop, has a few strong cores that do hard tasks one after another. A <strong>GPU</strong> has thousands of small cores that do simple sums side by side. Writing one token means multiplying the input by every weight in the model: billions of small sums, all at once. That job suits a GPU."
+    "Start with the machine. A CPU, the main chip in a laptop, has a few strong cores that do hard tasks one after another. A <strong>GPU</strong> has thousands of small cores that do simple sums side by side. Writing one token means multiplying the input by every weight in the model: billions of small sums, all at once. That job suits a GPU."
    ],
    [
     "l",
     [
-     "<strong>Streaming multiprocessors (SMs).</strong> The GPU’s workshops. An H100 has 132 of them. Each runs many small tasks at once, in groups of 32 called warps.",
+     "<strong>Streaming multiprocessors (SMs).</strong> The GPU’s working blocks. An H100 has 132 of them. Each runs many small tasks at once, in groups of 32 called warps.",
      "<strong>Tensor Cores.</strong> Parts inside each SM built only to multiply small tables of numbers. Most AI maths runs here.",
      "<strong>High-bandwidth memory (HBM).</strong> The GPU’s own memory, packed next to the chip. The weights must sit here, so its size, often 80 GB, limits which models fit.",
      "<strong>The link between GPUs.</strong> A model too big for one GPU is split across several, joined by a fast link such as NVLink."
@@ -422,11 +422,11 @@
    ],
    [
     "h",
-    "The pantry door: why writing tokens is slow"
+    "Why writing tokens is slow"
    ],
    [
     "p",
-    "A GPU has two speeds. One is how fast its cores do sums, counted in FLOPS, floating-point operations per second. The other is its <strong>memory bandwidth</strong>: how fast it moves bytes from memory to those cores."
+    "You would expect the fastest chip to give the fastest answers. It is not that simple, because a GPU has two speeds. One is how fast its cores do sums. The other is its <strong>memory bandwidth</strong>: how fast it moves bytes from memory to those cores."
    ],
    [
     "p",
@@ -460,7 +460,7 @@
    ],
    [
     "p",
-    "The weights must fit in GPU memory: the number of weights times the bytes for each. At 16 bits, 70 billion weights need about 140 GB, more than one 80 GB GPU holds. At 4 bits they need about 35 GB, and they fit."
+    "Speed is one question. The other is whether the model fits at all. The weights must sit in GPU memory: the number of weights times the bytes for each. At 16 bits, 70 billion weights need about 140 GB, more than one 80 GB GPU holds. At 4 bits they need about 35 GB, and they fit."
    ],
    [
     "p",
@@ -503,7 +503,7 @@
    ],
    [
     "p",
-    "Now the money. A GPU is rented by the hour, busy or not. An API charges per token. So the deciding number is how busy you can keep the GPU."
+    "You can now say what a model needs. Next comes the price. A GPU is rented by the hour, busy or not. An API charges per token. So the deciding number is how busy you can keep the GPU."
    ],
    [
     "p",
@@ -512,7 +512,7 @@
    [
     "c",
     "Watch out",
-    "Be careful with the word busy. The utilisation figure in nvidia-smi counts the time when any work runs on the GPU, not how much of the GPU does it. A job that uses one of an H100’s 132 workshops can still show 100%. For cost, count the tokens served in an hour instead."
+    "Be careful with the word busy. The utilisation figure in nvidia-smi counts the time when any work runs on the GPU, not how much of the GPU does it. A job that uses one of an H100’s 132 blocks can still show 100%. For cost, count the tokens served in an hour instead."
    ],
    [
     "p",
@@ -533,10 +533,10 @@
    ],
    [
     "try",
-    {"id": "ch225-host", "mins": 8, "min": 60, "about": "project", "bg": "You have just read that hosting your own model is cheap only when the machine stays busy. Use the calculator above to see which is cheaper for your project.", "task": "Fill in the calculator for Bharat Privacy Guard and write the result.", "f": [["Requests a day, and tokens for each"], ["Our own GPU: ₹ per million tokens, and % of the day busy"], ["API: ₹ per million tokens"], ["My choice"]], "after": "A strong answer shows the busy share. Most early products are busy for minutes a day, so the API wins on cost. Hosting needs a reason beyond price, such as data that must stay inside, written down."}
+    {"id": "ch225-host", "mins": 8, "min": 60, "about": "project", "bg": "Use the calculator above to see which is cheaper for the guard, with the message volume you used in Chapter 15.", "task": "Fill in the calculator for Bharat Privacy Guard and write the result.", "f": [["Requests a day, and tokens for each"], ["Our own GPU: ₹ per million tokens, and % of the day busy"], ["API: ₹ per million tokens"], ["My choice"]], "after": "A strong answer shows the busy share. Most early products are busy for minutes a day, so the API wins on cost. Hosting needs a reason beyond price, such as data that must stay inside, written down."}
    ],
    ["h", "When the model runs on the phone"],
-   ["p", "There is a third place to run a model: on the user’s own device. This is <strong>on-device AI</strong>, also called edge AI. The words never leave the phone. It works with no signal. And you pay nothing for each call."],
+   ["p", "So far the choice was between their machines and yours. There is a third place to run a model: on the user’s own device. This is <strong>on-device AI</strong>, also called edge AI. The words never leave the phone, it works with no signal, and you pay nothing for each call."],
    ["p", "The price is size. Use the same sum as before: weights times bytes. A model with 3 billion weights at 4 bits needs about 1.5 GB of memory. On a basic phone that is most of what is free. So on-device models are small, and small models know less and make more mistakes."],
    ["tb", ["Ask", "On the device", "On a server"], [["Can the data leave the phone?", "It never does", "Yes, under a contract"], ["What does it need?", "A phone with enough memory and battery", "A signal"], ["How do you fix a mistake?", "An app update, and some people never update", "Change it once, for everyone"], ["How do you watch quality?", "You see little, so test on real phones first", "Traces and logs"]]],
    ["p", "Most good products do both. The phone does the small, private job first. Only the hard cases go to a server. For Bharat Privacy Guard that is natural: the rules and a small model can hide an Aadhaar number before anything is sent at all."],
@@ -586,7 +586,7 @@
      ],
      [
       "Occupancy",
-      "How many groups of threads (warps) each workshop keeps running, against the most it can hold",
+      "How many groups of threads (warps) each block keeps running, against the most it can hold",
       "Tuning talks about utilisation"
      ],
      [
@@ -621,12 +621,12 @@
    ],
    [
     "p",
-    "Next, Chapter 23 decides what goes into the model’s context window on each request."
+    "You have settled which model reads the guard’s messages, and on whose machine. Neither choice helps if the model is given the wrong things to read."
    ]
   ],
   "capstone": {
    "title": "Write the serving estimate",
-   "brief": "Your team will be asked whether to keep paying an API or to run a model yourselves. In this chapter you saw why memory sets the speed, what fits on a GPU, and how idle hours change the cost. Now put your own project’s numbers on one page.",
+   "brief": "The founders will ask whether to keep paying an API or to run a model yourselves, and Lakshmi will ask what leaves Sahaj in each case. You now know what sets the speed, what fits, and how idle hours change the cost. Put the guard’s own numbers on one page.",
    "where": "Use the calculator cell in this chapter, and write the estimate in the notes box below.",
    "steps": [
     "Write down your traffic: requests a day, tokens in and out for each, and the busiest hour.",
@@ -662,7 +662,7 @@
   "minutes": 50,
   "labs": [],
   "title": "Build an agent from scratch: the loop in plain Python",
-  "concept": "An agent is a loop you can write yourself in about forty lines. It asks the model for the next action, checks it against your rules, runs the tool, notes what happened, and stops on time. You will build one in plain Python with a stand-in model, so it runs with no key. Then you will add memory, a check before the answer and a second agent.",
+  "concept": "You measured an agent and saw its scores. To trust its limits, you need to see where they are in the code. In this chapter you write the whole loop yourself, in about forty lines of Python. It runs with a stand-in model, so you need no key. Then you add memory, a check before the answer and a second agent, and count what each one costs.",
   "plan": {
    "first": "Run the forty-line agent and read its steps one by one.",
    "build": "Add a notebook of lessons from earlier tasks, a check before the answer, and an orchestrator that hands work to workers.",
@@ -718,7 +718,7 @@
    ],
    [
     "p",
-    "In Chapter 26 you drew the agent loop and set its limits. Libraries such as LangGraph hide that loop inside their own code. In this chapter you write it yourself, so you know what any framework is doing for you."
+    "In Chapter 26 you drew the agent loop and set its limits. If Lakshmi asked you to show her the line that stops it, you could not yet do that. Libraries such as LangGraph hide the loop inside their own code. So write it yourself once, and you will know what any library is doing for you."
    ],
    [
     "h",
@@ -781,7 +781,7 @@
     [
      [
       "p",
-      "This stand-in misbehaves: it asks for a tool it may not use, answers in plain text, calls a tool with an input missing, then repeats the same call for ever. Run it and watch each limit act."
+      "The run went well because the model behaved. Now use a stand-in that does not. It asks for a tool it may not use, answers in plain text, calls a tool with an input missing, and then repeats the same call for ever. Run it and see each limit act."
      ],
      [
       "code",
@@ -814,7 +814,7 @@
    ],
    [
     "p",
-    "The record of steps is the agent’s short-term memory: everything that happened in this task. A real model reads it again on every step, so a long task gets slower and dearer with each step. That is the context rot from Chapter 23."
+    "That record has a name. It is the agent’s short-term memory: everything that happened in this task. A real model reads it again on every step, so a long task gets slower and costs more with each step, like the long chat in Chapter 1.5."
    ],
    [
     "p",
@@ -858,7 +858,7 @@
    ],
    [
     "p",
-    "<strong>Reflection</strong> adds one step before the answer: check the draft against rules. In the cell below the check is a line of code that rejects any run of five digits. A second model could check instead, which costs a call and catches other kinds of mistake."
+    "The agent now acts, remembers and stops. It may still give a wrong answer. <strong>Reflection</strong> adds one step before the answer: check the draft against rules. In the cell below the check is a line of code that rejects any run of five digits. A second model could check instead, which costs a call and catches other kinds of mistake."
    ],
    [
     "p",
@@ -866,7 +866,7 @@
    ],
    [
     "p",
-    "An orchestrator, from the table in Chapter 26, splits a task and hands the parts to workers. Here it gives each message in an inbox to its own worker agent, checks each answer, and counts every call to the model."
+    "The last piece is several agents. An orchestrator, from the table in Chapter 26, splits a task and hands the parts to workers. Here it gives each message in an inbox to its own worker agent, checks each answer, and counts every call to the model."
    ],
    [
     "do",
@@ -901,7 +901,7 @@
    ],
    [
     "try",
-    {"id": "ch265-runs", "mins": 6, "min": 60, "about": "project", "bg": "You have just built an agent loop with a step limit. Now send it three messages of your own and watch where each run stops.", "task": "For each message, write the steps it took and why it stopped.", "f": [["A plain message"], ["A message with two numbers"], ["A message that asks for a tool it does not have"]], "after": "A strong answer names the limit that stopped each run: finish, a refusal, or the step budget. If a run stopped on the budget, the stand-in looped. A real model can do the same, which is why the budget exists."}
+    {"id": "ch265-runs", "mins": 6, "min": 60, "about": "project", "bg": "Send your agent loop three messages of your own, like the ones Sahaj’s customers write, and see where each run stops.", "task": "For each message, write the steps it took and why it stopped.", "f": [["A plain message"], ["A message with two numbers"], ["A message that asks for a tool it does not have"]], "after": "A strong answer names the limit that stopped each run: finish, a refusal, or the step budget. If a run stopped on the budget, the stand-in looped. A real model can do the same, which is why the budget exists."}
    ],
    [
     "h",
@@ -909,16 +909,16 @@
    ],
    [
     "p",
-    "To sum up. An agent is a loop. It runs an action only if it is in the tool registry, notes what happened, errors included, and stops on finish or on the step budget. Agent memory is the record of this task plus lessons kept for later, and the lessons need guarding against memory poisoning. Reflection and extra agents can help, and each adds calls you pay for."
+    "An agent is a loop you can read from top to bottom. It runs an action only if it is in the tool registry, notes what happened, errors included, and stops on finish or on the step budget. Agent memory is the record of this task plus lessons kept for later, and the lessons need guarding against memory poisoning. Reflection and extra agents can help, and each adds calls you pay for."
    ],
    [
     "p",
-    "Next, Chapter 26.8 turns this loop’s record into a screen that people can read, approve and undo."
+    "You can now follow every step your agent takes, because you know how to read its record. The people who will work next to it do not read code."
    ]
   ],
   "capstone": {
    "title": "Swap in a real model, and measure what it adds",
-   "brief": "The stand-in picks actions by rule, so it never surprises you. A real model picks by judgement, so it can be smarter and also stranger. In this chapter you wrote the loop, its tool registry, its memory and its check. Now keep that loop exactly as it is and change only the model.",
+   "brief": "The stand-in picks actions by rule, so it never surprises you. A real model can be smarter and also stranger. Keep the loop exactly as it is, change only the model, and measure what the real one adds for the guard.",
    "where": "Use the first cell of this chapter with the model you connected in Chapter 1. Write your results in the notes box below.",
    "steps": [
     "Write a function with the same inputs as stand_in_model that sends the goal, the tool list and the record so far to your model, and asks for one JSON action.",
@@ -953,7 +953,7 @@
   "minutes": 40,
   "labs": [],
   "title": "Agent UX: showing the work, approvals, undo and background runs",
-  "concept": "An agent works for minutes, changes things and may finish while you are away. A chat box was not built for that. People need to see each step, say yes before anything that cannot be undone, take back what can be, and hear when the agent needs them. You will turn an agent’s record into a screen that does all four.",
+  "concept": "Your agent works for minutes, changes things and may finish while you are away. Farah’s agents, who work next to it, must be able to see what it did. In this chapter you turn its record into a screen. People see each step, say yes before anything that cannot be undone, take back what can be, and hear when the agent needs them.",
   "plan": {
    "first": "Run the cell and read an agent’s record as four plain lines, one of them waiting for you.",
    "build": "Sort every action by whether it can be undone, decide what the screen does for each, and plan the notices for a run that finishes later.",
@@ -1019,11 +1019,11 @@
    ],
    [
     "p",
-    "In Chapter 26.5 the agent printed its steps for you, the builder. Now think of a support team that works beside it. They do not read JSON. They need to know three things: what the agent did, what it is about to do, and how to take something back."
+    "In Chapter 26.5 the agent printed its steps for you, the person who built it. Farah’s team does not read JSON. They need to know three things: what the agent did, what it is about to do, and how to take something back."
    ],
    [
     "p",
-    "A chat box was built for a reply that comes in seconds. An agent can work for minutes, touch three systems and finish while you are at lunch. Its screen has to do more."
+    "The chat screen you have cannot show this. It was built for a reply that comes in seconds. An agent can work for minutes, touch three systems and finish while you are at lunch."
    ],
    [
     "h",
@@ -1035,7 +1035,7 @@
    ],
    [
     "p",
-    "A <strong>step view</strong> sits between the two. It shows one plain line per step, as the step happens, like a courier app that tracks a parcel: packed, shipped, out for delivery. The raw details stay one click away, for whoever needs to check."
+    "A <strong>step view</strong> sits between the two. It shows one plain line per step, as the step happens. The raw details stay one click away, for whoever needs to check."
    ],
    [
     "l",
@@ -1057,7 +1057,7 @@
    ],
    [
     "p",
-    "In Chapter 26 a person approved, edited or rejected an agent’s plan. Ask too often, though, and people stop reading. They press Approve the way you tick “I agree” on a long page. So ask less, and ask only where it matters."
+    "Showing a change after it happened is fine if it can be undone. For the others, a person must say yes first, as you decided in Chapter 26. Ask too often, though, and people stop reading. They press Approve the way you tick “I agree” on a long page. So ask only where it matters."
    ],
    [
     "p",
@@ -1090,7 +1090,7 @@
    ],
    [
     "p",
-    "The time in which an action can still be taken back is its <strong>undo window</strong>. Think of the minute a food app gives you to cancel an order, before the kitchen starts cooking. An action with an undo window can run and offer undo. An action without one waits for a yes."
+    "The time in which an action can still be taken back is its <strong>undo window</strong>. A food app gives you one, for the minute before the kitchen starts cooking. An action with an undo window can run and offer undo. An action without one waits for a yes."
    ],
    [
     "p",
@@ -1145,7 +1145,7 @@
    ],
    [
     "p",
-    "Some tasks take an hour: checking last night’s tickets, or writing a weekly report. Nobody watches a screen for an hour. A <strong>background run</strong> keeps going after the person leaves, and reports back when it finishes, fails or needs a decision."
+    "All of this assumes that someone is looking at the screen. Some tasks take an hour, such as checking last night’s tickets or writing the weekly report. A <strong>background run</strong> keeps going after the person leaves, and reports back when it finishes, fails or needs a decision."
    ],
    [
     "p",
@@ -1170,7 +1170,7 @@
    ],
    [
     "p",
-    "Ask about order 1042, and a card with the items and a Return button can be clearer than a paragraph. When a model chooses screen parts like these, it is called <strong>generative UI</strong>."
+    "One more choice is open: what the agent’s answer looks like. Ask about order 1042, and a card with the items and a Return button can be clearer than a paragraph. When a model chooses screen parts like these, it is called <strong>generative UI</strong>."
    ],
    [
     "p",
@@ -1178,7 +1178,7 @@
    ],
    [
     "try",
-    {"id": "ch268-ux", "mins": 8, "min": 60, "about": "project", "bg": "You have just read how an agent should show its work and ask before risky steps. Decide which of your agent’s actions need asking.", "task": "Sort the agent’s actions into three groups.", "f": [["Just show it", "It only reads, nothing changes"], ["Offer undo", "It can be put back for a while"], ["Ask first", "It can never be taken back"], ["The one notice when it needs a person"]], "after": "A strong answer asks first only for what cannot be taken back, and puts the exact text or amount on that card. It never offers undo on a sent message. Its one notice names the decision, the deadline, and what happens if nobody answers."}
+    {"id": "ch268-ux", "mins": 8, "min": 60, "about": "project", "bg": "Decide which of your agent’s actions need a yes from a person.", "task": "Sort the agent’s actions into three groups.", "f": [["Just show it", "It only reads, nothing changes"], ["Offer undo", "It can be put back for a while"], ["Ask first", "It can never be taken back"], ["The one notice when it needs a person"]], "after": "A strong answer asks first only for what cannot be taken back, and puts the exact text or amount on that card. It never offers undo on a sent message. Its one notice names the decision, the deadline, and what happens if nobody answers."}
    ],
    [
     "h",
@@ -1186,16 +1186,16 @@
    ],
    [
     "p",
-    "To sum up. An agent’s screen shows its work as a step view, with every change on its own line. Ask before any action that cannot be undone, and put the real text or amount on the card. Give the rest an undo window. A background run speaks up only when someone must act, and ends with a summary. With generative UI, a model picks from screen parts your code built and checks."
+    "An agent’s screen shows its work as a step view, with every change on its own line. Ask before any action that cannot be undone, and put the real text or amount on the card. Give the rest an undo window. A background run speaks up only when someone must act, and ends with a summary. With generative UI, a model picks from screen parts your code built and checks."
    ],
    [
     "p",
-    "Next, Chapter 27 shows a standard way to connect an agent to tools, like one plug shape that fits every socket."
+    "People can now follow and stop your agent. It works with tools you connected yourself, one at a time."
    ]
   ],
   "capstone": {
    "title": "Design the screen for your agent, and test it on a colleague",
-   "brief": "A step view is good only if a busy person can read it. In this chapter you turned a record into plain lines, sorted actions by undo, and planned the notices for a run that finishes later. Now build that screen for your own agent, and watch someone use it.",
+   "brief": "A step view is good only if a busy person can read it. Build one for your own agent, using its real record, and watch a colleague use it. If they cannot tell you in ten seconds what changed, the screen needs more work.",
    "where": "Use your agent from Chapter 26.5, or its capstone version with a real model. Write your results in the notes box below.",
    "steps": [
     "List every action your agent can take, and mark each one: can be put back, reversed for a while, or never taken back.",

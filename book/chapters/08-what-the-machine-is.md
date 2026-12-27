@@ -49,7 +49,7 @@ Most of what the model read was true. So the likely and the true often match. Wh
 
 ## Tokens: how the machine reads
 
-A model does not read letters or whole words. It reads *tokens*. Think of one Lego brick of text. A token is a piece of text. Often it is a whole word. Sometimes it is only part of a word. In English, a token is about three-quarters of a word on average. Short, common words are usually one token. Rare words break into several tokens. So does anything written in a script (a writing system) the model saw less often.
+A model does not read letters or whole words. It reads *tokens*. A token is a piece of text. Often it is a whole word. Sometimes it is only part of a word. In English, a token is about three-quarters of a word on average. Short, common words are usually one token. Rare words break into several tokens. So does anything written in a script (a writing system) the model saw less often.
 
 Imran Qureshi showed her this on a page that coloured each piece. He typed the same meaning three ways. The table shows what came back.
 
@@ -128,7 +128,7 @@ Of the four parts, only one wants the large machine. Imran put his rule in one s
 
 ## Summary
 
-Think of the parrot once more. A language model is a program that has learned to guess what text comes next. So it is good at what is likely. It is not reliable on what is true.
+A language model is a program that has learned to guess what text comes next. So it is good at what is likely. It is not reliable on what is true.
 
 - It reads, and is charged for, tokens. The number of tokens in a sentence depends on the tool and the language. So measure it. Do not assume it.
 - Everything it uses to answer must fit in the context window. What does not fit is invisible to it.
