@@ -32,27 +32,21 @@
     },
     {
       "from": 27,
-      "to": 32,
+      "to": 33,
       "title": "Asli duniya ki uljhanein",
-      "blurb": "Scans aur photos, kya bhejna theek hai, niyam, badalte rehne wali cheez ki spec, aur galat jawaab ke liye design."
+      "blurb": "Scans aur photos, kya bhejna theek hai, niyam, badalte rehne wali cheez ki spec, project ka plan, aur galat jawaab ke liye design."
     },
     {
-      "from": 33,
-      "to": 39,
+      "from": 34,
+      "to": 40,
       "title": "Bonnet ke neeche",
       "blurb": "Plumbing, model chunna, review mein tikne wala retrieval, agents, awaaz aur tasveerein, release gates, aur sabse bura maan kar chalna."
     },
     {
-      "from": 40,
-      "to": 47,
-      "title": "Ek asli product, aur ek naukri",
-      "blurb": "Product ko ship karna, uski keemat tay karna, usse badhana, gina-na, asli users ke saath chalana, aur is kaam ke liye naukri paana."
-    },
-    {
-      "from": 48,
+      "from": 41,
       "to": 50,
-      "title": "Vaikalpik: ek sarkari vibhaag ke andar",
-      "blurb": "Track C ek kahani ki tarah: Rhea guard ko ek rajya shikayat portal mein laati hain, aur team sarkar ke andar AI deliver karna seekhti hai."
+      "title": "Ek asli product, aur ek naukri",
+      "blurb": "Product ko ship karna, uski keemat tay karna, use badhana, ginna, asli users aur ek sarkari vibhaag ke saath chalana, aur is kaam ke liye naukri paana."
     }
   ]
 }

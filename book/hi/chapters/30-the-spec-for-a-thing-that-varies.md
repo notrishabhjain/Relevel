@@ -119,4 +119,4 @@ Batting average ko ek baar aur yaad kijiye. Jo cheez do baar ek jaisa kaam nahi 
 - Jab provider model retire kare, toh uske saamne naapi har cheez dobara chalaiye, judge samet.
 - Feedback tabhi kaam ka hai jab woh kya hua uske poore record ke saath aaye. Privacy tool mein woh record khud saaf karke store hona chahiye.
 
-Aage, ek vendor (aisi company jo aapko product bechti hai) Sahaj mein do log bhejta hai. Anaya ko tay karna hai ki agla hissa khud banaye ya khareede.
+Aage, ek rajya vibhaag guard maangta hai, uske poora hone se pehle hi. Maangne wali ki ek shart hai: pehle theek se plan banao.

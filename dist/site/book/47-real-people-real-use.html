@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="script-src 'self' 'wasm-unsafe-eval' blob: https://cdn.jsdelivr.net 'sha256-hmE8u9TB+z9kBmK9AqdxOhUVSufaSGRnirDeSp04KVU='; object-src 'none'; base-uri 'self'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<script src="/apishim.js"></script>
+<title>Real People, Real Use · Story 47 · AI From Zero</title>
+<meta name="description" content="A demo works while you watch it. A real product must work when nobody is watching, for people who owe you nothing. In spring, Anaya gets the guard ready for strangers. She finds honest early users and watches them without helping. Then she ships one change because of what she saw. You learn design partners, informed consent, observation sessions, changelogs and support logs.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ECECEF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0F0F11" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="/book/manifest.webmanifest">
+<link rel="apple-touch-icon" sizes="180x180" href="/book/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="AFZ Book">
+<link rel="alternate" hreflang="hi-Latn" href="/book/hi/47-real-people-real-use.html">
+<link rel="stylesheet" href="/fonts/fonts.css">
+<link rel="stylesheet" href="/book/style.css">
+<script>try{var t=localStorage.getItem('aifz-book-theme');if(t)document.documentElement.setAttribute('data-theme',t);var s=localStorage.getItem('aifz-book-size');if(s)document.documentElement.style.setProperty('--fs',s+'rem')}catch(e){}</script>
+</head>
+<body class="is-chapter" data-lang="en" data-base="/book/" style="--hue:#2B55C9" data-secvis='{"heads":".prose > h2[id]","term":"a.term[title]","lists":".prose > ol, .prose > ul, .carry > ul, .carry > ol, .box ol, .box ul"}'>
+<a class="skip" href="#text">Skip to the text</a>
+<div class="progress" id="progress" aria-hidden="true"><i></i></div>
+<header class="bar">
+  <button class="b menu" id="menu" type="button" aria-controls="toc" aria-expanded="false" aria-label="Contents"><span aria-hidden="true">☰</span><span class="lbl">Contents</span></button>
+  <a class="brand" href="/book/"><span class="mark">AI From Zero</span><span class="ed">The reading edition</span></a>
+  <span class="sp"></span>
+  <a class="b lang" href="/book/hi/47-real-people-real-use.html" hreflang="hi-Latn" title="Read this in Hinglish" data-switch>Hinglish</a>
+  <button class="b" id="size-down" type="button" aria-label="Smaller text" title="Smaller text">A−</button>
+  <button class="b" id="size-up" type="button" aria-label="Larger text" title="Larger text">A+</button>
+  <button class="b" id="theme" type="button" aria-label="Change colours" title="Change colours">◐</button>
+  <a class="b app" href="/app/" title="Open the course app">Course app →</a>
+</header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Contents">
+<div class="tochead"><label class="find"><span class="sr">Find a story or a word</span><input id="q" type="search" placeholder="Find a story or a word" autocomplete="off"></label></div>
+<ol>
+<li class="top"><a href="/book/"><span class="n dot"></span><span class="t">Contents</span></a></li>
+<li data-t="before you begin"><a href="/book/preface.html" data-file="preface.html"><span class="n dot"></span><span class="t">Before You Begin</span></a></li>
+<li class="sec" style="--hue:#2B55C9"><span>The problem worth solving</span></li>
+<li style="--hue:#2B55C9" data-t="the number in the chat"><a href="/book/01-the-number-in-the-chat.html" data-file="01-the-number-in-the-chat.html"><span class="n">1</span><span class="t">The Number in the Chat</span></a></li>
+<li style="--hue:#2B55C9" data-t="four questions before building"><a href="/book/02-four-questions-before-building.html" data-file="02-four-questions-before-building.html"><span class="n">2</span><span class="t">Four Questions Before Building</span></a></li>
+<li style="--hue:#2B55C9" data-t="asking about yesterday"><a href="/book/03-asking-about-yesterday.html" data-file="03-asking-about-yesterday.html"><span class="n">3</span><span class="t">Asking About Yesterday</span></a></li>
+<li style="--hue:#2B55C9" data-t="who else is standing here"><a href="/book/04-who-else-is-standing-here.html" data-file="04-who-else-is-standing-here.html"><span class="n">4</span><span class="t">Who Else Is Standing Here</span></a></li>
+<li style="--hue:#2B55C9" data-t="choosing what not to do"><a href="/book/05-choosing-what-not-to-do.html" data-file="05-choosing-what-not-to-do.html"><span class="n">5</span><span class="t">Choosing What Not to Do</span></a></li>
+<li style="--hue:#2B55C9" data-t="a plan others can believe"><a href="/book/06-a-plan-others-can-believe.html" data-file="06-a-plan-others-can-believe.html"><span class="n">6</span><span class="t">A Plan Others Can Believe</span></a></li>
+<li style="--hue:#2B55C9" data-t="writing it down so others can build it"><a href="/book/07-writing-it-down.html" data-file="07-writing-it-down.html"><span class="n">7</span><span class="t">Writing It Down So Others Can Build It</span></a></li>
+<li class="sec" style="--hue:#2B55C9"><span>Meeting the machine</span></li>
+<li style="--hue:#2B55C9" data-t="what the machine is"><a href="/book/08-what-the-machine-is.html" data-file="08-what-the-machine-is.html"><span class="n">8</span><span class="t">What the Machine Is</span></a></li>
+<li style="--hue:#2B55C9" data-t="the first conversation"><a href="/book/09-the-first-conversation.html" data-file="09-the-first-conversation.html"><span class="n">9</span><span class="t">The First Conversation</span></a></li>
+<li style="--hue:#2B55C9" data-t="a mind with no memory"><a href="/book/10-a-mind-with-no-memory.html" data-file="10-a-mind-with-no-memory.html"><span class="n">10</span><span class="t">A Mind With No Memory</span></a></li>
+<li style="--hue:#2B55C9" data-t="giving instructions"><a href="/book/11-giving-instructions.html" data-file="11-giving-instructions.html"><span class="n">11</span><span class="t">Giving Instructions</span></a></li>
+<li style="--hue:#2B55C9" data-t="knowing whether it works"><a href="/book/12-knowing-whether-it-works.html" data-file="12-knowing-whether-it-works.html"><span class="n">12</span><span class="t">Knowing Whether It Works</span></a></li>
+<li style="--hue:#2B55C9" data-t="sorting and summarising"><a href="/book/13-sorting-and-summarising.html" data-file="13-sorting-and-summarising.html"><span class="n">13</span><span class="t">Sorting and Summarising</span></a></li>
+<li class="sec" style="--hue:#2B55C9"><span>Finding things, and the whole machine</span></li>
+<li style="--hue:#2B55C9" data-t="too long to read at once"><a href="/book/14-too-long-to-read-at-once.html" data-file="14-too-long-to-read-at-once.html"><span class="n">14</span><span class="t">Too Long to Read at Once</span></a></li>
+<li style="--hue:#2B55C9" data-t="finding by words"><a href="/book/15-finding-by-words.html" data-file="15-finding-by-words.html"><span class="n">15</span><span class="t">Finding by Words</span></a></li>
+<li style="--hue:#2B55C9" data-t="finding by meaning"><a href="/book/16-finding-by-meaning.html" data-file="16-finding-by-meaning.html"><span class="n">16</span><span class="t">Finding by Meaning</span></a></li>
+<li style="--hue:#2B55C9" data-t="how good is good"><a href="/book/17-how-good-is-good.html" data-file="17-how-good-is-good.html"><span class="n">17</span><span class="t">How Good Is Good</span></a></li>
+<li style="--hue:#2B55C9" data-t="the whole machine"><a href="/book/18-the-whole-machine.html" data-file="18-the-whole-machine.html"><span class="n">18</span><span class="t">The Whole Machine</span></a></li>
+<li style="--hue:#2B55C9" data-t="answers a program can use"><a href="/book/19-answers-a-program-can-use.html" data-file="19-answers-a-program-can-use.html"><span class="n">19</span><span class="t">Answers a Program Can Use</span></a></li>
+<li class="sec" style="--hue:#2B55C9"><span>Giving it work to do</span></li>
+<li style="--hue:#2B55C9" data-t="giving the machine hands"><a href="/book/20-giving-the-machine-hands.html" data-file="20-giving-the-machine-hands.html"><span class="n">20</span><span class="t">Giving the Machine Hands</span></a></li>
+<li style="--hue:#2B55C9" data-t="long windows, careful rooms"><a href="/book/21-long-windows-careful-rooms.html" data-file="21-long-windows-careful-rooms.html"><span class="n">21</span><span class="t">Long Windows, Careful Rooms</span></a></li>
+<li style="--hue:#2B55C9" data-t="machines that think first"><a href="/book/22-machines-that-think-first.html" data-file="22-machines-that-think-first.html"><span class="n">22</span><span class="t">Machines That Think First</span></a></li>
+<li style="--hue:#2B55C9" data-t="searching better"><a href="/book/23-searching-better.html" data-file="23-searching-better.html"><span class="n">23</span><span class="t">Searching Better</span></a></li>
+<li style="--hue:#2B55C9" data-t="when the page gives orders"><a href="/book/24-when-the-page-gives-orders.html" data-file="24-when-the-page-gives-orders.html"><span class="n">24</span><span class="t">When the Page Gives Orders</span></a></li>
+<li style="--hue:#2B55C9" data-t="grading a thousand answers"><a href="/book/25-grading-a-thousand-answers.html" data-file="25-grading-a-thousand-answers.html"><span class="n">25</span><span class="t">Grading a Thousand Answers</span></a></li>
+<li style="--hue:#2B55C9" data-t="what it really costs"><a href="/book/26-what-it-really-costs.html" data-file="26-what-it-really-costs.html"><span class="n">26</span><span class="t">What It Really Costs</span></a></li>
+<li class="sec" style="--hue:#2B55C9"><span>The messy real world</span></li>
+<li style="--hue:#2B55C9" data-t="paper, photos and scans"><a href="/book/27-paper-photos-and-scans.html" data-file="27-paper-photos-and-scans.html"><span class="n">27</span><span class="t">Paper, Photos and Scans</span></a></li>
+<li style="--hue:#2B55C9" data-t="what you may send"><a href="/book/28-what-you-may-send.html" data-file="28-what-you-may-send.html"><span class="n">28</span><span class="t">What You May Send</span></a></li>
+<li style="--hue:#2B55C9" data-t="rules, risk and responsibility"><a href="/book/29-rules-risk-and-responsibility.html" data-file="29-rules-risk-and-responsibility.html"><span class="n">29</span><span class="t">Rules, Risk and Responsibility</span></a></li>
+<li style="--hue:#2B55C9" data-t="the spec for a thing that varies"><a href="/book/30-the-spec-for-a-thing-that-varies.html" data-file="30-the-spec-for-a-thing-that-varies.html"><span class="n">30</span><span class="t">The Spec for a Thing That Varies</span></a></li>
+<li style="--hue:#2B55C9" data-t="the department wants it too"><a href="/book/31-the-department-wants-it-too.html" data-file="31-the-department-wants-it-too.html"><span class="n">31</span><span class="t">The Department Wants It Too</span></a></li>
+<li style="--hue:#2B55C9" data-t="build, buy or teach it"><a href="/book/32-build-buy-or-teach-it.html" data-file="32-build-buy-or-teach-it.html"><span class="n">32</span><span class="t">Build, Buy or Teach It</span></a></li>
+<li style="--hue:#2B55C9" data-t="designing for the wrong answer"><a href="/book/33-designing-for-the-wrong-answer.html" data-file="33-designing-for-the-wrong-answer.html"><span class="n">33</span><span class="t">Designing for the Wrong Answer</span></a></li>
+<li class="sec" style="--hue:#2B55C9"><span>Under the hood</span></li>
+<li style="--hue:#2B55C9" data-t="the plumbing under the magic"><a href="/book/34-the-plumbing-under-the-magic.html" data-file="34-the-plumbing-under-the-magic.html"><span class="n">34</span><span class="t">The Plumbing Under the Magic</span></a></li>
+<li style="--hue:#2B55C9" data-t="choosing a model on your own cases"><a href="/book/35-choosing-a-model-on-your-own-cases.html" data-file="35-choosing-a-model-on-your-own-cases.html"><span class="n">35</span><span class="t">Choosing a Model on Your Own Cases</span></a></li>
+<li style="--hue:#2B55C9" data-t="retrieval that survives a review"><a href="/book/36-retrieval-that-survives-a-review.html" data-file="36-retrieval-that-survives-a-review.html"><span class="n">36</span><span class="t">Retrieval That Survives a Review</span></a></li>
+<li style="--hue:#2B55C9" data-t="workflows, agents and the standard plug"><a href="/book/37-workflows-agents-and-the-standard-plug.html" data-file="37-workflows-agents-and-the-standard-plug.html"><span class="n">37</span><span class="t">Workflows, Agents and the Standard Plug</span></a></li>
+<li style="--hue:#2B55C9" data-t="pages, pictures and voices"><a href="/book/38-pages-pictures-and-voices.html" data-file="38-pages-pictures-and-voices.html"><span class="n">38</span><span class="t">Pages, Pictures and Voices</span></a></li>
+<li style="--hue:#2B55C9" data-t="gates, traces and rollbacks"><a href="/book/39-gates-traces-and-rollbacks.html" data-file="39-gates-traces-and-rollbacks.html"><span class="n">39</span><span class="t">Gates, Traces and Rollbacks</span></a></li>
+<li style="--hue:#2B55C9" data-t="assuming the worst"><a href="/book/40-assuming-the-worst.html" data-file="40-assuming-the-worst.html"><span class="n">40</span><span class="t">Assuming the Worst</span></a></li>
+<li class="sec" style="--hue:#2B55C9"><span>A real product, and a job</span></li>
+<li style="--hue:#2B55C9" data-t="a product, not a demo"><a href="/book/41-a-product-not-a-demo.html" data-file="41-a-product-not-a-demo.html"><span class="n">41</span><span class="t">A Product, Not a Demo</span></a></li>
+<li style="--hue:#2B55C9" data-t="shipping the whole thing"><a href="/book/42-shipping-the-whole-thing.html" data-file="42-shipping-the-whole-thing.html"><span class="n">42</span><span class="t">Shipping the Whole Thing</span></a></li>
+<li style="--hue:#2B55C9" data-t="who pays, and how much"><a href="/book/43-who-pays-and-how-much.html" data-file="43-who-pays-and-how-much.html"><span class="n">43</span><span class="t">Who Pays, and How Much</span></a></li>
+<li style="--hue:#2B55C9" data-t="how people find it and stay"><a href="/book/44-how-people-find-it-and-stay.html" data-file="44-how-people-find-it-and-stay.html"><span class="n">44</span><span class="t">How People Find It and Stay</span></a></li>
+<li style="--hue:#2B55C9" data-t="counting what matters"><a href="/book/45-counting-what-matters.html" data-file="45-counting-what-matters.html"><span class="n">45</span><span class="t">Counting What Matters</span></a></li>
+<li style="--hue:#2B55C9" data-t="the tools and the harness"><a href="/book/46-tools-and-harness.html" data-file="46-tools-and-harness.html"><span class="n">46</span><span class="t">The Tools and the Harness</span></a></li>
+<li style="--hue:#2B55C9" class="here" data-t="real people, real use"><a href="/book/47-real-people-real-use.html" aria-current="page" data-file="47-real-people-real-use.html"><span class="n">47</span><span class="t">Real People, Real Use</span></a></li>
+<li style="--hue:#2B55C9" data-t="the night it leaked"><a href="/book/48-the-night-it-leaked.html" data-file="48-the-night-it-leaked.html"><span class="n">48</span><span class="t">The Night It Leaked</span></a></li>
+<li style="--hue:#2B55C9" data-t="the file that moves"><a href="/book/49-the-file-that-moves.html" data-file="49-the-file-that-moves.html"><span class="n">49</span><span class="t">The File That Moves</span></a></li>
+<li style="--hue:#2B55C9" data-t="the work, and the job"><a href="/book/50-the-job.html" data-file="50-the-job.html"><span class="n">50</span><span class="t">The Work, and the Job</span></a></li>
+<li data-t="after the book"><a href="/book/afterword.html" data-file="afterword.html"><span class="n dot"></span><span class="t">After the Book</span></a></li>
+<li data-t="words, in plain language"><a href="/book/glossary.html" data-file="glossary.html"><span class="n dot"></span><span class="t">Words, in plain language</span></a></li>
+</ol>
+<p class="nomatch" hidden>Nothing matches that.</p>
+<p class="tocapp"><button type="button" class="b" data-install hidden></button> <a href="/app/#/start">Your route →</a> <a href="/plan/">The plan →</a> <a href="/worksheet/">The worksheet →</a></p>
+</nav>
+<div class="scrim" id="scrim" hidden></div>
+<main id="text">
+<article class="chapter" data-file="47-real-people-real-use.html" data-title="Real People, Real Use" data-n="47">
+<header class="chead">
+<p class="eyebrow"><span class="num">47</span><span>Story 47 <i>·</i> A real product, and a job</span></p>
+<h1 data-s="0">Real People, Real Use</h1><p class="dek">A demo works while you watch it. A real product must work when nobody is watching, for people who owe you nothing. In spring, Anaya gets the guard ready for strangers. She finds honest early users and watches them without helping. Then she ships one change because of what she saw. You learn design partners, informed consent, observation sessions, changelogs and support logs.</p>
+<p class="meta"><span>10 min read</span><span>5 new words</span><button type="button" class="listen" id="listen" hidden><span class="li" aria-hidden="true">▶</span><span class="lt">Listen</span></button></p>
+<p class="retells">Retells app chapter <a href="/app/#/ch/b6" title="Ship to real users and run the learning loop">B6</a></p>
+</header>
+<aside class="goals"><h2>In this story</h2><ul><li>list what must be ready before strangers use a product, and name one owner</li><li>find design partners who feel free to be unimpressed, and get their informed consent in writing</li><li>run an observation session, and weigh what people say against what they do</li><li>score problems by how often, how bad and how costly, ship one change with a stated hope, and keep a changelog and a support log</li></ul></aside>
+<div class="prose">
+<p data-s="1">On the last Thursday of April, at ten past two at night, Imran Qureshi's phone squeaked. It sounded like a small animal being stepped on. He had set up that alert himself, for just this. For a moment he lay in the dark and admired how well it worked. Then he sat up.</p>
+<p data-s="2">The alert said errors on the demo page had crossed a line. By half past two he found the cause: a certificate had expired. (A certificate is a digital badge. It proves a website is the real one.) By a quarter to three he had fixed it. At three he wrote four lines in the log. (A log is a diary of what went wrong.) Then he went back to bed. He felt like a man whose smoke alarm did the job it was bought for.</p>
+<p data-s="3">At breakfast he told Anaya that this is what &quot;ready&quot; means. Something went wrong, and he knew before anyone else did.</p>
+<h2 id="s-47-1" data-s="4"><span class="sn">47.1</span>The case: ready, and owned</h2>
+<p data-s="5">It took Anaya most of the week before to see the point. A demo works while someone watches. A product must work while nobody watches. The goods are the small part. The locks, the lights and the fire exit matter just as much.</p>
+<p data-s="6">Imran gave her a short list. She turned it into a table. It stayed taped above his desk for the rest of the year.</p>
+<figure class="tblfig" data-s="7"><figcaption><b>Table 47.1.</b> When a product is ready for strangers</figcaption><div class="tblwrap" tabindex="0"><table><thead><tr><th>Area</th><th>Ready when</th></tr></thead><tbody><tr><td>Monitoring</td><td>An alert reaches a person when errors or delays rise</td></tr><tr><td>Analytics</td><td>The events in the tracking plan arrive from the live product</td></tr><tr><td>Privacy</td><td>A notice says what is collected, why, and how to have it deleted</td></tr><tr><td>Feedback</td><td>A user can report a problem in one click</td></tr><tr><td>Rollback</td><td>Going back to the previous version has been tried, not just planned</td></tr><tr><td>Cost</td><td>A spending limit is set with the model provider</td></tr></tbody></table></div></figure>
+<p data-s="8">Each row had caused an argument. Each turned out to take one afternoon. The one nobody argued about was the last. In July the model provider's bill had come. (The provider is the company whose model the guard uses.) The number made Mr. Bhatia put down his tea.</p>
+<p data-s="9">Every system also needs an owner. This is a named person who answers when it breaks at a bad hour. For the guard, Imran took the first week of each month and Tanvi took the second. Their phone numbers were on the page that said how to report a fault. Anaya owned the product. So if the owners were woken often, it was her job to find out why.</p>
+<div class="bookfig" data-fig="learning-loop" data-label="Figure 47.1"></div>
+<h2 id="s-47-2" data-s="10"><span class="sn">47.2</span>Finding people who will tell the truth</h2>
+<p data-s="11">The first people to try the kit were not strangers. They were Anaya's sister's friend and two old colleagues. One more was a boy from her building who was good with computers. All of them were kind. &quot;It's lovely,&quot; said her friend. &quot;Very clever.&quot;</p>
+<p data-s="12">After a few days Anaya saw something. Nothing in the product changed because of what any of them said. Friends are too polite to be useful. They say &quot;lovely&quot;, and they do not come back for more. They tell the maker what the maker hopes to hear.</p>
+<p data-s="13">So she did what she had learned in the second month. She went back to the people she had interviewed in the spring, and to people they knew. She looked for people who had the problem now and who used the same kind of software.</p>
+<p data-s="14">She found six teams. One was a travel company in Kochi whose chat was full of passport numbers. One was a clinic-booking service in Indore. One was a small tutoring business in Bengaluru. Three others joined too.</p>
+<p data-s="15">She called them <em><a class="term" href="/book/glossary.html#t-design-partner" title="a friendly tester, like a neighbour who tries your new recipe and tells you the truth. An early user who tries an unfinished product and tells you honestly what they find, for something fair in return">design partners</a></em>. A design partner is an early user. They agree to use an unfinished product and tell the maker honestly what they find. They are not customers yet. They are not a test audience either.</p>
+<h2 id="s-47-3" data-s="16"><span class="sn">47.3</span>What she told them first</h2>
+<p data-s="17">Before anyone touched the kit, Anaya sent each partner one page. Lakshmi Iyer read it twice and fixed it in two places. The table shows what the page said, and what each line meant in plain words.</p>
+<figure class="tblfig" data-s="18"><figcaption><b>Table 47.2.</b> What the page said</figcaption><div class="tblwrap" tabindex="0"><table><thead><tr><th>It said</th><th>In plain terms</th></tr></thead><tbody><tr><td>The product was early and might be wrong</td><td>It would sometimes miss a detail it should have hidden</td></tr><tr><td>Exactly what the guard would receive</td><td>And where it would be processed</td></tr><tr><td>What would be recorded</td><td>Counts and kinds, never the text of a message</td></tr><tr><td>How a partner could have everything deleted</td><td>Without argument</td></tr><tr><td>That nothing would be used for any other purpose</td><td>And that no partner's messages would help another partner</td></tr><tr><td>That a partner should start with a small sample</td><td>Messages that they themselves chose and prepared, not a live feed</td></tr><tr><td>That they could stop at any time</td><td>Without explanation and without awkwardness</td></tr></tbody></table></div></figure>
+<p data-s="19">This is <em><a class="term" href="/book/glossary.html#t-informed-consent" title="a signed permission slip, like the one a school sends before a trip. A person says yes after being told plainly what is collected, where it goes, what could go wrong and how to leave">informed consent</a></em>. Think of it as a permission slip for a school trip. The parent is told where the bus goes, what could go wrong and who to call. Then the parent says yes. In the same way, a person says yes after being told plainly what is collected and where it goes. They also hear what could go wrong and how to withdraw. It was not a click on a box. It was a person understanding what they agreed to, and knowing they could leave.</p>
+<p data-s="20">In return, Anaya offered early access and a lower price for the first year. She thought about offering more, and Lakshmi stopped her. If partners are paid too much, they feel they owe praise. The team wanted people who were free to be unimpressed.</p>
+<h2 id="s-47-4" data-s="21"><span class="sn">47.4</span>Sitting on her hands</h2>
+<p data-s="22">In the first week of May, Anaya watched six people use the kit. She had watched five developers in January the same way, with her hands behind her back. This is called an <em><a class="term" href="/book/glossary.html#t-observation-session" title="like watching a friend cook in your kitchen without helping. You give someone a real task and watch them do it, and you note the same things each time">observation session</a></em>. The observer gives someone a real task and stays silent. Each time, she writes down the same few things. How long did it take? Where did the person pause? What did they say aloud? What unexpected thing did they try? Did they finish?</p>
+<p data-s="23">She found it almost painful. A man in Indore stared for forty seconds at one setting. It decided which kinds of detail were hidden. He clearly did not know what it did. She wanted to speak so badly that she bit the inside of her cheek.</p>
+<p data-s="24">By the end of the week she had proof of something she had long suspected. What people say and what they do are two separate sources, and they disagree. Joseph, in Kochi, told her on a call that the guard was &quot;too aggressive&quot;. He said it hid too many things.</p>
+<p data-s="25">The analytics told a different story. His team had pressed the restore button twice in three weeks. (That button brings a hidden detail back.) Another partner said she loved it. She had made one call to the kit in twelve days.</p>
+<aside class="box box-key"><p class="boxlabel" data-s="26">Key idea</p><h4>When they differ, believe the behaviour</h4>
+<p data-s="27">Karan had joined her for the dull part. He put the rule this way: believe the behaviour, then ask why. The behaviour tells you what is true. The reason you have to ask for. Anaya asked Joseph why he thought it hid too much. He laughed. &quot;I think I saw it hide a postcode once,&quot; he said, &quot;and decided it was keen.&quot;</p>
+</aside>
+<h2 id="s-47-5" data-s="28"><span class="sn">47.5</span>More problems than time</h2>
+<p data-s="29">After two weeks she had a page of troubles. Some were failures of the machine. Some were a button nobody could find. She did not want to keep them in two lists. A wrong judgement and a confusing screen cost the user the same trust.</p>
+<p data-s="30">She scored each problem on three things. How many people met it? How bad was it when they did? What would it cost to fix?</p>
+<figure class="tblfig" data-s="31"><figcaption><b>Table 47.3.</b> Problems scored by frequency, severity and cost</figcaption><div class="tblwrap" tabindex="0"><table><thead><tr><th>Problem</th><th>How often</th><th>How bad</th><th>Cost to fix</th><th>Order</th></tr></thead><tbody><tr><td>Nobody can tell why a detail was hidden</td><td>4 of 6 teams</td><td>High: they stop trusting it</td><td>Small</td><td>1</td></tr><tr><td>Import fails for chats over five thousand messages</td><td>1 team</td><td>High for them</td><td>Medium</td><td>2</td></tr><tr><td>Names of kinds of detail too long</td><td>3 of 6</td><td>Low</td><td>Small</td><td>3</td></tr><tr><td>Wants support for another chat system</td><td>2 prospects</td><td>Blocks them entirely</td><td>Large</td><td>Later</td></tr></tbody></table></div></figure>
+<p data-s="32">The table was a cold splash of water. One problem that fully blocks one customer is not always above a problem that quietly bothers four. How often and how bad pull in different directions. The cost decides how soon either one gets an answer.</p>
+<p data-s="33">The messages kept coming: chats, app reviews, emails, two phone calls. A pile is not a plan, so Anaya triaged it in four steps. A register first, with one row per message: the source, the date, the kind of user and the exact words. Then clusters, rows that described the same problem, each named for the problem and not for the fix. Then labels: a bug, a usability problem, a request, praise, or a sign that someone might leave. She kept the praise, since it said what not to break.</p>
+<p data-s="34">Last came a score: how many people, how bad, and whether they paid, with a paying customer counted double. &quot;Export fails&quot; came out first by a long way, ahead of the louder message about dark mode. She ended with one page: three actions, what she would not do this time and why, and a note to everyone who had written in.</p>
+<h2 id="s-47-6" data-s="35"><span class="sn">47.6</span>One change, and what she expected from it</h2>
+<p data-s="36">The top row was easy to say and hard to do well. Four of six teams had asked, in one way or another, why a detail was hidden. The guard knew the reason and had never said. Anaya wrote the plan on one card. It says what we make, for whom, and how we know it came out right. She used the form Imran had taught her for all plans.</p>
+<aside class="box box-example"><p class="boxlabel" data-s="37">Worked example</p><h4>The card</h4>
+<p data-s="38">We saw four of six teams ask why a detail was hidden. Only 58 in a hundred of the hidden details were marked as right by the people who reviewed them. We will add a &quot;why this was hidden&quot; link that shows the three phrases that decided it.</p>
+<p data-s="39">We expect the share marked right to rise above 65 within two weeks, with no extra time per message. If it does not move, the trouble may be in the decision and not in the explanation. We will then read fifty disputed cases by hand before changing anything else.</p>
+</aside>
+<p data-s="40">Anaya was proudest of the last sentence. She had written it before any result. It meant that if the number did not move, she already knew what to do. The number rose to 67.</p>
+<h2 id="s-47-7" data-s="41"><span class="sn">47.7</span>Telling people what changed</h2>
+<p data-s="42">The change shipped on a Thursday. Anaya wrote about it the way her favourite products do. Think of the notice board by the lift: &quot;Water off Tuesday, 10 to 12.&quot; This is the <em><a class="term" href="/book/glossary.html#t-changelog" title="the notice board by the lift that says what changed this week. A short public list of what changed in each release, written for users">changelog</a></em>. It is a short public list of what changed in each release. It is written for the user, not for the maker.</p>
+<aside class="box box-example"><p class="boxlabel" data-s="43">Worked example</p><h4>The changelog entry</h4>
+<p data-s="44">New: &quot;Why was this hidden?&quot; Click the small question mark beside any masked detail. You see the three phrases that led to the decision. If it was wrong, press Restore, and tell us.</p>
+</aside>
+<p data-s="45">The entry said what was new. It said how to use it. It said what to do if it misbehaved. It did not say &quot;improved the explainability of the masking subsystem&quot;. Tanvi proofread it. She crossed out only one word and put a shorter one in its place.</p>
+<p data-s="46">Anaya did one more thing that week that was not about shipping. She started a <em><a class="term" href="/book/glossary.html#t-support-log" title="a register at the help desk. One running list of every request for help, with its category and account, read each week as proof about the product">support log</a></em>. Every request for help, from any partner, went into one sheet with a category and an account. It cost nothing. After a month she saw it was the cheapest research she had ever done. The users told her what they needed without being asked.</p>
+<p data-s="47">On Mondays she and Karan read the log beside the analytics. Some trouble showed up in all three places at once: the support log, the observation sessions and the numbers. That was almost surely real. Trouble in only one of them, she kept watching.</p>
+<aside class="carry"><h2 data-s="48">Story summary</h2>
+<p data-s="49">A demo works while someone watches. A product must work when no one does. For that it needs six things. Alerts that reach a person. Events arriving from the live system. A privacy notice. A one-click way to report a fault. A rollback that has been tried. A spending limit. And a named owner.</p>
+<ul data-s="50"><li>Early users should have the problem now and feel free to disappoint the maker. Friends rarely do. Tell them plainly, in writing, what is collected, where it goes and how to leave. Offer something fair, not something large.</li><li>In an observation session, the observer gives a real task and stays silent. She notes the same things each time. When what people say and what they do disagree, believe the behaviour. Then ask why.</li><li>Score problems by how often, how bad and how costly. Keep machine failures and confusing screens in one list.</li><li>Ship one change with its evidence, its expected effect and a plan for when it fails. Announce it in plain words. Keep every request for help. A problem seen in the support requests, the sessions and the numbers together is real.</li></ul>
+<p data-s="51">Next, the state department takes its turn. The guard has to join a ten-year-old system without breaking it.</p>
+</aside>
+</div>
+<section class="storyend"><h2 class="sehd"><span class="seok" aria-hidden="true">✓</span>You reached the end of Story 47. Nice work.</h2>
+<aside class="routebox" data-route-file="47-real-people-real-use.html"><p><b>On your route: Week 26.</b> This story ticks itself when you reach the end, in your account too.</p><p class="rbrow"><button type="button" class="b rbmark">Mark as read</button><span class="rbdone" hidden>Read ✓</span><a href="/app/#/start#week-26">The whole week in one view →</a><a href="/plan/#w26">In the plan: Week 26 →</a></p><p class="rbnext"><b>Next on your route:</b> <a class="go rbgo" href="/app/#/ch/b6">B6. Ship to real users and run the learning loop →</a> <span class="small">(now do it in the app)</span></p><p class="rbsign small" hidden>Ticks are saved on this device only. Sign in to keep them on every device. <a href="/api/auth/login?next=%2Fbook%2F47-real-people-real-use.html">Sign in</a></p></aside>
+
+</section>
+<details class="further"><summary>Take it further: the key terms, three questions for your team, and the research</summary>
+<aside class="wordsbox" aria-label="Key terms"><h2>Key terms</h2><p class="sub">Plain meanings, in the order you meet them.</p><dl><div><dt id="w-design-partner">design partner</dt><dd>a friendly tester, like a neighbour who tries your new recipe and tells you the truth. An early user who tries an unfinished product and tells you honestly what they find, for something fair in return</dd></div><div><dt id="w-informed-consent">informed consent</dt><dd>a signed permission slip, like the one a school sends before a trip. A person says yes after being told plainly what is collected, where it goes, what could go wrong and how to leave</dd></div><div><dt id="w-observation-session">observation session</dt><dd>like watching a friend cook in your kitchen without helping. You give someone a real task and watch them do it, and you note the same things each time</dd></div><div><dt id="w-changelog">changelog</dt><dd>the notice board by the lift that says what changed this week. A short public list of what changed in each release, written for users</dd></div><div><dt id="w-support-log">support log</dt><dd>a register at the help desk. One running list of every request for help, with its category and account, read each week as proof about the product</dd></div></dl></aside>
+<aside class="askbox"><h2>Three questions to ask your team</h2><p class="sub">From app chapter B6. Take them to work on Monday.</p><ol><li>Which real users are trying this now, and how do we hear from them?</li><li>Does every failure a user finds become a test case?</li><li>Who reads the support tickets about the AI each week?</li></ol></aside>
+<aside class="deeper" aria-label="Go deeper"><h2>Go deeper</h2><p class="sub">Where this story’s ideas decided something in the real world, the research they come from, and free lessons that build them step by step.</p><h3>In the real world</h3><ul><li><a href="https://openai.com/customer-stories/klarna" target="_blank" rel="noopener">Klarna’s AI assistant handles two-thirds of customer service chats</a> <span class="who">· OpenAI customer story, 2024</span><p>The best-known support deployment: 2.3 million chats in a month. Read it next to the later reports that Klarna hired people back.</p></li><li><a href="https://www.canlii.org/en/bc/bccrt/doc/2024/2024bccrt149/2024bccrt149.html" target="_blank" rel="noopener">Moffatt v. Air Canada, 2024 BCCRT 149</a> <span class="who">· BC Civil Resolution Tribunal, 2024</span><p>An airline’s chatbot invented a refund rule and the airline had to honour it. The company, not the chatbot, is responsible for what it says.</p></li></ul><h3>Research</h3><ul><li><a href="https://www.nber.org/papers/w31161" target="_blank" rel="noopener">Generative AI at Work</a> <span class="who">· Brynjolfsson, Li and Raymond, NBER, 2023</span><p>A support team of 5,000 agents with an AI assistant: 14% more issues resolved per hour, most of the gain going to newer agents.</p></li></ul></aside>
+</details>
+<nav class="pager" aria-label="Previous and next story"><a class="prev" href="/book/46-tools-and-harness.html" rel="prev"><span class="dir">← Before</span><span class="nm"><b>46</b>The Tools and the Harness</span></a><a class="next" href="/book/48-the-night-it-leaked.html" rel="next"><span class="dir">Next →</span><span class="nm"><b>48</b>The Night It Leaked</span></a></nav>
+</article>
+</main>
+</div>
+<script src="/progress.js" defer></script>
+<script src="/install.js" defer></script>
+<script src="/dock.js" defer></script>
+<script src="/book/reader.js" defer></script>
+<script src="/figs.js" defer></script>
+<script src="/book/listen.js" defer></script>
+</body>
+</html>

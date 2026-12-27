@@ -18,6 +18,7 @@ import * as ROUTE from './src/data/route.mjs';
 import * as WN from './src/data/whatsnew.mjs';
 import * as BRIDGE from './src/data/bridge.mjs';
 import { WORLD, THREAD } from './src/data/thread.mjs';
+import { MOVED, moveTicks } from './src/data/moved.mjs';
 import { chapterScript } from './src/data/speak.mjs';
 import { appSource } from './tools/app-files.mjs';
 import { addPolicies } from './tools/csp.mjs';
@@ -150,7 +151,8 @@ const whatsnewJs = 'window.WHATSNEW=' + JSON.stringify(WN.WHATSNEW) + ';\nwindow
 /* what the story's team did, and what the reader does next (src/data/bridge.mjs) */
 const bridgeJs = 'window.BRIDGE=' + JSON.stringify({ story: BRIDGE.STORY, you: BRIDGE.YOU }) + ';' +
   /* what links one chapter to the next, and the one company they share (src/data/thread.mjs) */
-  '\nwindow.THREAD=' + JSON.stringify({ world: WORLD, ch: THREAD }) + ';';
+  '\nwindow.THREAD=' + JSON.stringify({ world: WORLD, ch: THREAD }) + ';' +
+  '\nwindow.MOVED={map:' + JSON.stringify(MOVED) + ',fix:function(S){return (' + moveTicks.toString() + ')(S,window.MOVED.map);}};';
 /* the certificate's rules (src/data/cert.mjs), the same ones the server checks */
 const certJs = '(function(){\nconst CERT=window.CERT=' + JSON.stringify(CERTM.CERT) + ';\n' +
   [CERTM.capEvidence, CERTM.skillsProven, CERTM.certHours, CERTM.certStatus, CERTM.makeId].map(f => f.toString()).join('\n') +
@@ -385,7 +387,8 @@ out('dist/site/reminder.js', fs.readFileSync(p.join(R, 'src/reminder.js'), 'utf8
   const tc = ROUTE.TRACKC_WEEKS.flatMap(w => w.steps);
   out('dist/site/progress.js', src.replace('/*STEP_DONE*/null', '(' + ROUTE.stepDone.toString() + ')')
     .replace('/*ROUTE_STEPS*/null', JSON.stringify({ full: slim(ROUTE.STEPS), experienced: slim(ROUTE.EXP_STEPS), trackc: slim(tc) }))
-    .replace('/*PROGRESS_OF*/null', '(' + ROUTE.progressOf.toString() + ')'));
+    .replace('/*PROGRESS_OF*/null', '(' + ROUTE.progressOf.toString() + ')')
+    .replace('/*MOVED*/{}', JSON.stringify(MOVED)).replace('/*MOVE_TICKS*/null', '(' + moveTicks.toString() + ')'));
   /* the made-up Indian data the course tests with: never real numbers */
   out('dist/site/data/synthetic-indian-pii.csv', read('src/data/datasets/synthetic-indian-pii.csv'));
   /* the policy Sahaj's help assistant answers from: the retrieval chapters cut,

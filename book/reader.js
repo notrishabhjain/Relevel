@@ -136,6 +136,7 @@
   }
   var resume = $('#resume');
   var last = (store.get('aifz-book-last-' + lang) || '').split('|');
+  if (P && P.moved && P.moved[last[0]]) last[0] = P.moved[last[0]];   // stories that changed their number
   if (resume && last[0]) {
     resume.href = body.getAttribute('data-base') + last[0];
     resume.textContent = (hi ? 'Wahin se jaari rakhiye: ' : 'Continue: ') + (last[1] || '');

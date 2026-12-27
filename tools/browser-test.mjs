@@ -1363,7 +1363,7 @@ console.log('\n— the app, the book, the plan and the worksheet install as apps
   await pg.waitForFunction(() => /pages saved/.test(document.querySelector('#offmsg').textContent), null, { timeout: 15000 }).catch(() => {});
   ok(/pages saved/.test(await pg.textContent('#offmsg')), 'Save the whole book offline keeps every page', await pg.textContent('#offmsg'));
   await pc.setOffline(true);
-  await pg.goto(B + '/book/41-shipping-the-whole-thing.html').catch(() => {});
+  await pg.goto(B + '/book/42-shipping-the-whole-thing.html').catch(() => {});
   ok(/Shipping the Whole Thing/i.test(await pg.title()), 'and a chapter never opened before reads without internet', await pg.title());
   await pc.close();
 }
@@ -2868,7 +2868,7 @@ console.log('\n— the outside audit, Dec 2026: current MCP, three labs, questio
   await boot(d.page, '#/');
   ok(await d.page.evaluate(() => /Your path/.test((document.querySelector('.focus .fpath') || {}).textContent || '')), 'the home names your path in one line');
   /* the book and the worksheet */
-  await d.page.goto(B + '/book/36-workflows-agents-and-the-standard-plug.html');
+  await d.page.goto(B + '/book/37-workflows-agents-and-the-standard-plug.html');
   ok(await d.page.locator('.askbox li').count() === 3, 'a book chapter ends with the three questions of the app chapter it retells');
   await d.page.goto(B + '/book/hi/');
   ok(await d.page.locator('.bygoal li').count() >= 5, 'the Hinglish book cover offers reading by goal');
@@ -2888,7 +2888,7 @@ console.log('\n— phones and tablets: nothing wider than the screen, controls a
     const pg = await ctx.newPage();
     await pg.goto(B + '/app/'); await pg.waitForFunction(() => window.STORE);
     await pg.evaluate(() => { window.STORE.S.lessonAll = true; window.STORE.flush(); });
-    for (const u of ['/app/', '/app/#/ch/ch14p', '/app/#/ch/a3', '/app/#/paths', '/app/#/offline', '/app/#/labs', '/worksheet/', '/book/36-workflows-agents-and-the-standard-plug.html', '/plan/']) {
+    for (const u of ['/app/', '/app/#/ch/ch14p', '/app/#/ch/a3', '/app/#/paths', '/app/#/offline', '/app/#/labs', '/worksheet/', '/book/37-workflows-agents-and-the-standard-plug.html', '/plan/']) {
       await pg.goto(B + u); if (u.includes('#')) await pg.reload(); await pg.waitForTimeout(700);
       const sw = await pg.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
       if (sw > 1) wide.push(w + ' ' + u + ' +' + sw);

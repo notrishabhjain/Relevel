@@ -26,9 +26,9 @@ Table: What a reader of each part should now be able to do
 | 2. Meeting the machine | 8 to 13 | Say what a language model is and is not, read a request and its cost, explain why a chatbot's memory belongs to the application, write and test instructions, and measure with an answer key |
 | 3. Finding things, and the whole machine | 14 to 19 | Describe retrieval, choose where to cut documents, combine exact and meaning-based search, state recall and precision, and design output that a program can use |
 | 4. Giving it work to do | 20 to 26 | Let a model call tools within limits, budget what goes into a request, decide when reasoning is worth its cost, defend against injected instructions, grade at scale, and price a design honestly |
-| 5. The messy real world | 27 to 32 | Handle scans and speech, decide what may be sent to a vendor, document a system's limits, specify software that varies, choose between building and buying, and test whether a feature helps the business |
-| 6. Under the hood | 33 to 39 | Read the ordinary software around a model, choose a model on your own cases, review a retrieval system, bound an agent, release through a gate, and assume the worst |
-| 7. A real product, and a job | 40 to 47 | Turn a prototype into a service, price it, help people find it and stay, count what they do without recording what they write, work with the tools of a team, learn from real users, and show the work to an employer |
+| 5. The messy real world | 27 to 33 | Handle scans and speech, decide what may be sent to a vendor, document a system's limits, specify software that varies, choose between building and buying, and test whether a feature helps the business |
+| 6. Under the hood | 34 to 40 | Read the ordinary software around a model, choose a model on your own cases, review a retrieval system, bound an agent, release through a gate, and assume the worst |
+| 7. A real product, and a job | 41 to 50 | Turn a prototype into a service, price it, help people find it and stay, count what they do without recording what they write, work with the tools of a team, learn from real users, and show the work to an employer |
 
 ## Eight sentences you can now say
 
