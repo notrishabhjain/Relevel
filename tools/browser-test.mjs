@@ -2735,8 +2735,10 @@ console.log('\n— every section opens with a picture —');
   const w = await d.page.evaluate(() => ({ figFirst: !!document.querySelector('#t4 .tbody > .wsfigs + h3'), hidden: [...document.querySelectorAll('#t4 .path .it .sw')].filter(e => e.checkVisibility()).length, fin: document.querySelector('#t4 details.finish').open }));
   /* Tap the row's time, not its middle: with wider fonts the middle is the link, which opens the reader instead. */
   await d.page.locator('#t4 .path .it').nth(1).locator('.sm').click();
-  const w2 = await d.page.evaluate(() => [...document.querySelectorAll('#t4 .path .it .sw')].filter(e => e.checkVisibility()).length);
-  ok(w.figFirst && w.hidden === 0 && !w.fin && w2 === 1, 'a worksheet topic shows its drawing and picture first, one line per step, details on a tap, the finish block folded', JSON.stringify({ ...w, w2 }));
+  /* A chapter row has more than one detail line, so check that the tapped row shows all of its own and no other row shows any. */
+  const w2 = await d.page.evaluate(() => { const its = [...document.querySelectorAll('#t4 .path .it')], seen = it => [...it.querySelectorAll('.sw')].filter(e => e.checkVisibility()).length;
+    return { all: seen(its[1]) > 0 && seen(its[1]) === its[1].querySelectorAll('.sw').length, others: its.filter((it, i) => i !== 1 && seen(it)).length }; });
+  ok(w.figFirst && w.hidden === 0 && !w.fin && w2.all && w2.others === 0, 'a worksheet topic shows its drawing and picture first, one line per step, details on a tap, the finish block folded', JSON.stringify({ ...w, w2 }));
   await d.ctx.close();
 }
 
