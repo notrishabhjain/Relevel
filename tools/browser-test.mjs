@@ -1363,7 +1363,7 @@ console.log('\n— the app, the book, the plan and the worksheet install as apps
   await pg.waitForFunction(() => /pages saved/.test(document.querySelector('#offmsg').textContent), null, { timeout: 15000 }).catch(() => {});
   ok(/pages saved/.test(await pg.textContent('#offmsg')), 'Save the whole book offline keeps every page', await pg.textContent('#offmsg'));
   await pc.setOffline(true);
-  await pg.goto(B + '/book/41-shipping-the-whole-thing.html').catch(() => {});
+  await pg.goto(B + '/book/42-shipping-the-whole-thing.html').catch(() => {});
   ok(/Shipping the Whole Thing/i.test(await pg.title()), 'and a chapter never opened before reads without internet', await pg.title());
   await pc.close();
 }
@@ -2735,8 +2735,10 @@ console.log('\n— every section opens with a picture —');
   const w = await d.page.evaluate(() => ({ figFirst: !!document.querySelector('#t4 .tbody > .wsfigs + h3'), hidden: [...document.querySelectorAll('#t4 .path .it .sw')].filter(e => e.checkVisibility()).length, fin: document.querySelector('#t4 details.finish').open }));
   /* Tap the row's time, not its middle: with wider fonts the middle is the link, which opens the reader instead. */
   await d.page.locator('#t4 .path .it').nth(1).locator('.sm').click();
-  const w2 = await d.page.evaluate(() => [...document.querySelectorAll('#t4 .path .it .sw')].filter(e => e.checkVisibility()).length);
-  ok(w.figFirst && w.hidden === 0 && !w.fin && w2 === 1, 'a worksheet topic shows its drawing and picture first, one line per step, details on a tap, the finish block folded', JSON.stringify({ ...w, w2 }));
+  /* A chapter row has more than one detail line, so check that the tapped row shows all of its own and no other row shows any. */
+  const w2 = await d.page.evaluate(() => { const its = [...document.querySelectorAll('#t4 .path .it')], seen = it => [...it.querySelectorAll('.sw')].filter(e => e.checkVisibility()).length;
+    return { all: seen(its[1]) > 0 && seen(its[1]) === its[1].querySelectorAll('.sw').length, others: its.filter((it, i) => i !== 1 && seen(it)).length }; });
+  ok(w.figFirst && w.hidden === 0 && !w.fin && w2.all && w2.others === 0, 'a worksheet topic shows its drawing and picture first, one line per step, details on a tap, the finish block folded', JSON.stringify({ ...w, w2 }));
   await d.ctx.close();
 }
 
@@ -2835,19 +2837,19 @@ console.log('\n— the outside audit, Dec 2026: current MCP, three labs, questio
   ok(await d.page.evaluate(() => document.querySelector('.skmap').textContent.trim().split('\n').length === window.DOMAINS.length), 'My skills opens with a text skill map, one row for each area');
   await d.page.evaluate(() => { const it = window.ENG.bySkill[window.SKILLS[0].id].find(i => i.type === 'mcq'); window.__it = it;
     const host = document.createElement('div'); host.id = 'tst'; document.body.appendChild(host); host.appendChild(window.VIEWS.questionCard(it, { inline: true })); });
-  await d.page.locator('#tst .opt').nth(await d.page.evaluate(() => window.__it.ans)).click();
+  await d.page.locator('#tst .opt[data-i=\"' + await d.page.evaluate(() => window.__it.ans) + '\"]').click();
   await d.page.locator('#tst .conf').nth(3).click(); await d.page.locator('#tst .primary.big').click();
   ok(await d.page.locator('#tst .devil').count() === 1, 'a right answer given with confidence gets a devil’s advocate to defend it against');
   await d.page.evaluate(() => { const h = document.getElementById('tst'); h.innerHTML = ''; h.appendChild(window.VIEWS.questionCard(window.__it, { inline: true })); });
-  await d.page.locator('#tst .opt').nth(await d.page.evaluate(() => window.__it.ans)).click();
+  await d.page.locator('#tst .opt[data-i=\"' + await d.page.evaluate(() => window.__it.ans) + '\"]').click();
   await d.page.locator('#tst .conf').nth(0).click(); await d.page.locator('#tst .primary.big').click();
   ok(await d.page.locator('#tst .devil').count() === 0, 'and an unsure answer does not');
   await d.page.evaluate(() => { const h = document.getElementById('tst'); h.innerHTML = ''; h.appendChild(window.VIEWS.questionCard(window.__it, { inline: true })); });
-  await d.page.locator('#tst .opt').nth(await d.page.evaluate(() => window.__it.ans)).click();
+  await d.page.locator('#tst .opt[data-i=\"' + await d.page.evaluate(() => window.__it.ans) + '\"]').click();
   await d.page.locator('#tst .conf').nth(1).click(); await d.page.locator('#tst .primary.big').click();
   ok(await d.page.locator('#tst .devil').count() === 1, 'leaning is enough to be pushed back on');
   await d.page.evaluate(() => { const h = document.getElementById('tst'); h.innerHTML = ''; h.appendChild(window.VIEWS.questionCard(window.__it, { inline: true })); });
-  await d.page.locator('#tst .opt').nth(await d.page.evaluate(() => (window.__it.ans + 1) % window.__it.opts.length)).click();
+  await d.page.locator('#tst .opt[data-i=\"' + await d.page.evaluate(() => (window.__it.ans + 1) % window.__it.opts.length) + '\"]').click();
   await d.page.locator('#tst .conf').nth(1).click(); await d.page.locator('#tst .primary.big').click();
   ok(await d.page.locator('#tst .devil.narrow textarea').count() === 1, 'a wrong answer asks what made you pick it, before you move on');
   await d.page.fill('#tst .devil.narrow textarea', 'I thought it was the other one.'); await d.page.locator('#tst .devil.narrow button').click();
@@ -2868,7 +2870,7 @@ console.log('\n— the outside audit, Dec 2026: current MCP, three labs, questio
   await boot(d.page, '#/');
   ok(await d.page.evaluate(() => /Your path/.test((document.querySelector('.focus .fpath') || {}).textContent || '')), 'the home names your path in one line');
   /* the book and the worksheet */
-  await d.page.goto(B + '/book/36-workflows-agents-and-the-standard-plug.html');
+  await d.page.goto(B + '/book/37-workflows-agents-and-the-standard-plug.html');
   ok(await d.page.locator('.askbox li').count() === 3, 'a book chapter ends with the three questions of the app chapter it retells');
   await d.page.goto(B + '/book/hi/');
   ok(await d.page.locator('.bygoal li').count() >= 5, 'the Hinglish book cover offers reading by goal');
@@ -2888,7 +2890,7 @@ console.log('\n— phones and tablets: nothing wider than the screen, controls a
     const pg = await ctx.newPage();
     await pg.goto(B + '/app/'); await pg.waitForFunction(() => window.STORE);
     await pg.evaluate(() => { window.STORE.S.lessonAll = true; window.STORE.flush(); });
-    for (const u of ['/app/', '/app/#/ch/ch14p', '/app/#/ch/a3', '/app/#/paths', '/app/#/offline', '/app/#/labs', '/worksheet/', '/book/36-workflows-agents-and-the-standard-plug.html', '/plan/']) {
+    for (const u of ['/app/', '/app/#/ch/ch14p', '/app/#/ch/a3', '/app/#/paths', '/app/#/offline', '/app/#/labs', '/worksheet/', '/book/37-workflows-agents-and-the-standard-plug.html', '/plan/']) {
       await pg.goto(B + u); if (u.includes('#')) await pg.reload(); await pg.waitForTimeout(700);
       const sw = await pg.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
       if (sw > 1) wide.push(w + ' ' + u + ' +' + sw);
@@ -3014,7 +3016,8 @@ console.log('\n— tutoring by questions: earned levels, a narrower question, a 
     const sk = window.SKILLS.find(s => !(st.att || []).some(a => a.sk === s.id) && E.bySkill[s.id].some(i => i.type === 'mcq'));
     const it = E.bySkill[sk.id].find(i => i.type === 'mcq'); st.sk[sk.id] = { m: 90, n: 4, ok: 4, last: Date.now(), hist: [], peak: 90 };   // a high score with no evidence behind it yet
     const c = window.VIEWS.questionCard(it, { inline: true }); c.id = 'lvtest'; document.body.appendChild(c); return it.ans; });
-  await pg.locator('#lvtest .opt').nth(note).click(); await pg.locator('#lvtest .conf').nth(1).click(); await pg.locator('#lvtest .primary.big').click();
+  await pg.locator(`#lvtest .opt[data-i="${note}"]`).click();   /* options are shuffled: find the answer by its own number, not its place */
+  await pg.locator('#lvtest .conf').nth(1).click(); await pg.locator('#lvtest .primary.big').click();
   await pg.waitForSelector('#lvtest .lvnote', { timeout: 5000 });
   ok(/\u2192/.test(await pg.locator('#lvtest .lvnote.up').textContent()) && await pg.locator('#lvtest .lvnote.up').count() === 1, 'after a right answer it says the level moved, from one level to the next');
   await pg.locator('#rail').first().isVisible().catch(() => {});
@@ -3033,7 +3036,7 @@ console.log('\n— tutoring by questions: earned levels, a narrower question, a 
   await boot(pg, '#/'); await pg.waitForSelector('.lhtop', { timeout: 8000 });
   ok(await pg.locator('.lhtop li a').count() === 6 && await pg.evaluate(() => { const t = document.querySelector('.lhtop'); const f = document.querySelector('.focus'); return !f || !!(t.compareDocumentPosition(f) & Node.DOCUMENT_POSITION_FOLLOWING); }), 'Today opens with what is new, above the story, with six links into the chapters');
   await pg.locator('.lhtop > summary').click(); await pg.locator('.lhtop a.primary').click(); await pg.waitForSelector('.newpage');
-  ok(await pg.locator('.nwlist li').count() === 24 && await pg.locator('.nwlist .nbact a').count() === 72 && await pg.locator('.nwtools .lhcard').count() === 10, 'the What’s new page lists all twenty-four sections, each with three ways to act, and the study tools');
+  ok(await pg.locator('.nwlist li').count() === 24 && await pg.locator('.nwlist .nbact a').count() === 72 && await pg.locator('.nwtools .lhcard').count() === 13, 'the What’s new page lists all twenty-four sections, each with three ways to act, and the study tools');
   ok(await pg.locator('#rail a.railnewpill[href="#/new"]').count() === 1, 'and it is one tap from anywhere, in the sidebar header');
   await boot(pg, '#/'); await pg.waitForSelector('.lhtop'); await pg.locator('.lhtop > summary').click(); await pg.locator('.lhtop button').click();
   ok(await pg.locator('.lhtop').count() === 0 && await pg.evaluate(() => !!window.STORE.S.seen.pm1), '“Got it” puts the banner away for good');

@@ -99,6 +99,7 @@ function migrateTicks(T0){
     delete T0.gentle; moved=true;
   }
   if('path' in T0){ delete T0.path; moved=true; }
+  if(window.MOVED&&window.MOVED.fix(T0)) moved=true;      // stories that changed their number (src/data/moved.mjs)
   /* Part V's units took their chapter's number (Dec 2026): unit 14.1 is now
      27.1, the chapter it sits in. A rating kept under the old number moves. */
   if(T0.mastery&&typeof T0.mastery==='object'&&!T0.unitsRenumbered){
@@ -156,6 +157,7 @@ if(migratedTicks) save();
 addEventListener('storage',e=>{
   if(e.key!==KEY||!e.newValue) return;
   let d; try{d=JSON.parse(e.newValue);}catch(err){return;}
+  if(window.MOVED) window.MOVED.fix(d);
   const keep=S.updatedAt; delete S.updatedAt;
   const clean=JSON.stringify(S)===lastBody; S.updatedAt=keep;
   if(clean){ replace(d); }
@@ -178,6 +180,7 @@ addEventListener('hashchange',writeNow);
    so reassigning the binding would leave them pointing at the old object. */
 function replace(data){
   const theme=S.theme;
+  if(window.MOVED&&data) window.MOVED.fix(data);
   Object.keys(S).forEach(k=>{delete S[k];});
   Object.assign(S, defaults(), sound(data||{}));
   if(theme && !data.theme) S.theme=theme;

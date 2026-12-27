@@ -42,12 +42,12 @@ Object.assign(window.HING = window.HING || {}, {
     "Final hone se pehle draft ki jaanch",
   "read it twice":
     "do baar padho",
-  "Think of a shopkeeper asking, \"You liked it, didn't you?\" A leading question is an interview question that hints at the answer the interviewer wants, such as \"Isn't it frustrating when...?\" People tend to agree, so the answer is weak evidence.":
-    "Sochiye dukaandaar poochhe, \"Aapko pasand aaya na?\" Leading question woh interview sawaal hai jo us jawaab ki taraf ishara karta hai jo poochhne wala sunna chahta hai, jaise \"Kya yeh frustrating nahi hai jab...?\" Log aksar haan kah dete hain, isliye aisa jawaab kamzor evidence hai.",
-  "Think of the first sip of good chai, when the customer says, \"Ah, this is it.\" The activation moment is the first time a new user gets the value your product promises.":
-    "Sochiye achhi chai ka pehla ghoont, jab customer kahe, \"Haan, yahi chahiye tha.\" Activation moment woh pehli baar hai jab naya user woh value paata hai jiska aapka product vaada karta hai.",
-  "Think of turning a half-spoken \"and the second one?\" into a full question you can look up. Query rewriting means turning a half-sentence from a conversation into a complete question that can be searched on its own.":
-    "Sochiye adhoore bole \"aur doosra wala?\" ko poora sawaal banana jo dhoondha ja sake. Query rewriting ka matlab hai baatcheet ke adhoore vaakya ko poora sawaal banana jise akele mein search kiya ja sake.",
-  "Think of asking \"which of these two mangoes is sweeter?\" instead of rating one out of ten. Pairwise comparison is asking which of two answers is better, instead of scoring one answer out of ten. It is more reliable, because people and models are better at comparing than at grading.":
-    "Sochiye poochhna \"in do aamon mein kaun sa meetha hai?\" na ki ek aam ko dus mein se number dena. Pairwise comparison yeh poochhna hai ki do jawaabon mein se kaun sa behtar hai, ek jawaab ko dus mein se score karne ke bajaye. Yeh zyaada bharosemand hai, kyunki log aur models grade karne se behtar tulna karte hain.",
+  "A leading question is an interview question that hints at the answer the interviewer wants, such as \"Isn't it frustrating when...?\" People tend to agree, so the answer is weak evidence.":
+    "Leading question woh interview sawaal hai jo us jawaab ki taraf ishara karta hai jo poochhne wala sunna chahta hai, jaise \"Kya yeh frustrating nahi hai jab...?\" Log aksar haan kah dete hain, isliye aisa jawaab kamzor evidence hai.",
+  "The activation moment is the first time a new user gets the value your product promises.":
+    "Activation moment woh pehli baar hai jab naya user woh value paata hai jiska aapka product vaada karta hai.",
+  "Query rewriting means turning a half-sentence from a conversation into a complete question that can be searched on its own.":
+    "Query rewriting ka matlab hai baatcheet ke adhoore vaakya ko poora sawaal banana jise akele mein search kiya ja sake.",
+  "Pairwise comparison is asking which of two answers is better, instead of scoring one answer out of ten. It is more reliable, because people and models are better at comparing than at grading.":
+    "Pairwise comparison yeh poochhna hai ki do jawaabon mein se kaun sa behtar hai, ek jawaab ko dus mein se score karne ke bajaye. Yeh zyaada bharosemand hai, kyunki log aur models grade karne se behtar tulna karte hain.",
 });

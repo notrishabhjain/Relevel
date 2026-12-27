@@ -274,9 +274,9 @@ window.PART8 = [
      "q": "What makes an AI project different from a normal software project?",
      "opts": [
       "It needs no testing",
-      "It is always faster to build",
-      "It never needs a project manager",
-      "It depends on data, its answers vary, and it keeps changing after launch"
+      "It is always faster to build, because the model does the hard part",
+      "It never needs a project manager or a plan with dates",
+      "It depends on data, and its answers vary"
      ],
      "a": 3,
      "why": "Plan it as a loop that keeps running, not a line that ends at launch.",
@@ -309,9 +309,9 @@ window.PART8 = [
     {
      "q": "Who should sign off the evaluation of an AI feature?",
      "opts": [
-      "The engineer who built it",
+      "The engineer who built it and knows the code",
       "The model vendor",
-      "The domain expert who knows the work",
+      "The person who knows the work",
       "Whoever is free that day"
      ],
      "a": 2,
@@ -335,8 +335,8 @@ window.PART8 = [
      "opts": [
       "Finish each phase within one week",
       "Use the largest model available",
-      "Skip evaluation if the data is clean",
-      "Name the risks to quality, then say how you will reduce them"
+      "Skip the evaluation if the data is clean and the team has done this before",
+      "Name the risks to quality, and how to reduce them"
      ],
      "a": 3,
      "why": "The Q stands for quality assurance at every step.",
@@ -529,10 +529,10 @@ window.PART8 = [
     {
      "q": "What are the four parts of a spike card?",
      "opts": [
-      "A budget, a team, a logo and a launch date",
+      "A budget, a team, a logo and the date on which it will be launched",
       "A model, a prompt, a server and a user",
       "A question, a time box, a threshold and a kill criterion",
-      "A goal, a vision, a strategy and a plan"
+      "A goal for the year, a vision, a strategy and a plan with dates"
      ],
      "a": 2,
      "why": "All four are written before the spike starts.",
@@ -565,9 +565,9 @@ window.PART8 = [
     {
      "q": "A spike ends in the grey zone and the team asks for “one more week”. What should happen?",
      "opts": [
-      "Extend it week by week until it passes",
+      "Extend it week by week until it passes, since the work is nearly done",
       "Lower the threshold to 82%",
-      "Follow the grey-zone rule written before the spike",
+      "Follow the rule you wrote before it began",
       "Ship it anyway"
      ],
      "a": 2,
@@ -577,9 +577,9 @@ window.PART8 = [
     {
      "q": "How should a sprint with AI experiments be planned?",
      "opts": [
-      "Promise results for delivery work and only answers for experiments",
-      "Promise every experiment will succeed",
-      "Put only experiments in the sprint",
+      "Promise results for delivery, answers for experiments",
+      "Promise that every experiment will succeed, so the sponsors stay on your side",
+      "Fill the sprint with experiments, and leave delivery work for later",
       "Never run experiments in a sprint"
      ],
      "a": 0,
@@ -590,9 +590,9 @@ window.PART8 = [
      "q": "Why keep a kill-criterion log?",
      "opts": [
       "To blame the team for failures",
-      "Because auditors require one daily",
+      "Because auditors require a new one every day",
       "To hide what was stopped",
-      "So stopped ideas become evidence and do not come back every quarter"
+      "So stopped ideas do not come back"
      ],
      "a": 3,
      "why": "Stopping counts as progress when it is written down.",
@@ -773,10 +773,10 @@ window.PART8 = [
     {
      "q": "What is a brownfield project?",
      "opts": [
-      "A project on empty land with no old systems",
+      "A project on empty land, with no old systems to think about",
       "A project about farming",
-      "Adding a new part to a system that already exists and is in use",
-      "A project with no deadline"
+      "Adding a part to a system already in use",
+      "A project that has no deadline and no sponsor"
      ],
      "a": 2,
      "why": "Almost all AI work in banks, ministries and large companies is brownfield.",
@@ -785,9 +785,9 @@ window.PART8 = [
     {
      "q": "What is shadow mode?",
      "opts": [
-      "The AI part runs on real traffic, but nobody sees its answers yet",
+      "It runs on real traffic, but nobody sees its answers",
       "The AI part runs only at night",
-      "Users see the answers in grey",
+      "Users see its answers in grey, so that they know not to trust them completely",
       "The old system is switched off"
      ],
      "a": 0,
@@ -797,10 +797,10 @@ window.PART8 = [
     {
      "q": "In a canary, masking misses fall but “stuck form” complaints jump. What do you do?",
      "opts": [
-      "Roll out to everyone, since misses fell",
-      "Ignore complaints during a canary",
+      "Roll it out to everyone, since the number you cared about went down",
+      "Ignore the complaints, since a canary is only a test",
       "Switch off the old system",
-      "Go back to the fallback for that group and find the cause"
+      "Go back to the old flow and find the cause"
      ],
      "a": 3,
      "why": "A canary is judged on every number, not only the one you hoped to improve.",
@@ -810,9 +810,9 @@ window.PART8 = [
      "q": "What must every AI rollout step have?",
      "opts": [
       "A new model",
-      "A switch to turn it off and a fallback that takes over",
+      "An off switch and a fallback",
       "A press release",
-      "A bigger server"
+      "A bigger server, in case more people come"
      ],
      "a": 1,
      "why": "A tool that fails safe keeps people’s trust.",
@@ -821,10 +821,10 @@ window.PART8 = [
     {
      "q": "Your provider will retire your model in 90 days. What do you do first?",
      "opts": [
-      "Treat the new model as a new release: run the golden dataset and the regression suite",
+      "Test the new model like a new release",
       "Switch on the last day",
-      "Assume the new model is better",
-      "Ask users to report problems"
+      "Assume it is better, because it is newer",
+      "Ask users to report any problems after the switch"
      ],
      "a": 0,
      "why": "A new model often needs the prompt adjusted too.",
@@ -834,8 +834,8 @@ window.PART8 = [
      "q": "How do you catch silent drift?",
      "opts": [
       "Wait for complaints",
-      "Change models every week",
-      "Refresh and re-run the evals on a schedule, with new real cases",
+      "Change to a different model every few weeks",
+      "Re-run the tests on a schedule",
       "Turn off logging"
      ],
      "a": 2,
@@ -997,7 +997,7 @@ window.PART8 = [
       "A large language model",
       "A rule, with the checksum test",
       "Fine-tuning a model on Aadhaar numbers",
-      "A human reading every one"
+      "A person who reads each number and checks it twice"
      ],
      "a": 1,
      "why": "A fixed shape is what rules do best: free, instant and explainable.",
@@ -1030,8 +1030,8 @@ window.PART8 = [
     {
      "q": "The model does not know your department’s rules. What do you use?",
      "opts": [
-      "Fine-tuning",
-      "RAG: give it the rules with each question",
+      "Fine-tuning on last year’s rules and answers",
+      "RAG: send the rules with each question",
       "A higher temperature",
       "A longer system prompt with no rules"
      ],
@@ -1054,9 +1054,9 @@ window.PART8 = [
     {
      "q": "What do the best systems usually do?",
      "opts": [
-      "Use only a language model",
+      "Only a language model, because it can also follow rules when asked",
       "Use only rules",
-      "Use rules first for what is certain, and a model for the rest",
+      "Rules for what is certain, a model for the rest",
       "Pick a tool at random"
      ],
      "a": 2,
@@ -1268,10 +1268,10 @@ window.PART8 = [
     {
      "q": "Which RFP question gives you the strongest evidence?",
      "opts": [
-      "“How accurate is your product?”",
-      "“Here are 50 cases we labelled. Return your answers, and we will score them.”",
+      "“How accurate is your product, in your own opinion?”",
+      "“Here are 50 cases. Send us your answers.”",
       "“Can we see a demo?”",
-      "“Which big clients use you?”"
+      "“Which big clients use you, and may we call one of them?”"
      ],
      "a": 1,
      "why": "A demo is a vendor’s best day; your test set shows their ordinary day.",
@@ -1281,9 +1281,9 @@ window.PART8 = [
      "q": "Which is an AI-specific deliverable a SOW should name?",
      "opts": [
       "A logo for the product",
-      "A weekly status email",
+      "A weekly status email to everyone in the department",
       "A list of the vendor’s staff",
-      "An evaluation report on the agreed golden dataset, after every model change"
+      "A test report after every model change"
      ],
      "a": 3,
      "why": "The SOW must name what proves the features keep working.",
@@ -1292,9 +1292,9 @@ window.PART8 = [
     {
      "q": "Why does an AI SLA need an accuracy clause?",
      "opts": [
-      "Because accuracy is always 100%",
-      "Because lawyers require it",
-      "Because uptime alone says nothing about wrong answers",
+      "Because a good vendor’s accuracy is always 100%",
+      "Because lawyers ask for one in every contract",
+      "Uptime says nothing about wrong answers",
       "It does not need one"
      ],
      "a": 2,
@@ -1304,8 +1304,8 @@ window.PART8 = [
     {
      "q": "What should the model-change clause require?",
      "opts": [
-      "Notice before the change, with a new evaluation report",
-      "Nothing; vendors may change models freely",
+      "Notice before the change, and a new test",
+      "Nothing, because vendors may change their models freely",
       "A new logo",
       "A lower price"
      ],
@@ -1316,10 +1316,10 @@ window.PART8 = [
     {
      "q": "A vendor will not run your test set before signing. What does that tell you?",
      "opts": [
-      "They are the most accurate",
+      "They are the most accurate, and do not want to boast",
       "Test sets are not needed",
-      "Their price must be lowest",
-      "You would be buying a demo, not evidence"
+      "Their price must be the lowest one",
+      "You would be buying a demo"
      ],
      "a": 3,
      "why": "Shortlist vendors that give evidence on your cases.",
@@ -1471,7 +1471,7 @@ window.PART8 = [
      "short": true,
      "ph": "What you do first",
      "ask": "At 11 p.m., a reviewer notices that unmasked Aadhaar numbers have been showing on a public page since 6 p.m. Your manager says, “Let’s look at it in the morning.” What do you do?",
-     "reveal": "Follow the runbook now, not in the morning. Contain first: switch the AI part off, turn the fallback on, take the page down and keep the logs. Personal data has leaked, so the DPDP clock has started: the affected people and the Board must be told without delay. Ask the security lead whether this is an incident CERT-In lists; if it is, the 6 hours run from when it was noticed.",
+     "reveal": "Follow the runbook now, not in the morning. Contain first: switch the AI part off, turn the fallback on, take the page down and keep the logs. Personal data has leaked. From 13 May 2027, when the breach duties of the DPDP Act start, the affected people and the Board must also be told without delay. Before that date, telling people quickly is still the right thing to do. Ask the security lead whether this is an incident CERT-In lists; if it is, the 6 hours run from when it was noticed.",
      "then": "A runbook is only useful if it overrules “let’s look at it in the morning”."
     }
    ],
@@ -1536,10 +1536,10 @@ window.PART8 = [
     {
      "q": "Which cases should go to the human review queue?",
      "opts": [
-      "The unsure ones, plus a small random sample of the sure ones",
-      "Every single case",
+      "The unsure ones, and a few of the sure ones",
+      "Every single case, because a person should always have the last word",
       "None; the model is enough",
-      "Only the cases from VIP users"
+      "Only the cases that come from important people"
      ],
      "a": 0,
      "why": "The sample tells you whether “sure” can be trusted.",
@@ -1549,9 +1549,9 @@ window.PART8 = [
      "q": "How do you spot a rubber-stamp reviewer?",
      "opts": [
       "They work slowly",
-      "They ask many questions",
+      "They ask many questions about the same case",
       "They take breaks",
-      "They almost never change the model’s answer"
+      "They almost never change an answer"
      ],
      "a": 3,
      "why": "Measure how often reviewers change the answer, and re-check a sample.",
@@ -1561,8 +1561,8 @@ window.PART8 = [
      "q": "How should staff adoption be measured?",
      "opts": [
       "By the number of training sessions held",
-      "By real use in their daily work, not by logins",
-      "By the tool’s accuracy",
+      "By real use in daily work",
+      "By how accurate the tool is",
       "It cannot be measured"
      ],
      "a": 1,
@@ -1572,9 +1572,9 @@ window.PART8 = [
     {
      "q": "An incident leaks personal data at 6 p.m. What is the first step?",
      "opts": [
-      "Contain: switch the AI part off, turn the fallback on, keep the logs",
+      "Contain it: switch to the fallback, and keep the logs",
       "Wait until morning",
-      "Delete the logs",
+      "Delete the logs, so that the leaked numbers cannot be read by anyone else",
       "Post on social media"
      ],
      "a": 0,
@@ -1766,9 +1766,9 @@ window.PART8 = [
     {
      "q": "Who can issue the security clearance GIGW asks for before hosting?",
      "opts": [
-      "The vendor that built the system",
+      "The vendor that built the system, if it signs a letter that takes full responsibility",
       "Any software company",
-      "NIC, STQC, an STQC-empanelled lab or a CERT-In-empanelled auditor",
+      "An approved body, such as STQC or a CERT-In-empanelled auditor",
       "The project team itself"
      ],
      "a": 2,
@@ -1802,10 +1802,10 @@ window.PART8 = [
     {
      "q": "Why keep an audit trail of approvals?",
      "opts": [
-      "Because files look neater",
+      "Because the files look neater and are easier to move between offices",
       "To slow the project down",
-      "So an auditor can see who approved what, and on what evidence, years later",
-      "It is optional in government"
+      "So an auditor can see who approved what",
+      "It is a formality that few people in government read"
      ],
      "a": 2,
      "why": "Attach the evaluation report to every approval.",
@@ -1814,8 +1814,8 @@ window.PART8 = [
     {
      "q": "Does the DPDP Act apply to public bodies?",
      "opts": [
-      "Yes, with some exemptions for the State in specific cases, so check with legal",
-      "No, never",
+      "Yes, with some exemptions, so ask legal",
+      "No, because public bodies have their own privacy rules",
       "Only to banks",
       "Only to private hospitals"
      ],
@@ -1947,10 +1947,10 @@ window.PART8 = [
     {
      "q": "What is the Track C capstone?",
      "opts": [
-      "A new model trained from scratch",
+      "A new model, trained from scratch on complaints",
       "A marketing plan",
-      "A list of job adverts",
-      "One delivery plan for adding the guard to an existing government portal"
+      "A list of job adverts that ask for delivery skills",
+      "One delivery plan for a government portal"
      ],
      "a": 3,
      "why": "It joins C1 to C7 into a plan a department can approve, fund and audit.",
@@ -1971,9 +1971,9 @@ window.PART8 = [
     {
      "q": "Which part comes from C3?",
      "opts": [
-      "The narrow door into the portal, shadow mode, the canary and the fallback",
-      "The RFP questions",
-      "The review-board decision",
+      "The narrow door, shadow mode and the canary",
+      "The RFP questions, and the way the bids will be scored",
+      "The decision of the review board, with its reasons",
       "The GeM purchase"
      ],
      "a": 0,
@@ -1984,9 +1984,9 @@ window.PART8 = [
      "q": "An answer to the finance secretary has no number in it. What does that mean?",
      "opts": [
       "The answer is strong",
-      "Numbers are not needed in government",
+      "Numbers are not needed when you speak to people in government",
       "Add a chart instead",
-      "The evidence is missing; go back to the template that should hold it"
+      "The evidence is missing, so go back for it"
      ],
      "a": 3,
      "why": "A plan is defended with evidence, not confidence.",
@@ -1995,7 +1995,7 @@ window.PART8 = [
     {
      "q": "Who should you present the plan to?",
      "opts": [
-      "Only your friends",
+      "Only friends who already like it",
       "Someone who can say no",
       "Nobody; just publish it",
       "Only the vendor"

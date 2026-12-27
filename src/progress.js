@@ -34,7 +34,10 @@
 
   function get(k, d) { try { var v = JSON.parse(localStorage.getItem(k) || 'null'); return v == null ? d : v; } catch (e) { return d; } }
   function put(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
-  function load() { var S = get(KEY, {}); return S && typeof S === 'object' ? S : {}; }
+  /* stories that changed their number (src/data/moved.mjs): old ticks count under the new name */
+  var MOVED = /*MOVED*/{}, moveTicks = /*MOVE_TICKS*/null;
+  function fix(S) { if (moveTicks && S && typeof S === 'object') moveTicks(S, MOVED); return S; }
+  function load() { var S = get(KEY, {}); return S && typeof S === 'object' ? fix(S) : {}; }
   function meta() { return get(MKEY, {}) || {}; }
 
   /* The book used to keep its own list ("en/08-….html"). Fold it in once. */
@@ -101,6 +104,7 @@
       return call('/api/state').then(function (r) {
         if (r.status !== 200 || !r.body || !r.body.data) return S;
         var srv = r.body, m = meta(), L = load();
+        fix(srv.data);
         if (!unsent(L, m)) {
           if (srv.version > (m.version || 0) || m.version == null) {
             put(KEY, srv.data); put(MKEY, { version: srv.version, marker: srv.data.updatedAt || 0 });
@@ -234,6 +238,7 @@
   window.AIFZ_PROGRESS = {
     summary: summary,
     load: load, pull: function () { return pull().then(function (s) { try { signposts(s); } catch (e) {} return s; }); }, stepDone: stepDone, signedIn: function () { return me().then(function (u) { return !!u; }); },
+    moved: MOVED,
     markRead: function (file) { return mark(function (S) { S.read = S.read || {}; if (!S.read[file]) S.read[file] = Date.now(); }); },
     unmarkRead: function (file, id) { return mark(function (S) { if (S.read) delete S.read[file]; if (S.steps && id) delete S.steps[id]; }); },
     /* a chapter marked done from the worksheet's "I've done it" (same field the app uses) */

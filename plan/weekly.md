@@ -8,9 +8,11 @@ Progress is shared too. Mark a chapter complete in the playbook, or read a book 
 
 <!-- sync -->
 
+Every week works on one place: the support chat of Sahaj, a made-up payments company in Pune. Its customers type identity numbers into the chat, and you build the tool that hides them.
+
 **North star:** by the end of week {{weeks}}, Bharat Privacy Guard is shipped and tested, with a findings document and a demo you can take into an interview. This is the one goal you steer by.
 
-**Tools that help you keep going:** [Just 5 minutes](../app/#/focus) starts the next step with a small timer. The [AI tutor](../app/#/tutor) teaches by asking. [Achievements](../app/#/rewards) shows your level, your badges and how close your [certificate](../app/#/certificate) is.
+**Tools that help you keep going:** [Just 5 minutes](../app/#/focus) starts the next step with a small timer. The [AI tutor](../app/#/tutor) teaches by asking. [Achievements](../app/#/rewards) shows your level, your badges and how close your [certificate](../app/#/certificate) is. After Weeks 16 and 17, [AIGP exam prep](../app/#/aigp) takes the rules further, if you want a governance certificate.
 
 ## How a week works
 

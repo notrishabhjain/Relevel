@@ -1,6 +1,10 @@
-# The curriculum, and why it is being rebuilt
+# The curriculum, and why it was rebuilt
 
-This is the plan of record for what the course teaches, in what order, and how.
+> **History.** This page records why the course was rebuilt in 2026. The course has moved on:
+> the current order is in `tools/route-gen.mjs`, the thread between chapters in
+> `src/data/thread.mjs`, and the writing rules in `CONTENT-GUIDELINES.md`.
+
+This was the plan of record for what the course teaches, in what order, and how.
 `CONTENT-GUIDELINES.md` says how a chapter is written. This says which chapters
 exist and why they are in that order.
 

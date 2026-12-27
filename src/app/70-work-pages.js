@@ -590,7 +590,8 @@ function route(){
     const f=ROUTES[parts[0]||''];
     node=(f||(()=>V().dashboard()))();
     crumb=CRUMB[parts[0]||'']||(parts[0]?parts[0][0].toUpperCase()+parts[0].slice(1):'Dashboard');
-    document.title='AI From Zero — 2027 Edition';
+    /* the tab names the page: its own heading, not the course title on every page */
+    { const hd=parts[0]&&node.querySelector&&node.querySelector('h1'); document.title=hd&&hd.textContent.trim()?hd.textContent.trim().slice(0,60)+' — AI From Zero':'AI From Zero — 2027 Edition'; }
   }
   main.appendChild(node);
   pageVisual(parts[0]||'',parts[1]||'',node);

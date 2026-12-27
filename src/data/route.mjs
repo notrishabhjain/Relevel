@@ -54,7 +54,7 @@ export const WEEKS = [
   "light": false,
   "why": "You do not need to know anything yet. The book opens with a real finding from a week of customer chats. A1 turns that finding into the project you carry to the end.",
   "job": "Every employer asks which problem you chose, and why. This week you pick one you can talk about for six months.",
-  "mins": 74,
+  "mins": 73,
   "steps": [
    {
     "id": "c:ch0",
@@ -82,7 +82,7 @@ export const WEEKS = [
     "n": 1,
     "title": "The Number in the Chat",
     "titleHi": "Chat Mein Woh Number",
-    "mins": 13,
+    "mins": 12,
     "what": "Read the story. The page ticks itself when you reach the end."
    },
    {
@@ -227,7 +227,7 @@ export const WEEKS = [
   "light": false,
   "why": "You know who has the problem. Now you look at who else helps them, and how many people they are. Then you choose the one thing to do first.",
   "job": "Consulting and public-sector roles ask for a market size and a clear list of what not to do. You make both for your own project.",
-  "mins": 108,
+  "mins": 107,
   "steps": [
    {
     "id": "b:04-who-else-is-standing-here.html",
@@ -265,7 +265,7 @@ export const WEEKS = [
     "n": 5,
     "title": "Choosing What Not to Do",
     "titleHi": "Kya Nahi Karna Hai, Yeh Chunna",
-    "mins": 11,
+    "mins": 10,
     "what": "Read the story. The page ticks itself when you reach the end."
    },
    {
@@ -968,7 +968,7 @@ export const WEEKS = [
   "light": false,
   "why": "Every piece is now in place: cutting, finding, measuring and instructions. This week they join into one system that answers from your documents. Its answers come back in a shape a program can use.",
   "job": "A consulting firm wants a case study with real numbers. Your findings page is the first one, and it is public.",
-  "mins": 192,
+  "mins": 191,
   "steps": [
    {
     "id": "b:18-the-whole-machine.html",
@@ -1005,7 +1005,7 @@ export const WEEKS = [
     "n": 19,
     "title": "Answers a Program Can Use",
     "titleHi": "Aise Jawaab Jo Program Istemaal Kar Sake",
-    "mins": 9,
+    "mins": 8,
     "what": "Read the story. The page ticks itself when you reach the end."
    },
    {
@@ -1158,7 +1158,7 @@ export const WEEKS = [
   "light": false,
   "why": "Some models think on rough paper before they answer. That costs time and money. You decide when it is worth it. Then you make the search from Weeks 9 to 11 better, with your scoreboard as the judge.",
   "job": "AI-native postings name latency and cost per task. This week you set a budget and design for the wait.",
-  "mins": 187,
+  "mins": 185,
   "steps": [
    {
     "id": "b:22-machines-that-think-first.html",
@@ -1167,7 +1167,7 @@ export const WEEKS = [
     "n": 22,
     "title": "Machines That Think First",
     "titleHi": "Pehle Sochne Wali Machines",
-    "mins": 9,
+    "mins": 8,
     "what": "Read the story. The page ticks itself when you reach the end."
    },
    {
@@ -1195,7 +1195,7 @@ export const WEEKS = [
     "n": 23,
     "title": "Searching Better",
     "titleHi": "Search Ko Behtar Banana",
-    "mins": 8,
+    "mins": 7,
     "what": "Read the story. The page ticks itself when you reach the end."
    },
    {
@@ -1448,7 +1448,7 @@ export const WEEKS = [
   "light": false,
   "why": "You now have quality, cost and data rules in hand. So you can write down what the system must do, and who is responsible when it is wrong. Then the delivery half of the job begins: the phases of an AI project, and when to stop one.",
   "job": "Governance is on every consulting posting. The system card is what you would hand a ministry’s review committee.",
-  "mins": 214,
+  "mins": 213,
   "steps": [
    {
     "id": "b:29-rules-risk-and-responsibility.html",
@@ -1489,13 +1489,13 @@ export const WEEKS = [
     "what": "Read the chapter and answer the boxes. Run its hands-on steps. Then do the short version of its project task: a few lines, not the whole build. At the end, press “Mark chapter complete”."
    },
    {
-    "id": "b:48-the-department-wants-it-too.html",
+    "id": "b:31-the-department-wants-it-too.html",
     "kind": "read",
-    "book": "48-the-department-wants-it-too.html",
-    "n": 48,
+    "book": "31-the-department-wants-it-too.html",
+    "n": 31,
     "title": "The Department Wants It Too",
     "titleHi": "Vibhaag Ko Bhi Chahiye",
-    "mins": 7,
+    "mins": 6,
     "what": "Read the story. The page ticks itself when you reach the end."
    },
    {
@@ -1551,10 +1551,10 @@ export const WEEKS = [
   "mins": 265,
   "steps": [
    {
-    "id": "b:31-build-buy-or-teach-it.html",
+    "id": "b:32-build-buy-or-teach-it.html",
     "kind": "read",
-    "book": "31-build-buy-or-teach-it.html",
-    "n": 31,
+    "book": "32-build-buy-or-teach-it.html",
+    "n": 32,
     "title": "Build, Buy or Teach It",
     "titleHi": "Build, Buy or Teach It",
     "mins": 10,
@@ -1588,10 +1588,10 @@ export const WEEKS = [
     "what": "Read the chapter and answer the boxes. Run its hands-on steps. Then do the short version of its project task: a few lines, not the whole build. At the end, press “Mark chapter complete”."
    },
    {
-    "id": "b:32-designing-for-the-wrong-answer.html",
+    "id": "b:33-designing-for-the-wrong-answer.html",
     "kind": "read",
-    "book": "32-designing-for-the-wrong-answer.html",
-    "n": 32,
+    "book": "33-designing-for-the-wrong-answer.html",
+    "n": 33,
     "title": "Designing for the Wrong Answer",
     "titleHi": "Galat Jawaab Ke Liye Design",
     "mins": 10,
@@ -1670,10 +1670,10 @@ export const WEEKS = [
   "mins": 228,
   "steps": [
    {
-    "id": "b:33-the-plumbing-under-the-magic.html",
+    "id": "b:34-the-plumbing-under-the-magic.html",
     "kind": "read",
-    "book": "33-the-plumbing-under-the-magic.html",
-    "n": 33,
+    "book": "34-the-plumbing-under-the-magic.html",
+    "n": 34,
     "title": "The Plumbing Under the Magic",
     "titleHi": "Jaadu Ke Neeche Ki Plumbing",
     "mins": 11,
@@ -1698,10 +1698,10 @@ export const WEEKS = [
     "what": "Read the chapter and answer the boxes. Run its hands-on steps. Then do the short version of its project task: a few lines, not the whole build. At the end, press “Mark chapter complete”."
    },
    {
-    "id": "b:34-choosing-a-model-on-your-own-cases.html",
+    "id": "b:35-choosing-a-model-on-your-own-cases.html",
     "kind": "read",
-    "book": "34-choosing-a-model-on-your-own-cases.html",
-    "n": 34,
+    "book": "35-choosing-a-model-on-your-own-cases.html",
+    "n": 35,
     "title": "Choosing a Model on Your Own Cases",
     "titleHi": "Apne Cases Par Model Chunna",
     "mins": 12,
@@ -1769,10 +1769,10 @@ export const WEEKS = [
     "what": "Read the chapter and answer the boxes. Run its hands-on steps. Then do the short version of its project task: a few lines, not the whole build. At the end, press “Mark chapter complete”."
    },
    {
-    "id": "b:35-retrieval-that-survives-a-review.html",
+    "id": "b:36-retrieval-that-survives-a-review.html",
     "kind": "read",
-    "book": "35-retrieval-that-survives-a-review.html",
-    "n": 35,
+    "book": "36-retrieval-that-survives-a-review.html",
+    "n": 36,
     "title": "Retrieval That Survives a Review",
     "titleHi": "Review Mein Tikne Wala Retrieval",
     "mins": 10,
@@ -1829,10 +1829,10 @@ export const WEEKS = [
   "mins": 312,
   "steps": [
    {
-    "id": "b:36-workflows-agents-and-the-standard-plug.html",
+    "id": "b:37-workflows-agents-and-the-standard-plug.html",
     "kind": "read",
-    "book": "36-workflows-agents-and-the-standard-plug.html",
-    "n": 36,
+    "book": "37-workflows-agents-and-the-standard-plug.html",
+    "n": 37,
     "title": "Workflows, Agents and the Standard Plug",
     "titleHi": "Workflows, Agents Aur Standard Plug",
     "mins": 17,
@@ -1925,10 +1925,10 @@ export const WEEKS = [
     "what": "Read the chapter and answer the boxes. Run its hands-on steps. Then do the short version of its project task: a few lines, not the whole build. At the end, press “Mark chapter complete”."
    },
    {
-    "id": "b:37-pages-pictures-and-voices.html",
+    "id": "b:38-pages-pictures-and-voices.html",
     "kind": "read",
-    "book": "37-pages-pictures-and-voices.html",
-    "n": 37,
+    "book": "38-pages-pictures-and-voices.html",
+    "n": 38,
     "title": "Pages, Pictures and Voices",
     "titleHi": "Pages, Tasveerein Aur Awaazein",
     "mins": 10,
@@ -1944,10 +1944,10 @@ export const WEEKS = [
     "what": "Read the chapter and answer the boxes. Run its hands-on steps. Then do the short version of its project task: a few lines, not the whole build. At the end, press “Mark chapter complete”."
    },
    {
-    "id": "b:38-gates-traces-and-rollbacks.html",
+    "id": "b:39-gates-traces-and-rollbacks.html",
     "kind": "read",
-    "book": "38-gates-traces-and-rollbacks.html",
-    "n": 38,
+    "book": "39-gates-traces-and-rollbacks.html",
+    "n": 39,
     "title": "Gates, Traces and Rollbacks",
     "titleHi": "Gates, Traces Aur Rollbacks",
     "mins": 11,
@@ -2007,10 +2007,10 @@ export const WEEKS = [
   "mins": 341,
   "steps": [
    {
-    "id": "b:39-assuming-the-worst.html",
+    "id": "b:40-assuming-the-worst.html",
     "kind": "read",
-    "book": "39-assuming-the-worst.html",
-    "n": 39,
+    "book": "40-assuming-the-worst.html",
+    "n": 40,
     "title": "Assuming the Worst",
     "titleHi": "Sabse Bure Ko Maan Kar Chalna",
     "mins": 13,
@@ -2026,10 +2026,10 @@ export const WEEKS = [
     "what": "Read the chapter and answer the boxes. Run its hands-on steps. Then do the short version of its project task: a few lines, not the whole build. At the end, press “Mark chapter complete”."
    },
    {
-    "id": "b:40-a-product-not-a-demo.html",
+    "id": "b:41-a-product-not-a-demo.html",
     "kind": "read",
-    "book": "40-a-product-not-a-demo.html",
-    "n": 40,
+    "book": "41-a-product-not-a-demo.html",
+    "n": 41,
     "title": "A Product, Not a Demo",
     "titleHi": "Ek Product, Demo Nahi",
     "mins": 13,
@@ -2116,16 +2116,16 @@ export const WEEKS = [
   "light": false,
   "why": "Every chapter so far built one piece of Bharat Privacy Guard. These two weeks put the pieces together. This week you plan the smallest version and build it.",
   "job": "A shipped product is what sets you apart from someone who has only read about AI. This week you build the first version.",
-  "mins": 277,
+  "mins": 276,
   "steps": [
    {
-    "id": "b:41-shipping-the-whole-thing.html",
+    "id": "b:42-shipping-the-whole-thing.html",
     "kind": "read",
-    "book": "41-shipping-the-whole-thing.html",
-    "n": 41,
+    "book": "42-shipping-the-whole-thing.html",
+    "n": 42,
     "title": "Shipping the Whole Thing",
     "titleHi": "Poori Cheez Ship Karna",
-    "mins": 12,
+    "mins": 11,
     "what": "Read the story. The page ticks itself when you reach the end."
    },
    {
@@ -2236,13 +2236,13 @@ export const WEEKS = [
   "light": false,
   "why": "You have a shipped product. Now come the questions a client or a ministry asks next. Who pays for it? How do people find it and stay? How will you know it works? And who acts on the night it goes wrong? This is a first pass. The long builds can wait until after the route.",
   "job": "Consulting and public-sector roles ask who pays and how you would measure success. This week you can answer both for your own project.",
-  "mins": 294,
+  "mins": 292,
   "steps": [
    {
-    "id": "b:42-who-pays-and-how-much.html",
+    "id": "b:43-who-pays-and-how-much.html",
     "kind": "read",
-    "book": "42-who-pays-and-how-much.html",
-    "n": 42,
+    "book": "43-who-pays-and-how-much.html",
+    "n": 43,
     "title": "Who Pays, and How Much",
     "titleHi": "Kaun Paisa Deta Hai, Aur Kitna",
     "mins": 13,
@@ -2259,10 +2259,10 @@ export const WEEKS = [
     "what": "First pass: read the chapter and answer the boxes. Then press “Mark chapter complete”. The long “Build it” part is optional. Keep it for later."
    },
    {
-    "id": "b:43-how-people-find-it-and-stay.html",
+    "id": "b:44-how-people-find-it-and-stay.html",
     "kind": "read",
-    "book": "43-how-people-find-it-and-stay.html",
-    "n": 43,
+    "book": "44-how-people-find-it-and-stay.html",
+    "n": 44,
     "title": "How People Find It and Stay",
     "titleHi": "Log Product Kaise Dhoondhte Hain Aur Kyun Tikte Hain",
     "mins": 10,
@@ -2279,13 +2279,13 @@ export const WEEKS = [
     "what": "First pass: read the chapter and answer the boxes. Then press “Mark chapter complete”. The long “Build it” part is optional. Keep it for later."
    },
    {
-    "id": "b:44-counting-what-matters.html",
+    "id": "b:45-counting-what-matters.html",
     "kind": "read",
-    "book": "44-counting-what-matters.html",
-    "n": 44,
+    "book": "45-counting-what-matters.html",
+    "n": 45,
     "title": "Counting What Matters",
     "titleHi": "Jo Maayne Rakhta Hai Use Ginna",
-    "mins": 12,
+    "mins": 11,
     "what": "Read the story. The page ticks itself when you reach the end."
    },
    {
@@ -2299,13 +2299,13 @@ export const WEEKS = [
     "what": "First pass: read the chapter and answer the boxes. Then press “Mark chapter complete”. The long “Build it” part is optional. Keep it for later."
    },
    {
-    "id": "b:45-tools-and-harness.html",
+    "id": "b:46-tools-and-harness.html",
     "kind": "read",
-    "book": "45-tools-and-harness.html",
-    "n": 45,
+    "book": "46-tools-and-harness.html",
+    "n": 46,
     "title": "The Tools and the Harness",
     "titleHi": "Tools Aur Harness",
-    "mins": 15,
+    "mins": 14,
     "what": "Read the story. The page ticks itself when you reach the end."
    },
    {
@@ -2329,13 +2329,13 @@ export const WEEKS = [
     "what": "First pass: read the chapter and answer the boxes. Then press “Mark chapter complete”. The long “Build it” part is optional. Keep it for later."
    },
    {
-    "id": "b:46-real-people-real-use.html",
+    "id": "b:47-real-people-real-use.html",
     "kind": "read",
-    "book": "46-real-people-real-use.html",
-    "n": 46,
+    "book": "47-real-people-real-use.html",
+    "n": 47,
     "title": "Real People, Real Use",
     "titleHi": "Asli Log, Asli Use",
-    "mins": 12,
+    "mins": 11,
     "what": "Read the story. The page ticks itself when you reach the end."
    },
    {
@@ -2349,13 +2349,13 @@ export const WEEKS = [
     "what": "First pass: read the chapter and answer the boxes. Then press “Mark chapter complete”. The long “Build it” part is optional. Keep it for later."
    },
    {
-    "id": "b:49-the-night-it-leaked.html",
+    "id": "b:48-the-night-it-leaked.html",
     "kind": "read",
-    "book": "49-the-night-it-leaked.html",
-    "n": 49,
+    "book": "48-the-night-it-leaked.html",
+    "n": 48,
     "title": "The Night It Leaked",
     "titleHi": "Woh Raat Jab Leak Hua",
-    "mins": 7,
+    "mins": 8,
     "what": "Read the story. The page ticks itself when you reach the end."
    },
    {
@@ -2407,16 +2407,16 @@ export const WEEKS = [
   "light": false,
   "why": "The business side is now in view. First you see how AI gets delivered in government, because that door is open to you. Then this week turns the project into proof for the job. You see what ten postings ask for. You write a case study with your numbers. And you put both on one page.",
   "job": "A recruiter reads one page. The matrix shows that you know what the role asks. The case study shows a number you moved.",
-  "mins": 331,
+  "mins": 332,
   "steps": [
    {
-    "id": "b:50-the-file-that-moves.html",
+    "id": "b:49-the-file-that-moves.html",
     "kind": "read",
-    "book": "50-the-file-that-moves.html",
-    "n": 50,
+    "book": "49-the-file-that-moves.html",
+    "n": 49,
     "title": "The File That Moves",
     "titleHi": "Woh File Jo Aage Badhti Hai",
-    "mins": 6,
+    "mins": 7,
     "what": "Read the story. The page ticks itself when you reach the end."
    },
    {
@@ -2429,10 +2429,10 @@ export const WEEKS = [
     "what": "Read the chapter and answer the boxes. Then press “Mark chapter complete”. The project task is optional. Keep it for later."
    },
    {
-    "id": "b:47-the-job.html",
+    "id": "b:50-the-job.html",
     "kind": "read",
-    "book": "47-the-job.html",
-    "n": 47,
+    "book": "50-the-job.html",
+    "n": 50,
     "title": "The Work, and the Job",
     "titleHi": "Kaam Aur Naukri",
     "mins": 15,
@@ -2568,7 +2568,7 @@ export const MONTHS = [
   "name": "Month 1: The problem and the plan",
   "from": 1,
   "to": 4,
-  "goal": "One hour to one and a half hours a week. The book’s first seven stories, each followed straight away by its lesson in the app on a first pass. No code and nothing to install.",
+  "goal": "One to two hours a week. The book’s first seven stories, each followed straight away by its lesson in the app on a first pass. No code and nothing to install.",
   "dates": "19 Oct – 15 Nov 2026"
  },
  {

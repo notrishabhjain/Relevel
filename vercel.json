@@ -112,6 +112,206 @@
       "source": "/worksheet/hi",
       "destination": "/worksheet/hi/",
       "permanent": true
+    },
+    {
+      "source": "/book/48-the-department-wants-it-too.html",
+      "destination": "/book/31-the-department-wants-it-too.html",
+      "permanent": true
+    },
+    {
+      "source": "/book/hi/48-the-department-wants-it-too.html",
+      "destination": "/book/hi/31-the-department-wants-it-too.html",
+      "permanent": true
+    },
+    {
+      "source": "/book/31-build-buy-or-teach-it.html",
+      "destination": "/book/32-build-buy-or-teach-it.html",
+      "permanent": true
+    },
+    {
+      "source": "/book/hi/31-build-buy-or-teach-it.html",
+      "destination": "/book/hi/32-build-buy-or-teach-it.html",
+      "permanent": true
+    },
+    {
+      "source": "/book/32-designing-for-the-wrong-answer.html",
+      "destination": "/book/33-designing-for-the-wrong-answer.html",
+      "permanent": true
+    },
+    {
+      "source": "/book/hi/32-designing-for-the-wrong-answer.html",
+      "destination": "/book/hi/33-designing-for-the-wrong-answer.html",
+      "permanent": true
+    },
+    {
+      "source": "/book/33-the-plumbing-under-the-magic.html",
+      "destination": "/book/34-the-plumbing-under-the-magic.html",
+      "permanent": true
+    },
+    {
+      "source": "/book/hi/33-the-plumbing-under-the-magic.html",
+      "destination": "/book/hi/34-the-plumbing-under-the-magic.html",
+      "permanent": true
+    },
+    {
+      "source": "/book/34-choosing-a-model-on-your-own-cases.html",
+      "destination": "/book/35-choosing-a-model-on-your-own-cases.html",
+      "permanent": true
+    },
+    {
+      "source": "/book/hi/34-choosing-a-model-on-your-own-cases.html",
+      "destination": "/book/hi/35-choosing-a-model-on-your-own-cases.html",
+      "permanent": true
+    },
+    {
+      "source": "/book/35-retrieval-that-survives-a-review.html",
+      "destination": "/book/36-retrieval-that-survives-a-review.html",
+      "permanent": true
+    },
+    {
+      "source": "/book/hi/35-retrieval-that-survives-a-review.html",
+      "destination": "/book/hi/36-retrieval-that-survives-a-review.html",
+      "permanent": true
+    },
+    {
+      "source": "/book/36-workflows-agents-and-the-standard-plug.html",
+      "destination": "/book/37-workflows-agents-and-the-standard-plug.html",
+      "permanent": true
+    },
+    {
+      "source": "/book/hi/36-workflows-agents-and-the-standard-plug.html",
+      "destination": "/book/hi/37-workflows-agents-and-the-standard-plug.html",
+      "permanent": true
+    },
+    {
+      "source": "/book/37-pages-pictures-and-voices.html",
+      "destination": "/book/38-pages-pictures-and-voices.html",
+      "permanent": true
+    },
+    {
+      "source": "/book/hi/37-pages-pictures-and-voices.html",
+      "destination": "/book/hi/38-pages-pictures-and-voices.html",
+      "permanent": true
+    },
+    {
+      "source": "/book/38-gates-traces-and-rollbacks.html",
+      "destination": "/book/39-gates-traces-and-rollbacks.html",
+      "permanent": true
+    },
+    {
+      "source": "/book/hi/38-gates-traces-and-rollbacks.html",
+      "destination": "/book/hi/39-gates-traces-and-rollbacks.html",
+      "permanent": true
+    },
+    {
+      "source": "/book/39-assuming-the-worst.html",
+      "destination": "/book/40-assuming-the-worst.html",
+      "permanent": true
+    },
+    {
+      "source": "/book/hi/39-assuming-the-worst.html",
+      "destination": "/book/hi/40-assuming-the-worst.html",
+      "permanent": true
+    },
+    {
+      "source": "/book/40-a-product-not-a-demo.html",
+      "destination": "/book/41-a-product-not-a-demo.html",
+      "permanent": true
+    },
+    {
+      "source": "/book/hi/40-a-product-not-a-demo.html",
+      "destination": "/book/hi/41-a-product-not-a-demo.html",
+      "permanent": true
+    },
+    {
+      "source": "/book/41-shipping-the-whole-thing.html",
+      "destination": "/book/42-shipping-the-whole-thing.html",
+      "permanent": true
+    },
+    {
+      "source": "/book/hi/41-shipping-the-whole-thing.html",
+      "destination": "/book/hi/42-shipping-the-whole-thing.html",
+      "permanent": true
+    },
+    {
+      "source": "/book/42-who-pays-and-how-much.html",
+      "destination": "/book/43-who-pays-and-how-much.html",
+      "permanent": true
+    },
+    {
+      "source": "/book/hi/42-who-pays-and-how-much.html",
+      "destination": "/book/hi/43-who-pays-and-how-much.html",
+      "permanent": true
+    },
+    {
+      "source": "/book/43-how-people-find-it-and-stay.html",
+      "destination": "/book/44-how-people-find-it-and-stay.html",
+      "permanent": true
+    },
+    {
+      "source": "/book/hi/43-how-people-find-it-and-stay.html",
+      "destination": "/book/hi/44-how-people-find-it-and-stay.html",
+      "permanent": true
+    },
+    {
+      "source": "/book/44-counting-what-matters.html",
+      "destination": "/book/45-counting-what-matters.html",
+      "permanent": true
+    },
+    {
+      "source": "/book/hi/44-counting-what-matters.html",
+      "destination": "/book/hi/45-counting-what-matters.html",
+      "permanent": true
+    },
+    {
+      "source": "/book/45-tools-and-harness.html",
+      "destination": "/book/46-tools-and-harness.html",
+      "permanent": true
+    },
+    {
+      "source": "/book/hi/45-tools-and-harness.html",
+      "destination": "/book/hi/46-tools-and-harness.html",
+      "permanent": true
+    },
+    {
+      "source": "/book/46-real-people-real-use.html",
+      "destination": "/book/47-real-people-real-use.html",
+      "permanent": true
+    },
+    {
+      "source": "/book/hi/46-real-people-real-use.html",
+      "destination": "/book/hi/47-real-people-real-use.html",
+      "permanent": true
+    },
+    {
+      "source": "/book/49-the-night-it-leaked.html",
+      "destination": "/book/48-the-night-it-leaked.html",
+      "permanent": true
+    },
+    {
+      "source": "/book/hi/49-the-night-it-leaked.html",
+      "destination": "/book/hi/48-the-night-it-leaked.html",
+      "permanent": true
+    },
+    {
+      "source": "/book/50-the-file-that-moves.html",
+      "destination": "/book/49-the-file-that-moves.html",
+      "permanent": true
+    },
+    {
+      "source": "/book/hi/50-the-file-that-moves.html",
+      "destination": "/book/hi/49-the-file-that-moves.html",
+      "permanent": true
+    },
+    {
+      "source": "/book/47-the-job.html",
+      "destination": "/book/50-the-job.html",
+      "permanent": true
+    },
+    {
+      "source": "/book/hi/47-the-job.html",
+      "destination": "/book/hi/50-the-job.html",
+      "permanent": true
     }
   ],
   "rewrites": [

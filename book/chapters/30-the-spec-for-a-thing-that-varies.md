@@ -119,4 +119,4 @@ Think of the batting average once more. A spec for something that does not act t
 - When a provider retires a model, rerun everything measured against it, including the judge.
 - Feedback is useful only when it arrives with the full record of what happened. In a privacy tool, that record must itself be stored cleaned.
 
-Next, a vendor sends two people to Sahaj. Anaya has to decide whether to build the next piece or buy it.
+Next, a state department asks for the guard before it is finished. The woman who asks has one condition: plan it properly first.

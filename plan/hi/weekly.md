@@ -10,7 +10,9 @@ Progress bhi saajhi hai. Playbook mein chapter complete mark kijiye, ya book cha
 
 **Dhruv tara:** hafte {{weeks}} ke ant tak Bharat Privacy Guard ship aur test ho chuka hai, ek findings document aur demo ke saath jise aap interview mein le ja sakein. Yahi ek lakshya aapko raasta dikhata hai.
 
-**Aage badhte rehne ke tools:** [Bas 5 minute](../app/#/focus) agla step ek chhote timer ke saath shuru karta hai. [AI tutor](../app/#/tutor) sawaal poochhkar sikhata hai. [Uplabdhiyaan](../app/#/rewards) aapka level, badges aur yeh dikhata hai ki aapka [certificate](../app/#/certificate) kitna paas hai.
+Har hafta ek hi jagah par kaam karta hai: Sahaj ka support chat, Pune ki ek kaalpanik payments company. Uske customers chat mein identity numbers likh dete hain, aur aap woh tool banate hain jo unhe chhupata hai.
+
+**Aage badhte rehne ke tools:** [Bas 5 minute](../app/#/focus) agla step ek chhote timer ke saath shuru karta hai. [AI tutor](../app/#/tutor) sawaal poochhkar sikhata hai. [Uplabdhiyaan](../app/#/rewards) aapka level, badges aur yeh dikhata hai ki aapka [certificate](../app/#/certificate) kitna paas hai. Week 16 aur 17 ke baad [AIGP exam prep](../app/#/aigp) niyamon ko aur aage le jaata hai, agar aap governance ka certificate chahte hain.
 
 ## Ek hafta kaise chalta hai
 

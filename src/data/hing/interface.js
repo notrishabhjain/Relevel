@@ -684,8 +684,6 @@ Object.assign(window.HING = window.HING || {}, {
     "Ek copy chuniye",
   "Python or the fonts could not be fetched just now; the course works without them, using your device’s own fonts. Try again later to add them.":
     "Python ya fonts abhi nahi aa sake; course unke bina bhi chalta hai, aapke device ke apne fonts ke saath. Unhe jodne ke liye baad mein phir try kijiye.",
-  "The name of the model":
-    "Model ka naam",
   "Part {n} of {m}":
     "Hissa {n} / {m}",
   "Ship it, and get the job":
@@ -816,8 +814,6 @@ Object.assign(window.HING = window.HING || {}, {
     "Cache ke daam 2026 mein badle, isliye har baar jaanchiye. Anthropic ke API par, prompt ko cache mein likhna normal input se mehenga hai: paanch minute ke cache ke liye 1.25 guna, ya ek ghante ke cache ke liye 2 guna. Wapas padhne ka kharcha dasvaan hissa hai, aur naye models par isse bhi kam. OpenAI ke API par, GPT-5.6 se, cache mein likhne ka bhi paisa lagta hai. “Cached input aadhe daam par” jaisa purana niyam ab galat hai.",
   "Agents add one more cost: the loop. An agent that retries a tool again and again can spend a month’s budget in an hour. Give every agent a hard cap on steps and on spend for each task. Stop it when it reaches the cap.":
     "Agents ek aur kharcha jodte hain: loop. Jo agent ek tool ko baar baar retry karta hai, woh ek ghante mein mahine ka budget kharch kar sakta hai. Har agent ko har task ke liye steps aur kharche ki pakki seema (cap) dijiye. Seema par pahunchte hi use rok dijiye.",
-  "To split costs by feature, many finance teams use one shared format for bills, the <strong>FOCUS billing format</strong> from the FinOps Foundation. Version 1.4 is current. Today AI calls appear in it like any other line on the bill. Version 1.5, planned for December 2026, is meant to add model names and token counts.":
-    "Kharche ko feature ke hisaab se baantne ke liye kai finance teams ek saajha bill dhaancha use karti hain, FinOps Foundation ka <strong>FOCUS billing format</strong>. Version 1.4 abhi ka hai. Aaj AI calls usmein bill ki kisi bhi aur line jaisi dikhti hain. Version 1.5, jo December 2026 ke liye planned hai, model ke naam aur token counts jodne ke liye hai.",
   "Your working":
     "Aapka hisaab",
   "Model A costs ₹0.30 per try and works 60% of the time. Model B costs ₹0.45 per try and works 90% of the time. Which is cheaper per successful answer?":
@@ -826,8 +822,6 @@ Object.assign(window.HING = window.HING || {}, {
     "Dono ka kharcha barabar hai: ₹0.30 ÷ 0.6 = ₹0.50, aur ₹0.45 ÷ 0.9 = ₹0.50. Isliye kharcha faisla nahi karta. Model B jeet’ta hai, kyunki kam users retry ka intezaar karte hain, aur har retry samay bhi jodta hai. Daam milaane se pehle hamesha success rate se bhaag dijiye.",
   "Put cost per successful answer next to cost per query in your cost model.":
     "Apne cost model mein cost per query ke bagal mein cost per successful answer rakhiye.",
-  "Cache prices: Anthropic’s pricing and prompt-caching pages, and OpenAI’s prompt-caching guide. FOCUS: focus.finops.org (version 1.4, ratified on 4 June 2026) and the FOCUS release plan for 1.5. Prices change often, so check the official page on the day you quote one.":
-    "Cache ke daam: Anthropic ke pricing aur prompt-caching pages, aur OpenAI ki prompt-caching guide. FOCUS: focus.finops.org (version 1.4, 4 June 2026 ko manzoor) aur 1.5 ka FOCUS release plan. Daam aksar badalte hain, isliye jis din daam bataayein, us din official page jaanchiye.",
   "The DPDP Rules 2025: how and when":
     "DPDP Rules 2025: kaise aur kab",
   "The Act says what you must do. The <strong>DPDP Rules 2025</strong> say how, and when. The government notified them on 13 November 2025. They start in three steps.":
@@ -932,8 +926,6 @@ Object.assign(window.HING = window.HING || {}, {
     "Khatra, aur deadline",
   "At 10 a.m., your support agent is caught sending customer files to an outside address, after a poisoned web page told it to. Name the OWASP risk, and say what must happen before 4 p.m.":
     "Subah 10 baje aapka support agent customer files ek bahari address par bhejte hue pakda jaata hai, ek zehreele web page ke kehne par. OWASP khatre ka naam bataiye, aur bataiye ki shaam 4 baje se pehle kya hona chahiye.",
-  "This is ASI01 Agent Goal Hijack, and it led to ASI02 Tool Misuse and Exploitation. If CERT-In lists this kind of incident, report it within 6 hours, so before 4 p.m., through your named contact person. Keep the agent’s traces and logs, with their timestamps. Personal data also leaked, so the DPDP breach duties apply as well.":
-    "Yeh ASI01 Agent Goal Hijack hai, aur isse ASI02 Tool Misuse and Exploitation hua. Agar CERT-In is tarah ke incident ko list karta hai, to ise 6 ghante ke andar, yaani 4 baje se pehle, apne tay sampark vyakti ke zariye report kijiye. Agent ke traces aur logs unke timestamps ke saath rakhiye. Personal data bhi leak hua, isliye DPDP breach duties bhi laagu hoti hain.",
   "Write the 6-hour step into your incident runbook now. Nobody should read the rules for the first time during an incident.":
     "6 ghante wala kadam abhi apni incident runbook mein likhiye. Kisi ko bhi incident ke dauraan pehli baar niyam nahi padhne chahiye.",
   "OWASP: genai.owasp.org, Top 10 for Agentic Applications (December 2025). CERT-In: Directions No. 20(3)/2022-CERT-In of 28 April 2022, and its FAQs, on cert-in.org.in.":
@@ -956,8 +948,6 @@ Object.assign(window.HING = window.HING || {}, {
     "ISO/IEC 42005:2025, AI system impact assessment (margdarshan)",
   "Top 10 for Agentic Applications (December 2025), ASI01 to ASI10":
     "Top 10 for Agentic Applications (December 2025), ASI01 se ASI10",
-  "FOCUS billing specification: version 1.4 is current; 1.5, with AI token support, is planned":
-    "FOCUS billing specification: version 1.4 abhi ka hai; 1.5, AI token support ke saath, planned hai",
   "Demystifying evals for AI agents: pass@k, pass^k and saturation":
     "Demystifying evals for AI agents: pass@k, pass^k aur saturation",
   "τ-bench, the paper that introduced pass^k":
@@ -1004,8 +994,6 @@ Object.assign(window.HING = window.HING || {}, {
     "Aapki files ki ek tez copy",
   "Only the newest version of each file":
     "Har file ka sirf sabse naya version",
-  "Every earlier version of every file, with a note on each change":
-    "Har file ka har purana version, har badlaav par ek note ke saath",
   "A backup that deletes old files after a month":
     "Ek backup jo ek mahine baad purani files mita deta hai",
   "You are starting your course repository. Should it be public or private?":
@@ -1016,20 +1004,14 @@ Object.assign(window.HING = window.HING || {}, {
     "Public, taaki employers turant dekh sakein",
   "It does not matter at all":
     "Isse koi farq nahi padta",
-  "Private for now. Make it public later, when you publish your project.":
-    "Abhi private. Jab aap apna project publish karein, tab public kijiye.",
   "Public for the first week, then private":
     "Pehle hafte public, phir private",
   "What is a commit?":
     "Commit kya hai?",
   "Each commit is one page in the repository’s diary: a saved version, its date and a note.":
     "Har commit repository ki diary ka ek page hai: ek save kiya gaya version, uski taareekh aur ek note.",
-  "One saved version of your files, with a short note on what changed":
-    "Aapki files ka ek save kiya gaya version, kya badla is par ek chhote note ke saath",
   "A file that lists your passwords":
     "Ek file jo aapke passwords ki list rakhti hai",
-  "A copy of the repository on another website":
-    "Kisi aur website par repository ki copy",
   "A message you send to another user":
     "Ek message jo aap kisi aur user ko bhejte hain",
   "Which commit message will help you most a month from now?":
@@ -1048,8 +1030,6 @@ Object.assign(window.HING = window.HING || {}, {
     "File ke naam se pehle folder ka naam aur ek slash likhiye. Folder us file ke saath dikh jaata hai.",
   "You cannot make folders on the website":
     "Website par folder nahi ban sakte",
-  "Name a new file research/notes.md. GitHub makes the folder for you.":
-    "Ek nayi file ka naam research/notes.md rakhiye. GitHub aapke liye folder bana deta hai.",
   "Ask GitHub support to make it":
     "GitHub support se banwaiye",
   "Install Git on your laptop first":
@@ -1060,24 +1040,14 @@ Object.assign(window.HING = window.HING || {}, {
     "Repository sab kuch yaad rakhti hai, mitayi gayi files bhi. Private hone se woh surakshit nahi ho jaati.",
   "Yes. Deleting the file removes it everywhere.":
     "Haan. File mitane se woh har jagah se hat jaati hai.",
-  "No. It is still in the history, so treat the key as leaked and make a new one.":
-    "Nahi. Woh ab bhi history mein hai, isliye key ko leak hua maaniye aur nayi banaiye.",
-  "Yes, because the repository is private.":
-    "Haan, kyunki repository private hai.",
-  "No, but only public repositories keep a history.":
-    "Nahi, par sirf public repositories history rakhti hain.",
   "Where does your model’s API key belong?":
     "Aapke model ki API key kahan rehni chahiye?",
   "Keys, passwords and real people’s details never go into a repository, private or not.":
     "Keys, passwords aur asli logon ki details kabhi repository mein nahi jaatin, private ho ya nahi.",
   "In README.md, so you do not lose it":
     "README.md mein, taaki kho na jaaye",
-  "In a private repository":
-    "Ek private repository mein",
   "In a commit message":
     "Ek commit message mein",
-  "On the Connect page of this course, never in a repository":
-    "Is course ke Connect page par, kabhi bhi repository mein nahi",
   "What does the cell address C5 mean?":
     "Cell address C5 ka kya matlab hai?",
   "Row C, column 5":
@@ -1136,8 +1106,6 @@ Object.assign(window.HING = window.HING || {}, {
     "Andaaze anumaan par tike hote hain. Achhi sheet aapko ek badalne deti hai aur har total uske saath badalta hai.",
   "It makes the sheet look neater":
     "Isse sheet saaf dikhti hai",
-  "So that changing one guess updates every total":
-    "Taaki ek andaaza badalne se har total badal jaaye",
   "Formulas are quicker to type than numbers":
     "Formula likhna numbers se tez hai",
   "A sheet cannot store numbers inside a formula":
@@ -1158,14 +1126,8 @@ Object.assign(window.HING = window.HING || {}, {
     "city = \"Pune\" line kya karti hai?",
   "Read = as “is now”: city is now Pune.":
     "= ko “ab hai” padhiye: city ab Pune hai.",
-  "Checks whether city is Pune":
-    "Jaanchti hai ki city Pune hai ya nahi",
   "Prints the word Pune":
     "Pune shabd print karti hai",
-  "Gives the value \"Pune\" the name city, so later lines can use it":
-    "\"Pune\" value ko city naam deti hai, taaki baad ki lines use use kar sakein",
-  "Makes a list of cities":
-    "Shehron ki list banati hai",
   "cities = [\"Pune\", \"Delhi\", \"Kochi\"]. What does cities[1] give?":
     "cities = [\"Pune\", \"Delhi\", \"Kochi\"]. cities[1] kya deta hai?",
   "Python counts from 0, so [1] is the second item.":
@@ -1192,10 +1154,6 @@ Object.assign(window.HING = window.HING || {}, {
     "Brackets ke andar name=value us kaam ki ek named setting hai.",
   "A second number to multiply by":
     "Guna karne ke liye ek doosra number",
-  "A named setting: keep two places after the decimal point":
-    "Ek named setting: decimal ke baad do ank rakhiye",
-  "A name made in an earlier cell":
-    "Pichhle cell mein bana ek naam",
   "A note that Python skips":
     "Ek note jise Python chhod deta hai",
   "What does response.choices[0].message.content reach?":
@@ -1204,8 +1162,6 @@ Object.assign(window.HING = window.HING || {}, {
     "Har dot andar pahunchta hai: pehla choice, phir uska message, phir message ka text.",
   "The text of the first answer":
     "Pehle jawaab ka text",
-  "All the answers at once":
-    "Ek saath saare jawaab",
   "The cost of the call":
     "Call ka kharcha",
   "A cell shows a red box: name 'client' is not defined. What should you try first?":
@@ -1218,40 +1174,22 @@ Object.assign(window.HING = window.HING || {}, {
     "Cell mita dijiye",
   "Add spaces at the start of the line":
     "Line ki shuruaat mein spaces jodiye",
-  "Run the cells above first, or check the spelling":
-    "Upar ke cells pehle chalaiye, ya spelling jaanchiye",
   "Why do the spaces at the start of a line matter in Python?":
     "Python mein line ki shuruaat ke spaces kyun maayne rakhte hain?",
-  "They tell Python which lines belong to a for, an if or a def":
-    "Yeh Python ko batate hain ki kaunsi lines for, if ya def ki hain",
-  "They make the code run faster":
-    "Inse code tez chalta hai",
-  "They are only there to look neat":
-    "Yeh sirf saaf dikhne ke liye hain",
   "They turn a line into a comment":
     "Yeh line ko comment bana dete hain",
   "An AI system is ordinary software with one part that guesses. What follows from that?":
     "AI system ek saadharan software hai jiska ek hissa andaaza lagata hai. Isse kya nikalta hai?",
   "The network, the code and the data around the model fail in all the usual ways.":
     "Model ke aas-paas ka network, code aur data sab saadharan tareekon se fail hote hain.",
-  "Ordinary bugs no longer matter":
-    "Saadharan bugs ab maayne nahi rakhte",
   "Only the model can fail":
     "Sirf model fail ho sakta hai",
-  "Every ordinary software failure can still happen, plus the failures of the guessing part":
-    "Saadharan software ki har galti ab bhi ho sakti hai, aur andaaza lagane wale hisse ki galtiyan bhi",
-  "Tests are of no use for AI":
-    "AI ke liye tests kisi kaam ke nahi",
   "Your call to the model returns 401. What is it, and will a retry help?":
     "Model ko aapki call 401 lautati hai. Yeh kya hai, aur kya retry madad karega?",
   "401 means you are not allowed in. The same request will fail the same way.":
     "401 ka matlab hai aapko andar aane ki anumati nahi. Wahi request usi tarah fail hogi.",
-  "The key or sign-in is wrong. Fix it; trying again will not help.":
-    "Key ya sign-in galat hai. Use theek kijiye; dobara koshish se madad nahi milegi.",
   "The server is busy. Retry at once.":
     "Server vyast hai. Turant retry kijiye.",
-  "The page was not found. Retry later.":
-    "Page nahi mila. Baad mein retry kijiye.",
   "A timeout. Retry three times.":
     "Timeout hai. Teen baar retry kijiye.",
   "Which status usually means “wait a little, then try again”?":
@@ -1272,24 +1210,14 @@ Object.assign(window.HING = window.HING || {}, {
     "Secrets ko source code ke bahar rakhiye, aur sirf ek chhupa hua shuruaati hissa print kijiye.",
   "In the first line of the script":
     "Script ki pehli line mein",
-  "In an environment variable or a secret file listed in .gitignore, never in the code":
-    "Environment variable mein ya .gitignore mein listed secret file mein, code mein kabhi nahi",
   "In README.md":
     "README.md mein",
-  "In a comment, so teammates can find it":
-    "Ek comment mein, taaki saathi dhoondh sakein",
   "What makes an experiment something another person can run again?":
     "Kya cheez ek experiment ko kisi aur ke liye dobara chalane laayak banati hai?",
   "If someone must ask you what you did by hand, it is not yet evidence.":
     "Agar kisi ko aapse poochhna pade ki aapne haath se kya kiya, to woh abhi saboot nahi hai.",
   "A screenshot of the result":
     "Result ka screenshot",
-  "A repository with a README, a requirements file and one command that runs it the same way":
-    "README, requirements file aur use har baar ek hi tarah chalane wali ek command ke saath ek repository",
-  "A long message explaining what you did":
-    "Aapne kya kiya, uska lamba message",
-  "Keeping it on your own laptop":
-    "Ise apne laptop par hi rakhna",
   "A small test suite for a model call should cover which three cases?":
     "Model call ke ek chhote test suite mein kaunse teen cases hone chahiye?",
   "You judge a system by what happens when things go wrong, not only when all goes well.":
@@ -1298,10 +1226,6 @@ Object.assign(window.HING = window.HING || {}, {
     "Sirf apekshit jawaab",
   "Speed, colour and font":
     "Speed, rang aur font",
-  "Three different models":
-    "Teen alag models",
-  "An expected answer, missing input, and a malformed response":
-    "Ek apekshit jawaab, gayab input, aur bigde roop wala response",
   "Which details should every experiment record carry?":
     "Har experiment record mein kaunsi details honi chahiye?",
   "With these four, you can follow any failure back to the request that caused it.":
@@ -1318,12 +1242,8 @@ Object.assign(window.HING = window.HING || {}, {
     "Experiment harness kis liye hai?",
   "The harness is the bridge between “I tried it” and “I measured it”.":
     "Harness “maine try kiya” aur “maine naapa” ke beech ka pul hai.",
-  "To make the model answer faster":
-    "Model ko tez jawaab dilwane ke liye",
   "To replace evaluation":
     "Evaluation ki jagah lene ke liye",
-  "To record inputs, outputs, settings, latency and errors the same way on every run":
-    "Har run par inputs, outputs, settings, latency aur errors ek hi tarah record karne ke liye",
   "To hide errors from users":
     "Users se errors chhupane ke liye",
   "Already know this? Check yourself":
@@ -1372,32 +1292,20 @@ Object.assign(window.HING = window.HING || {}, {
     "Aap chapter se kab aage badh sakte hain?",
   "The mastery gate checks your work, not your time spent.":
     "Mastery gate aapka kaam jaanchta hai, bitaya hua samay nahi.",
-  "When you have read every page":
-    "Jab aap har page padh lein",
-  "When everything you made scores at least 2, and nothing about safety, privacy or proof scores 0":
-    "Jab aapki banayi har cheez kam se kam 2 score kare, aur suraksha, privacy ya saboot mein koi 0 na ho",
   "When a week has passed":
     "Jab ek hafta beet jaaye",
-  "When one artifact scores 3":
-    "Jab ek artifact 3 score kare",
   "One place that keeps history turns scattered work into evidence.":
     "History rakhne wali ek jagah bikhre kaam ko saboot bana deti hai.",
-  "Because files are smaller there":
-    "Kyunki wahan files chhoti hoti hain",
   "So nobody else can see them":
     "Taaki koi aur unhe na dekh sake",
   "Because the course forbids other tools":
     "Kyunki course doosre tools mana karta hai",
-  "So all your proof is in one place that remembers every change":
-    "Taaki aapka saara saboot ek jagah ho jo har badlaav yaad rakhe",
   "You pick three project ideas. What must you say about each?":
     "Aap teen project ideas chunte hain. Har ek ke baare mein kya kehna zaroori hai?",
   "Some problems are better solved without AI. Say so before you build.":
     "Kuch samasyayein bina AI ke behtar hal hoti hain. Banane se pehle yeh kahiye.",
   "Why AI may help, and why it may not":
     "AI kyun madad kar sakta hai, aur kyun nahi",
-  "Which model it will use":
-    "Woh kaunsa model use karega",
   "How much funding it needs":
     "Use kitni funding chahiye",
   "Which framework is most popular":
@@ -1406,12 +1314,6 @@ Object.assign(window.HING = window.HING || {}, {
     "AI feature kab “poora” hai?",
   "AI answers vary. Only a score on many real cases shows it works.":
     "AI ke jawaab badalte rehte hain. Sirf kai asli cases par score batata hai ki woh chalta hai.",
-  "The demo works once in a meeting":
-    "Jab meeting mein demo ek baar chal jaaye",
-  "The model is the newest one":
-    "Jab model sabse naya ho",
-  "It passes measured checks on real cases, not when one demo looks good":
-    "Jab woh asli cases par naape gaye checks pass kare, sirf ek demo achha dikhne par nahi",
   "The code compiles":
     "Jab code compile ho jaaye",
   "Which of the seven job skills is new for an AI PM, compared with a classic PM?":
@@ -1420,10 +1322,6 @@ Object.assign(window.HING = window.HING || {}, {
     "Classic PM skills ab bhi kaam aati hain. Naya skill ek probabilistic system ko evaluate karna hai.",
   "Talking to users":
     "Users se baat karna",
-  "Writing a roadmap":
-    "Roadmap likhna",
-  "Judging and measuring a system whose answers vary":
-    "Ek aise system ko aankna aur naapna jiske jawaab badalte hain",
   "Working with engineers":
     "Engineers ke saath kaam karna",
   "Score each of the seven parts of the applied AI PM job from 0 to 3, with proof for each score.":
@@ -1444,14 +1342,8 @@ Object.assign(window.HING = window.HING || {}, {
     "“Jo feature koi nahi dhoondhta, woh utna hi kaam ka hai jitna jo bana hi nahi” kya sikhata hai?",
   "Map how a product is found, built and spread, then fix the weakest link.":
     "Product kaise dhoondha, banaya aur failaya jaata hai, iska map banaiye, phir sabse kamzor kadi theek kijiye.",
-  "Marketing matters more than building":
-    "Marketing banane se zyada zaroori hai",
-  "Finding, building and spreading are one loop; the weakest link limits the whole":
-    "Dhoondhna, banana aur failana ek hi loop hai; sabse kamzor kadi poore ko seemit karti hai",
   "Build fewer features":
     "Kam features banaiye",
-  "Users always find good features":
-    "Users achhe features hamesha dhoondh lete hain",
   "What are the four risks to check for an idea?":
     "Ek idea ke liye kaunse chaar khatre jaanchne hain?",
   "Most failed features passed the risk the team looked at and failed one they skipped.":
@@ -1468,46 +1360,26 @@ Object.assign(window.HING = window.HING || {}, {
     "B2B aam taur par B2C se kaise alag hai?",
   "Selling to a business means serving several people with different goals.":
     "Business ko bechne ka matlab alag lakshyon wale kai logon ki seva karna hai.",
-  "In B2B, the buyer, the user and the person who can say no are often different people":
-    "B2B mein khareedne wala, use karne wala aur mana kar sakne wala aksar alag log hote hain",
   "B2B products never need design":
     "B2B products ko kabhi design nahi chahiye",
-  "B2C products have no competitors":
-    "B2C products ke koi competitor nahi hote",
-  "B2B users always pay for themselves":
-    "B2B users hamesha khud paise dete hain",
   "An AI assistant drafts your market analysis. What must you do next?":
     "Ek AI assistant aapka market analysis draft karta hai. Aage aapko kya karna hai?",
   "An assistant can sound sure and still be wrong. Proof decides, not tone.":
     "Assistant pakka lag sakta hai aur phir bhi galat ho sakta hai. Faisla saboot karta hai, lehja nahi.",
-  "Publish it, since the AI read more than you":
-    "Publish kar dijiye, kyunki AI ne aapse zyada padha hai",
   "Ask a second AI to agree with it":
     "Doosre AI se haan karwaiye",
-  "Trace every claim back to proof, or mark it as a guess":
-    "Har daave ko saboot tak le jaaiye, ya use andaaza mark kijiye",
   "Remove the numbers, then publish":
     "Numbers hata kar publish kijiye",
   "For an AI feature, which of the four risks needs a new kind of test?":
     "AI feature ke liye chaar khatron mein se kise ek naye tarah ke test ki zaroorat hai?",
   "You cannot know if a model does the job well enough until you measure it.":
     "Jab tak naapein nahi, aap nahi jaan sakte ki model kaam kaafi achhe se karta hai ya nahi.",
-  "Viability, because AI is always cheap":
-    "Viability, kyunki AI hamesha sasta hai",
-  "Usability, because AI needs no design":
-    "Usability, kyunki AI ko design nahi chahiye",
-  "Feasibility: whether the model is good enough, measured on real cases":
-    "Feasibility: kya model kaafi achha hai, asli cases par naapa hua",
   "Value, because AI always adds value":
     "Value, kyunki AI hamesha value jodta hai",
   "Viability changes for an AI feature because…":
     "AI feature ke liye viability badal jaati hai kyunki…",
   "Unlike most software, each AI answer costs money to produce.":
     "Zyadatar software ke ulat, har AI jawaab banane mein paisa lagta hai.",
-  "every use has a running cost in tokens, so margins depend on usage":
-    "har use ka tokens mein chalta kharcha hai, isliye margin usage par tika hai",
-  "AI features cannot be sold":
-    "AI features beche nahi ja sakte",
   "AI removes all running costs":
     "AI saare chalte kharche hata deta hai",
   "viability no longer matters":
@@ -1536,16 +1408,10 @@ Object.assign(window.HING = window.HING || {}, {
     "Aap iske liye kitna denge?",
   "Do you think this is a good idea?":
     "Kya aapko lagta hai yeh achha idea hai?",
-  "Tell me about the last time you had to check a document for personal details.":
-    "Mujhe pichhli baar ke baare mein bataiye jab aapko kisi document mein personal details jaanchni padi.",
   "What is a jobs-to-be-done statement?":
     "Jobs-to-be-done statement kya hai?",
   "It describes the progress the user wants, not your solution.":
     "Yeh user ki chahi hui pragati batata hai, aapka samadhan nahi.",
-  "One line saying what the user is trying to get done, in their situation":
-    "Ek line jo batati hai ki user apni sthiti mein kya karwana chahta hai",
-  "A list of features to build":
-    "Banane wale features ki list",
   "A job description for the team":
     "Team ke liye job description",
   "The price the user would pay":
@@ -1566,38 +1432,24 @@ Object.assign(window.HING = window.HING || {}, {
     "Aap AI se apne paanch interviews ka saar banwate hain. Aapko kya jaanchna hai?",
   "A model can add a smooth point nobody said. Trace each one back.":
     "Model ek chikna point jod sakta hai jo kisi ne nahi kaha. Har ek ko wapas jaanchiye.",
-  "That the summary is short":
-    "Ki saar chhota hai",
   "That it sounds confident":
     "Ki woh pakka lagta hai",
-  "That every point in the summary appears in the interview notes":
-    "Ki saar ka har point interview notes mein maujood hai",
   "Nothing; summaries are always faithful":
     "Kuch nahi; saar hamesha sahi hote hain",
   "For an AI feature, which extra thing should discovery find out?":
     "AI feature ke liye discovery ko kya extra pata lagana chahiye?",
   "An AI feature will sometimes be wrong. The cost of that shapes the whole design.":
     "AI feature kabhi kabhi galat hoga. Uski keemat poore design ko aakaar deti hai.",
-  "How costly a wrong answer is for the user, and how they would catch it":
-    "User ke liye galat jawaab kitna mehenga hai, aur woh use kaise pakdega",
   "Which model the user prefers":
     "User kaunsa model pasand karta hai",
-  "Whether the user likes chatbots":
-    "Kya user ko chatbots pasand hain",
-  "How many tokens the user needs":
-    "User ko kitne tokens chahiye",
   "Which assumption is usually the scariest to test first for an AI product?":
     "AI product ke liye aam taur par kaunsa andaaza sabse pehle jaanchna sabse zaroori hai?",
   "If the model cannot do the job, nothing else matters. Test it early.":
     "Agar model kaam nahi kar sakta, to baaki kuch maayne nahi rakhta. Ise jaldi jaanchiye.",
-  "That users like the colour scheme":
-    "Ki users ko rang pasand hain",
   "That the logo is memorable":
     "Ki logo yaad rehta hai",
   "That the team can write a PRD":
     "Ki team PRD likh sakti hai",
-  "That the model can do the task well enough on real inputs":
-    "Ki model asli inputs par kaam kaafi achhe se kar sakta hai",
   "Ask people what they did in the past, not what they think of your idea.":
     "Logon se poochhiye ki unhone ateet mein kya kiya, unhe aapka idea kaisa lagta hai yeh nahi.",
   "Write the user’s job in one line, and use the five whys without forcing one cause.":
@@ -1616,46 +1468,26 @@ Object.assign(window.HING = window.HING || {}, {
     "Bottom-up market andaaze ko bharosemand kya banata hai?",
   "An estimate is only as good as the number of customers it starts from.":
     "Andaaza utna hi achha hai jitni customers ki woh ginti jisse woh shuru hota hai.",
-  "A denominator you can defend: the count of customers you multiplied by":
-    "Ek aisa denominator jiska aap bachaav kar sakein: customers ki woh ginti jisse aapne guna kiya",
   "A large final number":
     "Ek bada aakhri number",
-  "A report from a big consultancy":
-    "Ek badi consultancy ki report",
-  "Rounding to the nearest crore":
-    "Sabse paas ke crore tak round karna",
   "Which competitor is often hardest to beat?":
     "Kaunsa competitor aksar sabse mushkil se haarta hai?",
   "Habit costs nothing to keep. Your product must beat it clearly.":
     "Aadat ko banaye rakhne mein kuch kharcha nahi. Aapke product ko use saaf taur par harana hoga.",
   "The biggest direct competitor":
     "Sabse bada direct competitor",
-  "A start-up with more funding":
-    "Zyada funding wala start-up",
-  "Do nothing: the customer keeps doing what they do today":
-    "Kuch na karna: customer wahi karta rehta hai jo aaj karta hai",
   "An indirect tool from abroad":
     "Videsh ka ek indirect tool",
   "What is an opportunity solution tree built from?":
     "Opportunity solution tree kis se banta hai?",
   "Each branch must come from real evidence, so you can rank them honestly.":
     "Har shaakha asli saboot se aani chahiye, taaki aap unhe imaandari se rank kar sakein.",
-  "A list of features the team likes":
-    "Team ko pasand features ki list",
   "Competitor feature lists":
     "Competitors ki feature lists",
-  "Interview proof: the outcome, then the opportunities users showed you, then solutions":
-    "Interview ke saboot se: nateeja, phir users ke dikhaye mauke, phir samadhan",
-  "The sales targets for the year":
-    "Saal ke sales targets",
   "When is a data advantage real for an AI product?":
     "AI product ke liye data ka fayda kab asli hai?",
   "All three must hold. Volume alone is not a moat.":
     "Teeno sach hone chahiye. Sirf maatra koi khaai nahi hai.",
-  "When the data is yours alone, makes the product better, and is hard for a competitor to get":
-    "Jab data sirf aapka ho, product ko behtar banaye, aur competitor ke liye pana mushkil ho",
-  "When you have a lot of data":
-    "Jab aapke paas bahut data ho",
   "When the data is public":
     "Jab data public ho",
   "When the model is open-weight":
@@ -1666,24 +1498,14 @@ Object.assign(window.HING = window.HING || {}, {
     "AI value chain mein aap kahan hain, yeh tay karta hai ki aapko copy karna kitna aasaan hai.",
   "The app will be too fast":
     "App bahut tez hoga",
-  "Users will not need accounts":
-    "Users ko accounts nahi chahiye honge",
-  "The model will refuse all prompts":
-    "Model saare prompts mana kar dega",
-  "The provider or a rival can copy the feature easily":
-    "Provider ya koi pratidvandvi feature aasaani se copy kar sakta hai",
   "For an AI product, what belongs in the competitor list that a classic list might miss?":
     "AI product ke liye competitor list mein kya hona chahiye jo classic list chhod sakti hai?",
   "A free general assistant can be the “do something else” option for many jobs.":
     "Ek muft general assistant kai kaamon ke liye “kuch aur karna” wala vikalp ho sakta hai.",
   "Only companies in your city":
     "Sirf aapke shehar ki companies",
-  "General AI assistants the customer could already use for the same job":
-    "General AI assistants jinhe customer usi kaam ke liye pehle se use kar sakta hai",
   "Products with the same logo colour":
     "Same logo rang wale products",
-  "Nothing new; the list is the same":
-    "Kuch naya nahi; list wahi hai",
   "Size a market from the bottom up, and write down every guess; the denominator decides it.":
     "Market ko neeche se upar naapiye, aur har andaaza likhiye; denominator faisla karta hai.",
   "Competitors are direct, indirect and do-nothing. Do-nothing is often the hardest to beat.":
@@ -1702,14 +1524,8 @@ Object.assign(window.HING = window.HING || {}, {
     "Vision, strategy aur plan kaise alag hain?",
   "Mixing them up leads to plans with no reason behind them.":
     "Inhe mila dene se bina kaaran wale plans bante hain.",
-  "They are three names for one thing":
-    "Yeh ek hi cheez ke teen naam hain",
   "A plan comes first, then the vision":
     "Pehle plan, phir vision",
-  "Vision: where you want to be. Strategy: how you will win. Plan: the steps and dates.":
-    "Vision: aap kahan pahunchna chahte hain. Strategy: aap kaise jeetenge. Plan: kadam aur taareekhein.",
-  "Strategy is only for large companies":
-    "Strategy sirf badi companies ke liye hai",
   "What does a strategy start with?":
     "Strategy kis se shuru hoti hai?",
   "Diagnosis, guiding policy and actions must fit together.":
@@ -1720,18 +1536,10 @@ Object.assign(window.HING = window.HING || {}, {
     "Budget se",
   "A diagnosis: what is really wrong":
     "Ek diagnosis se: asal mein kya galat hai",
-  "A launch date":
-    "Launch ki taareekh se",
   "When should you overrule a RICE score?":
     "RICE score ko kab palatna chahiye?",
   "Ranking methods help you think. They do not decide for you.":
     "Ranking methods sochne mein madad karte hain. Woh aapke liye faisla nahi karte.",
-  "When it misses something the numbers cannot hold, such as a dependency or a strategic bet":
-    "Jab woh kuch aisa chhod de jo numbers nahi pakad sakte, jaise ek dependency ya strategic daanv",
-  "Never; the score is always right":
-    "Kabhi nahi; score hamesha sahi hai",
-  "Whenever the boss prefers another item":
-    "Jab bhi boss koi aur item pasand karein",
   "Only when two scores tie":
     "Sirf jab do scores barabar hon",
   "For the AI part of a product, when does buying a model API usually beat building your own?":
@@ -1744,30 +1552,18 @@ Object.assign(window.HING = window.HING || {}, {
     "Jab aapke paas koi data na ho aur lamba deadline ho",
   "When the model must be the cheapest possible on day one":
     "Jab pehle din se model sabse sasta hona zaroori ho",
-  "When the task is common and models already do it well enough":
-    "Jab kaam aam ho aur models use pehle se kaafi achhe se karte hon",
   "Why does RICE need care for an AI feature?":
     "AI feature ke liye RICE mein savdhani kyun chahiye?",
   "Until an eval shows the model can do the job, keep the confidence score honest and low.":
     "Jab tak eval na dikhaye ki model kaam kar sakta hai, confidence score imaandaar aur kam rakhiye.",
   "Reach is always zero":
     "Reach hamesha zero hai",
-  "Confidence is lower until you measure the model on real cases":
-    "Jab tak model asli cases par naapa na jaaye, confidence kam hota hai",
-  "Effort is always tiny":
-    "Effort hamesha bahut chhota hai",
-  "Impact cannot be estimated at all":
-    "Impact ka andaaza bilkul nahi lagaya ja sakta",
   "You depend on one model vendor. What should the strategy say?":
     "Aap ek model vendor par nirbhar hain. Strategy mein kya hona chahiye?",
   "Models change and get retired. Plan the exit before you need it.":
     "Models badalte aur retire hote hain. Zaroorat padne se pehle nikalne ka raasta plan kijiye.",
   "Nothing; vendors never change":
     "Kuch nahi; vendors kabhi nahi badalte",
-  "How you would switch, and what you would measure to know a new model is as good":
-    "Aap kaise badlenge, aur naya model utna hi achha hai yeh jaanne ke liye kya naapenge",
-  "That you will build your own model next year":
-    "Ki aap agle saal apna model banayenge",
   "That prices will only fall":
     "Ki daam sirf girenge",
   "A vision, a strategy and a plan are different: where, how to win, and the steps.":
@@ -1788,58 +1584,32 @@ Object.assign(window.HING = window.HING || {}, {
     "Roadmap ke har item ko kya vaada karna chahiye?",
   "Roadmaps promise outcomes, not dates. A kill criterion says when to stop.":
     "Roadmaps nateejon ka vaada karte hain, taareekhon ka nahi. Kill criterion batata hai kab rukna hai.",
-  "A fixed delivery date":
-    "Ek pakki delivery taareekh",
   "A list of screens":
     "Screens ki list",
-  "An outcome that should change, with a kill criterion":
-    "Ek nateeja jo badalna chahiye, ek kill criterion ke saath",
-  "The names of the engineers":
-    "Engineers ke naam",
   "What is a guardrail metric?":
     "Guardrail metric kya hai?",
   "Like the railing on a bridge, it stops a win in one place from causing harm in another.":
     "Pul ki railing ki tarah, yeh ek jagah ki jeet ko doosri jagah nuksaan karne se rokta hai.",
-  "A number that must not get worse while you chase the goal":
-    "Ek number jo lakshya ka peechha karte samay bigadna nahi chahiye",
   "The main goal of the quarter":
     "Quarter ka mukhya lakshya",
-  "The number of tasks finished":
-    "Poore hue tasks ki ginti",
   "A metric only finance reads":
     "Ek metric jise sirf finance padhta hai",
   "What is a pre-mortem?":
     "Pre-mortem kya hai?",
   "It surfaces risks while there is still time to act on them.":
     "Yeh khatron ko tab saamne laata hai jab un par kaam karne ka samay ho.",
-  "A review after the launch":
-    "Launch ke baad ki review",
   "A budget check":
     "Budget ki jaanch",
-  "A meeting to assign blame":
-    "Dosh baantne ki meeting",
-  "Imagining the project has failed, and asking why, before you start":
-    "Shuru karne se pehle maan lena ki project fail ho gaya, aur poochhna kyun",
   "Which guardrail matters most for an AI feature’s OKR?":
     "AI feature ke OKR ke liye kaunsa guardrail sabse zyada maayne rakhta hai?",
   "An AI feature can grow use while getting worse. Guard the quality.":
     "AI feature use badhate hue bhi bigad sakta hai. Quality ki raksha kijiye.",
-  "The number of meetings held":
-    "Hui meetings ki ginti",
-  "A quality number such as the share of wrong or unsupported answers":
-    "Ek quality number, jaise galat ya bina saboot wale jawaabon ka hissa",
   "The size of the prompt in words":
     "Prompt ka shabdon mein size",
   "The model’s release date":
     "Model ki release date",
   "Why do AI roadmap items especially need a kill criterion?":
     "AI roadmap items ko khaas taur par kill criterion kyun chahiye?",
-  "Because AI work is always quick":
-    "Kyunki AI kaam hamesha jaldi hota hai",
-  "Because you may learn the model cannot reach the needed quality, and must stop early":
-    "Kyunki aap jaan sakte hain ki model zaroori quality tak nahi pahunch sakta, aur jaldi rukna hoga",
-  "Because bosses dislike AI":
-    "Kyunki bosses ko AI pasand nahi",
   "Because models never improve":
     "Kyunki models kabhi behtar nahi hote",
   "Which stakeholder is easy to forget on an AI project?":
@@ -1852,8 +1622,6 @@ Object.assign(window.HING = window.HING || {}, {
     "Meeting rooms book karne wala",
   "A user in another country who never uses it":
     "Doosre desh ka user jo ise kabhi use nahi karta",
-  "The person who owns data protection and can stop the launch":
-    "Woh insaan jo data protection ka maalik hai aur launch rok sakta hai",
   "Roadmaps promise outcomes, not dates, and each item has a kill criterion.":
     "Roadmaps nateejon ka vaada karte hain, taareekhon ka nahi, aur har item ka kill criterion hota hai.",
   "An OKR has a goal in words, key results, input metrics and guardrail metrics.":
@@ -1872,8 +1640,6 @@ Object.assign(window.HING = window.HING || {}, {
     "PRD kahan se shuru hona chahiye?",
   "A PRD that starts from the solution cannot tell you if the solution is right.":
     "Samadhan se shuru hone wala PRD nahi bata sakta ki samadhan sahi hai ya nahi.",
-  "From the problem and who has it":
-    "Samasya se aur jiske paas woh hai",
   "From the technology to use":
     "Use hone wali technology se",
   "From the screen design":
@@ -1884,58 +1650,34 @@ Object.assign(window.HING = window.HING || {}, {
     "Thin slice kya hai?",
   "It tests the thing you are most afraid of getting wrong, early.":
     "Yeh us cheez ko jaldi jaanchta hai jiske galat hone ka aapko sabse zyada darr hai.",
-  "One finished layer, such as the whole database":
-    "Ek poori parat, jaise poora database",
   "A design mock-up":
     "Ek design mock-up",
   "A list of every feature":
     "Har feature ki list",
-  "The smallest piece that works from start to end and lets a real user try the core value":
-    "Sabse chhota hissa jo shuru se ant tak chale aur asli user ko mukhya value aazmane de",
   "In a usability test, what should you do when the user gets stuck?":
     "Usability test mein jab user atak jaaye to aapko kya karna chahiye?",
   "Hints hide the problem you came to find.":
     "Ishaare us samasya ko chhupa dete hain jise aap dhoondhne aaye the.",
-  "Show them where to click":
-    "Unhe dikhaiye kahan click karna hai",
-  "Stay quiet and watch; ask what they expected only afterwards":
-    "Chup rahiye aur dekhiye; unhone kya socha tha, yeh baad mein poochhiye",
   "Explain the design":
     "Design samjhaiye",
-  "End the test and fix it at once":
-    "Test rok kar turant theek kijiye",
   "What must an AI feature’s acceptance criteria include?":
     "AI feature ke acceptance criteria mein kya hona zaroori hai?",
   "You cannot test “accurate”. You can test a number on a fixed set of cases.":
     "“Sahi” ko test nahi kar sakte. Fixed cases ke set par ek number test kar sakte hain.",
   "“The AI should be accurate”":
     "“AI sahi hona chahiye”",
-  "A measured threshold on a test set, for example 95% of IDs found on the answer key":
-    "Test set par naapi gayi seema, jaise answer key par 95% IDs mile",
-  "“The demo should impress the client”":
-    "“Demo client ko prabhavit kare”",
   "“The model should be the newest”":
     "“Model sabse naya ho”",
   "Which user story is special to an AI feature?":
     "Kaunsi user story AI feature ke liye khaas hai?",
   "Wrong answers will happen. The story says how the user notices and recovers.":
     "Galat jawaab honge. Story batati hai ki user kaise pakadta hai aur sambhalta hai.",
-  "How the user logs in":
-    "User kaise login karta hai",
-  "How the user changes the font":
-    "User font kaise badalta hai",
   "How the user prints a page":
     "User page kaise print karta hai",
-  "What the user sees and can do when the AI gets it wrong":
-    "Jab AI galat ho to user kya dekhta hai aur kya kar sakta hai",
   "Why time-box AI work in a sprint?":
     "Sprint mein AI kaam ko time-box kyun karein?",
   "Set a time limit, check the score, then decide to continue, change or stop.":
     "Samay ki seema rakhiye, score jaanchiye, phir jaari rakhna, badalna ya rukna tay kijiye.",
-  "Because you cannot guess how long it takes to reach a quality target":
-    "Kyunki quality target tak pahunchne ka samay andaaza nahi lagaya ja sakta",
-  "Because AI engineers work slowly":
-    "Kyunki AI engineers dheere kaam karte hain",
   "Because sprints are shorter for AI":
     "Kyunki AI ke liye sprints chhote hote hain",
   "Because estimates are banned":
@@ -1958,22 +1700,12 @@ Object.assign(window.HING = window.HING || {}, {
     "Generative AI predictive AI se kaise alag hai?",
   "Each fits different jobs. Not every problem needs a model that writes.":
     "Har ek alag kaamon ke liye theek hai. Har samasya ko likhne wala model nahi chahiye.",
-  "Generative AI is always more accurate":
-    "Generative AI hamesha zyada sahi hai",
-  "Predictive AI cannot use data":
-    "Predictive AI data use nahi kar sakta",
   "They are the same thing":
     "Dono ek hi cheez hain",
-  "Generative AI writes new things; predictive AI picks a label or a number":
-    "Generative AI nayi cheezein likhta hai; predictive AI ek label ya number chunta hai",
   "What is a context window?":
     "Context window kya hai?",
   "Everything the model sees in one go must fit inside it.":
     "Model ek baar mein jo kuch dekhta hai, sab iske andar fit hona chahiye.",
-  "The screen where the chat appears":
-    "Woh screen jahan chat dikhti hai",
-  "The most text the model can read at once, counted in tokens":
-    "Sabse zyada text jo model ek baar mein padh sakta hai, tokens mein gina hua",
   "The time a model takes to answer":
     "Model ko jawaab dene mein laga samay",
   "The list of models a provider sells":
@@ -1982,40 +1714,20 @@ Object.assign(window.HING = window.HING || {}, {
     "Training aur prompt mein daali cheez mein kya farq hai?",
   "There is no difference":
     "Koi farq nahi",
-  "Training changes the model for everyone; a prompt shapes one answer and is then forgotten":
-    "Training sabke liye model badalti hai; prompt ek jawaab ko aakaar deta hai aur phir bhool jaaya jaata hai",
-  "A prompt changes the model for good":
-    "Prompt model ko hamesha ke liye badal deta hai",
-  "Training happens every time you ask":
-    "Har baar poochhne par training hoti hai",
   "The model does not know your company’s policies. What should you use first?":
     "Model aapki company ki policies nahi jaanta. Aapko pehle kya use karna chahiye?",
   "Missing facts are fixed with RAG. Fine-tuning teaches habits, not facts.":
     "Gayab tathya RAG se theek hote hain. Fine-tuning aadatein sikhati hai, tathya nahi.",
-  "Fine-tuning on the policies":
-    "Policies par fine-tuning",
-  "RAG: give it the right policy pages with each question":
-    "RAG: har sawaal ke saath use sahi policy pages dijiye",
   "What is an open-weight model?":
     "Open-weight model kya hai?",
   "You host it, so you control the data and the cost, and you carry the work.":
     "Aap use host karte hain, isliye data aur kharcha aapke haath mein hai, aur kaam bhi aapka.",
-  "A model whose weights you can download and run yourself":
-    "Aisa model jiske weights aap download karke khud chala sakte hain",
-  "A model that is free to use online":
-    "Online muft use hone wala model",
   "A model with no safety training":
     "Bina safety training wala model",
-  "A model that anyone can edit online":
-    "Aisa model jise koi bhi online badal sake",
   "What does a token roughly mean?":
     "Token ka mota-mota matlab kya hai?",
   "Prices and limits are counted in tokens.":
     "Daam aur seemayein tokens mein gine jaate hain.",
-  "One full sentence":
-    "Ek poora vaakya",
-  "A small piece of text, like a word or part of a word, that the model reads and is billed by":
-    "Text ka ek chhota tukda, jaise ek shabd ya shabd ka hissa, jise model padhta hai aur jiske hisaab se bill banta hai",
   "One user":
     "Ek user",
   "Predictive AI picks a label or a number; generative AI writes new things.":
@@ -2036,46 +1748,26 @@ Object.assign(window.HING = window.HING || {}, {
     "Ek bikri mein kaunse teen log alag pehchaanne hain?",
   "Think of a parent who pays, a child who uses, and a school that can say no.":
     "Sochiye, ek maata-pita jo paise dete hain, ek bachcha jo use karta hai, aur ek school jo mana kar sakta hai.",
-  "The founder, the investor and the designer":
-    "Founder, investor aur designer",
-  "The one who pays, the one who uses it, and the one who can stop the purchase":
-    "Jo paise deta hai, jo use karta hai, aur jo khareed rok sakta hai",
   "The seller, the lawyer and the accountant":
     "Seller, vakeel aur accountant",
-  "The user, the user’s friend and the support agent":
-    "User, user ka dost aur support agent",
   "Usage pricing hands which risk to the customer?":
     "Usage pricing customer ko kaunsa khatra deti hai?",
   "Each pricing model hands some risk to one side. Say which, and to whom.":
     "Har pricing model kuch khatra ek taraf daalta hai. Bataiye kaunsa, aur kis par.",
   "The risk that the product fails":
     "Product fail hone ka khatra",
-  "The bill grows with how much they use":
-    "Bill unke use ke saath badhta hai",
-  "The vendor’s model costs only":
-    "Sirf vendor ke model ka kharcha",
   "No risk at all":
     "Koi khatra nahi",
   "Why work out low, base and high use?":
     "Kam, base aur zyada use ka hisaab kyun lagayein?",
   "A heavy user can cost more than they pay. Find that row before launch.":
     "Ek bhaari user jitna deta hai usse zyada kharcha kara sakta hai. Launch se pehle woh row dhoondhiye.",
-  "To make the sheet look complete":
-    "Sheet poori dikhe isliye",
-  "Because finance asks for three columns":
-    "Kyunki finance teen columns maangta hai",
   "To find the cheapest model":
     "Sabse sasta model dhoondhne ke liye",
-  "Most margin problems only show up in the high row":
-    "Zyadatar margin ki samasyayein sirf zyada wali row mein dikhti hain",
   "What goes into the cost per successful AI task?":
     "Har safal AI task ke kharche mein kya jaata hai?",
   "One clean call is the cheapest case. Real tasks retry, get checked and need support.":
     "Ek saaf call sabse sasta case hai. Asli tasks retry hote hain, jaanche jaate hain aur support maangte hain.",
-  "Tokens, retries, human review and support time, divided by the tasks that succeed":
-    "Tokens, retries, human review aur support ka samay, bhaag safal tasks",
-  "Only the price per token":
-    "Sirf token ka daam",
   "Only the server bill":
     "Sirf server ka bill",
   "Only the salary of the PM":
@@ -2084,24 +1776,14 @@ Object.assign(window.HING = window.HING || {}, {
     "AI product ke liye seat price classic software se zyada khatra kyun rakhta hai?",
   "With AI, each use costs money. A flat fee hides that until the high row.":
     "AI mein har use ka paisa lagta hai. Flat fee ise zyada wali row tak chhupa deti hai.",
-  "Seats cannot be sold to businesses":
-    "Businesses ko seats nahi bechi ja saktin",
   "AI products have no running costs":
     "AI products ka koi chalta kharcha nahi",
-  "A heavy user’s token cost can exceed the fixed fee":
-    "Ek bhaari user ka token kharcha fixed fee se zyada ho sakta hai",
-  "Seat prices must change every week":
-    "Seat daam har hafte badalne chahiye",
   "How can a model vendor squeeze your margin?":
     "Model vendor aapka margin kaise daba sakta hai?",
   "Name each way, and what you would do: switch plans, keep evals ready, own something they cannot copy.":
     "Har tareeka aur aap kya karenge, bataiye: plan badalna, evals taiyaar rakhna, aisa kuch rakhna jo woh copy na kar sakein.",
-  "By improving their documentation":
-    "Apni documentation behtar karke",
   "By lowering their prices":
     "Apne daam ghatakar",
-  "By raising prices, retiring a model, or launching your feature themselves":
-    "Daam badhakar, model retire karke, ya aapka feature khud launch karke",
   "By adding more regions":
     "Zyada regions jodkar",
   "Tell apart the payer, the user and the person who can stop the purchase.":
@@ -2136,30 +1818,16 @@ Object.assign(window.HING = window.HING || {}, {
     "Jab woh sign up karte hain",
   "The moment they pay":
     "Jab woh paise dete hain",
-  "The moment they open the app":
-    "Jab woh app kholte hain",
-  "The first time a user gets what you promised":
-    "Pehli baar jab user ko woh milta hai jiska aapne vaada kiya",
   "How does a network effect differ from virality?":
     "Network effect virality se kaise alag hai?",
   "You can have one without the other. Design loops that treat users fairly.":
     "Ek ke bina doosra ho sakta hai. Aise loops banaiye jo users ke saath nyaay karein.",
-  "A network effect makes the product better for everyone as users join; virality is users bringing in other users":
-    "Network effect users ke judne par sabke liye product behtar karta hai; virality users ka doosre users ko laana hai",
-  "Virality needs a sales team":
-    "Virality ko sales team chahiye",
-  "A network effect is a type of advert":
-    "Network effect ek tarah ka advert hai",
   "For an AI feature, when does activation really happen?":
     "AI feature ke liye activation asal mein kab hota hai?",
   "A wrong first answer can end the relationship before it starts.":
     "Galat pehla jawaab rishta shuru hone se pehle khatam kar sakta hai.",
-  "When the first answer appears, right or wrong":
-    "Jab pehla jawaab aaye, sahi ho ya galat",
   "When the user sees the AI logo":
     "Jab user AI logo dekhe",
-  "When the user gets a correct, useful answer they trust, not just any answer":
-    "Jab user ko ek sahi, kaam ka jawaab mile jis par woh bharosa kare, koi bhi jawaab nahi",
   "When the user types a prompt":
     "Jab user prompt type kare",
   "Why can an empty prompt box hurt onboarding for an AI product?":
@@ -2168,22 +1836,14 @@ Object.assign(window.HING = window.HING || {}, {
     "Udaharan dikhaiye ya user ke apne data se shuru kijiye, taaki pehli koshish safal ho.",
   "Because prompts cost money to display":
     "Kyunki prompts dikhane mein paisa lagta hai",
-  "Because users dislike typing":
-    "Kyunki users ko type karna pasand nahi",
-  "New users do not know what to ask, so they never reach value":
-    "Naye users nahi jaante kya poochhein, isliye woh kabhi value tak nahi pahunchte",
   "Because it slows down the model":
     "Kyunki isse model dheema hota hai",
   "An AI growth loop asks users to share their outputs. What must you check?":
     "Ek AI growth loop users se unke outputs share karne ko kehta hai. Aapko kya jaanchna hai?",
   "A loop that exposes users’ data grows fast and then collapses.":
     "Users ka data kholne wala loop tezi se badhta hai aur phir gir jaata hai.",
-  "That sharing has the user’s clear consent and leaks no personal data":
-    "Ki sharing mein user ki saaf sehmati ho aur koi personal data leak na ho",
   "That the outputs are long":
     "Ki outputs lambe hon",
-  "That every share shows an advert":
-    "Ki har share ek advert dikhaye",
   "Nothing; sharing is always fine":
     "Kuch nahi; sharing hamesha theek hai",
   "Write one event for each AARRR stage, and know where funnels mislead.":
@@ -2204,22 +1864,12 @@ Object.assign(window.HING = window.HING || {}, {
     "North Star metric kya hai?",
   "Input metrics are the smaller numbers that move it.":
     "Input metrics woh chhote numbers hain jo use hilaate hain.",
-  "The number of sign-ups":
-    "Sign-ups ki ginti",
   "The revenue this month":
     "Is mahine ka revenue",
-  "The number of features shipped":
-    "Ship kiye features ki ginti",
-  "The one number that shows users getting real value":
-    "Woh ek number jo dikhata hai ki users ko asli value mil rahi hai",
   "An A/B test needs a stopping rule. Why?":
     "A/B test ko stopping rule chahiye. Kyun?",
   "Decide the sample size and when to stop before you start.":
     "Shuru karne se pehle sample size aur rukne ka samay tay kijiye.",
-  "Stopping when the result first looks good makes false wins likely":
-    "Jab nateeja pehli baar achha dikhe tab rukne se jhoothi jeet ki sambhavna badhti hai",
-  "So the test ends on a Friday":
-    "Taaki test Friday ko khatam ho",
   "Because tools charge per day":
     "Kyunki tools roz ka paisa lete hain",
   "Because users get bored":
@@ -2228,12 +1878,6 @@ Object.assign(window.HING = window.HING || {}, {
     "Search use karne wale users zyada der rukte hain. Aap kya keh sakte hain?",
   "Correlation is not cause. Write it humbly.":
     "Saath hona kaaran nahi hai. Ise vinamrata se likhiye.",
-  "Search makes users stay longer":
-    "Search users ko zyada der rokta hai",
-  "Search should be removed":
-    "Search hata dena chahiye",
-  "Users who search also tend to stay longer, unless a controlled test shows search causes it":
-    "Search karne wale users aksar zyada der rukte hain, jab tak controlled test na dikhaye ki search iski wajah hai",
   "Retention is now solved":
     "Retention ab hal ho gaya",
   "Which extra event should an AI feature’s tracking plan record?":
@@ -2242,20 +1886,10 @@ Object.assign(window.HING = window.HING || {}, {
     "Maanna aur badalna asli use mein jawaab ki quality dikhate hain.",
   "The colour of the button":
     "Button ka rang",
-  "Whether the user accepted, edited or rejected the AI’s answer":
-    "Ki user ne AI ka jawaab maana, badla ya thukraya",
-  "The full prompt with personal details":
-    "Personal details ke saath poora prompt",
   "You A/B test a new prompt. Which guardrail matters most?":
     "Aap naye prompt ka A/B test karte hain. Kaunsa guardrail sabse zyada maayne rakhta hai?",
   "A prompt can raise clicks and lower quality at the same time.":
     "Prompt ek saath clicks badha aur quality ghata sakta hai.",
-  "A quality number, such as wrong answers or complaints, that must not get worse":
-    "Ek quality number, jaise galat jawaab ya shikayatein, jo bigadna nahi chahiye",
-  "Page load time only":
-    "Sirf page load time",
-  "The number of tokens in the prompt":
-    "Prompt mein tokens ki ginti",
   "The day of the week":
     "Hafte ka din",
   "Why might an AI feature need a larger A/B sample?":
@@ -2266,10 +1900,6 @@ Object.assign(window.HING = window.HING || {}, {
     "Kyunki AI users kam hain",
   "Because AI is always better":
     "Kyunki AI hamesha behtar hai",
-  "Because tests must run for a year":
-    "Kyunki test ek saal chalne chahiye",
-  "Its answers vary even for the same input, which adds noise":
-    "Same input par bhi uske jawaab badalte hain, jo shor jodta hai",
   "Pick a North Star metric and the input metrics that move it.":
     "North Star metric aur use hilaane wale input metrics chuniye.",
   "Write a clean event taxonomy, then read funnels, cohorts and segments correctly.":
@@ -2288,14 +1918,8 @@ Object.assign(window.HING = window.HING || {}, {
     "Workflow ke ek kaam ke liye tool kaise chunna chahiye?",
   "The brand can be replaced. The capability cannot.":
     "Brand badla ja sakta hai. Capability nahi.",
-  "By what that capability must do and must never do, not by popularity":
-    "Us capability ko kya karna hai aur kya kabhi nahi karna, isse; popularity se nahi",
-  "By the most popular brand":
-    "Sabse popular brand se",
   "By whatever is free today":
     "Jo aaj muft hai usse",
-  "By what a friend uses":
-    "Jo dost use karta hai usse",
   "What should you know about every tool in your stack?":
     "Apne stack ke har tool ke baare mein aapko kya pata hona chahiye?",
   "A tool you do not understand can leak what you put in it.":
@@ -2306,28 +1930,18 @@ Object.assign(window.HING = window.HING || {}, {
     "Founder ka naam",
   "Where it stores your data and your secrets":
     "Woh aapka data aur secrets kahan rakhta hai",
-  "How many stars it has online":
-    "Online uske kitne stars hain",
   "How many tools should you pick for one capability?":
     "Ek capability ke liye kitne tools chunne chahiye?",
   "You need one hammer, not a shelf of them.":
     "Aapko ek hathauda chahiye, unki poori shelf nahi.",
   "As many as possible":
     "Jitne ho sakein",
-  "At least three, to compare daily":
-    "Kam se kam teen, roz milaane ke liye",
-  "One, and learn what that capability must do":
-    "Ek, aur seekhiye ki us capability ko kya karna hai",
   "None; do everything by hand":
     "Koi nahi; sab haath se kijiye",
   "An AI research tool gives you a list of facts with links. What do you do?":
     "Ek AI research tool aapko links ke saath tathyon ki list deta hai. Aap kya karenge?",
   "AI tools can cite pages that do not say what they claim. Audit before you use.":
     "AI tools aise pages cite kar sakte hain jo wahi nahi kehte jo woh daava karte hain. Use karne se pehle jaanchiye.",
-  "Open the links and check each claim before you trust it":
-    "Bharosa karne se pehle links kholiye aur har daava jaanchiye",
-  "Trust it, since it gave links":
-    "Bharosa kijiye, kyunki usne links diye",
   "Ask it if it is sure":
     "Usse poochhiye ki kya woh pakka hai",
   "Copy it into your report":
@@ -2336,26 +1950,16 @@ Object.assign(window.HING = window.HING || {}, {
     "Model vendor apna API badalta hai. Users se pehle aapko kaise pata chalega?",
   "Keep a regression check running, so a vendor change shows up as a falling number.":
     "Ek regression check chalate rahiye, taaki vendor ka badlaav girte number ki tarah dikhe.",
-  "Users will tell you":
-    "Users bata denge",
-  "Read the news every morning":
-    "Har subah news padhiye",
   "You cannot notice":
     "Aapko pata nahi chal sakta",
-  "An eval or a test that runs on every change and alerts when a number drops":
-    "Ek eval ya test jo har badlaav par chale aur number girne par alert kare",
   "Why should prompts and model settings be kept like code, with versions?":
     "Prompts aur model settings ko code ki tarah, versions ke saath, kyun rakhna chahiye?",
   "A prompt change is a system change. Version it like one.":
     "Prompt ka badlaav system ka badlaav hai. Use usi tarah version kijiye.",
   "Because prompts are secret":
     "Kyunki prompts secret hain",
-  "So you can see what changed when quality moves, and roll back":
-    "Taaki quality badalne par dikhe ki kya badla, aur wapas ja sakein",
   "Because tools require it":
     "Kyunki tools ise zaroori karte hain",
-  "Because it makes prompts shorter":
-    "Kyunki isse prompts chhote hote hain",
   "An AI product workflow needs eleven capabilities; think in capabilities, not brands.":
     "AI product workflow ko gyaarah capabilities chahiye; brands mein nahi, capabilities mein sochiye.",
   "Pick one tool per capability by what it must do and must never do.":
@@ -2374,38 +1978,22 @@ Object.assign(window.HING = window.HING || {}, {
     "Harness kya hai?",
   "Like reins and a saddle, it lets you steer and control the model.":
     "Lagaam aur kaathi ki tarah, yeh aapko model ko chalane aur kaabu mein rakhne deta hai.",
-  "The model’s training data":
-    "Model ka training data",
   "The user interface only":
     "Sirf user interface",
-  "The system around the model: building the request, running tools, keeping state, enforcing rules and checking quality":
-    "Model ke aas-paas ka system: request banana, tools chalana, state rakhna, niyam laagu karna aur quality jaanchna",
-  "The contract with the vendor":
-    "Vendor ke saath contract",
   "Which part of a coding agent matters most?":
     "Coding agent ka kaunsa hissa sabse zyada maayne rakhta hai?",
   "An agent that can check its own work reliably can take on much bigger jobs.":
     "Jo agent apna kaam bharose se jaanch sake, woh bahut bade kaam le sakta hai.",
   "The colour scheme":
     "Rang ka scheme",
-  "The length of the prompt":
-    "Prompt ki lambai",
-  "The verifier: a reliable check of its own work":
-    "Verifier: apne kaam ki bharosemand jaanch",
   "The number of tools":
     "Tools ki ginti",
   "When do you widen an agent’s permissions?":
     "Agent ki permissions kab badhaate hain?",
   "Say in advance what proof would let you move the fence.":
     "Pehle se bataiye ki kaunsa saboot aapko baad hataane dega.",
-  "Only when measured evidence shows it handles the current ones safely":
-    "Sirf jab naapa hua saboot dikhaye ki woh maujooda permissions surakshit sambhalta hai",
-  "When users ask for more features":
-    "Jab users zyada features maangein",
   "After one good demo":
     "Ek achhe demo ke baad",
-  "Never; permissions stay fixed":
-    "Kabhi nahi; permissions fixed rehti hain",
   "How do you choose between a fixed workflow and a bounded agent?":
     "Fixed workflow aur bounded agent mein se kaise chunein?",
   "Decide with measured results, not with fashion.":
@@ -2414,30 +2002,16 @@ Object.assign(window.HING = window.HING || {}, {
     "Agents hamesha behtar hain",
   "Workflows are always better":
     "Workflows hamesha behtar hain",
-  "Pick whichever sounds more modern":
-    "Jo zyada modern lage woh chuniye",
-  "Measure both on the same cases and pick the one that wins on quality, cost and control":
-    "Dono ko same cases par naapiye aur jo quality, kharche aur control mein jeete use chuniye",
   "What is a rollback trigger?":
     "Rollback trigger kya hai?",
   "Decide the signal before launch, so nobody argues during an incident.":
     "Launch se pehle sanket tay kijiye, taaki incident ke dauraan koi bahas na ho.",
-  "A button users press to complain":
-    "Users ka shikayat ka button",
-  "A signal, set in advance, that tells you to go back to the last good version":
-    "Pehle se tay ek sanket jo aapko pichhle achhe version par lautne ko kehta hai",
   "A new feature flag":
     "Ek naya feature flag",
-  "A meeting after launch":
-    "Launch ke baad ki meeting",
   "Who should answer when the AI feature breaks at night?":
     "Raat mein AI feature tootne par kaun jawaab de?",
   "Every release gate needs a person who owns the response.":
     "Har release gate ko ek insaan chahiye jo jawaabi kaarvaai ka maalik ho.",
-  "Whoever notices first":
-    "Jo pehle dekhe",
-  "A named owner, agreed before launch":
-    "Launch se pehle tay ek naamit maalik",
   "Nobody until morning":
     "Subah tak koi nahi",
   "Name the seven parts of a harness and find each in your capstone.":
@@ -2458,22 +2032,12 @@ Object.assign(window.HING = window.HING || {}, {
     "Users kuch kehte hain aur kuch aur karte hain. Aap kis par bharosa karenge?",
   "Behaviour is the stronger evidence. Their words explain it.":
     "Vyavhaar zyada mazboot saboot hai. Unke shabd use samjhaate hain.",
-  "What they say":
-    "Jo woh kehte hain",
   "Neither":
     "Kisi par nahi",
-  "What they do, and then ask them why":
-    "Jo woh karte hain, aur phir unse poochhiye kyun",
-  "Whichever matches your plan":
-    "Jo aapke plan se mile",
   "How do you pick the next fix?":
     "Agla fix kaise chunein?",
   "Like choosing which leak in the roof to fix first.":
     "Jaise chhat ki kaunsi tapakti jagah pehle theek karein, yeh chunna.",
-  "By how often it happens, how bad it is, and what it costs to fix":
-    "Yeh kitni baar hota hai, kitna bura hai, aur theek karne mein kitna lagta hai, isse",
-  "By what the loudest user wants":
-    "Sabse zor se bolne wala user jo chahe",
   "By what is easiest":
     "Jo sabse aasaan ho",
   "By what the competitor did":
@@ -2482,22 +2046,12 @@ Object.assign(window.HING = window.HING || {}, {
     "Support requests ko product saboot mein kya badalta hai?",
   "Each ticket is a data point about where the product fails.":
     "Har ticket is baare mein ek data point hai ki product kahan fail hota hai.",
-  "Answering them quickly and forgetting":
-    "Jaldi jawaab dekar bhool jaana",
   "Deleting duplicates":
     "Duplicates mitana",
-  "Sending them to sales":
-    "Unhe sales ko bhejna",
-  "Tagging and counting them, then linking them to the failures you track":
-    "Unhe tag karna aur ginna, phir unhe aapki track ki galtiyon se jodna",
   "Design partners will use your AI tool with their real data. What must you have first?":
     "Design partners aapka AI tool apne asli data ke saath use karenge. Pehle aapke paas kya hona chahiye?",
   "Recruit honestly. Real data in an AI tool can travel to a vendor.":
     "Imaandari se recruit kijiye. AI tool mein asli data vendor tak ja sakta hai.",
-  "A signed contract for payment":
-    "Bhugtaan ka sign kiya contract",
-  "Their clear consent, and care for their data: what is sent, kept and seen":
-    "Unki saaf sehmati, aur unke data ki parwah: kya bheja, rakha aur dekha jaata hai",
   "A public launch":
     "Public launch",
   "Nothing; testers expect risk":
@@ -2506,20 +2060,12 @@ Object.assign(window.HING = window.HING || {}, {
     "Users galat AI jawaabon ki kam hi shikayat karte hain. Unhe kaise dhoondhein?",
   "Silent failures are common with AI. Read a sample every week.":
     "AI mein chup-chaap hone wali galtiyan aam hain. Har hafte ek sample padhiye.",
-  "Sample real outputs and read them, alongside edits and rejections":
-    "Asli outputs ka sample lekar padhiye, edits aur thukraye gaye jawaabon ke saath",
-  "Trust the model’s confidence":
-    "Model ke confidence par bharosa kijiye",
-  "Ask the model to grade itself only":
-    "Model se sirf khud ko grade karwaiye",
   "Who owns the AI feature when it breaks in production?":
     "Production mein AI feature tootne par uska maalik kaun hai?",
   "Whoever wrote the prompt last year":
     "Jisne pichhle saal prompt likha",
   "The users":
     "Users",
-  "A named person, with a runbook and a rollback ready":
-    "Ek naamit insaan, runbook aur taiyaar rollback ke saath",
   "Check the product is ready to run, and name who owns it when it breaks.":
     "Jaanchiye ki product chalne ke liye taiyaar hai, aur tootne par uske maalik ka naam bataiye.",
   "Recruit design partners honestly, with clear consent and care for their data.":
@@ -2538,46 +2084,26 @@ Object.assign(window.HING = window.HING || {}, {
     "Mazboot resume bullet kya banata hai?",
   "Show your decisions and their results, not your duties.":
     "Apne faisle aur unke nateeje dikhaiye, apni zimmedariyan nahi.",
-  "A decision you made, and what happened because of it, with a number":
-    "Aapka liya ek faisla, aur uske kaaran kya hua, ek number ke saath",
-  "A list of tools you used":
-    "Use kiye tools ki list",
   "Your job title in bold":
     "Bold mein aapka job title",
-  "A long description of the team":
-    "Team ka lamba vivaran",
   "How do you build a role matrix?":
     "Role matrix kaise banaate hain?",
   "It shows the gaps in your evidence before an interviewer does.":
     "Yeh interviewer se pehle aapke saboot ki kamiyan dikhata hai.",
   "From your favourite company’s logo":
     "Apni pasandida company ke logo se",
-  "By guessing what employers want":
-    "Employers kya chahte hain, iska andaaza lagakar",
   "From your current job title":
     "Apne maujooda job title se",
-  "From real job descriptions: a grid of roles and the skills they ask for, with your evidence for each":
-    "Asli job descriptions se: roles aur unki maangi skills ka grid, har ek ke liye aapke saboot ke saath",
   "What is a behavioural story?":
     "Behavioural story kya hai?",
   "Interviewers trust past behaviour more than promises.":
     "Interviewers vaadon se zyada ateet ke vyavhaar par bharosa karte hain.",
-  "A made-up example that sounds good":
-    "Ek gadha hua udaharan jo achha lage",
-  "A true story about a choice you made in the past, and its result":
-    "Ateet mein aapke liye gaye ek faisle ki sachchi kahani, aur uska nateeja",
-  "A story about your manager":
-    "Aapke manager ki kahani",
   "A plan for the future":
     "Bhavishya ka plan",
   "In an AI system-design interview, what must you cover beyond the architecture?":
     "AI system-design interview mein architecture ke alawa kya cover karna zaroori hai?",
   "Evaluation, cost and failure are what separate an AI PM answer from a generic one.":
     "Evaluation, kharcha aur galti hi AI PM ke jawaab ko aam jawaab se alag karte hain.",
-  "Only which model is newest":
-    "Sirf kaunsa model sabse naya hai",
-  "How you would evaluate it, what it costs, and how it fails":
-    "Aap ise kaise evaluate karenge, iska kya kharcha hai, aur yeh kaise fail hota hai",
   "Only the user interface":
     "Sirf user interface",
   "Only the cloud provider":
@@ -2586,22 +2112,12 @@ Object.assign(window.HING = window.HING || {}, {
     "Interviewer poochhta hai ki aap kaise jaante hain ki aapka AI feature chalta hai. Sabse achha jawaab kya hai?",
   "Evidence from your own evals is the strongest proof you can bring.":
     "Aapke apne evals ka saboot sabse mazboot saboot hai jo aap la sakte hain.",
-  "Say the demo impressed everyone":
-    "Kahiye ki demo ne sabko prabhavit kiya",
   "Name the model you used":
     "Use kiye model ka naam bataiye",
-  "Say users have not complained":
-    "Kahiye ki users ne shikayat nahi ki",
-  "Show the test set, the score, the threshold you set, and a failure you found and fixed":
-    "Test set, score, aapki tay ki gayi seema, aur ek galti dikhaiye jo aapne dhoondhi aur theek ki",
   "Which case study best shows AI PM judgement?":
     "Kaunsi case study AI PM ki samajh sabse achhe se dikhati hai?",
   "Knowing when AI does not fit is a senior signal.":
     "Kab AI theek nahi baithta, yeh jaanna ek senior sanket hai.",
-  "One where you chose not to use AI, or limited it, because of measured results":
-    "Jismein aapne naape gaye nateejon ki wajah se AI use na karne ya use seemit karne ka faisla kiya",
-  "One that lists every AI tool you tried":
-    "Jo aapke aazmaaye har AI tool ki list de",
   "One with the biggest model":
     "Sabse bade model wali",
   "One with no numbers":
@@ -3038,8 +2554,6 @@ Object.assign(window.HING = window.HING || {}, {
     "Plan par di gayi retro recipe kijiye. Isme lagbhag 90 minute lagte hain. Gin lijiye ki kya ship hua, kya chhoota aur kya aapne kaata. Likhiye ki aap kya badlenge. Route ke baad ka saptaahik loop tay kijiye.",
   "Do the Connect page, one section at a time. Get a free key, paste it in, and run the test call. A key is a secret password for the model. You saw tokens and cost in Chapter 0.5, so you know what the key pays for. If a step fails, the page says why. Copy the exact error into your notes.":
     "Connect page ek-ek section karke kijiye. Ek free key lijiye, use paste kijiye aur test call chalaiye. Key model ka ek gupt password hai. Chapter 0.5 mein aapne tokens aur cost dekhe, isliye aap jaante hain ki key kis cheez ka paisa deti hai. Agar koi step fail ho, to page batata hai kyun. Exact error apne notes mein copy kijiye.",
-  "One hour to one and a half hours a week. The book’s first seven stories, each followed straight away by its lesson in the app on a first pass. No code and nothing to install.":
-    "Hafte mein ek se derh ghanta. Kitaab ki pehli saat kahaniyan, aur har ek ke turant baad app mein uska lesson first pass par. Koi code nahi aur kuch install nahi karna.",
   "What a model is. Tokens on your own text. A model connected. Just enough Python to read the code. Your first call. Instructions. An answer key. And the first jobs: sorting and summarising.":
     "Model kya hai. Apne text par tokens. Ek model connect hua. Code padhne jitna Python. Aapki pehli call. Instructions. Ek answer key. Aur pehle kaam: chhaantna aur saar likhna.",
   "Part V goes over everything again, deeper. You learn the plumbing, model choice, context, retrieval, workflows and agents, pictures and voice, release gates, watching, security and the product spec.":

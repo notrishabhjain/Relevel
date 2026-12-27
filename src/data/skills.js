@@ -86,12 +86,12 @@ window.SKILLS = [
     'Can check a live set of documents for problems with versions, scope and how recent they are']},
 
 /* ---- Evaluation ---- */
-{id:'S11', d:'eval', n:'Ground truth construction', ch:[6,14,29,2.2],
+{id:'S11', d:'eval', n:"The answer key construction", ch:[6,14,29,2.2],
  core:'Build an answer key that looks like real traffic, including questions that have no answer.',
  L:['Knows that evaluation needs an answer key that was checked in advance',
     'Can write questions with checked answers and the places where those answers are found',
     'Always includes questions with no answer, and the way real users phrase things',
-    'Can build a ground truth from live traffic, and show that it represents real use']},
+    "Can build an answer key from live traffic, and show that it represents real use"]},
 {id:'S12', d:'eval', n:'Precision / recall trade-off', ch:[6,2.4], labs:['prdial'],
  core:'Set the k dial on purpose for a named use case, and state what it costs.',
  L:['Can define precision and recall correctly',
@@ -192,7 +192,7 @@ window.SKILLS = [
  core:'Turn any claim into the question that would make it evidence.',
  L:['Knows to ask for numbers',
     'Can ask the right follow-up for common claims',
-    'Asks for a measurement on OUR ground truth, with a stated configuration',
+    "Asks for a measurement on OUR answer key, with a stated configuration",
     'Can run a full vendor evaluation and write the recommendation']},
 {id:'S28', d:'prod', n:'AI PRD & acceptance criteria', ch:[18,32],
  core:'Write acceptance criteria that you can test against a spread of behaviour, not one fixed output.',

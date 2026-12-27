@@ -19,6 +19,7 @@ import fs from 'node:fs';
 import p from 'node:path';
 import { RESOURCES, MONTHS, WEEKS, GATES, RULES } from './data.mjs';
 import { STEPS, COUNTS, EXP_WEEKS, TRACKC_WEEKS } from '../src/data/route.mjs';
+import { THREAD } from '../src/data/thread.mjs';
 import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
 import { loadBook } from '../book/build.mjs';
@@ -424,7 +425,7 @@ function stepRow(s) {
   const href = stepHref(s), title = s.kind === 'chapter' ? s.num + '. ' + T(s.title) : s.kind === 'read' && HI ? (s.titleHi || s.title) : T(s.title);
   return `<li class="st" data-step="${esc(s.id)}" data-kind="${s.kind}"${s.ch ? ` data-ch="${s.ch}"` : ''}${s.book ? ` data-book="${esc(s.book)}"` : ''}${s.part ? ` data-part="${s.part}"` : ''}>` +
     `<label class="chk"><input type="checkbox" data-step-box${s.kind === 'chapter' ? ' disabled title="' + U('Ticks itself when you mark the chapter complete in the playbook', 'Playbook mein chapter complete mark karne par khud tick hota hai') + '"' : ''}><span class="sk">${KIND[s.kind]}</span></label>` +
-    `<span class="sb">${href ? `<a href="${href}">${esc(title)}</a>` : `<b>${esc(title)}</b>`} <span class="sm">~${fmtMins(s.mins)}</span><span class="sw">${esc(T(s.what))}</span></span></li>`;
+    `<span class="sb">${href ? `<a href="${href}">${esc(title)}</a>` : `<b>${esc(title)}</b>`} <span class="sm">~${fmtMins(s.mins)}</span>${s.ch && THREAD[s.ch] ? `<span class="sw">${esc(T(THREAD[s.ch].here))}</span>` : ''}<span class="sw">${esc(T(s.what))}</span></span></li>`;
 }
 let lastFig = null;
 export function weekFig(w) {
@@ -571,6 +572,9 @@ function buildOne(root, outDir, hi, hing) {
   const enCur = fs.readFileSync(p.join(root, 'plan/curriculum.md'), 'utf8');
   const enPart = (a, b) => { const i = enCur.indexOf(a), j = b ? enCur.indexOf(b, i) : enCur.length; if (i < 0 || j < 0) throw new Error('plan: no "' + a + '" in curriculum.md'); return enCur.slice(i, j).trim(); };
   for (const t of TABS) text[t.md] = fs.readFileSync(p.join(src, t.md), 'utf8').replace(/\{\{weeks\}\}/g, String(COUNTS.weeks))
+    /* {{h:19-23}}: the lightest and the heaviest of those weeks, in quarter hours, from the route */
+    .replace(/\{\{h:(\d+)-(\d+)\}\}/g, (m, a, b) => { const q = x => { const n = Math.round(x / 15), w = Math.floor(n / 4); return (w || !(n % 4) ? w : '') + ['', '¼', '½', '¾'][n % 4]; };
+      const t = WEEKS.filter(w => w.n >= +a && w.n <= +b).map(w => w.mins), lo = q(Math.min(...t)), hi = q(Math.max(...t)); return lo === hi ? lo : lo + '–' + hi; })
     .replace(/\{\{hours\}\}/g, String(R_.full.hours.avg)).replace(/\{\{hoursMax\}\}/g, String(R_.full.hours.max))
     .replace(/\{\{xweeks\}\}/g, String(EXP_WEEKS.length)).replace(/\{\{xhours\}\}/g, String(R_.experienced.hours.avg))
     .replace(/\{\{withC\}\}/g, String(R_.full.withTrackCWeeks))
