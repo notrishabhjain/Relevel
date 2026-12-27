@@ -3118,10 +3118,6 @@ Object.assign(window.HING = window.HING || {}, {
     "Aapke notes kehte hain: “Customers ko dark mode chahiye.” Yeh aapne ek insaan se, chalte-chalte, kisi aur cheez ke baare mein poochhte hue suna. Is note par kya label lagana chahiye?",
   "A finding needs evidence you can count and trace: who said it, when, and how many of how many. One passing remark is one data point. Write exactly what was said as the finding, and treat “customers want dark mode” as a hypothesis to test.":
     "Finding ke liye aisa saboot chahiye jise ginkar aur dhoondhkar dekha ja sake: kisne kaha, kab, aur kitne mein se kitne ne. Ek chalte-chalte ki baat ek data point hai. Jo kaha gaya woh theek-theek finding ke roop mein likhiye, aur “customers ko dark mode chahiye” ko ek hypothesis maniye jise test karna hai.",
-  "A finding, because a customer said it":
-    "Ek finding, kyunki ek customer ne kaha",
-  "A hypothesis, because one passing remark is not enough to say customers want it":
-    "Ek hypothesis, kyunki ek chalte-chalte ki baat yeh kehne ke liye kaafi nahi ki customers ko chahiye",
   "A finding, as long as the customer sounded sure":
     "Ek finding, bas customer pakka lagta ho",
   "Nothing: opinions do not belong in notes":
@@ -3130,10 +3126,6 @@ Object.assign(window.HING = window.HING || {}, {
     "Ek customer kehti hai ki woh offline mode istemaal karegi. Alag se, 7 mein se 4 log pichhle mahine ek kati hui call ka zikr karte hain. Offline support banane ke liye kaun sa saboot zyaada mazboot hai?",
   "Past behaviour, counted, is stronger than a stated wish about a future feature. The dropped calls are a finding. Offline mode is one possible fix for them, and it stays a hypothesis until a test supports it.":
     "Ginta hua pichhla vyavhaar, bhavishya ke feature ki kahi hui chaah se zyaada mazboot hai. Kati hui calls ek finding hain. Offline mode unka ek sambhav hal hai, aur woh tab tak hypothesis rehta hai jab tak koi test use na samarthan de.",
-  "Her statement, because she named the feature":
-    "Uska kehna, kyunki usne feature ka naam liya",
-  "The four of seven who described a dropped call, because it is what people did, and it is counted":
-    "Saat mein se chaar jinhone kati hui call batayi, kyunki yeh logon ne kiya, aur ginti mein hai",
   "Neither: you need a survey of 1,000 people first":
     "Koi nahi: pehle 1,000 logon ka survey chahiye",
   "Both are equal, because both came from customers":
@@ -3154,10 +3146,6 @@ Object.assign(window.HING = window.HING || {}, {
     "Ek salesperson ko ek pratidwandi par battlecard chahiye. Kaun si line usse bahar rehni chahiye?",
   "A battlecard holds only what you can show. A claim with no source and no date is a guess, and a salesperson who repeats it can be proved wrong in the meeting. Date every card too: after a quarter it is stale.":
     "Battlecard mein sirf wahi hota hai jo aap dikha sakein. Bina strot aur tareekh ka daava ek andaaza hai, aur use dohrane wala salesperson meeting mein galat saabit ho sakta hai. Har card par tareekh bhi daaliye: ek quarter ke baad woh baasi ho jaata hai.",
-  "Who the rival usually wins with, and who they lose with":
-    "Pratidwandi aam taur par kinke saath jeetta hai, aur kinke saath haarta hai",
-  "A claim that the rival’s product is slow, with no source or date":
-    "Yeh daava ki pratidwandi ka product dheema hai, bina strot ya tareekh ke",
   "Their strongest claim, and what is true about it":
     "Unka sabse mazboot daava, aur usmein kya sach hai",
   "A question to ask the buyer about the rival’s last change request":
@@ -3168,20 +3156,12 @@ Object.assign(window.HING = window.HING || {}, {
     "SWOT woh dhoondhta hai jo aap bhool gaye; woh faisla nahi karta. Dabba tabhi madad karta hai jab woh ek choice tak le jaaye. “Mazboot support team” banta hai “pehle unko bechiye jinhe haath pakadkar chalna chahiye”.",
   "Making the lists longer":
     "Lists ko aur lamba karna",
-  "Turning each box into a choice, such as who to sell to first":
-    "Har dabbe ko ek choice mein badalna, jaise pehle kisko bechna hai",
-  "Sending it to the whole company":
-    "Ise poori company ko bhejna",
   "Removing the weaknesses box":
     "Weaknesses ka dabba hata dena",
   "A founder says the target customer is “any company that uses AI”. What is wrong with this ideal customer profile?":
     "Ek founder kehta hai ki target customer “koi bhi company jo AI istemaal karti hai” hai. Is ideal customer profile mein kya galat hai?",
   "A wide profile feels safe and is not. Pick a narrow group you can win completely, such as lenders with 20 to 200 staff in a big city, and write down the next group you will move to.":
     "Chaudi profile surakshit lagti hai par hoti nahi. Ek sankari samooh chuniye jise aap poori tarah jeet sakein, jaise bade shehar mein 20 se 200 staff wale lenders, aur agla samooh likh lijiye jahan aap jaayenge.",
-  "It is too narrow to find any customers":
-    "Yeh itni sankari hai ki koi customer nahi milega",
-  "It is so wide that you cannot say anything specific to it, so you win no one":
-    "Yeh itni chaudi hai ki aap usse kuch khaas nahi keh sakte, isliye aap kisi ko nahi jeette",
   "It names a technology and not a person":
     "Yeh ek technology ka naam leti hai, insaan ka nahi",
   "Nothing; a wide profile is the safest":
@@ -3190,10 +3170,6 @@ Object.assign(window.HING = window.HING || {}, {
     "Customers kehte hain ki feature A (chalne wala login) ke bina woh naakhush honge aur feature B (ek pyaara animation) se bas halke khush. B ka RICE score zyaada hai. Aap kya karte hain?",
   "The Kano model adds how the customer feels about a feature. A missing basic ends the deal, whatever the score. Rank by group first, then by score inside the group.":
     "Kano model yeh jodta hai ki customer feature ke baare mein kaisa mehsoos karta hai. Chhuta hua basic score kuch bhi ho, sauda khatam kar deta hai. Pehle samooh se, phir samooh ke andar score se rank kijiye.",
-  "Build B, because the score is higher":
-    "B banaiye, kyunki score zyaada hai",
-  "Fix A first: a missing basic ends deals, and a delighter does not rescue it":
-    "Pehle A theek kijiye: chhuta hua basic sauda khatam karta hai, aur delighter use bacha nahi paata",
   "Build both at the same time and measure":
     "Dono ek saath banaiye aur naapiye",
   "Drop A, because nobody thanks you for it":
@@ -3204,20 +3180,10 @@ Object.assign(window.HING = window.HING || {}, {
     "Bina nishaan ka gadha hua quote jhootha saboot ban jaata hai. “Imagined” likha ho to woh khaai dikhata hai. Agar page kalpit quote ke saath achha aur asli ke saath bura lage, to aap seekhte hain ki idea sunne se zyaada kamzor hai.",
   "Leave the quote out":
     "Quote chhod dete hain",
-  "Write it as an imagined line, mark it “imagined”, and then go and get a real one":
-    "Use ek kalpit line ki tarah likhiye, “imagined” likhiye, aur phir ek asli quote lene jaaiye",
-  "Copy a quote from a rival’s website":
-    "Pratidwandi ki website se ek quote copy kar lete hain",
-  "Write a real-sounding quote and do not mark it":
-    "Asli jaisa lagne wala quote likhiye aur nishaan mat lagaiye",
   "Your team’s definition of done says “code written and tests pass”. Why is that not enough for an AI feature?":
     "Aapki team ki definition of done kehti hai “code likha gaya aur tests pass”. AI feature ke liye yeh kaafi kyon nahi hai?",
   "An AI feature can pass ordinary tests and still give worse answers. Add the evaluation run, a real wrong-answer case with its fallback, and the metric events, and agree the list before the sprint starts.":
     "Ek AI feature saadhaaran tests pass karke bhi bure jawaab de sakta hai. Evaluation run, ek asli galat-jawaab case uske fallback ke saath, aur metric events jodiye, aur list sprint shuru hone se pehle tay kijiye.",
-  "Because tests never pass for AI features":
-    "Kyunki AI features ke tests kabhi pass nahi hote",
-  "Because the evaluation score and the fallback for a wrong answer also need checking":
-    "Kyunki evaluation score aur galat jawaab ke fallback ko bhi jaanchna padta hai",
   "Because AI features need no tests":
     "Kyunki AI features ko tests ki zaroorat nahi",
   "Because the definition should be agreed after the sprint":
@@ -3238,38 +3204,22 @@ Object.assign(window.HING = window.HING || {}, {
     "Aap ek price test chalate hain aur kam keemat zyaada sign-ups jeetati hai. Use chunne se pehle aur kya dekhna zaroori hai?",
   "A lower price usually wins sign-ups. Decide on revenue per visitor and retention, and name the deciding measure before the test starts. Test on new customers, and keep every test price above the cost of serving them.":
     "Kam keemat aam taur par sign-ups jeetati hai. Har visitor se revenue aur retention par faisla kijiye, aur test shuru hone se pehle tay kijiye ki kaun sa naap faisla karega. Naye customers par test kijiye, aur har test keemat unhe sambhaalne ke cost se upar rakhiye.",
-  "Nothing: more sign-ups means more revenue":
-    "Kuch nahi: zyaada sign-ups ka matlab zyaada revenue",
-  "Revenue per visitor, and how many are still paying after a month":
-    "Har visitor se revenue, aur ek mahine baad kitne ab bhi pay kar rahe hain",
   "Only the number of page views":
     "Sirf page views ki sankhya",
-  "The price your biggest rival charges":
-    "Aapka sabse bada pratidwandi kitni keemat leta hai",
   "A customer’s usage has fallen for two weeks and the person who set the product up has left. Which layer of a retention playbook applies?":
     "Ek customer ka use do hafte se gir raha hai aur product setup karne wala insaan chala gaya hai. Retention playbook ki kaun si parat lagti hai?",
   "A warning sign has shown but the customer has not cancelled, so intervene by reaching out with help. Prevent comes earlier, save is at the cancel moment, recover is after they have gone. Find your own warning signs by comparing the last 30 days of customers who left with those who stayed.":
     "Chetavni ka sanket dikha hai par customer ne cancel nahi kiya, isliye madad ke saath sampark karke beech mein aaiye. Roki pehle aata hai, bachaana cancel ke pal par, waapas laana jaane ke baad. Apne chetavni ke sanket dhoondhne ke liye jo customers gaye aur jo ruke unke aakhri 30 din tulna kijiye.",
   "Prevent":
     "Roki",
-  "Intervene, with help rather than a discount":
-    "Beech mein aaiye, chhoot ke bajaay madad ke saath",
-  "Save, at the cancel button":
-    "Bachaiye, cancel button par",
   "Recover, after they leave":
     "Waapas laaiye, unke jaane ke baad",
   "You planned a 50/50 split and 5,230 users landed in A and 4,770 in B. What should you do first?":
     "Aapne 50/50 baantwara socha tha aur 5,230 users A mein aur 4,770 B mein aaye. Aapko pehle kya karna chahiye?",
   "That gap is far bigger than chance explains for 10,000 users (the p-value is about 0.000004). Something broke in the set-up, so nothing after it counts. Fix the bug, then run again.":
     "10,000 users ke liye yeh fark sanyog ke samjhane se kahin bada hai (p-value lagbhag 0.000004). Set-up mein kuch toota, isliye uske baad kuch ginti mein nahi aata. Bug theek kijiye, phir dobara chalaiye.",
-  "Read the result, since the groups are close enough":
-    "Natija padhiye, kyunki samooh kaafi paas hain",
-  "Treat it as a sample ratio mismatch: check the split, find the bug and run again":
-    "Ise sample ratio mismatch maniye: baantwara jaanchiye, bug dhoondhiye aur dobara chalaiye",
   "Drop group B":
     "Samooh B ko hata dijiye",
-  "Add more metrics":
-    "Aur metrics jodiye",
   "A group paid ₹10 lakh a year ago. Cancellations and downgrades took away ₹2 lakh, and extra use added ₹3 lakh. What is the net revenue retention?":
     "Ek samooh ne ek saal pehle ₹10 lakh diye. Cancellations aur downgrades ne ₹2 lakh ghataye, aur extra use ne ₹3 lakh jode. Net revenue retention kya hai?",
   "NRR = (10 − 2 + 3) ÷ 10 = 110%. Above 100% means the business grows even with no new customers. Read it beside logo retention, because one large customer can hide many small losses.":
@@ -3296,20 +3246,12 @@ Object.assign(window.HING = window.HING || {}, {
     "Launch ke baad aapke paas chats, reviews aur emails se 300 sandesh hain. Triage ka pehla kadam kya hai?",
   "Register first, then cluster by problem, label, and score by how many people, how bad, and how valuable they are. Keep the praise: it tells you what not to break.":
     "Pehle register, phir samasya ke hisaab se cluster, label, aur score ki kitne log, kitna bura, aur woh kitne keemati hain. Tareef rakhiye: woh batati hai ki kya nahi todna hai.",
-  "Fix the loudest message":
-    "Sabse oonche sandesh ko theek kijiye",
-  "Put each message in a register with its source, date, kind of user and exact words":
-    "Har sandesh ko ek register mein rakhiye, strot, tareekh, user ki kism aur sahi shabdon ke saath",
   "Delete the praise":
     "Tareef hata dijiye",
-  "Reply to everyone at once":
-    "Sabko ek saath jawaab dijiye",
   "A spec says: “We could consider adding a human check if needed.” Which of the five challenges does it fail most clearly?":
     "Ek spec kehta hai: “Zaroorat pade to hum ek insaan ki jaanch jodne par vichaar kar sakte hain.” Paanch challenges mein se yeh kise sabse saaf fail karta hai?",
   "“We could consider” is a way of not deciding. The spec should say who checks what, in which cases, and what would show the choice was wrong. The other four lines to check are evidence, scope, specificity and honesty about bad news.":
     "“Hum vichaar kar sakte hain” faisla na lene ka ek tareeka hai. Spec ko batana chahiye ki kaun kya jaanchta hai, kin cases mein, aur kya dikhayega ki choice galat thi. Jaanchne ki baaki chaar lines hain saboot, daayra, khaas hona aur buri khabar par imaandaari.",
-  "Courage: it avoids making the decision":
-    "Himmat: yeh faisla lene se bachta hai",
   "Scope":
     "Daayra",
   "Nothing; it is fine":
@@ -3816,16 +3758,8 @@ Object.assign(window.HING = window.HING || {}, {
     "AI assistant aapke liye SQL likh sakta hai, isliye aapka kaam use jaanchna hai. Teen galtiyan aam hain. Woh rows ginta hai jab aapko log chahiye the. Woh koi filter chhod deta hai, jaise aapki apni team ke tests. Ya woh averages ka average nikaalta hai, jisse chhote group ka vazan bade ke barabar ho jaata hai.",
   "Before you trust a query, run it for one day you can count by hand.":
     "Kisi query par bharosa karne se pehle use ek aise din ke liye chalaiye jise aap haath se gin sakein.",
-  "Your AI summary tool is praised in every demo, but few people use it a second time. Which explanation should you test first?":
-    "Aapke AI summary tool ki har demo mein taareef hoti hai, par kam log ise doosri baar istemaal karte hain. Pehle kaun si wajah test karein?",
   "Praise with no second use usually means a real but rare problem. Ask how many times last month each person needed a summary. A better model does not fix a job that comes up twice a year.":
     "Taareef par doosra istemaal nahi, iska matlab aksar asli par kabhi-kabhaar ki samasya hai. Poochhiye ki pichhle mahine har insaan ko kitni baar summary chahiye thi. Behtar model us kaam ko theek nahi karta jo saal mein do baar aata hai.",
-  "The model is not accurate enough":
-    "Model utna sahi nahi hai",
-  "The problem it solves does not come up often enough for these users":
-    "Jo samasya yeh hal karta hai, woh in users ko utni baar aati hi nahi",
-  "The button is the wrong colour":
-    "Button ka rang galat hai",
   "It needs more features":
     "Ise aur features chahiye",
   "Two ideas score the same for value and effort. One fixes a daily two-minute annoyance for 5,000 clerks. The other saves 50 managers a day each month. What decides it?":
@@ -3880,20 +3814,12 @@ Object.assign(window.HING = window.HING || {}, {
     "Sales ne client ko tareekh de di hai. Evaluation kehta hai ki feature har 5 mein se 1 Hindi case mein fail hota hai. Aap meeting mein kya le jaayenge?",
   "Stakeholders can choose between options, not between a date and a problem. Each option says what the client gets, when, and at what risk.":
     "Stakeholders options mein se chun sakte hain, tareekh aur samasya mein se nahi. Har option batata hai ki client ko kya, kab aur kis risk par milega.",
-  "A request to move the date, with no detail":
-    "Tareekh badalne ki request, bina detail ke",
   "A promise to work weekends":
     "Weekend par kaam karne ka vaada",
-  "Three options: English first on the date, both languages three weeks later, or Hindi with a person checking each answer":
-    "Teen options: tareekh par pehle English, teen hafte baad dono bhashaayein, ya Hindi har jawaab par insaan ki jaanch ke saath",
-  "The full evaluation spreadsheet":
-    "Poori evaluation spreadsheet",
   "A story says: “As an officer, I want the AI to draft replies so that I save time.” What is missing that matters most for an AI feature?":
     "Ek story kehti hai: “Officer ke roop mein, main chahta hoon ki AI jawaab ka draft banaye taaki mera samay bache.” AI feature ke liye sabse zaroori kya chhoota hai?",
   "An ordinary story can assume the feature works. An AI story cannot. It needs an acceptable error rate on a named test set, and what the officer sees and does when a draft is wrong.":
     "Aam story maan sakti hai ki feature kaam karega. AI story nahi maan sakti. Use ek naamit test set par chalne layak error rate chahiye, aur yeh ki draft galat hone par officer kya dekhega aur karega.",
-  "What happens when the draft is wrong, and how often that is acceptable":
-    "Draft galat hone par kya hoga, aur kitni baar aisa chal sakta hai",
   "The colour of the draft box":
     "Draft box ka rang",
   "The number of story points":
@@ -3940,10 +3866,6 @@ Object.assign(window.HING = window.HING || {}, {
     "Chinta yeh hai ki aap doosron ke faisle deliver karte hain. Yeh jawaab aapke apne faisle dikhata hai: kaun si samasya, kya pass mark, kya rokna. Link ise saabit karta hai.",
   "“I am passionate about AI and learn fast.”":
     "“Mujhe AI ka junoon hai aur main jaldi seekhta hoon.”",
-  "“I chose the problem, set the pass mark, shipped to ten users and stopped one feature when its numbers failed. Here is the page.”":
-    "“Maine samasya chuni, pass mark tay kiya, das users tak ship kiya, aur ek feature ko uske number fail hone par roka. Yeh raha page.”",
-  "“Project management and product management are almost the same.”":
-    "“Project management aur product management lagbhag ek hi hain.”",
   "“I have finished several AI courses.”":
     "“Maine kai AI courses poore kiye hain.”",
   "You are asked to design a voice assistant for a pension office in 30 minutes. What do you do in the first five?":
@@ -4006,14 +3928,8 @@ Object.assign(window.HING = window.HING || {}, {
     "Provider 90 din mein aapka model band karega. Naya model kul 2 ank zyaada laata hai. Kaam ka sahi kram kya hai?",
   "A higher average can hide a drop in Hindi or in one kind of case. Check by group, watch it on real traffic, then move in steps while the old model still works.":
     "Zyaada average Hindi ya kisi ek tarah ke case ki giraawat chhupa sakta hai. Group ke hisaab se jaanchiye, asli traffic par dekhiye, phir puraane model ke chalte hue kadam-kadam badliye.",
-  "Switch today, since it scores higher":
-    "Aaj hi badal dijiye, kyonki score zyaada hai",
   "Wait until day 89":
     "89ve din tak rukiye",
-  "Rerun the release gate by language and case type, run in shadow, then move a small share with a way back":
-    "Release gate ko bhasha aur case ke hisaab se dobara chalaiye, shadow mein chalaiye, phir wapas lautne ke raaste ke saath chhota hissa badliye",
-  "Ask users to choose a model":
-    "Users se model chunne ko kahiye",
   "Two vendors score 91% and 88% on your test set. The first will not agree to give notice before a model change. Which do you choose for a grievance portal?":
     "Do vendors aapke test set par 91% aur 88% laate hain. Pehla model badalne se pehle notice dene ko raazi nahi. Grievance portal ke liye aap kise chunenge?",
   "You are buying the next three years, not one test. A score you cannot hold still is not a score you can promise to citizens.":
@@ -4116,12 +4032,8 @@ Object.assign(window.HING = window.HING || {}, {
     "Phone aur signal sabse sakht seemaayein hain. Aam sawaalon ke liye chhota model memory mein sama jaata hai, aur mushkil cases ruk sakte hain. 70 billion ka model 4 bits par bhi lagbhag 35 GB maangta hai.",
   "A 70-billion-weight model on the phone":
     "Phone par 70 billion weights ka model",
-  "A server model only, with a retry button":
-    "Sirf server ka model, retry button ke saath",
   "Wait until every village has 5G":
     "Har gaanv mein 5G aane tak rukiye",
-  "A small on-device model for the common questions, with hard ones saved and sent when a signal returns":
-    "Aam sawaalon ke liye chhota on-device model, aur mushkil sawaal save karke signal aane par bhejna",
   "An AI assistant writes a query that says 1,200 people used the feature. The query counts rows in the events table. What is the likely problem?":
     "AI assistant ek query likhta hai jo kehti hai ki 1,200 logon ne feature istemaal kiya. Query events table ki rows ginti hai. Sambhaavit samasya kya hai?",
   "Ask for the count of different user IDs. Then check one day by hand. “People” and “times used” are the two numbers most often mixed up.":
@@ -5174,16 +5086,12 @@ Object.assign(window.HING = window.HING || {}, {
     "Aapko das page ki refund policy ko tukdon mein kaatna hai. Kahan kaatenge, aur aapke tareeke se customer ke kis sawaal ka jawab bura aayega?",
   "In the story, a vendor said that a huge context window makes retrieval unnecessary. Do you agree? What would you ask them?":
     "Kahani mein ek vendor ne kaha ki bahut badi context window ho to retrieval ki zaroorat nahi. Kya aap sehmat hain? Aap unse kya poochhenge?",
-  "Why can’t you put the whole corpus (all your documents) into every envelope? Pick the option that gives both reasons.":
-    "Aap poora corpus (apne saare documents) har envelope mein kyon nahi daal sakte? Woh option chuniye jo dono wajah deta hai.",
   "A chunk says “this limit does not apply to them”, and nobody can tell what “this” and “them” mean. Which technique fixes it?":
     "Ek chunk kehta hai “this limit does not apply to them”, aur koi nahi bata sakta ki “this” aur “them” kya hain. Kaunsi technique ise theek karti hai?",
   "Why does this course ask you to guess before you see each result?":
     "Yeh course har nateeja dikhane se pehle aapse andaaza kyon lagwata hai?",
   "In error analysis, you write a sentence about each failure before you sort them into categories. Why in that order?":
     "Error analysis mein aap pehle har galti par ek vaakya likhte hain, phir unhe categories mein baantte hain. Yeh kram kyon?",
-  "Your corpus holds both the 2024 and the 2026 versions of a policy. Which technique makes sure the chatbot quotes the 2026 one?":
-    "Aapke corpus mein ek policy ke 2024 aur 2026, dono versions hain. Kaunsi technique pakka karti hai ki chatbot 2026 wala hi quote kare?",
   "Where in a long context does a model find a fact most reliably? Put these in order, most reliable first.":
     "Lambe context mein model kisi fact ko kahan sabse pakka dhoondh paata hai? Inhe kram mein rakhiye, sabse pakka pehle.",
   "You guessed that 8 of 9 questions would find the right chunk at k=3. The test found 6. In one sentence, what does this gap teach you?":
@@ -6734,10 +6642,6 @@ Object.assign(window.HING = window.HING || {}, {
     "Yeh bantwaara pehle din hi RACI aur contract mein daaliye. Incident ke dauraan dosh ki behas un ghanton ko kha jaati hai jo aapke paas nahin hote.",
   "A small model costs a tenth of the big one per call. You plan to send it 70% of requests. What must you check before you count the saving?":
     "Ek chhota model har call par bade model ka dasvaan hissa kharcha karta hai. Aap use 70% requests bhejna chahte hain. Bachat ginne se pehle aapko kya jaanchna chahiye?",
-  "That the small model is newer than the big one":
-    "Ki chhota model bade se naya hai",
-  "That the small model passes the answer key on the kinds of request you will send it":
-    "Ki chhota model un tarah ki requests par answer key pass karta hai jo aap use bhejenge",
   "That the provider offers a discount for volume":
     "Ki provider zyaada istemaal par chhoot deta hai",
   "Nothing: a cheaper model is always a saving":
@@ -6748,24 +6652,12 @@ Object.assign(window.HING = window.HING || {}, {
     "Aapka agent A2A ke zariye ek refund check supplier ke agent ko saunpta hai. A2A aapke liye kya tay karta hai?",
   "Who is accountable if the refund is wrong":
     "Agar refund galat ho to jawaabdeh kaun hai",
-  "Whether the supplier’s agent may see the customer’s data":
-    "Kya supplier ka agent customer ka data dekh sakta hai",
-  "A standard way to find the other agent, hand over the task and get the result back":
-    "Doosre agent ko dhoondhne, kaam saunpne aur nateeja wapas lene ka ek standard tareeka",
-  "That the supplier’s agent gives correct answers":
-    "Ki supplier ka agent sahi jawaab deta hai",
   "A2A carries the hand-over, as MCP carries a tool call. Who may see what, who is accountable and how good the answers are stay in your design and your contract.":
     "A2A kaam saunpne ko le jaata hai, jaise MCP tool call ko le jaata hai. Kaun kya dekh sakta hai, jawaabdeh kaun hai aur jawaab kitne achhe hain, yeh aapke design aur aapke contract mein hi rehta hai.",
   "Why ask a supplier to write traces with the OpenTelemetry GenAI names?":
     "Supplier se OpenTelemetry GenAI naamon ke saath traces likhne ko kyon kahein?",
-  "So you can move to another monitoring tool without rebuilding the system":
-    "Taaki aap bina system dobara banaye doosre monitoring tool par ja sakein",
-  "Because it makes the model more accurate":
-    "Kyonki isse model zyaada sahi hota hai",
   "Because the names will never change":
     "Kyonki naam kabhi nahin badlenge",
-  "Because it removes personal data from prompts":
-    "Kyonki yeh prompts se personal data hata deta hai",
   "Shared names keep your traces readable by many tools, so you are not tied to one vendor. They do not improve accuracy, they are still marked Development, and they do nothing about personal data: you decide what is stored.":
     "Saajhe naam aapke traces ko kai tools ke liye padhne laayak rakhte hain, isliye aap ek vendor se nahin bandhte. Inse accuracy nahin badhti, yeh abhi bhi Development mark hain, aur personal data ke baare mein kuch nahin karte: kya store hoga, yeh aap tay karte hain.",
   "Two experts label the same 50 cases and disagree on 18 of them. What do you do next?":
@@ -6774,18 +6666,8 @@ Object.assign(window.HING = window.HING || {}, {
     "Spike shuru kijiye: model ise suljha lega",
   "Keep the labels of the more senior expert":
     "Zyaada senior expert ke labels rakhiye",
-  "Fix the labelling guideline with both experts, then check agreement again":
-    "Dono experts ke saath labelling guideline theek kijiye, phir sahmati dobara jaanchiye",
-  "Label more cases so the disagreement averages out":
-    "Aur cases label kijiye taaki asahmati ka ausat nikal jaaye",
   "Frequent disagreement means the rule is unclear, and no model can beat its own answer key. Clear the guideline first, check agreement again, and only then label the golden set.":
     "Baar-baar asahmati ka matlab hai ki niyam saaf nahin hai, aur koi model apni hi answer key se behtar nahin kar sakta. Pehle guideline saaf kijiye, sahmati dobara jaanchiye, aur tab golden set label kijiye.",
-  "Six weeks after launch, officers override the tool on almost no cases. What should you check first?":
-    "Launch ke chhe hafte baad, adhikari lagbhag kisi bhi case par tool ko override nahin karte. Aapko pehle kya jaanchna chahiye?",
-  "Nothing: a low override rate proves the tool is right":
-    "Kuch nahin: kam override rate saabit karta hai ki tool sahi hai",
-  "Whether officers have stopped checking the answers, using a sample of cases they approved":
-    "Approve kiye gaye cases ke ek namoone se, kya adhikariyon ne jawaab jaanchna band kar diya hai",
   "Whether to remove the review queue to save time":
     "Kya samay bachaane ke liye review queue hata di jaaye",
   "Whether the officers need a new login":
@@ -6794,20 +6676,10 @@ Object.assign(window.HING = window.HING || {}, {
     "Shoonya ke paas override rate ka matlab bharosa ho sakta hai, ya yeh ki ab koi jaanchta hi nahin. Approve kiye gaye cases ka ek namoona nikaaliye aur sahi jawaab se milaaiye. Agar galtiyan nikal gayin, to dobara training dijiye aur queue mein pakke cases ki sampling jodiye.",
   "An integrator’s system gives a wrong answer. The firm blames old department data; the department blames model drift. What would have settled this quickly?":
     "Ek integrator ka system galat jawaab deta hai. Firm vibhaag ke purane data ko dosh deti hai; vibhaag model drift ko. Ise jaldi kya suljha deta?",
-  "A RACI and contract, written on day one, that split the jobs and say how a wrong answer is traced to data or model":
-    "Pehle din likha gaya ek RACI aur contract, jo kaam baantta hai aur batata hai ki galat jawaab data ya model tak kaise trace hota hai",
-  "A meeting with both sides after the incident":
-    "Incident ke baad dono pakshon ki meeting",
-  "Switching to a new integrator":
-    "Naya integrator le lena",
   "Blame fights are settled before they start. The RACI and the contract name who owns the pipeline and who owns the data, and how a fault is traced. With traces in an open format, either side can check the claim.":
     "Dosh ki ladaiyan shuru hone se pehle hi suljhaayi jaati hain. RACI aur contract batate hain ki pipeline kiski hai aur data kiska, aur galti kaise trace hoti hai. Open format mein traces hon, to koi bhi paksh daave ko jaanch sakta hai.",
   "What makes a spike different from an ordinary task?":
     "Spike ek aam task se kaise alag hai?",
-  "It has no deadline":
-    "Iski koi deadline nahin hoti",
-  "It answers one question in a fixed time, with a pass mark and a reason to stop written first":
-    "Yeh tay samay mein ek sawaal ka jawaab deta hai, pass mark aur rukne ki wajah pehle se likhi hoti hai",
   "It is always done by the vendor":
     "Ise hamesha vendor karta hai",
   "It ends with a launch":
@@ -6816,12 +6688,6 @@ Object.assign(window.HING = window.HING || {}, {
     "Spike ek jawaab khareedta hai, feature nahin. Samay ki seema, haan ki seema aur kill criterion shuru hone se pehle likhe jaate hain, taaki nateeja agla kadam tay kare.",
   "A new extraction model is ready. What is the safest first step on the live portal?":
     "Ek naya extraction model taiyaar hai. Live portal par sabse surakshit pehla kadam kya hai?",
-  "Switch every user to it on Monday":
-    "Somvaar ko har user ko us par switch kar dijiye",
-  "Run it in shadow mode on real traffic, compare with what really happened, then show it to a small share first":
-    "Ise asli traffic par shadow mode mein chalaaiye, jo sach mein hua usse milaaiye, phir pehle ek chhote hisse ko dikhaaiye",
-  "Ask users to report any problems":
-    "Users se koi bhi dikkat batane ko kahiye",
   "Wait for the vendor’s approval":
     "Vendor ki manzoori ka intezaar kijiye",
   "Shadow mode tests on real traffic with no one affected. A canary release then shows it to a few users first, with a way back if the numbers drop.":
@@ -6838,26 +6704,14 @@ Object.assign(window.HING = window.HING || {}, {
     "CERT-In ke 2022 ke directions report karne laayak incidents ko pata chalne ke 6 ghante ke andar maangte hain. DPDP breach notices ki apni alag ghadi bhi hoti hai, isliye runbook batata hai ki har ek kaun file karega.",
   "Which SLA clause protects you best when you buy an AI service?":
     "AI service khareedte samay kaunsa SLA clause aapko sabse achhi suraksha deta hai?",
-  "The vendor’s accuracy on its own benchmark":
-    "Vendor ki apne benchmark par accuracy",
-  "Accuracy on your own test set, with notice before any model change":
-    "Aapke apne test set par accuracy, aur model badalne se pehle soochna",
   "A promise that the model is the latest one":
     "Vaada ki model sabse naya hai",
   "Unlimited calls for a fixed fee":
     "Ek tay fees par unlimited calls",
   "A benchmark is the vendor’s exam, not yours. Tie the SLA to your own test set, and ask for notice before the model behind the service changes, so you can test it again.":
     "Benchmark vendor ka imtihaan hai, aapka nahin. SLA ko apne test set se jodiye, aur service ke peeche ka model badalne se pehle soochna maangiye, taaki aap use dobara test kar sakein.",
-  "Which step helps officers adopt a new tool most?":
-    "Naya tool apnaane mein adhikariyon ki sabse zyaada madad kaunsa kadam karta hai?",
-  "A launch email with a user manual":
-    "User manual ke saath ek launch email",
-  "Training on their own real cases, with a named champion in each office and the old way kept as a fallback":
-    "Unke apne asli cases par training, har office mein ek naam wala champion aur purana tareeka fallback ke roop mein",
   "Counting logins every day":
     "Har din logins ginna",
-  "Removing the old way of working on day one":
-    "Pehle din hi kaam ka purana tareeka hata dena",
   "People trust what they have seen work on their own cases. A champion answers questions nearby, and a fallback lowers the risk of trying. Logins measure visits, not use.":
     "Log us par bharosa karte hain jo unhone apne cases par kaam karte dekha ho. Champion paas mein sawaalon ke jawaab deta hai, aur fallback koshish karne ka jokhim kam karta hai. Logins aana-jaana naapte hain, istemaal nahin.",
   "Scoping, buying, rolling out and running AI work, and getting people to use it.":
@@ -7058,36 +6912,20 @@ Object.assign(window.HING = window.HING || {}, {
     "Hinton, Vinyals aur Dean (2015), “Distilling the Knowledge in a Neural Network”, arXiv:1503.02531. Kya aap kisi provider ke jawaabon par train kar sakte hain, iske liye us provider ki maujooda terms of use padhiye.",
   "You need 200 test cases with Aadhaar numbers, but real complaints are private. What is the safest plan?":
     "Aapko Aadhaar numbers wale 200 test cases chahiye, par asli shikaayatein nijee hain. Sabse surakshit plan kya hai?",
-  "Ask the model you are testing to write them":
-    "Jis model ko test kar rahe hain, usi se likhwaaiye",
-  "Generate them in the shapes an expert names, have a person check a sample, and score them apart from real cases":
-    "Expert ke bataaye roopon mein banaiye, ek insaan se namoona jaanchwaaiye, aur unhe asli cases se alag score kijiye",
-  "Copy real complaints and change one digit in each number":
-    "Asli shikaayatein copy kijiye aur har number ka ek ank badal dijiye",
   "Skip the rare cases":
     "Kam aane wale cases chhod dijiye",
   "Synthetic cases protect privacy and fill gaps, but only if they follow real patterns and a person checks them. Scoring them apart shows whether the tool does worse on real cases. Changing one digit still keeps real personal data.":
     "Synthetic cases privacy bachaate hain aur kamiyan bharte hain, par tabhi jab woh asli patterns par chalein aur ek insaan unhe jaanche. Alag score karne se dikhta hai ki tool asli cases par kharab to nahi. Ek ank badalne se bhi asli nijee data bana rehta hai.",
   "A browser agent will fill forms on an old state portal that has no API. What control matters most?":
     "Ek browser agent ek purane rajya portal par form bharega jismein koi API nahi hai. Kaunsa niyantran sabse zaroori hai?",
-  "A longer system prompt":
-    "Ek lamba system prompt",
-  "A person confirms every submit or payment, and the agent runs in a locked-down browser":
-    "Har submit ya payment ko ek insaan pakka kare, aur agent ek band browser mein chale",
   "A faster model":
     "Ek tez model",
-  "Letting it use the officer’s saved logins":
-    "Use adhikari ke saved logins use karne dena",
   "A screen-using agent can do whatever the screen allows, and any page can carry hidden instructions. Confirm the steps that cannot be undone, and keep it in a sandbox with only the access it needs.":
     "Screen chalaane wala agent woh sab kar sakta hai jo screen allow kare, aur koi bhi page chhupe nirdesh rakh sakta hai. Jo kadam palte nahi ja sakte unhe pakka karwaaiye, aur use sirf zaroori access ke saath ek sandbox mein rakhiye.",
   "Your app makes realistic voice messages in Hindi. Under India’s IT Amendment Rules, 2026, what must you plan for?":
     "Aapka app Hindi mein asli jaise voice messages banata hai. India ke IT Amendment Rules, 2026 ke hisaab se aapko kya plan karna chahiye?",
   "Nothing, because voice is not covered":
     "Kuch nahi, kyonki awaaz shaamil nahi hai",
-  "A clear label that the audio is synthetic, kept with the content":
-    "Saaf label ki audio synthetic hai, jo content ke saath rahe",
-  "A note in the privacy policy only":
-    "Sirf privacy policy mein ek note",
   "A watermark only on images":
     "Sirf tasveeron par watermark",
   "The 2026 rules cover synthetic audio, images and video that look real. The label must be easy to see and stay with the content. Content Credentials can carry a signed record alongside the visible label.":
@@ -7096,8 +6934,6 @@ Object.assign(window.HING = window.HING || {}, {
     "Bade model ko chhote mein distill karna kab samajhdaari hai?",
   "At the start, before the task is clear":
     "Shuruaat mein, kaam saaf hone se pehle",
-  "For a narrow, stable task that is already measured, if the big model’s terms allow it":
-    "Ek seemit, sthir kaam ke liye jo pehle se naapa hua ho, agar bade model ki shartein ijaazat dein",
   "For a general assistant that must answer anything":
     "Ek aam assistant ke liye jo kuch bhi jawaab de",
   "Whenever the big model feels slow":

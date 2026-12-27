@@ -1632,8 +1632,6 @@ Object.assign(window.HING = window.HING || {}, {
     "Aap pehle kya karenge",
   "At 11 p.m., a reviewer notices that unmasked Aadhaar numbers have been showing on a public page since 6 p.m. Your manager says, “Let’s look at it in the morning.” What do you do?":
     "Raat 11 baje ek reviewer dekhta hai ki shaam 6 baje se ek public page par bina chhupaye Aadhaar numbers dikh rahe hain. Aapke manager kehte hain, “Subah dekhte hain.” Aap kya karenge?",
-  "Follow the runbook now, not in the morning. Contain first: switch the AI part off, turn the fallback on, take the page down and keep the logs. Personal data has leaked, so the DPDP clock has started: the affected people and the Board must be told without delay. Ask the security lead whether this is an incident CERT-In lists; if it is, the 6 hours run from when it was noticed.":
-    "Runbook ka paalan abhi kijiye, subah nahi. Pehle rokiye: AI hissa band, fallback chalu, page hataiye aur logs surakshit rakhiye. Personal data leak hua hai, isliye DPDP ghadi shuru ho gayi hai: prabhavit logon aur Board ko bina der kiye batana hoga. Security lead se poochhiye ki kya CERT-In is incident ko list karta hai; agar haan, to 6 ghante pata chalne ke samay se chalte hain.",
   "A runbook is only useful if it overrules “let’s look at it in the morning”.":
     "Runbook tabhi kaam ka hai jab woh “subah dekhte hain” ko palat de.",
   "The reporting clocks were checked for this course. CERT-In’s Directions of 28 April 2022 set 6 hours. The DPDP Rules 2025 say to tell affected people and the Board without delay, with a full report within 72 hours; the main duties start on 13 May 2027. Check each with your legal team for your organisation.":
@@ -1786,14 +1784,8 @@ Object.assign(window.HING = window.HING || {}, {
     "Un sawaalon ki list jinka aap jawaab nahi de paaye, har ek par aap kya karenge uske saath.",
   "What makes an AI project different from a normal software project?":
     "AI project saadharan software project se kis baat mein alag hai?",
-  "It depends on data, its answers vary, and it keeps changing after launch":
-    "Yeh data par nirbhar hai, iske jawaab badalte hain, aur yeh launch ke baad bhi badalta rehta hai",
   "It needs no testing":
     "Ise testing nahi chahiye",
-  "It is always faster to build":
-    "Ise banana hamesha tez hota hai",
-  "It never needs a project manager":
-    "Ise kabhi project manager nahi chahiye",
   "Plan it as a loop that keeps running, not a line that ends at launch.":
     "Ise chalte rehne wale loop ki tarah plan kijiye, launch par khatam hone wali line ki tarah nahi.",
   "Which is a data gate?":
@@ -1820,8 +1812,6 @@ Object.assign(window.HING = window.HING || {}, {
     "Ek insaan uske liye jawaab deta hai. Kai log kaam kar sakte hain.",
   "Who should sign off the evaluation of an AI feature?":
     "AI feature ke evaluation par sign-off kaun kare?",
-  "The engineer who built it":
-    "Woh engineer jisne ise banaya",
   "Whoever is free that day":
     "Us din jo khaali ho",
   "Otherwise engineers mark their own homework.":
@@ -1840,26 +1830,18 @@ Object.assign(window.HING = window.HING || {}, {
     "Logon ke baare mein faisle review ka trigger hain.",
   "CRISP-ML(Q) adds which rule to every phase?":
     "CRISP-ML(Q) har charan mein kaunsa niyam jodta hai?",
-  "Name the risks to quality, then say how you will reduce them":
-    "Quality ke khatron ke naam likhiye, phir bataiye aap unhe kaise kam karenge",
   "Finish each phase within one week":
     "Har charan ek hafte mein khatam kijiye",
   "Use the largest model available":
     "Sabse bada uplabdh model use kijiye",
-  "Skip evaluation if the data is clean":
-    "Data saaf ho to evaluation chhod dijiye",
   "The Q stands for quality assurance at every step.":
     "Q har kadam par quality assurance ke liye hai.",
   "What are the four parts of a spike card?":
     "Spike card ke chaar hisse kya hain?",
   "A question, a time box, a threshold and a kill criterion":
     "Ek sawaal, samay-seema, threshold aur kill criterion",
-  "A budget, a team, a logo and a launch date":
-    "Budget, team, logo aur launch date",
   "A model, a prompt, a server and a user":
     "Model, prompt, server aur user",
-  "A goal, a vision, a strategy and a plan":
-    "Lakshya, vision, strategy aur plan",
   "All four are written before the spike starts.":
     "Chaaron spike shuru hone se pehle likhe jaate hain.",
   "When should the threshold and the kill criterion be written?":
@@ -1888,10 +1870,6 @@ Object.assign(window.HING = window.HING || {}, {
     "Confidence ke saath range imaandaar hai, aur asli vikalp deti hai.",
   "A spike ends in the grey zone and the team asks for “one more week”. What should happen?":
     "Spike dhoondhle kshetra mein khatam hota hai aur team “ek hafta aur” maangti hai. Kya hona chahiye?",
-  "Follow the grey-zone rule written before the spike":
-    "Spike se pehle likhe dhoondhle kshetra ke niyam ka paalan",
-  "Extend it week by week until it passes":
-    "Pass hone tak hafte dar hafte badhaiye",
   "Lower the threshold to 82%":
     "Threshold ko 82% kar dijiye",
   "Ship it anyway":
@@ -1900,94 +1878,54 @@ Object.assign(window.HING = window.HING || {}, {
     "Hafte dar hafte badhana spike ko aisa project bana deta hai jise kisi ne nahi chuna.",
   "How should a sprint with AI experiments be planned?":
     "AI experiments wale sprint ko kaise plan karna chahiye?",
-  "Promise results for delivery work and only answers for experiments":
-    "Delivery kaam ke nateejon aur experiments ke sirf jawaabon ka vaada",
-  "Promise every experiment will succeed":
-    "Vaada ki har experiment safal hoga",
-  "Put only experiments in the sprint":
-    "Sprint mein sirf experiments rakhiye",
   "Never run experiments in a sprint":
     "Sprint mein kabhi experiments mat chalaiye",
   "Keep about a fifth of the sprint for experiments.":
     "Sprint ka lagbhag paanchva hissa experiments ke liye rakhiye.",
   "Why keep a kill-criterion log?":
     "Kill-criterion log kyun rakhein?",
-  "So stopped ideas become evidence and do not come back every quarter":
-    "Taaki roke gaye ideas saboot banein aur har quarter wapas na aayein",
   "To blame the team for failures":
     "Galtiyon ke liye team ko dosh dene ke liye",
-  "Because auditors require one daily":
-    "Kyunki auditors roz ek maangte hain",
   "To hide what was stopped":
     "Jo roka gaya use chhupane ke liye",
   "Stopping counts as progress when it is written down.":
     "Likha jaane par rukna bhi pragati ginta hai.",
   "What is a brownfield project?":
     "Brownfield project kya hai?",
-  "Adding a new part to a system that already exists and is in use":
-    "Pehle se maujood aur use ho rahe system mein naya hissa jodna",
-  "A project on empty land with no old systems":
-    "Khaali zameen par bina purane systems ka project",
   "A project about farming":
     "Kheti ke baare mein project",
-  "A project with no deadline":
-    "Bina deadline ka project",
   "Almost all AI work in banks, ministries and large companies is brownfield.":
     "Bank, mantralaya aur badi companies mein lagbhag saara AI kaam brownfield hai.",
   "What is shadow mode?":
     "Shadow mode kya hai?",
-  "The AI part runs on real traffic, but nobody sees its answers yet":
-    "AI hissa asli traffic par chalta hai, par abhi koi uske jawaab nahi dekhta",
   "The AI part runs only at night":
     "AI hissa sirf raat mein chalta hai",
-  "Users see the answers in grey":
-    "Users jawaab grey mein dekhte hain",
   "The old system is switched off":
     "Purana system band kar diya jaata hai",
   "You log its answers and compare them with what really happened.":
     "Aap uske jawaab log karke asal mein hue se milaate hain.",
   "In a canary, masking misses fall but “stuck form” complaints jump. What do you do?":
     "Canary mein masking ki chookein girti hain par “atke form” ki shikayatein uchhalti hain. Aap kya karenge?",
-  "Go back to the fallback for that group and find the cause":
-    "Us samooh ke liye fallback par lautiye aur kaaran dhoondhiye",
-  "Roll out to everyone, since misses fell":
-    "Sabko roll out kijiye, kyunki chookein girin",
-  "Ignore complaints during a canary":
-    "Canary ke dauraan shikayatein andekha kijiye",
   "Switch off the old system":
     "Purana system band kijiye",
   "A canary is judged on every number, not only the one you hoped to improve.":
     "Canary har number par aanka jaata hai, sirf us par nahi jise sudhaarne ki ummeed thi.",
   "What must every AI rollout step have?":
     "Har AI rollout kadam mein kya hona zaroori hai?",
-  "A switch to turn it off and a fallback that takes over":
-    "Use band karne ka switch aur kaam sambhalne wala fallback",
   "A new model":
     "Ek naya model",
   "A press release":
     "Ek press release",
-  "A bigger server":
-    "Ek bada server",
   "A tool that fails safe keeps people’s trust.":
     "Jo tool surakshit tareeke se fail hota hai, woh logon ka bharosa banaye rakhta hai.",
   "Your provider will retire your model in 90 days. What do you do first?":
     "Aapka provider 90 din mein aapka model retire karega. Aap pehle kya karenge?",
-  "Treat the new model as a new release: run the golden dataset and the regression suite":
-    "Naye model ko nayi release maaniye: golden dataset aur regression suite chalaiye",
   "Switch on the last day":
     "Aakhri din badaliye",
-  "Assume the new model is better":
-    "Maan lijiye naya model behtar hai",
-  "Ask users to report problems":
-    "Users se samasyayein report karne ko kahiye",
   "A new model often needs the prompt adjusted too.":
     "Naye model ko aksar prompt mein badlaav bhi chahiye.",
   "How do you catch silent drift?":
     "Chup-chaap drift kaise pakdein?",
-  "Refresh and re-run the evals on a schedule, with new real cases":
-    "Evals ko ek schedule par naye asli cases ke saath taaza karke dobara chalaiye",
-  "Change models every week":
-    "Har hafte model badaliye",
   "Turn off logging":
     "Logging band kijiye",
   "Drift shows up only when something measures it.":
@@ -2000,8 +1938,6 @@ Object.assign(window.HING = window.HING || {}, {
     "Ek bada language model",
   "Fine-tuning a model on Aadhaar numbers":
     "Aadhaar numbers par model ki fine-tuning",
-  "A human reading every one":
-    "Har ek ko padhne wala insaan",
   "A fixed shape is what rules do best: free, instant and explainable.":
     "Pakka aakaar wahi hai jismein rules sabse achhe hain: muft, turant aur samjhane laayak.",
   "200,000 labelled grievances, 12 fixed departments, every decision audited. What do you try first?":
@@ -2030,8 +1966,6 @@ Object.assign(window.HING = window.HING || {}, {
     "Rules line dar line khud ko samjhate hain; language model nahi.",
   "The model does not know your department’s rules. What do you use?":
     "Model aapke vibhaag ke niyam nahi jaanta. Aap kya use karenge?",
-  "RAG: give it the rules with each question":
-    "RAG: har sawaal ke saath use niyam dijiye",
   "A longer system prompt with no rules":
     "Bina niyamon ka lamba system prompt",
   "Missing facts need RAG; fine-tuning teaches habits.":
@@ -2050,10 +1984,6 @@ Object.assign(window.HING = window.HING || {}, {
     "Ek number ya ghatna faisle ko jaanchne laayak banati hai.",
   "What do the best systems usually do?":
     "Sabse achhe systems aam taur par kya karte hain?",
-  "Use rules first for what is certain, and a model for the rest":
-    "Jo pakka hai uske liye pehle rules, aur baaki ke liye model",
-  "Use only a language model":
-    "Sirf language model use karte hain",
   "Use only rules":
     "Sirf rules use karte hain",
   "Pick a tool at random":
@@ -2214,46 +2144,26 @@ Object.assign(window.HING = window.HING || {}, {
     "Vaikalpik. Ek asli sanstha ke andar AI deliver karna: project lifecycle aur kaun kiska maalik hai, spikes aur kill criteria, maujood systems mein roll out karna, sahi tool chunna, AI khareedna, loop mein log aur incidents, sarkar mein delivery, aur ek delivery plan jo sab ko saath laata hai.",
   "Which RFP question gives you the strongest evidence?":
     "Kaunsa RFP sawaal sabse mazboot saboot deta hai?",
-  "“Here are 50 cases we labelled. Return your answers, and we will score them.”":
-    "“Yeh 50 cases hain jo humne label kiye. Apne jawaab lautaiye, hum unhe score karenge.”",
-  "“How accurate is your product?”":
-    "“Aapka product kitna sateek hai?”",
   "“Can we see a demo?”":
     "“Kya hum demo dekh sakte hain?”",
-  "“Which big clients use you?”":
-    "“Kaunse bade clients aapko use karte hain?”",
   "A demo is a vendor’s best day; your test set shows their ordinary day.":
     "Demo vendor ka sabse achha din hai; aapka test set unka saadharan din dikhata hai.",
   "Which is an AI-specific deliverable a SOW should name?":
     "Kaunsa AI-khaas deliverable SOW mein hona chahiye?",
-  "An evaluation report on the agreed golden dataset, after every model change":
-    "Har model badlaav ke baad tay golden dataset par evaluation report",
   "A logo for the product":
     "Product ka logo",
-  "A weekly status email":
-    "Hafte ka status email",
   "A list of the vendor’s staff":
     "Vendor ke staff ki list",
   "The SOW must name what proves the features keep working.":
     "SOW mein woh hona chahiye jo saabit kare ki features kaam karte rehte hain.",
   "Why does an AI SLA need an accuracy clause?":
     "AI SLA ko sateekta clause kyun chahiye?",
-  "Because uptime alone says nothing about wrong answers":
-    "Kyunki sirf uptime galat jawaabon ke baare mein kuch nahi kehta",
-  "Because accuracy is always 100%":
-    "Kyunki sateekta hamesha 100% hoti hai",
-  "Because lawyers require it":
-    "Kyunki vakeel ise zaroori karte hain",
   "It does not need one":
     "Ise iski zaroorat nahi",
   "Without it, the contract is for uptime, not quality.":
     "Iske bina contract uptime ka hai, quality ka nahi.",
   "What should the model-change clause require?":
     "Model-badlaav clause mein kya zaroori hona chahiye?",
-  "Notice before the change, with a new evaluation report":
-    "Badlaav se pehle soochna, nayi evaluation report ke saath",
-  "Nothing; vendors may change models freely":
-    "Kuch nahi; vendors aazaadi se model badal sakte hain",
   "A new logo":
     "Naya logo",
   "A lower price":
@@ -2262,14 +2172,8 @@ Object.assign(window.HING = window.HING || {}, {
     "Naya model chalti cheez tod sakta hai.",
   "A vendor will not run your test set before signing. What does that tell you?":
     "Ek vendor sign karne se pehle aapka test set nahi chalata. Isse aapko kya pata chalta hai?",
-  "You would be buying a demo, not evidence":
-    "Aap saboot nahi, demo khareed rahe honge",
-  "They are the most accurate":
-    "Woh sabse sateek hain",
   "Test sets are not needed":
     "Test sets ki zaroorat nahi",
-  "Their price must be lowest":
-    "Unka daam sabse kam hoga",
   "Shortlist vendors that give evidence on your cases.":
     "Un vendors ko shortlist kijiye jo aapke cases par saboot dein.",
   "In Indian government buying, what does GFR 2017 Rule 149 require?":
@@ -2286,48 +2190,30 @@ Object.assign(window.HING = window.HING || {}, {
     "Pehle GeM dekhiye.",
   "Which cases should go to the human review queue?":
     "Kaunse cases insaani review queue mein jaane chahiye?",
-  "The unsure ones, plus a small random sample of the sure ones":
-    "Anishchit cases, aur pakke cases ka ek chhota random sample",
-  "Every single case":
-    "Har ek case",
   "None; the model is enough":
     "Koi nahi; model kaafi hai",
-  "Only the cases from VIP users":
-    "Sirf VIP users ke cases",
   "The sample tells you whether “sure” can be trusted.":
     "Sample batata hai ki “pakka” par bharosa ho sakta hai ya nahi.",
   "How do you spot a rubber-stamp reviewer?":
     "Rubber-stamp reviewer ko kaise pehchaanein?",
-  "They almost never change the model’s answer":
-    "Woh lagbhag kabhi model ka jawaab nahi badalte",
   "They work slowly":
     "Woh dheere kaam karte hain",
-  "They ask many questions":
-    "Woh kai sawaal poochhte hain",
   "They take breaks":
     "Woh break lete hain",
   "Measure how often reviewers change the answer, and re-check a sample.":
     "Naapiye ki reviewers kitni baar jawaab badalte hain, aur ek sample dobara jaanchiye.",
   "How should staff adoption be measured?":
     "Staff ke apnane ko kaise naapna chahiye?",
-  "By real use in their daily work, not by logins":
-    "Unke rozana kaam mein asli use se, logins se nahi",
   "By the number of training sessions held":
     "Hui training sessions ki ginti se",
-  "By the tool’s accuracy":
-    "Tool ki sateekta se",
   "It cannot be measured":
     "Ise naapa nahi ja sakta",
   "A tool nobody uses has a perfect score and no value.":
     "Jise koi use nahi karta, us tool ka score poora aur value shunya hai.",
   "An incident leaks personal data at 6 p.m. What is the first step?":
     "Shaam 6 baje ek incident personal data leak karta hai. Pehla kadam kya hai?",
-  "Contain: switch the AI part off, turn the fallback on, keep the logs":
-    "Rokiye: AI hissa band, fallback chalu, logs surakshit",
   "Wait until morning":
     "Subah tak intezaar kijiye",
-  "Delete the logs":
-    "Logs mita dijiye",
   "Post on social media":
     "Social media par post kijiye",
   "Contain in minutes, then report on the clock.":
@@ -2368,10 +2254,6 @@ Object.assign(window.HING = window.HING || {}, {
     "Lambe samay wale gates banana shuru karte samay book kijiye.",
   "Who can issue the security clearance GIGW asks for before hosting?":
     "Hosting se pehle GIGW jo security clearance maangta hai, use kaun de sakta hai?",
-  "NIC, STQC, an STQC-empanelled lab or a CERT-In-empanelled auditor":
-    "NIC, STQC, STQC-empanelled lab ya CERT-In-empanelled auditor",
-  "The vendor that built the system":
-    "System banane wala vendor",
   "Any software company":
     "Koi bhi software company",
   "The project team itself":
@@ -2404,22 +2286,12 @@ Object.assign(window.HING = window.HING || {}, {
     "Jaanchiye ki har hissa kahan chalta hai, model samet.",
   "Why keep an audit trail of approvals?":
     "Approvals ka audit trail kyun rakhein?",
-  "So an auditor can see who approved what, and on what evidence, years later":
-    "Taaki saalon baad auditor dekh sake ki kisne kya manzoor kiya, aur kis saboot par",
-  "Because files look neater":
-    "Kyunki files saaf dikhti hain",
   "To slow the project down":
     "Project dheema karne ke liye",
-  "It is optional in government":
-    "Sarkar mein yeh vaikalpik hai",
   "Attach the evaluation report to every approval.":
     "Har approval ke saath evaluation report jodiye.",
   "Does the DPDP Act apply to public bodies?":
     "Kya DPDP Act sarkari sansthaon par laagu hota hai?",
-  "Yes, with some exemptions for the State in specific cases, so check with legal":
-    "Haan, khaas cases mein Rajya ke liye kuch chhoot ke saath, isliye legal se jaanchiye",
-  "No, never":
-    "Nahi, kabhi nahi",
   "Only to banks":
     "Sirf banks par",
   "Only to private hospitals":
@@ -2428,14 +2300,8 @@ Object.assign(window.HING = window.HING || {}, {
     "Legal team se poochhiye ki aapki seva par kaunsi duties laagu hain.",
   "What is the Track C capstone?":
     "Track C capstone kya hai?",
-  "One delivery plan for adding the guard to an existing government portal":
-    "Guard ko ek maujood sarkari portal mein jodne ka ek delivery plan",
-  "A new model trained from scratch":
-    "Shuru se sikhaya naya model",
   "A marketing plan":
     "Marketing plan",
-  "A list of job adverts":
-    "Naukri ke vigyapanon ki list",
   "It joins C1 to C7 into a plan a department can approve, fund and audit.":
     "Yeh C1 se C7 ko aise plan mein jodta hai jise vibhaag manzoor kar sake, paisa de sake aur audit kar sake.",
   "How is a delivery plan judged?":
@@ -2452,24 +2318,14 @@ Object.assign(window.HING = window.HING || {}, {
     "Ise auditor ki tarah padhiye, aur woh gate theek kijiye jismein aap pehle fail honge.",
   "Which part comes from C3?":
     "Kaunsa hissa C3 se aata hai?",
-  "The narrow door into the portal, shadow mode, the canary and the fallback":
-    "Portal ka patla darwaza, shadow mode, canary aur fallback",
-  "The RFP questions":
-    "RFP sawaal",
-  "The review-board decision":
-    "Review board ka faisla",
   "The GeM purchase":
     "GeM khareed",
   "C3 is rollout and Day-2 operations.":
     "C3 rollout aur Day-2 operations hai.",
   "An answer to the finance secretary has no number in it. What does that mean?":
     "Finance secretary ko diye jawaab mein koi number nahi hai. Iska kya matlab hai?",
-  "The evidence is missing; go back to the template that should hold it":
-    "Saboot gayab hai; us template par wapas jaaiye jismein woh hona chahiye",
   "The answer is strong":
     "Jawaab mazboot hai",
-  "Numbers are not needed in government":
-    "Sarkar mein numbers ki zaroorat nahi",
   "Add a chart instead":
     "Uski jagah chart jodiye",
   "A plan is defended with evidence, not confidence.":
@@ -2478,8 +2334,6 @@ Object.assign(window.HING = window.HING || {}, {
     "Plan kiske saamne rakhna chahiye?",
   "Someone who can say no":
     "Aise insaan ke jo mana kar sake",
-  "Only your friends":
-    "Sirf dost",
   "Nobody; just publish it":
     "Kisi ko nahi; bas publish kijiye",
   "Only the vendor":

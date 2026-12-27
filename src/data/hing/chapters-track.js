@@ -2030,14 +2030,10 @@ Object.assign(window.HING = window.HING || {}, {
     "TAM",
   "Total addressable market: everyone who has the problem.":
     "Total addressable market: woh sab jinke paas problem hai.",
-  "40,000 software companies with a support team × $1,200 a year = $48M":
-    "40,000 software companies with a support team × $1,200 a year = $48M",
   "SAM":
     "SAM",
   "SOM":
     "SOM",
-  "2% of SAM = 160 customers = $192,000 a year":
-    "2% of SAM = 160 customers = $192,000 a year",
   "Idea 2: Your competition is everything the customer could do instead":
     "Idea 2: Aapka muqabla woh sab hai jo customer uske bajaye kar sakta hai",
   "Direct":
@@ -2090,8 +2086,6 @@ Object.assign(window.HING = window.HING || {}, {
     "Hum kaise jeetenge?",
   "1–2 years":
     "1–2 saal",
-  "Start with support leads at 50–500-person software companies on Freshdesk, and win on accuracy for fast-growing new issues.":
-    "Start with support leads at 50–500-person software companies on Freshdesk, and win on accuracy for fast-growing new issues.",
   "Plan":
     "Plan",
   "What are we doing next?":
@@ -2184,8 +2178,6 @@ Object.assign(window.HING = window.HING || {}, {
     "Precision 85% se neeche rehti hai",
   "PM and engineer":
     "PM aur engineer",
-  "A strong opening: <strong>I am asking for one engineer for eight weeks to pilot Theme Finder with ten support teams.</strong> Three of five support leads we interviewed miss fast-growing issues because tickets are tagged inconsistently, and each spends about three hours every Monday on the report. The pilot costs one engineer and about $200 in model usage. The biggest risk is the security review of sending ticket data to a model provider. We have started it this week, and we will stop the pilot if precision on our test set stays below 85% after three weeks.":
-    "Ek mazboot shuruaat: <strong>Main das support teams ke saath Theme Finder ka pilot chalane ke liye aath hafte ke liye ek engineer maang raha hoon.</strong> Jin paanch support leads se humne baat ki, unmein se teen tezi se badhte issues chhod dete hain kyunki tickets par tags ek jaise nahi lagte, aur har koi har Monday report par lagbhag teen ghante lagata hai. Pilot mein ek engineer aur model usage par lagbhag $200 lagenge. Sabse bada risk hai ticket data ko model provider ko bhejne ka security review. Humne ise isi hafte shuru kar diya hai, aur agar teen hafte baad hamare test set par precision 85% se neeche rahi to hum pilot rok denge.",
   "Turn the strategy into a plan other people can back":
     "Strategy ko aisa plan banaiye jiska doosre log saath dein",
   "Written only. A plan, a memo and a map of people. No code needed.":
@@ -2326,22 +2318,10 @@ Object.assign(window.HING = window.HING || {}, {
     "Idea 3: AI cost stack aur contribution margin",
   "Tickets a week":
     "Hafte ke tickets",
-  "Margin at $49":
-    "$49 par margin",
-  "$12.43":
-    "$12.43",
   "75%":
     "75%",
-  "$12.83":
-    "$12.83",
-  "74%":
-    "74%",
   "3,000":
     "3,000",
-  "$19.21":
-    "$19.21",
-  "61%":
-    "61%",
   "Idea 4: Data, workflow and platform flywheels":
     "Idea 4: Data, workflow aur platform flywheels",
   "The second is the workflow flywheel. The product becomes part of a weekly routine, and other work starts to depend on it. For Theme Finder, the Monday report feeds the product team’s planning meeting. This is usually the strongest kind.":
@@ -3234,8 +3214,6 @@ Object.assign(window.HING = window.HING || {}, {
     "Competitor woh hai jo wahi kaam karta hai.",
   "Serviceable addressable market: the part you can really serve.":
     "Serviceable addressable market: woh hissa jise aap sach mein sambhal sakte hain.",
-  "8,000 of them use a help desk you connect to and get 200+ tickets a week = $9.6M":
-    "8,000 of them use a help desk you integrate with and get 200+ tickets a week = $9.6M",
   "Serviceable obtainable market: what you could really win in about three years.":
     "Serviceable obtainable market: jo aap lagbhag teen saal mein sach mein jeet sakte hain.",
   "A market estimate is only as good as its denominator. That is the number of customers you multiplied by.":
@@ -3692,8 +3670,6 @@ Object.assign(window.HING = window.HING || {}, {
     "Buyer (paisa dene wala)",
   "Blocker (the one who can say no)":
     "Blocker (jo na keh sakta hai)",
-  "A tool that saves most of that time is worth less than $520 to the buyer, because adopting it costs them effort too. But it is still worth far more than a few dollars. Your price lives in the gap between the two.":
-    "Jo tool us time ka zyadatar hissa bachaye, woh buyer ke liye $520 se kam ka hai, kyunki use apnaane mein bhi mehnat lagti hai. Phir bhi woh kuch dollar se kahin zyada ka hai. Aapka daam in dono ke beech ki jagah mein rehta hai.",
   "Do not ask “would you pay for this?”. People say yes to be polite, and the answer tells you nothing. Ask what they use today, what it costs them, and who approved that spend. Money already spent is proof. Plans to spend are not.":
     "“Kya aap iske paise denge?” mat poochiye. Log tameez se haan bol dete hain, aur jawaab se kuch pata nahi chalta. Poochiye ki woh aaj kya use karte hain, uska kharcha kitna hai, aur us kharche ko kisne manzoori di. Kharch ho chuka paisa saboot hai. Kharch karne ka irada saboot nahi.",
   "Read the last column of the table. It tells you what can go wrong with each way.":
@@ -3732,8 +3708,6 @@ Object.assign(window.HING = window.HING || {}, {
     "Hamesha kam, base aur zyada use ka hisaab lagaiye. Margin ki zyadatar samasyaayein sirf zyada wali row mein dikhti hain.",
   "A cost stack with at least five lines. Counterexample: which line would you most likely forget, and how much would it change the total?":
     "Kam se kam paanch lines wala cost stack. Counterexample: kaun si line aap sabse zyada bhoolenge, aur usse total kitna badlega?",
-  "Classification becomes 13,000 tickets × $0.0004 = $5.20, plus about $1 for summaries and retries. Hosting rises to about $3 with ten times the data. Support is 30 minutes × $30 = $15. The total is roughly $24, so the margin falls to about 51%. That is still above zero, but it keeps falling as they grow. A good fix is a hybrid plan: $49 includes 1,000 tickets a week, and each extra 1,000 tickets a week adds $10 a month. At 3,000 tickets a week they pay $69, so the margin is back to about 65%. The customer’s bill still follows the value they get. Your margin stops falling as they grow.":
-    "Classification 13,000 tickets × $0.0004 = $5.20 ho jaata hai, aur summaries aur retries ke liye lagbhag $1 aur. Hosting 10 guna data ke saath lagbhag $3 tak badhti hai. Support 30 minute × $30 = $15 hai. Total lagbhag $24 hota hai, toh margin girkar lagbhag 51% reh jaata hai. Yeh abhi bhi zero se upar hai, par customer ke badhne par girta rehta hai. Ek achha fix hai hybrid plan: $49 mein hafte ke 1,000 tickets shaamil hon, aur har extra 1,000 tickets a week par mahine ka $10 aur jude. Hafte ke 3,000 tickets par woh $69 dete hain, toh margin wapas lagbhag 65% ho jaata hai. Customer ka bill ab bhi unki value ke saath chalta hai. Unke badhne par aapka margin girna band ho jaata hai.",
   "The first is the data flywheel. Users fix the model’s mistakes, so results get better with use. This is often weaker than people claim. Gains flatten after a few thousand examples. Contracts may also stop you from pooling data across customers.":
     "Pehla data flywheel hai. Users model ki galtiyan sudharte hain, isliye use ke saath result behtar hote hain. Yeh aksar logon ke daave se kamzor hota hai. Kuch hazaar examples ke baad sudhaar thham jaata hai. Contracts bhi aapko alag-alag customers ka data jodne se rok sakte hain.",
   "One action and its flywheel type. Counterexample: a case where that action makes the product worse, such as fixes from a careless user.":
@@ -3752,8 +3726,6 @@ Object.assign(window.HING = window.HING || {}, {
     "Aap yeh risk hata nahi sakte, par daam mein shaamil kar sakte hain. Aapki recommendation mein hona chahiye ki model ka daam double ho toh margin ka kya hoga. Yeh bhi ki badalne mein kitna time lagega.",
   "One new margin figure and one switching estimate. If you cannot estimate the switch, you are missing an eval set that works with any vendor. Chapter 33 covers vendor exit.":
     "Ek naya margin figure aur ek badalne ka andaza. Agar aap badalne ka andaza nahi laga paate, toh aapke paas aisa eval set nahi jo kisi bhi vendor ke saath chale. Chapter 33 vendor exit samjhata hai.",
-  "A strong opening: <strong>I recommend a hybrid plan at $49 per team per month, including 1,000 tickets a week, with $10 a month for each extra 1,000 tickets a week.</strong> Our alternative is three hours of a support lead’s time a week, about $520 a month, so the price is well under the value. The contribution margin is 74% at base usage and stays above 60% at high usage because of the extra charge for going over. The biggest risk is model price. If it doubles, the base margin falls to about 72%, and switching to our tested second model takes about a week.":
-    "Ek mazboot shuruaat: <strong>I recommend a hybrid plan at $49 per team per month, including 1,000 tickets a week, with $10 a month for each extra 1,000 tickets a week.</strong> Hamara alternative support lead ke hafte ke 3 ghante hain, lagbhag $520 mahina, isliye daam value se kaafi neeche hai. Contribution margin base usage par 74% hai aur zyada usage par bhi 60% se upar rehta hai, kyunki zyada use par alag charge lagta hai. Sabse bada risk model ka daam hai. Woh double ho toh base margin lagbhag 72% reh jaata hai, aur hamare jaanche hue doosre model par jaane mein lagbhag ek hafta lagta hai.",
   "Name the activation moment for your product, the first time users get what you promised. Measure time-to-value, the time it takes to reach that moment.":
     "Apne product ka activation moment batayiye, yaani jab users ko pehli baar woh milta hai jo aapne vaada kiya tha. Time-to-value naapiye, yaani us pal tak pahunchne mein lagne wala time.",
   "Choose between product-led (users try it alone), sales-led (a salesperson guides them) and product-led sales (a mix) motions.":
@@ -3780,14 +3752,10 @@ Object.assign(window.HING = window.HING || {}, {
     "Agle 4 hafton mein se 3 mein report dekhi",
   "The funnel is a good start, but it has limits. It suggests people walk in a straight line. Many really come back through referrals and shared reports. It also tempts you to fix the top of the funnel first. Most of the time, retention decides whether a product works.":
     "Funnel achhi shuruaat hai, par uski seemayein hain. Yeh maanta hai ki log seedhi line mein chalte hain. Kai log referrals aur shared reports se wapas aate hain. Yeh aapko pehle funnel ka upar wala hissa theek karne ko bhi lalchata hai. Zyadatar retention hi tay karta hai ki product chalega ya nahi.",
-  "Connect Freshdesk (link their help-desk tool)":
-    "Freshdesk jodiye (unka help-desk tool)",
   "Wait for first import (the tickets to load)":
     "Pehle import ka intezaar (tickets load hone ka)",
   "See first theme report":
     "Pehli theme report dekhna",
-  "The drop-off is at connecting Freshdesk. Two users needed an admin to approve access. One fix is a sample report built from twenty tickets the user pastes in. That puts the activation moment before the hard step.":
-    "Log Freshdesk jodte waqt chhod rahe hain. Do users ko access ke liye admin ki manzoori chahiye thi. Ek fix hai ek sample report jo user ke paste kiye bees tickets se bane. Isse activation moment mushkil kadam se pehle aa jaata hai.",
   "One moment and a list of steps. Circle the step most likely to lose people. Counterexample: a user who reaches the moment but still does not see the value.":
     "Ek moment aur kadamon ki list. Woh kadam ghera lagaiye jahan sabse zyada log chhodenge. Counterexample: aisa user jo us pal tak pahunchta hai par phir bhi value nahi dekhta.",
   "Three short lines. Counterexample: a user with strong motivation who still does not act. Which of the three is missing for them?":
@@ -4068,8 +4036,6 @@ Object.assign(window.HING = window.HING || {}, {
     "Plan page consulting darwaaze ko sabse vyavaharik pehla darwaaza maanta hai, aur AI-native ko sabse mushkil. Wahi saboot teeno darwaazon par kaam aata hai. Likh lijiye ki aap pehle kaunse darwaaze par apply karenge.",
   "The skills with the most ticks are what the market wants most. Now look at those skills and mark each one for yourself: proven, partly proven or missing. That shows you where your proof is strong and where the gaps are.":
     "Jin skills par sabse zyada tick hain, market unhein sabse zyada chahta hai. Ab un skills ko dekhiye aur har ek apne liye mark kijiye: proven, partly proven ya missing. Isse dikhega ki aapka saboot kahan majboot hai aur kahan kami hai.",
-  "Then present yourself around what you can prove. Compare two lines. “I shipped an AI product to ten real users and improved its useful-result rate from 58% to 71%” is much stronger than “passionate about AI”.":
-    "Phir apne aap ko us cheez ke aas-paas pesh kijiye jo aap saabit kar sakte hain. Do lines ki tulna kijiye. “I shipped an AI product to ten real users and improved its useful-result rate from 58% to 71%” “passionate about AI” se kahin zyada majboot hai.",
   "You should end up with a small matrix and one gap. Then test it: find a skill that a job description lists but that you think does not really matter for the role.":
     "Aapke paas ek chhota matrix aur ek kami honi chahiye. Phir ise parakhiye: aisa skill dhoondhiye jo job description mein hai par aapko lagta hai role ke liye zaroori nahi.",
   "<strong>Problem</strong>, with the proof that it was real.":
