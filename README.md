@@ -33,7 +33,7 @@ were right but whether you *knew* you were — and reports your overconfidence i
 | --- | --- |
 | **47 skills** in 8 domains | Each with behavioural L1–L4 descriptors, mapped to chapters, labs and exercises |
 | **265 assessment items** | Five types: multiple choice, select-all, numeric estimation, ordering, and open judgment scored against a model answer. 60% are analysis-level |
-| **373 checkpoints in the reading** | Chapters interrupt themselves: a question from the bank where the idea was just explained, a prediction committed before the answer unlocks, or a short piece of writing whose model answer stays locked until you have written your own |
+| **Checkpoints in the reading** | Chapters interrupt themselves: a question from the bank where the idea was just explained, a prediction committed before the answer unlocks, or a short piece of writing whose model answer stays locked until you have written your own |
 | **Mastery model** | Gain scales with item difficulty and shrinks as mastery rises; decays to a 70% floor with time since practice |
 | **Spaced repetition** | SM-2 scheduler per item, with a 21-day review forecast |
 | **Calibration** | Brier score and a calibration curve; tells you if your confidence is systematically wrong |
@@ -52,8 +52,7 @@ so a line with no translation renders in English and nothing is ever missing fro
 page. Industry terms — token, prompt, context, retrieval, embedding, chunk, eval,
 latency, hallucination, agent, injection — deliberately stay in English inside the
 translations: they are what the rest of the industry says, and the point of the
-glossary is being able to use them in a meeting. The application's own furniture
-(buttons, menus, page headings) stays in English too.
+glossary is being able to use them in a meeting.
 
 Both `content-check` and CI fail if a line has no translation, or if a translation
 keys off English that no longer appears in the course — so the two languages cannot
@@ -125,21 +124,26 @@ The fonts are now served from the site, not Google Fonts.
 
 | Part | Chapters | Subject |
 | --- | --- | --- |
-| I — The basics | 0–7 | What happens on an API call, why it invents things, chunking, retrieval, embeddings, how to tell if it works, and the whole thing assembled. |
-| II — What real systems add | 8–13 | Structured output, tools and agents, the context window, reasoning models, hybrid retrieval and reranking, prompt injection. |
-| III — Measuring it, costing it, shipping it | 14–18 | Evals at scale and model-as-judge, unit economics, documents that are pictures, governance, the AI spec. |
-| IV — The decisions that stay yours | 19–20 | What to change when it is not good enough, and what the interface shows when it is wrong. |
+| Start | 0 | How a lesson works, and the one company every example comes from. |
+| Track A: product foundations | A1–A8 | The problem, its users, the market, strategy, plan, spec, and what a model is. |
+| I: the basics | 0.5–7 | A first call, instructions, an answer key, chunking, search, and the whole help assistant. |
+| II: what real systems add | 7.5–13 | Structured output, tools, the context window, reasoning models, better search, prompt injection. |
+| III: measuring it, costing it, shipping it | 14–18 | Grading at scale, cost, scanned documents, data rules, governance, the spec. |
+| IV: the decisions that stay yours | 18.5–20.5 | Build or buy, fine-tuning, designing for wrong answers, a pilot. |
+| V: production depth | 21–34 | The same ideas as deep as a launch needs, ending in the capstone. |
+| Track B: the business | B1–B7 | Pricing, growth, analytics, tools, real users, the job. |
+| Track C: project and delivery | C1–C8 | Phases, spikes, rollout, buying, people in the loop, government. |
 
-Every new chapter follows the source book's seven-part structure exactly — The Story,
-Words You Now Own, Hands-On, If Something Goes Wrong, Homework, Check Yourself, Close
-the Sitting — and its standing rules: one chapter per sitting, park every side-quest,
-notes must be rough, predict before you measure.
+Every example comes from one made-up company, Sahaj, and its support chat. `src/data/thread.mjs`
+says, for each chapter, where the reader is and what comes next, and `tools/flow-check.mjs` keeps
+it so. `CONTENT-GUIDELINES.md` has the writing rules. A separate module, `#/aigp`, prepares for
+the AIGP governance exam.
 
 ### Instruments
 
 Tools that make the book's paper exercises persistent and checkable:
 
-- **The Labs** — 16 interactive simulations (tokenizer and receipt, temperature,
+- **The Labs** — interactive simulations (tokenizer and receipt, temperature,
   chunking damage report, meaning map, precision–recall dial, schema trap, agent loop,
   context rot, prompt caching, reasoning cost, rank fusion, injection capture rate,
   trifecta auditor, verbosity bias, cost model). All run offline; no API key needed.
@@ -152,7 +156,7 @@ Tools that make the book's paper exercises persistent and checkable:
 - **System Card generator** — the Chapter 17 deliverable, exportable.
 - **Vendor Interrogation Deck** — 17 real vendor claims with the questions that separate
   a specification from evidence.
-- **Master Glossary** — 87 terms with a from-memory drill mode; the answer to each term
+- **Master Glossary** — about 300 terms with a from-memory drill mode; the answer to each term
   is the chapter where you built it.
 - **LATER Page** — parked side-quests that unlock as the covering chapter is completed.
 - **Progress dashboard** with a one-chapter-per-sitting guard.
@@ -163,14 +167,14 @@ the machine.
 
 ## The Applied AI PM plan
 
-A 28-week plan (19 Oct 2026 – 2 May 2027) for moving into an Applied AI product manager
+A 28-week plan, dated from the week you start, for moving into an Applied AI product manager
 role, kept beside the course it complements. It is **one page, `/plan/`**, with three tabs:
 
 | Tab | What it is |
 | --- | --- |
 | Plan & tracker | A card per week: topic, complexity, linked sources to learn from, the thing to ship, links to the recipes that explain how, and tick-boxes, a link and a note. Also the drift status, monthly gates, parking lot and anti-drift rules |
 | How to build | Recipes with ordered steps and a "done when" test: the first pass of a chapter, the one-time setup (now a key pasted into the app), and how to publish what you make |
-| Curriculum | The reasoning: job market, resources, tooling, phase goals, four portfolio projects, interview preparation, caveats and sources |
+| Curriculum | The reasoning: job market, resources, tooling, phase goals, the portfolio project, interview preparation, caveats and sources |
 
 `/plan/curriculum.html` and `/plan/ship.html` still work: they redirect to the tabs.
 
@@ -451,7 +455,7 @@ src/
 ├── remote.js           Account-backed storage client
 ├── sync.js             Backup, export/import, Gist sync, storage diagnostics
 ├── views.js            Dashboard, practice runner, matrix, analytics, work trackers
-├── labs.js             16 interactive labs
+├── labs.js             the interactive labs
 ├── app/                Routing, persistence, chapter rendering, language switch
 ├── content.js          Loads the curriculum: server, then cache, then built-in
 ├── studio.js           The Content Studio

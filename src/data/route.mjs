@@ -2568,7 +2568,7 @@ export const MONTHS = [
   "name": "Month 1: The problem and the plan",
   "from": 1,
   "to": 4,
-  "goal": "One hour to one and a half hours a week. The book’s first seven stories, each followed straight away by its lesson in the app on a first pass. No code and nothing to install.",
+  "goal": "One to two hours a week. The book’s first seven stories, each followed straight away by its lesson in the app on a first pass. No code and nothing to install.",
   "dates": "19 Oct – 15 Nov 2026"
  },
  {

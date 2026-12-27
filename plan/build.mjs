@@ -19,6 +19,7 @@ import fs from 'node:fs';
 import p from 'node:path';
 import { RESOURCES, MONTHS, WEEKS, GATES, RULES } from './data.mjs';
 import { STEPS, COUNTS, EXP_WEEKS, TRACKC_WEEKS } from '../src/data/route.mjs';
+import { THREAD } from '../src/data/thread.mjs';
 import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
 import { loadBook } from '../book/build.mjs';
@@ -424,7 +425,7 @@ function stepRow(s) {
   const href = stepHref(s), title = s.kind === 'chapter' ? s.num + '. ' + T(s.title) : s.kind === 'read' && HI ? (s.titleHi || s.title) : T(s.title);
   return `<li class="st" data-step="${esc(s.id)}" data-kind="${s.kind}"${s.ch ? ` data-ch="${s.ch}"` : ''}${s.book ? ` data-book="${esc(s.book)}"` : ''}${s.part ? ` data-part="${s.part}"` : ''}>` +
     `<label class="chk"><input type="checkbox" data-step-box${s.kind === 'chapter' ? ' disabled title="' + U('Ticks itself when you mark the chapter complete in the playbook', 'Playbook mein chapter complete mark karne par khud tick hota hai') + '"' : ''}><span class="sk">${KIND[s.kind]}</span></label>` +
-    `<span class="sb">${href ? `<a href="${href}">${esc(title)}</a>` : `<b>${esc(title)}</b>`} <span class="sm">~${fmtMins(s.mins)}</span><span class="sw">${esc(T(s.what))}</span></span></li>`;
+    `<span class="sb">${href ? `<a href="${href}">${esc(title)}</a>` : `<b>${esc(title)}</b>`} <span class="sm">~${fmtMins(s.mins)}</span>${s.ch && THREAD[s.ch] ? `<span class="sw">${esc(T(THREAD[s.ch].here))}</span>` : ''}<span class="sw">${esc(T(s.what))}</span></span></li>`;
 }
 let lastFig = null;
 export function weekFig(w) {

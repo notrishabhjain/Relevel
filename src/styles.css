@@ -1217,6 +1217,7 @@ button:disabled{opacity:.4;cursor:not-allowed}
 .gweek .gwd{font-family:var(--mono);font-size:.68rem;color:var(--muted);flex:none}
 .gweek>.gdays{margin-left:.9rem;margin-right:.9rem}
 .gweek>.gdays{margin-bottom:.9rem}
+.wrap.today{padding-top:1rem}
 .gweek>.gwhy,.gweek>p{margin-left:.9rem;margin-right:.9rem}
 .gstate{font-family:var(--serif);font-size:1rem;margin:-.6rem 0 1.4rem;color:var(--ink-2)}
 .gstate.behind{color:var(--amber)}

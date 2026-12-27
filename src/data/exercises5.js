@@ -4,7 +4,7 @@
 window.EXERCISES5 = [
 
 { id:'E15', t:'The Experiment Harness', sk:['S30'], ch:21, mins:60, tier:1,
-  brief:'You’ll build a recorder that sends one prompt and saves everything about the run. Every comparison later in this track depends on runs being recorded the same way, and this recorder makes sure they are.',
+  brief:"Build a recorder that sends one prompt and saves everything about the run. Later you compare models, prompts and agents for the guard, and those comparisons are fair only if every run was recorded in the same way.",
   deliverable:'A Git repository with a command-line tool that records a request and its response as JSON, three unit tests, and a README that works on a clean machine.',
   steps:[
     'Write a utility that reads JSON from a file and filters the rows by one field.',
@@ -22,7 +22,7 @@ window.EXERCISES5 = [
   iterate:'In version 2, add token usage and cost per run. In version 3, add the trace fields from chapter 30, so the same records feed your dashboard.' },
 
 { id:'E16', t:'The Model Selection Card', sk:['S27'], ch:22, mins:75, tier:2,
-  brief:'You’ll write one page that recommends a model and still stands up when someone asks, “Measured how?” The card is short. The benchmark behind it is the real work.',
+  brief:"Mr. Bhatia wants last week’s top model for the guard. Write one page that recommends a model and still stands when he asks, “Measured how?”",
   deliverable:'A one-page card with the task, the quality bar, the data sensitivity, the latency SLO, the cost ceiling, a shortlist with measured results, a fallback, and the dataset it will be re-checked against.',
   steps:[
     'Write ten cases. Cover factual questions, reasoning, extraction, multilingual input and refusals.',
@@ -40,7 +40,7 @@ window.EXERCISES5 = [
   iterate:'In version 2, re-run the same ten cases three months later. The interesting part is what moved even though you changed nothing.' },
 
 { id:'E17', t:'The Context Budget', sk:['S18'], ch:23, mins:45, tier:2,
-  brief:'You’ll work out what goes into the envelope, what it costs, and what falls out first when space runs short. This turns an argument about context windows into a table.',
+  brief:"The guard’s request to its model has a size limit. Work out what goes into it, what each part costs, and what is left out first when space runs short.",
   deliverable:'A budget that lists every context component with its measured token count, a ceiling, an eviction order with the reason for it, an output schema, and a memory design that names three stores.',
   steps:[
     'List every component that enters the context: instructions, examples, retrieved evidence, history, tool results and user data.',
@@ -58,7 +58,7 @@ window.EXERCISES5 = [
   iterate:'In version 2, add what happens when a single retrieved document is larger than the whole budget.' },
 
 { id:'E18', t:'The Production Retrieval Architecture', sk:['S09','S30'], ch:24, mins:90, tier:3,
-  brief:'You’ll write one page that an engineer could build from and a security reviewer could attack. The one-page limit is part of the exercise. If it doesn’t fit, you haven’t decided enough.',
+  brief:"Write one page on how the help assistant finds its policies in real use. An engineer should be able to build from it, and Lakshmi’s reviewer should be able to attack it. If it does not fit on one page, you have not decided enough.",
   deliverable:'A one-page architecture that covers ingestion, storage, index, retrieval, rerank, generation, authentication, authorisation, evaluation, monitoring and rollback.',
   steps:[
     'Take an inventory of three real documents: parser, sections, metadata, tables, language, identifiers and access label.',
@@ -76,7 +76,7 @@ window.EXERCISES5 = [
   iterate:'In version 2, add multi-tenancy. In version 3, add what happens when the embedding model version changes under you.' },
 
 { id:'E19', t:'The Approval Workflow', sk:['S17'], ch:25, mins:60, tier:2,
-  brief:'You’ll build an assistant that can draft a purchase request but can never submit one. What you measure is how often it proposes the right action while being unable, by design, to take it.',
+  brief:"Build a helper for Farah’s agents that can draft a refund request but can never submit one. You measure how often its draft is right, while the design makes it unable to act.",
   deliverable:'A working three-step flow with separate draft and submit contracts, a human approval step with an audit record, and a measured proposal-accuracy figure over twenty requests.',
   steps:[
     'Write the tool contract for drafting and the one for submitting, as two separate contracts.',
@@ -94,7 +94,7 @@ window.EXERCISES5 = [
   iterate:'In version 2, add a second approver for anything above a threshold, and measure how much latency that adds.' },
 
 { id:'E20', t:'Agent Versus Workflow', sk:['S17'], ch:26, mins:90, tier:3,
-  brief:'You’ll build the agent, and then check whether it really beat the fixed pipeline it wants to replace. If your result is “the workflow won”, that is a real and respectable finding.',
+  brief:"Build an agent for the support console, and then check whether it beats the fixed steps it wants to replace. “The workflow won” is a real and useful result.",
   deliverable:'Both systems run over the same twenty tasks. For each, record tool-selection accuracy, call count, latency and cost. Finish with a one-paragraph recommendation that names the deciding metric.',
   steps:[
     'Draw the loop first: goal, decision, tool call, observation, updated context, then stop or continue. Include explicit error paths.',
@@ -112,7 +112,7 @@ window.EXERCISES5 = [
   iterate:'In version 2, add the ten cases where the workflow fails by design, and ask whether the agent earns its cost on those alone.' },
 
 { id:'E21', t:'The Tool Access Policy', sk:['S22'], ch:27, mins:45, tier:2,
-  brief:'You’ll write this for an environment where “it seemed helpful” is not an acceptable reason for an action that was taken.',
+  brief:"Another team at Sahaj wants to use the guard’s tools. Write who may use which tool. “It seemed helpful” is not a good reason for an action.",
   deliverable:'Every tool classified, an authorisation matrix of role against tool class, a trust-boundary diagram that names the enforcing component, and the audit record for an irreversible action.',
   steps:[
     'Classify every tool as read-only, reversible-write, irreversible-write, privileged or prohibited.',
@@ -130,7 +130,7 @@ window.EXERCISES5 = [
   iterate:'In version 2, add what changes when a tool is reached over a standard protocol instead of being called directly. The answer should be that the authorisation doesn’t change at all.' },
 
 { id:'E22', t:'The Voice Assistant Specification', sk:['S20'], ch:28, mins:60, tier:2,
-  brief:'The technology is the easy half. You’ll specify the other half, the part that gets a system stopped in review.',
+  brief:"Customers send voice notes. Specify how the guard handles them. The technology is the easy half. You write the other half, the part that stops a system in review.",
   deliverable:'A specification that covers the privacy boundary, transcript retention and deletion, speaker attribution and what it does when unsure, task extraction, confirmation, and evaluation metrics including attribution accuracy.',
   steps:[
     'Extract one real PDF, and list three things that plain text lost.',
@@ -138,7 +138,7 @@ window.EXERCISES5 = [
     'Define the privacy boundary: whose audio, captured where, and with what notice.',
     'Set the transcript retention and the deletion path.',
     'Specify attribution, and what happens when it is uncertain.',
-    'Write five questions that need text, table or layout evidence. For each one, say which component supplies the ground truth.'
+    "Write five questions that need text, table or layout evidence. For each one, say which component supplies the answer key."
   ],
   rubric:[
     {c:'A person can be forgotten', l:['No path','A manual request','A defined path','A path tested end to end']},
@@ -148,7 +148,7 @@ window.EXERCISES5 = [
   iterate:'In version 2, add overlapping speakers and a meeting in mixed languages, and measure attribution again.' },
 
 { id:'E23', t:'The Release Gate', sk:['S11'], ch:29, mins:75, tier:3,
-  brief:'This is the artifact that makes every other measurement matter. Without it, evaluation is a report that nobody has to act on.',
+  brief:"Build the gate that each change to the guard must pass. Without it, your measurements are a report that nobody has to act on.",
   deliverable:'A versioned evaluation set of thirty cases, scoring at three levels, a measured judge-versus-human disagreement figure, and a gate with thresholds, a regression tolerance and a rollback trigger.',
   steps:[
     'Write thirty cases that cover the happy path, paraphrases, ambiguity, no-answer, multilingual input, adversarial input, long context, tool use and policy edges.',
@@ -166,7 +166,7 @@ window.EXERCISES5 = [
   iterate:'In version 2, add the cases that came out of your first production incident. That is where the most valuable tests come from.' },
 
 { id:'E24', t:'The Six-Panel Dashboard', sk:['S10'], ch:30, mins:60, tier:2,
-  brief:'The six panels are quality, safety, latency, cost, traffic and failures. The discipline is to name the source for every panel. A panel with no source is just a wish.',
+  brief:"Specify the screen that tells Imran how the guard is doing: quality, safety, speed, cost, traffic and failures. Name the source of each number, because a panel with no source is only a wish.",
   deliverable:'A dashboard specification with six panels. Each panel names its data source, an investigation threshold and a rollback threshold. Add one complete trace record.',
   steps:[
     'Trace one request by hand, and time every stage.',
@@ -184,7 +184,7 @@ window.EXERCISES5 = [
   iterate:'In version 2, add evaluation drift. Score the same test set every week, so you can see quality move even when nothing was deployed.' },
 
 { id:'E25', t:'The AI Risk Register', sk:['S21'], ch:31, mins:75, tier:3,
-  brief:'Every row should end in a test. A register whose rows end only in a control is a list of good intentions.',
+  brief:"Lakshmi’s report asks what could go wrong with the guard, and who would stop it. Write the list. Each row ends in a test, because a list that ends in good intentions protects nobody.",
   deliverable:'A register with the asset, threat, impact, likelihood, control, owner, test and residual risk for each row, plus a go/no-go checklist for a customer-facing agent.',
   steps:[
     'Plant a malicious instruction in a document your system retrieves. Confirm that it ranks in the top k, and test whether the system follows it.',
@@ -202,7 +202,7 @@ window.EXERCISES5 = [
   iterate:'In version 2, re-run every test after the next model change. A control that held on one model is not necessarily a control that holds on the next.' },
 
 { id:'E26', t:'The AI PRD', sk:['S28'], ch:32, mins:90, tier:3,
-  brief:'You’ll write two pages that an engineer can build from and that a leader can agree to with open eyes.',
+  brief:"Write version 3 of the guard’s requirements, in two pages. An engineer can build from it, and the founders can agree to it with open eyes.",
   deliverable:'A PRD that covers the problem, the non-AI baseline, scope and non-goals, context and tools, failure modes and the human role. It also covers the evaluation plan, quality bars, safety limits, response-time and cost goals, rollout, instrumentation, rollback and an owner.',
   steps:[
     'Take one traditional acceptance criterion and turn it into a metric, a test set and a tolerance.',
@@ -220,7 +220,7 @@ window.EXERCISES5 = [
   iterate:'Write version 2 after the feature ships. Compare what you promised against what the gate actually measured.' },
 
 { id:'E27', t:'The Technical Decision Pack', sk:['S30'], ch:33, mins:90, tier:4,
-  brief:'You’ll build a ten-slide pack, starting from memory. The parts you can’t produce from memory are the parts you don’t understand yet.',
+  brief:"Put the case for the guard on ten slides for the founders, starting from memory. The parts you cannot write from memory are the parts you do not understand yet.",
   deliverable:'A ten-slide pack covering the problem, baseline, architecture, alternatives, evaluation, security, cost, rollout, risks and decision. Add a weighted provider scorecard that includes exit cost.',
   steps:[
     'Before you look anything up, write from memory what it would take to move your prototype to production.',
@@ -239,7 +239,7 @@ window.EXERCISES5 = [
   iterate:'In version 2, have someone else present the pack, using only your slides. Whatever they can’t explain is what the pack is missing.' },
 
 { id:'E28', t:'The Capstone Findings Report', sk:['S30'], ch:34, mins:120, tier:4,
-  brief:'This is the one artifact that carries everything in this course. Keep it rough and factual. A findings document that reads like a brochure isn’t one.',
+  brief:"Write the findings report for the guard. It carries everything you made in this course. Keep it plain and factual.",
   deliverable:'A running system plus an evidence pack. The pack holds the repository and README, an architecture diagram, 30–50 evaluation cases with results, security attack results and trace samples. It also holds cost and response time, the PRD, the risk register, the vendor scorecard, the rollout and rollback plan, and the findings page.',
   steps:[
     'Create the repository, the issue list, the evaluation dataset and the smallest vertical slice that works end to end. Don’t start with slides.',

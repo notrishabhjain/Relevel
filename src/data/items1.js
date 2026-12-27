@@ -160,7 +160,7 @@ window.ITEMS1 = [
  "Recall is about what was missed. Precision is about what was brought back that did not matter."],
 ['I045','S12',2,'mcq','You raise k (how many chunks you fetch) from 3 to 8. What happens?',
  ['Both precision and recall rise',"It may find more and also bring back more noise, so measure both, and the cost","Precision rises and recall falls, because each extra piece is chosen with more care than the last one",'Nothing changes without re-indexing'],1,
- 'More candidates can improve coverage and lower relevance density (the share of useful chunks). Neither is guaranteed. The retrieved text can grow with k. The real cost depends on chunk size, prompt overhead, output tokens, caching, truncation and pricing. So measure it.'],
+ "More pieces can improve coverage and can also bring noise. Neither is guaranteed. The actual cost also depends on chunk sizes, output tokens, caching and pricing. So measure Hit@k, Recall@k where defined, Precision@k, tokens, waiting time and cost."],
 ['I046','S12',3,'mcq','For a customer-facing answer bot, which failure costs more?',
  ["“I could not find this. Please contact our support team, who can help.”","A sure answer about a refund rule that is wrong",'Slightly slow responses','Retrieving four chunks instead of three'],1,
  'A wrong answer is a disaster when customers see it. Inside the company you can live with it. “Cannot find” is the other way round. That difference decides your k. The decision belongs to whoever owns the use case.'],

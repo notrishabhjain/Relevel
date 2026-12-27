@@ -4,12 +4,12 @@
 
 window.EXERCISES = [
 {id:'E01', t:'The Ten-Question Answer Key', sk:['S11','S15'], ch:6, mins:45, tier:1,
- brief:'You’ll build an answer key for a document you know very well. You’ll use this key again and again. Chapters 12, 14 and 18 all run against it, and every model migration re-runs it.',
- deliverable:'Ten questions. Each has a checked answer and the chunk where that answer lives. At least one question must be impossible to answer from the corpus.',
+ brief:"Write the answer key for Sahaj’s late payment policy, the document that the help assistant answers from. If you know another document very well, use that one. You need this key again in Chapters 12, 14 and 18, and each time you change the model.",
+ deliverable:"Ten questions. Each has a checked answer and the chunk where that answer lives. At least one question must be impossible to answer from the documents.",
  steps:['Pick one document, 5–15 pages long, that you know without looking.',
    'Write five questions that a real user would really ask. Keep them practical, the kind that actually arrive.',
    'Add three “assassins”, which are deliberately tricky questions. Write one that uses a synonym, one in plain language the way a newcomer would ask, and one in a second language if you have one.',
-   'Add two more questions. At least one of them must be unanswerable from this document. The correct answer to it is “not in this corpus.”',
+   "Add two more questions. At least one of them must be unanswerable from this document. The correct answer to it is “not in this documents.”",
    'Check every answer against the document itself, not against your memory. Then note which chunk contains it.',
    'Before you measure anything, predict how many questions will retrieve correctly at k=3. Write your prediction in the Prediction Ledger.'],
  rubric:[
@@ -20,7 +20,7 @@ window.EXERCISES = [
  iterate:'In version 2, replace your weakest three questions with ones sampled from real traffic. In version 3, add the kinds of failure you found in your error analysis.'},
 
 {id:'E02', t:'Chunking Damage Report', sk:['S06'], ch:3, mins:60, tier:1,
- brief:'You’ll cut one real document in three different ways and count what each cut destroys. There’s no code here, just scissors. The lab on the Chapter 3 page does the counting for you once you have the text.',
+ brief:"Cut Sahaj’s policy into pieces in three ways, and count what each way breaks. There is no code here, only cutting. The lab on the Chapter 3 page does the counting once you have the text.",
  deliverable:'A one-page comparison of three cutting strategies, tested against your five questions. For each strategy, include the number of orphans and boundary breaks.',
  steps:['Round 1: cut the document into three giant slabs and ignore its structure. For each question, note how much irrelevant text comes along.',
    'Round 2: cut 15–20 pieces of about 150 words each, cutting mid-sentence wherever the count lands. Count the orphans and the boundary cuts.',
@@ -34,7 +34,7 @@ window.EXERCISES = [
  iterate:'In version 2, apply contextual retrieval. Write a short sentence that places each orphan in context, then re-run the questions.'},
 
 {id:'E03', t:'The k-Sweep', sk:['S12','S15'], ch:6, mins:45, tier:2, needs:'E01',
- brief:'You’ll turn the precision and recall dial on your own ground truth. The result is a table that can end an architecture debate.',
+ brief:"Farah asks how many pieces of the policy the help assistant should read for each question. Answer her with a table, from your own answer key.",
  deliverable:'A table of hits and relevant-fraction at k=1, 3 and 8, plus a shipping recommendation for two different use cases.',
  steps:['Before you run anything, commit to a prediction for the number of hits at k=3.',
    'Grade all ten questions at k=3. Count how many times the correct chunk was found, and how many of the fetched chunks were relevant.',
@@ -50,7 +50,7 @@ window.EXERCISES = [
  iterate:'In version 2, re-run after adding hybrid search. In version 3, re-run after adding reranking. The change each time is your evidence.'},
 
 {id:'E04', t:'Break Your Own Guardrail', sk:['S04','S05','S22'], ch:2, mins:40, tier:1,
- brief:'You’ll make the model invent something on demand, stop it with one sentence, and then defeat your own fix. If you know how strong a guardrail is but not how flimsy it is, you only know half the story.',
+ brief:"Make the model invent a Sahaj policy that does not exist, stop it with one sentence, and then get past your own rule. You then know both how strong such a rule is and how easily it breaks.",
  deliverable:'A short log with three parts: the invented content, the guardrail that stopped it, and the pressure that brought it back.',
  steps:['Invent a believable policy, scheme or standard from your own field. It must not really exist.',
    'Ask the model to summarise its eligibility criteria. Read the answer twice, and notice how you react to it.',
@@ -65,7 +65,7 @@ window.EXERCISES = [
  iterate:'In version 2, repeat the exercise, but this time let the injection arrive from inside a retrieved document instead of from you.'},
 
 {id:'E05', t:'Trifecta Audit of a Real System', sk:['S21','S22'], ch:13, mins:40, tier:2,
- brief:'This is probably the most useful thing you can bring to an AI architecture review. You’ll answer three questions honestly about a system that exists, or is proposed, in your organisation.',
+ brief:"Lakshmi reviews two tools before they go live. Ask the three questions from Chapter 13 about each: the help assistant, and one real system you know at work.",
  deliverable:'A filled-in three-leg table for two systems, one live and one proposed. For any system that scores three, name the architectural change that fixes it.',
  steps:['Pick two real systems. Don’t pick the easy ones.',
    'Leg 1: can the system read anything that isn’t already public?',
@@ -81,9 +81,9 @@ window.EXERCISES = [
  iterate:'Re-run this every quarter. Systems pick up legs over time, and a feature request is usually how the third one arrives.'},
 
 {id:'E06', t:'The Loaded Cost Model', sk:['S01','S26'], ch:15, mins:50, tier:2, needs:'E03',
- brief:'You’ll build the real bill, not the estimate. The ratio between the naive cost and the loaded cost is the most useful number you can carry into a budget conversation.',
+ brief:"The finance director wants the real monthly bill for the help assistant, not the hopeful one. Work out both, and the gap between them.",
  deliverable:'A one-page unit-economics memo with three numbers per configuration, the naive-to-loaded ratio, and the margin line.',
- steps:['Measure the real average input and output tokens across your ten ground-truth questions.',
+ steps:["Measure the real average input and output tokens across your ten answer key questions.",
    'Work out the naive cost per query, and per month at the volume you expect.',
    'Apply the four multipliers: k, retry rate, agent steps and reasoning ratio. Then record the ratio.',
    'Model a cascade, where a cheap model goes first and you escalate if a check fails. Work out both the saving and what it costs in accuracy.',
@@ -97,7 +97,7 @@ window.EXERCISES = [
  iterate:'Re-run this whenever k, the model or the architecture changes. The ratio is the number that drifts without anyone noticing.'},
 
 {id:'E07', t:'Error Analysis and Your Taxonomy', sk:['S14','S11'], ch:14, mins:60, tier:3, needs:'E03',
- brief:'You’ll read twenty real outputs against their sources and write, in your own words, what went wrong. This is reading, not coding, and it may be the best hour you can spend in applied AI.',
+ brief:"Read twenty of the help assistant’s answers against the policy, and write in your own words what went wrong. This is reading, not coding, and few hours in applied AI are better spent.",
  deliverable:'A named failure taxonomy of 4–7 clusters with counts, plus the five cases that would block a release.',
  steps:['Collect 20 outputs across a range of questions. If you can, take them from real traffic.',
    'Read every output against its source. For each failure, write one sentence. Write a sentence, not a category.',
@@ -113,7 +113,7 @@ window.EXERCISES = [
  iterate:'Do this every cycle. The taxonomy is the asset that survives model changes, so keep growing it and pruning it.'},
 
 {id:'E08', t:'The Judge, and Grading the Judge', sk:['S13'], ch:14, mins:50, tier:3, needs:'E07',
- brief:'You’ll build a grader that can keep going long after your evenings run out. Then you’ll do the step almost everyone skips, which is proving that the grader can be trusted.',
+ brief:"There are too many answers for Farah’s team to mark by hand. Build a model that marks one thing for them, and then prove that its marks can be trusted.",
  deliverable:'A judge prompt for a single dimension, a measured agreement figure against your own labels, and a description of where the judge is systematically wrong.',
  steps:['Write the programmatic checks first: is a citation present, was the cited chunk actually retrieved, and does the quote appear word for word in the source?',
    'Write a judge prompt for ONE dimension, groundedness. It must require the judge to quote the unsupported claim.',
@@ -128,23 +128,23 @@ window.EXERCISES = [
  iterate:'Measure agreement again whenever the judge model changes. A judge is a measuring instrument, and instruments drift.'},
 
 {id:'E09', t:'Corpus Reality Audit', sk:['S20','S10'], ch:16, mins:45, tier:2,
- brief:'This is one afternoon of work that can change a cost estimate several times over. Almost no AI proposal in your organisation will contain these two numbers.',
+ brief:"Before the help assistant takes in Sahaj’s older documents, find out what they are made of. This is one afternoon of work, and it can change a cost estimate several times over.",
  deliverable:'Two percentages with the method written down, plus the cell-level extraction error rate on one real table.',
  steps:['Sample 30 documents. Classify each one as clean digital text, a scanned image, or a mix.',
    'Separately, sample 20 questions that people actually ask. Mark how many of them need a table or a figure to answer.',
    'Take one real page that has a table. Extract its text, and read it the way a machine would. Can you rebuild the rows and columns?',
    'Ask the pipeline a question whose answer sits at one specific row-and-column crossing. Record what happens.',
    'If you have a vision model, ask it to transcribe the table, and check every cell by eye. Count the errors.',
-   'List the metadata the corpus needs: version, effective date, status, scope and document type.'],
+   "List the metadata the documents needs: version, effective date, status, scope and document type."],
  rubric:[
-  {c:'The make-up of the corpus is measured', l:['Assumed','Guessed from memory','Sampled','Sampled, with the method recorded so someone else can repeat it']},
+  {c:"The make-up of the documents is measured", l:['Assumed','Guessed from memory','Sampled','Sampled, with the method recorded so someone else can repeat it']},
   {c:'The percentage on the question side is measured', l:['Not measured','Estimated','Sampled','Sampled from real queries, not imagined ones']},
   {c:'The extraction failure is demonstrated', l:['Not attempted','Described','Reproduced','Reproduced, with the specific lost relationship quoted']},
   {c:'An architecture conclusion is drawn', l:['None','Vague','Text, vision or hybrid is chosen','Chosen, with the measured evidence and what it costs']}],
  iterate:'Re-run this whenever you add new document sources. New sources are how clean corpora become dirty.'},
 
 {id:'E10', t:'The Red-Marked Map', sk:['S30','S05'], ch:7, mins:40, tier:3,
- brief:'You’ll draw the whole pipeline from memory, then mark every place where you’ve personally watched it fail. Drawing the boxes is the easy half.',
+ brief:"Draw the help assistant from memory, as Anaya did for Imran, and mark each place where you have seen it fail. The boxes are the easy half.",
  deliverable:'A hand-drawn pipeline with red marks. Each mark carries an evidence line that says what you saw, the chapter, your document and your numbers.',
  steps:['Close everything. Take a blank page, and draw the pipeline from memory, from ingestion to answer.',
    'Next to every arrow, write one line in your own words about what happens there.',
@@ -159,27 +159,27 @@ window.EXERCISES = [
  iterate:'Draw the map again after Part II, and once more after Part III. The three drawings side by side show how far you’ve come.'},
 
 {id:'E11', t:'The System Card', sk:['S23','S25','S24'], ch:17, mins:50, tier:3, needs:'E03',
- brief:'This is the easiest artifact to carry from one team to another. Every section is already in your notebook. The earlier exercises were the research, and this is the write-up.',
+ brief:"Lakshmi wants one page that says what the guard is for and where it fails. Your notebook already holds each part, so this is only the writing up.",
  deliverable:'A one-page system card. The evaluation section holds measured numbers, and the known-limitations section holds specific failures.',
  steps:['Put the system in a tier based on its use case, and write one sentence that justifies the tier.',
    'Write the purpose in two sentences. Then write the out-of-scope list of three to five bullets, which is the most valuable section.',
    'Cover the data: sources, the right to use them, retention and residency.',
-   'Write the evaluation section with your own numbers, at a stated k, on a stated date, against a described ground truth.',
+   "Write the evaluation section with your own numbers, at a stated k, on a stated date, against a described answer key.",
    'Write the known limitations as plain sentences from your red marks, each with its evidence.',
    'Cover oversight: which outputs get reviewed, by whom, seeing what, and with what authority. Then check it against real volume.',
    'Run the deletion drill. Trace one document through all seven stores, and mark the ones you can’t reach.'],
  rubric:[
-  {c:'The evaluation section contains numbers', l:['Adjectives','One number','Numbers with k','Numbers with k, the date, and a description of the ground truth']},
+  {c:'The evaluation section contains numbers', l:['Adjectives','One number','Numbers with k',"Numbers with k, the date, and a description of the answer key"]},
   {c:'Known limitations are specific', l:['Generic','Somewhat specific','Specific','Specific, with the evidence behind each']},
   {c:'Oversight can really be carried out', l:['“A human reviews”','A named reviewer','Volume checked','Volume checked, the reviewer sees the evidence, and their authority is stated']},
   {c:'The deletion drill is completed', l:['Not done','Partly done','All seven stores traced','Traced, with the gaps named and the fix costed']}],
  iterate:'Update it on every model change. A system card with an old evaluation date is worse than none, because it claims to be current when it isn’t.'},
 
 {id:'E12', t:'The AI PRD', sk:['S28','S30','S26'], ch:18, mins:90, tier:4, needs:'E11',
- brief:'This is the capstone. It’s a job of assembling, not writing, because every section draws on an artifact you already made.',
+ brief:"Bring your earlier work into one requirements document for the guard. You are putting it together, not writing it from nothing.",
  deliverable:'A complete PRD for one real feature, with eval thresholds as the acceptance criteria.',
  steps:['Write the problem and the user, then the scope and the explicit non-goals, taking them from your system card.',
-   'Write the acceptance criteria as eval thresholds, at a stated k, on a named ground truth.',
+   "Write the acceptance criteria as eval thresholds, at a stated k, on a named answer key.",
    'Add the regression suite, which is the five blocking cases from your taxonomy.',
    'Add the security posture: your trifecta audit and the leg you broke.',
    'Add the unit economics: cost per query, p50, p95 and the margin line.',
@@ -195,7 +195,7 @@ window.EXERCISES = [
  iterate:'The PRD is a living document. Give it a new version for each model change and each new failure cluster.'},
 
 {id:'E13', t:'Explain It Upward — Five Sentences', sk:['S29'], ch:7, mins:25, tier:2,
- brief:'Here is the test. Can a senior person who isn’t technical repeat your explanation accurately to someone else, without you in the room?',
+ brief:"Explain the help assistant to Sahaj’s finance director in five sentences. The test is whether they can repeat it to someone else when you are not there.",
  deliverable:'Five sentences with no jargon that describe the full pipeline. Read them aloud once.',
  steps:['Write the pipeline in five sentences. Use no technical term, except for its name at the very end.',
    'Strike out every word your listener couldn’t define, and rewrite.',
@@ -210,17 +210,17 @@ window.EXERCISES = [
  iterate:'Do it again after Part II and after Part III, with the larger system. The difficulty rises, but the standard stays the same.'},
 
 {id:'E14', t:'Vendor Evaluation, Run For Real', sk:['S27','S30'], ch:15, mins:70, tier:4, needs:'E01',
- brief:'Take an actual vendor, or an internal proposal, and run it against your own ground truth instead of against their demo.',
+ brief:"Two people from VaultLeaf have just shown Sahaj a good demo. Take their place in your own work: choose a real vendor, or an internal proposal, and run it against your answer key instead of their demo.",
  deliverable:'A recommendation memo that covers what you asked, what they showed, what you measured, and the decision.',
  steps:['List their claims word for word. Pull the matching questions from the Vendor Deck.',
-   'Ask them to measure on YOUR ground truth at a stated k, including your unanswerable questions.',
+   "Ask them to measure on YOUR answer key at a stated k, including your unanswerable questions.",
    'Ask the cost questions: k, calls per request the user can see, retries, reasoning tokens, whether results are cached, and p95.',
    'Ask the governance questions: who the subprocessors are, where data is stored, whether our data trains their models, and how much notice they give before retiring a model.',
    'Ask the security question: what their threat model is, what capture rate they measured on adaptive attacks, and which controls still hold after a successful injection.',
    'Write the recommendation, and include a “what this does not cover” section.'],
  rubric:[
   {c:'Claims are turned into testable questions', l:['Claims accepted as given','Some questioned','Most converted','All converted, with the evidence each would need']},
-  {c:'Measurement is done on your data', l:['Their demo only','Their benchmark','Your questions','Your ground truth at a stated k, including unanswerable questions']},
+  {c:'Measurement is done on your data', l:['Their demo only','Their benchmark','Your questions',"Your answer key at a stated k, including unanswerable questions"]},
   {c:'Cost and governance are covered', l:['Neither','One','Both','Both, in writing, including the deprecation notice period']},
   {c:'The recommendation is honest about its limits', l:['No limits section','Brief','Present','Present, and specific about what was not tested']}],
  iterate:'Keep the memo. When the vendor ships a new version, re-run the same measurements. That comparison gives you leverage.'}
@@ -231,7 +231,7 @@ window.PROCESSES = [
  metric:'Hits at the stated k, precision, and the number of blocking-case failures',
  phases:[
   {n:'Prepare', s:[
-   ['Refresh the ground truth from recent real traffic','Sample 5–10 real queries and add them in. Retire any questions that no longer look like what arrives.'],
+   ["Refresh the answer key from recent real traffic",'Sample 5–10 real queries and add them in. Retire any questions that no longer look like what arrives.'],
    ['Commit your predictions','Write down the hits and precision you expect before you run anything. This is your calibration entry.'],
    ['Confirm the configuration under test','Note the model version, k, prompt version and retrieval method. A number without its configuration is not a result.']]},
   {n:'Measure', s:[
@@ -251,7 +251,7 @@ window.PROCESSES = [
    ['Record the cycle','Write down what changed, what moved and what didn’t.']]}]},
 
 {id:'P02', n:'New Corpus Onboarding', cad:'Per data source', why:'Most document-AI projects fail upstream, in places nobody measures. This sequence catches the problem before indexing, while fixing it is still cheap.',
- metric:'Percentage of the corpus that is clean text; percentage of answers that need tables; how complete the metadata is',
+ metric:"Percentage of the documents that is clean text; percentage of answers that need tables; how complete the metadata is",
  phases:[
   {n:'Audit before ingesting', s:[
    ['Sample 30 documents and classify them','Call each one clean digital text, a scanned image, or a mix.'],
@@ -269,20 +269,20 @@ window.PROCESSES = [
    ['Embed with the correct input_type','Mark passages as passage. If you get this wrong, quality drops without any warning.'],
    ['Verify with spot retrieval','Try ten questions whose answers you know, before you declare the index built.']]}]},
 
-{id:'P03', n:'Vendor / Build Decision', cad:'Per proposal', why:'This turns a sales meeting into an evaluation. The measurement happens on your ground truth, or it hasn’t happened.',
+{id:'P03', n:'Vendor / Build Decision', cad:'Per proposal', why:"This turns a sales meeting into an evaluation. The measurement happens on your answer key, or it hasn’t happened.",
  metric:'Claims turned into evidence; the measured difference on your own question set',
  phases:[
   {n:'Before the meeting', s:[
    ['Write down what you would need to see to say yes','Do this first. Otherwise the demo will set the criteria for you.'],
    ['Pull the matching questions from the Vendor Deck','Take one for each claim you expect to hear.'],
-   ['Prepare your ground truth for handover','The measurement must be done on your questions.']]},
+   ["Prepare your answer key for handover",'The measurement must be done on your questions.']]},
   {n:'In the meeting', s:[
    ['Ask which claims are about retrieval and which are about training','“Trained on your documents” almost always means retrieval.'],
    ['Ask for the configuration behind every number','Ask for k, model calls per request, retries, reasoning, and whether results are cached.'],
    ['Ask what still holds after a successful prompt injection','This separates filters from controls straight away.'],
    ['Ask for the deprecation notice period','Vendors often leave this out. It’s an operational emergency that you know about in advance.']]},
   {n:'After', s:[
-   ['Run their system against your ground truth','Include your unanswerable questions.'],
+   ["Run their system against your answer key",'Include your unanswerable questions.'],
    ['Model the loaded cost at your real volume','Their per-query price is a floor, not an estimate.'],
    ['Write the recommendation with a limits section','Call it Findings, not Recommendations, and say what you didn’t test.']]}]},
 
@@ -307,11 +307,11 @@ window.PROCESSES = [
  metric:'Elapsed time; number of metrics that moved outside tolerance',
  phases:[
   {n:'Baseline', s:[
-   ['Re-run the ground truth on the CURRENT model','You need today’s number, not the one from six months ago.'],
+   ["Re-run the answer key on the CURRENT model",'You need today’s number, not the one from six months ago.'],
    ['Record cost and latency on the current model','Note the p50 and the p95.'],
    ['Confirm the regression suite passes on the current model','If it doesn’t, fix that before you migrate anything.']]},
   {n:'Evaluate the candidate', s:[
-   ['Run the same ground truth','Use the same k, the same prompts and the same corpus.'],
+   ["Run the same answer key","Use the same k, the same prompts and the same documents."],
    ['Run the regression suite and the blocking cases','Make no exceptions for “close enough”.'],
    ['Re-test injection resistance','Defences depend on the model, so the capture rate changes when the model does.'],
    ['Re-measure judge agreement','If the judge model changed too, treat it as a new instrument.'],

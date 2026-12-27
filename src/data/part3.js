@@ -556,7 +556,8 @@ window.PART3 = [
     ['p',"The rule covers what people send on purpose. One part of your system also sends text on its own."],
     ['c','Watch out',"Retrieval sends whatever it finds. You may have chosen with care what goes into your document store. Then you built a system that sends three chunks from it with every request. So your choice about the document store is really a choice about every query."],
     ['p',"Ask three questions in order. Does it identify a person? Whose confidential information is it? What does the vendor do with it?"],
-    ['p',"Rules like this one are part of <strong>governance</strong>, the rules for who may do what with AI. A rule for data is only the first of them. Lakshmi will want to see the rest before she lets anyone use the guard."]
+    ['p',"Rules like this one are part of <strong>governance</strong>, the rules for who may do what with AI. A rule for data is only the first of them. Lakshmi will want to see the rest before she lets anyone use the guard."],
+    ["c", "If you want a governance certificate", "This chapter covers what the law asks of data. For more depth, start with Domain II of <a href=\"#/aigp\">AIGP exam prep</a>, which covers privacy law."]
   ],
   capstone:{
     title:'Write the rule for what the tool may send to an outside provider',
@@ -740,7 +741,8 @@ window.PART3 = [
     ["p", "Each names dangerous abilities the maker tests for, such as real help with a cyber attack or a weapon, and the safeguards that must be in place before a model with those abilities is released. They are the makers’ own promises, not laws, and they are rewritten from time to time."],
     ["key", "For a buyer, a frontier safety framework is evidence, not a guarantee. File the version you read, with its date, next to the vendor’s data terms, and ask which version the model you use was tested under."],
     ["c", "Last verified: December 2026", "Anthropic’s Responsible Scaling Policy, OpenAI’s Preparedness Framework and Google DeepMind’s Frontier Safety Framework are each published on the maker’s own website, with a version history."],
-    ['p',"The guard now has a risk tier, a system card, a deletion list, a review that can really happen, and a vendor file. Each new paper repeats some facts from the others, and your oldest document, the one that says what the guard should do, repeats almost none of them."]
+    ['p',"The guard now has a risk tier, a system card, a deletion list, a review that can really happen, and a vendor file. Each new paper repeats some facts from the others, and your oldest document, the one that says what the guard should do, repeats almost none of them."],
+    ["c", "If you want a governance certificate", "Risk tiers, system cards and human oversight are also the core of the AIGP exam for AI governance professionals. <a href=\"#/aigp\">AIGP exam prep</a> has lessons, practice questions and a timed mock exam."]
   ],
 },
 {

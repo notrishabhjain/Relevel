@@ -24,6 +24,7 @@ import { loadBook } from '../book/build.mjs';
 import { WEEKS, STEPS, START, COUNTS, EXP_WEEKS, MONTHS } from '../src/data/route.mjs';
 import { TOPICS, TRY_TOPIC, DELIVERY_TOPIC, BEFORE, UI } from './data.mjs';
 import { WHATSNEW, sectionsOf, sectionId } from '../src/data/whatsnew.mjs';
+import { THREAD } from '../src/data/thread.mjs';
 import { CSS as PLAN_CSS } from '../plan/build.mjs';
 
 const HERE = p.dirname(fileURLToPath(import.meta.url));
@@ -165,6 +166,7 @@ export function model(root, C) {
         const st = STEPS.filter(s => s.kind === 'chapter' && s.ch === c.id);
         const mins = st.reduce((a, s) => a + (s.mins || 0), 0);
         return { id: c.id, num: String(c.num), title: c.title, titleHi: H[c.title] || c.title, mins, full: c.minutes,
+          here: THREAD[c.id] ? THREAD[c.id].here : '', hereHi: THREAD[c.id] ? H[THREAD[c.id].here] || THREAD[c.id].here : '',
           steps: st.map(s => s.id), hands: (c.story || []).filter(b => Array.isArray(b) && b[0] === 'do').length,
           fresh: sectionsOf(c.id).map(s => ({ id: sectionId(s), head: s.head, headHi: H[s.head] || s.head, do: s.do, doHi: H[s.do] || s.do })),
           cap: c.capstone && c.capstone.title ? { en: c.capstone.title, hi: H[c.capstone.title] || c.capstone.title } : null };
@@ -280,6 +282,7 @@ function render(M, lang) {
     if (c.cap) sub.push(`${L.capstone}: ${esc(pick(c.cap.en, c.cap.hi))}`);
     return `<li class="it k-chapter" data-k="chapter" data-ch="${c.id}" data-steps="${c.steps.join(' ')}">${status}<span class="ib">${chip('chapter')}` +
       `<a href="${base}app/#/ch/${c.id}"><b>${esc(c.num)}</b> ${esc(pick(c.title, c.titleHi))}</a> <span class="sm">${meta.join(' · ')}</span>` +
+      (c.here ? `<span class="sw">${esc(plain(pick(c.here, c.hereHi)))}</span>` : '') +
       (sub.length ? `<span class="sw">${sub.join(' · ')}</span>` : '') +
       ((c.fresh || []).length ? `<span class="wsnew"><b class="wsnh">${esc(L.fresh)}</b>` + c.fresh.map(x => `<span class="wsni"><span class="box" aria-hidden="true"></span><a href="${base}app/#/ch/${c.id}#${x.id}"><b>${esc(pick(x.head, x.headHi))}</b></a> ${esc(pick(x.do, x.doHi))}</span>`).join('') + `</span>` : '') + `</span></li>`;
   };

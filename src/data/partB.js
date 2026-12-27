@@ -58,7 +58,8 @@ window.PART7 = [
   story:[
     ['c','On your route',"First, go through it quickly, in about twenty minutes: read it and answer the boxes. The project task at the end can wait until later."],
     ['c','Before you start',"The first pass takes about twenty minutes. In full, this chapter takes about twelve hours, over several sittings. Keep your market sizing from A4 and your cost numbers from Chapter 15 open. For the full version you also interview five people who might buy."],
-    ['p',"In the story, Mr. Menon, who runs technology for a lending partner, stops Anaya on the stairs and asks, “What would the guard cost me?” She can answer “does it work?” with a number, and she has none for this. Neither do you. This chapter gets you one, in five steps that end in a recommendation. The story prices the guard. Here each step is worked once on Theme Finder, in rupees, and then you do it for the guard."],
+    ['p',"In the story, Mr. Menon, who runs technology for a lending partner, stops Anaya on the stairs and asks, “What would the guard cost me?” She can answer “does it work?” with a number, and she has none for this. Neither do you. This chapter gets you one, in five steps that end in a recommendation."],
+    ['p',"The story prices the guard. Here each step is worked once on Theme Finder, in rupees, and then you do it for the guard."],
 
     ['h','Idea 1: Value and willingness to pay'],
     ['p',"Start with why anyone would pay at all. They pay because it does a job better or cheaper than what they do today. So the top of the price comes from that alternative, not from your costs. Your costs only set the bottom."],
@@ -881,7 +882,8 @@ window.PART7 = [
     ['c','On your route',"First, go through it quickly, in about twenty minutes: read it and answer the boxes. The project task at the end can wait until later."],
     ['c','Before you start',"The first pass takes about twenty minutes. In full, this chapter takes about twelve hours. Collect ten job descriptions for roles you would apply for. Keep your repository and the results from B6 ready. Find a friend or peer who can run mock interviews with you."],
 
-    ['p',"In the story, Rhea phones Anaya on a Sunday. You have met Rhea as the lead of the government portal. That contract has ended. She has also built a tool of her own that ten ward offices use, and has shown it to nobody who could give her a job. You may be in the same place. You have a problem, evidence, a live product and a government checklist, and an employer has seen none of it."],
+    ['p',"In the story, Rhea phones Anaya on a Sunday. You have met Rhea as the lead of the government portal. That contract has ended. She has also built a tool of her own that ten ward offices use, and has shown it to nobody who could give her a job."],
+    ['p',"You may be in the same place. You have a problem, evidence, a live product and a government checklist, and an employer has seen none of it."],
     ['p',"This chapter turns that work into proof. You start with the question you are most likely to face. Then you choose the right roles, write about your work, and practise the kinds of interview you will meet."],
 
     ['h','The objection you will meet'],

@@ -54,6 +54,16 @@ if (IS_HI) {
   for (const k of ['preface', 'afterword']) if (!!E[k] !== !!B[k]) fail(`the Hinglish edition ${B[k] ? 'has' : 'lacks'} the ${k}; the English one ${E[k] ? 'has' : 'lacks'} it`);
 }
 
+/* ---- stories that changed their number: the new file exists, the old one is gone, and the old address is sent on ---- */
+{ const { MOVED } = await import('../src/data/moved.mjs');
+  const files = new Set(B.chapters.map(c => c.file)), red = JSON.parse(fs.readFileSync(p.join(R, 'vercel.json'), 'utf8')).redirects;
+  for (const [a, b] of Object.entries(MOVED)) {
+    if (!files.has(b)) fail(`src/data/moved.mjs sends ${a} to ${b}, which is not a story`);
+    if (files.has(a)) fail(`src/data/moved.mjs says ${a} has moved, but it is still a story`);
+    const dir = IS_HI ? '/book/hi/' : '/book/';
+    if (!red.some(r => r.source === dir + a && r.destination === dir + b)) fail(`vercel.json does not send ${dir + a} to ${dir + b}`);
+  } }
+
 /* ---- coverage and order against the course ---- */
 const courseIds = new Set(C.chapters.map(c => c.id));
 const home = new Map();

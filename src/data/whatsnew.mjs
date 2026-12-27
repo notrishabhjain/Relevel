@@ -36,6 +36,9 @@ export const WHATSNEW = {
     { ch: 'ch19pm', head: 'Challenge your own spec before anyone else does', skill: 'S28', do: 'Attack your spec on the five lines and move the biggest risk to page one.' },
   ],
   tools: [
+    { title: 'The stories are now in the order you read them', body: 'The state department asks for the guard in Story 31, and Rhea’s job search is the last story. Your ticks moved with them.', cta: 'Open the book', href: '/book/' },
+    { title: 'AIGP exam prep', body: 'Lessons, 219 practice questions and a timed mock exam for the AI governance certificate. Chapters 16.5, 17 and 31 lead into it.', cta: 'Open AIGP prep', href: '#/aigp' },
+    { title: 'Questions that test you properly', body: 'Options come in a new order each time, and a long answer is no longer the right one. Most questions are now about Sahaj.', cta: 'Try a practice question', href: '#/practice' },
     { title: 'A certificate that checks itself', body: 'It needs skills you proved, the exit test and your published capstone. It carries a QR code that an employer can scan.', cta: 'See the certificate', href: '#/certificate' },
     { title: 'Achievements', body: 'Your level, your badges and what is left for each. Points come only from real work.', cta: 'Open achievements', href: '#/rewards' },
     { title: 'Just 5 minutes', body: 'A small timer that opens your next step. In the Android app, a quiet card keeps it in your notifications.', cta: 'Open Focus', href: '#/focus' },
