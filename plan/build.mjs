@@ -571,6 +571,9 @@ function buildOne(root, outDir, hi, hing) {
   const enCur = fs.readFileSync(p.join(root, 'plan/curriculum.md'), 'utf8');
   const enPart = (a, b) => { const i = enCur.indexOf(a), j = b ? enCur.indexOf(b, i) : enCur.length; if (i < 0 || j < 0) throw new Error('plan: no "' + a + '" in curriculum.md'); return enCur.slice(i, j).trim(); };
   for (const t of TABS) text[t.md] = fs.readFileSync(p.join(src, t.md), 'utf8').replace(/\{\{weeks\}\}/g, String(COUNTS.weeks))
+    /* {{h:19-23}}: the lightest and the heaviest of those weeks, in quarter hours, from the route */
+    .replace(/\{\{h:(\d+)-(\d+)\}\}/g, (m, a, b) => { const q = x => { const n = Math.round(x / 15), w = Math.floor(n / 4); return (w || !(n % 4) ? w : '') + ['', '¼', '½', '¾'][n % 4]; };
+      const t = WEEKS.filter(w => w.n >= +a && w.n <= +b).map(w => w.mins), lo = q(Math.min(...t)), hi = q(Math.max(...t)); return lo === hi ? lo : lo + '–' + hi; })
     .replace(/\{\{hours\}\}/g, String(R_.full.hours.avg)).replace(/\{\{hoursMax\}\}/g, String(R_.full.hours.max))
     .replace(/\{\{xweeks\}\}/g, String(EXP_WEEKS.length)).replace(/\{\{xhours\}\}/g, String(R_.experienced.hours.avg))
     .replace(/\{\{withC\}\}/g, String(R_.full.withTrackCWeeks))

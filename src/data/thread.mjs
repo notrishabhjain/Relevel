@@ -21,7 +21,7 @@ export const WORLD = {
   parts: [
     ['The help assistant', 'It answers customers from Sahaj’s own policy documents, such as the late-fee rules. You take it apart to learn how AI products find facts and use them.'],
     ['Bharat Privacy Guard', 'It hides Aadhaar numbers, PANs and other private details before a message goes anywhere else. This is your project. Every project task adds one piece to it.'],
-    ['Theme Finder', 'Once a week it reads the cleaned messages and tells Farah, the support lead, what customers complain about most. It is the second example, used when a method needs to be seen twice.']
+    ['Theme Finder', 'Once a week it reads the cleaned messages and tells Farah, the support lead, what customers complain about most. It is the second example, used when a method needs to be seen twice. In the business chapters, Sahaj asks whether other companies would pay for it too.']
   ],
   path: ['A customer types a message', 'The guard hides private details', 'The help assistant finds the policy and answers', 'The cleaned chat is saved', 'Theme Finder reports the week’s complaints'],
   why: 'So a chapter about search or about pricing is never a new subject. It is about one step on this path.'

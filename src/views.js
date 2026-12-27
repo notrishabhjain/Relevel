@@ -274,20 +274,25 @@ function questionCard(it, o){
 
   let response=null, conf=null, lv0=null;   // lv0: the earned level before this answer
   const body=h('div',{class:'qbody'});
+  /* The options come in a new order each time, so a place on the list is never a
+     clue. Each button carries the option's own number in data-i, and answers are
+     kept and marked by that number, not by where it was shown. */
+  const mixed=()=>{ const a=it.opts.map((op,i)=>[op,i]); for(let k=a.length-1;k>0;k--){ const j=Math.floor(Math.random()*(k+1)); [a[k],a[j]]=[a[j],a[k]]; } return a; };
+  const at=x=>+x.dataset.i;
 
   if(it.type==='mcq'){
-    it.opts.forEach((op,i)=>{
-      const b=h('button',{class:'opt',onclick:()=>{response=i;
+    mixed().forEach(([op,i],n)=>{
+      const b=h('button',{class:'opt','data-i':i,onclick:()=>{response=i;
         [...body.querySelectorAll('.opt')].forEach(x=>x.classList.remove('sel'));
         b.classList.add('sel'); enable();}},
-        [h('span',{class:'ok',text:String.fromCharCode(65+i)}),h('span',{html:TR(op)})]);
+        [h('span',{class:'ok',text:String.fromCharCode(65+n)}),h('span',{html:TR(op)})]);
       body.appendChild(b);
     });
   } else if(it.type==='multi'){
     response=[];
     card.appendChild(h('p',{class:'qhint',text:'Select all that apply.'}));
-    it.opts.forEach((op,i)=>{
-      const b=h('button',{class:'opt',onclick:()=>{
+    mixed().forEach(([op,i])=>{
+      const b=h('button',{class:'opt','data-i':i,onclick:()=>{
         const p=response.indexOf(i);
         if(p<0){response.push(i);b.classList.add('sel');}else{response.splice(p,1);b.classList.remove('sel');}
         enable();}},[h('span',{class:'ok',text:'✓'}),h('span',{html:TR(op)})]);
@@ -302,8 +307,8 @@ function questionCard(it, o){
     response=[];
     card.appendChild(h('p',{class:'qhint',text:'Click in order, highest first.'}));
     const pool=h('div',{class:'orderpool'});
-    it.opts.forEach((op,i)=>{
-      const b=h('button',{class:'opt',onclick:()=>{
+    mixed().forEach(([op,i])=>{
+      const b=h('button',{class:'opt','data-i':i,onclick:()=>{
         if(response.includes(i))return;
         response.push(i); b.classList.add('sel');
         b.querySelector('.ok').textContent=response.length; enable();}},
@@ -364,13 +369,13 @@ function questionCard(it, o){
     const ok=eng.submit(st,it,response,conf,ms,null);
     save();
     const opts=[...card.querySelectorAll('.opt')];
-    if(it.type==='mcq') opts.forEach((x,i)=>{
+    if(it.type==='mcq') opts.forEach(x=>{ const i=at(x);
       if(i===it.ans)x.classList.add('right');
       else if(i===response)x.classList.add('wrong');});
-    if(it.type==='multi') opts.forEach((x,i)=>{
+    if(it.type==='multi') opts.forEach(x=>{ const i=at(x);
       if(it.ans.includes(i))x.classList.add('right');
       else if(response.includes(i))x.classList.add('wrong');});
-    if(it.type==='order') opts.forEach((x,i)=>{
+    if(it.type==='order') opts.forEach(x=>{ const i=at(x);
       x.querySelector('.ok').textContent=it.ans.indexOf(i)+1;
       x.classList.add(response[it.ans.indexOf(i)]===i?'right':'wrong');});
     if(o.onAnswered)o.onAnswered(ok,it,conf);

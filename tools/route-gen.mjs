@@ -283,7 +283,7 @@ if (missing.length || dup.length || bmiss.length) throw new Error('coverage: mis
 
 const MONTHS = [
   { n: 1, name: 'Month 1: The problem and the plan', from: 1, to: 4,
-    goal: 'One hour to one and a half hours a week. The book’s first seven stories, each followed straight away by its lesson in the app on a first pass. No code and nothing to install.' },
+    goal: 'One to two hours a week. The book’s first seven stories, each followed straight away by its lesson in the app on a first pass. No code and nothing to install.' },
   { n: 2, name: 'Month 2: Meet the machine', from: 5, to: 9,
     goal: 'What a model is. Tokens on your own text. A model connected. Just enough Python to read the code. Your first call. Instructions. An answer key. And the first jobs: sorting and summarising.' },
   { n: 3, name: 'Month 3: Finding, and your first system', from: 10, to: 13,

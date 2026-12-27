@@ -31,7 +31,7 @@ Har mahina Plan tab par ek review se khatam hota hai. Table ko ek-ek row karke p
 
 ### Hafte ka samay
 
-Route jaan-boojhkar chhota shuru hota hai. Har step ke minute mein chapter ke project task ka chhota version shaamil hai. Mahina 1 mein hafte ke 1 se 1¾ ghante. Mahina 2 mein 1½ se 3 ghante. Mahina 3 do halke hafton se shuru hota hai, lagbhag ek-ek ghante ke, phir lagbhag teen-teen ghante ke do hafte. Mahina 4 mein 2 se 4½ ghante. Mahina 5 mein 3½ se 5½ ghante. Mahina 6 mein 4 se 5½ ghante. Zyaada samay ho to agla step kijiye. Route aapko kabhi nahi rokta. Tareekhein guide hain, judge nahi.
+Route jaan-boojhkar chhota shuru hota hai. Har step ke minute mein chapter ke project task ka chhota version shaamil hai. Hafte ke ghante, mahine ke hisaab se: Mahina 1 mein {{h:1-4}}. Mahina 2 mein {{h:5-9}}. Mahina 3 do halke hafton se shuru hota hai, lagbhag ek-ek ghante ke, phir {{h:12-13}} ghante ke do hafte. Mahina 4 mein {{h:14-18}}. Mahina 5 mein {{h:19-23}}. Mahina 6 mein {{h:24-28}}. Zyaada samay ho to agla step kijiye. Route aapko kabhi nahi rokta. Tareekhein guide hain, judge nahi.
 
 ## Job market ki zameen
 

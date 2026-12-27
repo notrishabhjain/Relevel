@@ -31,7 +31,7 @@ Each month ends with a review on the Plan tab. Read the table one row at a time.
 
 ### Weekly time
 
-The route starts small on purpose. The minutes on each step include the short version of the chapter’s project task. Month 1 is 1 to 1¾ hours a week. Month 2 is 1½ to 3 hours. Month 3 starts with two light weeks of about an hour. Then come two weeks of about three hours. Month 4 is 2 to 4 hours. Month 5 is 3 to 5 hours. The two capstone weeks need about four and a half hours each. No week after Week 21 needs more than about five hours. The last three weeks (the business, the job, interviews) are about four, four and a half, and four hours. If you have more time, go on to the next step. The route never stops you. The dates are a guide, not a judge.
+The route starts small on purpose. The minutes on each step include the short version of the chapter’s project task. Hours a week, month by month: Month 1 is {{h:1-4}}. Month 2 is {{h:5-9}}. Month 3 starts with two light weeks of about an hour, then two weeks of {{h:12-13}}. Month 4 is {{h:14-18}}. Month 5 is {{h:19-23}}. The two capstone weeks need {{h:24-25}}. The last three weeks (the business, the job, interviews) need {{h:26-28}}. If you have more time, go on to the next step. The route never stops you. The dates are a guide, not a judge.
 
 ## Job-market grounding
 
@@ -151,7 +151,7 @@ Each table lists the weeks of one month. The weeks themselves, with every step, 
 
 ### Month 1: The problem and the plan (weeks 1–4) {#m1}
 
-You read the book from its first page. It tells of a product manager in Pune. He finds identity numbers in a week of customer chats. He must decide if that is worth a year of work. Each book chapter comes with its playbook chapter, A1 to A7, in the same week, on a first pass. You read the method and answer its boxes while the story is fresh. There is no code and nothing to install. By the end you have a problem, its users, its market, a plan and a short spec. All of it is for the project you will build.
+You read the book from its first page. It tells of a product manager in Pune. She finds identity numbers in a week of customer chats. She must decide if that is worth a year of work. Each book chapter comes with its playbook chapter, A1 to A7, in the same week, on a first pass. You read the method and answer its boxes while the story is fresh. There is no code and nothing to install. By the end you have a problem, its users, its market, a plan and a short spec. All of it is for the project you will build.
 
 <!-- weeklinks 1-4 -->
 

@@ -258,10 +258,14 @@ function trailInfo(st){
   { const nw=window.WN?window.WN.of(c.id):[]; if(nw.length) o.fresh=nw.map(s=>({h:T(s.head),d:T(s.do),href:'#/ch/'+c.id+'#'+window.WN.id(s)})); }
   const f=((window.FIGPLACE||{})[c.id]||[])[0]; if(f) o.fig=f[0];
   const all=(window.ENG&&window.ENG.ITEMS)||[], ids=(c.story||[]).filter(b=>Array.isArray(b)&&b[0]==='q').flatMap(b=>b.slice(1).flat());
+  /* the same question keeps the same order all day, so a redraw does not move the options */
+  const mix=z=>{ let n=+new Date().toISOString().slice(0,10).replace(/-/g,''); for(const ch of z.q) n=(n*31+ch.charCodeAt(0))>>>0;
+    const a=z.opts.map((x,i)=>[x,i]); for(let k=a.length-1;k>0;k--){ n=(n*1103515245+12345)>>>0; const j=(n>>>8)%(k+1); [a[k],a[j]]=[a[j],a[k]]; }
+    return Object.assign(z,{opts:a.map(x=>x[0]),a:a.findIndex(x=>x[1]===z.a)}); };
   const mcq=ids.map(id=>all.find(i=>i.id===id)).filter(i=>i&&i.type==='mcq'&&typeof i.ans==='number'&&Array.isArray(i.opts)).sort((x,y)=>x.diff-y.diff);
   const sc=c.selfcheck&&(c.selfcheck.items||[])[0];
-  if(mcq.length) o.quiz={q:T(mcq[0].stem),opts:mcq[0].opts.map(x=>T(x)),a:mcq[0].ans,why:T(mcq[0].why)};
-  else if(sc&&Array.isArray(sc.opts)&&typeof sc.a==='number') o.quiz={q:T(sc.q),opts:sc.opts.map(x=>T(x)),a:sc.a,why:T(sc.why)};
+  if(mcq.length) o.quiz=mix({q:T(mcq[0].stem),opts:mcq[0].opts.map(x=>T(x)),a:mcq[0].ans,why:T(mcq[0].why)});
+  else if(sc&&Array.isArray(sc.opts)&&typeof sc.a==='number') o.quiz=mix({q:T(sc.q),opts:sc.opts.map(x=>T(x)),a:sc.a,why:T(sc.why)});
   else { const pb=(c.story||[]).find(b=>Array.isArray(b)&&b[0]==='pred'); if(pb&&pb[1]&&pb[1].ask) o.pred={ask:T(pb[1].ask),reveal:T(pb[1].reveal)}; }
   return o;
 }

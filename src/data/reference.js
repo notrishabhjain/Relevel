@@ -641,7 +641,7 @@ window.APPENDIX = {
     ["ISO", "ISO/IEC 42001:2023, AI management system (certifiable)", "https://www.iso.org/standard/42001", "November 2026"],
     ["ISO", "ISO/IEC 42005:2025, AI system impact assessment (guidance)", "https://www.iso.org/standard/42005", "November 2026"],
     ["OWASP", "Top 10 for Agentic Applications (December 2025), ASI01 to ASI10", "https://genai.owasp.org/top-10-for-agentic-applications-2026/", "November 2026"],
-    ["FinOps Foundation", "FOCUS billing specification: version 1.4 is current; 1.5, with AI token support, is planned", "https://focus.finops.org/focus-specification/", "November 2026"],
+    ["FinOps Foundation", "FOCUS billing specification: version 1.5 is current, with columns for AI models and tokens", "https://focus.finops.org/focus-specification/", "November 2026"],
     ["Anthropic", "Demystifying evals for AI agents: pass@k, pass^k and saturation", "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents", "November 2026"],
     ["Yao and others (2024)", "τ-bench, the paper that introduced pass^k", "https://arxiv.org/abs/2406.12045", "November 2026"],
     ["NVIDIA", "NIM benchmarking metrics: TTFT and inter-token latency", "https://docs.nvidia.com/nim/benchmarking/llm/latest/metrics.html", "November 2026"],
