@@ -10,7 +10,7 @@
 (function () {
   'use strict';
   if (!/AIFZApp\//.test(navigator.userAgent || '') || window.__aifzApi) return;
-  var BASE = 'https://aifromzero.vercel.app', TOKEN = 'aifz.token';
+  var BASE = 'https://ai.itsrj.in', TOKEN = 'aifz.token';
   if (BASE.indexOf('__') >= 0) return;                 // not built with an address: leave fetch alone
   window.__aifzApi = true;
   window.AIFZ_SITE = BASE;

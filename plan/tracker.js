@@ -37,7 +37,7 @@
   /* ---------- tabs and anchors ---------- */
   var TABS = { plan: 1, build: 1, curriculum: 1 };
   function activate(tab) {
-    $$('[data-tab]').forEach(function (p) { p.classList.toggle('on', p.getAttribute('data-tab') === tab); });
+    $$('[data-tab]').forEach(function (p) { var on = p.getAttribute('data-tab') === tab; p.classList.toggle('on', on); p.hidden = !on; });
     $$('header.bar a[data-go]').forEach(function (a) {
       if (a.getAttribute('data-go') === tab) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     });
@@ -53,6 +53,7 @@
     }
     activate(tab);
     if (el) {
+      var own = el.querySelector(':scope > details'); if (own) own.open = true;
       for (var d = el.closest('details'); d; d = d.parentElement && d.parentElement.closest('details')) d.open = true;
       el.scrollIntoView();
       el.classList.add('flash');
@@ -384,5 +385,7 @@
     if (c >= +m.getAttribute('data-from') && c <= +m.getAttribute('data-to')) m.open = true;
   });
   if (cm && !$('details.month[open]')) cm.open = true;
+  /* the week you are on is the one that is open */
+  if (!location.hash || TABS[location.hash.slice(1)]) { var wk0 = $('#w' + Math.min(summary().at, WEEKS) + ' > details'); if (wk0) wk0.open = true; }
   startSync();
 })();

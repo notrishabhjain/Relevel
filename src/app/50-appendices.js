@@ -23,16 +23,16 @@ function pageAppendix(){
   doors.appendChild(h('a',{class:'card door',href:'#/evidence'},[
     h('div',{class:'eyebrow'},[h('span',{text:T('Appendices A and B')})]),
     h('h3',{text:T('The evidence pack')}),
-    h('p',{class:'dim',style:'font-size:.85rem',
+    h('p',{class:'dim',style:'font-size:var(--rj-t-s)',
       html:T('The course in 10 blocks, and the twenty-nine artifacts you finish holding, each linked to the chapter that makes it.')}),
-    h('span',{class:'mono dim',style:'font-size:.75rem',
+    h('span',{class:'mono dim',style:'font-size:var(--rj-t-s)',
       text:artsDone+' / '+(A.artifacts||[]).length+' '+T('finished')})]));
   doors.appendChild(h('a',{class:'card door',href:'#/templates'},[
     h('div',{class:'eyebrow'},[h('span',{text:T('Appendix C')})]),
     h('h3',{text:T('The workbench')}),
-    h('p',{class:'dim',style:'font-size:.85rem',
+    h('p',{class:'dim',style:'font-size:var(--rj-t-s)',
       html:T('{n} reusable templates — experiment records, failure findings, decision records, the AI PRD, and the Track C delivery forms — as forms you fill and export.').replace('{n}',(A.templates||[]).length)}),
-    h('span',{class:'mono dim',style:'font-size:.75rem',
+    h('span',{class:'mono dim',style:'font-size:var(--rj-t-s)',
       text:tplCount+' '+T(tplCount===1?'copy started':'copies started')})]));
   w.appendChild(doors);
 
@@ -71,7 +71,7 @@ function pageAppendix(){
      the short list first, because that is the one somebody needs on a Tuesday. */
   const secD=h('section',{class:'part'});
   secD.appendChild(sectionHead('D',T('The question bank')));
-  secD.appendChild(h('p',{class:'prose',style:'font-size:1rem',
+  secD.appendChild(h('p',{class:'prose',style:'font-size:var(--rj-t-m)',
     html:T('Fifteen for a live review, thirty-one to study against. You do not need all of them every time — but any one that cannot be answered is a finding, and several of these have stopped systems that demonstrated beautifully.')}));
   secD.appendChild(h('h3',{class:'subh',text:T('The short list, for a design review')}));
   secD.appendChild(h('ol',{class:'num'},(A.review||[]).map(q=>h('li',{text:T(q)}))));
@@ -84,13 +84,13 @@ function pageAppendix(){
 
   const secE=h('section',{class:'part'});
   secE.appendChild(sectionHead('E',T('Current reference points')));
-  secE.appendChild(h('p',{class:'prose',style:'font-size:1rem',
+  secE.appendChild(h('p',{class:'prose',style:'font-size:var(--rj-t-m)',
     html:T('Where the applied chapters came from. Treat this as a living set rather than a bibliography, and use the current official documentation when you run a provider- or protocol-specific lab — model names, pricing, context limits, protocol versions and free-tier terms all move faster than a book does.')}));
   secE.appendChild(h('div',{class:'marks'},(A.sources||[]).map(([who,what,url,ver])=>
     h('div',{class:'mark'},[
       h('span',{class:'mt'},[h('strong',{text:T(who)}),
-        h('div',{class:'dim',style:'font-size:.8rem;margin-top:.2rem',text:T(what)}),
-        ver?h('div',{class:'dim verified',style:'font-size:.75rem;margin-top:.15rem',text:T('Last verified')+': '+ver}):null]),
+        h('div',{class:'dim',style:'font-size:var(--rj-t-s);margin-top:.2rem',text:T(what)}),
+        ver?h('div',{class:'dim verified',style:'font-size:var(--rj-t-s);margin-top:.15rem',text:T('Last verified')+': '+ver}):null]),
       h('a',{class:'chip',href:url,target:'_blank',rel:'noopener noreferrer',text:'open ↗'})]))));
   secE.appendChild(h('div',{class:'callout',style:'margin-top:1.2rem'},[
     h('span',{class:'lbl',text:T('Before you cite any of this')}),
@@ -99,7 +99,7 @@ function pageAppendix(){
 
   const secF=h('section',{class:'part'});
   secF.appendChild(sectionHead('F',T('The parking lot')));
-  secF.appendChild(h('p',{class:'prose',style:'font-size:1rem',
+  secF.appendChild(h('p',{class:'prose',style:'font-size:var(--rj-t-m)',
     html:T('Appendix F lives on the <a href="#/later">Not yet</a> page with everything else you have deliberately parked, because splitting one parking lot across two pages defeats the purpose of having one. The rule there is the rule here: a topic stays parked until the thing you are building has a measurable reason to need it.')}));
   w.appendChild(secF);
   return w;
@@ -118,7 +118,7 @@ function pageGlossary(){
      about (rules, standards, serving and cost numbers), tagged 'dg' as the
      glossary's fourth field. The drill can run on these alone. */
   const isDG=g=>g[3]==='dg'||(Array.isArray(g[3])&&g[3].includes('dg'));
-  let onlyDG=false;
+  let onlyDG=false, letter='A';
   const dg=h('button',{type:'button',class:'sm dgonly',onclick:()=>{onlyDG=!onlyDG;dg.classList.toggle('on',onlyDG);render();}},
     T('Delivery & Governance only')+' ('+window.GLOSSARY.filter(isDG).length+')');
   const body=h('div');
@@ -139,7 +139,7 @@ function pageGlossary(){
       items.forEach(([t,d,ch])=>{
         const key=t;
         const ans=h('div',{class:'ans',style:'display:none'},[
-          h('div',{html:T(d)}),h('div',{class:'dim',style:'margin-top:.4rem;font-size:.82rem',
+          h('div',{html:T(d)}),h('div',{class:'dim',style:'margin-top:.4rem;font-size:var(--rj-t-s)',
             text:'Built in Chapter '+ch})]);
         const btns=h('div',{class:'grade',style:'display:none'},[
           h('span',{text:'did you have it?'}),
@@ -156,10 +156,18 @@ function pageGlossary(){
         body.appendChild(det);
       });
     } else {
-      const t=h('table');
+      /* one letter at a time; a search looks through all of them */
+      const first=g=>{ const c=g[0][0].toUpperCase(); return /[A-Z]/.test(c)?c:'#'; };
+      const letters=[...new Set(items.map(first))].sort();
+      if(!f&&letters.length>1){
+        if(!letters.includes(letter)) letter=letters[letters[0]==='#'?1:0];
+        body.appendChild(h('div',{class:'gletters',role:'group','aria-label':T('Terms by first letter')},letters.map(l=>h('button',{type:'button','aria-pressed':String(l===letter),'aria-label':l==='#'?T('Terms that start with a number'):l,onclick:()=>{ letter=l; render(); const b=body.querySelector('[aria-pressed=true]'); if(b) b.focus(); }},l==='#'?'0\u20139':l))));
+      }
+      const show=!f&&letters.length>1?items.filter(g=>first(g)===letter):items;
+      const t=h('table',{class:'gtable'});
       t.appendChild(h('thead',{},h('tr',{},[h('th',{text:'Term'}),h('th',{text:'Plain definition'}),
         h('th',{text:'Built in'})])));
-      t.appendChild(h('tbody',{},items.map(([term,d,ch])=>h('tr',{},[
+      t.appendChild(h('tbody',{},show.map(([term,d,ch])=>h('tr',{},[
         h('td',{},h('strong',{text:term})),h('td',{html:T(d)}),
         h('td',{},h('a',{class:'chip',href:chHref(ch)||'#/map',text:'Ch '+ch}))]))));
       body.appendChild(h('div',{class:'tblwrap',tabindex:'0'},t));
@@ -192,12 +200,11 @@ function pageVendor(){
       (!f||v.claim.toLowerCase().includes(f)||v.qs.join(' ').toLowerCase().includes(f)));
     if(!items.length){body.appendChild(h('p',{class:'empty',text:'No claims match.'}));return;}
     items.forEach(v=>{
-      body.appendChild(h('div',{class:'card'},[
-        h('div',{style:'display:flex;gap:.5rem;align-items:center;margin-bottom:.5rem;flex-wrap:wrap'},[
-          h('span',{class:'pill red',text:v.tag}),
-          h('a',{class:'pill',href:chHref(v.ch)||'#/library',style:'text-decoration:none',text:'Ch '+v.ch})]),
-        h('h3',{style:'font-family:var(--serif);font-size:1.08rem;font-weight:500',text:v.claim}),
-        h('ul',{class:'bul',style:'font-size:.9rem;margin:.6rem 0 0'},v.qs.map(x=>h('li',{text:x})))]));
+      body.appendChild(h('details',{class:'sfold vclaim'},[
+        h('summary',{},[h('span',{class:'vhead'},[h('h2',{text:v.claim}),h('span',{class:'dim small',text:v.tag})]),h('span',{class:'sfoldmark','aria-hidden':'true'})]),
+        h('div',{class:'sfoldbody'},[
+          h('ul',{class:'bul'},v.qs.map(x=>h('li',{text:x}))),
+          h('p',{},h('a',{href:chHref(v.ch)||'#/library',text:'Ch '+v.ch}))])]));
     });
   }
   q.addEventListener('input',render);sel.addEventListener('change',render);
@@ -310,7 +317,7 @@ function pageProgress(){
     byPart.appendChild(h('div',{class:'card'},[
       h('div',{style:'display:flex;align-items:baseline;gap:.6rem'},[
         h('h3',{style:'flex:1',text:partName(p.n)+' — '+T(p.title)}),
-        h('span',{class:'mono dim',style:'font-size:.75rem',text:d+'/'+chs.length})]),
+        h('span',{class:'mono dim',style:'font-size:var(--rj-t-s)',text:d+'/'+chs.length})]),
       h('div',{class:'bar',style:'margin:.5rem 0 .7rem'},
         [h('i',{style:'width:'+(d/chs.length*100)+'%'})]),
       h('div',{class:'chips'},chs.map(c=>h('a',{class:'chip'+(S.done[c.id]?' done':''),
@@ -320,7 +327,7 @@ function pageProgress(){
 
   const miss=Object.entries(S.grades).filter(([k,v])=>v==='n'||v==='m');
   if(miss.length){
-    w.appendChild(h('h2',{style:'font-family:var(--serif);font-size:1.4rem;font-weight:500;margin:2.2rem 0 .8rem',
+    w.appendChild(h('h2',{style:'font-family:var(--serif);font-size:var(--rj-t-xl);font-weight:500;margin:2.2rem 0 .8rem',
       text:'Questions you marked shaky or missed'}));
     w.appendChild(h('div',{class:'marks'},miss.map(([k,v])=>{
       const [cid,i]=k.split(':'); const c=byId[cid]; if(!c||!c.check[+i])return null;

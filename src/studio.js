@@ -498,7 +498,7 @@ function overview(){
     const v=c?(c.versions[kind]||{}):{};
     grid.appendChild(h('a',{class:'domcard',href:'#/studio/'+kind},[
       h('div',{class:'domtop'},[
-        h('h3',{style:'margin:0;font-size:1rem',text:name}),
+        h('h3',{style:'margin:0;font-size:var(--rj-t-m)',text:name}),
         h('span',{class:'sp'}),
         dirty(kind)?h('span',{class:'pill red',text:'draft'}):null,
         h('span',{class:'dommet',text:counts[kind]+' '+unit[kind]})]),
@@ -514,7 +514,7 @@ function overview(){
   if(!d.length) sec.appendChild(h('p',{class:'empty',text:'No unpublished drafts. What you see in the app is what is in the database.'}));
   else{
     const msg=h('div');
-    sec.appendChild(h('p',{class:'prose',style:'font-size:1rem',
+    sec.appendChild(h('p',{class:'prose',style:'font-size:var(--rj-t-m)',
       html:'Unpublished drafts in <strong>'+d.map(k=>esc(KINDNAME[k].toLowerCase())).join(', ')+
       '</strong>. They live in this browser until you publish them.'}));
     const all=h('button',{class:'primary',onclick:async()=>{
@@ -601,7 +601,7 @@ function hinglishPage(){
           if(v) map[k]=ta.value; else delete map[k];
           on(); },350); });
         sec.appendChild(h('div',{class:'word',style:'display:block;margin-bottom:1rem'},[
-          h('div',{class:'dim',style:'font-size:.86rem;line-height:1.5;margin-bottom:.35rem',html:k}),
+          h('div',{class:'dim',style:'font-size:var(--rj-t-s);line-height:1.5;margin-bottom:.35rem',html:k}),
           ta]));
       });
       if(rows.length>300)sec.appendChild(h('p',{class:'dim',
@@ -632,14 +632,14 @@ function kindPage(kind){
   w.appendChild(h('p',{},[h('a',{href:'#/studio',class:'backlink',text:'← All content'})]));
   const bar=draftBar(kind); w.appendChild(bar);
 
-  const list=h('div',{class:'slist'});
+  const list=h('div',{class:'slist'}); let shown=25;
   const q=h('input',{type:'search',placeholder:'Filter…',style:'margin:1rem 0 .5rem;max-width:340px'});
   const drawList=()=>{
     list.innerHTML='';
     const f=q.value.toLowerCase().trim();
     const rows=arr.map((x,i)=>({x,i})).filter(({x})=>!f||summary(kind,x).join(' ').toLowerCase().includes(f));
     if(!rows.length) list.appendChild(h('div',{class:'empty',text:'Nothing matches.'}));
-    rows.forEach(({x,i})=>{
+    rows.slice(0,shown).forEach(({x,i})=>{
       const [t,d,m]=summary(kind,x);
       list.appendChild(h('div',{class:'sitem'},[
         h('a',{class:'sitemmain',href:'#/studio/'+kind+'/'+encodeURIComponent(idOf(kind,x,i))},[
@@ -650,8 +650,9 @@ function kindPage(kind){
         btn('Delete',()=>{ if(confirm('Delete "'+t+'" from your draft?')){arr.splice(i,1);on();drawList();
           bar.replaceWith(draftBar(kind));} },'sm red')]));
     });
+    if(rows.length>shown) list.appendChild(h('p',{class:'smore'},[btn('Show '+Math.min(25,rows.length-shown)+' more of '+(rows.length-shown),()=>{ shown+=25; drawList(); })]));
   };
-  q.addEventListener('input',drawList);
+  q.addEventListener('input',()=>{ shown=25; drawList(); });
   drawList();
   w.appendChild(h('div',{style:'display:flex;gap:.5rem;align-items:center;flex-wrap:wrap'},[q,
     h('span',{class:'sp'}),

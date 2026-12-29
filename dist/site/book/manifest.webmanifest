@@ -10,12 +10,12 @@
   "related_applications": [
     {
       "platform": "webapp",
-      "url": "https://aifromzero.vercel.app/book/manifest.webmanifest"
+      "url": "https://ai.itsrj.in/book/manifest.webmanifest"
     }
   ],
   "prefer_related_applications": false,
-  "background_color": "#FAFAFA",
-  "theme_color": "#FAFAFA",
+  "background_color": "#F5F3F6",
+  "theme_color": "#F5F3F6",
   "icons": [
     {
       "src": "/book/icon-192.png",

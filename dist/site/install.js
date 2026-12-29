@@ -101,12 +101,11 @@
 
   var css = document.createElement('style');
   css.textContent =
-    '#aifz-install{position:fixed;inset:0;z-index:95;background:rgb(9 9 11/.45);display:flex;align-items:flex-end;justify-content:center;padding:12px;padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}' +
-    '#aifz-install .ai-card{position:relative;max-width:26rem;width:100%;background:#F8F8F9;color:#151518;border-radius:14px;padding:16px 18px;font:400 15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;box-shadow:0 10px 30px rgb(9 9 11/.3)}' +
+    '#aifz-install{position:fixed;inset:0;z-index:95;background:var(--rj-backdrop);display:flex;align-items:flex-end;justify-content:center;padding:12px;padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}' +
+    '#aifz-install .ai-card{position:relative;max-width:26rem;width:100%;background:var(--rj-surface);color:var(--rj-text);border-radius:var(--rj-r-xl);padding:16px 18px;font:400 var(--rj-t-s)/1.5 var(--rj-font);box-shadow:none}' +
     '#aifz-install p{margin:0 0 .6rem}#aifz-install ol{margin:0 0 .6rem;padding-left:1.2rem}#aifz-install li{margin:.2rem 0}' +
-    '#aifz-install .ai-t{font-weight:600;font-size:16px}#aifz-install .ai-n{font-size:13px;color:#3F3F46}' +
-    '#aifz-install .ai-x{position:absolute;top:6px;right:10px;border:0;background:none;font-size:22px;line-height:1;cursor:pointer;color:#3F3F46}' +
-    '@media (prefers-color-scheme:dark){#aifz-install .ai-card{background:#18181B;color:#E4E4E7}#aifz-install .ai-n,#aifz-install .ai-x{color:#7696E8}}';
+    '#aifz-install .ai-t{font-weight:600;font-size:var(--rj-t-m)}#aifz-install .ai-n{font-size:var(--rj-t-s);color:var(--rj-muted)}' +
+    '#aifz-install .ai-x{position:absolute;top:8px;right:8px;width:44px;height:44px;border:0;background:none;font-size:var(--rj-t-xl);line-height:1;cursor:pointer;color:var(--rj-muted)}';
   document.head.appendChild(css);
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', paint); else paint();
 })();

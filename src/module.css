@@ -1,0 +1,73 @@
+
+/* ====================== shared by the book, the plan and the worksheet ======================
+   Their bar, their controls and their folds, on the RJ design system's tokens (assets/rj).
+   src/shell.mjs adds this after each module's own sheet. */
+:root{--accent-fill:var(--rj-accent);--verified:var(--rj-ok);--good:var(--rj-ok);--red:var(--rj-bad);--amber:var(--rj-warn);--hot:var(--rj-accent);--hot-wash:var(--rj-accent-soft);--mono:'Geist Mono',ui-monospace,Menlo,monospace}
+body{background:var(--rj-bg);color:var(--rj-text);font-family:var(--rj-font);letter-spacing:-.011em}
+:focus-visible{outline:3px solid var(--rj-accent);outline-offset:2px}
+h1{font-weight:700;letter-spacing:-.034em}
+h2{font-weight:700;letter-spacing:-.024em}
+h3{font-weight:650}
+
+/* the bar: solid, one line; what does not fit scrolls sideways */
+header.bar[class]{height:auto;min-height:64px;flex-wrap:nowrap;gap:var(--rj-s2);padding:var(--rj-s2) max(var(--rj-gutter),env(safe-area-inset-right)) var(--rj-s2) max(var(--rj-gutter),env(safe-area-inset-left));border:0;background:var(--rj-surface);-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:0 1px 0 var(--rj-line);font-size:var(--rj-t-s)}
+header.bar .brand{display:flex;flex-direction:column;justify-content:center;min-height:var(--rj-tap);flex:1 1 0;min-width:0;margin-inline-end:auto;font:650 var(--rj-t-m)/1.2 var(--rj-font);letter-spacing:-.02em}
+header.bar .brand .mark{font:inherit;letter-spacing:inherit}
+header.bar :is(a.nav,button,.b){display:inline-flex;align-items:center;justify-content:center;gap:var(--rj-s2);flex:none;min-width:var(--rj-tap);min-height:var(--rj-tap);padding:0 var(--rj-s4);border:0;border-radius:var(--rj-r-pill);background:none;color:var(--rj-muted);font:600 var(--rj-t-s)/1.2 var(--rj-font);letter-spacing:-.011em;text-decoration:none;white-space:nowrap;cursor:pointer}
+header.bar :is(a.nav,button,.b):hover{background:var(--rj-surface-2);color:var(--rj-text)}
+header.bar a.nav[aria-current=page]{background:var(--rj-accent-soft);color:var(--rj-accent)}
+header.bar [hidden]{display:none!important}
+header.bar .navs{display:flex;align-items:center;gap:var(--rj-s1);flex-wrap:nowrap}
+header.bar #theme{order:2;width:var(--rj-tap);height:var(--rj-tap);padding:0}
+header.bar .ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:1100px){
+  header.bar:has(.navs){flex-wrap:wrap}
+  header.bar .navs{order:3;flex:1 1 100%;overflow-x:auto;scrollbar-width:none;margin:0 calc(-1*var(--rj-gutter));padding:3px var(--rj-gutter)}
+  header.bar .navs::-webkit-scrollbar{display:none}
+}
+@media (max-width:640px){header.bar{gap:var(--rj-s1)}header.bar .b{padding:0 var(--rj-s2)}header.bar .b.app,header.bar .brand .ed{display:none}header.bar .b.menu .lbl{display:none}}
+@media (min-width:1000px){header.bar .b.menu{display:none}}
+
+/* controls */
+main :is(button,.filebtn,.btn):not(.term,.opt,.tr-stop,.tr-opt,.sm-node,.sm-vb,.tick,.st,.on){min-height:var(--rj-tap)}
+main :is(button.quiet,.filebtn,#park-add,#rs-go,#rs-undo){display:inline-flex;align-items:center;justify-content:center;padding:0 var(--rj-s4);border:0;border-radius:var(--rj-r-pill);background:var(--rj-surface-2);color:var(--rj-text);font:600 var(--rj-t-s)/1.2 var(--rj-font)}
+main .code button{min-height:var(--rj-tap);border-radius:var(--rj-r-pill);padding:0 var(--rj-s4);background:var(--rj-surface);color:var(--rj-text);font-weight:600}
+main .code pre{padding-top:var(--rj-s14)}
+main :is(input[type=text],input[type=url],input[type=date],input[type=search],textarea,select){min-height:var(--rj-tap);padding:var(--rj-s2) var(--rj-s3);border:1px solid var(--rj-field);border-radius:var(--rj-r-m);background:var(--rj-surface);color:var(--rj-text);font:400 var(--rj-t-m)/1.4 var(--rj-font)}
+main .find input{padding-inline-start:var(--rj-s10)}
+main :is(input[type=checkbox],input[type=radio]){width:20px;height:20px;flex:none;accent-color:var(--rj-accent)}
+main label:has(>input[type=checkbox]){min-height:var(--rj-tap);align-items:center}
+main summary{min-height:var(--rj-tap);align-items:center}
+main :is(p,li,td,dd) a:not([class]){text-underline-offset:3px}
+
+/* folds */
+.sfold{margin:0 0 var(--rj-s2);border-radius:var(--rj-r-l);background:var(--rj-surface)}
+.sfold>summary{display:flex;flex-wrap:nowrap;align-items:center;gap:var(--rj-s3);padding:var(--rj-s3) var(--rj-s5);border-radius:inherit;list-style:none;cursor:pointer}
+.sfold>summary::before{content:none}
+.sfold>summary::-webkit-details-marker{display:none}
+.sfold>summary:hover{background:var(--rj-surface-2)}
+.sfold>summary::after{content:"";flex:none;width:10px;height:10px;margin-inline-start:auto;border:solid var(--rj-muted);border-width:0 2px 2px 0;transform:translateY(-3px) rotate(45deg);transition:transform .15s}
+.sfold[open]>summary::after{transform:translateY(3px) rotate(225deg)}
+.sfold>summary>h2{margin:0;padding:0;border:0;font-size:var(--rj-t-l);font-weight:650;letter-spacing:-.011em}
+.sfoldbody{padding:var(--rj-s2) var(--rj-s5) var(--rj-s5)}
+.sfoldbody>:first-child{margin-top:0}
+@media print{header.bar{display:none}}
+
+/* the marks and links that are small by nature still get a full-size place to press */
+.meta{align-items:center}
+main .listen{min-height:var(--rj-tap);padding:0 var(--rj-s4);border:0;background:var(--rj-accent-soft);color:var(--rj-accent);font-weight:600}
+:is(.tocapp a,.tocapp .b,.signpost a,.seeall,.wskeep a,.wsfall,.jump,.inapp .keep a,.rbrow a,.lk a,.sp-prog){display:inline-flex;align-items:center;min-height:var(--rj-tap)}
+main .wskeep{display:flex;flex-wrap:wrap;align-items:center;gap:0 var(--rj-s5)}main .wskeep b{flex:1 1 100%}
+main .strip{grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:var(--rj-s2)}
+main .strip .cell{height:44px;font:600 var(--rj-t-s)/1 var(--rj-font)}
+main .cell.current:is(.shipped){color:var(--rj-accent-ink)}
+main .restart>summary{flex-wrap:nowrap}
+body main .go.go{min-height:48px;display:inline-flex;align-items:center;border-radius:var(--rj-r-pill);padding:0 var(--rj-s6);font-weight:600;font-size:var(--rj-t-m)}
+main :is(.sh-go,.tr-go){border-radius:var(--rj-r-pill)!important}
+/* one filled button: the hello's own; the same step further down is quieter */
+#ws-week .tr-go{background:var(--rj-surface)!important;color:var(--rj-accent)!important}
+.to-top{min-width:var(--rj-tap);min-height:var(--rj-tap)}
+main .inapp .chips a.go{background:var(--rj-accent-soft);color:var(--rj-accent)}
+.fx{--mono:var(--rj-font)}
+header.bar .sp{display:none}
+header.bar .brand .mark{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}

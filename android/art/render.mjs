@@ -9,9 +9,9 @@ import { fileURLToPath } from 'node:url';
 const A = path.dirname(fileURLToPath(import.meta.url)), RES = path.join(A, '..', 'res');
 const glyph = fs.readFileSync(path.join(A, 'glyph.svg'), 'utf8').replace(/<!--[\s\S]*?-->/g, '');
 const inner = glyph.replace(/^[\s\S]*?<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '');
-/* the classic icon: the mark on a rounded square of ink blue (DESIGN.md) */
+/* the classic icon: the mark on a rounded square of plum (DESIGN.md) */
 const classic = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108">
-<rect x="6" y="6" width="96" height="96" rx="24" fill="#2B55C9"/><g transform="translate(54 54) scale(1.25) translate(-54 -54)">${inner}</g></svg>`;
+<rect x="6" y="6" width="96" height="96" rx="24" fill="#A8316F"/><g transform="translate(54 54) scale(1.25) translate(-54 -54)">${inner}</g></svg>`;
 const b = await chromium.launch(), page = await b.newPage();
 async function shot(svg, px, file) {
   await page.setViewportSize({ width: px, height: px });
@@ -21,7 +21,7 @@ async function shot(svg, px, file) {
 }
 for (const [d, px] of [['mdpi', 48], ['hdpi', 72], ['xhdpi', 96], ['xxhdpi', 144], ['xxxhdpi', 192]]) await shot(classic, px, path.join(RES, 'mipmap-' + d, 'ic_launcher.png'));
 await shot(glyph, 432, path.join(RES, 'drawable-xxxhdpi', 'ic_fg.png'));
-/* the splash mark: the glyph a little larger, on nothing (the window behind it is ink blue) */
+/* the splash mark: the glyph a little larger, on nothing (the window behind it is plum) */
 await shot(glyph.replace('viewBox="0 0 108 108"', 'viewBox="24 24 60 60"'), 384, path.join(RES, 'drawable-xxxhdpi', 'splash_logo.png'));
 await b.close();
 console.log('icons written to android/res');

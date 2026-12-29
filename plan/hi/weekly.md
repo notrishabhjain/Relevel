@@ -1,12 +1,12 @@
 # Applied AI PM: route, hafta dar hafta ({{weeks}} hafte, jis din se aap shuru karein)
 
-[Playbook ke route page](../app/#/start) se shuru kijiye. Yeh plan wahi course tareekhon, notes aur monthly reviews ke saath dikhata hai. Har hafte ki ek row hai. Har row mein steps kram se hain: padhne ke liye ek book chapter, phir use practice karne wala playbook chapter, kabhi-kabhi ek chhota try, aur Shukrawaar ko peechhe mudkar dekhna. Yahi steps, isi kram mein, [book](../book/) ke har chapter ke ant mein bhi hain.
-
-Progress bhi saajhi hai. Playbook mein chapter complete mark kijiye, ya book chapter ant tak padhiye. Tick yahan dikhega. Yahan try ya look back tick kijiye. Woh playbook mein dikhega. Ek baar sign in kijiye, aur ticks har device par saath chalenge. Route aisa kyon hai, yeh [Curriculum tab](#curriculum) par hai. Har tarah ka step kaise karein, yeh [Kaise banayein tab](#build) par hai.
-
 <!-- status -->
 
 <!-- sync -->
+
+[Playbook ke route page](../app/#/start) se shuru kijiye. Yeh plan wahi course tareekhon, notes aur monthly reviews ke saath dikhata hai. Har hafte ki ek row hai. Har row mein steps kram se hain: padhne ke liye ek book chapter, phir use practice karne wala playbook chapter, kabhi-kabhi ek chhota try, aur Shukrawaar ko peechhe mudkar dekhna. Yahi steps, isi kram mein, [book](../book/) ke har chapter ke ant mein bhi hain.
+
+Progress bhi saajhi hai. Playbook mein chapter complete mark kijiye, ya book chapter ant tak padhiye. Tick yahan dikhega. Yahan try ya look back tick kijiye. Woh playbook mein dikhega. Ek baar sign in kijiye, aur ticks har device par saath chalenge. Route aisa kyon hai, yeh [Curriculum tab](#curriculum) par hai. Har tarah ka step kaise karein, yeh [Kaise banayein tab](#build) par hai.
 
 **Dhruv tara:** hafte {{weeks}} ke ant tak Bharat Privacy Guard ship aur test ho chuka hai, ek findings document aur demo ke saath jise aap interview mein le ja sakein. Yahi ek lakshya aapko raasta dikhata hai.
 

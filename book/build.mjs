@@ -9,6 +9,7 @@ import crypto from 'node:crypto';
 import { STEPS as ROUTE_STEPS } from '../src/data/route.mjs';
 import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
+import { TOKENS, MODULE, ICON, THEME_HEAD } from '../src/shell.mjs';
 
 /* The course's reading lists (src/data/reading.js): the real world and the
    research behind each course chapter. A book chapter shows the lists of the
@@ -288,7 +289,7 @@ const UI = {
   }
 };
 
-const SECTION_HUES = ['#2B55C9'];   // one accent (DESIGN.md)
+const SECTION_HUES = ['var(--rj-accent)'];   // one accent (DESIGN.md)
 
 function cover(book, ui) {
   /* a support chat with the identity number hidden, and the guard: the book in one picture */
@@ -327,7 +328,7 @@ export function buildBook(root, outDir, opts = {}) {
   fs.mkdirSync(outDir, { recursive: true });
   if (!opts.noAssets) {
     const asset = p.join(opts.assetsFrom || root);
-    fs.copyFileSync(p.join(asset, 'style.css'), p.join(outDir, 'style.css'));
+    fs.writeFileSync(p.join(outDir, 'style.css'), TOKENS + fs.readFileSync(p.join(asset, 'style.css'), 'utf8') + MODULE);
     fs.copyFileSync(p.join(asset, 'reader.js'), p.join(outDir, 'reader.js'));
     fs.copyFileSync(p.join(asset, 'listen.js'), p.join(outDir, 'listen.js'));
   }
@@ -352,9 +353,7 @@ export function buildBook(root, outDir, opts = {}) {
 <script src="/apishim.js"></script>
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
-<meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#ECECEF" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0F0F11" media="(prefers-color-scheme: dark)">
+${THEME_HEAD}
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="manifest" href="/book/manifest.webmanifest">
 <link rel="apple-touch-icon" sizes="180x180" href="/book/icon-180.png">
@@ -364,19 +363,19 @@ export function buildBook(root, outDir, opts = {}) {
 ${hasOther && file !== 'voices.html' ? `<link rel="alternate" hreflang="${lang === 'hi' ? 'en' : 'hi-Latn'}" href="${otherBase}${file === 'index.html' ? '' : file}">` : ''}
 <link rel="stylesheet" href="/fonts/fonts.css">
 <link rel="stylesheet" href="${assetBase}style.css">
-<script>try{var t=localStorage.getItem('aifz-book-theme');if(t)document.documentElement.setAttribute('data-theme',t);var s=localStorage.getItem('aifz-book-size');if(s)document.documentElement.style.setProperty('--fs',s+'rem')}catch(e){}</script>
+<script>try{var s=localStorage.getItem('aifz-book-size');if(s)document.documentElement.style.setProperty('--fs',s+'rem')}catch(e){}</script>
 </head>
 <body class="${bodyClass}" data-lang="${lang}" data-base="${pageBase}" style="${hue ? `--hue:${hue}` : ''}"${bodyClass === 'is-chapter' ? ` data-secvis='${SECVIS}'` : ''}>
 <a class="skip" href="#text">${ui.skip}</a>
 <div class="progress" id="progress" aria-hidden="true"><i></i></div>
 <header class="bar">
-  <button class="b menu" id="menu" type="button" aria-controls="toc" aria-expanded="false" aria-label="${ui.contents}"><span aria-hidden="true">☰</span><span class="lbl">${ui.contents}</span></button>
+  <button class="b menu" id="menu" type="button" aria-controls="toc" aria-expanded="false" aria-label="${ui.contents}">${ICON.menu}<span class="lbl">${ui.contents}</span></button>
   <a class="brand" href="${href('')}"><span class="mark">${esc(book.title)}</span><span class="ed">${ui.edition}</span></a>
   <span class="sp"></span>
   ${hasOther && file !== 'voices.html' ? `<a class="b lang" href="${otherBase}${file === 'index.html' ? '' : file}" hreflang="${lang === 'hi' ? 'en' : 'hi-Latn'}" title="${ui.switchTitle}" data-switch>${ui.switchTo}</a>` : ''}
   <button class="b" id="size-down" type="button" aria-label="${ui.smaller}" title="${ui.smaller}">A−</button>
   <button class="b" id="size-up" type="button" aria-label="${ui.larger}" title="${ui.larger}">A+</button>
-  <button class="b" id="theme" type="button" aria-label="${ui.colours}" title="${ui.colours}">◐</button>
+  <button class="b" id="theme" type="button" aria-label="${ui.colours}" title="${ui.colours}">${ICON.theme}</button>
   <a class="b app" href="${appUrl}" title="${ui.appTitle}">${ui.app} →</a>
 </header>
 <div class="layout">

@@ -21,8 +21,7 @@ console.log('\n— every kind of page can be read, and every control has a name 
 await Promise.all([['light', 'light', 'light'], ['dark', 'dark', 'dark'], ['a phone set to dark, nothing chosen', 'dark', null]].map(async ([name, scheme, theme]) => {
   const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, colorScheme: scheme, reducedMotion: 'reduce', serviceWorkers: 'block' });
   await ctx.route('**/*', r => r.request().url().startsWith(B) ? r.continue() : r.abort());
-  if (theme) await ctx.addInitScript(t => { localStorage.setItem('aifz-book-theme', t); localStorage.setItem('aipm-plan-theme', t);
-    const s = JSON.parse(localStorage.getItem('aifz2027') || '{}'); if (s.theme !== t) { s.theme = t; localStorage.setItem('aifz2027', JSON.stringify(s)); } }, theme);
+  if (theme) await ctx.addInitScript(t => { localStorage.setItem('rj-theme', t); }, theme);
   const found = new Map(); let shown = 0;
   for (const u of PAGES) {
     const p = await ctx.newPage(); await p.goto(B + u);

@@ -49,7 +49,7 @@ function redMapBlock(){
         h('span',{class:'v '+(got>=20?'ok':got>=6?'':'red'),text:got+' / '+window.REDMARKS.length}),
         h('span',{class:'s',text:got>=20?'architect':got>=6?'passing — Ch.7 threshold':'below the Ch.7 threshold of six'})])]));
   }
-  body.append(h('p',{style:'font-size:.87rem;color:var(--ink-2);margin:0 0 .9rem;line-height:1.55'},
+  body.append(h('p',{style:'font-size:var(--rj-t-s);color:var(--ink-2);margin:0 0 .9rem;line-height:1.55'},
     'Draw the pipeline on paper first, from memory, and mark where you have personally watched it fail. Only then tick them here. Click a stage to filter.'),
     h('div',{class:'mapwrap'},pipe),summary,marks);
   box.appendChild(body);
@@ -124,7 +124,7 @@ function pageHome(){
     ])])]);
   w.appendChild(about);
 
-  w.appendChild(h('h2',{style:'font-family:var(--serif);font-size:1.5rem;font-weight:500;margin:2.5rem 0 1rem',text:T('The standing rules')}));
+  w.appendChild(h('h2',{style:'font-family:var(--serif);font-size:var(--rj-t-xl);font-weight:500;margin:2.5rem 0 1rem',text:T('The standing rules')}));
   w.appendChild(h('div',{class:'cards'},window.RULES.map(([t,d])=>
     h('div',{class:'card'},[h('h3',{text:t}),h('p',{text:d})]))));
   return w;
@@ -517,7 +517,7 @@ function pageLater(){
       h('div',{class:'mark'+(cls==='got'?' got':'')},[
         h('span',{class:'mc',text:l.resolved?'Ch '+l.resolved:'—'}),
         h('span',{class:'mt'},[h('strong',{text:T(l.t)}),
-          h('div',{class:'dim',style:'font-size:.8rem;margin-top:.2rem',text:T(l.note)})]),
+          h('div',{class:'dim',style:'font-size:var(--rj-t-s);margin-top:.2rem',text:T(l.note)})]),
         l.resolved?h('a',{class:'chip',href:chHref(l.resolved)||'#/map',text:'Ch '+l.resolved}):null]))));
     return sec;};
   const g1=group('Collected — you did the chapter',unlocked,'got');if(g1)w.appendChild(g1);
@@ -590,7 +590,7 @@ function pageProject(){
       h('h3',{text:(i+1)+'. '+T(pt.name)}),
       h('p',{style:'font-weight:500;color:var(--ink)',text:T(pt.plain)}),
       h('p',{style:'margin-top:.35rem',html:T(pt.body)}),
-      h('p',{class:'dim',style:'margin-top:.45rem;font-size:.78rem',text:T(pt.tech)})]))));
+      h('p',{class:'dim',style:'margin-top:.45rem;font-size:var(--rj-t-s)',text:T(pt.tech)})]))));
   w.appendChild(s3);
 
   const sc=P.scope;
@@ -638,7 +638,7 @@ function pageProject(){
     box.appendChild(h('div',{class:'chiprow'},chs.map(c=>
       h('a',{class:'chip'+(S.done[c.id]?' done':''),href:'#/ch/'+c.id,
         text:(S.done[c.id]?'✓ ':'')+c.num+'. '+T(c.title)}))));
-    box.appendChild(h('p',{class:'dim',style:'font-size:.8rem;margin:.6rem 0 0',
+    box.appendChild(h('p',{class:'dim',style:'font-size:var(--rj-t-s);margin:.6rem 0 0',
       text:done+' / '+chs.length+' '+T('chapters finished')}));
     box.appendChild(h('div',{class:'takeaway'},[
       h('span',{class:'cplbl',text:T('When this stage is finished you will have')}),

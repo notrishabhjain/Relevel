@@ -9,7 +9,7 @@ import { readFileSync } from 'node:fs';
 /* Expected counts come from the build output rather than being typed here, so
    adding a chapter does not mean editing the tests to agree with it. */
 const EXPECT = JSON.parse(readFileSync(new URL('../content/defaults.json', import.meta.url), 'utf8'));
-const N = { chapters: EXPECT.chapters.length, items: EXPECT.items.length, skills: EXPECT.skills.length };
+const N = { chapters: EXPECT.chapters.length, items: EXPECT.items.length, skills: EXPECT.skills.length, exercises: EXPECT.exercises.length };
 
 const B = process.env.BASE || 'http://127.0.0.1:8788';
 let pass = 0, fail = 0;
@@ -21,6 +21,13 @@ const ok = (c, m, extra) => { c ? (pass++, console.log('  ok  ', m))
 import fs from 'node:fs';
 const HERE = '/opt/pw-browsers/chromium';
 const browser = await chromium.launch(fs.existsSync(HERE) ? { executablePath: HERE } : {});
+/* Long pages show their parts as folds (src/app/75-folds.js, its own tests below). Everywhere else a
+   test stands for someone who has opened the part it looks at, so parts open as they are drawn. */
+{ const make = browser.newContext.bind(browser);
+  browser.newContext = async ({ closedFolds, ...o } = {}) => { const c = await make(o);
+    if (!closedFolds) await c.addInitScript(() => { const open = () => document.querySelectorAll('details:is(.sfold,.artmore,.qweek,.wkf):not([open])').forEach(d => { d.open = true; });
+      new MutationObserver(open).observe(document, { childList: true, subtree: true }); });
+    return c; }; }
 const newDevice = async (signedIn, login = 'localdev') => {
   const ctx = await browser.newContext({ serviceWorkers: 'block' });
   /* The page pulls webfonts from Google; there is no egress here and each
@@ -100,7 +107,10 @@ ok(await a.page.locator('.domcard').count() === 7, 'seven kinds of content are l
 ok(await text(a.page, '.callout .lbl') === 'Read-only', 'a read-only banner explains why',
    await text(a.page, '.callout .lbl'));
 await boot(a.page, '#/studio/items');
-ok(await a.page.locator('.sitem').count() === N.items, 'the question list shows every question');
+ok(await a.page.locator('.sitem').count() === 25, 'a long list shows its first 25');
+const showAll = async pg => { while (await pg.locator('.smore button').count()) await pg.locator('.smore button').click(); };
+await showAll(a.page);
+ok(await a.page.locator('.sitem').count() === N.items, 'and every question, a page at a time');
 ok(await a.page.locator('.sbar button.primary').isDisabled(), 'publish is off for a signed-out visitor');
 
 console.log('\n— an editor edits a question —');
@@ -118,7 +128,7 @@ ok(!(await b.page.locator('.sbar button.primary').isDisabled()), 'publish is ava
 
 console.log('\n— a draft survives a reload —');
 await boot(b.page, '#/studio/items');
-ok(await text(b.page, '.sbar .pill') === 'unpublished draft', 'the draft is still there after a reload',
+ok(/^unpublished draft$/i.test(await text(b.page, '.sbar .pill')), 'the draft is still there after a reload',
    await text(b.page, '.sbar .pill'));
 ok(/1 draft/i.test(await b.page.locator('.rail').innerText()), 'the sidebar says a draft is waiting');
 
@@ -176,7 +186,7 @@ ok(/one option marked correct/.test(await text(b.page, '.sbarmsg.bad')),
    'an answer that indexes nothing is caught in the browser', await text(b.page, '.sbarmsg.bad'));
 
 console.log('\n— the structured editors, not just the JSON —');
-await boot(b.page, '#/studio/chapters');
+await boot(b.page, '#/studio/chapters'); await showAll(b.page);
 ok(await b.page.locator('.sitem').count() === N.chapters, 'every chapter is listed');
 await b.page.locator('.sitem .sitemmain').first().click();
 await b.page.waitForSelector('.sform');
@@ -1014,7 +1024,7 @@ const appx = await v4.page.evaluate(() => ({
   /* Two question lists now: the short list for a live review, and the full
      bank folded into a <details> behind it. Counted separately so that losing
      one of them cannot be hidden by the other. */
-  shortlist: document.querySelectorAll('.part > ol.num li').length,
+  shortlist: [...document.querySelectorAll('.part ol.num li')].filter(li => !li.closest('.qa')).length,
   bank: document.querySelectorAll('.qa ol.num li').length,
   sources: document.querySelectorAll('.marks .mark').length,
   doors: [...document.querySelectorAll('.card.door')].map(a => a.getAttribute('href'))
@@ -2270,7 +2280,7 @@ console.log('\n— one step at a time: the home and the worksheet —');
   ok(await d.page.evaluate(() => !window.STORE.S.done.ch0 && document.querySelector('.hm-dot.is-now').getAttribute('data-stop') === 'c:ch0'), 'Undo puts it back');
   await d.page.locator('.hm-more a:has-text("See the whole course")').click();
   await d.page.waitForTimeout(400);
-  ok(await d.page.evaluate(() => !!document.querySelector('#main .partrows') && !!document.querySelector('#main .routepick') && !document.querySelector('#main .rj-home') && !document.body.classList.contains('rj-on')), 'See the whole course opens the full home');
+  ok(await d.page.evaluate(() => !!document.querySelector('#main .partrows') && !!document.querySelector('#main .routepick') && !document.querySelector('#main .rj-home') && document.body.classList.contains('rj-base')), 'See the whole course opens the full home');
   await revisit(d.page);
   ok(await d.page.locator('#main .partrows').count() === 1, 'and the choice is kept');
   await d.page.locator('#main button.onestep').click();
@@ -3116,7 +3126,7 @@ console.log('\n— tutoring by questions: earned levels, a narrower question, a 
       'signed in, it carries the typed name, the title, the holder\u2019s results and an ID, says what it is not, and has no invented signatures', JSON.stringify(c));
     const png = await p2.locator('.certsheet svg.qr').screenshot({ scale: 'css' }); await p2.addScriptTag({ path: 'node_modules/jsqr/dist/jsQR.js' });
     const read = await p2.evaluate(async b64 => { const i = new Image(); i.src = 'data:image/png;base64,' + b64; await i.decode(); const k = 4, c = document.createElement('canvas'); c.width = i.width * k; c.height = i.height * k; const x = c.getContext('2d'); x.imageSmoothingEnabled = false; x.drawImage(i, 0, 0, c.width, c.height); const d = x.getImageData(0, 0, c.width, c.height), r = window.jsQR(d.data, d.width, d.height); return r && r.data; }, png.toString('base64'));
-    ok(read === 'https://aifromzero.vercel.app/app/#/verify/' + c.id, 'a scanner reads its QR code as the check page for this ID', String(read));
+    ok(read === 'https://ai.itsrj.in/app/#/verify/' + c.id, 'a scanner reads its QR code as the check page for this ID', String(read));
     ok(await p2.locator('.certacts a[href^="https://www.linkedin.com/profile/add?startTask=CERTIFICATION_NAME"]').count() === 1 && await p2.locator('.certacts button:has-text("Save as PDF")').count() === 1, 'it can be saved as a PDF and added to LinkedIn');
     await p2.locator('.certfix summary').click(); await p2.fill('.certfix .certname', 'Asha R. Rao'); await p2.locator('.certfix button').click(); await p2.waitForFunction(id => window.STORE.S.cert.name === 'Asha R. Rao' && window.STORE.S.cert.id === id, c.id, { timeout: 8000 });
     await boot(pg, '#/verify/' + c.id); await pg.waitForSelector('.vcard.good', { timeout: 8000 }); const vt = await pg.locator('.vcard').textContent();
@@ -3135,7 +3145,7 @@ console.log('\n— the Android app signs in with a code and syncs with the websi
 {
   /* The app's own address has no server, so its account calls go to the real site (src/apishim.js).
      Here that site is the test server, reached through a route, and the app is a browser that says it is the app. */
-  const SITE = 'https://aifromzero.vercel.app';
+  const SITE = 'https://ai.itsrj.in';
   const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, serviceWorkers: 'block',
     userAgent: 'Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Mobile Safari/537.36 AIFZApp/1.0' });
   await ctx.route('**/*', async r => {
@@ -3150,7 +3160,7 @@ console.log('\n— the Android app signs in with a code and syncs with the websi
   });
   const pg = await ctx.newPage(); const errs = []; pg.on('pageerror', e => errs.push(e.message));
   await pg.goto(B + '/app/#/data'); await pg.waitForFunction(() => window.STORE && window.AIFZ_API);
-  ok(await pg.evaluate(() => window.AIFZ_API.base === 'https://aifromzero.vercel.app'), 'in the app, account calls are pointed at the real site');
+  ok(await pg.evaluate(() => window.AIFZ_API.base === 'https://ai.itsrj.in'), 'in the app, account calls are pointed at the real site');
   ok(await pg.evaluate(async () => { const a = await window.REMOTE.probe(); return a && a.llm === null; }), 'but the model relay is not used from the app, which calls providers directly');
   await pg.waitForSelector('button:has-text("Sign in with GitHub")', { timeout: 15000 });
   ok(true, 'the data page offers GitHub sign-in in the app');
@@ -3369,7 +3379,7 @@ console.log('\n— the worksheet, encouraging —');
   });
   ok(a.heads >= 4 && a.open.length === 1 && a.open[0] === 0 && /^0 of \d+ done$/.test(a.count) && a.vis < a.all, 'each week in a topic is a fold, with the week you are on open and its count', JSON.stringify(a));
   ok(/^(Read|Do|Try|Check)$/.test(a.tag) && a.tt === 'none' && !a.mono && a.h3 === 'none', 'steps say Read, Do, Try or Check in plain words, and headings are in sentence case', JSON.stringify(a));
-  ok(a.plan && a.next === 'rgb(43, 85, 201)', 'each week still links its plan week, and the next topic is the one filled button', JSON.stringify(a));
+  ok(a.plan && a.next === 'rgb(168, 49, 111)', 'each week still links its plan week, and the next topic is the one filled button', JSON.stringify(a));
   await pg.click('#t1 .wkh:nth-of-type(2) .wkt').catch(async () => { await pg.locator('#t1 .wkt').nth(1).click(); });
   ok(await pg.evaluate(() => document.querySelectorAll('#t1 .wkh.open').length === 2), 'one tap opens another week');
   /* the Next tag is readable: white on orange */
@@ -3385,6 +3395,38 @@ console.log('\n— the worksheet, encouraging —');
     week: (document.querySelector('#t0 .wkh') || {}).className || '', wc: ((document.querySelector('#t0 .wkh .wkc') || {}).textContent || '') }));
   ok(f.complete && /All done/.test(f.tc) && /done/.test(f.week) && /^2 of 2 done$/.test(f.wc), 'a finished week gets its tick, and a finished topic says All done', JSON.stringify(f));
   await d.ctx.close();
+}
+
+console.log('\n— long pages, one part at a time —');
+{
+  const ctx = await browser.newContext({ closedFolds: true, viewport: { width: 390, height: 844 }, serviceWorkers: 'block' });
+  await ctx.route('**/*', r => r.request().url().startsWith(B) ? r.continue() : r.abort());
+  const pg = await ctx.newPage(); const errs = []; pg.on('pageerror', e => errs.push(e.message));
+  const go = async h => { await pg.goto('about:blank'); await pg.goto(B + '/app/' + h); await pg.waitForSelector('#main h1'); await pg.waitForTimeout(250); };
+  await go('#/exercises');
+  const ex = () => pg.evaluate(() => [document.querySelectorAll('.excard').length, document.querySelectorAll('.excard details.sfold[open]').length]);
+  let n = await ex();
+  ok(n[0] === N.exercises && n[1] === 0, 'the exercises are a list you can see at once, all closed', JSON.stringify(n));
+  await pg.click('#E01 summary h3');
+  ok((await ex())[1] === 1 && await pg.locator('#E01 textarea').isVisible(), 'a tap opens one where it stands');
+  await pg.evaluate(() => window.dispatchEvent(new HashChangeEvent('hashchange'))); await pg.waitForTimeout(250);
+  ok((await ex())[1] === 1, 'and it stays open when the page draws itself again');
+  await go('#/exercises#E05');
+  ok(await pg.locator('#E05 textarea').isVisible(), 'a link to one opens it');
+  await go('#/glossary');
+  const g = await pg.evaluate(() => [document.querySelectorAll('.gtable tbody tr').length, [...document.querySelectorAll('.gtable tbody strong')].every(x => /^A/i.test(x.textContent)), document.querySelectorAll('.gletters button').length]);
+  ok(g[0] > 3 && g[1] && g[2] > 15, 'the glossary opens on one letter', JSON.stringify(g));
+  await pg.click('.gletters button:text-is("R")');
+  ok(await pg.evaluate(() => [...document.querySelectorAll('.gtable tbody strong')].every(x => /^R/i.test(x.textContent))), 'a letter shows its own terms');
+  await pg.fill('.ctl input', 'token'); await pg.waitForTimeout(100);
+  ok(await pg.evaluate(() => new Set([...document.querySelectorAll('.gtable tbody strong')].map(x => x.textContent[0].toUpperCase())).size > 2 && !document.querySelector('.gletters')), 'and a search looks through every letter');
+  ok(await pg.evaluate(() => { const b = window.rjTheme('dark'); return b === 'dark' && getComputedStyle(document.body).backgroundColor === 'rgb(36, 27, 43)'; }), 'dark is one switch');
+  await pg.goto(B + '/plan/'); const pd = await pg.evaluate(() => document.documentElement.getAttribute('data-theme'));
+  await pg.goto(B + '/book/'); const bd = await pg.evaluate(() => document.documentElement.getAttribute('data-theme'));
+  await pg.goto(B + '/worksheet/'); const wd = await pg.evaluate(() => document.documentElement.getAttribute('data-theme'));
+  ok(pd === 'dark' && bd === 'dark' && wd === 'dark', 'and the plan, the book and the worksheet follow it', [pd, bd, wd].join());
+  ok(!errs.length, 'without a page error', errs.join(' | '));
+  await ctx.close();
 }
 
 await browser.close();

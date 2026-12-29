@@ -190,7 +190,7 @@ function dashboard(){
       h('span',{class:'go',text:pp.complete?TR('Revisit')+' \u2192':(pp.done?TR('Continue'):TR('Start'))+' \u2192'})]));
   });
   w.appendChild(rows);
-  w.appendChild(h('p',{class:'dim',style:'font-size:.85rem;margin:.6rem 0 0'},
+  w.appendChild(h('p',{class:'dim',style:'font-size:var(--rj-t-s);margin:.6rem 0 0'},
     [h('a',{href:'#/library',text:TR('Open the course map')+' \u2192'})]));
 
   /* recent activity */
@@ -499,7 +499,7 @@ function practice(mode, arg){
         return h('div',{class:'mark got'},[
           h('span',{class:'mc',text:sk.id}),
           h('span',{class:'mt'},[h('span',{html:r.it.stem}),
-            h('div',{class:'dim',style:'font-size:.78rem;margin-top:.2rem',
+            h('div',{class:'dim',style:'font-size:var(--rj-t-s);margin-top:.2rem',
               text:sk.n+' · chapters '+sk.ch.join(', ')})]),
           h('a',{class:'chip',href:'#/skill/'+sk.id,text:'Skill'})]);
       })));
@@ -931,7 +931,7 @@ function exercises(){
           s2.hist.push({t:Date.now(),m:Math.round(s2.m)});});
         save(); location.reload();
       }},iters.length?'Log version '+(iters.length+1):'Log version 1'),
-      h('span',{class:'dim',style:'font-size:.8rem',text:e.iterate})]));
+      h('span',{class:'dim',style:'font-size:var(--rj-t-s)',text:e.iterate})]));
     body.appendChild(form);
     card.appendChild(body);
     w.appendChild(card);
@@ -985,7 +985,7 @@ function processes(){
         ps.log.push({t:Date.now(),done:Object.values(ps.step).filter(Boolean).length,total});
         ps.step={}; save(); location.reload();
       }},'Complete run '+((ps.run||0)+1)+' and reset'),
-      ps.log.length?h('span',{class:'dim',style:'font-size:.8rem',
+      ps.log.length?h('span',{class:'dim',style:'font-size:var(--rj-t-s)',
         text:'Last run '+new Date(ps.log[ps.log.length-1].t).toLocaleDateString()+
              ' · '+ps.log[ps.log.length-1].done+'/'+ps.log[ps.log.length-1].total+' steps'}):null]));
     card.appendChild(body);
@@ -1028,7 +1028,7 @@ function data(){
   /* --- file backup --- */
   const sec1=h('section',{class:'part'});
   sec1.appendChild(sectionHead2('02','Backup file','works everywhere, no account'));
-  sec1.appendChild(h('p',{class:'prose',style:'font-size:1rem',
+  sec1.appendChild(h('p',{class:'prose',style:'font-size:var(--rj-t-m)',
     html:'The dependable one. Downloads everything — mastery, answers, calibration, notebook, exercises, processes — as a single JSON file. Keep it wherever you keep things: Drive, Dropbox, email to yourself.'}));
   const impMsg=h('div');
   const fileIn=h('input',{type:'file',accept:'application/json,.json',style:'display:none'});
@@ -1054,8 +1054,8 @@ function data(){
     r.readAsText(f);
   });
   const textBox=h('textarea',{rows:6,readonly:'readonly',hidden:'hidden',
-    style:'margin-top:.8rem;font-size:.72rem'});
-  const copyMsg=h('span',{class:'dim',style:'font-size:.82rem'});
+    style:'margin-top:.8rem;font-size:var(--rj-t-s)'});
+  const copyMsg=h('span',{class:'dim',style:'font-size:var(--rj-t-s)'});
   const dl=SY.canDownload();
   sec1.appendChild(h('div',{style:'display:flex;gap:.5rem;flex-wrap:wrap;margin:1rem 0;align-items:center'},[
     dl?h('button',{class:'primary',onclick:()=>SY.exportFile()},'Download backup'):null,
@@ -1095,9 +1095,9 @@ function data(){
   /* --- keep on device --- */
   const sec2=h('section',{class:'part'});
   sec2.appendChild(sectionHead2('03','Keep it on this device','one click'));
-  sec2.appendChild(h('p',{class:'prose',style:'font-size:1rem',
+  sec2.appendChild(h('p',{class:'prose',style:'font-size:var(--rj-t-m)',
     html:'Browsers evict storage from sites they consider disposable. Asking for persistent storage tells this one not to.'}));
-  const persistMsg=h('span',{class:'dim',style:'font-size:.85rem'});
+  const persistMsg=h('span',{class:'dim',style:'font-size:var(--rj-t-s)'});
   sec2.appendChild(h('div',{style:'display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;margin-top:.8rem'},[
     h('button',{onclick:()=>{SY.requestPersistence().then(ok=>{
       persistMsg.textContent = ok ? 'Granted — this browser will not evict your progress automatically.'
@@ -1110,7 +1110,7 @@ function data(){
   /* --- gist sync --- */
   const sec3=h('section',{class:'part'});
   sec3.appendChild(sectionHead2('04','Sync without an account','for static hosting'));
-  sec3.appendChild(h('p',{class:'prose',style:'font-size:1rem',
+  sec3.appendChild(h('p',{class:'prose',style:'font-size:var(--rj-t-m)',
     html:'This — not the choice of web host — is what lets you pick up where you left off on another machine. '+
       'Your progress is kept in a <strong>secret GitHub Gist</strong> only you can see, pulled when you open the app and pushed when you close it. '+
       'There is no server and no cost: your browser talks straight to GitHub.'}));
@@ -1130,7 +1130,7 @@ function data(){
 /* The Android app's sign-in: a code to type at github.com/login/device. */
 function deviceSignIn(R){
   const wrap=h('div',{style:'margin-top:1rem'});
-  const msg=h('p',{class:'dim',style:'font-size:.85rem;margin:.6rem 0 0'});
+  const msg=h('p',{class:'dim',style:'font-size:var(--rj-t-s);margin:.6rem 0 0'});
   const start=h('button',{class:'primary',onclick:()=>run()},TR('Sign in with GitHub'));
   const area=h('div');
   wrap.append(start,area,msg);
@@ -1146,11 +1146,11 @@ function deviceSignIn(R){
         :TR('Sign-in could not start.')+' ('+m+')';
       start.disabled=false; return; }
     msg.textContent=TR('Waiting for you to approve it on GitHub…');
-    const code=h('div',{style:'font:700 1.9rem/1.2 var(--mono,monospace);letter-spacing:.14em;margin:.7rem 0'},d.user_code);
+    const code=h('div',{style:'font:700 var(--rj-t-2xl)/1.2 var(--mono,monospace);letter-spacing:0;margin:.7rem 0'},d.user_code);
     const open=h('a',{class:'btnlink',href:d.verification_uri,target:'_blank',rel:'noopener'},TR('Open GitHub'));
     const copy=h('button',{class:'sm',onclick:()=>{try{navigator.clipboard.writeText(d.user_code);copy.textContent=TR('Copied');}catch(e){}}},TR('Copy the code'));
     area.append(
-      h('p',{class:'prose',style:'font-size:.95rem;margin:.8rem 0 0',text:TR('On GitHub, enter this code, then press Authorize. Come back here after.')}),
+      h('p',{class:'prose',style:'font-size:var(--rj-t-s);margin:.8rem 0 0',text:TR('On GitHub, enter this code, then press Authorize. Come back here after.')}),
       code,h('div',{style:'display:flex;gap:.5rem;flex-wrap:wrap'},[open,copy]));
     let wait=Math.max(3,d.interval||5);
     const until=Date.now()+(d.expires_in||900)*1000;
@@ -1175,12 +1175,12 @@ function accountPanel(){
   const A=window.ACCOUNT, R=window.REMOTE;
   if(!A || !R || A.state==='off'){
     if(window.AIFZ_API){
-      box.appendChild(h('p',{class:'prose',style:'font-size:1rem',text:TR('Sign in with GitHub and your progress follows you between this app and the website. It needs an internet connection to sign in and to sync. Offline, everything still works and your progress is kept on this phone. Connect, then open this page again.')}));
+      box.appendChild(h('p',{class:'prose',style:'font-size:var(--rj-t-m)',text:TR('Sign in with GitHub and your progress follows you between this app and the website. It needs an internet connection to sign in and to sync. Offline, everything still works and your progress is kept on this phone. Connect, then open this page again.')}));
       box.appendChild(h('p',{class:'dim small',text:TR('The app could not reach the site at')+' '+window.AIFZ_API.base+'. '+TR('If you are online, the address may be wrong or the site may be down.')}));
       box.appendChild(h('button',{class:'primary',type:'button',onclick:()=>location.reload()},TR('Try again')));
       return box;
     }
-    box.appendChild(h('p',{class:'prose',style:'font-size:1rem',
+    box.appendChild(h('p',{class:'prose',style:'font-size:var(--rj-t-m)',
       html:'This copy is running without its backend — from a file, from the Claude artifact, or from a plain static host. '+
         'Progress is kept in this browser only. Deploy it with a database (the README walks through it, '+
         'entirely in a browser) and this becomes an account: sign in anywhere and your record follows you.'}));
@@ -1210,7 +1210,7 @@ function accountPanel(){
   if(A.state==='signedout' || !u){
     const native=!!(R.isApp&&R.isApp());
     const configured = R.available && (native ? R.available.deviceSignIn : R.available.signIn);
-    box.appendChild(h('p',{class:'prose',style:'font-size:1rem',
+    box.appendChild(h('p',{class:'prose',style:'font-size:var(--rj-t-m)',
       html:'Sign in and your progress lives on the server instead of in this browser. '+
         'Open the site on any device, sign in, and it is simply there — no files, no tokens, no copying.'}));
     if(configured && native){
@@ -1218,7 +1218,7 @@ function accountPanel(){
     } else if(configured){
       box.appendChild(h('div',{style:'display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;margin-top:1rem'},[
         h('a',{class:'btnlink',href:R.loginUrl(),target:window.self!==window.top?'_top':null},'Sign in with GitHub'),
-        h('span',{class:'dim',style:'font-size:.82rem',
+        h('span',{class:'dim',style:'font-size:var(--rj-t-s)',
           text:'Reads your username only. No repository access.'})]));
     } else {
       box.appendChild(h('div',{class:'callout',style:'border-left-color:var(--red)'},[
@@ -1247,7 +1247,7 @@ function accountPanel(){
     u.avatar?h('img',{class:'avatar',src:u.avatar,alt:''}):null,
     h('div',{style:'flex:1;min-width:0'},[
       h('strong',{text:u.name||u.login}),
-      h('div',{class:'dim',style:'font-size:.82rem',text:'@'+u.login+' · '+R.deviceName()})]),
+      h('div',{class:'dim',style:'font-size:var(--rj-t-s)',text:'@'+u.login+' · '+R.deviceName()})]),
     h('span',{class:'pill '+(A.state==='conflict'?'red':'ok'),
       text:{ok:'synced',pulled:'synced',syncing:'syncing',offline:'offline',
             conflict:'needs attention',error:'sync problem'}[A.state]||A.state})]));
@@ -1344,7 +1344,7 @@ function ghPanel(){
       const auto=h('input',{type:'checkbox',checked:'checked'});
       box.appendChild(h('div',{style:'display:grid;gap:.6rem;max-width:460px'},[
         h('div',{},[h('label',{text:'GitHub token (gist scope)'}),inp]),
-        h('label',{style:'display:flex;gap:.5rem;align-items:center;text-transform:none;letter-spacing:0;font-family:var(--sans);font-size:.85rem;color:var(--ink)'},
+        h('label',{style:'display:flex;gap:.5rem;align-items:center;text-transform:none;letter-spacing:0;font-family:var(--sans);font-size:var(--rj-t-s);color:var(--ink)'},
           [auto,document.createTextNode('Push automatically after changes')]),
         h('button',{class:'primary',onclick:async()=>{
           const t=inp.value.trim(); if(!t)return;

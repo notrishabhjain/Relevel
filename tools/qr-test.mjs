@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import jsqr from 'jsqr';
 const jsQR = jsqr.default || jsqr, win = {};
 new Function('window', fs.readFileSync(new URL('../src/qr.js', import.meta.url), 'utf8'))(win);
-const base = 'https://aifromzero.vercel.app/app/#/verify/NVI-AGP-2026-7K4Q-M2XP', long = base + '?' + 'abcXYZ019-/'.repeat(30);
+const base = 'https://ai.itsrj.in/app/#/verify/NVI-AGP-2026-7K4Q-M2XP', long = base + '?' + 'abcXYZ019-/'.repeat(30);
 let bad = 0; const versions = new Set();
 for (const n of [5, 14, 26, 42, 55, base.length, 84, 106, 122, 152, 180, 213]) {
   const text = long.slice(0, n), m = win.QR.matrix(text), k = 4, W = (m.length + 8) * k, d = new Uint8ClampedArray(W * W * 4).fill(255);

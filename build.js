@@ -23,9 +23,13 @@ import { chapterScript } from './src/data/speak.mjs';
 import { appSource } from './tools/app-files.mjs';
 import { addPolicies } from './tools/csp.mjs';
 import * as CERTM from './src/data/cert.mjs';
+import { SITE } from './src/data/site.mjs';
+import { TOKENS, COMPONENTS, THEME_HEAD } from './src/shell.mjs';
 import * as PLAN from './plan/data.mjs';
 
 const R = p.dirname(fileURLToPath(import.meta.url));
+/* the address the site is served from (src/data/site.mjs), or SITE_ORIGIN from the build settings */
+const SITE_ORIGIN = (process.env.SITE_ORIGIN || SITE).replace(/\/+$/, '');
 const read = f => fs.readFileSync(p.join(R, f), 'utf8');
 const out = (f, s) => { fs.mkdirSync(p.dirname(p.join(R, f)), { recursive: true });
   fs.writeFileSync(p.join(R, f), s); };
@@ -34,10 +38,7 @@ const outBin = out;
 /* The RJ design system (assets/rj, copied in by its own sync script and never edited here):
    its tokens and parts, then what this app adds on top. Its cascade layer is opened, or this
    app's older element rules would beat every part. Its font is served with the others. */
-const rjCss = read('assets/rj/tokens.css').replace(/@font-face\{[^}]*\}\n?/g, '') +
-  read('assets/rj/components.css').replace(/@layer rj\{([\s\S]*)\}\s*$/, '$1');
-if (/@layer|@font-face/.test(rjCss)) throw new Error('assets/rj: the layer or a font rule was not where the build expects it');
-const css = read('src/styles.css') + '\n' + rjCss + '\n' + read('src/home.css');
+const css = read('src/styles.css') + '\n' + TOKENS + '\n' + COMPONENTS + '\n' + read('src/frame.css') + '\n' + read('src/home.css');
 const js = [
   'src/dom.js',
   'src/data/partA.js',
@@ -160,7 +161,7 @@ const bridgeJs = 'window.BRIDGE=' + JSON.stringify({ story: BRIDGE.STORY, you: B
   '\nwindow.THREAD=' + JSON.stringify({ world: WORLD, ch: THREAD }) + ';' +
   '\nwindow.MOVED={map:' + JSON.stringify(MOVED) + ',fix:function(S){return (' + moveTicks.toString() + ')(S,window.MOVED.map);}};';
 /* the certificate's rules (src/data/cert.mjs), the same ones the server checks */
-const certJs = '(function(){\nconst CERT=window.CERT=' + JSON.stringify(CERTM.CERT) + ';\n' +
+const certJs = '(function(){\nconst CERT=window.CERT=' + JSON.stringify(CERTM.CERT) + ';\nCERT.site=' + JSON.stringify(SITE_ORIGIN) + ';\n' +
   [CERTM.capEvidence, CERTM.skillsProven, CERTM.certHours, CERTM.certStatus, CERTM.makeId].map(f => f.toString()).join('\n') +
   '\nwindow.CERT_STATUS=certStatus;window.CERT_HOURS=certHours;window.CERT_SKILLS=skillsProven;window.CERT_EVIDENCE=capEvidence;window.CERT_ID=makeId;\n})();';
 const jsSource = js.map(f => f === 'src/app' ? bookJs + '\n' + routeJs + '\n' + whatsnewJs + '\n' + bridgeJs + '\n' + certJs + '\n' + appSource() : read(f)).join('\n');
@@ -188,7 +189,7 @@ const FONTS =
 /* the mark: a zero left open, with the first point setting out from it (also
    android/art/glyph.svg) */
 const ICON = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-<rect width="64" height="64" rx="15" fill="#2B55C9"/>
+<rect width="64" height="64" rx="15" fill="#A8316F"/>
 <path d="M49.1 29.9A17.1 17.1 0 1 1 34.1 15" fill="none" stroke="#fff" stroke-width="8.75" stroke-linecap="round"/>
 <circle cx="44.8" cy="19.2" r="5.5" fill="#fff"/>
 </svg>`;
@@ -201,7 +202,7 @@ const ICON = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
    rather than needing a toolchain: supersample four times, average down,
    deflate, wrap in a PNG. */
 const HEX = h => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)];
-const GROUND = HEX('#2B55C9'), WHITE = HEX('#FFFFFF');
+const GROUND = HEX('#A8316F'), WHITE = HEX('#FFFFFF');
 /* is this point (64-unit space) on the mark? The ring runs clockwise from -7 to
    277 degrees with round ends; then the dot. */
 const onMark = (x, y) => {
@@ -269,25 +270,25 @@ function chunk(type, data) {
 }
 
 /* The book and the plan install as apps of their own, so each gets its own
-   mark on the same ink blue: an open book, a calendar, a ticked sheet. */
+   mark on the same plum: an open book, a calendar, a ticked sheet. */
 const design = (ground, bars) => ({ ground: HEX(ground), bars: bars.map(([x, y, w, hh, c]) => [x, y, w, hh, HEX(c)]) });
-const BOOK_ICON = design('#2B55C9', [
-  [12, 44, 40, 4, '#1F3478'],
-  [12, 16, 19, 30, '#ECECEF'], [33, 16, 19, 30, '#ECECEF'],
-  ...[22, 26, 30, 34, 38].flatMap(y => [[15, y, 13, 1.6, '#7696E8'], [36, y, 13, 1.6, '#7696E8']])
+const BOOK_ICON = design('#A8316F', [
+  [12, 44, 40, 4, '#6A2A63'],
+  [12, 16, 19, 30, '#FFFFFF'], [33, 16, 19, 30, '#FFFFFF'],
+  ...[22, 26, 30, 34, 38].flatMap(y => [[15, y, 13, 1.6, '#D85C99'], [36, y, 13, 1.6, '#D85C99']])
 ]);
-const PLAN_ICON = design('#2B55C9', [
-  [14, 18, 36, 30, '#F4F4F5'], [14, 18, 36, 7, '#151518'],
-  [20, 14, 3, 8, '#151518'], [41, 14, 3, 8, '#151518'],
+const PLAN_ICON = design('#A8316F', [
+  [14, 18, 36, 30, '#FFFFFF'], [14, 18, 36, 7, '#2A1326'],
+  [20, 14, 3, 8, '#2A1326'], [41, 14, 3, 8, '#2A1326'],
   ...[29, 35, 41].flatMap((y, ri) => [18, 28, 38].map((x, ci) => [x, y, 8, 4,
-    ri * 3 + ci < 4 ? '#2B55C9' : ri * 3 + ci === 4 ? '#B33A2B' : '#C4C4CB']))
+    ri * 3 + ci < 4 ? '#A8316F' : ri * 3 + ci === 4 ? '#B3261E' : '#BDB5C5']))
 ]);
 /* the worksheet: a sheet of paper with a ticked list */
-const WORKSHEET_ICON = design('#2B55C9', [
-  [16, 12, 32, 42, '#F4F4F5'],
-  [20, 19, 5, 5, '#2B55C9'], [28, 20, 16, 3, '#151518'],
-  [20, 29, 5, 5, '#2B55C9'], [28, 30, 16, 3, '#151518'],
-  [20, 39, 5, 5, '#C4C4CB'], [28, 40, 16, 3, '#C4C4CB']
+const WORKSHEET_ICON = design('#A8316F', [
+  [16, 12, 32, 42, '#FFFFFF'],
+  [20, 19, 5, 5, '#A8316F'], [28, 20, 16, 3, '#2A1326'],
+  [20, 29, 5, 5, '#A8316F'], [28, 30, 16, 3, '#2A1326'],
+  [20, 39, 5, 5, '#BDB5C5'], [28, 40, 16, 3, '#BDB5C5']
 ]);
 function png(size, maskable, d) {
   const px = iconPixels(size, maskable, d);
@@ -330,9 +331,7 @@ const head = (extra, appleIcon, b = body) =>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="${DESC}">
-<meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#FAFAFA" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0F0F11" media="(prefers-color-scheme: dark)">
+${THEME_HEAD}
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="${TITLE}">
@@ -340,7 +339,7 @@ const head = (extra, appleIcon, b = body) =>
 <link rel="icon" href="data:image/svg+xml,${encodeURIComponent(ICON)}">
 <link rel="apple-touch-icon" sizes="180x180" href="${appleIcon}">
 ${extra}
-<style>html{color-scheme:light dark}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 ${b}
 </head><body></body></html>`;
 
@@ -379,7 +378,7 @@ out('dist/site/index.html',
 <title>${TITLE}</title>
 <script>location.replace('${APP_DIR}/' + location.search + location.hash);</script>
 <noscript><meta http-equiv="refresh" content="0; url=${APP_DIR}/"></noscript>
-<style>body{font:16px/1.5 system-ui,sans-serif;margin:2rem 1rem;background:#ECECEF;color:#1F1F23}a{color:inherit}</style>
+<style>body{font:16px/1.5 system-ui,sans-serif;margin:2rem 1rem;background:#F5F3F6;color:#1E1A22}a{color:inherit}</style>
 </head><body><p><a href="${APP_DIR}/">Open ${TITLE}</a></p></body></html>`);
 out('dist/site/icon.svg', ICON);
 out('dist/site/reminder.js', fs.readFileSync(p.join(R, 'src/reminder.js'), 'utf8'));
@@ -434,8 +433,8 @@ out('dist/site/manifest.webmanifest', JSON.stringify({
   scope: APP_DIR + '/',
   display: 'standalone',
   orientation: 'any',
-  background_color: '#FAFAFA',
-  theme_color: '#FAFAFA',
+  background_color: '#F5F3F6',
+  theme_color: '#F5F3F6',
   icons: [
     { src: 'icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
     { src: 'icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },
@@ -639,11 +638,7 @@ const builtPlan = buildPlan(R, p.join(R, 'dist/site/plan'), defaults.hinglish);
 /* ---- the worksheet: the whole course by topic (static pages at /worksheet/) ---- */
 const builtWs = buildWorksheet(R, p.join(R, 'dist/site/worksheet'), defaults);
 
-/* The address the site is served from. Set SITE_ORIGIN in the build settings to
-   change it; on Vercel the production domain is picked up by itself. */
-const SITE_ORIGIN = (process.env.SITE_ORIGIN
-  || (process.env.VERCEL_PROJECT_PRODUCTION_URL && 'https://' + process.env.VERCEL_PROJECT_PRODUCTION_URL)
-  || 'https://aifromzero.vercel.app').replace(/\/+$/, '');
+
 /* the Android app's account calls (src/apishim.js): inert in a browser */
 out('dist/site/apishim.js', read('src/apishim.js').replace('__SITE_ORIGIN__', SITE_ORIGIN));
 try { new Function(read('dist/site/apishim.js')); } catch (e) { throw new Error('dist/site/apishim.js does not parse: ' + e.message); }
@@ -652,9 +647,9 @@ try { new Function(read('dist/site/apishim.js')); } catch (e) { throw new Error(
    three separate apps next to the playbook. They share the site's one
    service worker (scope "/"), which keeps pages for reading offline. */
 for (const [dir, name, short, desc, bg, theme, d] of [
-  ['book', 'AI From Zero: the book', 'AFZ Book', 'The reading edition: the course told as one story, in English and Hinglish.', '#FAFAFA', '#FAFAFA', BOOK_ICON],
-  ['plan', 'Applied AI PM plan', 'AI PM Plan', 'The 28-week route, week by week, with shared progress.', '#FAFAFA', '#FAFAFA', PLAN_ICON],
-  ['worksheet', 'AI From Zero: worksheet', 'AFZ Worksheet', 'The whole course by topic: your next step, your notes and shared progress, in English and Hinglish.', '#FAFAFA', '#FAFAFA', WORKSHEET_ICON]
+  ['book', 'AI From Zero: the book', 'AFZ Book', 'The reading edition: the course told as one story, in English and Hinglish.', '#F5F3F6', '#F5F3F6', BOOK_ICON],
+  ['plan', 'Applied AI PM plan', 'AI PM Plan', 'The 28-week route, week by week, with shared progress.', '#F5F3F6', '#F5F3F6', PLAN_ICON],
+  ['worksheet', 'AI From Zero: worksheet', 'AFZ Worksheet', 'The whole course by topic: your next step, your notes and shared progress, in English and Hinglish.', '#F5F3F6', '#F5F3F6', WORKSHEET_ICON]
 ]) {
   outBin(`dist/site/${dir}/icon-180.png`, png(180, false, d));
   outBin(`dist/site/${dir}/icon-192.png`, png(192, false, d));

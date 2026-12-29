@@ -13,19 +13,13 @@
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
 
-  /* colours: follow the device, or force light or dark */
-  var order = [null, 'light', 'dark'];
+  /* light, or dark on request; the choice is shared with the other modules (src/shell.mjs) */
   var themeBtn = $('#theme');
-  var label = function (t) { return (hi ? 'Rang: ' : 'Colours: ') + (t || (hi ? 'device ke hisaab se' : 'follow the device')); };
-  if (themeBtn) {
-    themeBtn.title = label(root.getAttribute('data-theme'));
-    themeBtn.addEventListener('click', function () {
-      var i = order.indexOf(root.getAttribute('data-theme') || null);
-      var next = order[(i + 1) % order.length];
-      if (next) root.setAttribute('data-theme', next); else root.removeAttribute('data-theme');
-      store.set('aifz-book-theme', next || '');
-      themeBtn.title = label(next);
-    });
+  var label = function (t) { return hi ? (t === 'dark' ? 'Light rang' : 'Dark rang') : (t === 'dark' ? 'Light colours' : 'Dark colours'); };
+  if (themeBtn && window.rjTheme) {
+    var paintTheme = function (t) { themeBtn.title = label(t); themeBtn.setAttribute('aria-label', label(t)); };
+    paintTheme(root.getAttribute('data-theme'));
+    themeBtn.addEventListener('click', function () { paintTheme(window.rjTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark')); });
   }
 
   /* text size */

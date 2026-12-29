@@ -422,7 +422,7 @@ function renderChapter(c){
       const pl=h('section',{class:'plan'});
       pl.appendChild(h('div',{class:'planhead'},[
         h('span',{class:'cplbl',text:T('Before you read')}),
-        h('span',{class:'dim',style:'font-size:.78rem',
+        h('span',{class:'dim',style:'font-size:var(--rj-t-s)',
           text:T('open the notebook first — the reading is here to explain what you just watched happen')})]));
       pl.appendChild(h('dl',{class:'planlist'},rows.flatMap(([k,v])=>[
         h('dt',{text:k}),h('dd',{html:T(v)})])));
@@ -470,7 +470,7 @@ function renderChapter(c){
     const nd=h('section',{class:'needs'});
     nd.appendChild(h('div',{class:'needshead'},[
       h('span',{class:'cplbl',text:T('Prerequisites')}),
-      h('span',{class:'dim',style:'font-size:.78rem',
+      h('span',{class:'dim',style:'font-size:var(--rj-t-s)',
         text:T('If any of these are unfamiliar, review them first. It saves time.')})]));
     if((c.needs||[]).length)
       nd.appendChild(h('ul',{class:'needlist'},c.needs.map(([what,why,ch])=>
@@ -508,7 +508,7 @@ function renderChapter(c){
       h('span',{class:'bar',style:'flex:1;max-width:220px'},
         [h('i',{style:'width:'+Math.round(done/total*100)+'%'})]),
       h('span',{class:'cpcount mono',text:done+' / '+total}),
-      h('span',{class:'dim',style:'font-size:.78rem',
+      h('span',{class:'dim',style:'font-size:var(--rj-t-s)',
         text:done>=total?'all done — the questions still come back for review'
           :'answer them as you meet them, not at the end'}));
   };
@@ -533,7 +533,7 @@ function renderChapter(c){
   if(wantsNotebook(c)){
     const nb=h('section',{class:'part',id:'notebook'});
     nb.appendChild(sectionHead(c.num+'.'+n++,'Your notebook for this chapter'));
-    nb.appendChild(h('p',{class:'dim',style:'font-size:.87rem;margin:0 0 .8rem',
+    nb.appendChild(h('p',{class:'dim',style:'font-size:var(--rj-t-s);margin:0 0 .8rem',
       html:T('Write and run your own code for this chapter here. It shares the session with the cells above, so <code>client</code> and everything you defined are ready. Bigger experiments have the <a href="#/workbench">Workbench</a>; prompts without code have the <a href="#/playground">Playground</a>.')}));
     /* in PM view the notebook waits behind one click, like every other cell */
     const nbHost=viewMode()==='pm'?h('details',{class:'pmfold'},[h('summary',{text:T('View or run the Python code')})]):nb;
@@ -549,7 +549,7 @@ function renderChapter(c){
   if(window.SHEETS && /\bspreadsheet/i.test(said) && !(c.story||[]).some(b=>Array.isArray(b)&&b[0]==='sheet')){
     const sh=h('section',{class:'part',id:'sheet'});
     sh.appendChild(sectionHead(c.num+'.'+n++,'Your sheet for this chapter'));
-    sh.appendChild(h('p',{class:'dim',style:'font-size:.87rem;margin:0 0 .8rem',
+    sh.appendChild(h('p',{class:'dim',style:'font-size:var(--rj-t-s);margin:0 0 .8rem',
       html:T('Where this chapter says “spreadsheet”, use this one. It is saved with your progress, your notebook can read it, and <a href="#/sheets">Sheets</a> keeps all of them.')}));
     sh.appendChild(window.SHEETS.panel(c.id,c.num+' '+shortTitle(c.title)));
     w.appendChild(sh);
@@ -557,7 +557,7 @@ function renderChapter(c){
   if(window.RECORDER && /\brecord yourself\b/i.test(said)){
     const rc=h('section',{class:'part',id:'record'});
     rc.appendChild(sectionHead(c.num+'.'+n++,'Record yourself'));
-    rc.appendChild(h('p',{class:'dim',style:'font-size:.87rem;margin:0 0 .8rem',
+    rc.appendChild(h('p',{class:'dim',style:'font-size:var(--rj-t-s);margin:0 0 .8rem',
       text:T('Where this chapter says to answer out loud and record yourself, do it here. Keep an eye on the clock, then listen back.')}));
     rc.appendChild(window.RECORDER.panel(c.id));
     w.appendChild(rc);
@@ -611,7 +611,7 @@ function renderChapter(c){
     if(cp.where)
       cs2.appendChild(h('div',{class:'planhead'},[
         h('span',{class:'cplbl',text:T('Where you do this')}),
-        h('span',{class:'dim',style:'font-size:.85rem',html:T(cp.where)})]));
+        h('span',{class:'dim',style:'font-size:var(--rj-t-s)',html:T(cp.where)})]));
     if((cp.steps||[]).length)
       cs2.appendChild(h('div',{class:'qblock'},[
         h('span',{class:'cplbl',text:T('Your task')}),
@@ -662,7 +662,7 @@ function renderChapter(c){
   if((c.check||[]).length){
   const cy=h('section',{class:'part',id:'check'});
   cy.appendChild(sectionHead(c.num+'.'+n++,'Check your understanding'));
-  cy.appendChild(h('p',{class:'dim',style:'font-size:.87rem;margin:0 0 1rem',
+  cy.appendChild(h('p',{class:'dim',style:'font-size:var(--rj-t-s);margin:0 0 1rem',
     text:'Answer aloud before opening. Grade yourself honestly — this is private and nothing is reported anywhere.'}));
   c.check.forEach((qa,i)=>{
     const gk=c.id+':'+i;
@@ -1088,7 +1088,7 @@ function evidenceBlock(c){
     row.appendChild(h('div',{class:'artn',text:String(num)}));
     row.appendChild(h('div',{class:'artmain'},[
       h('div',{class:'arttitle'},[h('strong',{text:T(title)})]),
-      h('div',{class:'dim',style:'font-size:.82rem;margin:.15rem 0 .45rem',text:T(detail)}),
+      h('div',{class:'dim',style:'font-size:var(--rj-t-s);margin:.15rem 0 .45rem',text:T(detail)}),
       h('div',{class:'chiprow'},[
         tpl?h('a',{class:'chip',href:'#/templates/'+tpl.key,
           text:T('template')+' \u00b7 '+T(tpl.name)}):null])]));
@@ -1097,7 +1097,7 @@ function evidenceBlock(c){
   });
   if(mine.length)sec.appendChild(list);
   if(tpls.length){
-    sec.appendChild(h('p',{class:'prose',style:'font-size:.95rem;margin-top:1rem',
+    sec.appendChild(h('p',{class:'prose',style:'font-size:var(--rj-t-s);margin-top:1rem',
       html:T('Templates this chapter puts in your hands:')}));
     sec.appendChild(h('div',{class:'chiprow'},tpls.map(t=>
       h('a',{class:'chip',href:'#/templates/'+t.key,
@@ -1113,7 +1113,7 @@ function sittingGuard(){
   const recent=S.sittings.filter(s=>Date.now()-s.at<10*3600*1000);
   const mins=recent.reduce((a,s)=>a+((byId[s.ch]||{}).minutes||30),0);
   if(recent.length>=3||mins>=180)return '<div class="callout" style="border-left-color:var(--red)"><span class="lbl">'+T('Standing rule one')+'</span><p>'+T('That is {n} chapters in one sitting. The rule exists because the energy you spend tonight is the energy that brings you back next time. Stop here.').replace('{n}',recent.length)+'</p></div>';
-  if(mins>=75)return '<p class="dim" style="font-size:.9rem">'+T('Good work today. This is a good place to stop: your place is saved for tomorrow.')+'</p>';
+  if(mins>=75)return '<p class="dim" style="font-size:var(--rj-t-s)">'+T('Good work today. This is a good place to stop: your place is saved for tomorrow.')+'</p>';
   return '';
 }
 

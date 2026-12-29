@@ -120,12 +120,11 @@ function palMove(d){
 
 /* ---------------- theme ---------------- */
 function applyTheme(){
-  if(S.theme)document.documentElement.setAttribute('data-theme',S.theme);
-  else document.documentElement.removeAttribute('data-theme');
+  const theme=window.rjTheme?window.rjTheme():'light';
   const b=$('#themebtn');
-  const lbl=S.theme==='dark'?'Light':S.theme==='light'?'Dark':'Theme';
+  const lbl=theme==='dark'?'Light':'Dark';
   if(b){ const t=b.querySelector('.thtx'); if(t) t.textContent=lbl; else b.textContent=lbl; b.title=lbl;
-    const ic=b.querySelector('.thic'); if(ic&&window.FIGS&&window.FIGS.iconSvg) ic.innerHTML=window.FIGS.iconSvg(S.theme==='dark'?'sun':'moon','navsvg'); }
+    const ic=b.querySelector('.thic'); if(ic&&window.FIGS&&window.FIGS.iconSvg) ic.innerHTML=window.FIGS.iconSvg(theme==='dark'?'sun':'moon','navsvg'); }
 }
 
 /* The button says the language you would switch to, like the theme button. */
@@ -296,7 +295,7 @@ function boot(){
       h('main',{class:'main',id:'main'})])]));
   document.body.appendChild(h('div',{class:'pal',id:'pal',onclick:e=>{if(e.target.id==='pal')closePal();}},
     [h('div',{class:'palbox'},[
-      h('input',{id:'palinput',placeholder:'Search chapters, terms, questions, vendor claims, failures…',
+      h('input',{id:'palinput','aria-label':'Search the course',placeholder:'Search chapters, terms, questions, vendor claims, failures…',
         oninput:e=>palSearch(e.target.value)}),
       h('div',{class:'palres',id:'palres'})])]));
   /* the page behind the open sidebar, dimmed: a tap anywhere on it closes the sidebar */

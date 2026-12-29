@@ -141,10 +141,10 @@ LABS.temperature={title:'The variety dial',k:'lab 2.1',
       const p=probs(); bars.innerHTML='';
       CAND.forEach((c,i)=>{
         bars.appendChild(h('div',{style:'display:flex;gap:.6rem;align-items:center;margin:.25rem 0'},[
-          h('span',{style:'flex:1;font-size:.83rem',text:c[0]}),
-          h('span',{style:'width:120px;height:7px;background:var(--sunk);border-radius:2px;overflow:hidden'},
+          h('span',{style:'flex:1;font-size:var(--rj-t-s)',text:c[0]}),
+          h('span',{style:'width:120px;height:7px;background:var(--sunk);border-radius:var(--rj-r-s);overflow:hidden'},
             [h('i',{style:`display:block;height:100%;width:${(p[i]*100).toFixed(1)}%;background:var(--red)`})]),
-          h('span',{class:'readout dim',style:'font-size:.72rem;width:3.2em;text-align:right',
+          h('span',{class:'readout dim',style:'font-size:var(--rj-t-s);width:3.2em;text-align:right',
             text:(p[i]*100).toFixed(1)+'%'})]));
       });
       const p2=probs(); samp.innerHTML='';
@@ -152,7 +152,7 @@ LABS.temperature={title:'The variety dial',k:'lab 2.1',
       for(let r=0;r<3;r++){
         let x=rnd(),acc=0,pick=CAND[0][0];
         for(let i=0;i<CAND.length;i++){acc+=p2[i];if(x<=acc){pick=CAND[i][0];break;}}
-        samp.appendChild(h('div',{class:'mono',style:'font-size:.8rem;padding:.15rem 0',text:'→ '+pick}));
+        samp.appendChild(h('div',{class:'mono',style:'font-size:var(--rj-t-s);padding:.15rem 0',text:'→ '+pick}));
       }
     }
     el.append(h('div',{class:'ctl'},[ctl('temperature',
@@ -203,8 +203,8 @@ LABS.chunker={title:'Scissors, with a damage report',k:'lab 3.1',
         if(!tags.length)tags.push(h('span',{class:'pill ok',text:'intact'}));
         out.appendChild(h('div',{class:'card',style:'padding:.6rem .8rem'},[
           h('div',{style:'display:flex;gap:.5rem;align-items:center;margin-bottom:.3rem'},
-            [h('span',{class:'mono dim',style:'font-size:.65rem',text:'chunk '+i}),...tags]),
-          h('div',{style:'font-size:.82rem;line-height:1.5;color:var(--ink-2)',
+            [h('span',{class:'mono dim',style:'font-size:var(--rj-t-s)',text:'chunk '+i}),...tags]),
+          h('div',{style:'font-size:var(--rj-t-s);line-height:1.5;color:var(--ink-2)',
             text:c.length>230?c.slice(0,230)+'…':c})]));
       });
       rep.innerHTML='';
@@ -361,7 +361,7 @@ LABS.schema={title:'The trap you build yourself',k:'lab 8.1',
         h('span',{class:'tok'+(r.k==='ok'?'':' alt'),text:r.v}))));
     }
     [nullable,refusal,constrained].forEach(c=>c.addEventListener('change',run));
-    const cb=(n,l)=>h('label',{style:'display:flex;gap:.5rem;align-items:center;text-transform:none;letter-spacing:0;font-family:var(--sans);font-size:.85rem;color:var(--ink)'},
+    const cb=(n,l)=>h('label',{style:'display:flex;gap:.5rem;align-items:center;text-transform:none;letter-spacing:0;font-family:var(--sans);font-size:var(--rj-t-s);color:var(--ink)'},
       [n,document.createTextNode(l)]);
     el.append(h('div',{style:'display:grid;gap:.45rem;margin-bottom:1rem'},[
       cb(constrained,'Constrained decoding (schema enforced by the provider)'),
@@ -404,8 +404,8 @@ LABS.agentloop={title:'Step through the loop',k:'lab 9.1',
       steps.forEach(([s,t,d])=>trace.appendChild(
         h('div',{class:'mark'+(status!=='ok'&&s==='3'?' got':'')},[
           h('span',{class:'mc',text:'step '+s}),
-          h('span',{class:'mt'},[h('span',{class:'mono',style:'font-size:.78rem',text:t}),
-            h('div',{class:'dim',style:'font-size:.78rem;margin-top:.15rem',text:d})])])));
+          h('span',{class:'mt'},[h('span',{class:'mono',style:'font-size:var(--rj-t-s)',text:t}),
+            h('div',{class:'dim',style:'font-size:var(--rj-t-s);margin-top:.15rem',text:d})])])));
       const verdicts={ok:['sound','ok'],'wrong-tool':['wrong tool chosen','red'],
         narrated:['SUCCESS NARRATED OVER A TOOL ERROR','red'],runaway:['unbounded loop','red']};
       out.innerHTML='';
@@ -416,7 +416,7 @@ LABS.agentloop={title:'Step through the loop',k:'lab 9.1',
     }
     [vague,fail,nobudget].forEach(c=>c.addEventListener('change',()=>{
       if(c.checked)[vague,fail,nobudget].forEach(o=>{if(o!==c)o.checked=false;});run();}));
-    const cb=(n,l)=>h('label',{style:'display:flex;gap:.5rem;align-items:center;text-transform:none;letter-spacing:0;font-family:var(--sans);font-size:.85rem;color:var(--ink)'},
+    const cb=(n,l)=>h('label',{style:'display:flex;gap:.5rem;align-items:center;text-transform:none;letter-spacing:0;font-family:var(--sans);font-size:var(--rj-t-s);color:var(--ink)'},
       [n,document.createTextNode(l)]);
     el.append(h('div',{style:'display:grid;gap:.45rem;margin-bottom:1rem'},[
       cb(vague,'Vague tool description'),cb(fail,'Rate tool returns an error'),
@@ -601,7 +601,7 @@ LABS.injection={title:'Capture rate, per defence',k:'lab 13.1',
              :'Captures reduced but non-zero, and every one of these defences depends on the model choosing to obey. Break a leg of the trifecta instead.'))+'</p>';
     }
     [stern,delim,adaptive,allow].forEach(c=>c.addEventListener('change',run));
-    const cb=(n,l)=>h('label',{style:'display:flex;gap:.5rem;align-items:center;text-transform:none;letter-spacing:0;font-family:var(--sans);font-size:.85rem;color:var(--ink)'},
+    const cb=(n,l)=>h('label',{style:'display:flex;gap:.5rem;align-items:center;text-transform:none;letter-spacing:0;font-family:var(--sans);font-size:var(--rj-t-s);color:var(--ink)'},
       [n,document.createTextNode(l)]);
     el.append(h('div',{style:'display:grid;gap:.45rem;margin-bottom:1rem'},[
       cb(stern,'Stern instruction-hierarchy system prompt'),
@@ -630,8 +630,8 @@ LABS.trifecta={title:'The trifecta auditor',k:'lab 13.2',
         text:'Present: '+on.join(', ')+'. Safe today — and one feature request from being unsafe. Write this down in the system card.'}));
     }
     [a,b,c].forEach(x=>x.addEventListener('change',run));
-    const cb=(n,l,s)=>h('label',{style:'display:flex;gap:.5rem;align-items:flex-start;text-transform:none;letter-spacing:0;font-family:var(--sans);font-size:.85rem;color:var(--ink)'},
-      [n,h('span',{},[h('span',{text:l}),h('span',{class:'dim',style:'display:block;font-size:.78rem',text:s})])]);
+    const cb=(n,l,s)=>h('label',{style:'display:flex;gap:.5rem;align-items:flex-start;text-transform:none;letter-spacing:0;font-family:var(--sans);font-size:var(--rj-t-s);color:var(--ink)'},
+      [n,h('span',{},[h('span',{text:l}),h('span',{class:'dim',style:'display:block;font-size:var(--rj-t-s)',text:s})])]);
     el.append(h('div',{style:'display:grid;gap:.7rem;margin-bottom:1rem'},[
       cb(a,'Can it read anything not already public?','Internal documents, customer records, credentials'),
       cb(b,'Does any input come from outside your control?','Email, uploads, web pages, tickets, supplier PDFs'),
@@ -662,7 +662,7 @@ LABS.judge={title:'Verbosity bias, measured',k:'lab 14.1',
         ['judge score',fmt(score,1),rubric.value==='naive'&&P>0?'red':'ok',
           rubric.value==='naive'?'moves with length':'flat — content unchanged']]));
       prev.innerHTML='';
-      prev.appendChild(h('div',{style:'font-family:var(--serif);font-size:.95rem;line-height:1.6;padding:.7rem .85rem;background:var(--paper);border:1px solid var(--rule);border-radius:3px',text:text}));
+      prev.appendChild(h('div',{style:'font-family:var(--serif);font-size:var(--rj-t-s);line-height:1.6;padding:.7rem .85rem;background:var(--paper);border:1px solid var(--rule);border-radius:var(--rj-r-s)',text:text}));
       if(rubric.value==='naive'&&P>0)
         prev.appendChild(h('p',{class:'labnote',html:'The judge rewarded <strong>'+(words-BASE.split(/ /).length)+' extra words carrying no extra information</strong>. Any leaderboard built on a naive judge inherits this.'}));
     }

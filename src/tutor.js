@@ -165,7 +165,7 @@ function panel(c, opts){
   function chooser(){
     box.innerHTML='';
     box.append(
-      topic?h('p',{class:'tfocus'},[h('b',{text:T('Focus')+': '}),T(topic)]):null,
+      topic?h('p',{class:'tfocus'},[h('b',{text:T('Focus')+': '}),T(topic)]):'',
       h('p',{class:'prose',text:T('Do you want a quick answer, or should I teach this chapter properly?')}),
       h('div',{class:'ttools'},[
         h('button',{class:'sm',type:'button',onclick:()=>{st.mode='quick';if(topic)st.focus=topic;save();session_ui();}},T('Quick answer')),

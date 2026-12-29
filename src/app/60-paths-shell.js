@@ -228,7 +228,7 @@ function renderRail(){
   r.appendChild(more);
   /* colours live with the other settings, not in the top bar (Dec 2026 UX audit) */
   r.appendChild(h('div',{class:'railfoot'},[h('button',{class:'railtheme',id:'themebtn','aria-label':T('Theme'),onclick:()=>{
-    S.theme=S.theme==='dark'?'light':S.theme==='light'?null:'dark';save();applyTheme();}},[h('span',{class:'thic','aria-hidden':'true',html:ico(S.theme==='dark'?'sun':'moon')}),h('span',{class:'thtx',text:T('Theme')})])]));
+    window.rjTheme&&window.rjTheme(document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark');applyTheme();}},[h('span',{class:'thic','aria-hidden':'true',html:ico(S.theme==='dark'?'sun':'moon')}),h('span',{class:'thtx',text:T('Theme')})])]));
   try{ applyTheme(); }catch(e){}
 }
 
@@ -376,7 +376,7 @@ function pageLanguage(){
 
   const sec=h('section',{class:'part'});
   sec.appendChild(sectionHead('☰','How much is translated so far'));
-  sec.appendChild(h('p',{class:'dim',style:'font-size:.87rem;margin:0 0 1rem',
+  sec.appendChild(h('p',{class:'dim',style:'font-size:var(--rj-t-s);margin:0 0 1rem',
     text: cov.pct >= 100
       ? 'Every line of the course has a Hinglish version. If a line is ever edited in English '+
         'its translation stops applying and that line reads in English again — never blank, '+

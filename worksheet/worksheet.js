@@ -458,10 +458,7 @@
   });
 
   $('#theme').addEventListener('click', function () {
-    var r = document.documentElement, cur = r.getAttribute('data-theme');
-    var dark = cur ? cur === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
-    var next = dark ? 'light' : 'dark'; r.setAttribute('data-theme', next);
-    try { localStorage.setItem('aipm-plan-theme', next); } catch (e) { }
+    var next = window.rjTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
   });
 
   /* ---------- the reading panel ----------
