@@ -25,7 +25,9 @@ function foldPage(key,sub,node){
     head.before(d);
     d.append(h('summary',{},[head,h('span',{class:'sfoldmark','aria-hidden':'true'})]),h('div',{class:'sfoldbody'},rest));
     d.open=id in foldOpen?foldOpen[id]:!!f[2]&&i===0;
-    d.addEventListener('toggle',()=>{ foldOpen[id]=d.open; if(d.open) window.dispatchEvent(new Event('resize')); });
+    /* noted on the tap itself: 'toggle' comes a moment later, and the page may have been drawn again by then */
+    d.firstElementChild.addEventListener('click',e=>{ if(!e.defaultPrevented) foldOpen[id]=!d.open; });
+    d.addEventListener('toggle',()=>{ if(!d.isConnected) return; foldOpen[id]=d.open; if(d.open) window.dispatchEvent(new Event('resize')); });
   });
 }
 /* What every page gets once it is drawn: labels in sentence case whatever the data has, a

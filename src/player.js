@@ -166,7 +166,7 @@ function page(){
     const draw=()=>{ ulAll.innerHTML=''; wk=null; const now=(q.find(x=>x.id===(at>=0&&list[at]?list[at].id:resume.id))||{}).week;
       q.forEach(x=>{ if(x.week!==wk){ wk=x.week; const w0=wk, inWeek=q.filter(y=>y.week===w0), rec=inWeek.filter(y=>y.ok).length;
           ul=h('ol'); const d=h('details',{class:'qweek'},[h('summary',{},[h('span',{class:'qwk'},T('Week')+' '+wk),h('span',{class:'dim small'},T('{n} of {t} parts recorded').replace('{n}',rec).replace('{t}',inWeek.length))]),ul]);
-          d.open=w0 in seen?seen[w0]:w0===now; d.addEventListener('toggle',()=>{ seen[w0]=d.open; }); ulAll.appendChild(d); }
+          d.open=w0 in seen?seen[w0]:w0===now; d.firstElementChild.addEventListener('click',()=>{ seen[w0]=!d.open; }); d.addEventListener('toggle',()=>{ if(d.isConnected) seen[w0]=d.open; }); ulAll.appendChild(d); }
         const on=at>=0&&list[at]&&list[at].id===x.id;
         ul.appendChild(h('li',{class:'qrow'+(on?' on':'')+(x.ok?'':' off')},x.ok
           ?h('button',{type:'button',onclick:()=>{ start(x.id); draw(); }},[h('span',{class:'qic','aria-hidden':'true'},on&&playing()?'⏸':'▶'),h('span',{},x.title),h('span',{class:'dim small'},Math.max(1,Math.round(x.dur/60))+' min')])

@@ -31436,7 +31436,7 @@ function page(){
     const draw=()=>{ ulAll.innerHTML=''; wk=null; const now=(q.find(x=>x.id===(at>=0&&list[at]?list[at].id:resume.id))||{}).week;
       q.forEach(x=>{ if(x.week!==wk){ wk=x.week; const w0=wk, inWeek=q.filter(y=>y.week===w0), rec=inWeek.filter(y=>y.ok).length;
           ul=h('ol'); const d=h('details',{class:'qweek'},[h('summary',{},[h('span',{class:'qwk'},T('Week')+' '+wk),h('span',{class:'dim small'},T('{n} of {t} parts recorded').replace('{n}',rec).replace('{t}',inWeek.length))]),ul]);
-          d.open=w0 in seen?seen[w0]:w0===now; d.addEventListener('toggle',()=>{ seen[w0]=d.open; }); ulAll.appendChild(d); }
+          d.open=w0 in seen?seen[w0]:w0===now; d.firstElementChild.addEventListener('click',()=>{ seen[w0]=!d.open; }); d.addEventListener('toggle',()=>{ if(d.isConnected) seen[w0]=d.open; }); ulAll.appendChild(d); }
         const on=at>=0&&list[at]&&list[at].id===x.id;
         ul.appendChild(h('li',{class:'qrow'+(on?' on':'')+(x.ok?'':' off')},x.ok
           ?h('button',{type:'button',onclick:()=>{ start(x.id); draw(); }},[h('span',{class:'qic','aria-hidden':'true'},on&&playing()?'⏸':'▶'),h('span',{},x.title),h('span',{class:'dim small'},Math.max(1,Math.round(x.dur/60))+' min')])
@@ -36331,7 +36331,9 @@ function foldPage(key,sub,node){
     head.before(d);
     d.append(h('summary',{},[head,h('span',{class:'sfoldmark','aria-hidden':'true'})]),h('div',{class:'sfoldbody'},rest));
     d.open=id in foldOpen?foldOpen[id]:!!f[2]&&i===0;
-    d.addEventListener('toggle',()=>{ foldOpen[id]=d.open; if(d.open) window.dispatchEvent(new Event('resize')); });
+    /* noted on the tap itself: 'toggle' comes a moment later, and the page may have been drawn again by then */
+    d.firstElementChild.addEventListener('click',e=>{ if(!e.defaultPrevented) foldOpen[id]=!d.open; });
+    d.addEventListener('toggle',()=>{ if(!d.isConnected) return; foldOpen[id]=d.open; if(d.open) window.dispatchEvent(new Event('resize')); });
   });
 }
 /* What every page gets once it is drawn: labels in sentence case whatever the data has, a

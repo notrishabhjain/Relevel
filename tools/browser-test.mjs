@@ -3414,6 +3414,8 @@ console.log('\n— long pages, one part at a time —');
   ok((await ex())[1] === 1 && await pg.locator('#E01 textarea').isVisible(), 'a tap opens one where it stands');
   await pg.evaluate(() => window.dispatchEvent(new HashChangeEvent('hashchange'))); await pg.waitForTimeout(250);
   ok((await ex())[1] === 1, 'and it stays open when the page draws itself again');
+  await pg.evaluate(() => { document.querySelector('#E02 summary h3').click(); window.dispatchEvent(new HashChangeEvent('hashchange')); }); await pg.waitForTimeout(250);
+  ok((await ex())[1] === 2, 'even when that happens in the same moment as the tap');
   await go('#/exercises#E05');
   ok(await pg.locator('#E05 textarea').isVisible(), 'a link to one opens it');
   await go('#/glossary');
