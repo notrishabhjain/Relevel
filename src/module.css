@@ -25,7 +25,7 @@ header.bar .ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width
   header.bar .navs{order:3;flex:1 1 100%;overflow-x:auto;scrollbar-width:none;margin:0 calc(-1*var(--rj-gutter));padding:3px var(--rj-gutter)}
   header.bar .navs::-webkit-scrollbar{display:none}
 }
-@media (max-width:640px){header.bar{gap:var(--rj-s1)}header.bar .b{padding:0 var(--rj-s2)}header.bar .b.app,header.bar .brand .ed{display:none}header.bar .b.menu .lbl{display:none}}
+@media (max-width:640px){header.bar{gap:var(--rj-s1)}header.bar :is(a.nav,.b).b{padding:0 var(--rj-s2)}header.bar .b.app,header.bar .brand .ed{display:none}header.bar .b.menu .lbl{display:none}}
 @media (min-width:1000px){header.bar .b.menu{display:none}}
 
 /* controls */
@@ -67,7 +67,8 @@ main :is(.sh-go,.tr-go){border-radius:var(--rj-r-pill)!important}
 /* one filled button: the hello's own; the same step further down is quieter */
 #ws-week .tr-go{background:var(--rj-surface)!important;color:var(--rj-accent)!important}
 .to-top{min-width:var(--rj-tap);min-height:var(--rj-tap)}
-main .inapp .chips a.go{background:var(--rj-accent-soft);color:var(--rj-accent)}
+body main a.go.go:not(.quiet,.ghost){background:var(--rj-accent);color:var(--rj-accent-ink)}
 .fx{--mono:var(--rj-font)}
 header.bar .sp{display:none}
 header.bar .brand .mark{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.toc ol li a{min-height:var(--rj-tap);display:flex;align-items:center}

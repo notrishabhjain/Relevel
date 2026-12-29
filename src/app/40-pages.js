@@ -39,7 +39,7 @@ function redMapBlock(){
       cb.checked=!!S.marks[r.id];
       cb.addEventListener('change',()=>{S.marks[r.id]=cb.checked?1:0;save();
         drawPipe();drawMarks();updateProgress();});
-      marks.appendChild(h('div',{class:'mark'+(S.marks[r.id]?' got':'')},[
+      marks.appendChild(h('label',{class:'mark'+(S.marks[r.id]?' got':'')},[
         cb,h('span',{class:'mc',text:'Ch '+r.ch}),h('span',{class:'mt',text:r.t})]));
     });
     const got=window.REDMARKS.filter(r=>S.marks[r.id]).length;

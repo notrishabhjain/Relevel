@@ -28,7 +28,7 @@ a:hover{color:var(--accent2)}
 
 /* top bar */
 .bar{position:sticky;top:0;z-index:60;height:var(--bar);display:flex;align-items:center;gap:.45rem;padding:0 clamp(.7rem,2.5vw,1.5rem);
-  background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);
+  background:var(--rj-surface);
   border-bottom:1px solid var(--rj-line);font-family:var(--sans);font-size:var(--rj-t-s)}
 .bar .sp{flex:1}
 .brand{display:flex;flex-direction:column;line-height:1.1;text-decoration:none;color:var(--ink);min-width:0}

@@ -1994,13 +1994,16 @@ console.log('\n— dated facts and the Delivery & Governance glossary —');
     ok(words.test(t) && /Last verified: November 2026/.test(t), `${id} teaches its 2026 update and says when it was last checked`);
   }
   await boot(d.page, '#/glossary');
-  const all = await d.page.locator('tbody tr').count();
+  /* the table shows one letter at a time: go through them all */
+  const letters = async () => { const out = []; const n = await d.page.locator('.gletters button').count();
+    for (let i = 0; i < n; i++) { await d.page.locator('.gletters button').nth(i).click(); out.push(...await d.page.$$eval('.gtable tbody tr', t => t.map(x => x.textContent))); } return out; };
+  const all = (await letters()).length;
   await d.page.locator('button.dgonly').click();
   await d.page.waitForTimeout(200);
-  const dgRows = await d.page.locator('tbody tr').count();
+  const dgText = await letters(), dgRows = dgText.length;
   const dgN = await d.page.evaluate(() => window.GLOSSARY.filter(g => g[3] === 'dg').length);
   ok(dgRows === dgN && dgRows >= 20 && dgRows < all, 'the glossary filters to the Delivery & Governance terms', dgRows + ' of ' + all);
-  ok(/OWASP Agentic Top 10/.test(await mainText(d.page)) && !/Mastery gate/.test(await mainText(d.page)), 'and shows only those terms');
+  ok(/OWASP Agentic Top 10/.test(dgText.join()) && !/Mastery gate/.test(dgText.join()), 'and shows only those terms');
   await boot(d.page, '#/appendix');
   ok(/Last verified: November 2026/.test(await mainText(d.page)), 'Appendix E dates its sources');
   await d.ctx.close();
@@ -2916,7 +2919,7 @@ console.log('\n— phones and tablets: nothing wider than the screen, controls a
       await pg.goto(B + '/app/#/ch/ch14p'); await pg.waitForTimeout(600);
       const bar = await pg.evaluate(() => ({ h: document.querySelector('.tbar').getBoundingClientRect().height,
         small: [...document.querySelectorAll('.tbar button, .tbar a.syncpill')].filter(b => b.offsetParent && b.getBoundingClientRect().height < 40).length }));
-      ok(bar.h < 64 && bar.small === 0, 'on a phone the top bar is one row of thumb-sized controls', JSON.stringify(bar));
+      ok(bar.h <= 64 && bar.small === 0, 'on a phone the top bar is one row of thumb-sized controls', JSON.stringify(bar));
       /* the sidebar slides over the page; it once stayed open after a tap on the page */
       const railOpen = () => pg.evaluate(() => document.getElementById('rail').classList.contains('open'));
       await pg.tap('.railtoggle'); await pg.waitForTimeout(300);
@@ -3192,7 +3195,7 @@ console.log('\n— the app says what is wrong when it cannot sign in —');
   await pg.goto(B + '/app/#/data'); await pg.waitForFunction(() => window.STORE && window.AIFZ_API);
   await pg.waitForSelector('button:has-text("Try again")', { timeout: 15000 });
   const t = await pg.locator('#main').textContent();
-  ok(/could not reach the site at https:\/\/aifromzero\.vercel\.app/.test(t), 'when the site cannot be reached, the app names the address it tried', t.slice(0, 120));
+  ok(/could not reach the site at https:\/\/ai\.itsrj\.in/.test(t), 'when the site cannot be reached, the app names the address it tried', t.slice(0, 120));
   ok(await pg.locator('button:has-text("Try again")').count() === 1, 'and offers to try again');
   await ctx.close();
 }

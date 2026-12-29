@@ -179,3 +179,10 @@ body.rj-base #main .art.s2 .artstate{background:var(--rj-ok-soft);color:var(--rj
 body.rj-base #main .fx{--mono:var(--rj-font)}
 body.rj-base #main .cards+.card{margin-top:var(--rj-s2)}
 .foldlinks{display:flex;flex-wrap:wrap;gap:var(--rj-s2);margin-bottom:var(--rj-s4)}
+body.rj-base #main :is(.atch,.crow,.aigpls a){min-height:var(--rj-tap);display:inline-flex;align-items:center}
+body.rj-base #main :is(.crow,.aigpls a){display:flex}
+body.rj-base #main label.mark{cursor:pointer}
+body.rj-base #main .cmptable td.cmpcell{height:var(--rj-tap)}
+body.rj-base #main .cmptable td.cmpcell input{min-height:var(--rj-tap)}
+body.rj-base #main .exmeta a{padding-inline:var(--rj-s1)}
+.sfold>summary .exmeta .dot{display:none}

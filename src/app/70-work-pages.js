@@ -130,7 +130,7 @@ function pageInterview(){
       const ul=h('ul',{class:'ivcov'},q.covers.map((c,i)=>{
         const cb=h('input',{type:'checkbox',id:'ivc-'+q.id+'-'+i}); cb.checked=!!(r.c||[])[i];
         cb.addEventListener('change',()=>{r.c=r.c||[];r.c[i]=cb.checked;save();upd();});
-        return h('li',{},[cb,h('label',{for:'ivc-'+q.id+'-'+i,text:' '+T(c)})]); }));
+        return h('li',{},h('label',{for:'ivc-'+q.id+'-'+i},[cb,h('span',{text:T(c)})])); }));
       const tm=h('span',{class:'ivtime'});
       const tb=h('button',{class:'sm ivtimer',onclick:()=>{
         if(timer){clearInterval(timer.id); const was=timer.b; timer.t.textContent=''; was.textContent=T('Start a 2-minute timer'); timer=null; if(was===tb)return;}

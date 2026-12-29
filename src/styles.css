@@ -1629,7 +1629,7 @@ details.domfold .parthead{justify-content:flex-end;border:0;margin:0 0 .4rem;pad
 .focus .fopen:hover{filter:brightness(1.08)}
 
 /* ---------- the course atlas: four eras, four passes, one request (Dec 2026) ---------- */
-:root{--p1:var(--rj-c4);--p2:var(--rj-c1);--p3:var(--rj-c2);--p4:var(--rj-c3)}
+:root{--p1:var(--rj-ok);--p2:var(--rj-accent);--p3:var(--rj-warn);--p4:var(--rj-muted)}
 .atlas{margin:1.4rem 0;padding:1rem 1.1rem 1.1rem;background:var(--raised);border:0;border-radius:var(--rj-r-l);box-shadow:none}
 .atlas.compact{margin:.6rem 0 0;padding:.8rem;box-shadow:none}
 .atlas .sec{margin-top:0}
