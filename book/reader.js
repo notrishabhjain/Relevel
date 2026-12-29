@@ -22,16 +22,16 @@
     themeBtn.addEventListener('click', function () { paintTheme(window.rjTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark')); });
   }
 
-  /* text size */
-  var size = function () { return parseFloat(getComputedStyle(root).getPropertyValue('--fs')) || 1.14; };
-  var setSize = function (v) {
-    v = Math.min(1.7, Math.max(0.95, v));
-    root.style.setProperty('--fs', v + 'rem');
-    store.set('aifz-book-size', String(v));
-  };
-  var dn = $('#size-down'), up = $('#size-up');
-  if (dn) dn.addEventListener('click', function () { setSize(size() - 0.08); });
-  if (up) up.addEventListener('click', function () { setSize(size() + 0.08); });
+  /* text size: the same four steps as the Look page, and the same choice everywhere */
+  var SIZES = ['small', '', 'large', 'xlarge'];
+  if (window.rjLook) {
+    var old = +store.get('aifz-book-size'); /* a size chosen when the book kept its own */
+    if (old) { if (!window.rjLook().text && old >= 1.2) window.rjLook({ text: old >= 1.32 ? 'xlarge' : 'large' }); try { localStorage.removeItem('aifz-book-size'); } catch (e) {} }
+    var step = function (by) { var i = SIZES.indexOf(window.rjLook().text); window.rjLook({ text: SIZES[Math.min(3, Math.max(0, (i < 0 ? 1 : i) + by))] }); };
+    var dn = $('#size-down'), up = $('#size-up');
+    if (dn) dn.addEventListener('click', function () { step(-1); });
+    if (up) up.addEventListener('click', function () { step(1); });
+  }
 
   /* the contents drawer on small screens */
   var toc = $('#toc'), menu = $('#menu'), scrim = $('#scrim');

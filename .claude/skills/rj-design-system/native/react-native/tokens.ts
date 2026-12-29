@@ -1,0 +1,100 @@
+// Made by scripts/build-tokens.mjs from assets/tokens.css. Change the values there, not here.
+export const light = {
+  bg: '#F5F3F6',
+  surface: '#FFFFFF',
+  surface2: '#EAE6ED',
+  tint: '#FBE4EF',
+  text: '#1E1A22',
+  muted: '#5E5866',
+  faint: '#6A6373',
+  accent: '#A8316F',
+  accentHover: '#8A2459',
+  accentInk: '#FFFFFF',
+  accentSoft: '#FBE4EF',
+  line: '#DFDAE3',
+  lineStrong: '#BDB5C5',
+  field: '#857C90',
+  ok: '#1B6B43',
+  okSoft: '#DDF2E6',
+  warn: '#8A5200',
+  warnSoft: '#FCEBCF',
+  bad: '#B3261E',
+  badSoft: '#FBE3E0',
+  badInk: '#FFFFFF',
+  c1: '#B83A78',
+  c2: '#B9770E',
+  c3: '#2F6FC4',
+  c4: '#1F8A5B',
+  g1: '#FFB067',
+  g2: '#EE6B62',
+  g3: '#A8386F',
+  g4: '#6A2A63',
+  g5: '#B0406F',
+  g6: '#7A2E66',
+  g7: '#4A1F52',
+  glass: '#FFFFFFE6',
+  backdrop: '#2A132680',
+} as const;
+
+export type RJColors = { readonly [K in keyof typeof light]: string };
+
+export const dark: RJColors = {
+  bg: '#241B2B',
+  surface: '#33283C',
+  surface2: '#43364E',
+  tint: '#4B1C35',
+  text: '#F4F0F6',
+  muted: '#C9C0D1',
+  faint: '#B5ABBF',
+  accent: '#FFA9D0',
+  accentHover: '#FFC4DF',
+  accentInk: '#2A1326',
+  accentSoft: '#4B1C35',
+  line: '#4A3B55',
+  lineStrong: '#6D5C7A',
+  field: '#9A89A8',
+  ok: '#8ADBAE',
+  okSoft: '#1D4434',
+  warn: '#F2C078',
+  warnSoft: '#4A3517',
+  bad: '#FFB0A8',
+  badSoft: '#552A2C',
+  badInk: '#2A1326',
+  c1: '#D85C99',
+  c2: '#BF8220',
+  c3: '#4F8BE0',
+  c4: '#35A06C',
+  g1: '#FFB067',
+  g2: '#EE6B62',
+  g3: '#A8386F',
+  g4: '#6A2A63',
+  g5: '#B0406F',
+  g6: '#7A2E66',
+  g7: '#4A1F52',
+  glass: '#33283CEB',
+  backdrop: '#2A132680',
+};
+
+/** A hue names one thing (a project, a team) and follows it everywhere. */
+export const hues = {
+  rose: { light: { text: '#A8316F', soft: '#FBE4EF' }, dark: { text: '#FFA9D0', soft: '#4B1C35' }, from: '#6A2A63', to: '#A8386F' },
+  vermilion: { light: { text: '#A63A24', soft: '#FBE7E0' }, dark: { text: '#FFB59B', soft: '#4A2218' }, from: '#9A3320', to: '#BA5524' },
+  bronze: { light: { text: '#7A4E08', soft: '#F7EAD2' }, dark: { text: '#F1C57E', soft: '#46340F' }, from: '#9A6408', to: '#6E4606' },
+  green: { light: { text: '#23693A', soft: '#E1F1E5' }, dark: { text: '#97DDA9', soft: '#1D4229' }, from: '#2B7A42', to: '#19502E' },
+  blue: { light: { text: '#2F4F8A', soft: '#E4EAF6' }, dark: { text: '#A9C4F5', soft: '#233556' }, from: '#2B4A80', to: '#4C6DA3' },
+  indigo: { light: { text: '#4F40B5', soft: '#EAE7FB' }, dark: { text: '#C3BAFF', soft: '#322A66' }, from: '#5C4CC2', to: '#372A86' },
+} as const;
+export type RJHue = keyof typeof hues;
+
+export const space = { s1: 4, s2: 8, s3: 12, s4: 16, s5: 20, s6: 24, s8: 32, s10: 40, s12: 48, s14: 56, s20: 80 } as const;
+export const radius = { small: 10, field: 14, group: 20, card: 28, hero: 40, pill: 999 } as const;
+/** Phone sizes. React Native scales them with the phone's text setting; leave allowFontScaling on. */
+export const type = {
+  small: { fontSize: 15, lineHeight: 22, fontWeight: '400', letterSpacing: 0 },
+  body: { fontSize: 17, lineHeight: 26, fontWeight: '400', letterSpacing: -0.19 },
+  lead: { fontSize: 18, lineHeight: 25, fontWeight: '600', letterSpacing: -0.36 },
+  title: { fontSize: 22, lineHeight: 26, fontWeight: '700', letterSpacing: -0.44 },
+  view: { fontSize: 26, lineHeight: 30, fontWeight: '700', letterSpacing: -0.73 },
+  section: { fontSize: 32, lineHeight: 35, fontWeight: '700', letterSpacing: -1.15 },
+  page: { fontSize: 38, lineHeight: 40, fontWeight: '700', letterSpacing: -1.37 },
+} as const;

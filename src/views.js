@@ -190,7 +190,7 @@ function dashboard(){
       h('span',{class:'go',text:pp.complete?TR('Revisit')+' \u2192':(pp.done?TR('Continue'):TR('Start'))+' \u2192'})]));
   });
   w.appendChild(rows);
-  w.appendChild(h('p',{class:'dim',style:'font-size:var(--rj-t-s);margin:.6rem 0 0'},
+  w.appendChild(h('p',{class:'dim',style:'font-size:var(--rj-t-s);margin:var(--rj-s2) 0 0'},
     [h('a',{href:'#/library',text:TR('Open the course map')+' \u2192'})]));
 
   /* recent activity */
@@ -199,10 +199,10 @@ function dashboard(){
     w.appendChild(h('h2',{class:'sec',text:'Last three weeks'}));
     w.appendChild(h('div',{class:'card'},[dayBars(acc)]));
   } else if(!fresh) {
-    w.appendChild(h('div',{class:'callout',style:'margin-top:2rem'},[
+    w.appendChild(h('div',{class:'callout',style:'margin-top:var(--rj-s8)'},[
       h('span',{class:'lbl',text:'Nothing measured yet'}),
       h('p',{html:'The placement check takes about twelve minutes and sets your baseline across all six domains. Everything after it is measured as a change from that number — which is the entire point of tracking rather than reading.'}),
-      h('a',{class:'chip',style:'margin-top:.7rem;display:inline-block;padding:.45rem .9rem',
+      h('a',{class:'chip',style:'margin-top:var(--rj-s3);display:inline-block;padding:var(--rj-s2) var(--rj-s4)',
         href:'#/practice/diagnostic',text:'Take the placement check →'})]));
   }
   return w;
@@ -307,7 +307,7 @@ function questionCard(it, o){
       pool.appendChild(b);
     });
     body.appendChild(pool);
-    body.appendChild(h('button',{class:'sm',style:'margin-top:.5rem',onclick:()=>{
+    body.appendChild(h('button',{class:'sm',style:'margin-top:var(--rj-s2)',onclick:()=>{
       response=[];[...pool.querySelectorAll('.opt')].forEach(x=>{x.classList.remove('sel');
         x.querySelector('.ok').textContent='·';});enable();}},'Reset order'));
   } else if(it.type==='judge'){
@@ -499,7 +499,7 @@ function practice(mode, arg){
         return h('div',{class:'mark got'},[
           h('span',{class:'mc',text:sk.id}),
           h('span',{class:'mt'},[h('span',{html:r.it.stem}),
-            h('div',{class:'dim',style:'font-size:var(--rj-t-s);margin-top:.2rem',
+            h('div',{class:'dim',style:'font-size:var(--rj-t-s);margin-top:var(--rj-s1)',
               text:sk.n+' · chapters '+sk.ch.join(', ')})]),
           h('a',{class:'chip',href:'#/skill/'+sk.id,text:'Skill'})]);
       })));
@@ -509,9 +509,9 @@ function practice(mode, arg){
       h('span',{class:'lbl',text:'Calibration note'}),
       h('p',{text:'You were confident and wrong on '+overconf+' items in this session. That pattern is more useful than the score — it tells you which of your intuitions to stop trusting.'})]));
 
-    stage.appendChild(h('div',{style:'display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1.5rem'},[
-      h('a',{class:'chip',style:'padding:.5rem .9rem',href:'#/',text:'← Dashboard'}),
-      h('a',{class:'chip',style:'padding:.5rem .9rem',href:'#/analytics',text:'Analytics'}),
+    stage.appendChild(h('div',{style:'display:flex;gap:var(--rj-s2);flex-wrap:wrap;margin-top:var(--rj-s6)'},[
+      h('a',{class:'chip',style:'padding:var(--rj-s2) var(--rj-s4)',href:'#/',text:'← Dashboard'}),
+      h('a',{class:'chip',style:'padding:var(--rj-s2) var(--rj-s4)',href:'#/analytics',text:'Analytics'}),
       h('button',{class:'primary',onclick:()=>{location.hash='#/practice/'+mode+(arg?'/'+arg:'');
         setTimeout(()=>location.reload(),40);}},'Another set')]));
     window.scrollTo(0,0);
@@ -725,7 +725,7 @@ function analytics(){
   if(!st.att.length){
     w.appendChild(h('p',{class:'empty',text:'Nothing measured yet. Run the skills baseline and this fills in.'}));
     w.appendChild(h('a',{class:'chip',href:'#/practice/diagnostic',
-      style:'padding:.5rem .9rem',text:'Skills baseline →'}));
+      style:'padding:var(--rj-s2) var(--rj-s4)',text:'Skills baseline →'}));
     return w;
   }
   const oc=eng.overconfidence(st), br=eng.brier(st);
@@ -762,7 +762,7 @@ function analytics(){
   const ranked=window.SKILLS.map(s=>({s,m:eng.shown(st,s.id),n:eng.skillState(st,s.id).n}))
     .filter(x=>x.n>0).sort((a,b)=>a.m-b.m);
   if(ranked.length){
-    w.appendChild(h('div',{class:'grid2',style:'margin-top:2rem'},[
+    w.appendChild(h('div',{class:'grid2',style:'margin-top:var(--rj-s8)'},[
       h('div',{class:'card'},[h('h3',{text:'Weakest five'}),
         h('div',{class:'skrows tight'},ranked.slice(0,5).map(x=>
           h('a',{class:'skrow',href:'#/skill/'+x.s.id},[
@@ -919,7 +919,7 @@ function exercises(){
     });
     const notes=h('textarea',{rows:3,placeholder:'What you produced, and what you would change next version. Rough.'});
     form.appendChild(notes);
-    form.appendChild(h('div',{style:'display:flex;gap:.5rem;align-items:center;flex-wrap:wrap'},[
+    form.appendChild(h('div',{style:'display:flex;gap:var(--rj-s2);align-items:center;flex-wrap:wrap'},[
       h('button',{class:'primary',onclick:()=>{
         if(cur.r.filter(x=>x!=null).length<e.rubric.length){alert('Score every rubric row first.');return;}
         st.ex[e.id]=st.ex[e.id]||{iters:[]};
@@ -979,7 +979,7 @@ function processes(){
       });
       body.appendChild(sec);
     });
-    body.appendChild(h('div',{style:'display:flex;gap:.5rem;margin-top:1rem;flex-wrap:wrap'},[
+    body.appendChild(h('div',{style:'display:flex;gap:var(--rj-s2);margin-top:var(--rj-s4);flex-wrap:wrap'},[
       h('button',{class:'primary',onclick:()=>{
         ps.run=(ps.run||0)+1;
         ps.log.push({t:Date.now(),done:Object.values(ps.step).filter(Boolean).length,total});
@@ -1054,10 +1054,10 @@ function data(){
     r.readAsText(f);
   });
   const textBox=h('textarea',{rows:6,readonly:'readonly',hidden:'hidden',
-    style:'margin-top:.8rem;font-size:var(--rj-t-s)'});
+    style:'margin-top:var(--rj-s3);font-size:var(--rj-t-s)'});
   const copyMsg=h('span',{class:'dim',style:'font-size:var(--rj-t-s)'});
   const dl=SY.canDownload();
-  sec1.appendChild(h('div',{style:'display:flex;gap:.5rem;flex-wrap:wrap;margin:1rem 0;align-items:center'},[
+  sec1.appendChild(h('div',{style:'display:flex;gap:var(--rj-s2);flex-wrap:wrap;margin:var(--rj-s4) 0;align-items:center'},[
     dl?h('button',{class:'primary',onclick:()=>SY.exportFile()},'Download backup'):null,
     h('button',{class:dl?'':'primary',onclick:async()=>{
       const t=SY.exportText();
@@ -1098,7 +1098,7 @@ function data(){
   sec2.appendChild(h('p',{class:'prose',style:'font-size:var(--rj-t-m)',
     html:'Browsers evict storage from sites they consider disposable. Asking for persistent storage tells this one not to.'}));
   const persistMsg=h('span',{class:'dim',style:'font-size:var(--rj-t-s)'});
-  sec2.appendChild(h('div',{style:'display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;margin-top:.8rem'},[
+  sec2.appendChild(h('div',{style:'display:flex;gap:var(--rj-s2);align-items:center;flex-wrap:wrap;margin-top:var(--rj-s3)'},[
     h('button',{onclick:()=>{SY.requestPersistence().then(ok=>{
       persistMsg.textContent = ok ? 'Granted — this browser will not evict your progress automatically.'
         : 'The browser declined for now. It often grants this once the site is installed or revisited a few times.';
@@ -1129,8 +1129,8 @@ function data(){
 
 /* The Android app's sign-in: a code to type at github.com/login/device. */
 function deviceSignIn(R){
-  const wrap=h('div',{style:'margin-top:1rem'});
-  const msg=h('p',{class:'dim',style:'font-size:var(--rj-t-s);margin:.6rem 0 0'});
+  const wrap=h('div',{style:'margin-top:var(--rj-s4)'});
+  const msg=h('p',{class:'dim',style:'font-size:var(--rj-t-s);margin:var(--rj-s2) 0 0'});
   const start=h('button',{class:'primary',onclick:()=>run()},TR('Sign in with GitHub'));
   const area=h('div');
   wrap.append(start,area,msg);
@@ -1146,12 +1146,12 @@ function deviceSignIn(R){
         :TR('Sign-in could not start.')+' ('+m+')';
       start.disabled=false; return; }
     msg.textContent=TR('Waiting for you to approve it on GitHub…');
-    const code=h('div',{style:'font:700 var(--rj-t-2xl)/1.2 var(--mono,monospace);letter-spacing:0;margin:.7rem 0'},d.user_code);
+    const code=h('div',{style:'font:700 var(--rj-t-2xl)/1.2 var(--mono,monospace);letter-spacing:0;margin:var(--rj-s3) 0'},d.user_code);
     const open=h('a',{class:'btnlink',href:d.verification_uri,target:'_blank',rel:'noopener'},TR('Open GitHub'));
     const copy=h('button',{class:'sm',onclick:()=>{try{navigator.clipboard.writeText(d.user_code);copy.textContent=TR('Copied');}catch(e){}}},TR('Copy the code'));
     area.append(
-      h('p',{class:'prose',style:'font-size:var(--rj-t-s);margin:.8rem 0 0',text:TR('On GitHub, enter this code, then press Authorize. Come back here after.')}),
-      code,h('div',{style:'display:flex;gap:.5rem;flex-wrap:wrap'},[open,copy]));
+      h('p',{class:'prose',style:'font-size:var(--rj-t-s);margin:var(--rj-s3) 0 0',text:TR('On GitHub, enter this code, then press Authorize. Come back here after.')}),
+      code,h('div',{style:'display:flex;gap:var(--rj-s2);flex-wrap:wrap'},[open,copy]));
     let wait=Math.max(3,d.interval||5);
     const until=Date.now()+(d.expires_in||900)*1000;
     const tick=async()=>{
@@ -1216,7 +1216,7 @@ function accountPanel(){
     if(configured && native){
       box.appendChild(deviceSignIn(R));
     } else if(configured){
-      box.appendChild(h('div',{style:'display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;margin-top:1rem'},[
+      box.appendChild(h('div',{style:'display:flex;gap:var(--rj-s2);align-items:center;flex-wrap:wrap;margin-top:var(--rj-s4)'},[
         h('a',{class:'btnlink',href:R.loginUrl(),target:window.self!==window.top?'_top':null},'Sign in with GitHub'),
         h('span',{class:'dim',style:'font-size:var(--rj-t-s)',
           text:'Reads your username only. No repository access.'})]));
@@ -1232,7 +1232,7 @@ function accountPanel(){
     }
     const q=new URLSearchParams(location.hash.split('?')[1]||'');
     const err=q.get('signin');
-    if(err && err!=='ok') box.appendChild(h('div',{class:'verdict bad',style:'margin-top:.9rem'},[
+    if(err && err!=='ok') box.appendChild(h('div',{class:'verdict bad',style:'margin-top:var(--rj-s4)'},[
       h('span',{class:'vt',text:'Sign-in did not complete'}),
       h('span',{class:'vs',text:{bad_state:'The sign-in link expired — try again.',
         no_token:'GitHub did not return a token.',profile_failed:'Could not read your GitHub profile.',
@@ -1270,14 +1270,14 @@ function accountPanel(){
       h('tr',{},[h('td',{text:'skills measured'}),h('td',{class:'num',text:String(local.skills)}),h('td',{class:'num',text:String(rem.skills)})]),
       h('tr',{},[h('td',{text:'answers logged'}),h('td',{class:'num',text:String(local.attempts)}),h('td',{class:'num',text:String(rem.attempts)})]),
       h('tr',{},[h('td',{text:'exercises'}),h('td',{class:'num',text:String(local.exercises)}),h('td',{class:'num',text:String(rem.exercises)})])]));
-    box.appendChild(h('div',{class:'tblwrap',style:'margin:.8rem 0'},t));
-    box.appendChild(h('div',{style:'display:flex;gap:.5rem;flex-wrap:wrap'},[
+    box.appendChild(h('div',{class:'tblwrap',style:'margin:var(--rj-s3) 0'},t));
+    box.appendChild(h('div',{style:'display:flex;gap:var(--rj-s2);flex-wrap:wrap'},[
       h('button',{class:'primary',onclick:()=>{A.takeServer();setTimeout(()=>location.reload(),400);}},'Keep the server copy'),
       h('button',{class:'red',onclick:()=>{A.takeLocal();setTimeout(()=>location.reload(),600);}},'Keep this device and overwrite')]));
   }
 
   const histBox=h('div');
-  box.appendChild(h('div',{style:'display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1rem'},[
+  box.appendChild(h('div',{style:'display:flex;gap:var(--rj-s2);flex-wrap:wrap;margin-top:var(--rj-s4)'},[
     h('button',{onclick:async()=>{
       histBox.innerHTML='';
       const vs=await R.history();
@@ -1294,7 +1294,7 @@ function accountPanel(){
           try{ await R.restore(v.version); location.reload(); }
           catch(e){ alert(e.message); }
         }},'Restore'))]))));
-      histBox.appendChild(h('div',{class:'tblwrap',style:'margin-top:.8rem'},t));
+      histBox.appendChild(h('div',{class:'tblwrap',style:'margin-top:var(--rj-s3)'},t));
     }},'Show server history'),
     h('button',{onclick:async()=>{ await R.logout(); location.reload(); }},'Sign out'),
     h('button',{class:'danger',onclick:async()=>{
@@ -1328,7 +1328,7 @@ function ghPanel(){
   function render(){
     box.innerHTML='';
     const c=SY.gh.config();
-    const msg=h('div',{style:'margin-top:.9rem'});
+    const msg=h('div',{style:'margin-top:var(--rj-s4)'});
     const say=(ok,t,d)=>{msg.innerHTML='';
       msg.appendChild(h('div',{class:'verdict '+(ok?'good':'bad')},
         [h('span',{class:'vt',text:t}),d?h('span',{class:'vs',text:d}):null]));};
@@ -1342,9 +1342,9 @@ function ghPanel(){
           h('li',{text:'Generate, copy the token, and paste it below.'})])]));
       const inp=h('input',{type:'password',placeholder:'ghp_… (stored only in this browser)'});
       const auto=h('input',{type:'checkbox',checked:'checked'});
-      box.appendChild(h('div',{style:'display:grid;gap:.6rem;max-width:460px'},[
+      box.appendChild(h('div',{style:'display:grid;gap:var(--rj-s2);max-width:460px'},[
         h('div',{},[h('label',{text:'GitHub token (gist scope)'}),inp]),
-        h('label',{style:'display:flex;gap:.5rem;align-items:center;text-transform:none;letter-spacing:0;font-family:var(--sans);font-size:var(--rj-t-s);color:var(--ink)'},
+        h('label',{style:'display:flex;gap:var(--rj-s2);align-items:center;text-transform:none;letter-spacing:0;font-family:var(--sans);font-size:var(--rj-t-s);color:var(--ink)'},
           [auto,document.createTextNode('Push automatically after changes')]),
         h('button',{class:'primary',onclick:async()=>{
           const t=inp.value.trim(); if(!t)return;
@@ -1388,7 +1388,7 @@ function ghPanel(){
       tile('auto-push',c.auto?'on':'off',c.auto?'ok':'')]);
     box.appendChild(stat);
     const remoteBox=h('div');
-    box.appendChild(h('div',{style:'display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.9rem'},[
+    box.appendChild(h('div',{style:'display:flex;gap:var(--rj-s2);flex-wrap:wrap;margin-top:var(--rj-s4)'},[
       h('button',{class:'primary',onclick:async()=>{
         say(true,'Pushing…');
         try{const r=await SY.gh.push(); say(true,'Pushed',(r.bytes/1024).toFixed(1)+' KB saved to your gist.');
@@ -1404,7 +1404,7 @@ function ghPanel(){
           const local=SY.stats().summary;
           const risky=SY.gh.localChangedSinceSync();
           remoteBox.innerHTML='';
-          remoteBox.appendChild(h('div',{class:'tblwrap',style:'margin-top:.8rem'},[(()=>{
+          remoteBox.appendChild(h('div',{class:'tblwrap',style:'margin-top:var(--rj-s3)'},[(()=>{
             const t=h('table');
             t.appendChild(h('thead',{},h('tr',{},[h('th',{text:''}),h('th',{text:'This browser'}),h('th',{text:'In the gist'})])));
             t.appendChild(h('tbody',{},[
@@ -1413,7 +1413,7 @@ function ghPanel(){
               row('exercises',local.exercises,rem.summary.exercises),
               row('last written',rel(local.updatedAt),rel(rem.exportedAt))]));
             return t;})()]));
-          remoteBox.appendChild(h('div',{style:'display:flex;gap:.5rem;margin-top:.7rem;flex-wrap:wrap;align-items:center'},[
+          remoteBox.appendChild(h('div',{style:'display:flex;gap:var(--rj-s2);margin-top:var(--rj-s3);flex-wrap:wrap;align-items:center'},[
             h('button',{class:'red',onclick:async()=>{
               if(risky&&!confirm('This browser has changes made since the last sync. Pulling replaces them with the gist copy. A local snapshot is kept. Continue?'))return;
               try{const sum=await SY.gh.pull();

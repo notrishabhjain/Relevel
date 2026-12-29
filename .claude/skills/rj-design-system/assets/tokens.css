@@ -1,0 +1,73 @@
+/* RJ design system: tokens. The single source of every colour, size and radius.
+   Light is the default. Dark is data-theme="dark" on <html>: only the colours change. */
+@font-face{font-family:'Inter';font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/inter-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2190-2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Inter';font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/inter-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20AB,U+20AD-20C0}
+
+:root{
+  /* surfaces: page, card, inset control, soft highlight */
+  --rj-bg:#F5F3F6; --rj-surface:#FFFFFF; --rj-surface-2:#EAE6ED; --rj-tint:#FBE4EF;
+  /* text: main, secondary, least */
+  --rj-text:#1E1A22; --rj-muted:#5E5866; --rj-faint:#6A6373;
+  /* the one accent: links, main action, selection */
+  --rj-accent:#A8316F; --rj-accent-hover:#8A2459; --rj-accent-ink:#FFFFFF; --rj-accent-soft:#FBE4EF;
+  /* lines: divider, stronger line, edge of a field */
+  --rj-line:#DFDAE3; --rj-line-strong:#BDB5C5; --rj-field:#857C90;
+  /* states: always with a word or a shape as well as the colour */
+  --rj-ok:#1B6B43; --rj-ok-soft:#DDF2E6;
+  --rj-warn:#8A5200; --rj-warn-soft:#FCEBCF;
+  --rj-bad:#B3261E; --rj-bad-soft:#FBE3E0; --rj-bad-ink:#FFFFFF;
+  /* series in a chart, always in this order: checked for colour-blind readers */
+  --rj-c1:#B83A78; --rj-c2:#B9770E; --rj-c3:#2F6FC4; --rj-c4:#1F8A5B;
+  /* the two large backgrounds, from the bright corner to the dark side: rj-sunset 1 to 4, rj-dusk 5 to 7 */
+  --rj-g1:#FFB067; --rj-g2:#EE6B62; --rj-g3:#A8386F; --rj-g4:#6A2A63; --rj-g5:#B0406F; --rj-g6:#7A2E66; --rj-g7:#4A1F52;
+  /* the translucent layer, for floating navigation only */
+  --rj-glass:rgba(255,255,255,.9);
+  --rj-shadow:0 1px 2px rgba(42,19,38,.05),0 10px 30px rgba(42,19,38,.07);
+  --rj-shadow-float:0 18px 40px rgba(42,19,38,.2);
+  --rj-backdrop:rgba(42,19,38,.5);
+
+  /* type: one family, seven sizes, this is the size "large"; look.css has the others */
+  --rj-font:'Inter',-apple-system,system-ui,'Segoe UI',Roboto,sans-serif;
+  --rj-t-s:.9375rem; --rj-t-m:1.0625rem; --rj-t-l:clamp(1.125rem,1.7vw,1.25rem); --rj-t-xl:clamp(1.375rem,2vw,1.5rem);
+  --rj-t-2xl:clamp(1.625rem,3vw,2.125rem); --rj-t-3xl:clamp(2rem,4vw,3rem); --rj-t-4xl:clamp(2.375rem,5.4vw,4rem);
+
+  /* space: steps of 4px. The number is the multiple: --rj-s4 is 16px */
+  --rj-s1:4px; --rj-s2:8px; --rj-s3:12px; --rj-s4:16px; --rj-s5:20px; --rj-s6:24px; --rj-s8:32px; --rj-s10:40px; --rj-s12:48px; --rj-s14:56px; --rj-s20:80px;
+  --rj-gutter:clamp(16px,4vw,32px); --rj-width:1120px;
+
+  /* corners: the bigger the thing, the rounder */
+  --rj-r-s:10px; --rj-r-m:14px; --rj-r-l:20px; --rj-r-xl:28px; --rj-r-2xl:40px; --rj-r-pill:999px;
+  --rj-tap:44px; --rj-tap-l:48px;
+  --rj-ease:cubic-bezier(.2,.8,.2,1);
+  color-scheme:light;
+}
+:root[data-theme="dark"]{
+  --rj-bg:#241B2B; --rj-surface:#33283C; --rj-surface-2:#43364E; --rj-tint:#4B1C35;
+  --rj-text:#F4F0F6; --rj-muted:#C9C0D1; --rj-faint:#B5ABBF;
+  --rj-accent:#FFA9D0; --rj-accent-hover:#FFC4DF; --rj-accent-ink:#2A1326; --rj-accent-soft:#4B1C35;
+  --rj-line:#4A3B55; --rj-line-strong:#6D5C7A; --rj-field:#9A89A8;
+  --rj-ok:#8ADBAE; --rj-ok-soft:#1D4434;
+  --rj-warn:#F2C078; --rj-warn-soft:#4A3517;
+  --rj-bad:#FFB0A8; --rj-bad-soft:#552A2C; --rj-bad-ink:#2A1326;
+  --rj-c1:#D85C99; --rj-c2:#BF8220; --rj-c3:#4F8BE0; --rj-c4:#35A06C;
+  --rj-glass:rgba(51,40,60,.92);
+  --rj-shadow:none; --rj-shadow-float:0 18px 40px rgba(0,0,0,.4);
+  color-scheme:dark;
+}
+
+/* Category colours. A hue names ONE thing (a project, a team, a product line) and follows it everywhere.
+   --rj-h1 and --rj-h2: gradient under white text. --rj-hue: text on a surface. --rj-hue-soft: soft fill under it. */
+.rj-hue-rose{--rj-h1:#6A2A63;--rj-h2:#A8386F;--rj-hue:#A8316F;--rj-hue-soft:#FBE4EF}
+.rj-hue-vermilion{--rj-h1:#9A3320;--rj-h2:#BA5524;--rj-hue:#A63A24;--rj-hue-soft:#FBE7E0}
+.rj-hue-bronze{--rj-h1:#9A6408;--rj-h2:#6E4606;--rj-hue:#7A4E08;--rj-hue-soft:#F7EAD2}
+.rj-hue-green{--rj-h1:#2B7A42;--rj-h2:#19502E;--rj-hue:#23693A;--rj-hue-soft:#E1F1E5}
+.rj-hue-blue{--rj-h1:#2B4A80;--rj-h2:#4C6DA3;--rj-hue:#2F4F8A;--rj-hue-soft:#E4EAF6}
+.rj-hue-indigo{--rj-h1:#5C4CC2;--rj-h2:#372A86;--rj-hue:#4F40B5;--rj-hue-soft:#EAE7FB}
+[data-theme="dark"] .rj-hue-rose{--rj-hue:#FFA9D0;--rj-hue-soft:#4B1C35}
+[data-theme="dark"] .rj-hue-vermilion{--rj-hue:#FFB59B;--rj-hue-soft:#4A2218}
+[data-theme="dark"] .rj-hue-bronze{--rj-hue:#F1C57E;--rj-hue-soft:#46340F}
+[data-theme="dark"] .rj-hue-green{--rj-hue:#97DDA9;--rj-hue-soft:#1D4229}
+[data-theme="dark"] .rj-hue-blue{--rj-hue:#A9C4F5;--rj-hue-soft:#233556}
+[data-theme="dark"] .rj-hue-indigo{--rj-hue:#C3BAFF;--rj-hue-soft:#322A66}
+/* a page about one thing takes its colour as the accent */
+body[class*="rj-hue-"]{--rj-accent:var(--rj-hue);--rj-accent-hover:var(--rj-hue);--rj-accent-soft:var(--rj-hue-soft);--rj-tint:var(--rj-hue-soft)}

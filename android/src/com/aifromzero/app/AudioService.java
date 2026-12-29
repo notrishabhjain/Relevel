@@ -384,6 +384,7 @@ public final class AudioService extends Service {
     private Notification build() {
         JSONObject it = item(index);
         Notification.Builder b = new Notification.Builder(this);
+        b.setColor(Look.accent(this));
         if (Build.VERSION.SDK_INT >= 26) {
             try {
                 NotificationManager nm = (NotificationManager) getSystemService(NOTIFICATION_SERVICE);

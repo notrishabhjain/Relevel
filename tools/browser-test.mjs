@@ -3430,6 +3430,23 @@ console.log('\n— long pages, one part at a time —');
   await pg.goto(B + '/book/'); const bd = await pg.evaluate(() => document.documentElement.getAttribute('data-theme'));
   await pg.goto(B + '/worksheet/'); const wd = await pg.evaluate(() => document.documentElement.getAttribute('data-theme'));
   ok(pd === 'dark' && bd === 'dark' && wd === 'dark', 'and the plan, the book and the worksheet follow it', [pd, bd, wd].join());
+  /* the look: chosen once, kept on the device, used by every module */
+  await pg.evaluate(() => window.rjTheme('light')); await go('#/look');
+  const seen = () => pg.evaluate(() => { const c = getComputedStyle(document.documentElement), d = document.documentElement.dataset; return { accent: c.getPropertyValue('--rj-accent').trim(), t: c.getPropertyValue('--rj-t-m').trim(), s: c.getPropertyValue('--rj-s4').trim(), d: [d.colour, d.text, d.space, d.theme].join() }; });
+  let v = await seen();
+  ok(v.accent === '#A8316F' && v.t === '1rem' && v.s === '12px', 'it starts plum, medium and compact', JSON.stringify(v));
+  for (const l of ['Teal', 'Extra large', 'Roomy']) await pg.click('.rj-options label:text-is("' + l + '")');
+  v = await seen();
+  ok(v.accent === '#07736B' && v.t === '1.25rem' && v.s === '16px', 'colour, text size and spacing change at once', JSON.stringify(v));
+  const others = [];
+  for (const u of ['/app/#/glossary', '/plan/', '/worksheet/', '/book/']) { await pg.goto('about:blank'); await pg.goto(B + u); others.push((await seen()).d); }
+  ok(others.every(x => x === 'teal,xlarge,roomy,light'), 'and every module uses them from its first paint', others.join(' | '));
+  await pg.click('#size-up'); ok((await seen()).t === '1.25rem', 'the book’s A+ stops at the largest size');
+  await pg.evaluate(() => document.getElementById('size-down').click()); ok((await seen()).d.startsWith('teal,large,'), 'and A− is the same choice, one step down', (await seen()).d);
+  await go('#/look');
+  ok(await pg.locator('.rj-options label:text-is("Large") input').isChecked(), 'the Look page shows what the book chose');
+  await pg.click('.lookreset'); v = await seen();
+  ok(v.d === ',,,light' && v.accent === '#A8316F', 'one button brings the usual look back', JSON.stringify(v));
   ok(!errs.length, 'without a page error', errs.join(' | '));
   await ctx.close();
 }

@@ -62,6 +62,13 @@ final class Bridge {
         FocusNotice.clear(activity);
     }
 
+    /** The colour chosen on the Look page, for the notifications. */
+    @JavascriptInterface
+    public void look(String tok, String colour) {
+        if (!token.equals(tok)) return;
+        Look.set(activity, colour);
+    }
+
     /** The daily reminder: a time of day, or an hour below zero to turn it off. */
     @JavascriptInterface
     public void reminder(String tok, int hour, int minute) {

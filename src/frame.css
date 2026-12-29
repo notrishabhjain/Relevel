@@ -110,8 +110,8 @@ body.rj-base #main .coursetabs{padding:var(--rj-s4) 0 0;margin:0;border:0}
 /* fields */
 body.rj-base #main :is(input:not([type=checkbox],[type=radio],[type=range],[type=file],[type=color]),select,textarea){min-height:var(--rj-tap);padding:var(--rj-s2) var(--rj-s3);border:1px solid var(--rj-field);border-radius:var(--rj-r-m);background:var(--rj-surface);color:var(--rj-text);font:400 var(--rj-t-m)/1.4 var(--rj-font)}
 body.rj-base #main :is(input,textarea).mono{font-family:var(--mono);font-size:var(--rj-t-s)}
-body.rj-base #main :is(input[type=checkbox],input[type=radio]){width:20px;height:20px;flex:none;accent-color:var(--rj-accent)}
-body.rj-base #main label:has(>:is(input[type=checkbox],input[type=radio])){display:flex;align-items:center;gap:var(--rj-s3);min-height:var(--rj-tap)}
+body.rj-base #main :is(input[type=checkbox],input[type=radio]):not(.rj-prefs *){width:20px;height:20px;flex:none;accent-color:var(--rj-accent)}
+body.rj-base #main label:has(>:is(input[type=checkbox],input[type=radio])):not(.rj-prefs *){display:flex;align-items:center;gap:var(--rj-s3);min-height:var(--rj-tap)}
 body.rj-base #main input[type=range]{min-height:var(--rj-tap);accent-color:var(--rj-accent)}
 
 /* folds */
@@ -152,7 +152,7 @@ body.rj-base #main .sfold>summary .parthead .t{flex-basis:100%;margin:0;white-sp
 body.rj-base #main .sfold>summary .chip{min-height:0;padding:var(--rj-s1) var(--rj-s3)}
 body.rj-base #main :is(.stat .l,.ctl label){display:block;font:600 var(--rj-t-s)/1.35 var(--rj-font);color:var(--rj-muted)}
 body.rj-base #main .rwxp{font-family:var(--rj-font);font-size:var(--rj-t-m)}
-body.rj-base #main .qrow :is(button,div){display:flex;justify-content:flex-start;align-items:center;gap:var(--rj-s3);width:100%;min-height:48px;margin:0;padding:var(--rj-s2) 0;border:0;border-radius:var(--rj-r-m)!important;background:none;font:500 var(--rj-t-m)/1.35 var(--rj-font);text-align:start}
+body.rj-base #main .qrow :is(button,div){display:flex;justify-content:flex-start;align-items:center;gap:var(--rj-s3);width:100%;min-height:var(--rj-tap-l);margin:0;padding:var(--rj-s2) 0;border:0;border-radius:var(--rj-r-m)!important;background:none;font:500 var(--rj-t-m)/1.35 var(--rj-font);text-align:start}
 body.rj-base #main .qrow button:hover{background:var(--rj-surface-2)}
 /* one filled button: the path you are on, or the quiz when you have not picked one */
 body.rj-base #main .pathcard:not(.mine) :is(.btnlink,.primary),body.rj-base #main:has(.pathcard.mine) .pathquiz :is(.btnlink,.primary){background:var(--rj-accent-soft)!important;color:var(--rj-accent)!important}
@@ -163,7 +163,7 @@ body.rj-base #main .rwcrow{min-height:var(--rj-tap)}
 body.rj-base #main .gtick{flex-direction:column}
 .rail .brand a{min-height:var(--rj-tap);display:inline-flex;align-items:center}
 body.rj-base #main .cmptable td.cmpcell{position:relative;min-width:48px}
-body.rj-base #main .cmptable td.cmpcell input{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:12px}
+body.rj-base #main .cmptable td.cmpcell input{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:var(--rj-s3)}
 body.rj-base #main :is(.tnav,.atpill,.atera,.chtrail a,.keepline a,.routeline a,.planlist a){min-height:var(--rj-tap);display:inline-flex;align-items:center}
 /* wide drawings keep words you can read and scroll inside their own card */
 body.rj-base #main .labbody{overflow-x:auto}
@@ -187,3 +187,16 @@ body.rj-base #main .cmptable td.cmpcell input{min-height:var(--rj-tap)}
 body.rj-base #main .exmeta a{padding-inline:var(--rj-s1)}
 .sfold>summary .exmeta .dot{display:none}
 .foldlinks a{display:inline-flex;align-items:center;min-height:var(--rj-tap);padding-inline:var(--rj-s2)}
+
+/* the Look page */
+body.rj-base #main .rj-prefs{gap:var(--rj-s6);justify-items:start}
+body.rj-base #main .rj-prefs>fieldset{width:100%}
+body.rj-base #main .rj-prefs legend{font:650 var(--rj-t-l)/1.3 var(--rj-font)}
+body.rj-base #main .rj-prefs :is(.rj-options label,.rj-switch){font-size:var(--rj-t-m);cursor:pointer}
+.rail .railfoot{display:flex;flex-wrap:wrap;gap:var(--rj-s2)}
+.rail a.railtheme{text-decoration:none}
+body.rj-base #main :is(.skrow,.ivlearn){min-height:var(--rj-tap)}
+body.rj-base #main .ctl{gap:var(--rj-s2)}
+/* the largest text on the narrowest phone: a bar wraps before it pushes the page wide */
+body.rj-base #main .lessonbar .lmeta{flex-wrap:wrap;gap:0 var(--rj-s3);white-space:normal}
+@media (max-width:360px){body.rj-on .tbar{gap:var(--rj-s1);padding-inline:var(--rj-s2)}body.rj-on .tbar button.sm{padding-inline:var(--rj-s2)}body.rj-on .tbar button.langtog .lgo,body.rj-on .tbar #viewbtn .vgo{padding-inline:var(--rj-s1)}}

@@ -62,7 +62,7 @@ main .strip{grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:var(--r
 main .strip .cell{height:44px;font:600 var(--rj-t-s)/1 var(--rj-font)}
 main .cell.current:is(.shipped){color:var(--rj-accent-ink)}
 main .restart>summary{flex-wrap:nowrap}
-body main .go.go{min-height:48px;display:inline-flex;align-items:center;border-radius:var(--rj-r-pill);padding:0 var(--rj-s6);font-weight:600;font-size:var(--rj-t-m)}
+body main .go.go{min-height:var(--rj-tap-l);display:inline-flex;align-items:center;border-radius:var(--rj-r-pill);padding:0 var(--rj-s6);font-weight:600;font-size:var(--rj-t-m)}
 main :is(.sh-go,.tr-go){border-radius:var(--rj-r-pill)!important}
 /* one filled button: the hello's own; the same step further down is quieter */
 #ws-week .tr-go{background:var(--rj-surface)!important;color:var(--rj-accent)!important}
@@ -73,3 +73,9 @@ header.bar .sp{display:none}
 header.bar .brand .mark{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .toc ol li a{min-height:var(--rj-tap);display:flex;align-items:center}
 .chips a{display:inline-flex;align-items:center;gap:var(--rj-s1);min-height:var(--rj-tap)}
+main :is(a.sh-cta,button.sh-cta,.tr-go,a.nc-go,.tprev,.tnext,a.wkp,.skip,.find input){min-height:var(--rj-tap)}
+main :is(a.sh-cta,a.nc-go,.tprev,.tnext,a.wkp){display:inline-flex;align-items:center;justify-content:center}
+main a.sh-cta{border-radius:var(--rj-r-pill)!important}
+.shero,.scast{border:0!important}
+.skip{display:inline-flex;align-items:center;min-height:var(--rj-tap)}
+.find input{min-height:var(--rj-tap)}

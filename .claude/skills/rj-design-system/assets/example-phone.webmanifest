@@ -1,0 +1,2 @@
+{ "name": "Tool Library", "short_name": "Tools", "start_url": "example-phone.html", "scope": "./", "display": "standalone", "background_color": "#F5F3F6", "theme_color": "#F5F3F6", "icons": [
+  { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }, { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }, { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml" } ] }

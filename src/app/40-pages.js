@@ -4,7 +4,7 @@ function notebookBlock(c,kind,label,hint){
   const ta=h('textarea',{rows:kind==='close'?3:5,placeholder:hint||''},S.notes[k]||'');
   const saved=h('span',{class:'saved',text:'saved'});
   ta.addEventListener('input',()=>{S.notes[k]=ta.value;save();flash(saved);updateProgress();});
-  return h('div',{class:'nbentry',style:'margin-top:1.2rem'},[
+  return h('div',{class:'nbentry',style:'margin-top:var(--rj-s5)'},[
     h('h3',{},[document.createTextNode(label),saved]),ta]);
 }
 
@@ -49,7 +49,7 @@ function redMapBlock(){
         h('span',{class:'v '+(got>=20?'ok':got>=6?'':'red'),text:got+' / '+window.REDMARKS.length}),
         h('span',{class:'s',text:got>=20?'architect':got>=6?'passing — Ch.7 threshold':'below the Ch.7 threshold of six'})])]));
   }
-  body.append(h('p',{style:'font-size:var(--rj-t-s);color:var(--ink-2);margin:0 0 .9rem;line-height:1.55'},
+  body.append(h('p',{style:'font-size:var(--rj-t-s);color:var(--ink-2);margin:0 0 var(--rj-s4);line-height:1.55'},
     'Draw the pipeline on paper first, from memory, and mark where you have personally watched it fail. Only then tick them here. Click a stage to filter.'),
     h('div',{class:'mapwrap'},pipe),summary,marks);
   box.appendChild(body);
@@ -124,7 +124,7 @@ function pageHome(){
     ])])]);
   w.appendChild(about);
 
-  w.appendChild(h('h2',{style:'font-family:var(--serif);font-size:var(--rj-t-xl);font-weight:500;margin:2.5rem 0 1rem',text:T('The standing rules')}));
+  w.appendChild(h('h2',{style:'font-family:var(--serif);font-size:var(--rj-t-xl);font-weight:500;margin:var(--rj-s10) 0 var(--rj-s4)',text:T('The standing rules')}));
   w.appendChild(h('div',{class:'cards'},window.RULES.map(([t,d])=>
     h('div',{class:'card'},[h('h3',{text:t}),h('p',{text:d})]))));
   return w;
@@ -240,7 +240,7 @@ function pageLedger(){
       h('td',{},h('button',{class:'sm',onclick:()=>{S.pred.splice(i,1);save();route();}},'×'))]));
   });
   t.appendChild(tb);
-  w.appendChild(h('div',{class:'tblwrap',tabindex:'0',style:'margin-top:1.2rem'},t));
+  w.appendChild(h('div',{class:'tblwrap',tabindex:'0',style:'margin-top:var(--rj-s5)'},t));
   if(gaps.length){
     const over=gaps.filter(g=>g<0).length;
     const mean=gaps.reduce((a,b)=>a+b,0)/gaps.length;
@@ -517,13 +517,13 @@ function pageLater(){
       h('div',{class:'mark'+(cls==='got'?' got':'')},[
         h('span',{class:'mc',text:l.resolved?'Ch '+l.resolved:'—'}),
         h('span',{class:'mt'},[h('strong',{text:T(l.t)}),
-          h('div',{class:'dim',style:'font-size:var(--rj-t-s);margin-top:.2rem',text:T(l.note)})]),
+          h('div',{class:'dim',style:'font-size:var(--rj-t-s);margin-top:var(--rj-s1)',text:T(l.note)})]),
         l.resolved?h('a',{class:'chip',href:chHref(l.resolved)||'#/map',text:'Ch '+l.resolved}):null]))));
     return sec;};
   const g1=group('Collected — you did the chapter',unlocked,'got');if(g1)w.appendChild(g1);
   const g2=group('Unlocks later in this book',pending);if(g2)w.appendChild(g2);
   const g3=group('Still parked — your next syllabus',parked);if(g3)w.appendChild(g3);
-  w.appendChild(h('div',{class:'callout',style:'margin-top:2rem'},[
+  w.appendChild(h('div',{class:'callout',style:'margin-top:var(--rj-s8)'},[
     h('span',{class:'lbl',text:'The rough-notes law'}),
     h('p',{html:'Five bullets maximum. No formatting. No headings. No polish. If a note looks presentable, it consumed time and energy that belonged to the next experiment. For professionals whose working life rewards polished output, this is the hardest rule in the book — and the most protective.'})]));
   return w;
@@ -589,8 +589,8 @@ function pageProject(){
     h('div',{class:'card'},[
       h('h3',{text:(i+1)+'. '+T(pt.name)}),
       h('p',{style:'font-weight:500;color:var(--ink)',text:T(pt.plain)}),
-      h('p',{style:'margin-top:.35rem',html:T(pt.body)}),
-      h('p',{class:'dim',style:'margin-top:.45rem;font-size:var(--rj-t-s)',text:T(pt.tech)})]))));
+      h('p',{style:'margin-top:var(--rj-s1)',html:T(pt.body)}),
+      h('p',{class:'dim',style:'margin-top:var(--rj-s2);font-size:var(--rj-t-s)',text:T(pt.tech)})]))));
   w.appendChild(s3);
 
   const sc=P.scope;
@@ -626,7 +626,7 @@ function pageProject(){
 
   let s8=sec('◈',P.reading.title); paras(s8,P.reading.paras); w.appendChild(s8);
 
-  w.appendChild(h('div',{class:'prose',style:'margin-top:2.2rem'},[
+  w.appendChild(h('div',{class:'prose',style:'margin-top:var(--rj-s8)'},[
     h('h2',{class:'stagesh',text:T(P.stagesTitle)}),
     h('p',{html:T(P.stagesIntro)})]));
   (P.stages||[]).forEach((st,i)=>{
@@ -638,7 +638,7 @@ function pageProject(){
     box.appendChild(h('div',{class:'chiprow'},chs.map(c=>
       h('a',{class:'chip'+(S.done[c.id]?' done':''),href:'#/ch/'+c.id,
         text:(S.done[c.id]?'✓ ':'')+c.num+'. '+T(c.title)}))));
-    box.appendChild(h('p',{class:'dim',style:'font-size:var(--rj-t-s);margin:.6rem 0 0',
+    box.appendChild(h('p',{class:'dim',style:'font-size:var(--rj-t-s);margin:var(--rj-s2) 0 0',
       text:done+' / '+chs.length+' '+T('chapters finished')}));
     box.appendChild(h('div',{class:'takeaway'},[
       h('span',{class:'cplbl',text:T('When this stage is finished you will have')}),

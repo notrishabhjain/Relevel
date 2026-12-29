@@ -87,6 +87,7 @@ final class FocusNotice {
         NotificationManager nm = (NotificationManager) c.getSystemService(Context.NOTIFICATION_SERVICE);
         if (nm == null) return;
         Notification.Builder b = new Notification.Builder(c);
+        b.setColor(Look.accent(c));
         if (Build.VERSION.SDK_INT >= 26) {
             try {
                 Class<?> ch = Class.forName("android.app.NotificationChannel");

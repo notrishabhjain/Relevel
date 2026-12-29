@@ -1,7 +1,7 @@
 /* RJ design system: behaviour. No dependencies. Load with <script src="ui.js" defer></script>. It starts itself.
    After adding markup later call RJ.init(element), or RJ.watch() once and it finds new parts alone (or write data-watch on <html>).
    RJ.toast(text, {label, run}) | RJ.fieldError(field, text) | RJ.clearError(field) | RJ.show(id) opens the view, pane or fold an element is in
-   RJ.tour([{at, text}]) | RJ.say(text) tells a screen reader. Types and the events of every part: ui.d.ts */
+   RJ.tour([{at, text}]) | RJ.say(text) tells a screen reader. RJ.look({colour, text, space}) changes the look. Types and the events of every part: ui.d.ts */
 (function () {
   'use strict';
   if (typeof document === 'undefined') return; /* rendered on a server: nothing to do */
@@ -496,7 +496,7 @@
   }
 
   /* .rj-prefs: how someone wants to read. Kept in this browser and used on every page */
-  var PREFS = ['text', 'spacing', 'contrast', 'links', 'motion'];
+  var PREFS = ['colour', 'text', 'space', 'spacing', 'contrast', 'links', 'motion'];
   function usePrefs() { PREFS.forEach(function (k) { var v = store('rj-' + k); if (v) root.setAttribute('data-' + k, v); else root.removeAttribute('data-' + k); }); }
   function prefs(box) {
     function read() { all('[data-pref]', box).forEach(function (x) { var v = store('rj-' + x.getAttribute('data-pref')) || ''; x.checked = x.type === 'radio' ? x.value === v : !!v; }); }
@@ -504,6 +504,11 @@
     box.addEventListener('click', function (e) { if (e.target.closest('[data-reset]')) { PREFS.forEach(function (k) { store('rj-' + k, null); }); usePrefs(); read(); say('Back to the usual look'); } }); read();
   }
   usePrefs();
+  /* RJ.look() tells the choices, RJ.look({ colour: 'teal' }) makes them; '' is the usual one. Settings on the page follow */
+  function look(change) {
+    if (change) { PREFS.forEach(function (k) { if (k in change) store('rj-' + k, change[k] || null); }); usePrefs(); all('.rj-prefs [data-pref]').forEach(function (x) { var v = store('rj-' + x.getAttribute('data-pref')) || ''; x.checked = x.type === 'radio' ? x.value === v : !!v; }); }
+    var now = {}; PREFS.forEach(function (k) { now[k] = store('rj-' + k) || ''; }); return now;
+  }
 
   /* .rj-cookies[data-key]: asked once. The answer is told to the page as rj-consent, now and on every later visit */
   function cookies(box) { var k = box.getAttribute('data-key'), was = k && store(k); if (was) { box.hidden = true; setTimeout(function () { fire(d, 'rj-consent', was); }); } box.addEventListener('click', function (e) { var b = e.target.closest('[data-consent]'); if (!b) return; if (k) store(k, b.getAttribute('data-consent')); box.hidden = true; fire(d, 'rj-consent', b.getAttribute('data-consent')); }); }
@@ -655,7 +660,7 @@
 
   /* for React, Vue, Angular and anything else that adds markup later: RJ.watch() wires up new parts by itself */
   var eye; function watch() { if (eye || !window.MutationObserver) return; eye = new MutationObserver(function (l) { l.forEach(function (m) { [].forEach.call(m.addedNodes, function (x) { if (x.nodeType === 1 && x.isConnected && x.id !== 'rj-say') init(x); }); }); }); eye.observe(d.body, { childList: true, subtree: true }); }
-  window.RJ = { init: init, watch: watch, toast: toast, fieldError: fieldError, clearError: clearError, show: show, tour: tour, say: say };
+  window.RJ = { init: init, watch: watch, toast: toast, fieldError: fieldError, clearError: clearError, show: show, tour: tour, say: say, look: look };
   function start() { init(); fromHash(); if (root.hasAttribute('data-watch')) watch(); }
   if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', start); else start();
 })();

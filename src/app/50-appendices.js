@@ -17,7 +17,7 @@ function pageAppendix(){
 
   /* The two appendices that became instruments rather than pages. They are at
      the top because reading about a tracker is not the point of it. */
-  const doors=h('div',{class:'cards doors',style:'margin-bottom:2rem'});
+  const doors=h('div',{class:'cards doors',style:'margin-bottom:var(--rj-s8)'});
   const artsDone=(A.artifacts||[]).filter(a=>(S.arts&&S.arts[a[0]]||{}).s===2).length;
   const tplCount=Object.keys(S.tpl||{}).length;
   doors.appendChild(h('a',{class:'card door',href:'#/evidence'},[
@@ -43,7 +43,7 @@ function pageAppendix(){
 
   const secA=h('section',{class:'part'});
   secA.appendChild(sectionHead('◍',T('Master competency worksheet')));
-  secA.appendChild(h('div',{class:'stat',style:'margin-bottom:.9rem'},[
+  secA.appendChild(h('div',{class:'stat',style:'margin-bottom:var(--rj-s4)'},[
     h('span',{class:'l',text:T('demonstrable')}),tally,
     h('span',{class:'s',text:T('four ways to own one idea: explain it, build it, measure it, defend it')})]));
   const t=h('table',{class:'cmptable'});
@@ -78,7 +78,7 @@ function pageAppendix(){
   const bank=h('details',{class:'qa'},[
     h('summary',{},[h('span',{text:T('The full bank — thirty-one questions')}),
       h('span',{class:'pill',style:'margin-left:auto',text:String((A.questions||[]).length)})]),
-    h('ol',{class:'num',style:'margin-top:.6rem'},(A.questions||[]).map(q=>h('li',{text:T(q)})))]);
+    h('ol',{class:'num',style:'margin-top:var(--rj-s2)'},(A.questions||[]).map(q=>h('li',{text:T(q)})))]);
   secD.appendChild(bank);
   w.appendChild(secD);
 
@@ -89,10 +89,10 @@ function pageAppendix(){
   secE.appendChild(h('div',{class:'marks'},(A.sources||[]).map(([who,what,url,ver])=>
     h('div',{class:'mark'},[
       h('span',{class:'mt'},[h('strong',{text:T(who)}),
-        h('div',{class:'dim',style:'font-size:var(--rj-t-s);margin-top:.2rem',text:T(what)}),
+        h('div',{class:'dim',style:'font-size:var(--rj-t-s);margin-top:var(--rj-s1)',text:T(what)}),
         ver?h('div',{class:'dim verified',style:'font-size:var(--rj-t-s);margin-top:.15rem',text:T('Last verified')+': '+ver}):null]),
       h('a',{class:'chip',href:url,target:'_blank',rel:'noopener noreferrer',text:'open ↗'})]))));
-  secE.appendChild(h('div',{class:'callout',style:'margin-top:1.2rem'},[
+  secE.appendChild(h('div',{class:'callout',style:'margin-top:var(--rj-s5)'},[
     h('span',{class:'lbl',text:T('Before you cite any of this')}),
     h('p',{html:T('A reference is not a substitute for running the experiment. Every one of these was current when this edition was written; verify the detail you are about to rely on at the time you rely on it.')})]));
   w.appendChild(secE);
@@ -139,7 +139,7 @@ function pageGlossary(){
       items.forEach(([t,d,ch])=>{
         const key=t;
         const ans=h('div',{class:'ans',style:'display:none'},[
-          h('div',{html:T(d)}),h('div',{class:'dim',style:'margin-top:.4rem;font-size:var(--rj-t-s)',
+          h('div',{html:T(d)}),h('div',{class:'dim',style:'margin-top:var(--rj-s2);font-size:var(--rj-t-s)',
             text:'Built in Chapter '+ch})]);
         const btns=h('div',{class:'grade',style:'display:none'},[
           h('span',{text:'did you have it?'}),
@@ -275,7 +275,7 @@ function pageCard(){
     fields.appendChild(h('div',{},[h('label',{},[document.createTextNode(l),saved]),el]));
   });
   w.appendChild(h('div',{class:'nbentry'},[fields]));
-  w.appendChild(h('div',{style:'display:flex;gap:.5rem;margin-top:1rem;flex-wrap:wrap'},[
+  w.appendChild(h('div',{style:'display:flex;gap:var(--rj-s2);margin-top:var(--rj-s4);flex-wrap:wrap'},[
     h('button',{class:'primary',onclick:()=>{
       let md='# System Card — '+(S.card.name||'Untitled')+'\n\n_Generated '+new Date().toISOString().slice(0,10)+'_\n\n';
       F.slice(1).forEach(([k,l])=>{md+='## '+l.split(' — ')[0]+'\n\n'+(S.card[k]||'_Not documented._')+'\n\n';});
@@ -283,8 +283,8 @@ function pageCard(){
       if(marked.length){md+='## Failure modes witnessed first-hand\n\n';
         marked.forEach(r=>md+='- '+r.t+' _(Ch. '+r.ch+')_\n');}
       download('system-card.md',md);}},'Export system card'),
-    h('a',{class:'chip',href:'#/ch/ch17',style:'padding:.4rem .8rem',text:'Back to Chapter 17'})]));
-  w.appendChild(h('div',{class:'callout',style:'margin-top:1.5rem'},[
+    h('a',{class:'chip',href:'#/ch/ch17',style:'padding:var(--rj-s2) var(--rj-s3)',text:'Back to Chapter 17'})]));
+  w.appendChild(h('div',{class:'callout',style:'margin-top:var(--rj-s6)'},[
     h('span',{class:'lbl',text:'The test of this document'}),
     h('p',{html:'Read the <strong>Known limitations</strong> section back. If it could have been written about any AI system, it was written from imagination. Real ones name a specific failure, on a specific document, with a number beside it.'})]));
   return w;
@@ -315,10 +315,10 @@ function pageProgress(){
     const chs=CH.filter(c=>c.part===p.n);
     const d=chs.filter(c=>S.done[c.id]).length;
     byPart.appendChild(h('div',{class:'card'},[
-      h('div',{style:'display:flex;align-items:baseline;gap:.6rem'},[
+      h('div',{style:'display:flex;align-items:baseline;gap:var(--rj-s2)'},[
         h('h3',{style:'flex:1',text:partName(p.n)+' — '+T(p.title)}),
         h('span',{class:'mono dim',style:'font-size:var(--rj-t-s)',text:d+'/'+chs.length})]),
-      h('div',{class:'bar',style:'margin:.5rem 0 .7rem'},
+      h('div',{class:'bar',style:'margin:var(--rj-s2) 0 var(--rj-s3)'},
         [h('i',{style:'width:'+(d/chs.length*100)+'%'})]),
       h('div',{class:'chips'},chs.map(c=>h('a',{class:'chip'+(S.done[c.id]?' done':''),
         href:'#/ch/'+c.id,text:String(c.num)})))]));
@@ -327,7 +327,7 @@ function pageProgress(){
 
   const miss=Object.entries(S.grades).filter(([k,v])=>v==='n'||v==='m');
   if(miss.length){
-    w.appendChild(h('h2',{style:'font-family:var(--serif);font-size:var(--rj-t-xl);font-weight:500;margin:2.2rem 0 .8rem',
+    w.appendChild(h('h2',{style:'font-family:var(--serif);font-size:var(--rj-t-xl);font-weight:500;margin:var(--rj-s8) 0 var(--rj-s3)',
       text:'Questions you marked shaky or missed'}));
     w.appendChild(h('div',{class:'marks'},miss.map(([k,v])=>{
       const [cid,i]=k.split(':'); const c=byId[cid]; if(!c||!c.check[+i])return null;
@@ -337,7 +337,7 @@ function pageProgress(){
         h('span',{class:'pill '+(v==='n'?'red':''),text:v==='n'?'missed':'shaky'})]);
     }).filter(Boolean)));
   }
-  w.appendChild(h('div',{style:'display:flex;gap:.5rem;margin-top:2rem;flex-wrap:wrap'},[
+  w.appendChild(h('div',{style:'display:flex;gap:var(--rj-s2);margin-top:var(--rj-s8);flex-wrap:wrap'},[
     h('button',{class:'primary',onclick:exportNotebook},'Export findings + notebook'),
     h('a',{class:'chip',href:'#/data#reset',text:T('Start the course again')+' \u2192'})]));
   return w;
