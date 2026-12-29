@@ -186,3 +186,4 @@ body.rj-base #main .cmptable td.cmpcell{height:var(--rj-tap)}
 body.rj-base #main .cmptable td.cmpcell input{min-height:var(--rj-tap)}
 body.rj-base #main .exmeta a{padding-inline:var(--rj-s1)}
 .sfold>summary .exmeta .dot{display:none}
+.foldlinks a{display:inline-flex;align-items:center;min-height:var(--rj-tap);padding-inline:var(--rj-s2)}
