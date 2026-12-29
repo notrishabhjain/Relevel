@@ -34,8 +34,9 @@ public final class PathsTest {
         ok(Paths.mime("site/fonts/newsreader-latin-opsz-normal.woff2").equals("font/woff2"), "fonts are sent as fonts");
         ok(Paths.mime("site/app/index.html").equals("text/html") && "utf-8".equals(Paths.encoding("text/html")), "pages are UTF-8 HTML");
         ok(Paths.encoding("image/png") == null && "utf-8".equals(Paths.encoding("application/json")), "binary files have no text encoding, JSON does");
-        String html = Paths.withToken("<!doctype html><html><head><title>x</title></head>", "abc");
+        String html = Paths.withToken("<!doctype html><html><head><title>x</title></head>", "abc", 1f);
         ok(html.indexOf("<head><script>window.__AIFZ_TOKEN=\"abc\";</script><title>") > 0, "every page of ours carries the bridge token, first thing in the head");
+        ok(Paths.withToken("<head>", "a", 1.3f).contains("documentElement.style.fontSize='130%'") && Paths.withToken("<head>", "a", 9f).contains("'150%'") && !html.contains("fontSize"), "the phone's text size reaches the page, within limits");
         ok(Paths.quote("a\"</script>").equals("\"a\\\"\\u003c/script\\u003e\""), "a quoted value cannot close the script it sits in");
         ok(Paths.fileName("../../etc/passwd").equals("_.._etc_passwd") || Paths.fileName("../../etc/passwd").indexOf('/') < 0, "a saved file's name has no folders in it");
         ok(Paths.fileName("").equals("download") && Paths.fileName("notes (1).md").equals("notes _1_.md"), "a saved file always has a plain name");

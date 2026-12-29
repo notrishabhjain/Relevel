@@ -89,9 +89,9 @@
     'html.aifz-app .to-top{bottom:calc(var(--dk-h) + 1rem + env(safe-area-inset-bottom,0px))!important}' +
     'html.aifz-app .cheer{bottom:calc(var(--dk-h) + 1.2rem + env(safe-area-inset-bottom,0px))!important}' +
     'html.aifz-app [data-install],html.aifz-app .acct,html.aifz-app #ws-acct{display:none!important}' +
-    '.aifz-dock{position:fixed;left:0;right:0;bottom:0;z-index:45;display:grid;grid-template-columns:repeat(5,minmax(auto,1fr));height:var(--dk-h);padding:0 4px env(safe-area-inset-bottom,0px);box-sizing:content-box;background:var(--dk-bg);-webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px);border-top:1px solid var(--dk-rule);box-shadow:none}' +
-    '.aifz-dock a,.aifz-dock button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:0;padding:0;border:0;background:none;color:var(--dk-mute);font:600 var(--rj-t-s)/1.15 var(--rj-font);text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent}' +
-    '.aifz-dock .dk-ic{display:grid;place-items:center;width:58px;height:30px;border-radius:var(--rj-r-pill);transition:background .2s,color .2s}' +
+    '.aifz-dock{position:fixed;left:0;right:0;bottom:0;z-index:45;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));height:var(--dk-h);padding:0 4px env(safe-area-inset-bottom,0px);box-sizing:content-box;background:var(--dk-bg);-webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px);border-top:1px solid var(--dk-rule);box-shadow:none}' +
+    '.aifz-dock a,.aifz-dock button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:0;padding:0;border:0;background:none;color:var(--dk-mute);font:600 clamp(11px,.75rem,13px)/1.15 var(--rj-font);letter-spacing:-.01em;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent}' +
+    '.aifz-dock .dk-ic{display:grid;place-items:center;width:min(58px,100%);height:30px;border-radius:var(--rj-r-pill);transition:background .2s,color .2s}' +
     '.aifz-dock svg,.aifz-sheet svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}' +
     '.aifz-dock .on{color:var(--dk-ink)}.aifz-dock .on .dk-ic{background:var(--dk-pill);color:var(--dk-acc)}' +
     '.aifz-dock a:focus-visible,.aifz-dock button:focus-visible,.aifz-sheet a:focus-visible,.aifz-sheet button:focus-visible{outline:3px solid var(--dk-acc);outline-offset:2px;border-radius:var(--rj-r-l)}' +

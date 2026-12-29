@@ -1187,7 +1187,7 @@ button:disabled{cursor:not-allowed}
 .gday.today{border-color:var(--ink-2);background:var(--raised);box-shadow:none}
 .gday.done{border-color:var(--rj-line)}
 .gday.done .gbody p,.gday.done .gabout{display:none}
-.gtick{display:flex;flex-direction:column;align-items:center;gap:var(--rj-s1);flex:none;width:3.2rem;cursor:pointer}
+.gtick{display:flex;flex-direction:column;align-items:center;gap:var(--rj-s1);flex:none;width:4em;cursor:pointer}
 .gtick input{width:1.15rem;height:1.15rem;accent-color:var(--rj-accent);cursor:pointer}
 .gtick .gn{font-family:var(--sans);font-size:var(--rj-t-s);letter-spacing:0;text-transform:none;color:var(--muted)}
 .gbody{flex:1;min-width:0;display:grid;gap:var(--rj-s1);justify-items:start}
@@ -1324,7 +1324,7 @@ details.pgpast{margin:var(--rj-s6) 0;border-top:1px solid var(--rj-line);padding
 details.pgpast summary{cursor:pointer;font-size:var(--rj-t-s);color:var(--muted)}
 .pgpastrow{border-bottom:1px solid var(--rj-line);padding:var(--rj-s2) 0;font-size:var(--rj-t-s)}
 .prov,.pgctl label,label.advf{font-family:var(--sans);text-transform:none;letter-spacing:0;color:var(--ink);font-size:var(--rj-t-s);margin:0}
-.pgctl input[type=range]{width:9rem} .pgctl select{width:auto;max-width:16rem}
+.pgctl input[type=range]{width:9rem} .pgctl select{width:auto;min-width:0;max-width:min(16rem,100%)}
 .advf span{color:var(--ink-2)}
 figure.embed{margin:var(--rj-s6) 0;border:0;border-radius:var(--rj-r-l);overflow:hidden;background:var(--raised)}
 figure.embed iframe{display:block;width:100%;border:0;background:var(--rj-surface)}
@@ -1975,7 +1975,7 @@ details.flfig{margin:var(--rj-s2) 0}
 .gmhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:var(--rj-s2)}
 .gmhead .sec{margin:0}
 ol.gmpipe{list-style:none;margin:var(--rj-s3) 0;padding:0;display:grid;grid-template-columns:repeat(10,minmax(5rem,1fr));gap:var(--rj-s1);overflow-x:auto}
-li.gmn{position:relative;display:flex;flex-direction:column;gap:.15rem;padding:var(--rj-s2) var(--rj-s2);border:0;border-radius:var(--rj-r-l);background:var(--paper);font-size:var(--rj-t-s);min-width:5rem;transition:border-color .3s,background .3s}
+li.gmn{position:relative;display:flex;flex-direction:column;gap:.15rem;padding:var(--rj-s2) var(--rj-s2);border:0;border-radius:var(--rj-r-l);background:var(--paper);font-size:var(--rj-t-s);min-width:max(5rem,min-content);transition:border-color .3s,background .3s}
 li.gmn b{font-size:var(--rj-t-s)}
 li.gmn span{color:var(--muted)}
 li.gmn.broke{border-color:var(--red);background:var(--red-wash);animation:gmshake .5s ease 2}
@@ -2135,8 +2135,8 @@ h3.sh{scroll-margin-top:6.5rem}
 .pathsvg{width:1.5rem;height:1.5rem;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .pathring svg{width:2.8rem;height:2.8rem;display:block}.pathring circle{fill:none;stroke-width:5}.pathring .bg{stroke:var(--sunk)}.pathring .fg{stroke:var(--verified);stroke-linecap:round}
 .pathtrail{list-style:none;margin:var(--rj-s4) 0 var(--rj-s1);padding:0;display:flex;flex-wrap:wrap;gap:var(--rj-s1);position:relative}
-.pathtrail li a{display:flex;flex-direction:column;align-items:center;gap:.15rem;width:5.6rem;padding:var(--rj-s1) var(--rj-s1);border-radius:var(--rj-r-l);text-decoration:none;color:var(--ink-2);font-size:var(--rj-t-s);line-height:1.2;text-align:center;border:0;background:var(--paper)}
-.pathtrail li a b{width:2rem;height:2rem;border-radius:50%;display:grid;place-items:center;border:0;background:var(--raised);font:600 var(--rj-t-s) var(--sans);color:var(--ink)}
+.pathtrail li a{display:flex;flex-direction:column;align-items:center;gap:.15rem;width:6.6em;overflow-wrap:anywhere;padding:var(--rj-s1) var(--rj-s1);border-radius:var(--rj-r-l);text-decoration:none;color:var(--ink-2);font-size:var(--rj-t-s);line-height:1.2;text-align:center;border:0;background:var(--paper)}
+.pathtrail li a b{min-width:2.4em;height:2.4em;padding:0 .3em;border-radius:50%;display:grid;place-items:center;border:0;background:var(--raised);font:600 var(--rj-t-s) var(--sans);color:var(--ink)}
 .pathtrail li a span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .pathtrail li.done a b{border-color:var(--verified);background:var(--verified-wash);color:var(--verified)}
 .pathtrail li.now a{border-color:var(--accent)}.pathtrail li.now a b{border-color:var(--accent);color:var(--accent)}
@@ -2176,12 +2176,11 @@ h3.sh{scroll-margin-top:6.5rem}
   #main button.sm,#main a.chip,#main .btnlink,#main a.pill,#main button.pill,.rail a,.rail button,.foot a{min-height:40px;display:inline-flex;align-items:center}
   .rail .navlist a{display:flex}
   .fx-b{min-height:40px;padding:var(--rj-s2) var(--rj-s3)}
-  #main input[type=checkbox],#main input[type=radio]{width:22px;height:22px}
   .l2seg button,.l3opts button{min-height:40px}
 }
 @media (pointer:coarse){
   #main a.tnav,#main .atpass,#main .atch,#main a.bdg,#main a.t,#main .atpill,#main .atera{min-height:40px;display:inline-flex;align-items:center}
-  #main .crumbs a,#main nav a{padding-top:var(--rj-s2);padding-bottom:var(--rj-s2);display:inline-block}
+  #main .crumbs a{padding-top:var(--rj-s2);padding-bottom:var(--rj-s2);display:inline-block}
 }
 @media (max-width:900px){.tbar .splong,.tbar .kbd{display:none}.tbar .spshort{display:inline}}
 /* the course offline (Dec 2026) */
@@ -3823,7 +3822,6 @@ body.rj-on .rail .railsec{padding:0;border:0}
 
 /* the phone app's bar and its sheet */
 html:has(body.rj-on){--dk-bg:var(--rj-glass);--dk-sheet:var(--rj-surface);--dk-ink:var(--rj-text);--dk-mute:var(--rj-muted);--dk-pill:var(--rj-accent-soft);--dk-acc:var(--rj-accent);--dk-rule:var(--rj-line);--dk-tile:var(--rj-bg)}
-body.rj-on .aifz-dock :is(a,button){font-family:var(--rj-font);font-size:var(--rj-t-s);letter-spacing:-.02em}
 body.rj-on .aifz-dock .on{color:var(--rj-accent)}
 
 
@@ -3974,6 +3972,21 @@ body.rj-base #main .ctl{gap:var(--rj-s2)}
 /* the largest text on the narrowest phone: a bar wraps before it pushes the page wide */
 body.rj-base #main .lessonbar .lmeta{flex-wrap:wrap;gap:0 var(--rj-s3);white-space:normal}
 @media (max-width:360px){body.rj-on .tbar{gap:var(--rj-s1);padding-inline:var(--rj-s2)}body.rj-on .tbar button.sm{padding-inline:var(--rj-s2)}body.rj-on .tbar button.langtog .lgo,body.rj-on .tbar #viewbtn .vgo{padding-inline:var(--rj-s1)}}
+/* large text on a phone: what stands side by side may wrap, nothing pushes the page wide */
+body.rj-base #main :is(.arttitle,.pgctl label,.exhead,.prochead){flex-wrap:wrap;min-width:0}
+body.rj-base #main :is(h1,h2,h3,b,strong,.opt,.btnlink){overflow-wrap:break-word}
+body.rj-base #main :is(select,input,textarea){max-width:100%}
+.rj-prefs .rj-switch input{flex:none}
+body.rj-base #main li.gmn{flex:0 0 auto;min-width:6em;max-width:11em}
+body.rj-base #main li.gmn :is(b,span){overflow-wrap:break-word;white-space:normal}
+body.rj-base #main .skpct{min-width:3em;padding-inline-end:var(--rj-s2);text-align:end}
+body.rj-base #main .skrow{min-width:0}
+body.rj-base #main .skn{flex:1 1 0;min-width:0;overflow-wrap:anywhere}
+body.rj-base #main .skm{flex:none;width:auto}
+body.rj-base #main .skm .meter{flex:none;width:32px}
+body.rj-base #main ol.gmpipe{grid-template-columns:repeat(10,minmax(7.5em,1fr));font-size:var(--rj-t-s)}
+@media (min-width:620px){body.rj-base #main .skm .meter{width:64px}}
+@media (max-width:619px){body.rj-base #main .skrow{flex-wrap:wrap}}
 
 /* The home screen, on top of the RJ design system (assets/rj, never edited here) and the
    app's frame (src/frame.css). Only values from its tokens. */
@@ -4025,8 +4038,8 @@ body.rj-on .main{padding-bottom:0}
 .rj-home .hm-warm{margin-top:var(--rj-s2)}
 .hm-undo{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:var(--rj-s2) var(--rj-s4)}
 
-.hm-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--rj-s2)}
-.hm-facts .rj-kpi{align-content:start;gap:0;padding:var(--rj-s4) var(--rj-s3);border-radius:var(--rj-r-l);color:inherit;text-decoration:none}
+.hm-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,6em),1fr));font-size:var(--rj-t-m);gap:var(--rj-s2)}
+.hm-facts .rj-kpi{align-content:start;gap:0;min-width:0;padding:var(--rj-s4) var(--rj-s2);border-radius:var(--rj-r-l);color:inherit;text-decoration:none}
 .hm-facts .rj-kpi:hover{background:var(--rj-surface-2)}
 
 .rj-home .rj-seg{margin-bottom:var(--rj-s4)}

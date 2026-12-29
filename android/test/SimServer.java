@@ -55,7 +55,7 @@ public final class SimServer {
                         if (!file.isFile()) continue;
                         mime = Paths.mime(f);
                         body = Files.readAllBytes(file.toPath());
-                        if (mime.equals("text/html")) body = Paths.withToken(new String(body, utf8), token).getBytes(utf8);
+                        if (mime.equals("text/html")) body = Paths.withToken(new String(body, utf8), token, 1f).getBytes(utf8);
                         code = 200;
                         break;
                     }
