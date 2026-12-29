@@ -2,14 +2,15 @@
 <html lang="hi-Latn">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="script-src 'self' 'wasm-unsafe-eval' blob: https://cdn.jsdelivr.net 'sha256-hmE8u9TB+z9kBmK9AqdxOhUVSufaSGRnirDeSp04KVU='; object-src 'none'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="script-src 'self' 'wasm-unsafe-eval' blob: https://cdn.jsdelivr.net 'sha256-2T1pDdQfyedK4luf/xzvzK9tzVjm0sA1QQAlN0xHJGI=' 'sha256-B1SedheMOiwI7GWlsPAtJlHdb1ZLZrkUKtiD+K+wOyc='; object-src 'none'; base-uri 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <script src="/apishim.js"></script>
 <title>Shabd, saral bhasha mein · AI From Zero</title>
 <meta name="description" content="Kitaab ke har shabd ka saral matlab, kahani ke saath.">
-<meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#ECECEF" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0F0F11" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#FFFFFF">
+<script>(function(){var d=document.documentElement;window.rjTheme=function(t){if(t){try{localStorage.setItem('rj-theme',t)}catch(e){}}else{try{t=localStorage.getItem('rj-theme')||localStorage.getItem('aifz-book-theme')||localStorage.getItem('aipm-plan-theme')||(JSON.parse(localStorage.getItem('aifz2027'))||{}).theme}catch(e){}}
+t=t==='dark'?'dark':'light';d.setAttribute('data-theme',t);var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='dark'?'#33283C':'#FFFFFF';return t};window.rjTheme()})()</script>
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="manifest" href="/book/manifest.webmanifest">
 <link rel="apple-touch-icon" sizes="180x180" href="/book/icon-180.png">
@@ -19,19 +20,19 @@
 <link rel="alternate" hreflang="en" href="/book/glossary.html">
 <link rel="stylesheet" href="/fonts/fonts.css">
 <link rel="stylesheet" href="/book/style.css">
-<script>try{var t=localStorage.getItem('aifz-book-theme');if(t)document.documentElement.setAttribute('data-theme',t);var s=localStorage.getItem('aifz-book-size');if(s)document.documentElement.style.setProperty('--fs',s+'rem')}catch(e){}</script>
+<script>try{var s=localStorage.getItem('aifz-book-size');if(s)document.documentElement.style.setProperty('--fs',s+'rem')}catch(e){}</script>
 </head>
 <body class="is-front" data-lang="hi" data-base="/book/hi/" style="">
 <a class="skip" href="#text">Seedhe text par jaaiye</a>
 <div class="progress" id="progress" aria-hidden="true"><i></i></div>
 <header class="bar">
-  <button class="b menu" id="menu" type="button" aria-controls="toc" aria-expanded="false" aria-label="Vishay-soochi"><span aria-hidden="true">☰</span><span class="lbl">Vishay-soochi</span></button>
+  <button class="b menu" id="menu" type="button" aria-controls="toc" aria-expanded="false" aria-label="Vishay-soochi"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span class="lbl">Vishay-soochi</span></button>
   <a class="brand" href="/book/hi/"><span class="mark">AI From Zero</span><span class="ed">Padhne wala edition (Hinglish)</span></a>
   <span class="sp"></span>
   <a class="b lang" href="/book/glossary.html" hreflang="en" title="Read this in English" data-switch>English</a>
   <button class="b" id="size-down" type="button" aria-label="Chhota text" title="Chhota text">A−</button>
   <button class="b" id="size-up" type="button" aria-label="Bada text" title="Bada text">A+</button>
-  <button class="b" id="theme" type="button" aria-label="Rang badliye" title="Rang badliye">◐</button>
+  <button class="b" id="theme" type="button" aria-label="Rang badliye" title="Rang badliye"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
   <a class="b app" href="/app/" title="Course app kholiye">Course app →</a>
 </header>
 <div class="layout">
@@ -40,63 +41,63 @@
 <ol>
 <li class="top"><a href="/book/hi/"><span class="n dot"></span><span class="t">Vishay-soochi</span></a></li>
 <li data-t="shuru karne se pehle"><a href="/book/hi/preface.html" data-file="preface.html"><span class="n dot"></span><span class="t">Shuru karne se pehle</span></a></li>
-<li class="sec" style="--hue:#2B55C9"><span>Woh problem jo hal karne layak hai</span></li>
-<li style="--hue:#2B55C9" data-t="chat mein woh number"><a href="/book/hi/01-the-number-in-the-chat.html" data-file="01-the-number-in-the-chat.html"><span class="n">1</span><span class="t">Chat Mein Woh Number</span></a></li>
-<li style="--hue:#2B55C9" data-t="banane se pehle chaar sawaal"><a href="/book/hi/02-four-questions-before-building.html" data-file="02-four-questions-before-building.html"><span class="n">2</span><span class="t">Banane Se Pehle Chaar Sawaal</span></a></li>
-<li style="--hue:#2B55C9" data-t="kal ke baare mein poochhna"><a href="/book/hi/03-asking-about-yesterday.html" data-file="03-asking-about-yesterday.html"><span class="n">3</span><span class="t">Kal Ke Baare Mein Poochhna</span></a></li>
-<li style="--hue:#2B55C9" data-t="yahan aur kaun khada hai"><a href="/book/hi/04-who-else-is-standing-here.html" data-file="04-who-else-is-standing-here.html"><span class="n">4</span><span class="t">Yahan Aur Kaun Khada Hai</span></a></li>
-<li style="--hue:#2B55C9" data-t="kya nahi karna hai, yeh chunna"><a href="/book/hi/05-choosing-what-not-to-do.html" data-file="05-choosing-what-not-to-do.html"><span class="n">5</span><span class="t">Kya Nahi Karna Hai, Yeh Chunna</span></a></li>
-<li style="--hue:#2B55C9" data-t="aisa plan jis par doosre bharosa karein"><a href="/book/hi/06-a-plan-others-can-believe.html" data-file="06-a-plan-others-can-believe.html"><span class="n">6</span><span class="t">Aisa Plan Jis Par Doosre Bharosa Karein</span></a></li>
-<li style="--hue:#2B55C9" data-t="likh kar rakhna taaki doosre bana sakein"><a href="/book/hi/07-writing-it-down.html" data-file="07-writing-it-down.html"><span class="n">7</span><span class="t">Likh Kar Rakhna Taaki Doosre Bana Sakein</span></a></li>
-<li class="sec" style="--hue:#2B55C9"><span>Machine se mulaqaat</span></li>
-<li style="--hue:#2B55C9" data-t="machine asal mein kya hai"><a href="/book/hi/08-what-the-machine-is.html" data-file="08-what-the-machine-is.html"><span class="n">8</span><span class="t">Machine Asal Mein Kya Hai</span></a></li>
-<li style="--hue:#2B55C9" data-t="pehli baatcheet"><a href="/book/hi/09-the-first-conversation.html" data-file="09-the-first-conversation.html"><span class="n">9</span><span class="t">Pehli Baatcheet</span></a></li>
-<li style="--hue:#2B55C9" data-t="ek dimaag jise kuch yaad nahi rehta"><a href="/book/hi/10-a-mind-with-no-memory.html" data-file="10-a-mind-with-no-memory.html"><span class="n">10</span><span class="t">Ek Dimaag Jise Kuch Yaad Nahi Rehta</span></a></li>
-<li style="--hue:#2B55C9" data-t="instructions dena"><a href="/book/hi/11-giving-instructions.html" data-file="11-giving-instructions.html"><span class="n">11</span><span class="t">Instructions Dena</span></a></li>
-<li style="--hue:#2B55C9" data-t="kaise pata chale ki yeh kaam karta hai"><a href="/book/hi/12-knowing-whether-it-works.html" data-file="12-knowing-whether-it-works.html"><span class="n">12</span><span class="t">Kaise Pata Chale Ki Yeh Kaam Karta Hai</span></a></li>
-<li style="--hue:#2B55C9" data-t="chhaantna aur summary likhna"><a href="/book/hi/13-sorting-and-summarising.html" data-file="13-sorting-and-summarising.html"><span class="n">13</span><span class="t">Chhaantna Aur Summary Likhna</span></a></li>
-<li class="sec" style="--hue:#2B55C9"><span>Cheezein dhoondhna, aur poori machine</span></li>
-<li style="--hue:#2B55C9" data-t="ek baar mein padhne ke liye bahut lamba"><a href="/book/hi/14-too-long-to-read-at-once.html" data-file="14-too-long-to-read-at-once.html"><span class="n">14</span><span class="t">Ek Baar Mein Padhne Ke Liye Bahut Lamba</span></a></li>
-<li style="--hue:#2B55C9" data-t="words se dhoondhna"><a href="/book/hi/15-finding-by-words.html" data-file="15-finding-by-words.html"><span class="n">15</span><span class="t">Words Se Dhoondhna</span></a></li>
-<li style="--hue:#2B55C9" data-t="matlab se dhoondhna"><a href="/book/hi/16-finding-by-meaning.html" data-file="16-finding-by-meaning.html"><span class="n">16</span><span class="t">Matlab Se Dhoondhna</span></a></li>
-<li style="--hue:#2B55C9" data-t="kitna achha hai achha"><a href="/book/hi/17-how-good-is-good.html" data-file="17-how-good-is-good.html"><span class="n">17</span><span class="t">Kitna Achha Hai Achha</span></a></li>
-<li style="--hue:#2B55C9" data-t="poori machine"><a href="/book/hi/18-the-whole-machine.html" data-file="18-the-whole-machine.html"><span class="n">18</span><span class="t">Poori Machine</span></a></li>
-<li style="--hue:#2B55C9" data-t="aise jawaab jo program istemaal kar sake"><a href="/book/hi/19-answers-a-program-can-use.html" data-file="19-answers-a-program-can-use.html"><span class="n">19</span><span class="t">Aise Jawaab Jo Program Istemaal Kar Sake</span></a></li>
-<li class="sec" style="--hue:#2B55C9"><span>Machine ko kaam dena</span></li>
-<li style="--hue:#2B55C9" data-t="machine ko haath dena"><a href="/book/hi/20-giving-the-machine-hands.html" data-file="20-giving-the-machine-hands.html"><span class="n">20</span><span class="t">Machine Ko Haath Dena</span></a></li>
-<li style="--hue:#2B55C9" data-t="lambi windows, sambhal kar bhare kamre"><a href="/book/hi/21-long-windows-careful-rooms.html" data-file="21-long-windows-careful-rooms.html"><span class="n">21</span><span class="t">Lambi Windows, Sambhal Kar Bhare Kamre</span></a></li>
-<li style="--hue:#2B55C9" data-t="pehle sochne wali machines"><a href="/book/hi/22-machines-that-think-first.html" data-file="22-machines-that-think-first.html"><span class="n">22</span><span class="t">Pehle Sochne Wali Machines</span></a></li>
-<li style="--hue:#2B55C9" data-t="search ko behtar banana"><a href="/book/hi/23-searching-better.html" data-file="23-searching-better.html"><span class="n">23</span><span class="t">Search Ko Behtar Banana</span></a></li>
-<li style="--hue:#2B55C9" data-t="jab page hukm dene lage"><a href="/book/hi/24-when-the-page-gives-orders.html" data-file="24-when-the-page-gives-orders.html"><span class="n">24</span><span class="t">Jab Page Hukm Dene Lage</span></a></li>
-<li style="--hue:#2B55C9" data-t="hazaar jawaabon ko marks dena"><a href="/book/hi/25-grading-a-thousand-answers.html" data-file="25-grading-a-thousand-answers.html"><span class="n">25</span><span class="t">Hazaar Jawaabon Ko Marks Dena</span></a></li>
-<li style="--hue:#2B55C9" data-t="asal mein kitna kharch hota hai"><a href="/book/hi/26-what-it-really-costs.html" data-file="26-what-it-really-costs.html"><span class="n">26</span><span class="t">Asal Mein Kitna Kharch Hota Hai</span></a></li>
-<li class="sec" style="--hue:#2B55C9"><span>Asli duniya ki uljhanein</span></li>
-<li style="--hue:#2B55C9" data-t="paper, photos aur scans"><a href="/book/hi/27-paper-photos-and-scans.html" data-file="27-paper-photos-and-scans.html"><span class="n">27</span><span class="t">Paper, Photos Aur Scans</span></a></li>
-<li style="--hue:#2B55C9" data-t="aap kya bhej sakte hain"><a href="/book/hi/28-what-you-may-send.html" data-file="28-what-you-may-send.html"><span class="n">28</span><span class="t">Aap Kya Bhej Sakte Hain</span></a></li>
-<li style="--hue:#2B55C9" data-t="rules, risk aur zimmedaari"><a href="/book/hi/29-rules-risk-and-responsibility.html" data-file="29-rules-risk-and-responsibility.html"><span class="n">29</span><span class="t">Rules, Risk Aur Zimmedaari</span></a></li>
-<li style="--hue:#2B55C9" data-t="the spec for a thing that varies"><a href="/book/hi/30-the-spec-for-a-thing-that-varies.html" data-file="30-the-spec-for-a-thing-that-varies.html"><span class="n">30</span><span class="t">The Spec for a Thing That Varies</span></a></li>
-<li style="--hue:#2B55C9" data-t="vibhaag ko bhi chahiye"><a href="/book/hi/31-the-department-wants-it-too.html" data-file="31-the-department-wants-it-too.html"><span class="n">31</span><span class="t">Vibhaag Ko Bhi Chahiye</span></a></li>
-<li style="--hue:#2B55C9" data-t="build, buy or teach it"><a href="/book/hi/32-build-buy-or-teach-it.html" data-file="32-build-buy-or-teach-it.html"><span class="n">32</span><span class="t">Build, Buy or Teach It</span></a></li>
-<li style="--hue:#2B55C9" data-t="galat jawaab ke liye design"><a href="/book/hi/33-designing-for-the-wrong-answer.html" data-file="33-designing-for-the-wrong-answer.html"><span class="n">33</span><span class="t">Galat Jawaab Ke Liye Design</span></a></li>
-<li class="sec" style="--hue:#2B55C9"><span>Bonnet ke neeche</span></li>
-<li style="--hue:#2B55C9" data-t="jaadu ke neeche ki plumbing"><a href="/book/hi/34-the-plumbing-under-the-magic.html" data-file="34-the-plumbing-under-the-magic.html"><span class="n">34</span><span class="t">Jaadu Ke Neeche Ki Plumbing</span></a></li>
-<li style="--hue:#2B55C9" data-t="apne cases par model chunna"><a href="/book/hi/35-choosing-a-model-on-your-own-cases.html" data-file="35-choosing-a-model-on-your-own-cases.html"><span class="n">35</span><span class="t">Apne Cases Par Model Chunna</span></a></li>
-<li style="--hue:#2B55C9" data-t="review mein tikne wala retrieval"><a href="/book/hi/36-retrieval-that-survives-a-review.html" data-file="36-retrieval-that-survives-a-review.html"><span class="n">36</span><span class="t">Review Mein Tikne Wala Retrieval</span></a></li>
-<li style="--hue:#2B55C9" data-t="workflows, agents aur standard plug"><a href="/book/hi/37-workflows-agents-and-the-standard-plug.html" data-file="37-workflows-agents-and-the-standard-plug.html"><span class="n">37</span><span class="t">Workflows, Agents Aur Standard Plug</span></a></li>
-<li style="--hue:#2B55C9" data-t="pages, tasveerein aur awaazein"><a href="/book/hi/38-pages-pictures-and-voices.html" data-file="38-pages-pictures-and-voices.html"><span class="n">38</span><span class="t">Pages, Tasveerein Aur Awaazein</span></a></li>
-<li style="--hue:#2B55C9" data-t="gates, traces aur rollbacks"><a href="/book/hi/39-gates-traces-and-rollbacks.html" data-file="39-gates-traces-and-rollbacks.html"><span class="n">39</span><span class="t">Gates, Traces Aur Rollbacks</span></a></li>
-<li style="--hue:#2B55C9" data-t="sabse bure ko maan kar chalna"><a href="/book/hi/40-assuming-the-worst.html" data-file="40-assuming-the-worst.html"><span class="n">40</span><span class="t">Sabse Bure Ko Maan Kar Chalna</span></a></li>
-<li class="sec" style="--hue:#2B55C9"><span>Ek asli product, aur ek naukri</span></li>
-<li style="--hue:#2B55C9" data-t="ek product, demo nahi"><a href="/book/hi/41-a-product-not-a-demo.html" data-file="41-a-product-not-a-demo.html"><span class="n">41</span><span class="t">Ek Product, Demo Nahi</span></a></li>
-<li style="--hue:#2B55C9" data-t="poori cheez ship karna"><a href="/book/hi/42-shipping-the-whole-thing.html" data-file="42-shipping-the-whole-thing.html"><span class="n">42</span><span class="t">Poori Cheez Ship Karna</span></a></li>
-<li style="--hue:#2B55C9" data-t="kaun paisa deta hai, aur kitna"><a href="/book/hi/43-who-pays-and-how-much.html" data-file="43-who-pays-and-how-much.html"><span class="n">43</span><span class="t">Kaun Paisa Deta Hai, Aur Kitna</span></a></li>
-<li style="--hue:#2B55C9" data-t="log product kaise dhoondhte hain aur kyun tikte hain"><a href="/book/hi/44-how-people-find-it-and-stay.html" data-file="44-how-people-find-it-and-stay.html"><span class="n">44</span><span class="t">Log Product Kaise Dhoondhte Hain Aur Kyun Tikte Hain</span></a></li>
-<li style="--hue:#2B55C9" data-t="jo maayne rakhta hai use ginna"><a href="/book/hi/45-counting-what-matters.html" data-file="45-counting-what-matters.html"><span class="n">45</span><span class="t">Jo Maayne Rakhta Hai Use Ginna</span></a></li>
-<li style="--hue:#2B55C9" data-t="tools aur harness"><a href="/book/hi/46-tools-and-harness.html" data-file="46-tools-and-harness.html"><span class="n">46</span><span class="t">Tools Aur Harness</span></a></li>
-<li style="--hue:#2B55C9" data-t="asli log, asli use"><a href="/book/hi/47-real-people-real-use.html" data-file="47-real-people-real-use.html"><span class="n">47</span><span class="t">Asli Log, Asli Use</span></a></li>
-<li style="--hue:#2B55C9" data-t="woh raat jab leak hua"><a href="/book/hi/48-the-night-it-leaked.html" data-file="48-the-night-it-leaked.html"><span class="n">48</span><span class="t">Woh Raat Jab Leak Hua</span></a></li>
-<li style="--hue:#2B55C9" data-t="woh file jo aage badhti hai"><a href="/book/hi/49-the-file-that-moves.html" data-file="49-the-file-that-moves.html"><span class="n">49</span><span class="t">Woh File Jo Aage Badhti Hai</span></a></li>
-<li style="--hue:#2B55C9" data-t="kaam aur naukri"><a href="/book/hi/50-the-job.html" data-file="50-the-job.html"><span class="n">50</span><span class="t">Kaam Aur Naukri</span></a></li>
+<li class="sec" style="--hue:var(--rj-accent)"><span>Woh problem jo hal karne layak hai</span></li>
+<li style="--hue:var(--rj-accent)" data-t="chat mein woh number"><a href="/book/hi/01-the-number-in-the-chat.html" data-file="01-the-number-in-the-chat.html"><span class="n">1</span><span class="t">Chat Mein Woh Number</span></a></li>
+<li style="--hue:var(--rj-accent)" data-t="banane se pehle chaar sawaal"><a href="/book/hi/02-four-questions-before-building.html" data-file="02-four-questions-before-building.html"><span class="n">2</span><span class="t">Banane Se Pehle Chaar Sawaal</span></a></li>
+<li style="--hue:var(--rj-accent)" data-t="kal ke baare mein poochhna"><a href="/book/hi/03-asking-about-yesterday.html" data-file="03-asking-about-yesterday.html"><span class="n">3</span><span class="t">Kal Ke Baare Mein Poochhna</span></a></li>
+<li style="--hue:var(--rj-accent)" data-t="yahan aur kaun khada hai"><a href="/book/hi/04-who-else-is-standing-here.html" data-file="04-who-else-is-standing-here.html"><span class="n">4</span><span class="t">Yahan Aur Kaun Khada Hai</span></a></li>
+<li style="--hue:var(--rj-accent)" data-t="kya nahi karna hai, yeh chunna"><a href="/book/hi/05-choosing-what-not-to-do.html" data-file="05-choosing-what-not-to-do.html"><span class="n">5</span><span class="t">Kya Nahi Karna Hai, Yeh Chunna</span></a></li>
+<li style="--hue:var(--rj-accent)" data-t="aisa plan jis par doosre bharosa karein"><a href="/book/hi/06-a-plan-others-can-believe.html" data-file="06-a-plan-others-can-believe.html"><span class="n">6</span><span class="t">Aisa Plan Jis Par Doosre Bharosa Karein</span></a></li>
+<li style="--hue:var(--rj-accent)" data-t="likh kar rakhna taaki doosre bana sakein"><a href="/book/hi/07-writing-it-down.html" data-file="07-writing-it-down.html"><span class="n">7</span><span class="t">Likh Kar Rakhna Taaki Doosre Bana Sakein</span></a></li>
+<li class="sec" style="--hue:var(--rj-accent)"><span>Machine se mulaqaat</span></li>
+<li style="--hue:var(--rj-accent)" data-t="machine asal mein kya hai"><a href="/book/hi/08-what-the-machine-is.html" data-file="08-what-the-machine-is.html"><span class="n">8</span><span class="t">Machine Asal Mein Kya Hai</span></a></li>
+<li style="--hue:var(--rj-accent)" data-t="pehli baatcheet"><a href="/book/hi/09-the-first-conversation.html" data-file="09-the-first-conversation.html"><span class="n">9</span><span class="t">Pehli Baatcheet</span></a></li>
+<li style="--hue:var(--rj-accent)" data-t="ek dimaag jise kuch yaad nahi rehta"><a href="/book/hi/10-a-mind-with-no-memory.html" data-file="10-a-mind-with-no-memory.html"><span class="n">10</span><span class="t">Ek Dimaag Jise Kuch Yaad Nahi Rehta</span></a></li>
+<li style="--hue:var(--rj-accent)" data-t="instructions dena"><a href="/book/hi/11-giving-instructions.html" data-file="11-giving-instructions.html"><span class="n">11</span><span class="t">Instructions Dena</span></a></li>
+<li style="--hue:var(--rj-accent)" data-t="kaise pata chale ki yeh kaam karta hai"><a href="/book/hi/12-knowing-whether-it-works.html" data-file="12-knowing-whether-it-works.html"><span class="n">12</span><span class="t">Kaise Pata Chale Ki Yeh Kaam Karta Hai</span></a></li>
+<li style="--hue:var(--rj-accent)" data-t="chhaantna aur summary likhna"><a href="/book/hi/13-sorting-and-summarising.html" data-file="13-sorting-and-summarising.html"><span class="n">13</span><span class="t">Chhaantna Aur Summary Likhna</span></a></li>
+<li class="sec" style="--hue:var(--rj-accent)"><span>Cheezein dhoondhna, aur poori machine</span></li>
+<li style="--hue:var(--rj-accent)" data-t="ek baar mein padhne ke liye bahut lamba"><a href="/book/hi/14-too-long-to-read-at-once.html" data-file="14-too-long-to-read-at-once.html"><span class="n">14</span><span class="t">Ek Baar Mein Padhne Ke Liye Bahut Lamba</span></a></li>
+<li style="--hue:var(--rj-accent)" data-t="words se dhoondhna"><a href="/book/hi/15-finding-by-words.html" data-file="15-finding-by-words.html"><span class="n">15</span><span class="t">Words Se Dhoondhna</span></a></li>
+<li style="--hue:var(--rj-accent)" data-t="matlab se dhoondhna"><a href="/book/hi/16-finding-by-meaning.html" data-file="16-finding-by-meaning.html"><span class="n">16</span><span class="t">Matlab Se Dhoondhna</span></a></li>
+<li style="--hue:var(--rj-accent)" data-t="kitna achha hai achha"><a href="/book/hi/17-how-good-is-good.html" data-file="17-how-good-is-good.html"><span class="n">17</span><span class="t">Kitna Achha Hai Achha</span></a></li>
+<li style="--hue:var(--rj-accent)" data-t="poori machine"><a href="/book/hi/18-the-whole-machine.html" data-file="18-the-whole-machine.html"><span class="n">18</span><span class="t">Poori Machine</span></a></li>
+<li style="--hue:var(--rj-accent)" data-t="aise jawaab jo program istemaal kar sake"><a href="/book/hi/19-answers-a-program-can-use.html" data-file="19-answers-a-program-can-use.html"><span class="n">19</span><span class="t">Aise Jawaab Jo Program Istemaal Kar Sake</span></a></li>
+<li class="sec" style="--hue:var(--rj-accent)"><span>Machine ko kaam dena</span></li>
+<li style="--hue:var(--rj-accent)" data-t="machine ko haath dena"><a href="/book/hi/20-giving-the-machine-hands.html" data-file="20-giving-the-machine-hands.html"><span class="n">20</span><span class="t">Machine Ko Haath Dena</span></a></li>
+<li style="--hue:var(--rj-accent)" data-t="lambi windows, sambhal kar bhare kamre"><a href="/book/hi/21-long-windows-careful-rooms.html" data-file="21-long-windows-careful-rooms.html"><span class="n">21</span><span class="t">Lambi Windows, Sambhal Kar Bhare Kamre</span></a></li>
+<li style="--hue:var(--rj-accent)" data-t="pehle sochne wali machines"><a href="/book/hi/22-machines-that-think-first.html" data-file="22-machines-that-think-first.html"><span class="n">22</span><span class="t">Pehle Sochne Wali Machines</span></a></li>
+<li style="--hue:var(--rj-accent)" data-t="search ko behtar banana"><a href="/book/hi/23-searching-better.html" data-file="23-searching-better.html"><span class="n">23</span><span class="t">Search Ko Behtar Banana</span></a></li>
+<li style="--hue:var(--rj-accent)" data-t="jab page hukm dene lage"><a href="/book/hi/24-when-the-page-gives-orders.html" data-file="24-when-the-page-gives-orders.html"><span class="n">24</span><span class="t">Jab Page Hukm Dene Lage</span></a></li>
+<li style="--hue:var(--rj-accent)" data-t="hazaar jawaabon ko marks dena"><a href="/book/hi/25-grading-a-thousand-answers.html" data-file="25-grading-a-thousand-answers.html"><span class="n">25</span><span class="t">Hazaar Jawaabon Ko Marks Dena</span></a></li>
+<li style="--hue:var(--rj-accent)" data-t="asal mein kitna kharch hota hai"><a href="/book/hi/26-what-it-really-costs.html" data-file="26-what-it-really-costs.html"><span class="n">26</span><span class="t">Asal Mein Kitna Kharch Hota Hai</span></a></li>
+<li class="sec" style="--hue:var(--rj-accent)"><span>Asli duniya ki uljhanein</span></li>
+<li style="--hue:var(--rj-accent)" data-t="paper, photos aur scans"><a href="/book/hi/27-paper-photos-and-scans.html" data-file="27-paper-photos-and-scans.html"><span class="n">27</span><span class="t">Paper, Photos Aur Scans</span></a></li>
+<li style="--hue:var(--rj-accent)" data-t="aap kya bhej sakte hain"><a href="/book/hi/28-what-you-may-send.html" data-file="28-what-you-may-send.html"><span class="n">28</span><span class="t">Aap Kya Bhej Sakte Hain</span></a></li>
+<li style="--hue:var(--rj-accent)" data-t="rules, risk aur zimmedaari"><a href="/book/hi/29-rules-risk-and-responsibility.html" data-file="29-rules-risk-and-responsibility.html"><span class="n">29</span><span class="t">Rules, Risk Aur Zimmedaari</span></a></li>
+<li style="--hue:var(--rj-accent)" data-t="the spec for a thing that varies"><a href="/book/hi/30-the-spec-for-a-thing-that-varies.html" data-file="30-the-spec-for-a-thing-that-varies.html"><span class="n">30</span><span class="t">The Spec for a Thing That Varies</span></a></li>
+<li style="--hue:var(--rj-accent)" data-t="vibhaag ko bhi chahiye"><a href="/book/hi/31-the-department-wants-it-too.html" data-file="31-the-department-wants-it-too.html"><span class="n">31</span><span class="t">Vibhaag Ko Bhi Chahiye</span></a></li>
+<li style="--hue:var(--rj-accent)" data-t="build, buy or teach it"><a href="/book/hi/32-build-buy-or-teach-it.html" data-file="32-build-buy-or-teach-it.html"><span class="n">32</span><span class="t">Build, Buy or Teach It</span></a></li>
+<li style="--hue:var(--rj-accent)" data-t="galat jawaab ke liye design"><a href="/book/hi/33-designing-for-the-wrong-answer.html" data-file="33-designing-for-the-wrong-answer.html"><span class="n">33</span><span class="t">Galat Jawaab Ke Liye Design</span></a></li>
+<li class="sec" style="--hue:var(--rj-accent)"><span>Bonnet ke neeche</span></li>
+<li style="--hue:var(--rj-accent)" data-t="jaadu ke neeche ki plumbing"><a href="/book/hi/34-the-plumbing-under-the-magic.html" data-file="34-the-plumbing-under-the-magic.html"><span class="n">34</span><span class="t">Jaadu Ke Neeche Ki Plumbing</span></a></li>
+<li style="--hue:var(--rj-accent)" data-t="apne cases par model chunna"><a href="/book/hi/35-choosing-a-model-on-your-own-cases.html" data-file="35-choosing-a-model-on-your-own-cases.html"><span class="n">35</span><span class="t">Apne Cases Par Model Chunna</span></a></li>
+<li style="--hue:var(--rj-accent)" data-t="review mein tikne wala retrieval"><a href="/book/hi/36-retrieval-that-survives-a-review.html" data-file="36-retrieval-that-survives-a-review.html"><span class="n">36</span><span class="t">Review Mein Tikne Wala Retrieval</span></a></li>
+<li style="--hue:var(--rj-accent)" data-t="workflows, agents aur standard plug"><a href="/book/hi/37-workflows-agents-and-the-standard-plug.html" data-file="37-workflows-agents-and-the-standard-plug.html"><span class="n">37</span><span class="t">Workflows, Agents Aur Standard Plug</span></a></li>
+<li style="--hue:var(--rj-accent)" data-t="pages, tasveerein aur awaazein"><a href="/book/hi/38-pages-pictures-and-voices.html" data-file="38-pages-pictures-and-voices.html"><span class="n">38</span><span class="t">Pages, Tasveerein Aur Awaazein</span></a></li>
+<li style="--hue:var(--rj-accent)" data-t="gates, traces aur rollbacks"><a href="/book/hi/39-gates-traces-and-rollbacks.html" data-file="39-gates-traces-and-rollbacks.html"><span class="n">39</span><span class="t">Gates, Traces Aur Rollbacks</span></a></li>
+<li style="--hue:var(--rj-accent)" data-t="sabse bure ko maan kar chalna"><a href="/book/hi/40-assuming-the-worst.html" data-file="40-assuming-the-worst.html"><span class="n">40</span><span class="t">Sabse Bure Ko Maan Kar Chalna</span></a></li>
+<li class="sec" style="--hue:var(--rj-accent)"><span>Ek asli product, aur ek naukri</span></li>
+<li style="--hue:var(--rj-accent)" data-t="ek product, demo nahi"><a href="/book/hi/41-a-product-not-a-demo.html" data-file="41-a-product-not-a-demo.html"><span class="n">41</span><span class="t">Ek Product, Demo Nahi</span></a></li>
+<li style="--hue:var(--rj-accent)" data-t="poori cheez ship karna"><a href="/book/hi/42-shipping-the-whole-thing.html" data-file="42-shipping-the-whole-thing.html"><span class="n">42</span><span class="t">Poori Cheez Ship Karna</span></a></li>
+<li style="--hue:var(--rj-accent)" data-t="kaun paisa deta hai, aur kitna"><a href="/book/hi/43-who-pays-and-how-much.html" data-file="43-who-pays-and-how-much.html"><span class="n">43</span><span class="t">Kaun Paisa Deta Hai, Aur Kitna</span></a></li>
+<li style="--hue:var(--rj-accent)" data-t="log product kaise dhoondhte hain aur kyun tikte hain"><a href="/book/hi/44-how-people-find-it-and-stay.html" data-file="44-how-people-find-it-and-stay.html"><span class="n">44</span><span class="t">Log Product Kaise Dhoondhte Hain Aur Kyun Tikte Hain</span></a></li>
+<li style="--hue:var(--rj-accent)" data-t="jo maayne rakhta hai use ginna"><a href="/book/hi/45-counting-what-matters.html" data-file="45-counting-what-matters.html"><span class="n">45</span><span class="t">Jo Maayne Rakhta Hai Use Ginna</span></a></li>
+<li style="--hue:var(--rj-accent)" data-t="tools aur harness"><a href="/book/hi/46-tools-and-harness.html" data-file="46-tools-and-harness.html"><span class="n">46</span><span class="t">Tools Aur Harness</span></a></li>
+<li style="--hue:var(--rj-accent)" data-t="asli log, asli use"><a href="/book/hi/47-real-people-real-use.html" data-file="47-real-people-real-use.html"><span class="n">47</span><span class="t">Asli Log, Asli Use</span></a></li>
+<li style="--hue:var(--rj-accent)" data-t="woh raat jab leak hua"><a href="/book/hi/48-the-night-it-leaked.html" data-file="48-the-night-it-leaked.html"><span class="n">48</span><span class="t">Woh Raat Jab Leak Hua</span></a></li>
+<li style="--hue:var(--rj-accent)" data-t="woh file jo aage badhti hai"><a href="/book/hi/49-the-file-that-moves.html" data-file="49-the-file-that-moves.html"><span class="n">49</span><span class="t">Woh File Jo Aage Badhti Hai</span></a></li>
+<li style="--hue:var(--rj-accent)" data-t="kaam aur naukri"><a href="/book/hi/50-the-job.html" data-file="50-the-job.html"><span class="n">50</span><span class="t">Kaam Aur Naukri</span></a></li>
 <li data-t="book ke baad"><a href="/book/hi/afterword.html" data-file="afterword.html"><span class="n dot"></span><span class="t">Book Ke Baad</span></a></li>
 <li class="here" data-t="shabd, saral bhasha mein"><a href="/book/hi/glossary.html" aria-current="page" data-file="glossary.html"><span class="n dot"></span><span class="t">Shabd, saral bhasha mein</span></a></li>
 </ol>

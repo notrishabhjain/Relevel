@@ -43,4 +43,6 @@ Object.assign(window.HING = window.HING || {}, {
   "Next reminder": "Agla reminder",
   "Last one shown": "Pichhli baar dikha",
   "never": "kabhi nahi",
+  "Terms by first letter": "Pehle akshar se terms",
+  "Terms that start with a number": "Number se shuru hone wale terms",
 });

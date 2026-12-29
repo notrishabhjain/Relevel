@@ -1,12 +1,12 @@
 # Applied AI PM: the route, week by week ({{weeks}} weeks, from the day you start)
 
-Start from the [route page in the playbook](../app/#/start). This plan shows the same course with dates, notes and monthly reviews. It has one row for each week. Each row lists the steps in order: a book chapter to read, then the playbook chapter that practises it, sometimes a small try, and a look back on Friday. The same steps, in the same order, close each chapter in the [book](../book/).
-
-Progress is shared too. Mark a chapter complete in the playbook, or read a book chapter to its end. The tick shows up here. Tick a try or a look back here. It shows up in the playbook. Sign in once, and the ticks follow you to every device. The reasons for the route are on the [Curriculum tab](#curriculum). How to take each kind of step is on the [How to build tab](#build).
-
 <!-- status -->
 
 <!-- sync -->
+
+Start from the [route page in the playbook](../app/#/start). This plan shows the same course with dates, notes and monthly reviews. It has one row for each week. Each row lists the steps in order: a book chapter to read, then the playbook chapter that practises it, sometimes a small try, and a look back on Friday. The same steps, in the same order, close each chapter in the [book](../book/).
+
+Progress is shared too. Mark a chapter complete in the playbook, or read a book chapter to its end. The tick shows up here. Tick a try or a look back here. It shows up in the playbook. Sign in once, and the ticks follow you to every device. The reasons for the route are on the [Curriculum tab](#curriculum). How to take each kind of step is on the [How to build tab](#build).
 
 Every week works on one place: the support chat of Sahaj, a made-up payments company in Pune. Its customers type identity numbers into the chat, and you build the tool that hides them.
 

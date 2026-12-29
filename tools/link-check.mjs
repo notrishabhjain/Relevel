@@ -16,7 +16,7 @@ const files = ['src', 'book', 'plan', 'worksheet'].flatMap(function walk(p) {
 });
 /* addresses a program calls, and the site itself: not pages to read */
 const SKIP = [/^http:\/\/www\.w3\.org\/2000\/svg/, /…|example\.|localhost|\$\{|YOUR|<|\{/, /^https:\/\/cdn\./, /^https:\/\/api\./, /\/v1$|\/v1beta\/openai$/,
-  /^https:\/\/aifromzero\.vercel\.app/, /^https:\/\/github\.com\/(settings|login)/, /linkedin\.com\/(profile\/add|sharing)/, /\/pyodide\/v$/];
+  /^https:\/\/ai\.itsrj\.in/, /^https:\/\/github\.com\/(settings|login)/, /linkedin\.com\/(profile\/add|sharing)/, /\/pyodide\/v$/];
 const links = new Map();
 /* the reading lists put some addresses together from a base and an ending, so
    they are read as the app reads them, not out of the source text */

@@ -2,6 +2,8 @@
    tracker, saving to an account, and the old URLs. `node tools/plan-test.mjs` */
 import { chromium } from 'playwright';
 import fs from 'node:fs';
+/* a week and a long part are folds: open what something stands in, as a tap on its heading does */
+const reveal = (pg, sel) => pg.evaluate(q => { for (let d = document.querySelector(q); d; d = d.parentElement) if (d.tagName === 'DETAILS') d.open = true; }, sel);
 
 const B = process.env.BASE || 'http://127.0.0.1:8788';
 let pass = 0, fail = 0;
@@ -58,7 +60,7 @@ console.log('\n— tabs and anchors —');
   ok(extra.publish && extra.smallRecipe, 'week 12 has a publish step and links the small publish recipe', JSON.stringify(extra));
   ok(extra.ask === 12, 'each of the six monthly reviews asks two questions', extra.ask);
   await sleep(1200);
-  await page.click('#w12 a[href="#small-publish"]');
+  await reveal(page, '#w12 .ctl'); await page.click('#w12 a[href="#small-publish"]');
   await page.waitForFunction(() => location.hash === '#small-publish');
   /* the tab changes on the hashchange event, which can land just after the hash does */
   await page.waitForFunction(() => { const e = document.querySelector('[data-tab="build"]'); return !!e && e.offsetParent !== null; }, null, { timeout: 3000 }).catch(() => {});
@@ -76,10 +78,10 @@ console.log('\n— tracker in this browser —');
 {
   const { ctx, page } = await device(false);
   await page.goto(B + '/plan/#w1'); await page.reload();
-  await page.check('#w1 li[data-step="t:review-1"] input');
+  await reveal(page, '#w1 .ctl'); await page.check('#w1 li[data-step="t:review-1"] input');
   await page.fill('#w1 input[data-f="link"]', 'https://example.com/my-notes');
   await page.press('#w1 input[data-f="link"]', 'Tab');
-  await page.fill('#park-input', 'Learn Rust'); await page.click('#park-add');
+  await reveal(page, '#park-input'); await page.fill('#park-input', 'Learn Rust'); await page.click('#park-add');
   await page.reload();
   ok(await page.isChecked('#w1 li[data-step="t:review-1"] input'), 'a ticked step survives a reload');
   ok(await page.evaluate(() => !!JSON.parse(localStorage.getItem('aifz2027')).steps['t:review-1']), 'and is saved in the one shared progress record');
@@ -89,7 +91,7 @@ console.log('\n— tracker in this browser —');
   const done = await page.evaluate(() => [...document.querySelectorAll('#status .stat')].find(s => /Steps done/.test(s.textContent)).querySelector('.v').textContent);
   ok(/^1\b/.test(done), 'the status panel counts it', done);
   ok((await page.textContent('#sync')).includes('this browser only'), 'it says the tracker is saved in this browser only');
-  await page.click('#parking-list [data-del]');
+  await reveal(page, '#park-input'); await page.click('#parking-list [data-del]');
   ok(!(await page.textContent('#parking-list')).includes('Learn Rust'), 'a parked item can be removed');
   await ctx.close();
 }
@@ -100,7 +102,7 @@ console.log('\n— tracker in an account —');
   await a.page.goto(B + '/plan/');
   await a.page.waitForFunction(() => /Synced to your account/.test(document.querySelector('#sync').textContent));
   ok(true, 'a signed-in visitor is told it syncs to their account');
-  await a.page.check('#w2 li[data-step="t:review-2"] input');
+  await reveal(a.page, '#w2 .ctl'); await a.page.check('#w2 li[data-step="t:review-2"] input');
   await a.page.fill('#w2 input[data-f="note"]', 'embeddings were the hard part');
   await a.page.press('#w2 input[data-f="note"]', 'Tab');
   await a.page.waitForFunction(() => /Saved to your account/.test(document.querySelector('#sync-text').textContent));

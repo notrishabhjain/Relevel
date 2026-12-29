@@ -317,8 +317,8 @@ the curriculum is in the database.
 
 | Field | Value |
 | --- | --- |
-| Homepage URL | `https://<your-app>.vercel.app` |
-| Authorization callback URL | `https://<your-app>.vercel.app/api/auth/callback` |
+| Homepage URL | `https://ai.itsrj.in` (or your own address) |
+| Authorization callback URL | `https://ai.itsrj.in/api/auth/callback` |
 
 Generate a client secret, then in Vercel → *Settings → Environment Variables* add:
 
@@ -346,9 +346,12 @@ needs your hands:
 2. **The Vercel environment variables** (`GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET`,
    `DATABASE_URL`, …) belong to a project. Renaming a project keeps them; a new project
    starts empty, so copy them over and redeploy.
-3. **The site itself** needs nothing: sign-in builds its callback from the address it was
-   opened on, and the install manifests follow Vercel's production domain. To pin another
-   address (a custom domain, say), set `SITE_ORIGIN` to it, without a trailing slash.
+3. **The address in the code** is one line, `src/data/site.mjs` (now `https://ai.itsrj.in`):
+   certificates, reminders, install manifests and the Android app's calls start with it.
+   Sign-in builds its callback from the address it was opened on. `SITE_ORIGIN` in the
+   environment, without a trailing slash, overrides the line.
+4. **The old address** should keep working, without a redirect, until the Android app has been
+   updated: the installed app calls `/api` there, and a redirect breaks those calls.
 
 Sign-in cookies belong to one address, so everybody signs in once more after a move.
 Progress that had synced is kept in the database, not the cookie, and comes back with the sign-in; anything not yet synced stays in the browser on the old address.

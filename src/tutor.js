@@ -165,7 +165,7 @@ function panel(c, opts){
   function chooser(){
     box.innerHTML='';
     box.append(
-      topic?h('p',{class:'tfocus'},[h('b',{text:T('Focus')+': '}),T(topic)]):null,
+      topic?h('p',{class:'tfocus'},[h('b',{text:T('Focus')+': '}),T(topic)]):'',
       h('p',{class:'prose',text:T('Do you want a quick answer, or should I teach this chapter properly?')}),
       h('div',{class:'ttools'},[
         h('button',{class:'sm',type:'button',onclick:()=>{st.mode='quick';if(topic)st.focus=topic;save();session_ui();}},T('Quick answer')),
@@ -356,5 +356,10 @@ function today(){
   draw();
   return box;
 }
-return { card, panel, absorb, system, mapText, page, today, banner, know };
+/* the last session, for a page that draws its own card: the chapter and how far it got */
+function last(){ const st=S(), sess=st.tutor||{}, id=Object.keys(sess).filter(k=>(sess[k].msgs||[]).length).sort((a,b)=>(sess[b].at||0)-(sess[a].at||0))[0];
+  const c=teachable().find(x=>x.id===id); if(!c) return null;
+  const g=goals(c), lv=sess[id].lv||[];
+  return {c, pct:g.length?Math.round(g.reduce((a,_,i)=>a+(lv[i]||0),0)/(g.length*5)*100):0}; }
+return { last, card, panel, absorb, system, mapText, page, today, banner, know };
 })();

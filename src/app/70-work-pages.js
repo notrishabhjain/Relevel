@@ -130,7 +130,7 @@ function pageInterview(){
       const ul=h('ul',{class:'ivcov'},q.covers.map((c,i)=>{
         const cb=h('input',{type:'checkbox',id:'ivc-'+q.id+'-'+i}); cb.checked=!!(r.c||[])[i];
         cb.addEventListener('change',()=>{r.c=r.c||[];r.c[i]=cb.checked;save();upd();});
-        return h('li',{},[cb,h('label',{for:'ivc-'+q.id+'-'+i,text:' '+T(c)})]); }));
+        return h('li',{},h('label',{for:'ivc-'+q.id+'-'+i},[cb,h('span',{text:T(c)})])); }));
       const tm=h('span',{class:'ivtime'});
       const tb=h('button',{class:'sm ivtimer',onclick:()=>{
         if(timer){clearInterval(timer.id); const was=timer.b; timer.t.textContent=''; was.textContent=T('Start a 2-minute timer'); timer=null; if(was===tb)return;}
@@ -190,7 +190,7 @@ function tplForm(id,onGone,onEdit){
     fields.appendChild(h('div',{},[
       h('label',{},[document.createTextNode(T(f[0])),saved]),el]));
   });
-  const count=h('span',{class:'mono dim',style:'font-size:.75rem',
+  const count=h('span',{class:'mono dim',style:'font-size:var(--rj-t-s)',
     text:tplFilled(id)+' / '+t.fields.length});
   const tools=h('div',{class:'tplbar'},[
     count,
@@ -235,7 +235,7 @@ function pageTemplates(which){
       body.innerHTML='';
       const mine=tplCopies(t.key);
       if(!mine.length){
-        body.appendChild(h('p',{class:'dim',style:'font-size:.85rem;margin:.2rem 0 .6rem',
+        body.appendChild(h('p',{class:'dim',style:'font-size:var(--rj-t-s);margin:.2rem 0 .6rem',
           text:T('What it asks for:')}));
         body.appendChild(h('ul',{class:'tplpeek'},
           t.fields.map(f=>h('li',{text:T(f[0])}))));
@@ -269,7 +269,7 @@ function pageTemplates(which){
           T('Export all')):null]));
     };
     sec.appendChild(sectionHead(String(all.indexOf(t)+1),t.name));
-    sec.appendChild(h('p',{class:'prose',style:'font-size:1rem',html:T(t.why)}));
+    sec.appendChild(h('p',{class:'prose',style:'font-size:var(--rj-t-m)',html:T(t.why)}));
     const ch=byId[t.ch];
     if(ch)sec.appendChild(h('div',{class:'chiprow',style:'margin:.2rem 0 .8rem'},
       h('a',{class:'chip',href:'#/ch/'+ch.id,
@@ -328,7 +328,7 @@ function pageLog(key,opts){
     list.innerHTML='';
     const mine=tplCopies(key);
     if(!mine.length){
-      list.appendChild(h('p',{class:'dim',style:'font-size:.9rem',text:opts.empty}));
+      list.appendChild(h('p',{class:'dim',style:'font-size:var(--rj-t-s)',text:opts.empty}));
     }
     mine.slice().reverse().forEach(id=>{
       const c=S.tpl[id], n=tplFilled(id), tot=t.fields.length;
@@ -412,7 +412,7 @@ function pageEvidence(){
   /* ---- B first: it is the one people come back to ---- */
   const secB=h('section',{class:'part'});
   secB.appendChild(sectionHead('B',T('Master artifact index')));
-  secB.appendChild(h('p',{class:'prose',style:'font-size:1rem',
+  secB.appendChild(h('p',{class:'prose',style:'font-size:var(--rj-t-m)',
     html:T('Twenty-nine artifacts. Mark one finished only when someone else could pick it up and see what you did — the measurement, not the claim. <em>Where it lives</em> is for the repository path or the link, so that the pack assembles itself.')}));
   const artList=h('div',{class:'arts'});
   arts.forEach(([n,title,detail,chId,tplKey,cls])=>{
@@ -429,15 +429,15 @@ function pageEvidence(){
       value:st.where||''});
     where.addEventListener('input',()=>{st.where=where.value;save();flash(saved);});
     row.appendChild(h('div',{class:'artn',text:String(n)}));
-    row.appendChild(h('div',{class:'artmain'},[
-      h('div',{class:'arttitle'},[h('strong',{text:T(title)}),saved]),
-      h('div',{class:'dim',style:'font-size:.82rem;margin:.15rem 0 .45rem',text:T(detail)}),
+    row.appendChild(h('div',{class:'artmain'},h('details',{class:'artmore'},[
+      h('summary',{class:'arttitle'},[h('strong',{text:T(title)}),saved]),
+      h('div',{class:'dim',text:T(detail)}),
       h('div',{class:'chiprow'},[
-        ARTCLASS[cls]?h('span',{class:'chip artcls',text:T(ARTCLASS[cls])}):null,
+        ARTCLASS[cls]?h('span',{class:'dim small artcls',text:T(ARTCLASS[cls])}):null,
         ch?h('a',{class:'chip',href:'#/ch/'+ch.id,text:ch.num+'. '+T(ch.title)}):null,
         tpl?h('a',{class:'chip',href:'#/templates/'+tpl.key,
-          text:T('template')+' · '+T(tpl.name)}):null]),
-      where]));
+          text:T('template')+' \u00b7 '+T(tpl.name)}):null]),
+      where])));
     row.appendChild(cyc);
     artList.appendChild(row);
   });
@@ -447,7 +447,7 @@ function pageEvidence(){
   /* ---- A: the calendar the artifacts hang off ---- */
   const secA=h('section',{class:'part'});
   secA.appendChild(sectionHead('A',T('The course in 10 blocks')));
-  secA.appendChild(h('p',{class:'prose',style:'font-size:1rem',
+  secA.appendChild(h('p',{class:'prose',style:'font-size:var(--rj-t-m)',
     html:WK(T('This is the course in 10 blocks: a summary of the technical chapters, not a second schedule. Your weeks and dates are on the route ({weeks} weeks). Tick a block when its evidence exists, not when time has passed.'))}));
   const mapList=h('div',{class:'smap'});
   map.forEach((b,i)=>{
@@ -473,7 +473,7 @@ function pageEvidence(){
   /* ---- the exit test ---- */
   const secX=h('section',{class:'part',id:'exit-test'});
   secX.appendChild(sectionHead('✓',T('Final exit test')));
-  secX.appendChild(h('p',{class:'prose',style:'font-size:1rem',
+  secX.appendChild(h('p',{class:'prose',style:'font-size:var(--rj-t-m)',
     html:T('Thirteen things, each of which is something you do rather than something you know. Tick one when you could do it in front of a stranger, with an unfamiliar system, without reaching for jargon.')}));
   const xl=h('ol',{class:'xtest'});
   exit.forEach((e,i)=>{
@@ -506,7 +506,7 @@ function pageNew(){
   w.appendChild(h('h2',{text:T('New sections in the chapters')+' ('+W.sections.length+')'}));
   byCh.forEach(g=>{ const c=byId[g.ch]; if(!c) return;
     w.appendChild(h('div',{class:'nwchap'},[
-      h('h3',{},[h('a',{href:'#/ch/'+c.id,text:c.num+'. '+T(c.title)})]),
+      h('h3',{text:c.num+'. '+T(c.title)}),
       h('ul',{class:'nwlist'},g.items.map(s=>h('li',{},[
         h('a',{class:'nwhead',href:'#/ch/'+c.id+'#'+window.WN.id(s),text:T(s.head)}),
         h('p',{class:'dim small',text:T('Try it')+': '+T(s.do)}),
@@ -599,6 +599,10 @@ function route(){
   if(window.FIGS) window.FIGS.mount(main,{lang:S.lang==='hi'?'hi':'en'});
   /* every section opens with a picture, and lists become steps and cards (Dec 2026) */
   if(window.FIGS&&window.FIGS.enhance) window.FIGS.enhance(main,{heads:'#story h3.sh',term:'.term[data-pic]',lists:'.learn ul.plain, #story ol.num, #story ul.bul, .partend ol, .ubody ol, .ubody ul',lang:S.lang==='hi'?'hi':'en'});
+  foldPage(parts[0]||'',parts[1]||'',node); tidyPage(node);
+  /* the home screen draws its own parts (src/home.css); every other screen takes the shared ones (src/frame.css) */
+  document.body.classList.add('rj-on');
+  document.body.classList.toggle('rj-base',!node.matches('.rj-home')&&!node.querySelector('.rj-home'));
   /* Hinglish on and not one line of this page had a translation. That is a
      real fault — most likely this device is reading content the translations
      were not written against — and it used to look exactly like the switch
@@ -620,7 +624,7 @@ function route(){
   /* a secondary hash (#/exercises#E01) targets an element on the rendered page */
   const anchor=location.hash.split('#')[2];
   if(anchor){const el=document.getElementById(anchor);
-    if(el){if(window.LESSON_REVEAL)window.LESSON_REVEAL(el);for(let a=el;a;a=a.parentElement){if(a.tagName==='DETAILS')a.open=true;}el.scrollIntoView({block:'start'});const h0=location.hash;[500,1500].forEach(ms=>setTimeout(()=>{if(location.hash===h0&&el.isConnected)el.scrollIntoView({block:'start'});},ms));return;}}
+    if(el){if(window.LESSON_REVEAL)window.LESSON_REVEAL(el);openTo(el);el.scrollIntoView({block:'start'});const h0=location.hash;[500,1500].forEach(ms=>setTimeout(()=>{if(location.hash===h0&&el.isConnected)el.scrollIntoView({block:'start'});},ms));return;}}
   window.scrollTo(0,0);
   try{if(window.FOCUS)window.FOCUS.sync();}catch(e){}
   try{if(window.REWARDS)window.REWARDS.check();}catch(e){}

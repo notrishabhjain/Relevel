@@ -126,7 +126,7 @@ function renderRail(){
   /* the same one progress number as the learner home (Phase 5.1) */
   const pr=routeProgress();
   r.appendChild(h('div',{class:'brand'},[
-    h('a',{href:'#/',style:'text-decoration:none;color:inherit'},[h('h1',{text:'AI From Zero'})]),
+    h('a',{href:'#/',style:'text-decoration:none;color:inherit'},[h('div',{class:'bname',text:'AI From Zero'})]),
     h('a',{class:'prog',href:'#/',style:'display:block;text-decoration:none;color:inherit'},[h('div',{class:'bar'},[h('i',{style:'width:'+(pr?pr.pct:0)+'%'})]),
       h('span',{class:'pct',text:pr?progressText(pr):''})])]));
   /* what is new, one tap from anywhere (Dec 2026) */
@@ -147,7 +147,7 @@ function renderRail(){
   /* the course's three views (by week, by part, by goal) are one place in the menu */
   const here=['#/library','#/paths','#/placement'].includes(here0)?'#/start':here0;
   const sec=(title,items,cls)=>{
-    const s=h('div',{class:'railsec'+(cls?' '+cls:'')},[h('h2',{text:T(title)})]);
+    const s=h('div',{class:'railsec'+(cls?' '+cls:'')},[h('div',{class:'railh',text:T(title)})]);
     s.appendChild(h('ul',{class:'navlist'},items.map(([href,num,label])=>
       h('li',{},[h('a',{href,class:here===href?'on':''},[
         h('span',{class:'nnum',html:ico(num)}),h('span',{style:'flex:1',text:T(label)})])]))));
@@ -189,7 +189,7 @@ function renderRail(){
     (nDraft?('  ('+nDraft+' '+T(nDraft>1?'drafts':'draft')+')'):'')));
   if(openMore){
     const group=(title,items)=>{
-      more.appendChild(h('h3',{class:'railgrp',text:T(title)}));
+      more.appendChild(h('div',{class:'railgrp',text:T(title)}));
       more.appendChild(h('ul',{class:'navlist'},items.map(([href,num,label,extra])=>
         h('li',{},[h('a',{href,class:here===href?'on':''},[
           h('span',{class:'nnum',text:num}),h('span',{style:'flex:1',text:T(label)+(extra||'')})])]))));
@@ -228,7 +228,7 @@ function renderRail(){
   r.appendChild(more);
   /* colours live with the other settings, not in the top bar (Dec 2026 UX audit) */
   r.appendChild(h('div',{class:'railfoot'},[h('button',{class:'railtheme',id:'themebtn','aria-label':T('Theme'),onclick:()=>{
-    S.theme=S.theme==='dark'?'light':S.theme==='light'?null:'dark';save();applyTheme();}},[h('span',{class:'thic','aria-hidden':'true',html:ico(S.theme==='dark'?'sun':'moon')}),h('span',{class:'thtx',text:T('Theme')})])]));
+    window.rjTheme&&window.rjTheme(document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark');applyTheme();}},[h('span',{class:'thic','aria-hidden':'true',html:ico(S.theme==='dark'?'sun':'moon')}),h('span',{class:'thtx',text:T('Theme')})])]));
   try{ applyTheme(); }catch(e){}
 }
 
@@ -376,7 +376,7 @@ function pageLanguage(){
 
   const sec=h('section',{class:'part'});
   sec.appendChild(sectionHead('☰','How much is translated so far'));
-  sec.appendChild(h('p',{class:'dim',style:'font-size:.87rem;margin:0 0 1rem',
+  sec.appendChild(h('p',{class:'dim',style:'font-size:var(--rj-t-s);margin:0 0 1rem',
     text: cov.pct >= 100
       ? 'Every line of the course has a Hinglish version. If a line is ever edited in English '+
         'its translation stops applying and that line reads in English again — never blank, '+

@@ -339,5 +339,12 @@ function page(){
 
 /* the bar survives a reload */
 function boot(){ try{ if(F().run) bar(); sync(); }catch(e){} }
-return { page, strip, start, sync, boot, streak, gap, mood, words, F };
+/* for a page that draws its own start button: whether to offer it, and what goes under it */
+function offer(){ const R=window.ROUTE; return !!(Object.keys(F().starts).length||native()||(R&&R.progressOf&&R.progressOf(S(),R.STEPS).done>0)); }
+function line(){ const n=F().note; return (n?T('Start with')+': '+n+' \u00b7 ':'')+mood(); }
+function extras(){ const out=[];
+  if(native()) out.push(notifyBox(true));
+  if(reminds()&&!reminderAt()) out.push(h('a',{class:'rj-link',href:'#/focus',text:T('Set a daily reminder')}));
+  return out; }
+return { offer, line, extras, page, strip, start, sync, boot, streak, gap, mood, words, F };
 })();

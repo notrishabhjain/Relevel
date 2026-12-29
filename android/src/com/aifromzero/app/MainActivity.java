@@ -7,7 +7,6 @@ import android.content.ContentResolver;
 import android.content.ContentValues;
 import android.content.Intent;
 import android.content.pm.PackageManager;
-import android.content.res.Configuration;
 import android.graphics.drawable.ColorDrawable;
 import android.net.Uri;
 import android.os.Build;
@@ -59,7 +58,7 @@ public final class MainActivity extends Activity {
         AssetServer server = new AssetServer(getAssets(), token);
 
         web = new WebView(this);
-        web.setBackgroundColor(night() ? 0xFF0F0F11 : 0xFFFAFAFA);
+        web.setBackgroundColor(0xFFF5F3F6);
         web.setVisibility(View.INVISIBLE);
         WebSettings s = web.getSettings();
         s.setJavaScriptEnabled(true);
@@ -162,16 +161,12 @@ public final class MainActivity extends Activity {
         }
     }
 
-    private boolean night() {
-        return (getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES;
-    }
-
     /** The splash stays until the first page has drawn, so there is no white flash. */
     private void reveal() {
         if (shown) return;
         shown = true;
         web.setVisibility(View.VISIBLE);
-        getWindow().setBackgroundDrawable(new ColorDrawable(night() ? 0xFF0F0F11 : 0xFFFAFAFA));
+        getWindow().setBackgroundDrawable(new ColorDrawable(0xFFF5F3F6));
     }
 
     private final class Client extends WebViewClient {

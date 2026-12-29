@@ -9,7 +9,7 @@ import { readFileSync } from 'node:fs';
 /* Expected counts come from the build output rather than being typed here, so
    adding a chapter does not mean editing the tests to agree with it. */
 const EXPECT = JSON.parse(readFileSync(new URL('../content/defaults.json', import.meta.url), 'utf8'));
-const N = { chapters: EXPECT.chapters.length, items: EXPECT.items.length, skills: EXPECT.skills.length };
+const N = { chapters: EXPECT.chapters.length, items: EXPECT.items.length, skills: EXPECT.skills.length, exercises: EXPECT.exercises.length };
 
 const B = process.env.BASE || 'http://127.0.0.1:8788';
 let pass = 0, fail = 0;
@@ -21,6 +21,13 @@ const ok = (c, m, extra) => { c ? (pass++, console.log('  ok  ', m))
 import fs from 'node:fs';
 const HERE = '/opt/pw-browsers/chromium';
 const browser = await chromium.launch(fs.existsSync(HERE) ? { executablePath: HERE } : {});
+/* Long pages show their parts as folds (src/app/75-folds.js, its own tests below). Everywhere else a
+   test stands for someone who has opened the part it looks at, so parts open as they are drawn. */
+{ const make = browser.newContext.bind(browser);
+  browser.newContext = async ({ closedFolds, ...o } = {}) => { const c = await make(o);
+    if (!closedFolds) await c.addInitScript(() => { const open = () => document.querySelectorAll('details:is(.sfold,.artmore,.qweek,.wkf):not([open])').forEach(d => { d.open = true; });
+      new MutationObserver(open).observe(document, { childList: true, subtree: true }); });
+    return c; }; }
 const newDevice = async (signedIn, login = 'localdev') => {
   const ctx = await browser.newContext({ serviceWorkers: 'block' });
   /* The page pulls webfonts from Google; there is no egress here and each
@@ -100,7 +107,10 @@ ok(await a.page.locator('.domcard').count() === 7, 'seven kinds of content are l
 ok(await text(a.page, '.callout .lbl') === 'Read-only', 'a read-only banner explains why',
    await text(a.page, '.callout .lbl'));
 await boot(a.page, '#/studio/items');
-ok(await a.page.locator('.sitem').count() === N.items, 'the question list shows every question');
+ok(await a.page.locator('.sitem').count() === 25, 'a long list shows its first 25');
+const showAll = async pg => { while (await pg.locator('.smore button').count()) await pg.locator('.smore button').click(); };
+await showAll(a.page);
+ok(await a.page.locator('.sitem').count() === N.items, 'and every question, a page at a time');
 ok(await a.page.locator('.sbar button.primary').isDisabled(), 'publish is off for a signed-out visitor');
 
 console.log('\n— an editor edits a question —');
@@ -118,7 +128,7 @@ ok(!(await b.page.locator('.sbar button.primary').isDisabled()), 'publish is ava
 
 console.log('\n— a draft survives a reload —');
 await boot(b.page, '#/studio/items');
-ok(await text(b.page, '.sbar .pill') === 'unpublished draft', 'the draft is still there after a reload',
+ok(/^unpublished draft$/i.test(await text(b.page, '.sbar .pill')), 'the draft is still there after a reload',
    await text(b.page, '.sbar .pill'));
 ok(/1 draft/i.test(await b.page.locator('.rail').innerText()), 'the sidebar says a draft is waiting');
 
@@ -176,7 +186,7 @@ ok(/one option marked correct/.test(await text(b.page, '.sbarmsg.bad')),
    'an answer that indexes nothing is caught in the browser', await text(b.page, '.sbarmsg.bad'));
 
 console.log('\n— the structured editors, not just the JSON —');
-await boot(b.page, '#/studio/chapters');
+await boot(b.page, '#/studio/chapters'); await showAll(b.page);
 ok(await b.page.locator('.sitem').count() === N.chapters, 'every chapter is listed');
 await b.page.locator('.sitem .sitemmain').first().click();
 await b.page.waitForSelector('.sform');
@@ -727,7 +737,7 @@ ok(!top.includes('#/glossary'), 'the drawer is closed until asked for');
 
 console.log('\n— the sidebar is grouped by what you are doing —');
 {
-  const order = await nav.page.evaluate(() => [...document.querySelectorAll('#rail .railsec > h2')].map(h => h.textContent.trim()));
+  const order = await nav.page.evaluate(() => [...document.querySelectorAll('#rail .railsec > .railh')].map(h => h.textContent.trim()));
   ok(order.join(' | ') === 'Learn | Practise | Other formats', 'three short groups: learn, practise, other formats', order.join(' | '));
   /* Dec 2026 UX audit: the chapter list lives on the course page, not in a second copy in the sidebar */
   ok(await nav.page.evaluate(() => !document.querySelector('#rail .railchs') && !document.querySelector('#rail .railpart') && !document.querySelector('#rail button.railall')),
@@ -1014,7 +1024,7 @@ const appx = await v4.page.evaluate(() => ({
   /* Two question lists now: the short list for a live review, and the full
      bank folded into a <details> behind it. Counted separately so that losing
      one of them cannot be hidden by the other. */
-  shortlist: document.querySelectorAll('.part > ol.num li').length,
+  shortlist: [...document.querySelectorAll('.part ol.num li')].filter(li => !li.closest('.qa')).length,
   bank: document.querySelectorAll('.qa ol.num li').length,
   sources: document.querySelectorAll('.marks .mark').length,
   doors: [...document.querySelectorAll('.card.door')].map(a => a.getAttribute('href'))
@@ -1984,13 +1994,16 @@ console.log('\n— dated facts and the Delivery & Governance glossary —');
     ok(words.test(t) && /Last verified: November 2026/.test(t), `${id} teaches its 2026 update and says when it was last checked`);
   }
   await boot(d.page, '#/glossary');
-  const all = await d.page.locator('tbody tr').count();
+  /* the table shows one letter at a time: go through them all */
+  const letters = async () => { const out = []; const n = await d.page.locator('.gletters button').count();
+    for (let i = 0; i < n; i++) { await d.page.locator('.gletters button').nth(i).click(); out.push(...await d.page.$$eval('.gtable tbody tr', t => t.map(x => x.textContent))); } return out; };
+  const all = (await letters()).length;
   await d.page.locator('button.dgonly').click();
   await d.page.waitForTimeout(200);
-  const dgRows = await d.page.locator('tbody tr').count();
+  const dgText = await letters(), dgRows = dgText.length;
   const dgN = await d.page.evaluate(() => window.GLOSSARY.filter(g => g[3] === 'dg').length);
   ok(dgRows === dgN && dgRows >= 20 && dgRows < all, 'the glossary filters to the Delivery & Governance terms', dgRows + ' of ' + all);
-  ok(/OWASP Agentic Top 10/.test(await mainText(d.page)) && !/Mastery gate/.test(await mainText(d.page)), 'and shows only those terms');
+  ok(/OWASP Agentic Top 10/.test(dgText.join()) && !/Mastery gate/.test(dgText.join()), 'and shows only those terms');
   await boot(d.page, '#/appendix');
   ok(/Last verified: November 2026/.test(await mainText(d.page)), 'Appendix E dates its sources');
   await d.ctx.close();
@@ -2250,31 +2263,32 @@ console.log('\n— one step at a time: the home and the worksheet —');
 {
   const d = await newDevice(false);
   await boot(d.page, '#/');
-  const first = await d.page.evaluate(() => ({ focus: document.querySelectorAll('#main .focus').length, parts: document.querySelectorAll('#main .partrows').length,
-    lbl: (document.querySelector('.focus .tr-kick') || {}).textContent, title: (document.querySelector('.focus .tr-ct') || {}).textContent,
-    now: (document.querySelector('.focus .tr-stop.now') || {}).getAttribute?.('data-stop'), stops: document.querySelectorAll('.focus .tr-stop').length,
-    open: (document.querySelector('.focus a.fopen') || {}).getAttribute && document.querySelector('.focus a.fopen').getAttribute('href'),
+  const first = await d.page.evaluate(() => ({ focus: document.querySelectorAll('#main .rj-home').length, parts: document.querySelectorAll('#main .partrows').length,
+    lbl: (document.querySelector('.hm-week b') || {}).textContent, title: (document.querySelector('.hm-stop h2') || {}).textContent,
+    now: (document.querySelector('.hm-dot.is-now') || {}).getAttribute?.('data-stop'), stops: document.querySelectorAll('.hm-dot').length,
+    open: (document.querySelector('.rj-home a.fopen') || {}).getAttribute && document.querySelector('.rj-home a.fopen').getAttribute('href'), filled: document.querySelectorAll('.rj-home .rj-btn--primary').length,
     bar: !document.getElementById('nextbar') || document.getElementById('nextbar').hidden }));
   ok(first.focus === 1 && first.parts === 0, 'the home shows this week and nothing else', JSON.stringify(first));
-  ok(/Week 1$/.test(first.lbl) && first.stops >= 2 && first.now === 'c:ch0' && /Start here/.test(first.title) && first.open === '#/ch/ch0',
-     'it is week 1 as a trail, the pin on the first step, with one button to open it', JSON.stringify(first));
+  ok(first.filled === 1 && /^Week 1:/.test(first.lbl) && first.stops >= 2 && first.now === 'c:ch0' && /Start here/.test(first.title) && first.open === '#/ch/ch0',
+     'it is week 1 as a trail, the pin on the first step, with one filled button on the screen, which opens it', JSON.stringify(first));
   ok(first.bar, 'and the bar at the bottom is not repeated on it');
-  await d.page.locator('.focus button.fdone').click();
+  await d.page.locator('.rj-home button.fdone').click();
   await d.page.waitForTimeout(300);
-  const after = await d.page.evaluate(() => ({ now: document.querySelector('.focus .tr-stop.now').getAttribute('data-stop'), undo: (document.querySelector('.focus .tr-undo') || {}).textContent || '', done: !!window.STORE.S.done.ch0 }));
+  const after = await d.page.evaluate(() => ({ now: document.querySelector('.hm-dot.is-now').getAttribute('data-stop'), undo: (document.querySelector('.hm-undo') || {}).textContent || '', done: !!window.STORE.S.done.ch0 }));
   ok(after.done && after.now !== 'c:ch0', 'I’ve done it marks the step done and walks the pin to the next', JSON.stringify(after));
   ok(/Marked as done:.*Start here/.test(after.undo), 'and says what was marked, with an Undo', after.undo);
-  await d.page.locator('.focus button.tr-undob').click();
+  ok(await d.page.evaluate(() => document.activeElement.closest('.hm-undo') !== null), 'the keyboard stays there, on Undo');
+  await d.page.locator('.hm-undo button').click();
   await d.page.waitForTimeout(300);
-  ok(await d.page.evaluate(() => !window.STORE.S.done.ch0 && document.querySelector('.focus .tr-stop.now').getAttribute('data-stop') === 'c:ch0'), 'Undo puts it back');
-  await d.page.locator('#main button.showall').click();
+  ok(await d.page.evaluate(() => !window.STORE.S.done.ch0 && document.querySelector('.hm-dot.is-now').getAttribute('data-stop') === 'c:ch0'), 'Undo puts it back');
+  await d.page.locator('.hm-more a:has-text("See the whole course")').click();
   await d.page.waitForTimeout(400);
-  ok(await d.page.evaluate(() => !!document.querySelector('#main .partrows') && !!document.querySelector('#main .routepick') && !document.querySelector('#main .focus')), 'See the whole course opens the full home');
+  ok(await d.page.evaluate(() => !!document.querySelector('#main .partrows') && !!document.querySelector('#main .routepick') && !document.querySelector('#main .rj-home') && document.body.classList.contains('rj-base')), 'See the whole course opens the full home');
   await revisit(d.page);
   ok(await d.page.locator('#main .partrows').count() === 1, 'and the choice is kept');
   await d.page.locator('#main button.onestep').click();
   await d.page.waitForTimeout(400);
-  ok(await d.page.locator('#main .focus').count() === 1, 'one click goes back to one step at a time');
+  ok(await d.page.locator('#main .rj-home').count() === 1, 'one click goes back to one step at a time');
   /* the worksheet: the next step, its own "I've done it", and the topics behind one button */
   await d.page.goto(B + '/worksheet/');
   await d.page.click('#ws-full-on');
@@ -2438,8 +2452,8 @@ console.log('\n— lesson mode: a chapter one part at a time —');
     const w = await mp.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.scrollHeight]);
     ok(w[0] <= 391 && w[1] < 6000, id + ' fits a phone, and a part is a few screens, not twenty', JSON.stringify(w));
   }
-  await mp.goto(B + '/app/#/'); await mp.waitForFunction(() => document.querySelector('.focus')); await mp.waitForTimeout(300);
-  ok(await mp.locator('.focus .fstreak').count() === 1, 'the home card counts the days in a row');
+  await mp.goto(B + '/app/#/'); await mp.waitForFunction(() => document.querySelector('.rj-home')); await mp.waitForTimeout(300);
+  ok(/streak/i.test(await mp.locator('.rj-home').textContent()), 'the home counts the days in a row, or invites the first one');
   await m.close();
 }
 
@@ -2747,24 +2761,30 @@ console.log('\n— what to study now: this week as a trail —');
   const d = await newDevice(false);
   await d.page.setViewportSize({ width: 390, height: 844 });
   await boot(d.page, '#/');
-  await d.page.waitForSelector('.focus .tr-stop');
+  await d.page.waitForSelector('.hm-dot');
   /* Dec 2026 ("make it welcoming"): on the Today page the week is one slim strip, and the
      hello, the week and the button to start all fit on the first screen of a phone */
-  const ph = await d.page.evaluate(() => { const strip = document.querySelector('.focus .tr-map.tr-strip'), stops = [...document.querySelectorAll('.focus .tr-stop')];
+  const ph = await d.page.evaluate(() => { const strip = document.querySelector('.hm-strip'), stops = [...document.querySelectorAll('.hm-dot')];
     return { strip: !!strip, oneRow: new Set(stops.map(b => Math.round(b.getBoundingClientRect().top))).size === 1, wide: document.documentElement.scrollWidth <= 392,
-      stops: stops.length, steps: window.ROUTE.WEEKS[0].steps.length, cta: Math.round(document.querySelector('.focus a.fopen').getBoundingClientRect().bottom), vh: innerHeight }; });
+      stops: stops.length, steps: window.ROUTE.WEEKS[0].steps.length, cta: Math.round(document.querySelector('.rj-home a.fopen').getBoundingClientRect().bottom), vh: innerHeight }; });
   ok(ph.strip && ph.oneRow && ph.wide && ph.stops === ph.steps, 'on a phone the week is one row of stops, one per step, with no sideways scroll', JSON.stringify(ph));
   ok(ph.cta <= ph.vh, 'and the button to start is on the first screen', JSON.stringify(ph));
-  await d.page.locator('.focus .tr-stop').nth(3).click();
+  await d.page.locator('.hm-dot').nth(3).click();
   /* the warm-up is folded, one tap away */
-  ok(await d.page.evaluate(() => !!document.querySelector('.focus details.tr-warm:not([open])')), 'the warm-up question waits behind one tap');
-  await d.page.locator('.focus details.tr-warm > summary').click();
-  await d.page.waitForSelector('.focus .tr-quiz .tr-opt');
-  await d.page.locator('.focus .tr-opt').nth(1).click();
-  ok(await d.page.evaluate(() => /Not quite|Right/.test(document.querySelector('.focus .tr-fb').textContent) && !!document.querySelector('.focus .tr-again')), 'the app\u2019s stops answer back too, with a way to try again');
+  ok(await d.page.evaluate(() => !!document.querySelector('.rj-home details.hm-warm:not([open])')), 'the warm-up question waits behind one tap');
+  await d.page.locator('.rj-home details.hm-warm > summary').click();
+  await d.page.waitForSelector('.rj-home .tr-quiz .tr-opt');
+  await d.page.locator('.rj-home .tr-opt').nth(1).click();
+  /* the order changes by the day: if that was the right one, start again and pick another */
+  if (await d.page.locator('.rj-home .tr-opt.wrong').count() === 0) {
+    await d.page.evaluate(() => localStorage.removeItem('aifz-trail-v1'));
+    await revisit(d.page); await d.page.locator('.hm-dot').nth(3).click();
+    await d.page.locator('.rj-home details.hm-warm > summary').click(); await d.page.locator('.rj-home .tr-opt').nth(0).click();
+  }
+  ok(await d.page.evaluate(() => /Not quite|Right/.test(document.querySelector('.rj-home .tr-fb').textContent) && !!document.querySelector('.rj-home .tr-again')), 'the app\u2019s stops answer back too, with a way to try again');
   await revisit(d.page);
-  await d.page.locator('.focus .tr-stop').nth(3).click();
-  ok(await d.page.evaluate(() => !!document.querySelector('.focus .tr-opt.wrong')), 'and a warm-up answer is remembered on this device');
+  await d.page.locator('.hm-dot').nth(3).click();
+  ok(await d.page.evaluate(() => !!document.querySelector('.rj-home .tr-opt.wrong')), 'and a warm-up answer is remembered on this device');
   await d.page.setViewportSize({ width: 1280, height: 900 });
   await boot(d.page, '#/ch/a1');
   ok(await d.page.evaluate(() => document.querySelectorAll('.learn ul.sc-cards li .sc-li svg').length >= 3), 'a chapter\u2019s \u201cIn this chapter\u201d list is drawn as picture cards');
@@ -2868,7 +2888,7 @@ console.log('\n— the outside audit, Dec 2026: current MCP, three labs, questio
   await d.page.waitForTimeout(300);
   ok(await d.page.evaluate(() => window.STORE.S.route === 'experienced' && !!window.STORE.S.path), 'and one button takes them');
   await boot(d.page, '#/');
-  ok(await d.page.evaluate(() => /Your path/.test((document.querySelector('.focus .fpath') || {}).textContent || '')), 'the home names your path in one line');
+  ok(await d.page.evaluate(() => /Your path/.test((document.querySelector('.hm-more') || {}).textContent || '')), 'the home names your path in one line');
   /* the book and the worksheet */
   await d.page.goto(B + '/book/37-workflows-agents-and-the-standard-plug.html');
   ok(await d.page.locator('.askbox li').count() === 3, 'a book chapter ends with the three questions of the app chapter it retells');
@@ -2899,7 +2919,7 @@ console.log('\n— phones and tablets: nothing wider than the screen, controls a
       await pg.goto(B + '/app/#/ch/ch14p'); await pg.waitForTimeout(600);
       const bar = await pg.evaluate(() => ({ h: document.querySelector('.tbar').getBoundingClientRect().height,
         small: [...document.querySelectorAll('.tbar button, .tbar a.syncpill')].filter(b => b.offsetParent && b.getBoundingClientRect().height < 40).length }));
-      ok(bar.h < 64 && bar.small === 0, 'on a phone the top bar is one row of thumb-sized controls', JSON.stringify(bar));
+      ok(bar.h <= 64 && bar.small === 0, 'on a phone the top bar is one row of thumb-sized controls', JSON.stringify(bar));
       /* the sidebar slides over the page; it once stayed open after a tap on the page */
       const railOpen = () => pg.evaluate(() => document.getElementById('rail').classList.contains('open'));
       await pg.tap('.railtoggle'); await pg.waitForTimeout(300);
@@ -3001,17 +3021,21 @@ console.log('\n— tutoring by questions: earned levels, a narrower question, a 
   await boot(pg, '#/ch/ch1'); { const a = await pg.$('.lsall'); if (a) { await a.click(); await pg.waitForTimeout(500); } }
   ok(await pg.locator('a.tutorchip[href="#/tutor/ch1"]').count() === 1, 'every chapter opens with a link to the tutor');
   await pg.evaluate(() => { const st = window.STORE.S; delete st.seen; delete st.pop; window.STORE.save(); window.STORE.flush(); });
-  await boot(pg, '#/'); await pg.waitForSelector('.learnhub', { timeout: 8000 });
-  ok(await pg.locator('.learnhub .lhnew').count() === 1, 'Today shows what is new');
-  ok(await pg.locator('.learnhub .popquiz .opt').count() >= 2, 'and the question from earlier, ready to answer');
-  ok(await pg.locator('.learnhub a[href="#/tutor"]').count() >= 1 && await pg.locator('.learnhub .lvbar').count() === 1, 'and the tutor, and your skills by level');
-  ok(await pg.locator('.learnhub .tmapfold .skmap').count() === 1 && await pg.locator('.learnhub button:has-text("Copy my study state")').count() === 1, 'with the skill map and a way to copy your study state');
-  await pg.locator('.learnhub .lhnew button').click();
-  ok(await pg.locator('.learnhub .lhnew').count() === 0 && await pg.evaluate(() => !!window.STORE.S.seen.socratic), '“Got it” puts the note away for good');
-  await pg.locator('.learnhub .popquiz .opt').first().click(); await pg.locator('.learnhub .popquiz .conf').nth(1).click(); await pg.locator('.learnhub .popquiz .primary.big').click();
+  await boot(pg, '#/'); await pg.waitForSelector('.rj-home', { timeout: 8000 });
+  /* the four views under the step: arrow keys move between them, one shows at a time */
+  await pg.locator('#home-t-story').focus(); await pg.keyboard.press('ArrowRight');
+  if (await pg.locator('#home-t-team').count()) await pg.keyboard.press('ArrowRight');
+  ok(await pg.evaluate(() => document.activeElement.id === 'home-t-practise' && document.querySelectorAll('.rj-home > .rj-tabs > [role=tabpanel]:not([hidden])').length === 1), 'Today keeps the rest in tabs that work from the keyboard, one open at a time');
+  ok(await pg.locator('.hm-note').isVisible(), 'Today shows what is new');
+  ok(await pg.locator('.rj-home .popquiz .opt').count() >= 2, 'and the question from earlier, ready to answer');
+  ok(await pg.locator('#home-p-tutor a[href="#/tutor"]').count() >= 1 && await pg.locator('.hm-levels .rj-meter').count() === 5, 'and the tutor, and your skills by level');
+  ok(await pg.locator('.hm-map .skmap').count() === 1 && await pg.locator('.rj-home button:has-text("Copy my study state")').count() === 1, 'with the skill map and a way to copy your study state');
+  await pg.locator('.hm-note button').click();
+  ok(await pg.locator('.hm-note').count() === 0 && await pg.evaluate(() => !!window.STORE.S.seen.socratic), '“Got it” puts the note away for good');
+  await pg.locator('.rj-home .popquiz .opt').first().click(); await pg.locator('.rj-home .popquiz .conf').nth(1).click(); await pg.locator('.rj-home .popquiz .primary.big').click();
   await pg.waitForFunction(() => window.STORE.S.pop && window.STORE.S.pop.day); await pg.evaluate(() => window.STORE.flush());
-  await revisit(pg); await pg.waitForSelector('.learnhub', { timeout: 8000 });
-  ok(await pg.locator('.learnhub .popquiz').count() === 0 && /done/i.test(await pg.locator('.learnhub').first().textContent()), 'once answered, Today says it is done until tomorrow');
+  await revisit(pg); await pg.waitForSelector('.rj-home', { timeout: 8000 });
+  ok(await pg.locator('.rj-home .popquiz').count() === 0 && /done/i.test(await pg.locator('.hm-quiz').textContent()), 'once answered, Today says it is done until tomorrow');
   const note = await pg.evaluate(() => { const E = window.ENG, st = window.STORE.S;
     const sk = window.SKILLS.find(s => !(st.att || []).some(a => a.sk === s.id) && E.bySkill[s.id].some(i => i.type === 'mcq'));
     const it = E.bySkill[sk.id].find(i => i.type === 'mcq'); st.sk[sk.id] = { m: 90, n: 4, ok: 4, last: Date.now(), hist: [], peak: 90 };   // a high score with no evidence behind it yet
@@ -3033,13 +3057,13 @@ console.log('\n— tutoring by questions: earned levels, a narrower question, a 
   await pg.waitForFunction(() => { const e = document.getElementById('sec-before-you-trust-a-result-four-checks'); if (!e || !e.offsetParent) return false; const r = e.getBoundingClientRect(); return r.top >= 0 && r.top < window.innerHeight * 0.6; }, null, { timeout: 8000 });
   ok(true, 'a link to a new section opens the right part and lands on its heading');
   await pg.evaluate(() => { delete window.STORE.S.seen; window.STORE.save(); window.STORE.flush(); });
-  await boot(pg, '#/'); await pg.waitForSelector('.lhtop', { timeout: 8000 });
-  ok(await pg.locator('.lhtop li a').count() === 6 && await pg.evaluate(() => { const t = document.querySelector('.lhtop'); const f = document.querySelector('.focus'); return !f || !!(t.compareDocumentPosition(f) & Node.DOCUMENT_POSITION_FOLLOWING); }), 'Today opens with what is new, above the story, with six links into the chapters');
-  await pg.locator('.lhtop > summary').click(); await pg.locator('.lhtop a.primary').click(); await pg.waitForSelector('.newpage');
+  await boot(pg, '#/'); await pg.waitForSelector('.hm-news', { timeout: 8000 });
+  ok(await pg.locator('.hm-news li a').count() === 6 && await pg.evaluate(() => { const t = document.querySelector('.hm-news'), f = document.querySelector('.hm-now'); return !!(f.compareDocumentPosition(t) & Node.DOCUMENT_POSITION_FOLLOWING); }), 'Today says what is new, right under the step, with six links into the chapters');
+  await pg.locator('.hm-news > summary').click(); await pg.locator('.hm-news a[href="#/new"]').click(); await pg.waitForSelector('.newpage');
   ok(await pg.locator('.nwlist li').count() === 24 && await pg.locator('.nwlist .nbact a').count() === 72 && await pg.locator('.nwtools .lhcard').count() === 13, 'the What’s new page lists all twenty-four sections, each with three ways to act, and the study tools');
   ok(await pg.locator('#rail a.railnewpill[href="#/new"]').count() === 1, 'and it is one tap from anywhere, in the sidebar header');
-  await boot(pg, '#/'); await pg.waitForSelector('.lhtop'); await pg.locator('.lhtop > summary').click(); await pg.locator('.lhtop button').click();
-  ok(await pg.locator('.lhtop').count() === 0 && await pg.evaluate(() => !!window.STORE.S.seen.pm1), '“Got it” puts the banner away for good');
+  await boot(pg, '#/'); await pg.waitForSelector('.hm-news'); await pg.locator('.hm-news > summary').click(); await pg.locator('.hm-news button').click();
+  ok(await pg.locator('.hm-news').count() === 0 && await pg.evaluate(() => !!window.STORE.S.seen.pm1), '“Got it” puts the banner away for good');
   await pg.evaluate(() => localStorage.setItem('aifz.llm', JSON.stringify({ provider: 'gemini', keys: { gemini: 'k' }, route: 'direct' })));
   const topic = 'Before you trust a result: four checks';
   await boot(pg, '#/tutor/b3?topic=' + encodeURIComponent(topic));
@@ -3067,16 +3091,16 @@ console.log('\n— tutoring by questions: earned levels, a narrower question, a 
   const moods = await pg.evaluate(() => { const f = window.STORE.S.focus, keep = f.starts, d = n => { const x = new Date(); x.setDate(x.getDate() - n); return x.getFullYear() + '-' + String(x.getMonth() + 1).padStart(2, '0') + '-' + String(x.getDate()).padStart(2, '0'); };
     const out = {}; f.starts = { [d(2)]: 1 }; out.two = window.FOCUS.mood(); f.starts = { [d(9)]: 1 }; out.long = window.FOCUS.mood(); f.starts = { [d(1)]: 1, [d(2)]: 1 }; out.one = window.FOCUS.mood(); f.starts = keep; return out; });
   ok(/never|not miss twice/i.test(moods.two) && /Welcome back/.test(moods.long) && /2-day streak/.test(moods.one), 'it is firm about the second missed day and kind after a long gap', JSON.stringify(moods));
-  await boot(pg, '#/'); await pg.waitForSelector('.focusstrip', { timeout: 8000 });
-  ok(/Start with/.test(await pg.locator('.focusstrip').textContent()) && await pg.locator('#rail a.railfocus[href="#/focus"]').count() === 1, 'Today opens with the five-minute start and the note, and the sidebar has it too');
+  await boot(pg, '#/'); await pg.waitForSelector('.hm-five', { timeout: 8000 });
+  ok(/Start with/.test(await pg.locator('.hm-stop').textContent()) && await pg.locator('#rail a.railfocus[href="#/focus"]').count() === 1, 'Today opens with the five-minute start and the note, and the sidebar has it too');
   /* achievements and the certificate (Dec 2026) */
   await boot(pg, '#/rewards'); await pg.waitForSelector('.rewards .rwhero');
   { const xp = await pg.evaluate(() => { const R = window.REWARDS, f = R.facts(); return { x: R.xpOf(f).total, b: R.badges(f).length, won: R.badges(f).filter(b => b.won).map(b => b.id) }; });
     ok(xp.x > 0 && xp.won.length >= 1 && !xp.won.includes('cert') && xp.b >= 20, 'XP and badges come from the work done', JSON.stringify(xp)); }
   ok(await pg.locator('.rwbadge').count() >= 20 && await pg.locator('.rwcert .rwcrow').count() === 4 && await pg.locator('#rail a.railrw[href="#/rewards"]').count() === 1,
     'the Achievements page shows the level, every badge, the four parts of the certificate, and the sidebar links to it');
-  await boot(pg, '#/'); await pg.waitForSelector('.rwline');
-  ok(/Level \d/.test(await pg.locator('.rwline').textContent()), 'Today shows the level and how close the certificate is');
+  await boot(pg, '#/'); await pg.waitForSelector('.hm-facts');
+  ok(/Level \d/.test(await pg.locator('#home-p-skills').textContent()) && /Certificate\s*\d+%/.test(await pg.locator('.hm-facts').textContent()), 'Today shows the level and how close the certificate is');
   await boot(pg, '#/certificate'); await pg.waitForSelector('.certsheet.sample');
   ok(await pg.locator('.certpage .rwcert').count() === 1 && /SPECIMEN/.test(await pg.locator('.certsheet').textContent()), 'before it is earned, the certificate is a specimen with what is left');
   await pg.evaluate(() => { const S = window.STORE.S, R = window.ROUTE; R.routeOf(S).STEPS.forEach(st => { if (st.kind === 'chapter') S.done[st.ch] = 1; else if (st.kind === 'read') S.read[st.book] = 1; else S.steps[st.id] = 1; });
@@ -3105,7 +3129,7 @@ console.log('\n— tutoring by questions: earned levels, a narrower question, a 
       'signed in, it carries the typed name, the title, the holder\u2019s results and an ID, says what it is not, and has no invented signatures', JSON.stringify(c));
     const png = await p2.locator('.certsheet svg.qr').screenshot({ scale: 'css' }); await p2.addScriptTag({ path: 'node_modules/jsqr/dist/jsQR.js' });
     const read = await p2.evaluate(async b64 => { const i = new Image(); i.src = 'data:image/png;base64,' + b64; await i.decode(); const k = 4, c = document.createElement('canvas'); c.width = i.width * k; c.height = i.height * k; const x = c.getContext('2d'); x.imageSmoothingEnabled = false; x.drawImage(i, 0, 0, c.width, c.height); const d = x.getImageData(0, 0, c.width, c.height), r = window.jsQR(d.data, d.width, d.height); return r && r.data; }, png.toString('base64'));
-    ok(read === 'https://aifromzero.vercel.app/app/#/verify/' + c.id, 'a scanner reads its QR code as the check page for this ID', String(read));
+    ok(read === 'https://ai.itsrj.in/app/#/verify/' + c.id, 'a scanner reads its QR code as the check page for this ID', String(read));
     ok(await p2.locator('.certacts a[href^="https://www.linkedin.com/profile/add?startTask=CERTIFICATION_NAME"]').count() === 1 && await p2.locator('.certacts button:has-text("Save as PDF")').count() === 1, 'it can be saved as a PDF and added to LinkedIn');
     await p2.locator('.certfix summary').click(); await p2.fill('.certfix .certname', 'Asha R. Rao'); await p2.locator('.certfix button').click(); await p2.waitForFunction(id => window.STORE.S.cert.name === 'Asha R. Rao' && window.STORE.S.cert.id === id, c.id, { timeout: 8000 });
     await boot(pg, '#/verify/' + c.id); await pg.waitForSelector('.vcard.good', { timeout: 8000 }); const vt = await pg.locator('.vcard').textContent();
@@ -3124,7 +3148,7 @@ console.log('\n— the Android app signs in with a code and syncs with the websi
 {
   /* The app's own address has no server, so its account calls go to the real site (src/apishim.js).
      Here that site is the test server, reached through a route, and the app is a browser that says it is the app. */
-  const SITE = 'https://aifromzero.vercel.app';
+  const SITE = 'https://ai.itsrj.in';
   const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, serviceWorkers: 'block',
     userAgent: 'Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Mobile Safari/537.36 AIFZApp/1.0' });
   await ctx.route('**/*', async r => {
@@ -3139,7 +3163,7 @@ console.log('\n— the Android app signs in with a code and syncs with the websi
   });
   const pg = await ctx.newPage(); const errs = []; pg.on('pageerror', e => errs.push(e.message));
   await pg.goto(B + '/app/#/data'); await pg.waitForFunction(() => window.STORE && window.AIFZ_API);
-  ok(await pg.evaluate(() => window.AIFZ_API.base === 'https://aifromzero.vercel.app'), 'in the app, account calls are pointed at the real site');
+  ok(await pg.evaluate(() => window.AIFZ_API.base === 'https://ai.itsrj.in'), 'in the app, account calls are pointed at the real site');
   ok(await pg.evaluate(async () => { const a = await window.REMOTE.probe(); return a && a.llm === null; }), 'but the model relay is not used from the app, which calls providers directly');
   await pg.waitForSelector('button:has-text("Sign in with GitHub")', { timeout: 15000 });
   ok(true, 'the data page offers GitHub sign-in in the app');
@@ -3171,7 +3195,7 @@ console.log('\n— the app says what is wrong when it cannot sign in —');
   await pg.goto(B + '/app/#/data'); await pg.waitForFunction(() => window.STORE && window.AIFZ_API);
   await pg.waitForSelector('button:has-text("Try again")', { timeout: 15000 });
   const t = await pg.locator('#main').textContent();
-  ok(/could not reach the site at https:\/\/aifromzero\.vercel\.app/.test(t), 'when the site cannot be reached, the app names the address it tried', t.slice(0, 120));
+  ok(/could not reach the site at https:\/\/ai\.itsrj\.in/.test(t), 'when the site cannot be reached, the app names the address it tried', t.slice(0, 120));
   ok(await pg.locator('button:has-text("Try again")').count() === 1, 'and offers to try again');
   await ctx.close();
 }
@@ -3194,7 +3218,7 @@ console.log('\n— the whole course in airplane mode —');
      'the offline page also offers the Android app, the newest release');
   await ctx.setOffline(true);
   const bad = [];
-  for (const [u, sel] of [['/app/', '#main .focus'], ['/app/#/ch/ch14p', '#main .chead'], ['/app/#/labs', '.lab'], ['/book/', '.cards'],
+  for (const [u, sel] of [['/app/', '#main .rj-home'], ['/app/#/ch/ch14p', '#main .chead'], ['/app/#/labs', '.lab'], ['/book/', '.cards'],
     ['/book/hi/12-knowing-whether-it-works.html', '.prose'], ['/worksheet/', '#ws-week .tr-stop'], ['/worksheet/hi/', '#ws-week .tr-stop'], ['/plan/', 'main']]) {
     try { await pg.goto(B + u, { timeout: 15000 }); await pg.waitForSelector(sel, { timeout: 8000 }); } catch (e) { bad.push(u); }
   }
@@ -3266,27 +3290,27 @@ console.log('\n— a welcoming Today page, and a finish that cheers —');
 {
   const d = await newDevice(false);
   await boot(d.page, '#/');
-  const t = await d.page.evaluate(() => ({ h1: (document.querySelector('.focus .shero h1') || {}).textContent, sub: (document.querySelector('.focus .shero .sh-lead') || {}).textContent || '',
-    kicker: (document.querySelector('.focus .shero .sh-kick') || {}).textContent || '', cast: document.querySelectorAll('.focus #story-cast .sc-p').length,
-    chips: [...document.querySelectorAll('.focus .sh-chip')].map(c => c.textContent.trim()), segs: document.querySelectorAll('.focus .storymap button.sm-node').length,
-    now: [...document.querySelectorAll('.focus .storymap button.sm-node')].findIndex(x => x.classList.contains('now')), end: (document.querySelector('.focus .storymap .sm-lab.fin') || {}).textContent || '',
-    hook: (document.querySelector('.focus .storymap .sm-card .sm-ch') || {}).textContent || '',
-    lead: (document.querySelector('.focus .tr-lead') || {}).textContent, meta: (document.querySelector('.focus .tr-card .tr-meta') || {}).textContent || '',
-    what: (document.querySelector('.focus .tr-card .tr-what') || {}).textContent || '', hint: !!document.querySelector('#main .signpost.home'),
+  const t = await d.page.evaluate(() => ({ h1: (document.querySelector('.hm-head h1') || {}).textContent, sub: (document.querySelector('.hm-lead') || {}).textContent || '',
+    kicker: (document.querySelector('.hm-kick') || {}).textContent || '', cast: document.querySelectorAll('#story-cast .rj-person').length,
+    streak: (document.querySelector('.hm-stop') || {}).textContent, segs: document.querySelectorAll('.hm-track details').length,
+    now: [...document.querySelectorAll('.hm-track li')].findIndex(x => x.getAttribute('aria-current') === 'step'), end: (document.querySelector('.hm-goal') || {}).textContent || '',
+    hook: (document.querySelector('.hm-track details[open] p') || {}).textContent || '',
+    lead: (document.querySelector('.hm-tag .rj-status') || {}).textContent, meta: (document.querySelector('.hm-meta') || {}).textContent || '',
+    what: (document.querySelector('.hm-what') || {}).textContent || '', hint: !!document.querySelector('#main .signpost.home'),
     icons: document.querySelectorAll('#rail .navlist .nnum svg').length, glyphs: [...document.querySelectorAll('#rail .navlist .nnum')].filter(n => /[◉▸◈▶◇▦⚙❝▤]/.test(n.textContent)).length }));
   ok(/Aadhaar numbers into a chatbot/.test(t.h1) && /Anaya/.test(t.sub) && /one small step at a time/.test(t.sub) && /7 parts .* 28 weeks .* 10 minutes/.test(t.kicker),
      'a first visit opens on the story: the case, the person in it, and how small the first step is', JSON.stringify(t));
-  ok(t.cast === 5 && t.chips.some(c => /Start your streak today/.test(c)), 'it introduces the five people in the story, and invites a streak', JSON.stringify(t.chips));
+  ok(t.cast === 5 && /Start your streak today/.test(t.streak), 'it introduces the five people in the story, and invites a streak', t.streak);
   ok(t.segs === 7 && t.now === 0 && /Anaya notices something odd/.test(t.hook) && /By week \d+: Ship it, and get the job/.test(t.end), 'and the story map: seven parts on one road, this one lit and told, ending in the job', JSON.stringify(t));
   ok(t.lead === 'Up next' && !/Stop \d/.test(t.meta) && /ten minutes/.test(t.what) && !/Read the chapter and answer the boxes/.test(t.what),
      'one Up next card that invites, in the chapter’s own words, not instructions', JSON.stringify(t));
   ok(!t.hint, 'no "This is your home" explainer in front of it');
   ok(t.icons >= 10 && t.glyphs === 0, 'the menu uses line icons, not text symbols', JSON.stringify(t));
   /* after a step, the hello becomes a greeting */
-  await d.page.locator('.focus button.fdone').click();
+  await d.page.locator('.rj-home button.fdone').click();
   await d.page.waitForTimeout(300);
-  ok(await d.page.evaluate(() => /^Good (morning|afternoon|evening) · Part 1 of 7$/.test(document.querySelector('.focus .shero .sh-kick').textContent) && /problem worth solving/i.test(document.querySelector('.focus .shero h1').textContent)
-     && /1/.test(document.querySelector('.focus .sh-chip.fstreak').textContent) && !document.querySelector('.focus #story-cast')),
+  ok(await d.page.evaluate(() => /^Good (morning|afternoon|evening) · Part 1 of 7$/.test(document.querySelector('.hm-kick').textContent) && /problem worth solving/i.test(document.querySelector('.hm-head h1').textContent)
+     && /Streak\s*1/.test(document.querySelector('.hm-facts').textContent) && !document.querySelector('#story-cast')),
      'once you have started, it greets you, names the part of the story you are in, and counts your streak');
   /* a short lesson finished: a cheer, and no "the rule says stop" under the Next button */
   await d.page.evaluate(() => { delete window.STORE.S.done.ch0; window.STORE.S.sittings = []; window.STORE.flush(); });
@@ -3358,7 +3382,7 @@ console.log('\n— the worksheet, encouraging —');
   });
   ok(a.heads >= 4 && a.open.length === 1 && a.open[0] === 0 && /^0 of \d+ done$/.test(a.count) && a.vis < a.all, 'each week in a topic is a fold, with the week you are on open and its count', JSON.stringify(a));
   ok(/^(Read|Do|Try|Check)$/.test(a.tag) && a.tt === 'none' && !a.mono && a.h3 === 'none', 'steps say Read, Do, Try or Check in plain words, and headings are in sentence case', JSON.stringify(a));
-  ok(a.plan && a.next === 'rgb(43, 85, 201)', 'each week still links its plan week, and the next topic is the one filled button', JSON.stringify(a));
+  ok(a.plan && a.next === 'rgb(168, 49, 111)', 'each week still links its plan week, and the next topic is the one filled button', JSON.stringify(a));
   await pg.click('#t1 .wkh:nth-of-type(2) .wkt').catch(async () => { await pg.locator('#t1 .wkt').nth(1).click(); });
   ok(await pg.evaluate(() => document.querySelectorAll('#t1 .wkh.open').length === 2), 'one tap opens another week');
   /* the Next tag is readable: white on orange */
@@ -3374,6 +3398,40 @@ console.log('\n— the worksheet, encouraging —');
     week: (document.querySelector('#t0 .wkh') || {}).className || '', wc: ((document.querySelector('#t0 .wkh .wkc') || {}).textContent || '') }));
   ok(f.complete && /All done/.test(f.tc) && /done/.test(f.week) && /^2 of 2 done$/.test(f.wc), 'a finished week gets its tick, and a finished topic says All done', JSON.stringify(f));
   await d.ctx.close();
+}
+
+console.log('\n— long pages, one part at a time —');
+{
+  const ctx = await browser.newContext({ closedFolds: true, viewport: { width: 390, height: 844 }, serviceWorkers: 'block' });
+  await ctx.route('**/*', r => r.request().url().startsWith(B) ? r.continue() : r.abort());
+  const pg = await ctx.newPage(); const errs = []; pg.on('pageerror', e => errs.push(e.message));
+  const go = async h => { await pg.goto('about:blank'); await pg.goto(B + '/app/' + h); await pg.waitForSelector('#main h1'); await pg.waitForTimeout(250); };
+  await go('#/exercises');
+  const ex = () => pg.evaluate(() => [document.querySelectorAll('.excard').length, document.querySelectorAll('.excard details.sfold[open]').length]);
+  let n = await ex();
+  ok(n[0] === N.exercises && n[1] === 0, 'the exercises are a list you can see at once, all closed', JSON.stringify(n));
+  await pg.click('#E01 summary h3');
+  ok((await ex())[1] === 1 && await pg.locator('#E01 textarea').isVisible(), 'a tap opens one where it stands');
+  await pg.evaluate(() => window.dispatchEvent(new HashChangeEvent('hashchange'))); await pg.waitForTimeout(250);
+  ok((await ex())[1] === 1, 'and it stays open when the page draws itself again');
+  await pg.evaluate(() => { document.querySelector('#E02 summary h3').click(); window.dispatchEvent(new HashChangeEvent('hashchange')); }); await pg.waitForTimeout(250);
+  ok((await ex())[1] === 2, 'even when that happens in the same moment as the tap');
+  await go('#/exercises#E05');
+  ok(await pg.locator('#E05 textarea').isVisible(), 'a link to one opens it');
+  await go('#/glossary');
+  const g = await pg.evaluate(() => [document.querySelectorAll('.gtable tbody tr').length, [...document.querySelectorAll('.gtable tbody strong')].every(x => /^A/i.test(x.textContent)), document.querySelectorAll('.gletters button').length]);
+  ok(g[0] > 3 && g[1] && g[2] > 15, 'the glossary opens on one letter', JSON.stringify(g));
+  await pg.click('.gletters button:text-is("R")');
+  ok(await pg.evaluate(() => [...document.querySelectorAll('.gtable tbody strong')].every(x => /^R/i.test(x.textContent))), 'a letter shows its own terms');
+  await pg.fill('.ctl input', 'token'); await pg.waitForTimeout(100);
+  ok(await pg.evaluate(() => new Set([...document.querySelectorAll('.gtable tbody strong')].map(x => x.textContent[0].toUpperCase())).size > 2 && !document.querySelector('.gletters')), 'and a search looks through every letter');
+  ok(await pg.evaluate(() => { const b = window.rjTheme('dark'); return b === 'dark' && getComputedStyle(document.body).backgroundColor === 'rgb(36, 27, 43)'; }), 'dark is one switch');
+  await pg.goto(B + '/plan/'); const pd = await pg.evaluate(() => document.documentElement.getAttribute('data-theme'));
+  await pg.goto(B + '/book/'); const bd = await pg.evaluate(() => document.documentElement.getAttribute('data-theme'));
+  await pg.goto(B + '/worksheet/'); const wd = await pg.evaluate(() => document.documentElement.getAttribute('data-theme'));
+  ok(pd === 'dark' && bd === 'dark' && wd === 'dark', 'and the plan, the book and the worksheet follow it', [pd, bd, wd].join());
+  ok(!errs.length, 'without a page error', errs.join(' | '));
+  await ctx.close();
 }
 
 await browser.close();

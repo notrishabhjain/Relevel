@@ -161,22 +161,25 @@ function page(){
       body.appendChild(h('p',{},[h('button',{class:'sm',type:'button',onclick:()=>{ window.AIFZAndroid.download(window.__AIFZ_TOKEN,JSON.stringify(these.map(x=>({url:x.url,name:x.name}))));
         msg.textContent=' '+T('Downloading in the background. Stay on Wi-Fi for a few minutes.'); }},T('Download week {w} for offline').replace('{w}',week)),msg]));
     }
-    const ul=h('ol',{class:'qlist'}); let wk=null;
-    const draw=()=>{ ul.innerHTML=''; wk=null;
-      q.forEach(x=>{ if(x.week!==wk){ wk=x.week; ul.appendChild(h('li',{class:'qwk'},T('Week')+' '+wk)); }
+    /* one fold a week: the week you are in is open */
+    const ulAll=h('div',{class:'qlist'}), seen={}; let ul=null, wk=null;
+    const draw=()=>{ ulAll.innerHTML=''; wk=null; const now=(q.find(x=>x.id===(at>=0&&list[at]?list[at].id:resume.id))||{}).week;
+      q.forEach(x=>{ if(x.week!==wk){ wk=x.week; const w0=wk, inWeek=q.filter(y=>y.week===w0), rec=inWeek.filter(y=>y.ok).length;
+          ul=h('ol'); const d=h('details',{class:'qweek'},[h('summary',{},[h('span',{class:'qwk'},T('Week')+' '+wk),h('span',{class:'dim small'},T('{n} of {t} parts recorded').replace('{n}',rec).replace('{t}',inWeek.length))]),ul]);
+          d.open=w0 in seen?seen[w0]:w0===now; d.firstElementChild.addEventListener('click',()=>{ seen[w0]=!d.open; }); d.addEventListener('toggle',()=>{ if(d.isConnected) seen[w0]=d.open; }); ulAll.appendChild(d); }
         const on=at>=0&&list[at]&&list[at].id===x.id;
         ul.appendChild(h('li',{class:'qrow'+(on?' on':'')+(x.ok?'':' off')},x.ok
           ?h('button',{type:'button',onclick:()=>{ start(x.id); draw(); }},[h('span',{class:'qic','aria-hidden':'true'},on&&playing()?'⏸':'▶'),h('span',{},x.title),h('span',{class:'dim small'},Math.max(1,Math.round(x.dur/60))+' min')])
           :h('div',{},[h('span',{class:'qic'},'·'),h('span',{},x.title),h('span',{class:'dim small'},T('not recorded yet'))]))); });
     };
     onChange=()=>{ if(w.isConnected) draw(); };
-    draw(); body.appendChild(ul);
+    draw(); body.appendChild(ulAll);
   });
   return w;
 }
 /* a Listen button for one chapter: it opens the player at that part */
 function button(id){
-  const b=h('button',{type:'button',class:'sm qhear',hidden:'hidden'},'🎧 '+T('Listen to this chapter'));
+  const b=h('button',{type:'button',class:'sm qhear',hidden:'hidden'},T('Listen to this chapter'));
   load().then(()=>{ const x=queue().find(q=>q.id===id); if(x&&x.ok){ b.hidden=false; b.addEventListener('click',()=>start(id)); } });
   return b;
 }

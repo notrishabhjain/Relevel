@@ -316,7 +316,7 @@ function qSlot(id){
       slot.appendChild(h('div',{class:'qdone'},[
         h('div',{class:'qmeta'},[
           h('span',{class:'pill '+(a.k?'ok':'red'),text:a.k?'answered · correct':'answered · missed'}),
-          h('span',{class:'dim',style:'font-size:.75rem',text:relTime(a.t)})]),
+          h('span',{class:'dim',style:'font-size:var(--rj-t-s)',text:relTime(a.t)})]),
         h('div',{class:'qstem qsm',html:it.stem}),
         h('div',{class:'why'},[h('span',{class:'lbl',text:it.type==='judge'?'Model answer':'Why'}),
           h('p',{html:it.type==='judge'?it.ans:(it.why||'')})]),
