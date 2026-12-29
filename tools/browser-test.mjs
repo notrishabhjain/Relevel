@@ -727,7 +727,7 @@ ok(!top.includes('#/glossary'), 'the drawer is closed until asked for');
 
 console.log('\n— the sidebar is grouped by what you are doing —');
 {
-  const order = await nav.page.evaluate(() => [...document.querySelectorAll('#rail .railsec > h2')].map(h => h.textContent.trim()));
+  const order = await nav.page.evaluate(() => [...document.querySelectorAll('#rail .railsec > .railh')].map(h => h.textContent.trim()));
   ok(order.join(' | ') === 'Learn | Practise | Other formats', 'three short groups: learn, practise, other formats', order.join(' | '));
   /* Dec 2026 UX audit: the chapter list lives on the course page, not in a second copy in the sidebar */
   ok(await nav.page.evaluate(() => !document.querySelector('#rail .railchs') && !document.querySelector('#rail .railpart') && !document.querySelector('#rail button.railall')),
