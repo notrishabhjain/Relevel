@@ -3799,7 +3799,7 @@ body.rj-on .brand .bar i{border-radius:inherit;background:var(--rj-accent)}
 body.rj-on .brand .pct{font:400 var(--rj-t-s)/1.4 var(--rj-font);letter-spacing:0;color:var(--rj-muted)}
 body.rj-on .rail :is(.railnewpill,.railfocus,.railrw),body.rj-on .rail .navlist a,body.rj-on .rail .railtog{display:flex;align-items:center;gap:var(--rj-s3);min-height:var(--rj-tap);margin:0;padding:var(--rj-s2) var(--rj-s4);border:0;border-radius:var(--rj-r-m);background:none;color:var(--rj-muted);font:550 var(--rj-t-m)/1.3 var(--rj-font);letter-spacing:-.011em;text-transform:none}
 body.rj-on .rail :is(.railnewpill,.railfocus,.railrw),body.rj-on .rail .navlist :is(li,a,a span),body.rj-on .rail .railtog,body.rj-on .rail .railtheme,body.rj-on .rail .railtheme span{font-size:var(--rj-t-m)!important}
-body.rj-on :is(.crumb,.kbd,.srchtx,.lgo,.pct),body.rj-on .rail :is(h2,h3){font-size:var(--rj-t-s)!important}
+body.rj-on :is(.crumb,.kbd,.srchtx,.lgo,.pct),body.rj-on .rail :is(.railh,.railgrp){font-size:var(--rj-t-s)!important}
 body.rj-on .rail :is(.railnewpill,.railfocus,.railrw):hover,body.rj-on .rail .navlist a:hover,body.rj-on .rail .railtog:hover{background:var(--rj-surface-2);color:var(--rj-text)}
 body.rj-on .rail .navlist a.on{background:var(--rj-accent-soft);color:var(--rj-accent)}
 body.rj-on .rail .navlist{display:grid;gap:var(--rj-s1);padding:0}
@@ -3859,7 +3859,6 @@ body.rj-on .main{padding-bottom:0}
 .hm-five{white-space:nowrap}
 .hm-act .rj-btn{padding-inline:var(--rj-s4)}
 .hm-act .rj-btn--primary,.hm-act .fopen+.fdone{grid-column:1/-1}
-.hm-meta::first-letter{text-transform:uppercase}
 .hm-ic{display:inline-grid}
 .rj-home .hm-warm{margin-top:var(--rj-s2)}
 .hm-undo{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:var(--rj-s2) var(--rj-s4)}
@@ -64373,6 +64372,7 @@ function sittingGuard(){
 let homeTab='story', homeSel=null, homeUndo=null;
 const homeIcon=(n,cls)=>window.FIGS&&window.FIGS.iconSvg?window.FIGS.iconSvg(n,'rj-icon'+(cls?' '+cls:'')):'';
 const homeFill=(t,o)=>String(t).replace(/\{(\w+)\}/g,(_,k)=>o[k]);
+const homeCap=x=>x.charAt(0).toUpperCase()+x.slice(1);
 const homeLocal=u=>u.replace(/^\/app\/(#\/)/,'$1');
 
 /* tabs as the system describes them: one stop for Tab, arrows wrap, Home and End */
@@ -64425,7 +64425,7 @@ function homeNext(R,nx,redraw){
   function fill(){
     const s=stops[sel], inf=trailInfo(s.st), now=sel===first; panel.innerHTML='';
     panel.appendChild(h('div',{class:'hm-tag'},[h('span',{class:'rj-status'+(s.done?' rj-status--ok':''),text:s.done?L.doneTag:now?L.upNext:L.later}),
-      h('p',{class:'rj-small hm-meta',text:(L.kinds[s.kind]===s.title?'':L.kinds[s.kind])+(s.mins?(L.kinds[s.kind]===s.title?'':' \u00b7 ')+homeFill(T('about {n}'),{n:s.mins>=90?Math.round(s.mins/30)/2+' '+L.h:s.mins+' '+L.min}):'')})]));
+      h('p',{class:'rj-small hm-meta',text:homeCap((L.kinds[s.kind]===s.title?'':L.kinds[s.kind])+(s.mins?(L.kinds[s.kind]===s.title?'':' \u00b7 ')+homeFill(T('about {n}'),{n:s.mins>=90?Math.round(s.mins/30)/2+' '+L.h:s.mins+' '+L.min}):''))})]));
     panel.appendChild(h('h2',{text:s.title}));
     if(inf.blurb||s.what) panel.appendChild(h('p',{class:'hm-what',html:inf.blurb||s.what}));
     const act=h('div',{class:'hm-act'});

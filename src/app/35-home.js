@@ -6,6 +6,7 @@
 let homeTab='story', homeSel=null, homeUndo=null;
 const homeIcon=(n,cls)=>window.FIGS&&window.FIGS.iconSvg?window.FIGS.iconSvg(n,'rj-icon'+(cls?' '+cls:'')):'';
 const homeFill=(t,o)=>String(t).replace(/\{(\w+)\}/g,(_,k)=>o[k]);
+const homeCap=x=>x.charAt(0).toUpperCase()+x.slice(1);
 const homeLocal=u=>u.replace(/^\/app\/(#\/)/,'$1');
 
 /* tabs as the system describes them: one stop for Tab, arrows wrap, Home and End */
@@ -58,7 +59,7 @@ function homeNext(R,nx,redraw){
   function fill(){
     const s=stops[sel], inf=trailInfo(s.st), now=sel===first; panel.innerHTML='';
     panel.appendChild(h('div',{class:'hm-tag'},[h('span',{class:'rj-status'+(s.done?' rj-status--ok':''),text:s.done?L.doneTag:now?L.upNext:L.later}),
-      h('p',{class:'rj-small hm-meta',text:(L.kinds[s.kind]===s.title?'':L.kinds[s.kind])+(s.mins?(L.kinds[s.kind]===s.title?'':' \u00b7 ')+homeFill(T('about {n}'),{n:s.mins>=90?Math.round(s.mins/30)/2+' '+L.h:s.mins+' '+L.min}):'')})]));
+      h('p',{class:'rj-small hm-meta',text:homeCap((L.kinds[s.kind]===s.title?'':L.kinds[s.kind])+(s.mins?(L.kinds[s.kind]===s.title?'':' \u00b7 ')+homeFill(T('about {n}'),{n:s.mins>=90?Math.round(s.mins/30)/2+' '+L.h:s.mins+' '+L.min}):''))})]));
     panel.appendChild(h('h2',{text:s.title}));
     if(inf.blurb||s.what) panel.appendChild(h('p',{class:'hm-what',html:inf.blurb||s.what}));
     const act=h('div',{class:'hm-act'});
