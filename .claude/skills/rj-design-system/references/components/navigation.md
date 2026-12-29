@@ -247,16 +247,18 @@ Options: lang and hreflang: So a screen reader changes its voice; `dir="rtl"`: O
 Keys: Up and Down: through the languages; Enter: changes it; Escape: closes.
 iPhone: The language setting of the app. Android: Per-app language settings.
 
-## Reading settings (JS)
-Lets people make text larger, wider or calmer. It is kept in their browser and used on every page.
+## Look and reading settings (JS)
+Lets people choose the colour, the text size and the spacing, and make text calmer to read. It is kept in their browser and used on every page.
 ```html
-<form class="rj-stack rj-prefs"><fieldset class="rj-field"><legend>Size of the text</legend><div class="rj-options"><label><input type="radio" name="pf" value="" data-pref="text" checked>Normal</label><label><input type="radio" name="pf" value="l" data-pref="text">Large</label><label><input type="radio" name="pf" value="xl" data-pref="text">Largest</label></div></fieldset>
+<form class="rj-stack rj-prefs"><fieldset class="rj-field"><legend>Colour</legend><div class="rj-options"><label><input type="radio" name="pc" value="" data-pref="colour" checked><i class="rj-dot-plum"></i>Plum</label><label><input type="radio" name="pc" value="indigo" data-pref="colour"><i class="rj-dot-indigo"></i>Indigo</label><label><input type="radio" name="pc" value="blue" data-pref="colour"><i class="rj-dot-blue"></i>Blue</label><label><input type="radio" name="pc" value="teal" data-pref="colour"><i class="rj-dot-teal"></i>Teal</label><label><input type="radio" name="pc" value="green" data-pref="colour"><i class="rj-dot-green"></i>Green</label><label><input type="radio" name="pc" value="graphite" data-pref="colour"><i class="rj-dot-graphite"></i>Graphite</label></div></fieldset>
+<fieldset class="rj-field"><legend>Text size</legend><div class="rj-options"><label><input type="radio" name="pf" value="small" data-pref="text">Small</label><label><input type="radio" name="pf" value="" data-pref="text" checked>Medium</label><label><input type="radio" name="pf" value="large" data-pref="text">Large</label><label><input type="radio" name="pf" value="xlarge" data-pref="text">Extra large</label></div></fieldset>
+<fieldset class="rj-field"><legend>Spacing</legend><div class="rj-options"><label><input type="radio" name="ps" value="" data-pref="space" checked>Compact</label><label><input type="radio" name="ps" value="roomy" data-pref="space">Roomy</label></div></fieldset>
 <label class="rj-switch"><span>More space between letters and lines</span><input type="checkbox" role="switch" value="wide" data-pref="spacing"></label><label class="rj-switch"><span>Stronger contrast</span><input type="checkbox" role="switch" value="more" data-pref="contrast"></label><label class="rj-switch"><span>Underline every link</span><input type="checkbox" role="switch" value="line" data-pref="links"></label><label class="rj-switch"><span>No movement</span><input type="checkbox" role="switch" value="off" data-pref="motion"></label>
 <button class="rj-btn" type="button" data-reset>Back to the usual look</button></form>
 ```
-Use it for: Public services and anything read for a long time. Put it in a sheet behind a visible word, “Display”.
+Use it for: Every app and tool: one page of the settings, called “Look”. Public services and anything read for a long time. Put it in a sheet behind a visible word, “Display”.
 Not: Instead of a page that is readable from the start. A widget from another company laid over the page.
-Options: `data-pref`: `text`, `spacing`, `contrast`, `links` or `motion`; `data-text, data-contrast…`: Set on `<html>`; the styles do the rest.
+Options: `data-pref`: `colour`, `text`, `space`, `spacing`, `contrast`, `links` or `motion`. The usual choice has an empty value; `data-colour, data-text…`: Set on `<html>`; `look.css` and the styles do the rest; RJ.look(): Reads or changes the choice from code.
 Keys: Arrow keys: between the sizes; Space: turns a switch.
 iPhone: Dynamic Type and the system settings. Android: Font size and the system settings.
 

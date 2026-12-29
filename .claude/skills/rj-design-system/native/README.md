@@ -8,4 +8,6 @@ Tokens are generated from `assets/tokens.css`; the kits are written by hand and 
 | iPhone | Syntax only | Compiling in Xcode |
 | Flutter | Syntax only | Compiling |
 
+**The look people choose** (colour, text size, spacing): Android has it built in (`RjLook.kt`). The other three kits still come in plum at one size; the values for them are in `look.json`.
+
 Build each one once in your project before you rely on it. Inter is not included as an app font: the files in `assets/fonts` are for the web. Get the app files from rsms.me/inter.

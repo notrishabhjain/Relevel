@@ -44,8 +44,9 @@ Don't shrink the website into an app. No hero, no floating web bar, no footer, n
 - A task longer than a minute gets the full screen, with Cancel and a named button such as "Send".
 
 ## Type and colour
-- Body 17, small 15, nothing smaller except the platform's own tab labels. Titles 22, 26 and 32.
+- Body 16, small 14 at the usual size; Small, Large and Extra large in the settings (`RjText`). Nothing smaller except the platform's own tab labels. Titles 22, 26 and 32.
 - **Follow the phone's text size** all the way up. At large sizes rows stack, buttons go full width, and nothing is cut off.
+- The look is the person's: colour, text size, spacing, light or dark, on a "Look" page in the settings, applied before the first frame. The values are in `native/look.json`; on Android pass them to `RjTheme(palette, text, fit)`, and take gaps from `LocalRjFit`. A widget and notifications take the colour too.
 - Follow the phone's light or dark setting by default, with a choice in settings. This differs from the web version, which starts light.
 - Android's dynamic colour stays off: here a colour has a meaning. The app icon does offer a single-colour version.
 - Glass comes from the system on iPhone. Don't paint bars, and don't put glass on content.
@@ -80,7 +81,7 @@ Don't shrink the website into an app. No hero, no floating web bar, no footer, n
 - Keyboard, trackpad and pen work: focus shows, shortcuts exist, a right click opens the menu.
 
 ## Outside the app
-- **Icon:** one simple white shape on the plum gradient, no words, in layers, with dark and single-colour versions.
+- **Icon:** one simple white shape on the plum gradient, whatever theme somebody chose, no words, in layers, with dark and single-colour versions.
 - **Widget:** one fact and one tap, readable in a second: "Drill, due Friday". It opens that loan. Never a small copy of the app.
 - **Live progress** on the lock screen only for something that is happening now and ends today.
 - **First start:** straight to something useful. At most three short screens, each can be skipped, and tips appear where they are needed.

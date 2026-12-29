@@ -13,7 +13,7 @@ Values live in `assets/tokens.css`. This file says how to use them.
 | `--rj-line`, `--rj-field` | #DFDAE3, #857C90 | #4A3B55, #9A89A8 | Divider; edge of a field (3:1) |
 | `--rj-ok`, `--rj-warn`, `--rj-bad` + `-soft` | green, amber, red | lighter | States, with a word and a shape |
 
-**Amount.** Most of a screen is page, surface and text. Accent appears on the one main action, links and the chosen item. If three things are plum, two are wrong.
+**Amount.** Most of a screen is page, surface and text. Accent appears on the one main action, links and the chosen item. If three things are in the accent, two are wrong.
 
 **Categories.** `rj-hue-rose`, `-vermilion`, `-bronze`, `-green`, `-blue`, `-indigo`. Give one to each project, team or product line and keep it everywhere.
 The class sets `--rj-h1`/`--rj-h2` (gradient under white text), `--rj-hue` (text on a surface) and `--rj-hue-soft` (fill). On `<body>` it recolours the accent of
@@ -32,14 +32,16 @@ Inter, one family (bundled, SIL Open Font License). Hierarchy comes from size an
 | `--rj-t-2xl` | 26 to 34px | Title of a view, large figures |
 | `--rj-t-xl` | 22 to 24px | Card group, dialog title |
 | `--rj-t-l` | 18 to 20px | Lead, card title |
-| `--rj-t-m` | 17px | Body |
-| `--rj-t-s` | 15px | Labels, hints, captions. The smallest text there is |
+| `--rj-t-m` | 16px | Body |
+| `--rj-t-s` | 14px | Labels, hints, captions. The smallest text there is |
+
+Body and small are at the size Medium, where every app starts. The headings are at Large; at Medium they are 6% smaller.
 
 Headings 650 to 700, tight: letter-spacing -.02em to -.036em and line-height 1.04 to 1.2 as size grows. Body 1.5. Reading width 62 to 68 characters.
 Headings go down one level at a time; the size is a class, the level is the structure. Figures that line up use `rj-num`.
 
 ## Space
-Steps of 4px: 4, 8, 12, 16, 20, 24, 32, 40, 48, 56, 80 (`--rj-s1` … `--rj-s20`). Closer means related.
+Write the token, never the number: `--rj-s1` … `--rj-s20`. Roomy is 4, 8, 12, 16, 20, 24, 32, 40, 48, 56, 80; compact, where every app starts, is 4, 6, 8, 12, 14, 16, 24, 28, 36, 40, 56. Closer means related. The numbers below are for roomy.
 - 4 to 8 inside a control or between a title and its line; 12 to 16 between items of a group; 24 to 40 between groups; 32 to 56 above and below a section.
 - Card padding 20 to 28. Page width 1120px with a gutter of 16 to 32.
 - Equal things get equal space. If a gap looks wrong, fix the grouping before the number.
@@ -96,13 +98,13 @@ The goal is WCAG 2.2, level AA. The checks in this package measure what a machin
 | What | How it is kept |
 |---|---|
 | Contrast | 4.5:1 for all text, 3:1 for edges of fields and for icons that carry meaning |
-| Touch | 44px or more for everything that can be pressed; 8px between neighbours |
+| Touch | 44px or more under a finger; 36px is enough with a mouse in a wide window; 8px between neighbours |
 | Keyboard | Everything works without a mouse; the focus ring is always visible, 3px |
 | Screen reader | Real elements first, then `aria-`. Changes are announced once, politely |
 | Not by colour alone | A state is a word, a shape and a colour |
 | Zoom | 200% without loss, 400% in one column |
 | Movement | None when people ask for less |
-| Reading | 15px at least, 1.5 line height, up to 68 characters in a line |
+| Reading | 14px at the usual size, 13px only when somebody picks Small, 1.5 line height, up to 68 characters in a line |
 
 Before a release: go through the main task with the keyboard only, once with a screen reader, once at 200%, and once with somebody who has never seen it.
 
@@ -110,8 +112,23 @@ Before a release: go through the main task with the keyboard only, once with a s
 Set `lang` on `<html>` and, for a passage in another language, on the passage. Spacing uses start and end, so `dir="rtl"` turns the whole layout; arrows turn with it, clocks and ticks do not.
 Indian scripts, Arabic, Hebrew, Chinese, Japanese and Korean use the font of the device, with more line height where the script needs it. Leave a third more room than English needs. Never put words in a picture.
 
+## The look people choose
+Load `look.css` after `tokens.css`. It has three choices, set on `<html>`; light and dark stay `data-theme`.
+| Attribute | Values | Without it |
+|---|---|---|
+| `data-colour` | `indigo`, `blue`, `teal`, `green`, `graphite` | plum |
+| `data-text` | `small` 15 and 13px, `large` 17 and 15px, `xlarge` 20 and 17.5px | medium, 16 and 14px |
+| `data-space` | `roomy` | compact |
+
+- The part "Look and reading settings" (`prefs`) is the finished settings page; `ui.js` keeps the choice and sets it on every page. `RJ.look()` reads it, `RJ.look({ colour: 'teal' })` sets it.
+- Keep it on the device, not in the account: a phone and a desk screen want different sizes. Set it before the first paint, with the small script in the page frame.
+- A theme changes the page, the surfaces, the text, the lines and the accent. States, hues, charts and the app icon stay, because they mean something.
+- Large with roomy is the look of version 3.1. Without `look.css` the page has that look and no choices.
+- Check a page in the look that needs most room as well: `check-ui.mjs --look teal,xlarge,roomy <address>`.
+- Another theme: one line in `THEMES` in `scripts/build-look.mjs`, then `build-all`. It is measured for contrast in light and dark, and the build stops if a pair cannot be read.
+
 ## Your own colour
-One colour in, a full set out, light and dark: `node scripts/make-theme.mjs "#0B6E4F" > brand.css`, loaded after `tokens.css`. Each pair of text and ground is measured, and the colour is moved until it can be read. Green, amber and red for states stay as they are.
+One colour in, a full set out, light and dark: `node scripts/make-theme.mjs "#0B6E4F" > brand.css`, loaded after `tokens.css`. It takes the place of plum as the usual colour, so name that choice after your product. Each pair of text and ground is measured, and the colour is moved until it can be read. Green, amber and red for states stay as they are.
 Change values only through the tokens, never in a part. Then every new version of the system can be taken as it is.
 
 ## Every value

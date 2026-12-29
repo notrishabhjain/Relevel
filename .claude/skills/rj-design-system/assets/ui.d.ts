@@ -1,6 +1,10 @@
 /** RJ design system. In a browser all of these also hang on `window.RJ`. On a server they do nothing. */
 export interface ToastAction { label: string; run: () => void }
 export interface TourStep { /** a selector */ at: string; text: string }
+export interface Look {
+  colour: '' | 'indigo' | 'blue' | 'teal' | 'green' | 'graphite'; text: '' | 'small' | 'large' | 'xlarge'; space: '' | 'roomy';
+  spacing: '' | 'wide'; contrast: '' | 'more'; links: '' | 'line'; motion: '' | 'off';
+}
 export interface RJ {
   /** Wires up every part inside `element`, or in the whole page. Safe to call again. */
   init(element?: Element): void;
@@ -17,10 +21,12 @@ export interface RJ {
   tour(steps: TourStep[]): void;
   /** Tells a screen reader something that can only be seen. */
   say(text: string): void;
+  /** What the person chose, and with an argument a new choice. An empty string is the usual look: plum, medium, compact. Needs look.css. */
+  look(change?: Partial<Look>): Look;
 }
 declare const rj: RJ;
 export default rj;
-export const init: RJ['init'], watch: RJ['watch'], toast: RJ['toast'], fieldError: RJ['fieldError'], clearError: RJ['clearError'], show: RJ['show'], tour: RJ['tour'], say: RJ['say'];
+export const init: RJ['init'], watch: RJ['watch'], toast: RJ['toast'], fieldError: RJ['fieldError'], clearError: RJ['clearError'], show: RJ['show'], tour: RJ['tour'], say: RJ['say'], look: RJ['look'];
 
 /** What the parts tell your code: `element.addEventListener('rj-sort', (e) => e.detail.column)`. All of them bubble. */
 export interface RJEvents {

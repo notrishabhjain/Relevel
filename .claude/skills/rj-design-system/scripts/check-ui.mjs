@@ -2,7 +2,7 @@
 // Opens real pages and checks them against the design system, in every state a visitor can reach:
 // menu open, each tab, popover, fold and dialog; phone, tablet and desktop; light and dark.
 //   node check-ui.mjs http://localhost:3000/ http://localhost:3000/settings
-//   options: --widths 390,820,1280   --themes light,dark   --shots <folder>
+//   options: --widths 390,820,1280   --themes light,dark   --shots <folder>   --look teal,xlarge,roomy
 // Needs Playwright (npm i -D playwright). Prints "ok" or one line per problem, and then exits 1.
 import { createRequire } from 'node:module';
 import { join } from 'node:path';
@@ -12,12 +12,14 @@ let chromium;
 for (const from of [join(process.cwd(), 'x.js'), import.meta.url]) { try { ({ chromium } = createRequire(from)('playwright')); break; } catch { /* try the next place */ } }
 if (!chromium) { console.error('Playwright is missing: npm i -D playwright && npx playwright install chromium'); process.exit(2); }
 const args = process.argv.slice(2), opt = (n, d) => { const i = args.indexOf('--' + n); return i < 0 ? d : args.splice(i, 2)[1]; };
-const widths = opt('widths', '390,820,1280').split(',').map(Number), themes = opt('themes', 'light,dark').split(','), shots = opt('shots', '');
+const widths = opt('widths', '390,820,1280').split(',').map(Number), themes = opt('themes', 'light,dark').split(','), shots = opt('shots', ''), choice = opt('look', '').split(',');
 if (!args.length) { console.error('Give at least one address.'); process.exit(2); }
 if (shots) mkdirSync(shots, { recursive: true });
 
 /* runs in the page: what is on screen now */
 const inspect = () => {
+  /* 44px under a finger; with a mouse on a wide window the compact look goes down to the token */
+  const tap = Math.min(44, innerWidth >= 860 && matchMedia('(pointer:fine)').matches ? parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--rj-tap')) || 44 : 44) - .5;
   const out = [], W = document.documentElement.clientWidth, H = innerHeight, say = (k, m) => out.push(k + ': ' + m);
   const text = (e) => (e.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 36), tag = (e) => e.tagName.toLowerCase() + (typeof e.className === 'string' && e.className ? '.' + e.className.trim().split(/\s+/)[0] : '');
   const modal = document.querySelector('dialog:modal'), over = modal || document.querySelector('.rj-pop:not([hidden])') || document.querySelector('.rj-nav.is-open'), scope = over || document.body;
@@ -35,7 +37,7 @@ const inspect = () => {
     if (!name(e)) say('no name', tag(e));
     if (e.matches('input,select,textarea') && !name(e)) say('no label', e.id || tag(e));
     const inline = e.matches('a') && getComputedStyle(e).display === 'inline', box = e.closest('label') || e, r = box.getBoundingClientRect(), after = getComputedStyle(e, '::after');
-    if (!inline && !e.closest('[inert]') && !(after.position === 'absolute' && (after.inset === '0px' || parseFloat(after.height) >= 43.5)) && r.height < 43.5) say('small target', `${Math.round(r.height)}px high ${tag(e)} "${name(e).slice(0, 30)}"`);
+    if (!inline && !e.closest('[inert]') && !(after.position === 'absolute' && (after.inset === '0px' || parseFloat(after.height) >= tap)) && r.height < tap) say('small target', `${Math.round(r.height)}px high ${tag(e)} "${name(e).slice(0, 30)}"`);
   }
   for (const e of scope.querySelectorAll('[aria-controls],[aria-describedby],[aria-labelledby]')) for (const k of ['aria-controls', 'aria-describedby', 'aria-labelledby']) for (const i of (e.getAttribute(k) || '').split(/\s+/)) if (i && !document.getElementById(i)) say('points at nothing', `${k}="${i}"`);
   for (const t of scope.querySelectorAll('table:not([role=presentation])')) if (seen(t)) { if (!t.caption?.textContent.trim()) say('table', 'no caption'); if (t.querySelector('th:not([scope])')) say('table', 'th without scope'); }
@@ -44,7 +46,7 @@ const inspect = () => {
   while (walk.nextNode()) {
     const n = walk.currentNode, e = n.parentElement; if (!n.data.trim() || e.closest('script,style,noscript,option') || !seen(e) || e.closest(':disabled,[aria-disabled=true]')) continue;
     const s = getComputedStyle(e), size = parseFloat(s.fontSize), svg = !!e.closest('svg');
-    if (!size) continue; const drawn = svg ? size * (e.getScreenCTM?.()?.a ?? 1) : size; if (drawn < 14.9 && !(svg && e.closest('[aria-hidden=true]'))) say(svg ? 'small text in a drawing' : 'small text', `${Math.round(drawn)}px "${text(e)}"`);
+    if (!size) continue; const drawn = svg ? size * (e.getScreenCTM?.()?.a ?? 1) : size; if (drawn < 12.9 && !(svg && e.closest('[aria-hidden=true]'))) say(svg ? 'small text in a drawing' : 'small text', `${Math.round(drawn)}px "${text(e)}"`);
     const clip = []; for (let p = e; p && p !== document.body; p = p.parentElement) if (getComputedStyle(p).overflow !== 'visible') clip.push(p.getBoundingClientRect());
     const range = document.createRange(); range.selectNodeContents(n);
     for (const r of [...range.getClientRects()].slice(0, 6)) {
@@ -81,7 +83,7 @@ async function run([url, width, theme]) {
   const page = await ctx.newPage(), lab = await ctx.newPage(); const where = `${new URL(url).pathname} ${width}px ${theme}`;
   const add = (m, state) => { const k = m; if (!found.has(k)) found.set(k, new Set()); found.get(k).add(`${where}${state ? ', ' + state : ''}`); };
   page.on('pageerror', (e) => add('script error: ' + e.message)); page.on('console', (m) => m.type() === 'error' && add('console: ' + m.text().slice(0, 120)));
-  const load = async () => { await page.goto(url, { waitUntil: 'networkidle' }); await page.evaluate((t) => { t === 'dark' ? document.documentElement.setAttribute('data-theme', 'dark') : document.documentElement.setAttribute('data-theme', 'light'); document.documentElement.classList.toggle('dark', t === 'dark'); }, theme); await page.evaluate(() => document.fonts.ready); };
+  const load = async () => { await page.goto(url, { waitUntil: 'networkidle' }); await page.evaluate((t) => { t === 'dark' ? document.documentElement.setAttribute('data-theme', 'dark') : document.documentElement.setAttribute('data-theme', 'light'); document.documentElement.classList.toggle('dark', t === 'dark'); }, theme); await page.evaluate((l) => ['colour', 'text', 'space'].forEach((k, i) => l[i] && document.documentElement.setAttribute('data-' + k, l[i])), choice); await page.evaluate(() => document.fonts.ready); };
   const still = () => [scrollX, scrollY, document.documentElement.scrollHeight, document.querySelector('nav')?.className].join();
   const look = async (state, whole) => {
     states++; const max = whole ? await page.evaluate(() => document.documentElement.scrollHeight) : 1;

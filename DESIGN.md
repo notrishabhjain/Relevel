@@ -16,13 +16,14 @@ worksheet and the Android app. The rules themselves live in the `rj-design-syste
 
 ## How this app uses it
 - **A tool, not a site:** a solid bar and side navigation, no colour hero.
-- **One accent, plum.** Green, amber and red are states (done, take care, wrong) and always come with a word or a shape.
+- **One accent at a time.** Plum, unless the person picked another of the six colours. Green, amber and red are states (done, take care, wrong) and always come with a word or a shape.
 - **One filled button on a screen:** the next step. The rest are quiet pills.
 - **One part at a time.** A page that is a list of large parts shows the list first and opens each part where it stands (`src/app/75-folds.js`). The glossary shows one letter, the listening list one week.
-- **Light by default, dark on request,** one choice for all modules (`rj-theme` in the browser's storage, set through `window.rjTheme`).
-- **Everything you can press is 44px high,** text is 15px or more, and code is the only place with another typeface.
+- **People choose the look** on `#/look` (`src/app/76-look.js`): colour, text size, spacing, light or dark, and calmer reading. It starts plum, light, medium and compact. The choice stays on the device (`rj-*` in the browser's storage), holds for all modules, and is set before the first paint by `THEME_HEAD` in `src/shell.mjs` through `window.rjLook` and `window.rjTheme`. The Android app's notifications take the colour too.
+- **Write the token, never the number:** `var(--rj-s4)`, `var(--rj-t-s)`, `var(--rj-tap)`. A fixed `16px` does not follow the choice.
+- **Everything you can press is 44px high under a finger** (48 in the Android app, 36 with a mouse in the compact look). Small text is 14px at the usual size. Code is the only place with another typeface.
 - **Paper stays paper:** a certificate and a printed page use the light colours in both themes (`.rj-paper`).
 
 ## Known exception
 Words inside drawings (figures and lab simulations) scale with the drawing, so on a phone some of
-them are smaller than 15px. The widest ones scroll sideways inside their own card instead.
+them are smaller than the page's own text, whatever size was chosen. The widest ones scroll sideways inside their own card instead.

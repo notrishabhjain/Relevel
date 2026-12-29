@@ -1,6 +1,6 @@
 {
   "name": "rj-design-system",
-  "version": "3.1.0",
+  "version": "3.2.0",
   "description": "One design system for websites, tools and phone apps: tokens, components, behaviour, icons and templates. No dependencies.",
   "type": "module",
   "style": "./dist/rj.css",
@@ -12,6 +12,7 @@
     "./rj.css": "./dist/rj.css",
     "./rj.js": "./dist/rj.js",
     "./tokens.css": "./assets/tokens.css",
+    "./look.css": "./assets/look.css",
     "./components.css": "./assets/components.css",
     "./tokens.json": "./native/tokens.json",
     "./icons.svg": "./dist/icons.svg",

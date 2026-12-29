@@ -1,4 +1,4 @@
-/*! RJ design system 3.1.0. Inter: SIL Open Font License. Icons: Lucide, ISC licence. */
+/*! RJ design system 3.2.0. Inter: SIL Open Font License. Icons: Lucide, ISC licence. */
 (function () {
 'use strict';
 if (typeof document === 'undefined') return; /* rendered on a server: nothing to do */
@@ -425,7 +425,7 @@ var v = box.querySelector('[data-value]'), b = box.querySelector('button'), labe
 b.addEventListener('click', function () { var f = box.querySelector('input'); if (f) { done(true); return; } f = el('input', 'rj-input'); f.value = v.textContent; f.setAttribute('aria-label', box.getAttribute('data-label')); v.hidden = true; v.after(f); b.textContent = 'Save'; f.focus(); f.select(); f.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); done(true); } if (e.key === 'Escape') { e.stopPropagation(); done(false); } }); });
 function done(keep) { var f = box.querySelector('input'); if (keep && !f.value.trim()) { fieldError(f, 'Write something, or press Escape to keep it as it was.'); return; } clearError(f); if (keep && f.value !== v.textContent) { v.textContent = f.value; fire(box, 'rj-save', f.value); say('Saved'); } f.remove(); v.hidden = false; b.textContent = label; b.focus(); }
 }
-var PREFS = ['text', 'spacing', 'contrast', 'links', 'motion'];
+var PREFS = ['colour', 'text', 'space', 'spacing', 'contrast', 'links', 'motion'];
 function usePrefs() { PREFS.forEach(function (k) { var v = store('rj-' + k); if (v) root.setAttribute('data-' + k, v); else root.removeAttribute('data-' + k); }); }
 function prefs(box) {
 function read() { all('[data-pref]', box).forEach(function (x) { var v = store('rj-' + x.getAttribute('data-pref')) || ''; x.checked = x.type === 'radio' ? x.value === v : !!v; }); }
@@ -433,6 +433,10 @@ box.addEventListener('change', function (e) { var x = e.target, k = x.getAttribu
 box.addEventListener('click', function (e) { if (e.target.closest('[data-reset]')) { PREFS.forEach(function (k) { store('rj-' + k, null); }); usePrefs(); read(); say('Back to the usual look'); } }); read();
 }
 usePrefs();
+function look(change) {
+if (change) { PREFS.forEach(function (k) { if (k in change) store('rj-' + k, change[k] || null); }); usePrefs(); all('.rj-prefs [data-pref]').forEach(function (x) { var v = store('rj-' + x.getAttribute('data-pref')) || ''; x.checked = x.type === 'radio' ? x.value === v : !!v; }); }
+var now = {}; PREFS.forEach(function (k) { now[k] = store('rj-' + k) || ''; }); return now;
+}
 function cookies(box) { var k = box.getAttribute('data-key'), was = k && store(k); if (was) { box.hidden = true; setTimeout(function () { fire(d, 'rj-consent', was); }); } box.addEventListener('click', function (e) { var b = e.target.closest('[data-consent]'); if (!b) return; if (k) store(k, b.getAttribute('data-consent')); box.hidden = true; fire(d, 'rj-consent', b.getAttribute('data-consent')); }); }
 function session(dlg) {
 var quiet = +dlg.getAttribute('data-session') * 1000, warn = (+dlg.getAttribute('data-warn') || 60) * 1000, left = dlg.querySelector('[data-left]'), last = Date.now(), told = 0;
@@ -564,7 +568,7 @@ var shut = [];
 addEventListener('beforeprint', function () { shut = all('details:not([open])').map(function (x) { var name = x.getAttribute('name'); x.removeAttribute('name'); return [x, name]; }); shut.forEach(function (s) { s[0].open = true; }); });
 addEventListener('afterprint', function () { shut.forEach(function (s) { s[0].open = false; if (s[1]) s[0].setAttribute('name', s[1]); }); shut = []; });
 var eye; function watch() { if (eye || !window.MutationObserver) return; eye = new MutationObserver(function (l) { l.forEach(function (m) { [].forEach.call(m.addedNodes, function (x) { if (x.nodeType === 1 && x.isConnected && x.id !== 'rj-say') init(x); }); }); }); eye.observe(d.body, { childList: true, subtree: true }); }
-window.RJ = { init: init, watch: watch, toast: toast, fieldError: fieldError, clearError: clearError, show: show, tour: tour, say: say };
+window.RJ = { init: init, watch: watch, toast: toast, fieldError: fieldError, clearError: clearError, show: show, tour: tour, say: say, look: look };
 function start() { init(); fromHash(); if (root.hasAttribute('data-watch')) watch(); }
 if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', start); else start();
 })();

@@ -2,15 +2,21 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="script-src 'self' 'wasm-unsafe-eval' blob: https://cdn.jsdelivr.net 'sha256-2T1pDdQfyedK4luf/xzvzK9tzVjm0sA1QQAlN0xHJGI=' 'sha256-B1SedheMOiwI7GWlsPAtJlHdb1ZLZrkUKtiD+K+wOyc='; object-src 'none'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="script-src 'self' 'wasm-unsafe-eval' blob: https://cdn.jsdelivr.net 'sha256-KgI4/w3hpf3DzIzaXMe8kGi0mDQB2f/08OQgxem+zB4='; object-src 'none'; base-uri 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <script src="/apishim.js"></script>
 <title>What You May Send · Story 28 · AI From Zero</title>
 <meta name="description" content="Until now, the team has assumed the text could go to an outside company. Three questions, asked in a fixed order, tell you if it can. Then a vendor's terms of service say things nobody had read. This chapter teaches retention and data residency.">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#FFFFFF">
-<script>(function(){var d=document.documentElement;window.rjTheme=function(t){if(t){try{localStorage.setItem('rj-theme',t)}catch(e){}}else{try{t=localStorage.getItem('rj-theme')||localStorage.getItem('aifz-book-theme')||localStorage.getItem('aipm-plan-theme')||(JSON.parse(localStorage.getItem('aifz2027'))||{}).theme}catch(e){}}
-t=t==='dark'?'dark':'light';d.setAttribute('data-theme',t);var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='dark'?'#33283C':'#FFFFFF';return t};window.rjTheme()})()</script>
+<script>(function(){var d=document.documentElement,K=['colour','text','space','spacing','contrast','links','motion'],D={"plum":"#33283C","indigo":"#292B40","blue":"#212E41","teal":"#133430","green":"#203322","graphite":"#2C2D2F"};
+function get(k){try{return localStorage.getItem(k)}catch(e){return null}}function put(k,v){try{v?localStorage.setItem(k,v):localStorage.removeItem(k)}catch(e){}}
+function bar(){var m=document.querySelector('meta[name=theme-color]');if(m)m.content=d.getAttribute('data-theme')==='dark'?D[get('rj-colour')]||D.plum:'#FFFFFF'}
+window.rjTheme=function(t){if(t)put('rj-theme',t);else{t=get('rj-theme')||get('aifz-book-theme')||get('aipm-plan-theme');if(!t)try{t=(JSON.parse(get('aifz2027'))||{}).theme}catch(e){}}
+t=t==='dark'?'dark':'light';d.setAttribute('data-theme',t);bar();return t};
+window.rjLook=function(c){var o={};K.forEach(function(k){if(c&&k in c)put('rj-'+k,c[k]);var v=get('rj-'+k)||'';if(v)d.setAttribute('data-'+k,v);else d.removeAttribute('data-'+k);o[k]=v});bar();
+try{if(window.AIFZAndroid&&AIFZAndroid.look)AIFZAndroid.look(window.__AIFZ_TOKEN,o.colour||'plum')}catch(e){}return o};
+window.rjTheme();window.rjLook();addEventListener('storage',function(e){if(/^rj-/.test(e.key||'')){window.rjTheme();window.rjLook()}})})()</script>
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="manifest" href="/book/manifest.webmanifest">
 <link rel="apple-touch-icon" sizes="180x180" href="/book/icon-180.png">
@@ -20,7 +26,6 @@ t=t==='dark'?'dark':'light';d.setAttribute('data-theme',t);var m=document.queryS
 <link rel="alternate" hreflang="hi-Latn" href="/book/hi/28-what-you-may-send.html">
 <link rel="stylesheet" href="/fonts/fonts.css">
 <link rel="stylesheet" href="/book/style.css">
-<script>try{var s=localStorage.getItem('aifz-book-size');if(s)document.documentElement.style.setProperty('--fs',s+'rem')}catch(e){}</script>
 </head>
 <body class="is-chapter" data-lang="en" data-base="/book/" style="--hue:var(--rj-accent)" data-secvis='{"heads":".prose > h2[id]","term":"a.term[title]","lists":".prose > ol, .prose > ul, .carry > ul, .carry > ol, .box ol, .box ul"}'>
 <a class="skip" href="#text">Skip to the text</a>
@@ -33,6 +38,7 @@ t=t==='dark'?'dark':'light';d.setAttribute('data-theme',t);var m=document.queryS
   <button class="b" id="size-down" type="button" aria-label="Smaller text" title="Smaller text">A−</button>
   <button class="b" id="size-up" type="button" aria-label="Larger text" title="Larger text">A+</button>
   <button class="b" id="theme" type="button" aria-label="Change colours" title="Change colours"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
+  <a class="b app" href="/app/#/look">Look</a>
   <a class="b app" href="/app/" title="Open the course app">Course app →</a>
 </header>
 <div class="layout">

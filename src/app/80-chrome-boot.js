@@ -63,7 +63,7 @@ function buildIndex(){
     {k:'page',t:'The Labs',h:'#/labs'},{k:'page',t:'Red-Mark Map',h:'#/map'},
     {k:'page',t:'Prediction Ledger',h:'#/ledger'},{k:'page',t:'Notebook',h:'#/notebook'},
     {k:'page',t:'System Card',h:'#/card'},{k:'page',t:'Vendor Deck',h:'#/vendor'},
-    {k:'page',t:'Glossary',h:'#/glossary'},{k:'page',t:'Interview practice',h:'#/interview'},
+    {k:'page',t:'Look: colour, text size and spacing',h:'#/look'},{k:'page',t:'Glossary',h:'#/glossary'},{k:'page',t:'Interview practice',h:'#/interview'},
     {k:'page',t:'Where You Are',h:'#/progress'},
     {k:'page',t:'Appendices',h:'#/appendix'},
     {k:'page',t:'The Artifact Vault \u2014 29 artifacts and the study map',h:'#/evidence'},
@@ -109,7 +109,7 @@ function palSearch(q){
       h('span',{class:'pk',text:x.k}),h('span',{style:'flex:1',text:x.t}),
       x.d?h('span',{class:'pd',text:x.d.slice(0,42)}):null]));
   });
-  if(!palItems.length)res.appendChild(h('div',{class:'empty',style:'padding:1rem',text:'Nothing found.'}));
+  if(!palItems.length)res.appendChild(h('div',{class:'empty',style:'padding:var(--rj-s4)',text:'Nothing found.'}));
 }
 function palMove(d){
   const as=[...$('#palres').querySelectorAll('a')];if(!as.length)return;

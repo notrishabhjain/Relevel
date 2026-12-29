@@ -252,7 +252,7 @@ A drawing that explains. The caption says the finding, and the same facts are a 
 Use it for: A drawing says it faster than words.
 Not: Without the same facts as text.
 - In the drawing: text `rj-dt`, `rj-dt--strong`, `rj-dt--muted`, `rj-dt--accent`, `rj-dt--warn`, `rj-dt--big`; boxes `rj-dbox`, `rj-dbox--accent`, `rj-dbox--warn`, `rj-dbox--open`; lines `rj-dline`, `rj-dline--accent`, `rj-dline--warn`; `rj-darrow`, `rj-darrow--accent`; bars `rj-dbar`, `rj-dbar--accent`; `rj-ddot`, `rj-dgrid`. They follow the theme by themselves.
-- Words in a drawing follow the same rule as all others: 15px or more on the smallest screen. Set `--minw` to the width of the `viewBox`, or leave the words out.
+- Words in a drawing follow the same rule as all others: 14px or more on the smallest screen. Set `--minw` to the width of the `viewBox`, or leave the words out.
 - Steps, stages or amounts need no drawing: `rj-flow`, `rj-stages` and `rj-bars` say the same and fit a phone without scrolling sideways.
 Options: --cols: Boxes in one row; `rj-flow--short`: Two columns on a phone, for steps of a few words; `is-key`: The step that matters.
 iPhone: A drawing with an accessibility label. Android: Canvas with a content description.

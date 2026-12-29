@@ -245,8 +245,8 @@
   function signpostStyle() {
     if (document.getElementById('sp-style')) return;
     var st = document.createElement('style'); st.id = 'sp-style';
-    st.textContent = '.signpost{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem .8rem;margin:.6rem 0 1rem;padding:12px 20px;border:0;border-radius:var(--rj-r-l);background:var(--rj-surface);font-size:var(--rj-t-s);line-height:1.45}' +
-      '.signpost .sp-what{flex:1 1 22rem;min-width:0}.signpost .sp-prog{display:inline-flex;flex-wrap:wrap;align-items:center;gap:.25rem .5rem;min-width:0;max-width:100%;color:inherit;text-decoration:none;font-weight:600}.signpost .sp-n{white-space:nowrap}' +
+    st.textContent = '.signpost{display:flex;flex-wrap:wrap;align-items:center;gap:var(--rj-s1) var(--rj-s3);margin:var(--rj-s2) 0 var(--rj-s4);padding:var(--rj-s3) var(--rj-s5);border:0;border-radius:var(--rj-r-l);background:var(--rj-surface);font-size:var(--rj-t-s);line-height:1.45}' +
+      '.signpost .sp-what{flex:1 1 22rem;min-width:0}.signpost .sp-prog{display:inline-flex;flex-wrap:wrap;align-items:center;gap:var(--rj-s1) var(--rj-s2);min-width:0;max-width:100%;color:inherit;text-decoration:none;font-weight:600}.signpost .sp-n{white-space:nowrap}' +
       '.signpost .sp-prog:hover .sp-n{text-decoration:underline}.signpost .sp-bar{display:inline-block;width:5.5rem;height:.45rem;border-radius:var(--rj-r-pill);background:var(--rj-surface-2);overflow:hidden}' +
       '.signpost .sp-bar i{display:block;height:100%;background:var(--rj-accent)}';
     (document.head || document.documentElement).appendChild(st);

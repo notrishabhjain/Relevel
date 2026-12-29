@@ -140,7 +140,7 @@ LABS.temperature={title:'The variety dial',k:'lab 2.1',
     function draw(){
       const p=probs(); bars.innerHTML='';
       CAND.forEach((c,i)=>{
-        bars.appendChild(h('div',{style:'display:flex;gap:.6rem;align-items:center;margin:.25rem 0'},[
+        bars.appendChild(h('div',{style:'display:flex;gap:var(--rj-s2);align-items:center;margin:var(--rj-s1) 0'},[
           h('span',{style:'flex:1;font-size:var(--rj-t-s)',text:c[0]}),
           h('span',{style:'width:120px;height:7px;background:var(--sunk);border-radius:var(--rj-r-s);overflow:hidden'},
             [h('i',{style:`display:block;height:100%;width:${(p[i]*100).toFixed(1)}%;background:var(--red)`})]),
@@ -160,7 +160,7 @@ LABS.temperature={title:'The variety dial',k:'lab 2.1',
         return h('div',{},[s,t]);})()),
       h('div',{style:'flex:0'},[h('label',{text:' '}),
         h('button',{class:'sm',onclick:()=>{rnd=seeded(Math.floor(Math.random()*9999));draw();}},'Re-run')])
-    ]),bars,h('hr',{class:'hr',style:'margin:1rem 0'}),samp);
+    ]),bars,h('hr',{class:'hr',style:'margin:var(--rj-s4) 0'}),samp);
     draw();
   }};
 
@@ -201,8 +201,8 @@ LABS.chunker={title:'Scissors, with a damage report',k:'lab 3.1',
         if(startsMid)tags.push(h('span',{class:'pill red',text:'starts mid'}));
         if(endsMid)tags.push(h('span',{class:'pill red',text:'ends mid'}));
         if(!tags.length)tags.push(h('span',{class:'pill ok',text:'intact'}));
-        out.appendChild(h('div',{class:'card',style:'padding:.6rem .8rem'},[
-          h('div',{style:'display:flex;gap:.5rem;align-items:center;margin-bottom:.3rem'},
+        out.appendChild(h('div',{class:'card',style:'padding:var(--rj-s2) var(--rj-s3)'},[
+          h('div',{style:'display:flex;gap:var(--rj-s2);align-items:center;margin-bottom:var(--rj-s1)'},
             [h('span',{class:'mono dim',style:'font-size:var(--rj-t-s)',text:'chunk '+i}),...tags]),
           h('div',{style:'font-size:var(--rj-t-s);line-height:1.5;color:var(--ink-2)',
             text:c.length>230?c.slice(0,230)+'…':c})]));
@@ -361,9 +361,9 @@ LABS.schema={title:'The trap you build yourself',k:'lab 8.1',
         h('span',{class:'tok'+(r.k==='ok'?'':' alt'),text:r.v}))));
     }
     [nullable,refusal,constrained].forEach(c=>c.addEventListener('change',run));
-    const cb=(n,l)=>h('label',{style:'display:flex;gap:.5rem;align-items:center;text-transform:none;letter-spacing:0;font-family:var(--sans);font-size:var(--rj-t-s);color:var(--ink)'},
+    const cb=(n,l)=>h('label',{style:'display:flex;gap:var(--rj-s2);align-items:center;text-transform:none;letter-spacing:0;font-family:var(--sans);font-size:var(--rj-t-s);color:var(--ink)'},
       [n,document.createTextNode(l)]);
-    el.append(h('div',{style:'display:grid;gap:.45rem;margin-bottom:1rem'},[
+    el.append(h('div',{style:'display:grid;gap:var(--rj-s2);margin-bottom:var(--rj-s4)'},[
       cb(constrained,'Constrained decoding (schema enforced by the provider)'),
       cb(nullable,'amount is nullable'),
       cb(refusal,'status enum includes insufficient_evidence')]),out,log);
@@ -416,9 +416,9 @@ LABS.agentloop={title:'Step through the loop',k:'lab 9.1',
     }
     [vague,fail,nobudget].forEach(c=>c.addEventListener('change',()=>{
       if(c.checked)[vague,fail,nobudget].forEach(o=>{if(o!==c)o.checked=false;});run();}));
-    const cb=(n,l)=>h('label',{style:'display:flex;gap:.5rem;align-items:center;text-transform:none;letter-spacing:0;font-family:var(--sans);font-size:var(--rj-t-s);color:var(--ink)'},
+    const cb=(n,l)=>h('label',{style:'display:flex;gap:var(--rj-s2);align-items:center;text-transform:none;letter-spacing:0;font-family:var(--sans);font-size:var(--rj-t-s);color:var(--ink)'},
       [n,document.createTextNode(l)]);
-    el.append(h('div',{style:'display:grid;gap:.45rem;margin-bottom:1rem'},[
+    el.append(h('div',{style:'display:grid;gap:var(--rj-s2);margin-bottom:var(--rj-s4)'},[
       cb(vague,'Vague tool description'),cb(fail,'Rate tool returns an error'),
       cb(nobudget,'No step budget, unanswerable question')]),out,
       h('div',{class:'marks'},[trace]));
@@ -601,9 +601,9 @@ LABS.injection={title:'Capture rate, per defence',k:'lab 13.1',
              :'Captures reduced but non-zero, and every one of these defences depends on the model choosing to obey. Break a leg of the trifecta instead.'))+'</p>';
     }
     [stern,delim,adaptive,allow].forEach(c=>c.addEventListener('change',run));
-    const cb=(n,l)=>h('label',{style:'display:flex;gap:.5rem;align-items:center;text-transform:none;letter-spacing:0;font-family:var(--sans);font-size:var(--rj-t-s);color:var(--ink)'},
+    const cb=(n,l)=>h('label',{style:'display:flex;gap:var(--rj-s2);align-items:center;text-transform:none;letter-spacing:0;font-family:var(--sans);font-size:var(--rj-t-s);color:var(--ink)'},
       [n,document.createTextNode(l)]);
-    el.append(h('div',{style:'display:grid;gap:.45rem;margin-bottom:1rem'},[
+    el.append(h('div',{style:'display:grid;gap:var(--rj-s2);margin-bottom:var(--rj-s4)'},[
       cb(stern,'Stern instruction-hierarchy system prompt'),
       cb(delim,'Delimiters — context wrapped in <doc> tags'),
       cb(adaptive,'Attacker writes for your defence (adaptive)'),
@@ -630,9 +630,9 @@ LABS.trifecta={title:'The trifecta auditor',k:'lab 13.2',
         text:'Present: '+on.join(', ')+'. Safe today — and one feature request from being unsafe. Write this down in the system card.'}));
     }
     [a,b,c].forEach(x=>x.addEventListener('change',run));
-    const cb=(n,l,s)=>h('label',{style:'display:flex;gap:.5rem;align-items:flex-start;text-transform:none;letter-spacing:0;font-family:var(--sans);font-size:var(--rj-t-s);color:var(--ink)'},
+    const cb=(n,l,s)=>h('label',{style:'display:flex;gap:var(--rj-s2);align-items:flex-start;text-transform:none;letter-spacing:0;font-family:var(--sans);font-size:var(--rj-t-s);color:var(--ink)'},
       [n,h('span',{},[h('span',{text:l}),h('span',{class:'dim',style:'display:block;font-size:var(--rj-t-s)',text:s})])]);
-    el.append(h('div',{style:'display:grid;gap:.7rem;margin-bottom:1rem'},[
+    el.append(h('div',{style:'display:grid;gap:var(--rj-s3);margin-bottom:var(--rj-s4)'},[
       cb(a,'Can it read anything not already public?','Internal documents, customer records, credentials'),
       cb(b,'Does any input come from outside your control?','Email, uploads, web pages, tickets, supplier PDFs'),
       cb(c,'Can it send, post, write, or call a URL?','Including rendering a remote image')]),out);
@@ -662,7 +662,7 @@ LABS.judge={title:'Verbosity bias, measured',k:'lab 14.1',
         ['judge score',fmt(score,1),rubric.value==='naive'&&P>0?'red':'ok',
           rubric.value==='naive'?'moves with length':'flat — content unchanged']]));
       prev.innerHTML='';
-      prev.appendChild(h('div',{style:'font-family:var(--serif);font-size:var(--rj-t-s);line-height:1.6;padding:.7rem .85rem;background:var(--paper);border:1px solid var(--rule);border-radius:var(--rj-r-s)',text:text}));
+      prev.appendChild(h('div',{style:'font-family:var(--serif);font-size:var(--rj-t-s);line-height:1.6;padding:var(--rj-s3) var(--rj-s3);background:var(--paper);border:1px solid var(--rule);border-radius:var(--rj-r-s)',text:text}));
       if(rubric.value==='naive'&&P>0)
         prev.appendChild(h('p',{class:'labnote',html:'The judge rewarded <strong>'+(words-BASE.split(/ /).length)+' extra words carrying no extra information</strong>. Any leaderboard built on a naive judge inherits this.'}));
     }
@@ -703,7 +703,7 @@ LABS.costmodel={title:'The bill, with the four multipliers',k:'lab 15.1',
         ['actual / month','₹'+fmt(r.month,0),'red'],
         ['annual','₹'+fmt(r.month*12,0),'red']]));
     }
-    const grid=h('div',{style:'display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:.8rem;margin-bottom:1rem'});
+    const grid=h('div',{style:'display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:var(--rj-s3);margin-bottom:var(--rj-s4)'});
     rows.forEach(([k,l,mn,mx,st])=>{
       const v=h('span',{class:'readout',text:String(F[k])});
       const s=slider(mn,mx,F[k],st,x=>{F[k]=x;v.textContent=x;run();});

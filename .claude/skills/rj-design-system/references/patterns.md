@@ -10,7 +10,7 @@ Show each item in the form that fits it (`components.md`, first table), and vary
 
 ## A tool
 Solid bar, no hero, work visible at once. Left: what to choose from. Middle: the thing. Right: the action or result. On a phone the same panes are tabs, and an action moves you to its result.
-- Dense is fine; small is not. Keep 15px and 44px, and remove words instead.
+- Dense is fine; small is not. Keep the text tokens and 44px, and remove words instead.
 - One primary action per pane. Rare and dangerous actions are quiet buttons that open a dialog.
 - Keep input on the device where you can, and say where data goes.
 - Leave the keyboard where it was after redrawing a list or saving a line. Losing focus throws people to the top.

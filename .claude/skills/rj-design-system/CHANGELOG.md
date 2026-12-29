@@ -1,5 +1,13 @@
 # Changes
 
+## 3.2.0
+- People choose the look: six colour themes (plum, indigo, blue, teal, green, graphite), four text sizes, compact or roomy, each with light and dark. New file `look.css`, loaded after `tokens.css`; every theme is measured for contrast.
+- It starts more compact: body text 16px instead of 17, smaller gaps, 36px controls with a mouse. Under a finger everything stays 44px or more. Large with roomy brings the 3.1 look back, and so does leaving out `look.css`.
+- The part "Reading settings" is now "Look and reading settings", with colour and spacing. `RJ.look()` reads and sets the choice.
+- Spacing in `components.css` comes from the tokens, so every part follows the choice.
+- Android: `RjLook.kt`, and `RjTheme` takes `palette`, `text` and `fit`. `native/look.json` has the values for all other platforms.
+- `check-ui.mjs --look teal,xlarge,roomy` checks a page in any look.
+
 ## 3.1.0
 - Words in a drawing follow the 15px rule like all others: `rj-dt` is 15px, and `check-ui.mjs` measures them on the screen. `rj-dt--small` no longer makes them smaller.
 - The line chart draws amounts below zero, and names every point when there are five or fewer.

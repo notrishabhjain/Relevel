@@ -6,5 +6,5 @@ import { spawnSync } from 'node:child_process';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 const here = dirname(fileURLToPath(import.meta.url)), check = process.argv.includes('--check') ? ['--check'] : []; let bad = 0;
-for (const [f, ...a] of [['build-tokens', ...check], ['build-icons', ...check], ['build-docs', ...check], ['build-templates', ...check], ['build-dist', ...check], ['check-css', join(here, '../assets')], ['check-coverage']]) { const r = spawnSync(process.execPath, [join(here, f + '.mjs'), ...a], { encoding: 'utf8' }); console.log(`${f}: ${(r.stdout + r.stderr).trim().split('\n').join('\n  ')}`); if (r.status) bad++; }
+for (const [f, ...a] of [['build-tokens', ...check], ['build-look', ...check], ['build-icons', ...check], ['build-docs', ...check], ['build-templates', ...check], ['build-dist', ...check], ['check-css', join(here, '../assets')], ['check-coverage']]) { const r = spawnSync(process.execPath, [join(here, f + '.mjs'), ...a], { encoding: 'utf8' }); console.log(`${f}: ${(r.stdout + r.stderr).trim().split('\n').join('\n  ')}`); if (r.status) bad++; }
 process.exit(bad ? 1 : 0);

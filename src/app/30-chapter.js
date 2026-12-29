@@ -533,7 +533,7 @@ function renderChapter(c){
   if(wantsNotebook(c)){
     const nb=h('section',{class:'part',id:'notebook'});
     nb.appendChild(sectionHead(c.num+'.'+n++,'Your notebook for this chapter'));
-    nb.appendChild(h('p',{class:'dim',style:'font-size:var(--rj-t-s);margin:0 0 .8rem',
+    nb.appendChild(h('p',{class:'dim',style:'font-size:var(--rj-t-s);margin:0 0 var(--rj-s3)',
       html:T('Write and run your own code for this chapter here. It shares the session with the cells above, so <code>client</code> and everything you defined are ready. Bigger experiments have the <a href="#/workbench">Workbench</a>; prompts without code have the <a href="#/playground">Playground</a>.')}));
     /* in PM view the notebook waits behind one click, like every other cell */
     const nbHost=viewMode()==='pm'?h('details',{class:'pmfold'},[h('summary',{text:T('View or run the Python code')})]):nb;
@@ -549,7 +549,7 @@ function renderChapter(c){
   if(window.SHEETS && /\bspreadsheet/i.test(said) && !(c.story||[]).some(b=>Array.isArray(b)&&b[0]==='sheet')){
     const sh=h('section',{class:'part',id:'sheet'});
     sh.appendChild(sectionHead(c.num+'.'+n++,'Your sheet for this chapter'));
-    sh.appendChild(h('p',{class:'dim',style:'font-size:var(--rj-t-s);margin:0 0 .8rem',
+    sh.appendChild(h('p',{class:'dim',style:'font-size:var(--rj-t-s);margin:0 0 var(--rj-s3)',
       html:T('Where this chapter says “spreadsheet”, use this one. It is saved with your progress, your notebook can read it, and <a href="#/sheets">Sheets</a> keeps all of them.')}));
     sh.appendChild(window.SHEETS.panel(c.id,c.num+' '+shortTitle(c.title)));
     w.appendChild(sh);
@@ -557,7 +557,7 @@ function renderChapter(c){
   if(window.RECORDER && /\brecord yourself\b/i.test(said)){
     const rc=h('section',{class:'part',id:'record'});
     rc.appendChild(sectionHead(c.num+'.'+n++,'Record yourself'));
-    rc.appendChild(h('p',{class:'dim',style:'font-size:var(--rj-t-s);margin:0 0 .8rem',
+    rc.appendChild(h('p',{class:'dim',style:'font-size:var(--rj-t-s);margin:0 0 var(--rj-s3)',
       text:T('Where this chapter says to answer out loud and record yourself, do it here. Keep an eye on the clock, then listen back.')}));
     rc.appendChild(window.RECORDER.panel(c.id));
     w.appendChild(rc);
@@ -662,7 +662,7 @@ function renderChapter(c){
   if((c.check||[]).length){
   const cy=h('section',{class:'part',id:'check'});
   cy.appendChild(sectionHead(c.num+'.'+n++,'Check your understanding'));
-  cy.appendChild(h('p',{class:'dim',style:'font-size:var(--rj-t-s);margin:0 0 1rem',
+  cy.appendChild(h('p',{class:'dim',style:'font-size:var(--rj-t-s);margin:0 0 var(--rj-s4)',
     text:'Answer aloud before opening. Grade yourself honestly — this is private and nothing is reported anywhere.'}));
   c.check.forEach((qa,i)=>{
     const gk=c.id+':'+i;
@@ -749,7 +749,7 @@ function renderChapter(c){
      gets one chapter-level rating here instead of none at all. */
   const hasUnits=(c.story||[]).some(b=>Array.isArray(b)&&b[0]==='unit');
   if(!hasUnits) further.appendChild(masteryControl(c.id,'Read it (1) → tried the exercises (2) → could defend it cold (3)'));
-  const doneRow=h('div',{class:'chdonerow',style:'display:flex;gap:.6rem;align-items:center;margin-top:1.2rem;flex-wrap:wrap'});
+  const doneRow=h('div',{class:'chdonerow',style:'display:flex;gap:var(--rj-s2);align-items:center;margin-top:var(--rj-s5);flex-wrap:wrap'});
   const db=h('button',{class:'primary',id:'chdone',onclick:()=>{
     S.done[c.id]=!S.done[c.id];
     if(S.done[c.id])S.sittings.push({ch:c.id,at:Date.now()});
@@ -772,7 +772,7 @@ function renderChapter(c){
   /* a question from earlier, without warning; then the optional AI tutor */
   try{ if(window.TUTOR) cs.insertBefore(window.TUTOR.card(c),cs.firstChild); }catch(e){}
   try{ const pq=popQuiz(c); if(pq) cs.insertBefore(pq,cs.firstChild); }catch(e){}
-  const guard=h('div',{style:'margin-top:.8rem',html:sittingGuard()});
+  const guard=h('div',{style:'margin-top:var(--rj-s3)',html:sittingGuard()});
   further.appendChild(guard);
   cs.appendChild(further);
   w.appendChild(cs);
@@ -1088,7 +1088,7 @@ function evidenceBlock(c){
     row.appendChild(h('div',{class:'artn',text:String(num)}));
     row.appendChild(h('div',{class:'artmain'},[
       h('div',{class:'arttitle'},[h('strong',{text:T(title)})]),
-      h('div',{class:'dim',style:'font-size:var(--rj-t-s);margin:.15rem 0 .45rem',text:T(detail)}),
+      h('div',{class:'dim',style:'font-size:var(--rj-t-s);margin:.15rem 0 var(--rj-s2)',text:T(detail)}),
       h('div',{class:'chiprow'},[
         tpl?h('a',{class:'chip',href:'#/templates/'+tpl.key,
           text:T('template')+' \u00b7 '+T(tpl.name)}):null])]));
@@ -1097,7 +1097,7 @@ function evidenceBlock(c){
   });
   if(mine.length)sec.appendChild(list);
   if(tpls.length){
-    sec.appendChild(h('p',{class:'prose',style:'font-size:var(--rj-t-s);margin-top:1rem',
+    sec.appendChild(h('p',{class:'prose',style:'font-size:var(--rj-t-s);margin-top:var(--rj-s4)',
       html:T('Templates this chapter puts in your hands:')}));
     sec.appendChild(h('div',{class:'chiprow'},tpls.map(t=>
       h('a',{class:'chip',href:'#/templates/'+t.key,

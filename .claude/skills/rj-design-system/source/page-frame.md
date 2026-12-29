@@ -3,8 +3,8 @@
 <html lang="en">
 <head>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="stylesheet" href="/rj/tokens.css"><link rel="stylesheet" href="/rj/components.css">
-  <script>try{if(localStorage.getItem('rj-theme')==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+  <link rel="stylesheet" href="/rj/tokens.css"><link rel="stylesheet" href="/rj/look.css"><link rel="stylesheet" href="/rj/components.css">
+  <script>try{var l=localStorage,h=document.documentElement;if(l.getItem('rj-theme')==='dark')h.setAttribute('data-theme','dark');['colour','text','space'].forEach(function(k){var v=l.getItem('rj-'+k);if(v)h.setAttribute('data-'+k,v)})}catch(e){}</script>
   <script src="/rj/ui.js" defer></script>
 </head>
 <body class="rj">

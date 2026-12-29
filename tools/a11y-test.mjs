@@ -1,5 +1,5 @@
 /* Can it be read, and does every control have a name? One page of each kind, on
-   a phone, in every theme a learner can be in: light, dark, and a phone set to
+   a phone, in every theme a learner can be in: light, dark, another look, and a phone set to
    dark with nothing chosen in the app (which once put pale orange on white). */
 import { chromium } from 'playwright';
 import fs from 'node:fs';
@@ -18,10 +18,13 @@ const HERE = '/opt/pw-browsers/chromium';
 const browser = await chromium.launch(fs.existsSync(HERE) ? { executablePath: HERE } : {});
 let pass = 0, fail = 0;
 console.log('\n— every kind of page can be read, and every control has a name —');
-await Promise.all([['light', 'light', 'light'], ['dark', 'dark', 'dark'], ['a phone set to dark, nothing chosen', 'dark', null]].map(async ([name, scheme, theme]) => {
+await Promise.all([['light', 'light', 'light'], ['dark', 'dark', 'dark'], ['a phone set to dark, nothing chosen', 'dark', null],
+  /* the other end of the Look page: another colour, the largest text, the most room */
+  ['teal, dark, extra large and roomy', 'dark', 'dark', { colour: 'teal', text: 'xlarge', space: 'roomy' }]].map(async ([name, scheme, theme, look]) => {
   const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, colorScheme: scheme, reducedMotion: 'reduce', serviceWorkers: 'block' });
   await ctx.route('**/*', r => r.request().url().startsWith(B) ? r.continue() : r.abort());
   if (theme) await ctx.addInitScript(t => { localStorage.setItem('rj-theme', t); }, theme);
+  if (look) await ctx.addInitScript(l => { for (const k in l) localStorage.setItem('rj-' + k, l[k]); }, look);
   const found = new Map(); let shown = 0;
   for (const u of PAGES) {
     const p = await ctx.newPage(); await p.goto(B + u);

@@ -12,8 +12,8 @@ const outside = (s, quotes, fn) => { let o = '', i = 0, buf = ''; const flush = 
 const css = (s) => outside(s, '"\'', (t) => t.replace(/\s+/g, ' ').replace(/ ?([{};,>]) ?/g, '$1').replace(/: (?=[^{}]*[;}])/g, ':').replace(/;}/g, '}')).trim();
 /* a script keeps its lines: only whole-line comments and the space in front of a line are safe to drop without a parser */
 const js = (s) => s.replace(/^[ \t]*\/\*[\s\S]*?\*\/[ \t]*$/gm, '').replace(/^[ \t]+/gm, '').replace(/\n{2,}/g, '\n').trim() + '\n';
-const note = `/*! RJ design system ${version}. Inter: SIL Open Font License. Icons: Lucide, ISC licence. */\n`, api = ['init', 'watch', 'toast', 'fieldError', 'clearError', 'show', 'tour', 'say'];
-const files = { 'rj.css': note + css(read('tokens.css')) + css(read('components.css')) + '\n', 'rj.js': note + js(read('ui.js')), 'theme.js': js(read('theme.js')),
+const note = `/*! RJ design system ${version}. Inter: SIL Open Font License. Icons: Lucide, ISC licence. */\n`, api = ['init', 'watch', 'toast', 'fieldError', 'clearError', 'show', 'tour', 'say', 'look'];
+const files = { 'rj.css': note + css(read('tokens.css')) + css(read('look.css')) + css(read('components.css')) + '\n', 'rj.js': note + js(read('ui.js')), 'theme.js': js(read('theme.js')),
   'index.js': `${note}import './rj.js';\n/* on a server there is no page: every call does nothing there */\nconst none = () => {}, RJ = globalThis.RJ || { ${api.map((k) => k + ': none').join(', ')} };\nexport default RJ;\nexport const { ${api.join(', ')} } = RJ;\n`,
   'icons.svg': read('icons.svg'), 'drawings.svg': read('drawings.svg'), 'icons-LICENSE.txt': read('icons-LICENSE.txt') };
 for (const f of readdirSync(join(root, 'assets/fonts'))) files['fonts/' + f] = readFileSync(join(root, 'assets/fonts', f));

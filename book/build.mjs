@@ -363,7 +363,6 @@ ${THEME_HEAD}
 ${hasOther && file !== 'voices.html' ? `<link rel="alternate" hreflang="${lang === 'hi' ? 'en' : 'hi-Latn'}" href="${otherBase}${file === 'index.html' ? '' : file}">` : ''}
 <link rel="stylesheet" href="/fonts/fonts.css">
 <link rel="stylesheet" href="${assetBase}style.css">
-<script>try{var s=localStorage.getItem('aifz-book-size');if(s)document.documentElement.style.setProperty('--fs',s+'rem')}catch(e){}</script>
 </head>
 <body class="${bodyClass}" data-lang="${lang}" data-base="${pageBase}" style="${hue ? `--hue:${hue}` : ''}"${bodyClass === 'is-chapter' ? ` data-secvis='${SECVIS}'` : ''}>
 <a class="skip" href="#text">${ui.skip}</a>
@@ -376,6 +375,7 @@ ${hasOther && file !== 'voices.html' ? `<link rel="alternate" hreflang="${lang =
   <button class="b" id="size-down" type="button" aria-label="${ui.smaller}" title="${ui.smaller}">A−</button>
   <button class="b" id="size-up" type="button" aria-label="${ui.larger}" title="${ui.larger}">A+</button>
   <button class="b" id="theme" type="button" aria-label="${ui.colours}" title="${ui.colours}">${ICON.theme}</button>
+  <a class="b app" href="${appUrl}#/look">Look</a>
   <a class="b app" href="${appUrl}" title="${ui.appTitle}">${ui.app} →</a>
 </header>
 <div class="layout">

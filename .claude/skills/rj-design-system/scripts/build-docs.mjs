@@ -9,7 +9,7 @@ import { groups, systems, themeBtn } from '../source/catalogue.mjs'; import { go
 const root = join(dirname(fileURLToPath(import.meta.url)), '..'), ref = join(root, 'references'), files = {};
 const all = groups.flatMap((g) => g.items.map((c) => ({ ...c, g })));
 /* the whole guide must cover every class there is, and use none that does not exist */
-const css = readFileSync(join(root, 'assets/components.css'), 'utf8') + readFileSync(join(root, 'assets/tokens.css'), 'utf8');
+const css = readFileSync(join(root, 'assets/components.css'), 'utf8') + readFileSync(join(root, 'assets/tokens.css'), 'utf8') + readFileSync(join(root, 'assets/look.css'), 'utf8');
 const real = new Set([...css.replace(/\/\*[\s\S]*?\*\//g, '').matchAll(/\.(rj-[\w-]+)/g)].map((m) => m[1]));
 const icon = (s) => s.split(themeBtn).join('<!-- theme button: see Icon button -->');
 for (const g of groups) files[`components/${g.id}.md`] = `# ${g.name}\n${g.lead}\n\n` + g.items.map((c) => [

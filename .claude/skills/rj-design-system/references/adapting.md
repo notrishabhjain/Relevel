@@ -19,6 +19,7 @@ Import `tokens.css`, then map. Tailwind 4:
 ```css
 @import "tailwindcss";
 @import "./rj/tokens.css";
+@import "./rj/look.css";
 @custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
 @theme inline {
   --font-sans: var(--rj-font);
@@ -43,7 +44,7 @@ shadcn/ui: keep its components, give its variables these values, and delete its 
   --border:var(--rj-line); --input:var(--rj-field); --ring:var(--rj-accent); --radius:14px;
 }
 ```
-Then change shape: buttons are pills 44 to 48px high, cards have no border and 28px corners, tabs look like `rj-seg`, labels are 15px, and errors sit beside the field.
+Then change shape: buttons are pills 44 to 48px high, cards have no border and 28px corners, tabs look like `rj-seg`, labels are `--rj-t-s`, and errors sit beside the field.
 
 ## React, Vue, Angular, Svelte
 The folder is also a package: `npm install ./rj-design-system` (or a private registry). Nothing else is installed with it.
@@ -63,7 +64,9 @@ One owner for each piece of the page. If the framework holds the state (which ta
 - **Menu:** `aria-expanded`; closes on Escape (focus back to the button), on choosing a link and on a tap outside.
 - **Dialog:** native `<dialog>` with `showModal()`; named by its heading; focus returns to what opened it.
 - **Error:** `aria-invalid`, message in the DOM beside the field with `role="alert"`, linked by `aria-describedby`; removed on input.
-- **Theme:** `data-theme` on `<html>`, saved under one key, set before the first paint.
+- **Theme:** `data-theme` on `<html>`, saved under one key, set before the first paint. The same goes for `data-colour`, `data-text` and `data-space`.
+
+Tailwind writes `p-4` and `gap-3` as numbers of its own. To make them follow the choice, map them once in `@theme`: `--padding-4: var(--rj-s4)`, `--gap-3: var(--rj-s3)` and so on for `--margin-*` and `--space-*`.
 
 Parts that add nodes of their own (`rj-data`, `rj-combo`, `rj-cal`, `rj-plot`, `rj-editor`) get a wrapper that renders once and is not drawn again: change their data through a new `key`.
 
@@ -71,10 +74,10 @@ Parts that add nodes of their own (`rj-data`, `rj-combo`, `rj-cal`, `rj-plot`, `
 | Target | Take |
 |---|---|
 | iPhone and iPad | `native/ios`: `RJTokens.swift`, `RJKit.swift` |
-| Android | `native/android`: `RjTokens.kt`, `RjKit.kt` |
+| Android | `native/android`: `RjTokens.kt`, `RjLook.kt`, `RjKit.kt` |
 | React Native | `native/react-native`: `tokens.ts`, `kit.tsx` |
 | Flutter | `native/flutter`: `rj_tokens.dart`, `rj_kit.dart` |
-| Figma, Style Dictionary and other tools | `native/tokens.json`, in the Design Tokens format |
+| Figma, Style Dictionary and other tools | `native/tokens.json`, in the Design Tokens format; `native/look.json` for the themes, text sizes and spacing |
 
 Read `mobile.md` first. The kits hold what makes an app ours: theme, button, card, status, field, suggestion, and an example of how they sit together. Everything else is the platform's own part, coloured by the theme.
 After changing `assets/tokens.css` run `node scripts/build-tokens.mjs`; it rewrites all of these files.

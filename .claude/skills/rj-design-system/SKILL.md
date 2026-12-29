@@ -5,7 +5,7 @@ description: The RJ design system - look, components, page and app layouts, phon
 
 # RJ design system
 
-Warm plum on pale lilac, one typeface, soft white surfaces, colour that means something, and one view at a time.
+Warm plum on pale lilac unless the person picks another colour, one typeface, soft white surfaces, colour that means something, and one view at a time.
 It should look like a product people pay for: calm, exact, quick to read.
 
 ## Before you design
@@ -15,19 +15,20 @@ Settle these three from the request and the code. Ask only if the answer would c
 3. **What does the app already use?** Read `references/adapting.md` before adding files to an existing codebase. Never run two design systems side by side on one screen.
 
 ## How to build
-1. Put `assets/tokens.css`, `components.css`, `ui.js` and `fonts/` where the app serves static files, then use `class="rj"` on `<body>`. In React, Vue or Tailwind follow `references/adapting.md`: there the tokens and rules carry over, and `components.css` is optional. For a native app read `references/mobile.md` and take the kit from `native/`.
+1. Put `assets/tokens.css`, `look.css`, `components.css`, `ui.js` and `fonts/` where the app serves static files, then use `class="rj"` on `<body>`. In React, Vue or Tailwind follow `references/adapting.md`: there the tokens and rules carry over, and `components.css` is optional. For a native app read `references/mobile.md` and take the kit from `native/`.
 2. Start from the closest finished page: `assets/templates/website/` (17 pages), `assets/templates/app/` (11 pages) or `assets/example-phone.html`. E-mail: `assets/example-email.html`.
 3. Find the part in `references/components.md`, then read only its group in `references/components/`. There are 169 parts: search the guide for other names of a thing before you build one (the names other systems use are in it). If it is really missing, compose it from tokens in the same manner. Don't import a look from another library.
 4. Check it (below), look at the screens yourself, then say what you checked.
 
 ## Rules that are never traded
-- **One accent, plum.** Every other colour is a category (`rj-hue-*`) or a state (ok, warn, bad). A colour never appears as decoration.
-- **No raw values.** Colours, sizes and corners come from `--rj-` tokens. Spacing is a step of 4px. No text under 15px.
+- **One accent at a time.** Plum, unless the person chose another of the six themes. Every other colour is a category (`rj-hue-*`) or a state (ok, warn, bad). A colour never appears as decoration.
+- **No raw values.** Colours, sizes and corners come from `--rj-` tokens. Text and spacing follow what the person chose, so a fixed `16px` or `font-size: 15px` is a mistake: write `var(--rj-s4)`, `var(--rj-t-s)`.
+- **People choose the look.** Every app has a "Look" page in its settings: colour, text size, spacing, light or dark, kept on the device and applied before the first paint. It starts at plum, medium and compact, so that much fits on a screen. The part is called `prefs`; see "The look people choose" in `references/foundations.md`.
 - **One view at a time.** No long scroll. Several parts means a segmented control, folds or panes. The main task is never more than two taps away.
 - **Glass is for floating navigation only**, and nearly solid: words on it read over anything that scrolls by. White words only at the very top of a colour hero. Content sits on solid surfaces, grouped by space and not by lines and boxes.
 - **State is a word and a shape**, never colour alone.
-- **Everything can be tapped and tabbed.** Controls are 44px high or more (48 on Android), whatever can be dragged can also be tapped, the focus ring stays, fields have visible labels, and an error sits beside its field until it is fixed.
-- **Light by default**, dark on request, both correct. Dark is deep plum, never black.
+- **Everything can be tapped and tabbed.** Controls are 44px high or more under a finger (48 on Android; with a mouse the compact look goes down to 36), whatever can be dragged can also be tapped, the focus ring stays, fields have visible labels, and an error sits beside its field until it is fixed.
+- **Light by default**, dark on request, both correct. Dark is a deep shade of the theme, never black.
 - **People decide.** Software suggests, says why and from where, and takes no for an answer in the same place.
 - **On a phone, the platform decides how things work.** Back, sheets, pickers and text size are the phone's own.
 - **Honest.** No invented numbers, quotes, logos or people. No drawing of a figure that is not real.

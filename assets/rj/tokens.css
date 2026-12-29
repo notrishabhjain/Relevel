@@ -26,7 +26,7 @@
   --rj-shadow-float:0 18px 40px rgba(42,19,38,.2);
   --rj-backdrop:rgba(42,19,38,.5);
 
-  /* type: one family, seven sizes, nothing under 15px */
+  /* type: one family, seven sizes, this is the size "large"; look.css has the others */
   --rj-font:'Inter',-apple-system,system-ui,'Segoe UI',Roboto,sans-serif;
   --rj-t-s:.9375rem; --rj-t-m:1.0625rem; --rj-t-l:clamp(1.125rem,1.7vw,1.25rem); --rj-t-xl:clamp(1.375rem,2vw,1.5rem);
   --rj-t-2xl:clamp(1.625rem,3vw,2.125rem); --rj-t-3xl:clamp(2rem,4vw,3rem); --rj-t-4xl:clamp(2.375rem,5.4vw,4rem);
@@ -37,7 +37,7 @@
 
   /* corners: the bigger the thing, the rounder */
   --rj-r-s:10px; --rj-r-m:14px; --rj-r-l:20px; --rj-r-xl:28px; --rj-r-2xl:40px; --rj-r-pill:999px;
-  --rj-tap:44px;
+  --rj-tap:44px; --rj-tap-l:48px;
   --rj-ease:cubic-bezier(.2,.8,.2,1);
   color-scheme:light;
 }

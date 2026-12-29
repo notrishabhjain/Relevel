@@ -20,7 +20,7 @@ const shot = async (c, theme) => {
   const page = await browser.newPage({ viewport: { width: vw, height: vh }, deviceScaleFactor: scale * 2, reducedMotion: 'reduce' }), errors = [];
   await page.addInitScript((t) => { try { localStorage.setItem('rj-theme', t); } catch { /* no storage */ } }, theme); page.on('pageerror', (e) => errors.push(e.message));
   const body = c.frame ? c.html : `<div id="pic">${c.html}</div>`;
-  const html = `<!doctype html><html lang="en" data-theme="${theme}"><head><meta charset="utf-8"><base href="${base}"><link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="components.css"><style>html,body{height:100%;overflow:hidden}#pic{box-sizing:border-box;width:${vw}px;padding:32px;transform-origin:50% 0}#pic>*+*{margin-top:24px}</style></head><body class="rj">${body.replaceAll('../rj/', base)}<script src="ui.js"></script></body></html>`;
+  const html = `<!doctype html><html lang="en" data-theme="${theme}"><head><meta charset="utf-8"><base href="${base}"><link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="look.css"><link rel="stylesheet" href="components.css"><style>html,body{height:100%;overflow:hidden}#pic{box-sizing:border-box;width:${vw}px;padding:32px;transform-origin:50% 0}#pic>*+*{margin-top:24px}</style></head><body class="rj">${body.replaceAll('../rj/', base)}<script src="ui.js"></script></body></html>`;
   const f = join(out, `.${c.id}.${theme}.html`); writeFileSync(f, html); await page.clock.setFixedTime('2030-03-14T10:00:00'); await page.goto(pathToFileURL(f).href); await page.evaluate(() => document.fonts.ready);
   if (OPEN[c.id]) await page.locator(OPEN[c.id]).first().click();
   if (c.id === 'combo' || c.id === 'multi') { await page.locator('.rj-combo input').click(); }

@@ -7,8 +7,8 @@ Find the part here, then read only its file in `components/`. See them working o
 <html lang="en">
 <head>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="stylesheet" href="/rj/tokens.css"><link rel="stylesheet" href="/rj/components.css">
-  <script>try{if(localStorage.getItem('rj-theme')==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+  <link rel="stylesheet" href="/rj/tokens.css"><link rel="stylesheet" href="/rj/look.css"><link rel="stylesheet" href="/rj/components.css">
+  <script>try{var l=localStorage,h=document.documentElement;if(l.getItem('rj-theme')==='dark')h.setAttribute('data-theme','dark');['colour','text','space'].forEach(function(k){var v=l.getItem('rj-'+k);if(v)h.setAttribute('data-'+k,v)})}catch(e){}</script>
   <script src="/rj/ui.js" defer></script>
 </head>
 <body class="rj">
@@ -89,7 +89,7 @@ The inline line stops a white flash in dark. Another storage name: `<html data-t
 | Account menu | Behind the initials at the top: who is signed in, their pages, and signing out. |
 | Sign in with… | To sign in through a service people already have: a national identity, an employer, a wallet. |
 | Language choice | To change the language. Each language is written in itself. |
-| Reading settings | Lets people make text larger, wider or calmer. It is kept in their browser and used on every page. |
+| Look and reading settings | Lets people choose the colour, the text size and the spacing, and make text calmer to read. It is kept in their browser and used on every page. |
 | Identity strip | One line above everything that says who runs this site, and how to tell the real one from a copy. |
 | Skip link | The first thing on every page. It appears when someone presses Tab and jumps over the navigation. |
 

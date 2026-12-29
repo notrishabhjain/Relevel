@@ -311,7 +311,7 @@ function questionRefEditor(b,on){
 
 function checkpointEditor(b,on){
   const o=b[1]||(b[1]={});
-  const box=h('div',{class:'sform',style:'gap:.7rem'});
+  const box=h('div',{class:'sform',style:'gap:var(--rj-s3)'});
   box.appendChild(fld('id',inp(o.id,v=>{o.id=v;on();}),
     'Where the answer is stored. Changing it forgets what was written here.'));
   if(b[0]==='pred'){
@@ -493,7 +493,7 @@ function overview(){
     h('span',{class:'lbl',text:'Worth a look'}),
     h('ul',{class:'plain'},warn.map(x=>h('li',{text:x})))]));
 
-  const grid=h('div',{class:'domgrid',style:'margin:1.5rem 0'});
+  const grid=h('div',{class:'domgrid',style:'margin:var(--rj-s6) 0'});
   KINDS.forEach(([kind,name,blurb])=>{
     const v=c?(c.versions[kind]||{}):{};
     grid.appendChild(h('a',{class:'domcard',href:'#/studio/'+kind},[
@@ -529,7 +529,7 @@ function overview(){
       all.disabled=false; reroute();
     }},'Publish everything');
     if(!(c&&c.source==='server'&&c.editor)) all.disabled=true;
-    sec.appendChild(h('div',{style:'display:flex;gap:.5rem;flex-wrap:wrap;margin:.9rem 0'},[all,
+    sec.appendChild(h('div',{style:'display:flex;gap:var(--rj-s2);flex-wrap:wrap;margin:var(--rj-s4) 0'},[all,
       btn('Discard all drafts',()=>{ if(!confirm('Throw away every unpublished change?'))return;
         drafts={};persist();reroute();},'red')]));
     sec.appendChild(msg);
@@ -600,8 +600,8 @@ function hinglishPage(){
           const v=ta.value.trim();
           if(v) map[k]=ta.value; else delete map[k];
           on(); },350); });
-        sec.appendChild(h('div',{class:'word',style:'display:block;margin-bottom:1rem'},[
-          h('div',{class:'dim',style:'font-size:var(--rj-t-s);line-height:1.5;margin-bottom:.35rem',html:k}),
+        sec.appendChild(h('div',{class:'word',style:'display:block;margin-bottom:var(--rj-s4)'},[
+          h('div',{class:'dim',style:'font-size:var(--rj-t-s);line-height:1.5;margin-bottom:var(--rj-s1)',html:k}),
           ta]));
       });
       if(rows.length>300)sec.appendChild(h('p',{class:'dim',
@@ -633,7 +633,7 @@ function kindPage(kind){
   const bar=draftBar(kind); w.appendChild(bar);
 
   const list=h('div',{class:'slist'}); let shown=25;
-  const q=h('input',{type:'search',placeholder:'Filter…',style:'margin:1rem 0 .5rem;max-width:340px'});
+  const q=h('input',{type:'search',placeholder:'Filter…',style:'margin:var(--rj-s4) 0 var(--rj-s2);max-width:340px'});
   const drawList=()=>{
     list.innerHTML='';
     const f=q.value.toLowerCase().trim();
@@ -654,7 +654,7 @@ function kindPage(kind){
   };
   q.addEventListener('input',()=>{ shown=25; drawList(); });
   drawList();
-  w.appendChild(h('div',{style:'display:flex;gap:.5rem;align-items:center;flex-wrap:wrap'},[q,
+  w.appendChild(h('div',{style:'display:flex;gap:var(--rj-s2);align-items:center;flex-wrap:wrap'},[q,
     h('span',{class:'sp'}),
     btn('+ New '+KINDNAME[kind].replace(/s$/,'').toLowerCase(),()=>{
       const n=blankOf(kind,arr); arr.push(n); on();
@@ -961,7 +961,7 @@ function editorFor(get,set,kind){
     set(v); msg.className='sbarmsg ok'; msg.textContent='Applied to your draft. Publish to make it live.';
   };
   box.appendChild(t);
-  box.appendChild(h('div',{style:'display:flex;gap:.5rem;margin:.6rem 0;align-items:center;flex-wrap:wrap'},[
+  box.appendChild(h('div',{style:'display:flex;gap:var(--rj-s2);margin:var(--rj-s2) 0;align-items:center;flex-wrap:wrap'},[
     h('button',{class:'sm primary',onclick:apply},'Apply to draft'),
     btn('Reformat',()=>{ try{ t.value=JSON.stringify(JSON.parse(t.value),null,2);
       msg.className='sbarmsg';msg.textContent=''; }catch(e){ msg.className='sbarmsg bad';msg.textContent='Not valid JSON.'; } }),

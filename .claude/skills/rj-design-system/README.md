@@ -31,6 +31,7 @@ node scripts/sync.mjs <app>/assets/rj              # put the shared files into a
 | To change | Edit | Then run |
 |---|---|---|
 | A colour, size or corner | `assets/tokens.css` | `node scripts/build-all.mjs` |
+| The colour themes, text sizes and spacing people can choose | the top of `scripts/build-look.mjs` | `node scripts/build-all.mjs` |
 | A part's rules or example | `source/catalogue.mjs`, `source/details.mjs`, `source/parts/` | `node scripts/build-all.mjs` |
 | How a part looks | `assets/components.css` | `node scripts/build-all.mjs`, then `node scripts/build-pictures.mjs <part>` |
 

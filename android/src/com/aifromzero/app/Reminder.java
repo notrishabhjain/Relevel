@@ -164,6 +164,7 @@ final class Reminder {
     private static void show(Context c) {
         NotificationManager nm = (NotificationManager) c.getSystemService(Context.NOTIFICATION_SERVICE);
         Notification.Builder b = new Notification.Builder(c);
+        b.setColor(Look.accent(c));
         if (Build.VERSION.SDK_INT >= 26) {
             try {
                 Notification.Builder.class.getMethod("setChannelId", String.class).invoke(b, CHANNEL);

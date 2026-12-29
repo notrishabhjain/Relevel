@@ -7,7 +7,7 @@ import { join, dirname, basename } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const roots = process.argv.slice(2); if (!roots.length) { console.error('Give a file or a folder.'); process.exit(2); }
-const SKIP = /^(node_modules|dist|build|out|coverage|vendor|\..*)$/, OWN = ['tokens.css', 'components.css'];
+const SKIP = /^(node_modules|dist|build|out|coverage|vendor|\..*)$/, OWN = ['tokens.css', 'look.css', 'components.css'];
 const files = (p) => statSync(p).isDirectory() ? readdirSync(p).filter((n) => !SKIP.test(n)).flatMap((n) => files(join(p, n))) : /\.(css|scss|vue|svelte|astro|html)$/.test(p) ? [p] : [];
 const tokens = readFileSync(join(dirname(fileURLToPath(import.meta.url)), '../assets/tokens.css'), 'utf8');
 const known = new Set([...tokens.matchAll(/#[0-9a-f]{6}\b/gi)].map((m) => m[0].toLowerCase()).concat('#ffffff'));
@@ -21,8 +21,8 @@ for (const f of roots.flatMap(files)) {
   css.split('\n').forEach((line, i) => {
     if (/rj-ok:/.test(line)) return; const l = line.replace(/\/\*.*?\*\//g, ''), say = (m) => out.push(`${f}:${i + 1}: ${m}`);
     for (const m of l.matchAll(/(?<![\w-])((?:margin|padding|gap|row-gap|column-gap)(?:-[a-z-]+)?)\s*:\s*([^;}"]+)/g)) for (const n of m[2].matchAll(/(?<![\w.])(\d+(?:\.\d+)?)px/g)) if (+n[1] > 4 && n[1] % 4) say(`${m[1]} ${n[0]} is not a step of 4px`);
-    for (const m of l.matchAll(/font(?:-size)?\s*:[^;}"]*?(?<![\w.])(\d+(?:\.\d+)?)px/g)) if (+m[1] < 15) say(`text at ${m[1]}px: nothing goes under 15px`);
-    for (const m of l.matchAll(/font(?:-size)?\s*:[^;}"]*?(?<![\w])(0?\.\d+)rem/g)) if (+m[1] < 0.9375) say(`text at ${m[1]}rem: nothing goes under .9375rem`);
+    for (const m of l.matchAll(/font(?:-size)?\s*:[^;}"]*?(?<![\w.])(\d+(?:\.\d+)?)px/g)) if (+m[1] < 15) say(`text at ${m[1]}px: use --rj-t-s, which follows the size people choose`);
+    for (const m of l.matchAll(/font(?:-size)?\s*:[^;}"]*?(?<![\w])(0?\.\d+)rem/g)) if (+m[1] < 0.9375) say(`text at ${m[1]}rem: use --rj-t-s, which follows the size people choose`);
     for (const m of l.matchAll(/:[^;{}"]*?(#[0-9a-f]{3,8})\b/gi)) if (!known.has(long(m[1]))) say(`${m[1]} is not a system colour: use a --rj- token`);
     if (/backdrop-filter\s*:(?!\s*none)/.test(l)) say('glass is for floating navigation only');
     if (/text-transform\s*:\s*uppercase/.test(l)) say('labels are in sentence case');

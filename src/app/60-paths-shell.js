@@ -228,7 +228,8 @@ function renderRail(){
   r.appendChild(more);
   /* colours live with the other settings, not in the top bar (Dec 2026 UX audit) */
   r.appendChild(h('div',{class:'railfoot'},[h('button',{class:'railtheme',id:'themebtn','aria-label':T('Theme'),onclick:()=>{
-    window.rjTheme&&window.rjTheme(document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark');applyTheme();}},[h('span',{class:'thic','aria-hidden':'true',html:ico(S.theme==='dark'?'sun':'moon')}),h('span',{class:'thtx',text:T('Theme')})])]));
+    window.rjTheme&&window.rjTheme(document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark');applyTheme();}},[h('span',{class:'thic','aria-hidden':'true',html:ico(S.theme==='dark'?'sun':'moon')}),h('span',{class:'thtx',text:T('Theme')})]),
+    h('a',{class:'railtheme',id:'looklink',href:'#/look'},[h('span',{class:'thic','aria-hidden':'true',html:ico('look')}),h('span',{text:T('Look')})])]));
   try{ applyTheme(); }catch(e){}
 }
 
@@ -312,7 +313,7 @@ function pageInstall(){
     onclick:async()=>{ if(!deferredInstall)return; deferredInstall.prompt();
       await deferredInstall.userChoice; deferredInstall=null; btn.hidden=true; }},
     'Install it now');
-  w.appendChild(h('div',{style:'margin:0 0 1.4rem'},[btn]));
+  w.appendChild(h('div',{style:'margin:0 0 var(--rj-s6)'},[btn]));
   order.forEach(k=>w.appendChild(cards[k]()));
 
   /* The book and the plan are apps of their own, with their own icons. They
@@ -363,7 +364,7 @@ function pageLanguage(){
       [h('span',{class:'ok',text:on?'✓':'·'}),
        h('span',{},[h('strong',{text:label}),h('span',{class:'needwhy',text:' — '+sub})])]);
   };
-  w.appendChild(h('div',{class:'qbody',style:'margin-bottom:1.6rem'},[
+  w.appendChild(h('div',{class:'qbody',style:'margin-bottom:var(--rj-s6)'},[
     pick('English','As written. Every line, everywhere.',null),
     pick('Hinglish','Roman script. Technical terms stay in English on purpose.','hi')]));
 
@@ -376,7 +377,7 @@ function pageLanguage(){
 
   const sec=h('section',{class:'part'});
   sec.appendChild(sectionHead('☰','How much is translated so far'));
-  sec.appendChild(h('p',{class:'dim',style:'font-size:var(--rj-t-s);margin:0 0 1rem',
+  sec.appendChild(h('p',{class:'dim',style:'font-size:var(--rj-t-s);margin:0 0 var(--rj-s4)',
     text: cov.pct >= 100
       ? 'Every line of the course has a Hinglish version. If a line is ever edited in English '+
         'its translation stops applying and that line reads in English again — never blank, '+
@@ -396,7 +397,7 @@ function pageLanguage(){
   const list=h('div',{class:'skrows'});
   cov.groups.forEach(o=>list.appendChild(bar(o.label,o)));
   sec.appendChild(list);
-  sec.appendChild(h('div',{class:'stats',style:'margin-top:1rem'},[
+  sec.appendChild(h('div',{class:'stats',style:'margin-top:var(--rj-s4)'},[
     tile('overall',cov.pct+'%',cov.pct>66?'ok':''),
     tile('lines translated',cov.have+' / '+cov.total,'')]));
   w.appendChild(sec);

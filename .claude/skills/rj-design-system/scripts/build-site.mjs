@@ -50,8 +50,8 @@ function page(path, title, body, { hero = false, at = '', about = '' } = {}) {
 <title>${esc(title)}${path === 'index.html' ? '' : ' - RJ design system'}</title>
 <meta name="description" content="${esc(about)}">
 <link rel="icon" href="${up}rj/icons/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="${up}rj/tokens.css"><link rel="stylesheet" href="${up}rj/components.css">${path.startsWith('components/') ? `<link rel="stylesheet" href="${up}states.css">` : ''}<link rel="stylesheet" href="${up}site.css">
-<script>try{if(localStorage.getItem('rj-theme')==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+<link rel="stylesheet" href="${up}rj/tokens.css"><link rel="stylesheet" href="${up}rj/look.css"><link rel="stylesheet" href="${up}rj/components.css">${path.startsWith('components/') ? `<link rel="stylesheet" href="${up}states.css">` : ''}<link rel="stylesheet" href="${up}site.css">
+<script>try{var l=localStorage,h=document.documentElement;if(l.getItem('rj-theme')==='dark')h.setAttribute('data-theme','dark');['colour','text','space'].forEach(function(k){var v=l.getItem('rj-'+k);if(v)h.setAttribute('data-'+k,v)})}catch(e){}</script>
 <script src="${up}rj/ui.js" defer></script><script src="${up}site.js" defer></script>
 </head>
 <body class="rj">
@@ -153,8 +153,8 @@ ${c.notes ? `<h3>Good to know</h3>${bullets(c.notes, up)}` : ''}`;
 }, { at: 'components.html', about: c.use }));
 for (const c of parts.filter((x) => x.frame)) files[`components/frames/${c.id}.html`] = `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>${esc(c.name)}, working</title><meta name="robots" content="noindex">
-<link rel="stylesheet" href="../../rj/tokens.css"><link rel="stylesheet" href="../../rj/components.css">
-<script>try{if(localStorage.getItem('rj-theme')==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script><script src="../../rj/ui.js" defer></script></head>
+<link rel="stylesheet" href="../../rj/tokens.css"><link rel="stylesheet" href="../../rj/look.css"><link rel="stylesheet" href="../../rj/components.css">
+<script>try{var l=localStorage,h=document.documentElement;if(l.getItem('rj-theme')==='dark')h.setAttribute('data-theme','dark');['colour','text','space'].forEach(function(k){var v=l.getItem('rj-'+k);if(v)h.setAttribute('data-'+k,v)})}catch(e){}</script><script src="../../rj/ui.js" defer></script></head>
 <body class="rj">${/<h1/.test(c.html) ? '' : `<h1 class="rj-sr">${esc(c.name)}</h1>`}
 ${c.html}
 </body></html>
@@ -182,7 +182,7 @@ const dl = zip ? `<p><a class="rj-btn rj-btn--primary" href="downloads/rj-design
 const kits = [['iPhone and iPad', 'ios', ['RJTokens.swift', 'RJKit.swift']], ['Android', 'android', ['RjTokens.kt', 'RjKit.kt']], ['React Native', 'react-native', ['tokens.ts', 'kit.tsx']], ['Flutter', 'flutter', ['rj_tokens.dart', 'rj_kit.dart']]];
 page('get.html', 'Get it', (up) => head('Get it', 'Choose where it goes.') + sec(tabs('Where it goes', [
   { id: 'claude-code', name: 'Claude Code', html: `<p>The whole system is a skill: Claude reads the rules, builds with the parts and checks the result.</p>${dl}<p>Attach the file to a session and say:</p>${pre('Unzip this into .claude/skills/ and commit it. Then add this line to CLAUDE.md: "All interface work follows the rj-design-system skill." Then restyle the home screen with it and show me before doing the rest.', true)}` },
-  { id: 'website', name: 'A website', html: `<p>Copy the folder <code>rj</code> from this site, or <code>assets</code> from the download, and add these lines:</p>${pre('<link rel="stylesheet" href="/rj/tokens.css"><link rel="stylesheet" href="/rj/components.css">\n<script src="/rj/ui.js" defer></script>\n<body class="rj">')}<p>Every class starts with <code>rj-</code>, so it can live beside what you have. It works with React, Vue, Tailwind and shadcn/ui; the guide in the download says how.</p>` },
+  { id: 'website', name: 'A website', html: `<p>Copy the folder <code>rj</code> from this site, or <code>assets</code> from the download, and add these lines:</p>${pre('<link rel="stylesheet" href="/rj/tokens.css"><link rel="stylesheet" href="/rj/look.css"><link rel="stylesheet" href="/rj/components.css">\n<script src="/rj/ui.js" defer></script>\n<body class="rj">')}<p>Every class starts with <code>rj-</code>, so it can live beside what you have. It works with React, Vue, Tailwind and shadcn/ui; the guide in the download says how.</p>` },
   { id: 'frameworks', name: 'React, Vue, Angular', html: md(sections('references/adapting.md').find((x) => /^React/.test(x.name)).body, up, 'Frameworks') },
   { id: 'phone', name: 'A phone app', html: `<p>Each kit has the values and the few parts that make an app ours. Everything else stays the platform’s own.</p>${kits.map(([n, d, f]) => `<h3>${n}</h3><p class="rj-row">${f.map((x) => `<a class="rj-btn rj-btn--small" href="native/${d}/${x}" download="${x}">${x}</a>`).join('')}</p>`).join('')}` },
   { id: 'design-tools', name: 'Design tools', html: `<p>All values in the Design Tokens format, for Figma, Style Dictionary and others that read it.</p><p><a class="rj-btn rj-btn--small" href="native/tokens.json" download="tokens.json">tokens.json</a></p>` },

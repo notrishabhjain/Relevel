@@ -218,14 +218,14 @@ function pageTemplates(which){
     tile(T('templates used'),new Set(Object.keys(S.tpl).map(k=>k.split(':')[0])).size+' / '+all.length)]));
 
   w.appendChild(packButton());
-  const jump=h('div',{class:'chiprow',style:'margin:1rem 0 1.6rem'});
+  const jump=h('div',{class:'chiprow',style:'margin:var(--rj-s4) 0 var(--rj-s6)'});
   all.forEach(t=>jump.appendChild(h('a',{class:'chip',href:'#/templates/'+t.key,
     text:T(t.name)+(tplCopies(t.key).length?' · '+tplCopies(t.key).length:'')})));
   w.appendChild(jump);
 
   const list=all.filter(t=>!which||t.key===which);
   if(which&&!list.length) return pageTemplates(null);
-  if(which) w.appendChild(h('div',{style:'margin-bottom:1rem'},
+  if(which) w.appendChild(h('div',{style:'margin-bottom:var(--rj-s4)'},
     h('a',{class:'chip',href:'#/templates',text:T('← All {n} templates').replace('{n}',all.length)})));
 
   list.forEach(t=>{
@@ -235,7 +235,7 @@ function pageTemplates(which){
       body.innerHTML='';
       const mine=tplCopies(t.key);
       if(!mine.length){
-        body.appendChild(h('p',{class:'dim',style:'font-size:var(--rj-t-s);margin:.2rem 0 .6rem',
+        body.appendChild(h('p',{class:'dim',style:'font-size:var(--rj-t-s);margin:var(--rj-s1) 0 var(--rj-s2)',
           text:T('What it asks for:')}));
         body.appendChild(h('ul',{class:'tplpeek'},
           t.fields.map(f=>h('li',{text:T(f[0])}))));
@@ -271,7 +271,7 @@ function pageTemplates(which){
     sec.appendChild(sectionHead(String(all.indexOf(t)+1),t.name));
     sec.appendChild(h('p',{class:'prose',style:'font-size:var(--rj-t-m)',html:T(t.why)}));
     const ch=byId[t.ch];
-    if(ch)sec.appendChild(h('div',{class:'chiprow',style:'margin:.2rem 0 .8rem'},
+    if(ch)sec.appendChild(h('div',{class:'chiprow',style:'margin:var(--rj-s1) 0 var(--rj-s3)'},
       h('a',{class:'chip',href:'#/ch/'+ch.id,
         text:T('Built in')+' · '+ch.num+'. '+T(ch.title)})));
     sec.appendChild(body);
@@ -320,7 +320,7 @@ function pageLog(key,opts){
   redrawStats();
   w.appendChild(stats);
   const ch=byId[t.ch];
-  if(ch) w.appendChild(h('div',{class:'chiprow',style:'margin:.2rem 0 1rem'},
+  if(ch) w.appendChild(h('div',{class:'chiprow',style:'margin:var(--rj-s1) 0 var(--rj-s4)'},
     h('a',{class:'chip',href:'#/ch/'+ch.id,text:T('Usually starts in')+' · '+ch.num+'. '+T(ch.title)})));
 
   const list=h('div',{class:'arts'});
@@ -349,7 +349,7 @@ function pageLog(key,opts){
   };
   redraw();
   w.appendChild(list);
-  w.appendChild(h('div',{class:'tplbar',style:'margin-top:1rem'},[
+  w.appendChild(h('div',{class:'tplbar',style:'margin-top:var(--rj-s4)'},[
     h('button',{class:'primary sm',onclick:()=>{
       tplNew(key);redraw();redrawStats();
       const d=list.querySelector('details.tplcopy:first-of-type');
@@ -391,7 +391,7 @@ function pageEvidence(){
     h('div',{class:'eyebrow'},[h('span',{text:T('Appendices A and B')})]),
     h('h1',{text:T('The Artifact Vault')}),
     h('p',{html:T('Every time the course asks you to build, break or decide something, the result lands here. There are twenty-nine artifacts (pieces of work). Each is an experiment, a piece of engineering, a decision, or evidence. This page holds the running list, the course in 10 blocks, and the thirteen things you should be able to do at the end. Your decisions and your failures also get a page each. Those two are worth reading as a log, not a list.')})]));
-  w.appendChild(h('div',{class:'chiprow',style:'margin:0 0 1.2rem'},[
+  w.appendChild(h('div',{class:'chiprow',style:'margin:0 0 var(--rj-s5)'},[
     h('a',{class:'chip',href:'#/decisions',text:T('→ Decision Log')}),
     h('a',{class:'chip',href:'#/failures',text:T('→ Failure Log')})]));
   w.appendChild(packButton());
@@ -486,7 +486,7 @@ function pageEvidence(){
     xl.appendChild(li);
   });
   secX.appendChild(xl);
-  if(A.exitNote)secX.appendChild(h('div',{class:'callout',style:'margin-top:1.2rem'},[
+  if(A.exitNote)secX.appendChild(h('div',{class:'callout',style:'margin-top:var(--rj-s5)'},[
     h('span',{class:'lbl',text:T('What you end up with')}),
     h('p',{html:T(A.exitNote)})]));
   w.appendChild(secX);
@@ -522,7 +522,7 @@ function pageNew(){
 }
 /* the boss levels (src/play.js): #/scenarios, or #/scenarios/<id> to play one */
 function pageScenarios(){ const sub=(location.hash.match(/^#\/scenarios\/([\w-]+)/)||[])[1]; return window.PLAYUI?window.PLAYUI.scenarios(sub):h('div'); }
-const ROUTES={'':()=>V().dashboard(),'library':pageHome,'start':pageStart,'scenarios':pageScenarios,
+const ROUTES={'look':()=>pageLook(),'':()=>V().dashboard(),'library':pageHome,'start':pageStart,'scenarios':pageScenarios,
   'listen':()=>{const m=location.hash.match(/\?at=([\w.-]+)/); if(m) window.PLAYER.start(m[1]); return window.PLAYER.page();},'skills':()=>V().skills(),'tutor':()=>window.TUTOR.page(location.hash.replace(/^#\/tutor\/?/,'').split('#')[0]),'new':pageNew,'focus':()=>window.FOCUS.page(),'aigp':()=>window.AIGPUI.page(),'rewards':()=>window.REWARDS.page(),'certificate':()=>window.REWARDS.certPage(),
   'verify':()=>window.REWARDS.verifyPage((location.hash.match(/^#\/verify\/([A-Za-z0-9-]+)/)||[])[1]||''),'analytics':()=>V().analytics(),
   'exercises':()=>V().exercises(),'processes':()=>V().processes(),
@@ -535,7 +535,7 @@ const ROUTES={'':()=>V().dashboard(),'library':pageHome,'start':pageStart,'scena
   'decisions':pageDecisionLog,'failures':pageFailureLog,
   'progress':pageProgress,'labs':pageLabs,'paths':pagePaths,'placement':pagePlacement,'offline':pageOffline,'data':()=>V().data(),
   'studio':()=>window.STUDIO.studio([])};
-const CRUMB={'':'Today','tutor':'AI tutor','new':'What’s new','focus':'Focus','aigp':'AIGP exam prep','rewards':'Achievements','certificate':'Certificate','verify':'Check a credential','scenarios':'Boss levels','interview':'Interview practice','library':'The course · by part','start':'The course · by week','skills':'My skills','analytics':'How I am doing over time',
+const CRUMB={'':'Today','look':'Look','tutor':'AI tutor','new':'What’s new','focus':'Focus','aigp':'AIGP exam prep','rewards':'Achievements','certificate':'Certificate','verify':'Check a credential','scenarios':'Boss levels','interview':'Interview practice','library':'The course · by part','start':'The course · by week','skills':'My skills','analytics':'How I am doing over time',
   'exercises':'Longer exercises','processes':'Repeatable work routines','practice':'Practice','skill':'Skill',
   'data':'My data and backups','studio':'Edit this course','install':'Install on iPad or phone',
   'language':'Language','setup':'Connect a model','workbench':'Workbench','playground':'Playground','sheets':'Sheets','appendix':'Worksheet, question bank, sources','project':'Your project',
@@ -608,7 +608,7 @@ function route(){
      were not written against — and it used to look exactly like the switch
      doing nothing. Say so, on the page, rather than leaving it to be guessed. */
   if(S.lang==='hi' && Thit===0 && Tmiss>3){
-    const warn=h('div',{class:'callout',style:'border-color:var(--red);margin-bottom:1.2rem'},[
+    const warn=h('div',{class:'callout',style:'border-color:var(--red);margin-bottom:var(--rj-s5)'},[
       h('span',{class:'lbl',text:'Hinglish is on, but nothing here is translated'}),
       h('p',{html:'Every line on this page fell back to English. That normally means the '+
         'text on this device is not the text the translations were written against. '+
