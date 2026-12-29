@@ -1,5 +1,9 @@
 # Design System: AI From Zero
 
+> The interface is moving to the RJ design system (`rj-design-system` skill; shared files in
+> `assets/rj`, this app's additions in `src/home.css`). The home screen has moved. What follows
+> describes the screens that have not.
+
 One system for the course app, the reading edition, the plan, the worksheet and
 the Android app. Written in the DESIGN.md form used by Google's Stitch skills
 (`google-labs-code/stitch-skills`), so it can be handed to a design agent.

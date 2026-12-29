@@ -551,6 +551,8 @@ function route(){
   if(C&&!C.hingReady()&&(S.lang==='hi'||/^#\/(language|studio)/.test(location.hash)))
     C.ensureHing().then(ok=>{ if(ok){ TERMS=null; route(); renderRail(); } });
   applyRoute(); if(document.getElementById("viewbtn")) applyView();
+  /* the screens that have moved to the RJ design system, frame included; the rest follow one at a time */
+  document.body.classList.toggle('rj-on',/^(#?\/?)$/.test(location.hash.split('#').slice(0,2).join('#'))&&!S.homeAll);
   document.body.classList.toggle('oncode',/^#\/(ch|workbench)\b/.test(location.hash));
   const hash=location.hash.replace(/^#\/?/,'').split('#')[0].split('?')[0];
   const parts=hash.split('/').filter(Boolean);

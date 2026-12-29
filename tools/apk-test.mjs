@@ -62,7 +62,7 @@ try {
   const dockOn = () => page.evaluate(() => (document.querySelector('.aifz-dock .on') || {}).dataset?.tab);
 
   await page.goto(BASE + '/app/');
-  await page.waitForSelector('.focus .shero');
+  await page.waitForSelector('.rj-home h1');
   await page.waitForSelector('.aifz-dock');
   const home = await page.evaluate(() => ({ tabs: [...document.querySelectorAll('.aifz-dock [data-tab]')].map(a => a.dataset.tab), app: document.documentElement.classList.contains('aifz-app'),
     token: window.__AIFZ_TOKEN, signIn: /Sign in to keep your work/.test(document.body.innerText) }));
@@ -141,12 +141,12 @@ try {
   } else console.log('  --   this build has core Python only (no --python=full), so numpy is not checked');
 
   /* the focus card (Dec 2026): one tap on Today turns it on, before any start; it names the next step and opens it */
-  await page.evaluate(() => { location.hash = '#/'; }); await page.waitForSelector('.focusstrip .fnotify.compact button', { timeout: 8000 });
-  ok(/Keep your next step in your notifications/.test(await page.locator('.focusstrip').textContent()), 'Today offers the focus card in the app, even before the first start');
-  await page.locator('.focusstrip button:has-text("Turn on the focus card")').click(); await page.waitForTimeout(1500);
+  await page.evaluate(() => { location.hash = '#/'; }); await page.waitForSelector('.hm-next .fnotify.compact button', { timeout: 8000 });
+  ok(/Keep your next step in your notifications/.test(await page.locator('.hm-next').textContent()), 'Today offers the focus card in the app, even before the first start');
+  await page.locator('.hm-next button:has-text("Turn on the focus card")').click(); await page.waitForTimeout(1500);
   const fc = await page.evaluate(() => (window.__focus || []).slice(-1)[0] || null);
   ok(!!fc && fc.t === TOKEN && /Next 5 minutes/.test(fc.a) && /^#\//.test(fc.c), 'the focus card names the next five-minute step and the address it opens', JSON.stringify(fc));
-  ok(await page.locator('.focusstrip .fnotify.compact button').count() === 0, 'once it is on, Today stops asking');
+  ok(await page.locator('.hm-next .fnotify.compact button').count() === 0, 'once it is on, Today stops asking');
   await page.evaluate(() => { location.hash = '#/focus'; }); await page.waitForSelector('.focuspage');
   ok(/In your notifications/.test(await page.locator('.focuspage').textContent()), 'the Focus page says the card is showing');
   await page.locator('.fstart button').click(); await page.waitForTimeout(800);

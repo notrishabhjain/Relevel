@@ -2250,31 +2250,32 @@ console.log('\n— one step at a time: the home and the worksheet —');
 {
   const d = await newDevice(false);
   await boot(d.page, '#/');
-  const first = await d.page.evaluate(() => ({ focus: document.querySelectorAll('#main .focus').length, parts: document.querySelectorAll('#main .partrows').length,
-    lbl: (document.querySelector('.focus .tr-kick') || {}).textContent, title: (document.querySelector('.focus .tr-ct') || {}).textContent,
-    now: (document.querySelector('.focus .tr-stop.now') || {}).getAttribute?.('data-stop'), stops: document.querySelectorAll('.focus .tr-stop').length,
-    open: (document.querySelector('.focus a.fopen') || {}).getAttribute && document.querySelector('.focus a.fopen').getAttribute('href'),
+  const first = await d.page.evaluate(() => ({ focus: document.querySelectorAll('#main .rj-home').length, parts: document.querySelectorAll('#main .partrows').length,
+    lbl: (document.querySelector('.hm-week b') || {}).textContent, title: (document.querySelector('.hm-stop h2') || {}).textContent,
+    now: (document.querySelector('.hm-dot.is-now') || {}).getAttribute?.('data-stop'), stops: document.querySelectorAll('.hm-dot').length,
+    open: (document.querySelector('.rj-home a.fopen') || {}).getAttribute && document.querySelector('.rj-home a.fopen').getAttribute('href'), filled: document.querySelectorAll('.rj-home .rj-btn--primary').length,
     bar: !document.getElementById('nextbar') || document.getElementById('nextbar').hidden }));
   ok(first.focus === 1 && first.parts === 0, 'the home shows this week and nothing else', JSON.stringify(first));
-  ok(/Week 1$/.test(first.lbl) && first.stops >= 2 && first.now === 'c:ch0' && /Start here/.test(first.title) && first.open === '#/ch/ch0',
-     'it is week 1 as a trail, the pin on the first step, with one button to open it', JSON.stringify(first));
+  ok(first.filled === 1 && /^Week 1:/.test(first.lbl) && first.stops >= 2 && first.now === 'c:ch0' && /Start here/.test(first.title) && first.open === '#/ch/ch0',
+     'it is week 1 as a trail, the pin on the first step, with one filled button on the screen, which opens it', JSON.stringify(first));
   ok(first.bar, 'and the bar at the bottom is not repeated on it');
-  await d.page.locator('.focus button.fdone').click();
+  await d.page.locator('.rj-home button.fdone').click();
   await d.page.waitForTimeout(300);
-  const after = await d.page.evaluate(() => ({ now: document.querySelector('.focus .tr-stop.now').getAttribute('data-stop'), undo: (document.querySelector('.focus .tr-undo') || {}).textContent || '', done: !!window.STORE.S.done.ch0 }));
+  const after = await d.page.evaluate(() => ({ now: document.querySelector('.hm-dot.is-now').getAttribute('data-stop'), undo: (document.querySelector('.hm-undo') || {}).textContent || '', done: !!window.STORE.S.done.ch0 }));
   ok(after.done && after.now !== 'c:ch0', 'I’ve done it marks the step done and walks the pin to the next', JSON.stringify(after));
   ok(/Marked as done:.*Start here/.test(after.undo), 'and says what was marked, with an Undo', after.undo);
-  await d.page.locator('.focus button.tr-undob').click();
+  ok(await d.page.evaluate(() => document.activeElement.closest('.hm-undo') !== null), 'the keyboard stays there, on Undo');
+  await d.page.locator('.hm-undo button').click();
   await d.page.waitForTimeout(300);
-  ok(await d.page.evaluate(() => !window.STORE.S.done.ch0 && document.querySelector('.focus .tr-stop.now').getAttribute('data-stop') === 'c:ch0'), 'Undo puts it back');
-  await d.page.locator('#main button.showall').click();
+  ok(await d.page.evaluate(() => !window.STORE.S.done.ch0 && document.querySelector('.hm-dot.is-now').getAttribute('data-stop') === 'c:ch0'), 'Undo puts it back');
+  await d.page.locator('.hm-more a:has-text("See the whole course")').click();
   await d.page.waitForTimeout(400);
-  ok(await d.page.evaluate(() => !!document.querySelector('#main .partrows') && !!document.querySelector('#main .routepick') && !document.querySelector('#main .focus')), 'See the whole course opens the full home');
+  ok(await d.page.evaluate(() => !!document.querySelector('#main .partrows') && !!document.querySelector('#main .routepick') && !document.querySelector('#main .rj-home') && !document.body.classList.contains('rj-on')), 'See the whole course opens the full home');
   await revisit(d.page);
   ok(await d.page.locator('#main .partrows').count() === 1, 'and the choice is kept');
   await d.page.locator('#main button.onestep').click();
   await d.page.waitForTimeout(400);
-  ok(await d.page.locator('#main .focus').count() === 1, 'one click goes back to one step at a time');
+  ok(await d.page.locator('#main .rj-home').count() === 1, 'one click goes back to one step at a time');
   /* the worksheet: the next step, its own "I've done it", and the topics behind one button */
   await d.page.goto(B + '/worksheet/');
   await d.page.click('#ws-full-on');
@@ -2438,8 +2439,8 @@ console.log('\n— lesson mode: a chapter one part at a time —');
     const w = await mp.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.scrollHeight]);
     ok(w[0] <= 391 && w[1] < 6000, id + ' fits a phone, and a part is a few screens, not twenty', JSON.stringify(w));
   }
-  await mp.goto(B + '/app/#/'); await mp.waitForFunction(() => document.querySelector('.focus')); await mp.waitForTimeout(300);
-  ok(await mp.locator('.focus .fstreak').count() === 1, 'the home card counts the days in a row');
+  await mp.goto(B + '/app/#/'); await mp.waitForFunction(() => document.querySelector('.rj-home')); await mp.waitForTimeout(300);
+  ok(/streak/i.test(await mp.locator('.rj-home').textContent()), 'the home counts the days in a row, or invites the first one');
   await m.close();
 }
 
@@ -2747,24 +2748,24 @@ console.log('\n— what to study now: this week as a trail —');
   const d = await newDevice(false);
   await d.page.setViewportSize({ width: 390, height: 844 });
   await boot(d.page, '#/');
-  await d.page.waitForSelector('.focus .tr-stop');
+  await d.page.waitForSelector('.hm-dot');
   /* Dec 2026 ("make it welcoming"): on the Today page the week is one slim strip, and the
      hello, the week and the button to start all fit on the first screen of a phone */
-  const ph = await d.page.evaluate(() => { const strip = document.querySelector('.focus .tr-map.tr-strip'), stops = [...document.querySelectorAll('.focus .tr-stop')];
+  const ph = await d.page.evaluate(() => { const strip = document.querySelector('.hm-strip'), stops = [...document.querySelectorAll('.hm-dot')];
     return { strip: !!strip, oneRow: new Set(stops.map(b => Math.round(b.getBoundingClientRect().top))).size === 1, wide: document.documentElement.scrollWidth <= 392,
-      stops: stops.length, steps: window.ROUTE.WEEKS[0].steps.length, cta: Math.round(document.querySelector('.focus a.fopen').getBoundingClientRect().bottom), vh: innerHeight }; });
+      stops: stops.length, steps: window.ROUTE.WEEKS[0].steps.length, cta: Math.round(document.querySelector('.rj-home a.fopen').getBoundingClientRect().bottom), vh: innerHeight }; });
   ok(ph.strip && ph.oneRow && ph.wide && ph.stops === ph.steps, 'on a phone the week is one row of stops, one per step, with no sideways scroll', JSON.stringify(ph));
   ok(ph.cta <= ph.vh, 'and the button to start is on the first screen', JSON.stringify(ph));
-  await d.page.locator('.focus .tr-stop').nth(3).click();
+  await d.page.locator('.hm-dot').nth(3).click();
   /* the warm-up is folded, one tap away */
-  ok(await d.page.evaluate(() => !!document.querySelector('.focus details.tr-warm:not([open])')), 'the warm-up question waits behind one tap');
-  await d.page.locator('.focus details.tr-warm > summary').click();
-  await d.page.waitForSelector('.focus .tr-quiz .tr-opt');
-  await d.page.locator('.focus .tr-opt').nth(1).click();
-  ok(await d.page.evaluate(() => /Not quite|Right/.test(document.querySelector('.focus .tr-fb').textContent) && !!document.querySelector('.focus .tr-again')), 'the app\u2019s stops answer back too, with a way to try again');
+  ok(await d.page.evaluate(() => !!document.querySelector('.rj-home details.hm-warm:not([open])')), 'the warm-up question waits behind one tap');
+  await d.page.locator('.rj-home details.hm-warm > summary').click();
+  await d.page.waitForSelector('.rj-home .tr-quiz .tr-opt');
+  await d.page.locator('.rj-home .tr-opt').nth(1).click();
+  ok(await d.page.evaluate(() => /Not quite|Right/.test(document.querySelector('.rj-home .tr-fb').textContent) && !!document.querySelector('.rj-home .tr-again')), 'the app\u2019s stops answer back too, with a way to try again');
   await revisit(d.page);
-  await d.page.locator('.focus .tr-stop').nth(3).click();
-  ok(await d.page.evaluate(() => !!document.querySelector('.focus .tr-opt.wrong')), 'and a warm-up answer is remembered on this device');
+  await d.page.locator('.hm-dot').nth(3).click();
+  ok(await d.page.evaluate(() => !!document.querySelector('.rj-home .tr-opt.wrong')), 'and a warm-up answer is remembered on this device');
   await d.page.setViewportSize({ width: 1280, height: 900 });
   await boot(d.page, '#/ch/a1');
   ok(await d.page.evaluate(() => document.querySelectorAll('.learn ul.sc-cards li .sc-li svg').length >= 3), 'a chapter\u2019s \u201cIn this chapter\u201d list is drawn as picture cards');
@@ -2868,7 +2869,7 @@ console.log('\n— the outside audit, Dec 2026: current MCP, three labs, questio
   await d.page.waitForTimeout(300);
   ok(await d.page.evaluate(() => window.STORE.S.route === 'experienced' && !!window.STORE.S.path), 'and one button takes them');
   await boot(d.page, '#/');
-  ok(await d.page.evaluate(() => /Your path/.test((document.querySelector('.focus .fpath') || {}).textContent || '')), 'the home names your path in one line');
+  ok(await d.page.evaluate(() => /Your path/.test((document.querySelector('.hm-more') || {}).textContent || '')), 'the home names your path in one line');
   /* the book and the worksheet */
   await d.page.goto(B + '/book/37-workflows-agents-and-the-standard-plug.html');
   ok(await d.page.locator('.askbox li').count() === 3, 'a book chapter ends with the three questions of the app chapter it retells');
@@ -3001,17 +3002,21 @@ console.log('\n— tutoring by questions: earned levels, a narrower question, a 
   await boot(pg, '#/ch/ch1'); { const a = await pg.$('.lsall'); if (a) { await a.click(); await pg.waitForTimeout(500); } }
   ok(await pg.locator('a.tutorchip[href="#/tutor/ch1"]').count() === 1, 'every chapter opens with a link to the tutor');
   await pg.evaluate(() => { const st = window.STORE.S; delete st.seen; delete st.pop; window.STORE.save(); window.STORE.flush(); });
-  await boot(pg, '#/'); await pg.waitForSelector('.learnhub', { timeout: 8000 });
-  ok(await pg.locator('.learnhub .lhnew').count() === 1, 'Today shows what is new');
-  ok(await pg.locator('.learnhub .popquiz .opt').count() >= 2, 'and the question from earlier, ready to answer');
-  ok(await pg.locator('.learnhub a[href="#/tutor"]').count() >= 1 && await pg.locator('.learnhub .lvbar').count() === 1, 'and the tutor, and your skills by level');
-  ok(await pg.locator('.learnhub .tmapfold .skmap').count() === 1 && await pg.locator('.learnhub button:has-text("Copy my study state")').count() === 1, 'with the skill map and a way to copy your study state');
-  await pg.locator('.learnhub .lhnew button').click();
-  ok(await pg.locator('.learnhub .lhnew').count() === 0 && await pg.evaluate(() => !!window.STORE.S.seen.socratic), '“Got it” puts the note away for good');
-  await pg.locator('.learnhub .popquiz .opt').first().click(); await pg.locator('.learnhub .popquiz .conf').nth(1).click(); await pg.locator('.learnhub .popquiz .primary.big').click();
+  await boot(pg, '#/'); await pg.waitForSelector('.rj-home', { timeout: 8000 });
+  /* the four views under the step: arrow keys move between them, one shows at a time */
+  await pg.locator('#home-t-story').focus(); await pg.keyboard.press('ArrowRight');
+  if (await pg.locator('#home-t-team').count()) await pg.keyboard.press('ArrowRight');
+  ok(await pg.evaluate(() => document.activeElement.id === 'home-t-practise' && document.querySelectorAll('.rj-home > .rj-tabs > [role=tabpanel]:not([hidden])').length === 1), 'Today keeps the rest in tabs that work from the keyboard, one open at a time');
+  ok(await pg.locator('.hm-note').isVisible(), 'Today shows what is new');
+  ok(await pg.locator('.rj-home .popquiz .opt').count() >= 2, 'and the question from earlier, ready to answer');
+  ok(await pg.locator('#home-p-tutor a[href="#/tutor"]').count() >= 1 && await pg.locator('.hm-levels .rj-meter').count() === 5, 'and the tutor, and your skills by level');
+  ok(await pg.locator('.hm-map .skmap').count() === 1 && await pg.locator('.rj-home button:has-text("Copy my study state")').count() === 1, 'with the skill map and a way to copy your study state');
+  await pg.locator('.hm-note button').click();
+  ok(await pg.locator('.hm-note').count() === 0 && await pg.evaluate(() => !!window.STORE.S.seen.socratic), '“Got it” puts the note away for good');
+  await pg.locator('.rj-home .popquiz .opt').first().click(); await pg.locator('.rj-home .popquiz .conf').nth(1).click(); await pg.locator('.rj-home .popquiz .primary.big').click();
   await pg.waitForFunction(() => window.STORE.S.pop && window.STORE.S.pop.day); await pg.evaluate(() => window.STORE.flush());
-  await revisit(pg); await pg.waitForSelector('.learnhub', { timeout: 8000 });
-  ok(await pg.locator('.learnhub .popquiz').count() === 0 && /done/i.test(await pg.locator('.learnhub').first().textContent()), 'once answered, Today says it is done until tomorrow');
+  await revisit(pg); await pg.waitForSelector('.rj-home', { timeout: 8000 });
+  ok(await pg.locator('.rj-home .popquiz').count() === 0 && /done/i.test(await pg.locator('.hm-quiz').textContent()), 'once answered, Today says it is done until tomorrow');
   const note = await pg.evaluate(() => { const E = window.ENG, st = window.STORE.S;
     const sk = window.SKILLS.find(s => !(st.att || []).some(a => a.sk === s.id) && E.bySkill[s.id].some(i => i.type === 'mcq'));
     const it = E.bySkill[sk.id].find(i => i.type === 'mcq'); st.sk[sk.id] = { m: 90, n: 4, ok: 4, last: Date.now(), hist: [], peak: 90 };   // a high score with no evidence behind it yet
@@ -3033,13 +3038,13 @@ console.log('\n— tutoring by questions: earned levels, a narrower question, a 
   await pg.waitForFunction(() => { const e = document.getElementById('sec-before-you-trust-a-result-four-checks'); if (!e || !e.offsetParent) return false; const r = e.getBoundingClientRect(); return r.top >= 0 && r.top < window.innerHeight * 0.6; }, null, { timeout: 8000 });
   ok(true, 'a link to a new section opens the right part and lands on its heading');
   await pg.evaluate(() => { delete window.STORE.S.seen; window.STORE.save(); window.STORE.flush(); });
-  await boot(pg, '#/'); await pg.waitForSelector('.lhtop', { timeout: 8000 });
-  ok(await pg.locator('.lhtop li a').count() === 6 && await pg.evaluate(() => { const t = document.querySelector('.lhtop'); const f = document.querySelector('.focus'); return !f || !!(t.compareDocumentPosition(f) & Node.DOCUMENT_POSITION_FOLLOWING); }), 'Today opens with what is new, above the story, with six links into the chapters');
-  await pg.locator('.lhtop > summary').click(); await pg.locator('.lhtop a.primary').click(); await pg.waitForSelector('.newpage');
+  await boot(pg, '#/'); await pg.waitForSelector('.hm-news', { timeout: 8000 });
+  ok(await pg.locator('.hm-news li a').count() === 6 && await pg.evaluate(() => { const t = document.querySelector('.hm-news'), f = document.querySelector('.hm-now'); return !!(f.compareDocumentPosition(t) & Node.DOCUMENT_POSITION_FOLLOWING); }), 'Today says what is new, right under the step, with six links into the chapters');
+  await pg.locator('.hm-news > summary').click(); await pg.locator('.hm-news a[href="#/new"]').click(); await pg.waitForSelector('.newpage');
   ok(await pg.locator('.nwlist li').count() === 24 && await pg.locator('.nwlist .nbact a').count() === 72 && await pg.locator('.nwtools .lhcard').count() === 13, 'the What’s new page lists all twenty-four sections, each with three ways to act, and the study tools');
   ok(await pg.locator('#rail a.railnewpill[href="#/new"]').count() === 1, 'and it is one tap from anywhere, in the sidebar header');
-  await boot(pg, '#/'); await pg.waitForSelector('.lhtop'); await pg.locator('.lhtop > summary').click(); await pg.locator('.lhtop button').click();
-  ok(await pg.locator('.lhtop').count() === 0 && await pg.evaluate(() => !!window.STORE.S.seen.pm1), '“Got it” puts the banner away for good');
+  await boot(pg, '#/'); await pg.waitForSelector('.hm-news'); await pg.locator('.hm-news > summary').click(); await pg.locator('.hm-news button').click();
+  ok(await pg.locator('.hm-news').count() === 0 && await pg.evaluate(() => !!window.STORE.S.seen.pm1), '“Got it” puts the banner away for good');
   await pg.evaluate(() => localStorage.setItem('aifz.llm', JSON.stringify({ provider: 'gemini', keys: { gemini: 'k' }, route: 'direct' })));
   const topic = 'Before you trust a result: four checks';
   await boot(pg, '#/tutor/b3?topic=' + encodeURIComponent(topic));
@@ -3067,16 +3072,16 @@ console.log('\n— tutoring by questions: earned levels, a narrower question, a 
   const moods = await pg.evaluate(() => { const f = window.STORE.S.focus, keep = f.starts, d = n => { const x = new Date(); x.setDate(x.getDate() - n); return x.getFullYear() + '-' + String(x.getMonth() + 1).padStart(2, '0') + '-' + String(x.getDate()).padStart(2, '0'); };
     const out = {}; f.starts = { [d(2)]: 1 }; out.two = window.FOCUS.mood(); f.starts = { [d(9)]: 1 }; out.long = window.FOCUS.mood(); f.starts = { [d(1)]: 1, [d(2)]: 1 }; out.one = window.FOCUS.mood(); f.starts = keep; return out; });
   ok(/never|not miss twice/i.test(moods.two) && /Welcome back/.test(moods.long) && /2-day streak/.test(moods.one), 'it is firm about the second missed day and kind after a long gap', JSON.stringify(moods));
-  await boot(pg, '#/'); await pg.waitForSelector('.focusstrip', { timeout: 8000 });
-  ok(/Start with/.test(await pg.locator('.focusstrip').textContent()) && await pg.locator('#rail a.railfocus[href="#/focus"]').count() === 1, 'Today opens with the five-minute start and the note, and the sidebar has it too');
+  await boot(pg, '#/'); await pg.waitForSelector('.hm-five', { timeout: 8000 });
+  ok(/Start with/.test(await pg.locator('.hm-stop').textContent()) && await pg.locator('#rail a.railfocus[href="#/focus"]').count() === 1, 'Today opens with the five-minute start and the note, and the sidebar has it too');
   /* achievements and the certificate (Dec 2026) */
   await boot(pg, '#/rewards'); await pg.waitForSelector('.rewards .rwhero');
   { const xp = await pg.evaluate(() => { const R = window.REWARDS, f = R.facts(); return { x: R.xpOf(f).total, b: R.badges(f).length, won: R.badges(f).filter(b => b.won).map(b => b.id) }; });
     ok(xp.x > 0 && xp.won.length >= 1 && !xp.won.includes('cert') && xp.b >= 20, 'XP and badges come from the work done', JSON.stringify(xp)); }
   ok(await pg.locator('.rwbadge').count() >= 20 && await pg.locator('.rwcert .rwcrow').count() === 4 && await pg.locator('#rail a.railrw[href="#/rewards"]').count() === 1,
     'the Achievements page shows the level, every badge, the four parts of the certificate, and the sidebar links to it');
-  await boot(pg, '#/'); await pg.waitForSelector('.rwline');
-  ok(/Level \d/.test(await pg.locator('.rwline').textContent()), 'Today shows the level and how close the certificate is');
+  await boot(pg, '#/'); await pg.waitForSelector('.hm-facts');
+  ok(/Level \d/.test(await pg.locator('#home-p-skills').textContent()) && /Certificate\s*\d+%/.test(await pg.locator('.hm-facts').textContent()), 'Today shows the level and how close the certificate is');
   await boot(pg, '#/certificate'); await pg.waitForSelector('.certsheet.sample');
   ok(await pg.locator('.certpage .rwcert').count() === 1 && /SPECIMEN/.test(await pg.locator('.certsheet').textContent()), 'before it is earned, the certificate is a specimen with what is left');
   await pg.evaluate(() => { const S = window.STORE.S, R = window.ROUTE; R.routeOf(S).STEPS.forEach(st => { if (st.kind === 'chapter') S.done[st.ch] = 1; else if (st.kind === 'read') S.read[st.book] = 1; else S.steps[st.id] = 1; });
@@ -3194,7 +3199,7 @@ console.log('\n— the whole course in airplane mode —');
      'the offline page also offers the Android app, the newest release');
   await ctx.setOffline(true);
   const bad = [];
-  for (const [u, sel] of [['/app/', '#main .focus'], ['/app/#/ch/ch14p', '#main .chead'], ['/app/#/labs', '.lab'], ['/book/', '.cards'],
+  for (const [u, sel] of [['/app/', '#main .rj-home'], ['/app/#/ch/ch14p', '#main .chead'], ['/app/#/labs', '.lab'], ['/book/', '.cards'],
     ['/book/hi/12-knowing-whether-it-works.html', '.prose'], ['/worksheet/', '#ws-week .tr-stop'], ['/worksheet/hi/', '#ws-week .tr-stop'], ['/plan/', 'main']]) {
     try { await pg.goto(B + u, { timeout: 15000 }); await pg.waitForSelector(sel, { timeout: 8000 }); } catch (e) { bad.push(u); }
   }
@@ -3266,27 +3271,27 @@ console.log('\n— a welcoming Today page, and a finish that cheers —');
 {
   const d = await newDevice(false);
   await boot(d.page, '#/');
-  const t = await d.page.evaluate(() => ({ h1: (document.querySelector('.focus .shero h1') || {}).textContent, sub: (document.querySelector('.focus .shero .sh-lead') || {}).textContent || '',
-    kicker: (document.querySelector('.focus .shero .sh-kick') || {}).textContent || '', cast: document.querySelectorAll('.focus #story-cast .sc-p').length,
-    chips: [...document.querySelectorAll('.focus .sh-chip')].map(c => c.textContent.trim()), segs: document.querySelectorAll('.focus .storymap button.sm-node').length,
-    now: [...document.querySelectorAll('.focus .storymap button.sm-node')].findIndex(x => x.classList.contains('now')), end: (document.querySelector('.focus .storymap .sm-lab.fin') || {}).textContent || '',
-    hook: (document.querySelector('.focus .storymap .sm-card .sm-ch') || {}).textContent || '',
-    lead: (document.querySelector('.focus .tr-lead') || {}).textContent, meta: (document.querySelector('.focus .tr-card .tr-meta') || {}).textContent || '',
-    what: (document.querySelector('.focus .tr-card .tr-what') || {}).textContent || '', hint: !!document.querySelector('#main .signpost.home'),
+  const t = await d.page.evaluate(() => ({ h1: (document.querySelector('.hm-head h1') || {}).textContent, sub: (document.querySelector('.hm-lead') || {}).textContent || '',
+    kicker: (document.querySelector('.hm-kick') || {}).textContent || '', cast: document.querySelectorAll('#story-cast .rj-person').length,
+    streak: (document.querySelector('.hm-stop') || {}).textContent, segs: document.querySelectorAll('.hm-track details').length,
+    now: [...document.querySelectorAll('.hm-track li')].findIndex(x => x.getAttribute('aria-current') === 'step'), end: (document.querySelector('.hm-goal') || {}).textContent || '',
+    hook: (document.querySelector('.hm-track details[open] p') || {}).textContent || '',
+    lead: (document.querySelector('.hm-tag .rj-status') || {}).textContent, meta: (document.querySelector('.hm-meta') || {}).textContent || '',
+    what: (document.querySelector('.hm-what') || {}).textContent || '', hint: !!document.querySelector('#main .signpost.home'),
     icons: document.querySelectorAll('#rail .navlist .nnum svg').length, glyphs: [...document.querySelectorAll('#rail .navlist .nnum')].filter(n => /[◉▸◈▶◇▦⚙❝▤]/.test(n.textContent)).length }));
   ok(/Aadhaar numbers into a chatbot/.test(t.h1) && /Anaya/.test(t.sub) && /one small step at a time/.test(t.sub) && /7 parts .* 28 weeks .* 10 minutes/.test(t.kicker),
      'a first visit opens on the story: the case, the person in it, and how small the first step is', JSON.stringify(t));
-  ok(t.cast === 5 && t.chips.some(c => /Start your streak today/.test(c)), 'it introduces the five people in the story, and invites a streak', JSON.stringify(t.chips));
+  ok(t.cast === 5 && /Start your streak today/.test(t.streak), 'it introduces the five people in the story, and invites a streak', t.streak);
   ok(t.segs === 7 && t.now === 0 && /Anaya notices something odd/.test(t.hook) && /By week \d+: Ship it, and get the job/.test(t.end), 'and the story map: seven parts on one road, this one lit and told, ending in the job', JSON.stringify(t));
   ok(t.lead === 'Up next' && !/Stop \d/.test(t.meta) && /ten minutes/.test(t.what) && !/Read the chapter and answer the boxes/.test(t.what),
      'one Up next card that invites, in the chapter’s own words, not instructions', JSON.stringify(t));
   ok(!t.hint, 'no "This is your home" explainer in front of it');
   ok(t.icons >= 10 && t.glyphs === 0, 'the menu uses line icons, not text symbols', JSON.stringify(t));
   /* after a step, the hello becomes a greeting */
-  await d.page.locator('.focus button.fdone').click();
+  await d.page.locator('.rj-home button.fdone').click();
   await d.page.waitForTimeout(300);
-  ok(await d.page.evaluate(() => /^Good (morning|afternoon|evening) · Part 1 of 7$/.test(document.querySelector('.focus .shero .sh-kick').textContent) && /problem worth solving/i.test(document.querySelector('.focus .shero h1').textContent)
-     && /1/.test(document.querySelector('.focus .sh-chip.fstreak').textContent) && !document.querySelector('.focus #story-cast')),
+  ok(await d.page.evaluate(() => /^Good (morning|afternoon|evening) · Part 1 of 7$/.test(document.querySelector('.hm-kick').textContent) && /problem worth solving/i.test(document.querySelector('.hm-head h1').textContent)
+     && /Streak\s*1/.test(document.querySelector('.hm-facts').textContent) && !document.querySelector('#story-cast')),
      'once you have started, it greets you, names the part of the story you are in, and counts your streak');
   /* a short lesson finished: a cheer, and no "the rule says stop" under the Next button */
   await d.page.evaluate(() => { delete window.STORE.S.done.ch0; window.STORE.S.sittings = []; window.STORE.flush(); });

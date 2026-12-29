@@ -10824,8 +10824,6 @@ Object.assign(window.HING = window.HING || {}, {
     "Ek copy chuniye",
   "Python or the fonts could not be fetched just now; the course works without them, using your device’s own fonts. Try again later to add them.":
     "Python ya fonts abhi nahi aa sake; course unke bina bhi chalta hai, aapke device ke apne fonts ke saath. Unhe jodne ke liye baad mein phir try kijiye.",
-  "Part {n} of {m}":
-    "Hissa {n} / {m}",
   "Ship it, and get the job":
     "Ship kijiye, aur naukri paaiye",
   "about {m} min":
@@ -10884,8 +10882,6 @@ Object.assign(window.HING = window.HING || {}, {
     "Aaj apni streak shuru kijiye",
   "day in a row":
     "din lagaatar",
-  "Week {w} of {n}":
-    "Hafta {w} / {n}",
   "By week {n}":
     "Hafte {n} tak",
   "Standing rule one":
@@ -12828,7 +12824,20 @@ Object.assign(window.HING, {
   "The help assistant finds the policy and answers": "Help assistant policy dhoondhkar jawaab deta hai",
   "The cleaned chat is saved": "Saaf ki hui chat save hoti hai",
   "Theme Finder reports the week’s complaints": "Theme Finder hafte ki shikayatein batata hai",
-  "So a chapter about search or about pricing is never a new subject. It is about one step on this path.": "Isliye search ya pricing ka chapter koi naya vishay nahi hai. Woh isi raaste ke ek step ke baare mein hai."
+  "So a chapter about search or about pricing is never a new subject. It is about one step on this path.": "Isliye search ya pricing ka chapter koi naya vishay nahi hai. Woh isi raaste ke ek step ke baare mein hai.",
+  "about {n}": "lagbhag {n}",
+  "Mark as done": "Ho gaya",
+  "Open this part": "Yeh hissa kholiye",
+  "Every part, your progress and your skill tracker on one page": "Har hissa, aapki progress aur skill tracker ek hi page par",
+  "One question from earlier": "Pehle ka ek sawaal",
+  "Route": "Route",
+  "of {n} steps": "{n} steps mein se",
+  "of the way": "raasta poora",
+  "More on this page": "Is page par aur",
+  "Team": "Team",
+  "Skills": "Skills",
+  "day": "din",
+  "days": "din"
 });
 
 /* Hinglish: questions. Keyed on the exact English line. Each line is in one file only. */

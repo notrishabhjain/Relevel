@@ -291,69 +291,6 @@ function storyParts(R){
     return {n:i+1,title:hi&&x.titleHi?x.titleHi:T(x.title),blurb:hi&&x.blurbHi?x.blurbHi:x.blurb||'',
       hook:firstLine(hi&&first.summaryHi?first.summaryHi:first.summary),icon:PART_ICONS[i]||'book'}; })};
 }
-function storyHero(R,nx,sp,href){
-  const TR=window.TRAIL, hi=S.lang==='hi', U=TR.STORY[hi?'hi':'en'], pr=R.progressOf(S,R.STEPS), fresh=pr.done===0;
-  const sd=window.ENG&&window.ENG.streakDetail?window.ENG.streakDetail(S):{days:0}, total=(R.WEEKS||[]).length, mins=nx&&nx.mins?nx.mins:10;
-  const box=h('header',{class:'shero'}), p=sp.parts[sp.cur]||{}, fill=(t,o)=>t.replace(/\{(\w+)\}/g,(_,k)=>o[k]);
-  const cfg={lang:hi?'hi':'en',fresh};
-  if(!nx){ Object.assign(cfg,{kicker:fill(U.partOf,{n:sp.parts.length,m:sp.parts.length}),title:U.finTitle,lead:U.fin,cta:{label:U.finCta,href:'#/certificate'}}); }
-  else if(fresh){ Object.assign(cfg,{kicker:fill(U.premiseKick,{p:sp.parts.length,w:total,m:mins}),title:U.premiseTitle,lead:U.premise,
-    cta:{label:U.start,href,cls:'fopen'},meta:U.next+': '+stepTitle(nx),castId:'story-cast',chips:[TR.chip('bolt',T('Start your streak today'),'fstreak')]}); }
-  else Object.assign(cfg,{kicker:greeting()+' · '+fill(U.partOf,{n:sp.cur+1,m:sp.parts.length}),title:p.title,lead:p.blurb||p.hook,
-    cta:{label:U.cont,href,cls:'fopen'},meta:U.next+': '+stepTitle(nx)+' · ~'+mins+' min',
-    chips:[TR.chip('bolt',sd.days?'<b>'+sd.days+'</b> '+(sd.days>1?T('days in a row'):T('day in a row')):T('Start your streak today'),'fstreak'),
-      TR.chip('map',T('Week {w} of {n}').replace('{w}',nx.week).replace('{n}',total))]});
-  TR.hero(box,cfg);
-  return box;
-}
-function storyMapBox(R,sp){
-  const TR=window.TRAIL, hi=S.lang==='hi', U=TR.STORY[hi?'hi':'en'];
-  const box=h('section',{class:'smap storymap','aria-label':U.mapLabel});
-  TR.map(box,{lang:hi?'hi':'en',label:U.mapLabel,count:T('Part {n} of {m}').replace('{n}',sp.cur+1).replace('{m}',sp.parts.length),
-    stops:sp.parts.map((x,i)=>({n:x.n,kind:U.part,title:x.title,hook:x.blurb||x.hook,icon:x.icon,state:i<sp.cur?'done':i===sp.cur?'now':'next',href:'#/library#part-'+x.n})),
-    end:'<b>'+T('By week {n}').replace('{n}',(R.WEEKS||[]).length)+':</b> '+T('Ship it, and get the job')});
-  return box;
-}
-function focusCard(){
-  const R=window.ROUTE; if(!R||!R.nextStep) return null;
-  S.steps=S.steps||{}; S.read=S.read||{};
-  const hi=S.lang==='hi', box=h('section',{class:'focus','aria-label':T('What to study now')});
-  const tbox=h('div',{class:'ftrail',id:'home-trail'});
-  const draw=()=>{
-    box.innerHTML='';
-    const nx=R.nextStep(S), sp=storyParts(R), fresh=R.progressOf(S,R.STEPS).done===0;
-    box.appendChild(storyHero(R,nx,sp,nx?R.stepHref(nx,hi).replace(/^\/app\/(#\/)/,'$1'):''));
-    if(fresh&&nx){ const c=h('section',{class:'scast',id:'story-cast'}); window.TRAIL.cast(c,hi?'hi':'en'); box.appendChild(c); }
-    if(!nx){ box.appendChild(storyMapBox(R,sp)); }
-    else {
-      const wk=(R.WEEKS||[]).find(w=>w.n===nx.week)||{n:nx.week,steps:[nx]};
-      const stops=wk.steps.map(st=>({id:st.id,kind:['chapter','read','try'].includes(st.kind)?st.kind:'look',title:stepTitle(st),mins:st.mins,
-        what:st.what?T(st.what):'',done:R.progressOf(S,[st]).done===1,href:R.stepHref(st,hi).replace(/^\/app\/(#\/)/,'$1'),st}));
-      box.appendChild(tbox);
-      window.TRAIL.mount(tbox,{lang:hi?'hi':'en',compact:true,week:{n:wk.n,title:T(wk.title||''),why:T(wk.why||wk.job||''),ship:T(wk.ship||'')},stops,
-        info:x=>trailInfo(x.st),goClass:'fopen',doneClass:'fdone',
-        onDone:(x,on)=>{
-          const key=stepKey(x.st); S[key[0]]=S[key[0]]||{};
-          if(on){ S[key[0]][key[1]]=key[0]==='done'?true:Date.now(); if(key[0]==='done') S.sittings.push({ch:x.st.ch,at:Date.now()}); }
-          else if(key[0]==='done') S.done[key[1]]=false; else delete S[key[0]][key[1]];
-          save(); updateProgress(); draw(); }});
-      box.appendChild(storyMapBox(R,sp));
-    }
-    /* a path chosen on #/paths: one line, with its next chapter */
-    const P=S.path&&window.PATHS&&pathOf(S.path);
-    if(P){ const st=pathStats(P);
-      box.appendChild(h('p',{class:'fpath'},[h('b',{text:T('Your path')+': '}),T(P.title)+' \u00b7 '+st.done+'/'+st.cs.length+' ',
-        st.next?h('a',{href:'#/ch/'+st.next.id,text:T('Next')+': '+st.next.num+'. '+shortTitle(T(st.next.title))+' \u2192'}):h('span',{text:T('Path complete')})])); }
-    /* which route this is, and the way to change it (the picker is on the whole-course view) */
-    box.appendChild(h('p',{class:'dim small froute'},[routeLine(S.route==='experienced'?'experienced':'full')+' ',
-      h('a',{href:'#/#routepick',onclick:()=>{S.homeAll=true;save();}},T('Change route')+' →'),' \u00b7 ',
-      h('a',{href:'#/paths'},T('Paths by goal')+' →'),' \u00b7 ',
-      h('a',{href:'#/offline'},T('Use it offline')+' →')]));
-  };
-  draw();
-  return box;
-}
-window.FOCUS_CARD=focusCard;
 window.HOME_ALL=v=>{ if(v===undefined) return !!S.homeAll; if(v) S.homeAll=true; else delete S.homeAll; save(); route(); };
 
 function renderChapter(c){

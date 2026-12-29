@@ -431,6 +431,16 @@
     return box;
   }
 
+  /* the optional extra of one stop, for a page that draws its own card: a warm-up
+     question, a guess, or the three look-back lines. null when there is none. */
+  function warmUp(s, inf, lang) {
+    var L = UI[lang === 'hi' ? 'hi' : 'en'], mem = store();
+    if (s.kind === 'look') return { title: L.lookUp, optional: L.optional, node: look(s, mem, L), open: [0, 1, 2].some(function (i) { return mem.n['l:' + s.id + ':' + i]; }) };
+    if (inf.quiz && inf.quiz.opts && inf.quiz.opts.length) return { title: L.warmUp, optional: L.optional, node: quiz(s, inf.quiz, mem, L), open: mem.q[s.id] != null };
+    if (inf.pred && inf.pred.ask) return { title: L.predUp, optional: L.optional, node: pred(s, inf.pred, mem, L), open: !!mem.n['p:' + s.id] };
+    return null;
+  }
+
   var cssDone = false;
   function injectCss() {
     if (cssDone) return; cssDone = true;
@@ -903,5 +913,5 @@
     '@media (prefers-reduced-motion:reduce){.sh-shield,.sh-spark,.sh-dots circle,.sm-node.now{animation:none}}' +
     '@media print{.shero,.scast,.smap{display:none}}';
 
-  window.TRAIL = { mount: mount, road: road, UI: UI, hero: hero, cast: cast, map: storyMap, face: face, chip: chip, STORY: STORY, CAST: CAST };
+  window.TRAIL = { warm: warmUp, art: heroArt, stopIcon: pickIcon, mount: mount, road: road, UI: UI, hero: hero, cast: cast, map: storyMap, face: face, chip: chip, STORY: STORY, CAST: CAST };
 })();

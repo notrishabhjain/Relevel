@@ -115,11 +115,15 @@ function check(){
 /* the rail pill and the Today line */
 function summary(){ const f=facts(), x=xpOf(f).total, l=levelOf(x); return {xp:x,level:l,f}; }
 
+/* how close the certificate is, in per cent */
+function certPct(f){ const st=(f||facts()).st;
+  return st.route?Math.floor((st.route.d/(st.route.n||1)*0.5+st.skills.d/st.skills.n*0.3+st.exit.d/st.exit.n*0.1+st.capstone.d/st.capstone.n*0.1)*100):0; }
+
 /* Today: one line, level, XP, badges and how close the certificate is */
 function todayLine(){
   const f=facts(), X=xpOf(f), L=levelOf(X.total), won=badges(f).filter(b=>b.won).length, st=f.st;
   if(!X.total) return null;
-  const pct=st.route?Math.floor((st.route.d/(st.route.n||1)*0.5+st.skills.d/st.skills.n*0.3+st.exit.d/st.exit.n*0.1+st.capstone.d/st.capstone.n*0.1)*100):0;
+  const pct=certPct(f);
   return h('a',{class:'rwline',href:'#/rewards'},[h('span',{class:'rwlic',html:window.FIGS&&window.FIGS.iconSvg?window.FIGS.iconSvg('trophy','rnsvg'):''}),
     h('span',{},[h('b',{text:T('Level')+' '+L.n+' \u00b7 '+T(L.name)}),' \u00b7 '+fmt(X.total)+' XP \u00b7 '+won+' '+T('badges')]),
     h('span',{class:'rwlcert',text:f.cert?T('Certified')+' \u2713':T('Certificate')+': '+pct+'%'}),
@@ -331,5 +335,5 @@ function verifyPage(id){
   return w;
 }
 
-return { page, certPage, verifyPage, check, summary, todayLine, facts, xpOf, levelOf, badges, sheet, seal, LADDER, PRICE };
+return { certPct, page, certPage, verifyPage, check, summary, todayLine, facts, xpOf, levelOf, badges, sheet, seal, LADDER, PRICE };
 })();

@@ -67,7 +67,7 @@ body{
 
 /* ---------- masthead ---------- */
 .brand{padding:1.5rem 1.25rem 1.15rem;border-bottom:1px solid var(--rule)}
-.brand h1{
+.brand .bname{
   font-family:var(--serif);font-size:1.32rem;line-height:1.12;margin:0;
   font-weight:500;letter-spacing:-.012em;
 }
@@ -82,7 +82,7 @@ body{
 
 /* ---------- rail nav ---------- */
 .railsec{padding:1rem 1.25rem .3rem}
-.railsec h2{
+.railsec .railh{
   font-family:var(--mono);font-size:.6rem;letter-spacing:.15em;text-transform:uppercase;
   color:var(--muted);margin:0 0 .55rem;font-weight:500;
 }
@@ -849,7 +849,7 @@ button:disabled{opacity:.4;cursor:not-allowed}
   font-family:var(--mono);font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;
   color:var(--muted);cursor:pointer}
 .railtog:hover{color:var(--ink);background:none}
-.railsec h2:empty{display:none}
+.railsec .railh:empty{display:none}
 
 /* The "if it does not work" panel on a hands-on beat. Quiet and shut until
    somebody needs it; being stuck with no way out is where beginners stop. */
@@ -1589,8 +1589,8 @@ button.primary,.btnlink{background:var(--ink);border-color:var(--ink)}
 .ldact .ldnext{background:var(--accent);border-color:var(--accent);font-size:1.02rem;padding:.75rem 1.3rem}
 .ldguard{margin-top:1.2rem;text-align:left}
 .lesson .chead{margin-top:.4rem;padding-top:0}
-.railsec h2,.brand .ed,.brand .pct,.syncpill,.nnum{font-family:var(--sans)!important;text-transform:none!important;letter-spacing:.01em!important}
-.railsec h2{font-size:.78rem;font-weight:600;color:var(--muted)}
+.railsec .railh,.brand .ed,.brand .pct,.syncpill,.nnum{font-family:var(--sans)!important;text-transform:none!important;letter-spacing:.01em!important}
+.railsec .railh{font-size:.78rem;font-weight:600;color:var(--muted)}
 .brand .pct{font-size:.8rem;color:var(--ink-2)}
 .brand .ed{font-size:.78rem;color:var(--muted)}
 .syncpill{font-size:.78rem}
@@ -2221,10 +2221,10 @@ h3.sh{scroll-margin-top:6.5rem}
    - nothing is hidden waiting for an animation
    ===================================================================== */
 :root{--lbl:600 .8rem/1.35 var(--sans)}
-.cplbl,.kicker,.eyebrow,.eyebrow span,.railsec h2,.railgrp,.mpk,.chainlbl,.oplbl,.planhead .cplbl,
+.cplbl,.kicker,.eyebrow,.eyebrow span,.railsec .railh,.railgrp,.mpk,.chainlbl,.oplbl,.planhead .cplbl,
 .routeline .lbl,.projline .lbl,.callout .lbl,.labhead .k,.ctlbl,.ldcan h3,.railtog,.nc-lbl,.tr-kick,.lessonswitch,
 .chead .eyebrow span,.hero .kicker,.ophead .oplbl,.planlist dt{font:var(--lbl)!important;letter-spacing:.01em!important;text-transform:none!important}
-.cplbl,.kicker,.eyebrow,.railsec h2,.railgrp,.mpk,.chainlbl,.callout .lbl,.labhead .k,.ctlbl,.railtog,.planlist dt{color:var(--muted)!important}
+.cplbl,.kicker,.eyebrow,.railsec .railh,.railgrp,.mpk,.chainlbl,.callout .lbl,.labhead .k,.ctlbl,.railtog,.planlist dt{color:var(--muted)!important}
 .chead .eyebrow,.chead .eyebrow span{color:var(--muted)!important}
 .chead .eyebrow .dot{background:var(--rule)!important}
 /* sans for interface text; mono stays for code and numbers */
@@ -2397,7 +2397,7 @@ body.oncode .tbar #viewbtn{display:inline-flex!important}
 .rail .navlist a{gap:.7rem;border-radius:10px;padding:.48rem .7rem;font-size:.95rem}
 .rail .navlist a.on{background:color-mix(in srgb,var(--hot) 12%,var(--raised));color:var(--ink);font-weight:600}
 .rail .navlist a.on .nnum{color:var(--hot);opacity:1}
-.rail .railsec h2{font:600 .78rem/1.3 var(--sans)!important;text-transform:none!important;letter-spacing:.01em!important;color:var(--muted)}
+.rail .railsec .railh{font:600 .78rem/1.3 var(--sans)!important;text-transform:none!important;letter-spacing:.01em!important;color:var(--muted)}
 .rail .railformats .navlist a{font-size:.88rem;color:var(--ink-2)}
 .railtheme{display:inline-flex;align-items:center;gap:.45rem}
 .railtheme .thic{display:inline-grid}
@@ -2595,7 +2595,7 @@ html.aifz-app body.qplaying{padding-bottom:calc(var(--dk-h) + 9rem)!important}
    ===================================================================== */
 body{font-feature-settings:'cv11','ss01';letter-spacing:-.003em}
 h1,h2,h3,.ct,.tr-ct{letter-spacing:-.022em;text-wrap:balance}
-.brand h1{font-size:1.05rem;font-weight:600}
+.brand .bname{font-size:1.05rem;font-weight:600}
 .chead h1,.phead h1,.hero h1,.shero h1,.shero h2,.ldtitle,.lpart .lbody>h3.sh:first-child,h2.sec{font-weight:600!important;letter-spacing:-.028em!important}
 .chead h1{font-size:clamp(1.85rem,3.4vw,2.35rem)}
 .concept{font-style:normal;color:var(--muted);font-size:1.0625rem}

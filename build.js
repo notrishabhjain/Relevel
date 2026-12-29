@@ -31,7 +31,13 @@ const out = (f, s) => { fs.mkdirSync(p.dirname(p.join(R, f)), { recursive: true 
   fs.writeFileSync(p.join(R, f), s); };
 const outBin = out;
 
-const css = read('src/styles.css');
+/* The RJ design system (assets/rj, copied in by its own sync script and never edited here):
+   its tokens and parts, then what this app adds on top. Its cascade layer is opened, or this
+   app's older element rules would beat every part. Its font is served with the others. */
+const rjCss = read('assets/rj/tokens.css').replace(/@font-face\{[^}]*\}\n?/g, '') +
+  read('assets/rj/components.css').replace(/@layer rj\{([\s\S]*)\}\s*$/, '$1');
+if (/@layer|@font-face/.test(rjCss)) throw new Error('assets/rj: the layer or a font rule was not where the build expects it');
+const css = read('src/styles.css') + '\n' + rjCss + '\n' + read('src/home.css');
 const js = [
   'src/dom.js',
   'src/data/partA.js',
@@ -365,6 +371,7 @@ out(`dist/site/${APP_DIR}/index.html`, head(SITE_HEAD, '../icon-180.png',
   `<title>${TITLE}</title>\n${FONTS_SITE}\n<link rel="stylesheet" href="app.css">\n<script src="app.js"></script>`));
 /* the fonts every hosted page reads (assets/fonts, SIL OFL 1.1) */
 for (const f of fs.readdirSync(p.join(R, 'assets/fonts'))) outBin('dist/site/fonts/' + f, fs.readFileSync(p.join(R, 'assets/fonts', f)));
+for (const f of fs.readdirSync(p.join(R, 'assets/rj/fonts'))) outBin('dist/site/fonts/' + f, fs.readFileSync(p.join(R, 'assets/rj/fonts', f)));
 out('dist/site/index.html',
 `<!doctype html><html lang="en"><head>
 <meta charset="utf-8">
