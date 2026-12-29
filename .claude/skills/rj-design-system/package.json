@@ -1,0 +1,30 @@
+{
+  "name": "rj-design-system",
+  "version": "3.1.0",
+  "description": "One design system for websites, tools and phone apps: tokens, components, behaviour, icons and templates. No dependencies.",
+  "type": "module",
+  "style": "./dist/rj.css",
+  "main": "./dist/index.js",
+  "types": "./assets/ui.d.ts",
+  "exports": {
+    ".": { "types": "./assets/ui.d.ts", "default": "./dist/index.js" },
+    "./theme": { "types": "./assets/theme.d.ts", "default": "./dist/theme.js" },
+    "./rj.css": "./dist/rj.css",
+    "./rj.js": "./dist/rj.js",
+    "./tokens.css": "./assets/tokens.css",
+    "./components.css": "./assets/components.css",
+    "./tokens.json": "./native/tokens.json",
+    "./icons.svg": "./dist/icons.svg",
+    "./drawings.svg": "./dist/drawings.svg",
+    "./assets/*": "./assets/*",
+    "./package.json": "./package.json"
+  },
+  "files": ["assets", "dist", "native", "references", "scripts", "source", "SKILL.md", "CHANGELOG.md"],
+  "sideEffects": ["*.css", "./assets/ui.js", "./dist/rj.js", "./dist/index.js"],
+  "scripts": {
+    "build": "node scripts/build-all.mjs",
+    "check": "node scripts/build-all.mjs --check"
+  },
+  "license": "UNLICENSED",
+  "private": true
+}

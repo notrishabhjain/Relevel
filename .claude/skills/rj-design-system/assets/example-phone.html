@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shelf - Tool Library</title>
+<meta name="theme-color" content="#F5F3F6" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#241B2B" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="example-phone.webmanifest"><link rel="apple-touch-icon" href="icons/icon-180.png"><link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="components.css">
+<script>try{var t=localStorage.getItem('rj-theme');if(t==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+<script src="ui.js" defer></script>
+</head>
+<body class="rj">
+<div class="rj-screen" data-views data-title="Tool Library">
+<main>
+<section class="rj-view" data-view data-keep id="shelf">
+<h1>Shelf</h1>
+<form role="search"><div class="rj-search"><input class="rj-input" type="search" id="q" aria-label="Search tools" placeholder="Drill, ladder, shredder"></div></form>
+<div data-filter-scope class="rj-stack"><div class="rj-seg rj-filters" role="group" aria-label="Which tools"><button type="button" data-f="all" aria-pressed="true">All</button><button type="button" data-f="free" aria-pressed="false">Free now</button></div>
+<ul class="rj-links" id="tools"><li data-tags="free"><a href="#drill"><span>Hammer drill<small>Free now, needs a safety card</small></span></a></li><li data-tags="free"><a href="#drill"><span>Spirit level<small>Free now</small></span></a></li><li data-tags="out"><a href="#drill"><span>Pressure washer<small>Back on Friday</small></span></a></li><li data-tags="free"><a href="#drill"><span>Garden shredder<small>Free now, needs a safety card</small></span></a></li></ul>
+<div class="rj-empty" data-no-match id="none" hidden><h2>Nothing of that name</h2><p>Try a shorter word, or ask at the counter.</p></div></div>
+</section>
+<section data-view data-tab="shelf" id="drill">
+<header class="rj-appbar"><a class="rj-back" href="#shelf">Shelf</a><p>Hammer drill</p><div class="rj-pop-at"><button class="rj-icon-btn" type="button" data-pop aria-haspopup="menu" aria-expanded="false" aria-controls="more" aria-label="More for the drill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01"/></svg></button><div class="rj-pop is-end" id="more" role="menu" aria-label="More for the drill" hidden><button type="button" role="menuitem">Read the safety card</button><button type="button" role="menuitem">Report a problem</button></div></div></header>
+<div class="rj-view"><h1>Hammer drill</h1><div class="rj-row"><span class="rj-status rj-status--ok">Free now</span><span class="rj-chip rj-hue-vermilion">Power tools</span></div>
+<p>For concrete and brick. Comes with two batteries, a charger and four bits.</p>
+<dl class="rj-pairs"><dt>Loan</dt><dd>One week</dd><dt>Deposit</dt><dd>None</dd><dt>Weight</dt><dd>2.6 kg</dd></dl>
+<button class="rj-btn rj-btn--primary" type="button" data-dialog="reserve">Reserve</button></div>
+</section>
+<section class="rj-view" data-view id="loans">
+<h1>Loans</h1>
+<div class="rj-suggest"><div><h2>Get a reminder the day before?</h2><p>One message per loan. Nothing else.</p></div><div class="rj-row"><button class="rj-btn rj-btn--primary" type="button" id="yes">Remind me</button><button class="rj-btn" type="button" id="no">Not now</button></div></div>
+<ul class="rj-list"><li><div>Carpet washer<small>Due tomorrow, before 18:00</small></div><span class="rj-status rj-status--warn">Tomorrow</span></li><li><div>Tile cutter<small>Due on Friday</small></div><span class="rj-status rj-status--ok">On time</span></li></ul>
+</section>
+<section class="rj-view" data-view id="you">
+<h1>You</h1>
+<ul class="rj-rows"><li><div><span class="rj-avatar rj-hue-indigo" aria-hidden="true">AM</span><span>Asha M.<small>Card 1042, household</small></span></div></li><li><button type="button" data-dialog="house"><span>Who may collect for you<small>Tom K.</small></span></button></li></ul>
+<h2>Settings</h2>
+<ul class="rj-rows"><li><label class="rj-switch"><span>Remind me a day before</span><input type="checkbox" role="switch" id="remind"></label></li><li><label class="rj-switch"><span>Dark theme</span><input type="checkbox" role="switch" id="dark"></label></li></ul>
+<p class="rj-small">An example app. The library is not real.</p>
+</section>
+</main>
+<nav class="rj-dock" aria-label="Main"><ul>
+<li><a href="#shelf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16M7 5v7M12 5v10M17 5v5M4 20h16"/></svg>Shelf</a></li>
+<li><a href="#loans"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></svg>Loans<span class="rj-badge">1<span class="rj-sr"> due tomorrow</span></span></a></li>
+<li><a href="#you"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c1-4 4-6 8-6s7 2 8 6"/></svg>You</a></li>
+</ul></nav>
+</div>
+<dialog class="rj-sheet" id="reserve" aria-labelledby="reserve-h"><button class="rj-grab" type="button" aria-label="Make the sheet taller or smaller"></button><header><h2 id="reserve-h">Reserve the drill</h2><button class="rj-icon-btn" type="button" data-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
+<form class="rj-sheet-body rj-stack" data-check id="res"><fieldset class="rj-set"><legend>Collect it</legend><label class="rj-check"><input type="radio" name="when" checked> Today, until 18:00</label><label class="rj-check"><input type="radio" name="when"> Tomorrow morning</label></fieldset>
+<label class="rj-check"><input type="checkbox" required id="read" data-msg="Read the safety card first, then tick this."> I have read the safety card</label><button class="rj-btn rj-btn--primary">Reserve</button></form></dialog>
+<dialog class="rj-sheet" id="house" aria-labelledby="house-h"><button class="rj-grab" type="button" aria-label="Make the sheet taller or smaller"></button><header><h2 id="house-h">Who may collect</h2><button class="rj-icon-btn" type="button" data-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header><div class="rj-sheet-body rj-stack"><p>Tom K. can collect and return tools with your card.</p><button class="rj-btn" type="button" data-close>Done</button></div></dialog>
+<script>
+(function () {
+  var $ = function (i) { return document.getElementById(i); };
+  $('q').addEventListener('input', function () { var n = 0, q = this.value.trim().toLowerCase(); document.querySelectorAll('#tools li').forEach(function (l) { l.hidden = l.textContent.toLowerCase().indexOf(q) < 0; if (!l.hidden) n++; }); $('none').hidden = n > 0; });
+  $('q').form.addEventListener('submit', function (e) { e.preventDefault(); });
+  $('res').addEventListener('submit', function (e) { e.preventDefault(); $('reserve').close(); RJ.toast('Reserved. Collect it by 18:00.'); });
+  $('yes').addEventListener('click', function () { $('remind').checked = true; this.closest('.rj-suggest').remove(); RJ.toast('We will remind you the day before.'); });
+  $('no').addEventListener('click', function () { this.closest('.rj-suggest').remove(); });
+  $('dark').checked = document.documentElement.getAttribute('data-theme') === 'dark';
+  $('dark').addEventListener('change', function () { var t = this.checked ? 'dark' : 'light'; document.documentElement.setAttribute('data-theme', t); try { localStorage.setItem('rj-theme', t); } catch (e) { /* private mode */ } });
+})();
+</script>
+</body>
+</html>

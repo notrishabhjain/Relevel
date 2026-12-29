@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Example site: a tool library</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components.css">
+<script>try{if(localStorage.getItem('rj-theme')==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+<script src="ui.js" defer></script>
+</head>
+<body class="rj">
+<a class="rj-skip" href="#main">Skip to content</a>
+<div class="rj-nav-shell"><nav class="rj-nav rj-nav--on-hero" aria-label="Main">
+<a class="rj-brand" href="#main"><span class="rj-brand-mark" aria-hidden="true">TL</span><span>Tool Library</span></a>
+<ul id="menu"><li><a href="#collections">Collections</a></li><li><a href="#how">How it works</a></li><li><a href="example-app.html">Desk</a></li></ul>
+<div class="rj-nav-tools"><button class="rj-icon-btn rj-theme-btn" type="button" aria-label="Dark theme" aria-pressed="false"><svg class="rj-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="rj-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg></button><a class="rj-btn rj-btn--primary rj-btn--small rj-nav-cta" href="#join">Join</a><button class="rj-icon-btn rj-menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
+</nav></div>
+<main id="main">
+<header class="rj-hero rj-sunset"><div class="rj-wrap">
+<div><h1>Borrow the tool, not the clutter.</h1><p class="rj-lead">A neighbourhood library for things you need twice a year. Reserve online, collect from the counter, bring it back in a week.</p>
+<div class="rj-row rj-hero-actions"><a class="rj-btn rj-btn--primary" href="#join">Become a member</a><a class="rj-btn" href="#collections">See the collections</a></div></div>
+<svg viewBox="0 0 420 300" role="img" aria-label="Illustration: a wall of tools, one hook empty because the tool is out on loan."><rect x="10" y="10" width="400" height="280" rx="28" fill="#fff" opacity=".14"/><g fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"><path d="M80 70v130M56 70h48"/><path d="M170 70v60M150 130h40v70h-40z"/><path d="M262 70l34 34-90 90" opacity="0"/><path d="M340 70v84M316 154h48l-8 50h-32z"/></g><path d="M250 66v138M234 204h32" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-dasharray="2 14"/><g fill="#fff"><circle cx="80" cy="44" r="6"/><circle cx="170" cy="44" r="6"/><circle cx="250" cy="44" r="6"/><circle cx="340" cy="44" r="6"/></g><rect x="206" y="228" width="88" height="36" rx="18" fill="#fff"/><text x="250" y="252" text-anchor="middle" font-family="Inter,sans-serif" font-size="17" font-weight="650" fill="#7A2558">On loan</text></svg>
+<dl class="rj-facts"><div><dt>7 days</dt><dd>to use each tool, renewable once</dd></div><div><dt>4 collections</dt><dd>from drills to pressure washers</dd></div><div><dt>1 counter</dt><dd>to collect from and return to</dd></div><div><dt>0 fees</dt><dd>when a tool comes back on time</dd></div></dl>
+</div></header>
+<section class="rj-sec" id="collections"><div class="rj-wrap"><div class="rj-sec-head"><h2 class="rj-sec-title">Four collections</h2></div>
+<div class="rj-grid">
+<a class="rj-tile rj-tile--wide rj-hue-vermilion" href="#join"><div><h3>Power tools, checked after every loan</h3><p>Each one comes with its case, its charger and a one-page safety card.</p><span>Most borrowed</span></div><svg viewBox="0 0 300 130" aria-hidden="true"><rect x="20" y="24" width="150" height="50" rx="20" fill="#fff"/><path d="M170 40h50v18h-50z" fill="#fff" opacity=".8"/><path d="M220 49h62" stroke="#fff" stroke-width="8" stroke-linecap="round"/><path d="M60 74l-10 46h52l-6-46z" fill="#fff" opacity=".8"/></svg></a>
+<a class="rj-tile rj-hue-green" href="#join"><h3>Garden</h3><p>Spades, strimmers, a shredder.</p><span>Busiest in spring</span></a>
+<a class="rj-tile rj-hue-blue" href="#join"><h3>Cleaning</h3><p>Carpet and pressure washers.</p><span>Reserve a week ahead</span></a>
+<a class="rj-tile rj-hue-indigo" href="#join"><h3>Measuring</h3><p>Levels, lasers, a damp meter.</p><span>Usually on the shelf</span></a>
+</div></div></section>
+<section class="rj-sec" id="how"><div class="rj-wrap"><h2 class="rj-sr">How it works</h2><div class="rj-tabs rj-tabs--side" id="about" data-hash><div class="rj-seg" role="tablist" aria-label="How the library works"><button type="button" role="tab" id="t-steps" aria-controls="steps" aria-selected="true">From shelf to shelf</button><button type="button" role="tab" id="t-change" aria-controls="change" aria-selected="false">What changed</button><button type="button" role="tab" id="t-rules" aria-controls="rules" aria-selected="false">The rules</button></div><div>
+<div role="tabpanel" id="steps" aria-labelledby="t-steps"><div class="rj-sec-head"><h3>Five steps, one week</h3></div><ol class="rj-stages"><li><b>Reserve</b><p>Choose the tool and the day.</p></li><li><b>Collect</b><p>Show your card at the counter.</p></li><li><b>Use</b><p>Read the safety card first.</p></li><li><b>Clean</b><p>Five minutes with a cloth.</p></li><li><b>Return</b><p>We check it while you wait.</p></li></ol><button class="rj-btn rj-next" type="button" data-go="change">Next: what changed</button></div>
+<div role="tabpanel" id="change" aria-labelledby="t-change"><div class="rj-sec-head"><h3>Paper cards, replaced</h3></div><table class="rj-change"><caption class="rj-sr">How borrowing worked before and works now</caption><thead><tr><td></td><th scope="col">Before</th><th scope="col">Now</th></tr></thead><tbody><tr><th scope="row">Finding a tool</th><td data-label="Before">Ask at the counter</td><td data-label="Now">Search from home</td></tr><tr><th scope="row">Knowing it is free</th><td data-label="Before">Look for the empty hook</td><td data-label="Now">See it on the page</td></tr></tbody></table></div>
+<div role="tabpanel" id="rules" aria-labelledby="t-rules"><div class="rj-sec-head"><h3>Three rules, and why</h3></div><div class="rj-folds"><details class="rj-fold" name="r" open><summary><h4>Bring it back clean</h4></summary><div><p>The next person collects it the same day.</p></div></details><details class="rj-fold" name="r"><summary><h4>Tell us if it broke</h4></summary><div><p>Things wear out. We only need to know before the next loan.</p></div></details><details class="rj-fold" name="r"><summary><h4>One card, one person</h4></summary><div><p>Whoever borrowed it has read the safety card.</p></div></details></div></div></div></div></div></section>
+<section class="rj-sec"><div class="rj-wrap rj-split"><div class="rj-card"><h3>What stays a person’s call</h3><p>The site suggests a tool. The volunteer at the counter decides whether it is safe for the job.</p></div><div class="rj-callout"><p class="rj-label rj-label--accent">Good to know</p><p>You can read the <a href="https://www.w3.org/WAI/" rel="external">accessibility guidance</a> this site follows.</p></div></div></section>
+</main>
+<footer class="rj-foot" id="join"><div class="rj-wrap"><div class="rj-foot-panel rj-sunset"><div><h2>Bring one proof of address.</h2><p>Joining takes five minutes at the counter.</p></div><div class="rj-row"><a class="rj-btn" href="example-app.html">See the desk app</a></div></div>
+<div class="rj-foot-base"><span>An example page. The library is not real.</span><nav aria-label="Footer"><a href="#collections">Collections</a><a href="#how">How it works</a></nav></div></div></footer>
+</body></html>
