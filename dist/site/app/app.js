@@ -33948,7 +33948,8 @@ function homePage(){
         !nx?h('a',{class:'rj-btn rj-btn--primary',href:'#/certificate',text:U.finCta}):null]),
       h('div',{class:'hm-art',html:TR.art()})]);
     const kpi=(href,name,v,sub)=>h('a',{class:'rj-kpi',href},[h('span',{text:name}),h('b',{class:'rj-num',text:v}),h('small',{text:sub})]);
-    const facts=fresh?null:h('nav',{class:'hm-facts','aria-label':T('Your progress')},[
+    /* anyone with something to count sees it, even before the first step is finished */
+    const facts=fresh&&!(window.REWARDS&&window.REWARDS.summary().xp)?null:h('nav',{class:'hm-facts','aria-label':T('Your progress')},[
       kpi('#/rewards',T('Streak'),String(sd.days),T(sd.days===1?'day':'days')),
       kpi('#/start',T('Route'),String(pr.done),homeFill(T('of {n} steps'),{n:pr.total})),
       window.REWARDS?kpi('#/rewards',T('Certificate'),window.REWARDS.certPct()+'%',T('of the way')):null]);

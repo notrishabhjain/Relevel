@@ -2762,6 +2762,12 @@ console.log('\n— what to study now: this week as a trail —');
   await d.page.locator('.rj-home details.hm-warm > summary').click();
   await d.page.waitForSelector('.rj-home .tr-quiz .tr-opt');
   await d.page.locator('.rj-home .tr-opt').nth(1).click();
+  /* the order changes by the day: if that was the right one, start again and pick another */
+  if (await d.page.locator('.rj-home .tr-opt.wrong').count() === 0) {
+    await d.page.evaluate(() => localStorage.removeItem('aifz-trail-v1'));
+    await revisit(d.page); await d.page.locator('.hm-dot').nth(3).click();
+    await d.page.locator('.rj-home details.hm-warm > summary').click(); await d.page.locator('.rj-home .tr-opt').nth(0).click();
+  }
   ok(await d.page.evaluate(() => /Not quite|Right/.test(document.querySelector('.rj-home .tr-fb').textContent) && !!document.querySelector('.rj-home .tr-again')), 'the app\u2019s stops answer back too, with a way to try again');
   await revisit(d.page);
   await d.page.locator('.hm-dot').nth(3).click();
