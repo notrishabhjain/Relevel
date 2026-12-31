@@ -49,7 +49,6 @@ body.rj-on .rail .railsec{padding:0;border:0}
 
 /* the phone app's bar and its sheet */
 html:has(body.rj-on){--dk-bg:var(--rj-glass);--dk-sheet:var(--rj-surface);--dk-ink:var(--rj-text);--dk-mute:var(--rj-muted);--dk-pill:var(--rj-accent-soft);--dk-acc:var(--rj-accent);--dk-rule:var(--rj-line);--dk-tile:var(--rj-bg)}
-body.rj-on .aifz-dock :is(a,button){font-family:var(--rj-font);font-size:var(--rj-t-s);letter-spacing:-.02em}
 body.rj-on .aifz-dock .on{color:var(--rj-accent)}
 
 
@@ -200,3 +199,18 @@ body.rj-base #main .ctl{gap:var(--rj-s2)}
 /* the largest text on the narrowest phone: a bar wraps before it pushes the page wide */
 body.rj-base #main .lessonbar .lmeta{flex-wrap:wrap;gap:0 var(--rj-s3);white-space:normal}
 @media (max-width:360px){body.rj-on .tbar{gap:var(--rj-s1);padding-inline:var(--rj-s2)}body.rj-on .tbar button.sm{padding-inline:var(--rj-s2)}body.rj-on .tbar button.langtog .lgo,body.rj-on .tbar #viewbtn .vgo{padding-inline:var(--rj-s1)}}
+/* large text on a phone: what stands side by side may wrap, nothing pushes the page wide */
+body.rj-base #main :is(.arttitle,.pgctl label,.exhead,.prochead){flex-wrap:wrap;min-width:0}
+body.rj-base #main :is(h1,h2,h3,b,strong,.opt,.btnlink){overflow-wrap:break-word}
+body.rj-base #main :is(select,input,textarea){max-width:100%}
+.rj-prefs .rj-switch input{flex:none}
+body.rj-base #main li.gmn{flex:0 0 auto;min-width:6em;max-width:11em}
+body.rj-base #main li.gmn :is(b,span){overflow-wrap:break-word;white-space:normal}
+body.rj-base #main .skpct{min-width:3em;padding-inline-end:var(--rj-s2);text-align:end}
+body.rj-base #main .skrow{min-width:0}
+body.rj-base #main .skn{flex:1 1 0;min-width:0;overflow-wrap:anywhere}
+body.rj-base #main .skm{flex:none;width:auto}
+body.rj-base #main .skm .meter{flex:none;width:32px}
+body.rj-base #main ol.gmpipe{grid-template-columns:repeat(10,minmax(7.5em,1fr));font-size:var(--rj-t-s)}
+@media (min-width:620px){body.rj-base #main .skm .meter{width:64px}}
+@media (max-width:619px){body.rj-base #main .skrow{flex-wrap:wrap}}

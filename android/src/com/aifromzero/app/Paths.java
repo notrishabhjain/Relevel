@@ -103,8 +103,11 @@ final class Paths {
         return h;
     }
 
-    static String withToken(String html, String token) {
-        String tag = "<script>window.__AIFZ_TOKEN=" + quote(token) + ";</script>";
+    /** Also the phone's own text size: the pages are laid out in rem, so they grow with the root size and wrap where they must. */
+    static String withToken(String html, String token, float textScale) {
+        int percent = Math.round(100 * Math.max(0.85f, Math.min(1.5f, textScale)));
+        String tag = "<script>window.__AIFZ_TOKEN=" + quote(token) + ";"
+            + (percent == 100 ? "" : "document.documentElement.style.fontSize='" + percent + "%';") + "</script>";
         int i = html.toLowerCase(Locale.ROOT).indexOf("<head>");
         return i < 0 ? tag + html : html.substring(0, i + 6) + tag + html.substring(i + 6);
     }

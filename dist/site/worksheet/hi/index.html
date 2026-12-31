@@ -523,7 +523,7 @@ h3{font-weight:650}
 
 /* the bar: solid, one line; what does not fit scrolls sideways */
 header.bar[class]{height:auto;min-height:64px;flex-wrap:nowrap;gap:var(--rj-s2);padding:var(--rj-s2) max(var(--rj-gutter),env(safe-area-inset-right)) var(--rj-s2) max(var(--rj-gutter),env(safe-area-inset-left));border:0;background:var(--rj-surface);-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:0 1px 0 var(--rj-line);font-size:var(--rj-t-s)}
-header.bar .brand{display:flex;flex-direction:column;justify-content:center;min-height:var(--rj-tap);flex:1 1 0;min-width:0;margin-inline-end:auto;font:650 var(--rj-t-m)/1.2 var(--rj-font);letter-spacing:-.02em}
+header.bar .brand[class]{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;min-height:var(--rj-tap);flex:1 1 0;min-width:0;margin-inline-end:auto;font:650 var(--rj-t-m)/1.2 var(--rj-font);letter-spacing:-.02em}
 header.bar .brand .mark{font:inherit;letter-spacing:inherit}
 header.bar :is(a.nav,button,.b){display:inline-flex;align-items:center;justify-content:center;gap:var(--rj-s2);flex:none;min-width:var(--rj-tap);min-height:var(--rj-tap);padding:0 var(--rj-s4);border:0;border-radius:var(--rj-r-pill);background:none;color:var(--rj-muted);font:600 var(--rj-t-s)/1.2 var(--rj-font);letter-spacing:-.011em;text-decoration:none;white-space:nowrap;cursor:pointer}
 header.bar :is(a.nav,button,.b):hover{background:var(--rj-surface-2);color:var(--rj-text)}
@@ -591,6 +591,7 @@ main a.sh-cta{border-radius:var(--rj-r-pill)!important}
 .shero,.scast{border:0!important}
 .skip{display:inline-flex;align-items:center;min-height:var(--rj-tap)}
 .find input{min-height:var(--rj-tap)}
+@media (max-width:480px){html.aifz-app header.bar #size-up{display:none}}
 </style>
 <script>document.documentElement.classList.add('js');</script>
 </head>

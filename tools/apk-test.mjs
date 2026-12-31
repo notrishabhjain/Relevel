@@ -151,6 +151,30 @@ try {
   ok(/In your notifications/.test(await page.locator('.focuspage').textContent()), 'the Focus page says the card is showing');
   await page.locator('.fstart button').click(); await page.waitForTimeout(800);
   ok(await page.evaluate(() => !!document.getElementById('focusbar') && window.FOCUS.streak() === 1), 'five minutes start with one tap, and the start counts at once');
+  /* the screens under a finger, on a small phone, with ordinary and with large text (Dec 2026: a rule for
+     touch screens had crushed the switches on the Look page, and no desktop test could see it) */
+  const faults = [];
+  for (const [w, zoom, look] of [[360, 1, {}], [360, 1.3, {}], [412, 1.15, { text: 'xlarge', space: 'roomy' }]]) {
+    await page.setViewportSize({ width: w, height: 780 });
+    await page.evaluate(l => window.rjLook({ text: '', space: '', ...l }), look);
+    for (const u of ['app/#/', 'app/#/look', 'app/#/ch/ch5', 'app/#/start', 'app/#/map', 'app/#/paths', 'app/#/playground', 'app/#/language', 'app/#/skills', 'app/#/data', 'plan/', 'worksheet/', 'book/']) {
+      await page.goto('about:blank'); await page.goto(BASE + '/' + u); await page.waitForTimeout(350);
+      const bad = await page.evaluate(z => { const d = document.documentElement; d.style.fontSize = z * 100 + '%'; const o = [], W = d.clientWidth;
+        if (Math.max(d.scrollWidth, document.body.scrollWidth) > W + 1) o.push('wider than the phone by ' + (d.scrollWidth - W));
+        for (const e of document.querySelectorAll('.aifz-dock a,.aifz-dock button')) { const r = e.getBoundingClientRect(), l = e.querySelector('.dk-l'); if (r.left < -1 || r.right > innerWidth + 1 || r.bottom > innerHeight + 1 || l.scrollWidth > l.clientWidth + 1) o.push('the bar cuts ' + e.textContent.trim()); }
+        for (const e of document.querySelectorAll('.rj-switch input')) { const r = e.getBoundingClientRect(); if (r.width < 48 || r.height < 28) o.push('a switch is ' + Math.round(r.width) + 'x' + Math.round(r.height)); }
+        for (const e of document.querySelectorAll('.hm-facts .rj-kpi')) { const t = [...e.children].map(x => x.getBoundingClientRect().top); if (!(t[0] < t[1] && t[1] < t[2])) o.push('a figure runs into its words'); }
+        return o; }, zoom);
+      for (const x of bad) faults.push(w + 'px ' + zoom + ' ' + u + ': ' + x);
+    }
+  }
+  ok(!faults.length, 'on a phone nothing is cut, crushed or wider than the screen, with large text too', [...new Set(faults)].slice(0, 6).join(' | '));
+  await page.evaluate(() => window.rjLook({ text: '', space: '' })); await page.setViewportSize({ width: 412, height: 915 });
+  await page.goto('about:blank'); await page.goto(BASE + '/' + 'app/#/look'); await page.waitForSelector('.rj-prefs');
+  await page.locator('.rj-options label:text-is("Teal")').tap(); await page.locator('.rj-switch', { hasText: 'Underline every link' }).tap();
+  const lk = await page.evaluate(() => { const o = window.rjLook(), i = document.querySelector('.rj-switch input[value=line]'); return { c: o.colour, l: o.links, on: i.checked, a: getComputedStyle(document.documentElement).getPropertyValue('--rj-accent').trim() }; });
+  ok(lk.c === 'teal' && lk.l === 'line' && lk.on && lk.a === '#07736B', 'the Look page answers a finger', JSON.stringify(lk));
+  await page.tap('.lookreset');
   const cdn = outside.filter(u => /cdn\.jsdelivr\.net|fonts\.(googleapis|gstatic)\.com/.test(u));
   ok(!cdn.length, 'nothing was fetched from a CDN or Google Fonts', cdn.slice(0, 3).join(' '));
   ok(!errors.length, 'no page errors on the way', errors.slice(0, 3).join(' | '));

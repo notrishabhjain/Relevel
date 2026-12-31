@@ -21,10 +21,12 @@ final class AssetServer {
     private static final Charset UTF8 = Charset.forName("UTF-8");
     private final AssetManager assets;
     private final String token;
+    private final float textScale;
 
-    AssetServer(AssetManager assets, String token) {
+    AssetServer(AssetManager assets, String token, float textScale) {
         this.assets = assets;
         this.token = token;
+        this.textScale = textScale;
     }
 
     /** null: not ours, let the network have it. */
@@ -48,7 +50,7 @@ final class AssetServer {
             try {
                 if (mime.equals("text/html")) {
                     String html = new String(readAll(in), UTF8);
-                    return response(200, "OK", mime, new ByteArrayInputStream(Paths.withToken(html, token).getBytes(UTF8)));
+                    return response(200, "OK", mime, new ByteArrayInputStream(Paths.withToken(html, token, textScale).getBytes(UTF8)));
                 }
                 return response(200, "OK", mime, in);
             } catch (IOException e) {

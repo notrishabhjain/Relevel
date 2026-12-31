@@ -55,7 +55,7 @@ public final class MainActivity extends Activity {
         super.onCreate(saved);
         String token = newToken();
         String version = versionName();
-        AssetServer server = new AssetServer(getAssets(), token);
+        AssetServer server = new AssetServer(getAssets(), token, getResources().getConfiguration().fontScale);
 
         web = new WebView(this);
         web.setBackgroundColor(0xFFF5F3F6);
@@ -67,6 +67,8 @@ public final class MainActivity extends Activity {
         s.setAllowFileAccess(false);
         s.setMediaPlaybackRequiresUserGesture(false);
         s.setSupportMultipleWindows(false);
+        /* the page applies the phone's text size itself (Paths.withToken): a WebView's own zoom makes words outgrow their buttons */
+        s.setTextZoom(100);
         s.setUserAgentString(s.getUserAgentString() + " AIFZApp/" + version);
         web.addJavascriptInterface(new Bridge(this, token, version), "AIFZAndroid");
         web.setWebViewClient(new Client(server));
