@@ -5,7 +5,7 @@ import { messageFor, weekdaysSince, istParts, allowedEndpoint, makeKeys, vapidHe
 import { MESSAGES } from '../api/_lib/nudge-messages.js';
 import { STEPS, WEEKS, stepDone } from '../src/data/route.mjs';
 import * as ROUTE from '../src/data/route.mjs';
-import { CERT, ID_RE, certStatus, certHours } from '../src/data/cert.mjs';
+import { CERT, ID_RE, certStatus, certHours, skillsProven } from '../src/data/cert.mjs';
 const EXPECT = JSON.parse(readFileSync(new URL('../content/defaults.json', import.meta.url), 'utf8'));
 const B = process.env.BASE || 'http://127.0.0.1:8788';
 let pass = 0, fail = 0;
@@ -342,6 +342,14 @@ console.log('\n— the certificate —');
   full.att = Object.keys(bySk).filter(k => k < 'S44').flatMap(k => right(k, 2));
   full.capEv = { url: 'https://example.github.io/guard', caught: 94, alarms: 6, cost: 0.12 };
   cs = certStatus(full, ROUTE);
+  /* the final test is marked, and a claim that does not add up is refused */
+  ok(!cs.test.ok, 'with no final test the bar is not met');
+  for (const best of [{ right: 39, of: 50 }, { right: 20, of: 20 }, { right: 60, of: 50 }, { right: '50', of: 50 }]) ok(!certStatus({ ...full, ft: { best } }, ROUTE).test.ok, 'not a pass: ' + JSON.stringify(best));
+  full.ft = { best: { at: 1, right: 43, of: 53 } };
+  ok(certStatus(full, ROUTE).test.ok, '43 of 53 is a pass');
+  { const a = (i, t, k, h) => ({ i, sk: 'S01', t, k, h, d: 2 }), n = att => skillsProven({ att }).n, D = 864e5;
+    ok(n([a('x', 1, 1), a('y', 2, 1)]) === 1 && n([a('x', 1, 0), a('x', 2, 1), a('y', 1, 0), a('y', 2, 1)]) === 0 && n([a('x', 1, 1, 1), a('y', 2, 1)]) === 0, 'a right answer straight after seeing it proves nothing');
+    ok(n([a('x', 1, 1), a('y', 2, 1), a('y', D, 0)]) === 0 && n([a('x', 1, 1), a('y', 2, 1), a('y', D, 0), a('y', 3 * D, 1)]) === 1, 'a later miss takes the proof away until it is right on another day'); }
   ok(cs.capstone.ok && !cs.skills.ok && cs.skills.short.join() === 'del', 'thirty skills are not enough while one area has none', JSON.stringify(cs.skills));
   full.att.push(...right('S44', 2), ...right('S45', 1), ...right('S45', 1));
   ok(!certStatus(full, ROUTE).skills.ok, 'the same question right twice proves nothing');

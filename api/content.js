@@ -63,7 +63,7 @@ function validate(kind, data) {
       ids.add(id);
       if (typeof sk !== 'string') fail(`item ${id} needs a skill id`);
       if (![1, 2, 3].includes(diff)) fail(`item ${id} difficulty must be 1, 2 or 3`);
-      if (!['mcq', 'multi', 'num', 'order', 'judge'].includes(type)) fail(`item ${id} has an unknown type`);
+      if (!['mcq', 'multi', 'num', 'order', 'text', 'judge'].includes(type)) fail(`item ${id} has an unknown type`);
       if (typeof stem !== 'string' || !stem) fail(`item ${id} needs a stem`);
       if (type === 'mcq') {
         if (!Array.isArray(opts) || opts.length < 2) fail(`item ${id} needs at least two options`);
@@ -77,6 +77,7 @@ function validate(kind, data) {
         if (!Array.isArray(opts) || !Array.isArray(ans) || ans.length !== opts.length) fail(`item ${id} order answer must list every option once`);
       }
       if (type === 'num' && (!Array.isArray(ans) || typeof ans[0] !== 'number')) fail(`item ${id} needs [value, tolerance]`);
+      if (type === 'text' && (!Array.isArray(ans) || !ans.length || ans.some(x => typeof x !== 'string' || !x.trim()))) fail(`item ${id} needs at least one accepted answer`);
       if (type === 'judge' && typeof ans !== 'string') fail(`item ${id} needs a model answer`);
       /* Every gradeable type also carries the explanation shown after answering.
          A judge item's model answer is that explanation, so it stops at seven. */

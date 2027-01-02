@@ -32,9 +32,9 @@ were right but whether you *knew* you were — and reports your overconfidence i
 | Layer | What it does |
 | --- | --- |
 | **47 skills** in 8 domains | Each with behavioural L1–L4 descriptors, mapped to chapters, labs and exercises |
-| **265 assessment items** | Five types: multiple choice, select-all, numeric estimation, ordering, and open judgment scored against a model answer. 60% are analysis-level |
+| **306 assessment items** | Six types: multiple choice, select-all, numeric, ordering, a typed word, and open judgment scored against a model answer. Eight need several skills at once |
 | **Checkpoints in the reading** | Chapters interrupt themselves: a question from the bank where the idea was just explained, a prediction committed before the answer unlocks, or a short piece of writing whose model answer stays locked until you have written your own |
-| **Mastery model** | Gain scales with item difficulty and shrinks as mastery rises; decays to a 70% floor with time since practice |
+| **Mastery model** | Gain scales with item difficulty and shrinks as mastery rises; decays to a 50% floor with time since practice. Levels need proof: an answer seen in the last day does not count, and missing an old question costs a level |
 | **Spaced repetition** | SM-2 scheduler per item, with a 21-day review forecast |
 | **Calibration** | Brier score and a calibration curve; tells you if your confidence is systematically wrong |
 | **28 exercises** | Applied deliverables, rubric-scored and **versioned** — do it again in six weeks and watch the score move |
@@ -514,7 +514,8 @@ material written to the same pedagogy.
 
 `src/data/cert.mjs` holds its name, its bar and its wording, and both the app and the server read it.
 It is issued only when the synced record shows every route step, at least 30 skills proven (two different
-questions right in each, and two skills in every domain), the self-assessed exit test, and the capstone
+questions right in each without having just seen them, and two skills in every domain), a pass in the final test
+(`src/finaltest.js`: at least 50 mixed questions, 80%), the self-assessed exit list, and the capstone
 published with its numbers. The server gives it an ID; the QR code (`src/qr.js`, made offline) opens
 `/app/#/verify/<id>`, which shows what was checked. The issuer is the course's own credentialing name.
 Never replace it with a real institution's name, and never print a claim the checks do not make true.

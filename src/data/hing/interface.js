@@ -108,10 +108,6 @@ Object.assign(window.HING = window.HING || {}, {
     "Untees cheezein. Kisi ko poora tabhi nishaan lagaiye jab koi aur use uthakar dekh sake ki aapne kya kiya — maap, daawa nahi. <em>Kahan rakhi hai</em> mein repository ka raasta ya link likhiye, taaki pack apne-aap judta jaaye.",
   "where it lives — a path or a link":
     "kahan rakhi hai — ek raasta ya ek link",
-  "Final exit test":
-    "Aakhri nikaas pareeksha",
-  "Thirteen things, each of which is something you do rather than something you know. Tick one when you could do it in front of a stranger, with an unfamiliar system, without reaching for jargon.":
-    "Terah cheezein, aur har ek aisi jo aap karte hain — jaante bhar nahi. Nishaan tab lagaiye jab aap use kisi ajnabi ke saamne, kisi anjaan system par, bina bhaari shabdon ka sahara liye kar sakein.",
   "What you end up with":
     "Aakhir mein aapke paas kya bachta hai",
   "Product-sense rounds ask how you know users have the problem. This week you practise asking what they really did.":
@@ -724,8 +720,6 @@ Object.assign(window.HING = window.HING || {}, {
     "Picture ko step by step dekhiye.",
   "Skills baseline":
     "Skills ki buniyaad",
-  "18 questions across every skill group. Practice starts from what it finds.":
-    "Har skill group ke 18 sawaal. Practice wahin se shuru hoti hai jo yeh paata hai.",
   "Nothing measured yet. Run the skills baseline and this fills in.":
     "Abhi kuch maapa nahi gaya. Skills ki buniyaad chalaiye aur yeh bhar jaayega.",
   "Skills baseline →":

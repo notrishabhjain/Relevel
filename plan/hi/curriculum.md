@@ -211,12 +211,12 @@ GovTech product manager ke liye yeh achha portfolio project hai, teen wajah se. 
 
 **Poora kab maanein (Hafta 25):** ek public findings document jo apne mukhya numbers se khulta hai. Ismein ek imaandaar failure ka udaharan aur har check ki cost hai. Teen minute ka screen-recorded demo hai. Aur ek link hai jo koi bhi khol sake.
 
-## Ant: exit test, certificate, naukri ki khoj {#finish}
+## Ant: final test, certificate, naukri ki khoj {#finish}
 
 Route hafte 28 mein teen cheezon par khatam hota hai, is kram mein.
 
-1. **Exit test.** Terah kaabiliyatein, [evidence page](../app/#/evidence#exit-test) par. Har ek aap khud tick karte hain, isliye sakht rahiye: kya aap ise kisi ajnabi ke saamne kar sakte hain?
-2. **Certificate.** [Certificate page](../app/#/certificate) chaar cheezein jaanchta hai: route ka har step, sawaalon ke jawaab dekar saabit ki hui skills, exit test, aur numbers ke saath published capstone. Sign in hone par ise ek ID aur QR code milta hai jise employer scan kar sakta hai. Yeh ek swatantra certificate hai, degree nahi. Aapka published kaam zyaada maayne rakhta hai, aur certificate usi se link karta hai.
+1. **Final test.** Har skill par ek sawaal, phir kuch aise jo skills ko milate hain, [app](../app/#/practice/exam) mein. Ant tak kuch jaancha nahi jaata, aur 80% chahiye. Aap ise beech mein rok sakte hain. Phir exit list dekhiye: terah kaabiliyatein, [evidence page](../app/#/evidence#exit-test) par. Har ek aap khud tick karte hain, isliye sakht rahiye.
+2. **Certificate.** [Certificate page](../app/#/certificate) paanch cheezein jaanchta hai: route ka har step, sawaalon ke jawaab dekar saabit ki hui skills, final test, exit list, aur numbers ke saath published capstone. Sign in hone par ise ek ID aur QR code milta hai jise employer scan kar sakta hai. Yeh ek swatantra certificate hai, degree nahi. Aapka published kaam zyaada maayne rakhta hai, aur certificate usi se link karta hai.
 3. **Naukri ki khoj.** Hafte 27 ki role matrix, case study aur portfolio page istemaal kijiye. Pehle apne pehle darwaze par apply kijiye.
 
 ## Interview ki taiyaari

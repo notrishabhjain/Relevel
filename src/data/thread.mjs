@@ -181,7 +181,7 @@ c6: { from: 'Real users bring messages the guard is unsure about, and sooner or 
 c7: { from: 'You can now run the guard safely for a company. A government department asks for it too, and it has rules of its own.',
   here: 'You learn the approvals a government launch needs and list them with the time each one takes, so the slow ones start first.' },
 b7: { from: 'You have found a problem, built an answer to it, launched it and learned to run it. An employer has seen none of that.',
-  here: 'You turn the work into a case study, CV lines and interview answers. After this come the exit test and practice interviews.' },
+  here: 'You turn the work into a case study, CV lines and interview answers. After this come the final test and practice interviews.' },
 c4: { from: 'An optional extra. You have used rules and language models. An older kind of model sits between them, and it is often cheaper.',
   here: 'You choose between rules, a classic model and a language model for one job, using numbers.' },
 c8: { from: 'An optional extra. You have written phases, gates, owners, contracts and a launch plan in separate chapters.',

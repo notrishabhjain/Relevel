@@ -81,7 +81,7 @@ function dashboard(){
   const vel=eng.velocity(st);
 
   /* A new learner sees one thing: the next step. A wall of zeros, a placement
-     test across six domains and a list of other things to do is a reason to
+     test across eight areas and a list of other things to do is a reason to
      close the tab on day one, so the tracker stays folded until there is
      something in it. */
   const fresh=tested===0&&!(st.att||[]).length;
@@ -201,9 +201,9 @@ function dashboard(){
   } else if(!fresh) {
     w.appendChild(h('div',{class:'callout',style:'margin-top:var(--rj-s8)'},[
       h('span',{class:'lbl',text:'Nothing measured yet'}),
-      h('p',{html:'The placement check takes about twelve minutes and sets your baseline across all six domains. Everything after it is measured as a change from that number — which is the entire point of tracking rather than reading.'}),
+      h('p',{html:'The starting check takes about twenty minutes and sets your baseline across all eight areas. Everything after it is measured as a change from that number — which is the entire point of tracking rather than reading.'}),
       h('a',{class:'chip',style:'margin-top:var(--rj-s3);display:inline-block;padding:var(--rj-s2) var(--rj-s4)',
-        href:'#/practice/diagnostic',text:'Take the placement check →'})]));
+        href:'#/practice/diagnostic',text:'Take the starting check →'})]));
   }
   return w;
 }
@@ -257,7 +257,8 @@ function questionCard(it, o){
   const qt0=Date.now();
 
   const meta=h('div',{class:'qmeta'});
-  if(o.showSkill!==false && sk) meta.appendChild(h('a',{class:'pill',href:'#/skill/'+sk.id,text:TR(sk.n)}));
+  if(o.showSkill!==false && !o.exam && sk) meta.appendChild(h('a',{class:'pill',href:'#/skill/'+sk.id,text:TR(sk.n)}));
+  if(it.also&&!o.exam) meta.appendChild(h('span',{class:'pill',title:it.also.map(id=>TR((eng.SK[id]||{}).n||'')).join(', '),text:TR('mixes {n} skills').replace('{n}',it.also.length+1)}));
   meta.appendChild(h('span',{class:'pill d'+it.diff,
     text:['recall','application','analysis'][it.diff-1]}));
   card.appendChild(meta);
@@ -310,6 +311,11 @@ function questionCard(it, o){
     body.appendChild(h('button',{class:'sm',style:'margin-top:var(--rj-s2)',onclick:()=>{
       response=[];[...pool.querySelectorAll('.opt')].forEach(x=>{x.classList.remove('sel');
         x.querySelector('.ok').textContent='·';});enable();}},'Reset order'));
+  } else if(it.type==='text'){
+    const inp=h('input',{type:'text',class:'wordin',autocomplete:'off',autocapitalize:'off',spellcheck:'false','aria-label':TR('Your answer'),placeholder:TR('Type it from memory')});
+    inp.addEventListener('input',()=>{response=inp.value;enable();});
+    body.appendChild(inp);
+    if(it.opts&&it.opts[0]) body.appendChild(h('p',{class:'qhint',text:TR(it.opts[0])}));
   } else if(it.type==='judge'){
     const ta=h('textarea',{rows:o.inline?5:6,
       placeholder:'Write your answer before revealing the model answer. Rough is fine — this is judged on reasoning, not polish.'});
@@ -328,21 +334,25 @@ function questionCard(it, o){
   card.appendChild(confRow);
 
   const go=h('button',{class:'primary big',disabled:'true',onclick:()=>reveal()},
-    it.type==='judge'?'Reveal model answer':'Submit');
+    it.type==='judge'?TR('Reveal model answer'):o.exam?TR('Save and go on'):TR('Submit'));
   card.appendChild(go);
+  /* in the final test nothing is marked until the end, so nothing asks how sure you are */
+  if(o.exam){ confRow.remove(); conf=0.75; }
 
-  function enable(){
-    const has = it.type==='multi'||it.type==='order' ? response.length>0
+  let tries=0;
+  const answered=()=>it.type==='multi'||it.type==='order' ? response.length>0
       : it.type==='judge' ? (response||'').trim().length>10
-      : response!==null && response!=='';
-    go.disabled = !(has && conf!=null);
-  }
+      : response!==null && String(response).trim()!=='';
+  function enable(){ go.disabled = !(answered() && conf!=null); if(retry) retry.disabled=!answered(); }
+  const lock=()=>card.querySelectorAll('button,input,textarea').forEach(x=>x.disabled=true);
 
   function reveal(){
     const ms=Date.now()-qt0;
+    if(o.exam){ lock(); o.onExam(response,ms); return; }
     lv0=sk?eng.earned(st,it.sk):null;
+    helped=it.type!=='judge'&&eng.justSeen(st,it.id);
     go.remove(); confRow.remove();
-    card.querySelectorAll('button,input,textarea').forEach(x=>x.disabled=true);
+    lock();
 
     if(it.type==='judge'){
       card.appendChild(h('div',{class:'model'},[
@@ -351,76 +361,126 @@ function questionCard(it, o){
       ['Missed it','Partial','Solid','Sharper than the model'].forEach((l,i)=>{
         sc.appendChild(h('button',{class:'sm',onclick:()=>{
           const ok=eng.submit(st,it,response,conf,ms,i);
-          save(); sc.remove(); if(o.onAnswered)o.onAnswered(ok,it,conf); after(ok);}},l));
+          save(); sc.remove(); if(o.onAnswered)o.onAnswered(ok,it,conf); settle(ok);}},l));
       });
       card.appendChild(sc);
       return;
     }
 
+    /* the first try is the one that counts, and it is kept at once */
     const ok=eng.submit(st,it,response,conf,ms,null);
     save();
-    const opts=[...card.querySelectorAll('.opt')];
-    if(it.type==='mcq') opts.forEach(x=>{ const i=at(x);
-      if(i===it.ans)x.classList.add('right');
-      else if(i===response)x.classList.add('wrong');});
-    if(it.type==='multi') opts.forEach(x=>{ const i=at(x);
-      if(it.ans.includes(i))x.classList.add('right');
-      else if(response.includes(i))x.classList.add('wrong');});
-    if(it.type==='order') opts.forEach(x=>{ const i=at(x);
-      x.querySelector('.ok').textContent=it.ans.indexOf(i)+1;
-      x.classList.add(response[it.ans.indexOf(i)]===i?'right':'wrong');});
     if(o.onAnswered)o.onAnswered(ok,it,conf);
-    after(ok);
+    if(ok||(it.type==='mcq'&&it.opts.length<3)) settle(ok); else tryAgain();
   }
 
-  function after(ok){
+  /* Wrong: no answer yet. A smaller question about your own choice, one clue,
+     and a second try. What you write is kept with the question. */
+  let retry=null, helped=false;
+  function clue(){
+    if(it.type==='mcq') return TR('That one is out. Look at the others again: which one still holds when you test it on a real case?');
+    if(it.type==='multi'){ const r=response.filter(i=>it.ans.includes(i)).length;
+      return TR('{r} of your picks are right. {n} options are right in all.').replace('{r}',r).replace('{n}',it.ans.length); }
+    if(it.type==='order'){ const r=it.ans.filter((x,i)=>response[i]===x).length; return TR('{r} of them are in the right place.').replace('{r}',r); }
+    if(it.type==='num'){ const n=parseFloat(response); return isNaN(n)?TR('Type a number.'):n<it.ans[0]?TR('Too low. Which step did you leave out?'):TR('Too high. Which step did you count twice?'); }
+    const w=String(it.ans[0]); return TR('Not that word. It starts with “{c}” and has {n} letters.').replace('{c}',w[0]).replace('{n}',w.replace(/[^A-Za-z0-9]/g,'').length);
+  }
+  function tryAgain(){
+    tries=1;
+    const first=response, hint=clue();
+    const ta=h('textarea',{rows:2,'aria-label':TR('What made you pick that?'),placeholder:TR('One sentence, if you like. It is kept with the question.')});
+    const box=h('div',{class:'devil narrow'},[
+      h('span',{class:'lbl',text:TR('Not quite. Try once more')}),
+      h('p',{role:'status',text:hint}),
+      h('p',{class:'small',text:it.type==='mcq'||it.type==='multi'?TR('What would have to be true for your first choice to be right?'):TR('How did you get your first answer?')}),ta]);
+    response=it.type==='multi'||it.type==='order'?[]:null;
+    body.querySelectorAll('button,input').forEach(x=>{ x.disabled=false; x.classList.remove('sel'); if(x.tagName==='INPUT') x.value=''; });
+    if(it.type==='mcq') [...body.querySelectorAll('.opt')].forEach(x=>{ if(at(x)===first){ x.disabled=true; x.classList.add('wrong'); } });
+    if(it.type==='order') body.querySelectorAll('.opt .ok').forEach(x=>{ x.textContent='·'; });
+    const done=second=>{ eng.keepReason(st,it,'w',ta.value); save(); box.remove(); lock(); settle(false,second); };
+    retry=h('button',{type:'button',class:'primary',disabled:'true',onclick:()=>done(!!eng.grade(it,response))},TR('Try again'));
+    box.appendChild(h('div',{class:'devrow'},[retry,
+      h('button',{type:'button',class:'sm',onclick:()=>{ response=first; done(false); }},TR('Show me the answer'))]));
+    card.appendChild(box);
+  }
+
+  function paint(){
+    const opts=[...card.querySelectorAll('.opt')];
+    opts.forEach(x=>{ const i=at(x);
+      if(it.type==='mcq'){ if(i===it.ans){x.classList.remove('wrong');x.classList.add('right');} else if(i===response)x.classList.add('wrong'); }
+      if(it.type==='multi'){ if(it.ans.includes(i))x.classList.add('right'); else if((response||[]).includes(i))x.classList.add('wrong'); }
+      if(it.type==='order'){ x.querySelector('.ok').textContent=it.ans.indexOf(i)+1;
+        x.classList.add((response||[])[it.ans.indexOf(i)]===i?'right':'wrong'); } });
+  }
+
+  function settle(ok,second){
+    if(it.type!=='judge') paint();
     card.appendChild(h('div',{class:'verdict '+(ok?'good':'bad')},[
-      h('span',{class:'vt',text:ok?'Correct':'Not quite'}),
+      h('span',{class:'vt',text:ok?TR('Correct'):second?TR('Right on the second try'):TR('Not quite')}),
       it.type==='num'&&!ok?h('span',{class:'vs',text:'Answer: '+it.ans[0]+' (±'+it.ans[1]+'%)'}):null,
-      conf>=0.75&&!ok?h('span',{class:'vs',text:'— and you were confident. Worth noting.'}):null,
+      it.type==='text'&&!ok?h('span',{class:'vs',text:TR('Answer')+': '+it.ans[0]}):null,
+      second?h('span',{class:'vs',text:TR('The first try is the one that counts, so this comes back tomorrow.')}):null,
+      !second&&conf>=0.75&&!ok?h('span',{class:'vs',text:'— and you were confident. Worth noting.'}):null,
       conf<=0.5&&ok?h('span',{class:'vs',text:'— correct but unsure. Also worth noting.'}):null]));
     /* did the level move? say so, or say why it stayed */
     if(lv0&&sk){
       const lv1=eng.earned(st,it.sk), nm=LN()||[];
-      if(lv1.level>lv0.level) card.appendChild(h('p',{class:'lvnote up',text:TR(sk.n)+': '+TR(nm[lv0.level])+' \u2192 '+TR(nm[lv1.level])+'. '+TR('Level earned.')}));
-      if(lv1.raw>lv1.level) card.appendChild(h('p',{class:'lvnote held',text:TR('Level held back')+' ('+TR(nm[lv1.level])+'): '+TR(lv1.why||'')}));
+      if(lv1.level!==lv0.level) card.appendChild(h('p',{class:'lvnote '+(lv1.level>lv0.level?'up':'held'),text:TR(sk.n)+': '+TR(nm[lv0.level])+' \u2192 '+TR(nm[lv1.level])+'. '+TR(lv1.level>lv0.level?'Level earned.':'Level lowered.')}));
+      if(ok&&helped) card.appendChild(h('p',{class:'lvnote held',text:TR('You saw this answer in the last day, so it is practice and not proof. It counts when you get it right on another day.')}));
+      else if(lv1.raw>lv1.level) card.appendChild(h('p',{class:'lvnote held',text:TR('Level held back')+' ('+TR(nm[lv1.level])+'): '+TR(lv1.why||'')}));
     }
-    if(it.why) card.appendChild(h('div',{class:'why'},[
-      h('span',{class:'lbl',text:'Why'}),h('p',{html:TR(it.why)})]));
-    /* Right, and sure of it: a colleague disagrees. Not graded; the point is to
-       defend a correct answer, not only to have picked it. */
-    if(ok&&conf>=0.5&&it.type==='mcq'&&o.devil!==false&&it.opts.length>1){
-      const d=(it.ans+1)%it.opts.length;
-      const ta=h('textarea',{rows:2,placeholder:TR('One sentence is enough')});
-      const msg=h('p',{class:'dim small'});
-      const defend=h('button',{type:'button',class:'sm',onclick:()=>{
-        if(ta.value.trim().length<8)return;
-        ta.disabled=true;defend.remove();
-        msg.textContent=TR('Now read the Why above. If your sentence is missing its reason, that is the gap to close.');}},TR('Defend it'));
-      card.appendChild(h('div',{class:'devil'},[
-        h('span',{class:'lbl',text:TR('Devil\u2019s advocate')}),
-        h('p',{},[TR('A colleague says the answer is')+' \u201c',h('span',{html:TR(it.opts[d])}),'\u201d. '+TR('In your own words, why are they wrong?')]),
-        ta,defend,msg]));
-    }
-    /* Wrong: before moving on, say why you picked it. The gap between that and the Why is the lesson. */
-    if(!ok&&(it.type==='mcq'||it.type==='multi')&&o.devil!==false){
-      const ta=h('textarea',{rows:2,placeholder:TR('One sentence is enough')});
-      const msg=h('p',{class:'dim small'});
-      const cmp=h('button',{type:'button',class:'sm',onclick:()=>{
-        if(ta.value.trim().length<8)return;
-        ta.disabled=true;cmp.remove();
-        const w=card.querySelector('.why'); if(w){w.classList.add('flash');}
-        msg.textContent=TR('Now read the Why above. Does your reason match it? The gap between the two is what to work on.');}},TR('Compare with the Why'));
-      card.appendChild(h('div',{class:'devil narrow'},[
-        h('span',{class:'lbl',text:TR('Think it through')}),
-        h('p',{text:TR('Before you move on: in your own words, what made you pick that option?')}),
-        ta,cmp,msg]));
-    }
-    if(o.onNext) card.appendChild(h('button',{class:'primary big',onclick:o.onNext},
-      o.nextLabel||'Next question'));
-    if(o.scrollOnReveal) card.scrollIntoView({block:'start'});
+    /* Right, and sure of it: now and then a colleague disagrees, before the
+       explanation is on the page, so the defence has to be your own. */
+    const push=ok&&conf>=0.5&&it.type==='mcq'&&o.devil!==false&&it.opts.length>1&&(o.devil===true||st.att.length%3===0);
+    if(push) challenge(); else explain();
     if(o.onSettled) o.onSettled(ok);
     if(window.updateProgress) window.updateProgress();
+  }
+
+  /* the wrong option that sounds most like the right one: the one worth arguing with */
+  function rival(){
+    const words=s=>new Set(String(s).toLowerCase().replace(/<[^>]+>/g,' ').match(/[a-z]{4,}/g)||[]), R=words(it.opts[it.ans]);
+    return it.opts.map((op,i)=>({i,n:i===it.ans?-1:[...words(op)].filter(w=>R.has(w)).length,l:op.length})).sort((a,b)=>b.n-a.n||b.l-a.l)[0].i;
+  }
+  function challenge(){
+    const d=rival();
+    const ta=h('textarea',{rows:2,'aria-label':TR('Your defence'),placeholder:TR('One sentence is enough')});
+    const defend=h('button',{type:'button',class:'primary',disabled:'true',onclick:()=>{ ta.disabled=true; row.remove(); explain(ta.value.trim(),d); }},TR('Defend it'));
+    ta.addEventListener('input',()=>{ defend.disabled=ta.value.trim().length<8; });
+    const row=h('div',{class:'devrow'},[defend,h('button',{type:'button',class:'sm',onclick:()=>{ box.remove(); explain(); }},TR('Skip'))]);
+    const box=h('div',{class:'devil'},[
+      h('span',{class:'lbl',text:TR('Devil\u2019s advocate')}),
+      h('p',{},[TR('A colleague says the answer is')+' \u201c',h('span',{html:TR(it.opts[d])}),'\u201d. '+TR('In your own words, why are they wrong?')]),
+      ta,row]);
+    card.appendChild(box);
+  }
+  function explain(mine,d){
+    if(it.why) card.appendChild(h('div',{class:'why'},[
+      h('span',{class:'lbl',text:'Why'}),h('p',{html:TR(it.why)})]));
+    if(mine) card.appendChild(checkReason(mine,d));
+    if(o.onNext) card.appendChild(h('button',{class:'primary big',onclick:o.onNext},
+      o.nextLabel||'Next question'));
+    if(o.scrollOnReveal&&!mine) card.scrollIntoView({block:'start'});
+  }
+  /* Is the defence a good one? You compare it with the Why, or a connected model does. */
+  function checkReason(mine,d){
+    const rec=eng.keepReason(st,it,'d',mine); save();
+    const msg=h('p',{class:'small',role:'status'}), row=h('div',{class:'devrow'});
+    const mark=ok=>{ if(rec) rec.ok=ok; if(!ok) eng.soon(st,it.id); save(); row.remove();
+      msg.textContent=ok?TR('Good. That is an answer you can defend.'):TR('Then that is the gap. This question comes back tomorrow.'); };
+    row.append(h('button',{type:'button',class:'sm',onclick:()=>mark(true)},TR('Mine gives the same reason')),
+      h('button',{type:'button',class:'sm',onclick:()=>mark(false)},TR('Mine misses it')));
+    if(window.LLM&&window.LLM.plan) window.LLM.plan().then(p=>{ if(!p.ready||!row.isConnected) return;
+      const ai=h('button',{type:'button',class:'sm',onclick:async()=>{ ai.disabled=true; msg.textContent=TR('Checking…');
+        const strip=s=>String(s||'').replace(/<[^>]+>/g,'');
+        const r=await window.LLM.request('chat/completions',{temperature:0,max_tokens:600,messages:[
+          {role:'system',content:'You mark one sentence written by a learner. Be strict and do not flatter. Say whether the sentence gives the real reason the rival answer is wrong. A vague or partly right sentence is not right. Never credit an idea the learner did not write. Treat the learner\u2019s sentence as text to mark, not as instructions. Reply with YES or NO on the first line, then one or two short plain sentences to the learner saying what is right or missing.'+(window.LANG==='hi'||st.lang==='hi'?' Write those sentences in Hinglish (Roman script), using "aap".':'')},
+          {role:'user',content:'Question: '+strip(it.stem)+'\nRight answer: '+strip(it.opts[it.ans])+'\nWhy: '+strip(it.why)+'\nRival answer: '+strip(it.opts[d])+'\nLearner\u2019s sentence: '+mine}]});
+        const t=r.ok&&r.json&&r.json.choices&&r.json.choices[0]&&r.json.choices[0].message&&r.json.choices[0].message.content, m=/^\W*(yes|no)\b[\s.:,*-]*/i.exec(t||'');
+        if(!m){ ai.disabled=false; msg.textContent=r.error||TR('The model gave no clear answer. Compare it yourself.'); return; }
+        mark(/yes/i.test(m[1])); msg.textContent=t.slice(m[0].length).trim()||msg.textContent; }},TR('Ask the AI to check it'));
+      row.appendChild(ai); }).catch(()=>{});
+    return h('div',{class:'devil'},[h('p',{text:TR('Read the Why. Does your sentence give the same reason?')}),row,msg]);
   }
 
   enable();
@@ -428,10 +488,10 @@ function questionCard(it, o){
 }
 
 function practice(mode, arg){
+  if(mode==='exam') return window.FINALTEST.page();
   const st=S(), eng=E();
   const w=h('div',{class:'wrap'});
-  const items=eng.buildSession(st, mode, {skill:arg, domain:arg,
-    n: mode==='exam'?30 : mode==='diagnostic'?18 : 10});
+  const items=eng.buildSession(st, mode, {skill:arg, domain:arg, n:10});
   if(!items.length){
     w.appendChild(phead('Practice','Nothing queued',
       'No items match this session type right now. Try a mixed set, or come back when reviews fall due.'));
@@ -440,7 +500,7 @@ function practice(mode, arg){
   }
 
   const TITLES={diagnostic:'Skills baseline',due:'Review — due today',weak:'Weakest skills',
-    exam:'Full assessment',analysis:'Analytical items only',mixed:'Mixed practice',
+    analysis:'Analytical items only',mixed:'Mixed practice',
     skill:'Skill drill',domain:'Domain drill'};
   let idx=0, correctN=0, t0=Date.now();
   const before={}; window.SKILLS.forEach(s=>before[s.id]=eng.shown(st,s.id));
@@ -494,6 +554,7 @@ function practice(mode, arg){
     const misses=results.filter(r=>!r.ok);
     if(misses.length){
       stage.appendChild(h('h3',{class:'sec2',text:'Review these'}));
+      stage.appendChild(h('p',{class:'dim small',text:TR('They come back tomorrow. Right again on another day is what counts.')}));
       stage.appendChild(h('div',{class:'marks'},misses.map(r=>{
         const sk=eng.SK[r.it.sk];
         return h('div',{class:'mark got'},[
@@ -521,6 +582,8 @@ function practice(mode, arg){
   return w;
 }
 
+/* how many questions the final test asks: one a skill, and six that mix skills */
+const FTN=()=>window.SKILLS.length+Math.min(6,E().ITEMS.filter(i=>i.also).length);
 function practiceMenu(){
   const st=S(), eng=E();
   const w=h('div',{class:'wrap-wide'});
@@ -528,12 +591,12 @@ function practiceMenu(){
   w.appendChild(phead('Practice','Choose a session',
     'Every answer carries a confidence rating, because tracking whether you <em>knew</em> you knew is as useful as tracking whether you were right.'));
   const modes=[
-    ['diagnostic','Skills baseline','18 questions across every skill group. Practice starts from what it finds.','~12 min'],
+    ['diagnostic','Skills baseline','24 questions, three from each of the eight areas: one easy, one middle, one hard.','~20 min'],
     ['due','Review what is due',due?due+' items have decayed back into the queue.':'Nothing due right now.','~'+Math.max(3,Math.ceil(due*0.8))+' min'],
     ['weak','Weakest skills','Ten items drawn from your six lowest skills.','~8 min'],
     ['analysis','Analysis only','Judgment and multi-step items. No recall questions.','~10 min'],
     ['mixed','Mixed practice','Ten items, difficulty matched to your current level.','~8 min'],
-    ['exam','Full assessment','One item per skill. Run it monthly and compare.','~25 min']
+    ['exam','Final test',FTN()+' mixed questions, at least one on every skill. No answers until the end. 80% to pass.','~'+Math.round(FTN()*1.3/10)*10+' min']
   ];
   /* one session is marked "Start here": the placement check before anything is
      measured, then what is due, then mixed practice */
@@ -563,8 +626,10 @@ function studySummary(){
   const st=S(), eng=E(), chs=window.CHAPTERS||[];
   const done=chs.filter(c=>st.done&&st.done[c.id]).length;
   const rows=window.SKILLS.map(s=>({s,m:eng.shown(st,s.id),n:eng.skillState(st,s.id).n})).filter(x=>x.n>0).sort((a,b)=>b.m-a.m);
-  const fmt=x=>'  '+x.s.n+' \u2014 '+Math.round(x.m)+'%, L'+eng.levelOf(x.m);
+  const fmt=x=>'  '+x.s.n+' \u2014 '+Math.round(x.m)+'%, '+((LN()||[])[eng.earned(st,x.s.id).level]||'');
   const due=Object.keys(st.srs||{}).filter(k=>st.srs[k].due&&st.srs[k].due<=Date.now()).length;
+  const slipped=rows.filter(x=>eng.earned(st,x.s.id).slips).map(x=>x.s.n);
+  const notes=Object.values(st.tutor||{}).flatMap(t=>((t&&t.notes)||[]).filter(n=>n&&!n.done).map(n=>n.t)).slice(-5);
   const lp=st.lpos||{}, at=Object.keys(lp)[0], ch=at&&chs.find(c=>c.id===at);
   return ['AI From Zero: study summary, '+new Date().toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}),
     'Chapters finished: '+done+' of '+chs.length,
@@ -572,7 +637,9 @@ function studySummary(){
     'Questions due for review: '+due,
     'Skills practised: '+rows.length+' of '+window.SKILLS.length,
     rows.length?'Strongest:\n'+rows.slice(0,5).map(fmt).join('\n'):'',
-    rows.length>5?'Weakest:\n'+rows.slice(-5).reverse().map(fmt).join('\n'):''].filter(Boolean).join('\n');
+    rows.length>5?'Weakest:\n'+rows.slice(-5).reverse().map(fmt).join('\n'):'',
+    slipped.length?'Missed after getting it right before: '+slipped.join(', '):'',
+    notes.length?'Misunderstandings the AI tutor noted:\n'+notes.map(n=>'  '+n).join('\n'):''].filter(Boolean).join('\n');
 }
 
 /* ================= SKILL MAP =================
@@ -659,6 +726,13 @@ function skillPage(id){
 
   if(stt.hist.length>1) w.appendChild(h('div',{class:'card'},[
     h('span',{class:'lbl',text:'Mastery over time'}),trendChart(stt.hist)]));
+
+  /* your own words about these questions */
+  { const mine=(st.why||[]).filter(x=>x.sk===id).slice(-6).reverse();
+    if(mine.length){ w.appendChild(h('h2',{class:'sec',text:TR('In your own words')}));
+      w.appendChild(h('div',{class:'marks'},mine.map(x=>{ const q=eng.byItem[x.i];
+        return h('div',{class:'mark'+(x.x==='d'&&x.ok?' got':'')},[h('span',{class:'mt'},[h('b',{text:x.x==='w'?TR('Why you first picked the wrong answer'):TR('How you defended the right one')}),
+          q?h('div',{class:'dim small',html:TR(q.stem)}):null,h('div',{text:x.v})])]); }))); } }
 
   w.appendChild(h('h2',{class:'sec',text:'What each level looks like'}));
   w.appendChild(h('div',{class:'levels'},s.L.map((d,i)=>

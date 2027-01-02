@@ -72,7 +72,7 @@ async function publish(kind){
 }
 
 /* ============ validation (mirrors the server, so errors show before a save) ============ */
-const TYPES=['mcq','multi','num','order','judge'];
+const TYPES=['mcq','multi','num','order','text','judge'];
 function validate(kind,data){
   const e=[];
   const need=(c,m)=>{ if(!c) e.push(m); };
@@ -119,6 +119,7 @@ function validate(kind,data){
         need(Array.isArray(opts)&&Array.isArray(ans)&&ans.length===opts.length,`Question ${id}'s order answer must cover every option.`);
       }
       if(type==='num') need(Array.isArray(ans)&&typeof ans[0]==='number',`Question ${id} needs a numeric answer.`);
+      if(type==='text') need(Array.isArray(ans)&&ans.length&&ans.every(x=>typeof x==='string'&&x.trim()),`Question ${id} needs at least one accepted answer.`);
       if(type==='judge') need(typeof ans==='string'&&ans,`Question ${id} needs a model answer.`);
       else need(typeof it[7]==='string'&&it[7],`Question ${id} needs an explanation.`);
     });
@@ -794,7 +795,7 @@ function itemForm(f,it,on){
     fld('skill',sel(it[1],skills.length?skills:[[it[1],it[1]]],v=>{it[1]=v;on();})),
     fld('difficulty',sel(it[2],[[1,'1 — recall'],[2,'2 — apply'],[3,'3 — judge']],v=>{it[2]=Number(v);on();})),
     fld('type',sel(it[3],[['mcq','One right answer'],['multi','Several right answers'],
-      ['num','A number'],['order','Put in order'],['judge','Written, self-scored']],
+      ['num','A number'],['order','Put in order'],['text','A typed word or phrase'],['judge','Written, self-scored']],
       v=>{ retype(it,v); on(); redraw(); }))]));
   f.appendChild(fld('question',ta(it[4],v=>{it[4]=v;on();},3),'HTML allowed.'));
   const body=h('div'); f.appendChild(body);
@@ -828,6 +829,13 @@ function itemForm(f,it,on){
         fld('answer',numin(it[6][0],v=>{it[6][0]=v;on();},'any')),
         fld('tolerance %',numin(it[6][1],v=>{it[6][1]=v;on();}),'How far off still counts.')]));
     }
+    if(type==='text'){
+      const o=Array.isArray(it[5])?it[5]:(it[5]=['']);
+      if(!Array.isArray(it[6])) it[6]=[''];
+      body.appendChild(fld('hint',inp(o[0],v=>{o[0]=v;on();},'Optional, shown under the box')));
+      body.appendChild(repeat(it[6],(x,i)=>inp(x,v=>{it[6][i]=v;on();},'Accepted answer'),()=>'',on,'Accepted answers',
+        'The first is shown as the answer. Capitals, a plural and one typing slip are forgiven.','Answer'));
+    }
     if(type==='order'){
       const opts=it[5]||(it[5]=['','']);
       it[6]=opts.map((_,i)=>i);
@@ -852,6 +860,7 @@ function retype(it,t){
   else if(t==='multi'){ if(!Array.isArray(it[5]))it[5]=['','']; it[6]=typeof it[6]==='number'?[it[6]]:[]; }
   else if(t==='order'){ if(!Array.isArray(it[5]))it[5]=['','']; it[6]=it[5].map((_,i)=>i); }
   else if(t==='num'){ it[5]=['','']; it[6]=[0,10]; }
+  else if(t==='text'){ it[5]=['']; it[6]=['']; }
   else if(t==='judge'){ it[5]=null; it[6]=typeof it[6]==='string'?it[6]:(it[7]||''); }
   if(t!=='judge'&&typeof it[7]!=='string') it[7]='';
 }

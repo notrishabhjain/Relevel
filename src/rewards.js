@@ -51,7 +51,7 @@ function xpOf(f){
     [T('Chapter quizzes passed'),f.quizzes,PRICE.quiz],
     [T('Skill levels earned'),lvSum,PRICE.level],
     [T('Boss levels won'),f.boss,PRICE.boss],
-    [T('Exit test abilities'),f.exit,PRICE.exit],
+    [T('Exit list abilities'),f.exit,PRICE.exit],
     [T('Days you started'),Math.min(f.starts,365),PRICE.start],
     [T('Glossary terms held'),f.held,PRICE.held],
     [T('Capstone shipped'),f.st.capstone&&f.st.capstone.chapter?1:0,PRICE.capstone],
@@ -90,7 +90,8 @@ function badges(f){
     ['streak30','trend','Thirty days','Start on thirty days in a row.',f.best,30,'#/focus'],
     ['gloss50','chat','Fluent','Hold fifty glossary terms.',f.held,50,'#/glossary'],
     ['capstone','shield','Capstone shipped','Finish the Bharat Privacy Guard capstone.',f.st.capstone&&f.st.capstone.chapter?1:0,1,'#/ch/'+(C()?C().capstone:'')],
-    ['exit','key','Exit test passed','Tick all thirteen abilities in the exit test.',f.exit,C()?C().exitN:13,'#/evidence'],
+    ['ftest','target','Final test passed','Get 80% of the final test right.',f.st.test&&f.st.test.ok?1:0,1,'#/practice/exam'],
+    ['exit','key','Exit list done','Tick all thirteen abilities on the exit list.',f.exit,C()?C().exitN:13,'#/evidence'],
     ['cert','doc','Certified','Earn the professional certificate.',f.cert?1:0,1,'#/certificate']];
   f.parts.forEach(x=>B.splice(B.length-3,0,['part'+x.p.n,'book',T('Finished')+': '+T(x.p.title),'Finish every chapter in this part.',x.d,x.n,'#/library']));
   return B.map(([id,ic,name,how,have,need,href])=>({id,ic,name,how,have:Math.min(have,need),need,href,won:have>=need}));
@@ -117,7 +118,7 @@ function summary(){ const f=facts(), x=xpOf(f).total, l=levelOf(x); return {xp:x
 
 /* how close the certificate is, in per cent */
 function certPct(f){ const st=(f||facts()).st;
-  return st.route?Math.floor((st.route.d/(st.route.n||1)*0.5+st.skills.d/st.skills.n*0.3+st.exit.d/st.exit.n*0.1+st.capstone.d/st.capstone.n*0.1)*100):0; }
+  return st.route?Math.floor((st.route.d/(st.route.n||1)*0.45+st.skills.d/st.skills.n*0.25+st.test.d*0.15+st.exit.d/st.exit.n*0.05+st.capstone.d/st.capstone.n*0.1)*100):0; }
 
 /* Today: one line, level, XP, badges and how close the certificate is */
 function todayLine(){
@@ -175,8 +176,9 @@ function certCard(f,here){
   box.append(h('div',{class:'rwchead'},[h('span',{class:'rwseal',html:seal(56)}),h('div',{},[
       h('span',{class:'cplbl',text:T('Your certificate')}),h('b',{text:c.title}),h('span',{class:'dim small',text:c.issuer})])]),
     row(st.route.ok,'Every step on your route',st.route.d,st.route.n,'#/start'),
-    row(st.skills.ok,'Skills proven: two different questions right in each, and two skills in every area',st.skills.d,st.skills.n,'#/practice'),
-    row(st.exit.ok,'The final exit test',st.exit.d,st.exit.n,'#/evidence#exit-test'),
+    row(st.skills.ok,'Skills proven: two different questions right in each, answered without having just seen them, and two skills in every area',st.skills.d,st.skills.n,'#/practice'),
+    row(st.test.ok,'The final test: 80% of at least 50 mixed questions, with no answers until the end',st.test.d,st.test.n,'#/practice/exam'),
+    row(st.exit.ok,'The exit list: what you can do in front of a stranger',st.exit.d,st.exit.n,'#/evidence#exit-test'),
     row(st.capstone.ok,'The capstone finished and published, with its numbers',st.capstone.d,st.capstone.n,st.capstone.chapter?'#/certificate':'#/ch/'+c.capstone),
     st.skills.short.length&&st.skills.d>=c.skillsN-10?h('p',{class:'dim small rwshort'},[T('Areas that still need two skills')+': ',...st.skills.short.map((id,i)=>h('a',{href:'#/skills#'+id,text:(i?', ':'')+T(((window.DOMAINS||[]).find(d=>d.id===id)||{}).name||id)}))]):'',
     here?'':h('a',{class:'primary',href:'#/certificate',text:f.cert?T('View my certificate')+' \u2192':st.ok?T('Claim your certificate')+' \u2192':T('Preview the certificate')+' \u2192'}));
@@ -210,7 +212,7 @@ function sheet(o){
     '<div class="cs-main"><div class="cs-left">'+
       '<p class="cs-kicker">This certifies that</p><h2 class="cs-name">'+esc(o.name||'Your Name')+'</h2>'+
       '<p class="cs-body">has completed the requirements of the</p><h3 class="cs-title">'+esc(c.title)+'</h3>'+
-      '<p class="cs-body">by finishing a programme planned at '+esc(o.hours||hoursOf())+' hours, answering questions correctly in '+(o.skills?esc(o.skills):'at least '+c.skillsN)+' skills across the eight areas below, and publishing a working project with its measured results.</p>'+
+      '<p class="cs-body">by finishing a programme planned at '+esc(o.hours||hoursOf())+' hours, answering questions correctly in '+(o.skills?esc(o.skills):'at least '+c.skillsN)+' skills across the eight areas below, '+(o.test?'passing a mixed final test with '+esc(o.test.right)+' of '+esc(o.test.of)+' right, ':'')+'and publishing a working project with its measured results.</p>'+
       '<h4>Areas covered</h4><ul>'+c.competencies.map(x=>'<li>'+esc(x[1])+'</li>').join('')+'</ul>'+
       '<h4>Capstone project</h4><p class="cs-proj"><b>'+esc(c.project.name)+'.</b> '+esc(c.project.line)+(ev?' <span class="cs-ev">Holder\u2019s reported results: '+num(ev.caught)+'% of details caught, '+num(ev.alarms)+'% false alarms, \u20b9'+num(ev.cost)+' a check.</span>':'')+'</p>'+
     '</div><div class="cs-right"><div class="cs-seal">'+seal(120)+'</div><dl>'+
@@ -228,7 +230,7 @@ async function call(method,body){
 }
 
 /* ---------- #/certificate ---------- */
-const fromServer=x=>({id:x.id,name:x.name,issued:x.issued,expires:x.expires,hours:x.hours,skills:x.skills,evidence:x.evidence,verified:true});
+const fromServer=x=>({id:x.id,name:x.name,issued:x.issued,expires:x.expires,hours:x.hours,skills:x.skills,test:x.test,evidence:x.evidence,verified:true});
 const NOTYET='Your account does not have your latest progress yet. Wait a minute for it to save, then try again.';
 /* where the capstone lives, and its three numbers: they go on the certificate */
 function evidenceForm(done){
@@ -254,7 +256,7 @@ function certPage(){
   const msg=h('p',{class:'small noprint',role:'status'});
   const user=window.REMOTE&&window.REMOTE.user;
   if(!f.cert&&!f.st.ok){
-    w.appendChild(h('div',{class:'noprint'},[h('p',{text:T('This is what you will earn. It unlocks when all four parts below are done.')}),certCard(f,true)]));
+    w.appendChild(h('div',{class:'noprint'},[h('p',{text:T('This is what you will earn. It unlocks when all five parts below are done.')}),certCard(f,true)]));
     if(f.st.capstone.chapter) w.appendChild(evidenceForm(reopen));
     w.appendChild(sheet({sample:true,evidence:f.st.capstone.evidence}));
     return w;
@@ -273,7 +275,7 @@ function certPage(){
         else if(r.status===403&&r.body&&r.body.error==='not_yet'){ go.disabled=false; msg.textContent=T(NOTYET); return; }
       }
       if(!cert){ const t=Date.now(), e=new Date(t); e.setMonth(e.getMonth()+c.validMonths);
-        cert={id:'',name:n,issued:t,expires:e.getTime(),hours:hoursOf(),skills:window.CERT_SKILLS(s).n,evidence:f.st.capstone.evidence,verified:false}; }
+        cert={id:'',name:n,issued:t,expires:e.getTime(),hours:hoursOf(),skills:window.CERT_SKILLS(s).n,test:f.st.test.passed,evidence:f.st.capstone.evidence,verified:false}; }
       S().cert=cert; save(); check(); reopen();
     };
     w.appendChild(h('section',{class:'fcard certclaim noprint'},[h('span',{class:'cplbl',text:T('You have earned it')}),
@@ -327,7 +329,7 @@ function verifyPage(id){
         h('h2',{text:(ok?'\u2713 '+T('Valid credential'):'\u26A0 '+T('This credential has expired'))}),h('span',{class:'dim',text:b.issuer})])]),
       h('p',{text:T('Compare the name and the details below with the certificate in front of you. If they differ, trust this page.')}),
       h('dl',{class:'vlist'},[['Holder',b.name],['Credential',b.title],['Credential ID',b.id],['Issued',day(b.issued)],['Valid until',day(b.expires)],
-        ['Planned hours',b.hours?b.hours+' hours':null],['Skills proven by questions',b.skills?b.skills+' of '+(window.SKILLS||[]).length:null],['Capstone project',b.project],
+        ['Planned hours',b.hours?b.hours+' hours':null],['Skills proven by questions',b.skills?b.skills+' of '+(window.SKILLS||[]).length:null],['Final test',b.test?b.test.right+' of '+b.test.of+' right':null],['Capstone project',b.project],
         ['Results (reported by the holder)',b.evidence?num(b.evidence.caught)+'% caught, '+num(b.evidence.alarms)+'% false alarms, \u20b9'+num(b.evidence.cost)+' a check':null]]
         .filter(r=>r[1]!=null).map(([k,v])=>h('div',{},[h('dt',{text:T(k)}),h('dd',{text:String(v)})])).concat(b.evidence&&window.CERT_EVIDENCE({capEv:b.evidence})?[h('div',{},[h('dt',{text:T('Published work')}),h('dd',{},[h('a',{href:b.evidence.url,target:'_blank',rel:'noopener noreferrer nofollow',text:b.evidence.url})])])]:[])),
       h('p',{class:'dim small',text:c.note}));

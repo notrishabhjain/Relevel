@@ -7,6 +7,11 @@
    review of earlier ground without warning. The rules below are written for
    this course, and the chapter's own takeaways are the subskills.
 
+   The model asks and marks; this file keeps the evidence. The model never sets
+   a level: it says what it asked and whether the answer was right, and the
+   levels, the surprise reviews, the notes on misunderstandings and the final
+   check are all worked out here, so a generous model cannot hand them out.
+
    The guard comes first: asking for an explanation is not asking to be tutored,
    so the panel asks which you want before it starts a session.
 
@@ -22,27 +27,38 @@ const SEND=24;                                   // messages sent with each ques
 
 function session(id){
   const s=S(); s.tutor=s.tutor||{};
-  return s.tutor[id]||(s.tutor[id]={mode:null,msgs:[],lv:[],turns:0,at:0});
+  const t=s.tutor[id]||(s.tutor[id]=blank());
+  /* sessions from before the app kept its own evidence: a level above 2 was the
+     model's word alone, so it is asked for again */
+  if(t.v!==2){ t.v=2; t.ev=t.ev||[]; t.notes=t.notes||[]; t.lv=(t.lv||[]).map(x=>Math.min(x||0,2)); t.picked=(t.msgs||[]).length?0:null; }
+  return t;
 }
+const blank=()=>({v:2,mode:null,msgs:[],lv:[],ev:[],notes:[],q:null,picked:null,final:null,turns:0,at:0});
 const goals=c=>(c.takeaway||[]).slice(0,5);
 
 /* What the chapter actually teaches, as plain text, so the tutor works from the
    course and not from a one-line summary. Capped, so a long chapter stays cheap. */
 const plain=x=>String(x||'').replace(/<[^>]+>/g,' ').replace(/&nbsp;/g,' ').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&#?\w+;/g,' ').replace(/\s+/g,' ').trim();
+const flat=v=>Array.isArray(v)?v.map(flat).filter(Boolean).join('; '):typeof v==='string'?plain(v):'';
+function lineOf(b){
+  if(b[0]==='h') return '## '+plain(b[1]);
+  if(b[0]==='p') return plain(b[1]);
+  if(b[0]==='c') return plain(b[1])+': '+plain(b[2]);
+  if(b[0]==='key') return 'Key idea: '+b.slice(1).map(flat).filter(Boolean).join(': ');
+  if(b[0]==='l'||b[0]==='n') return b.slice(1).map(flat).filter(Boolean).join('; ');
+  if(b[0]==='tb') return 'Table: '+b.slice(1).flat(1).map(x=>Array.isArray(x)?x.map(flat).join(' | '):flat(x)).filter(Boolean).join(' / ');
+  if(b[0]==='pred'&&b[1]) return 'Prediction asked: '+plain(b[1].ask)+' What actually happens: '+plain(b[1].reveal);
+  return '';
+}
+/* A chapter too long to send whole is thinned evenly: every section keeps its
+   heading, key ideas and opening, and the longest paragraphs give way first. */
 function material(c, cap){
-  const out=[]; let n=0; cap=cap||7000;
-  for(const b of (c.story||[])){
-    if(!Array.isArray(b)) continue;
-    let t=null;
-    if(b[0]==='h') t='## '+plain(b[1]);
-    else if(b[0]==='p') t=plain(b[1]);
-    else if(b[0]==='c') t=plain(b[1])+': '+plain(b[2]);
-    else if(b[0]==='pred'&&b[1]) t='Prediction asked: '+plain(b[1].ask)+' What actually happens: '+plain(b[1].reveal);
-    if(!t) continue;
-    if(n+t.length>cap){ out.push('[the rest of the chapter is cut here]'); break; }
-    out.push(t); n+=t.length;
-  }
-  return out.join('\n');
+  cap=cap||10000;
+  const rows=(c.story||[]).filter(Array.isArray).map(b=>({k:b[0],t:lineOf(b)})).filter(x=>x.t);
+  const size=()=>rows.reduce((a,x)=>a+x.t.length+1,0);
+  for(let max=900;size()>cap&&max>=120;max-=60)
+    rows.forEach(x=>{ if(x.k!=='h'&&x.k!=='key'&&x.t.length>max) x.t=x.t.slice(0,max).replace(/\s+\S*$/,'')+' …'; });
+  return rows.map(x=>x.t).join('\n');
 }
 const skillsOf=c=>(window.SKILLS||[]).filter(k=>(k.ch||[]).some(x=>String(x)===String(c.num)));
 /* the course's own questions for this chapter, with the right answers and the reasons */
@@ -57,7 +73,8 @@ function record(c){
   const sk=skillsOf(c), ids=new Set(sk.map(k=>k.id)), names=window.LEVEL_NAMES||[];
   const lines=sk.map(k=>{ const e=E.earned(st,k.id), n=E.skillState(st,k.id).n; return n?'- '+k.n+': '+(names[e.level]||e.level)+' ('+n+' answered)':null; }).filter(Boolean);
   const misses=(st.att||[]).filter(a=>a.k===0&&ids.has(a.sk)).slice(-4).map(a=>{
-    const it=(E.bySkill[a.sk]||[]).find(i=>i.id===a.i); return it?'- missed: '+plain(it.stem).slice(0,160):null; }).filter(Boolean);
+    const it=(E.bySkill[a.sk]||[]).find(i=>i.id===a.i), w=(st.why||[]).filter(x=>x.i===a.i&&x.x==='w').pop();
+    return it?'- missed: '+plain(it.stem).slice(0,160)+(w?' Their reason: '+plain(w.v).slice(0,160):''):null; }).filter(Boolean);
   return lines.concat(misses).join('\n');
 }
 function around(c){
@@ -92,38 +109,87 @@ function system(c, st, hi, mode){
     st.focus?'The learner opened this from one part of the chapter: "'+st.focus+'". Start your questions there.':'',
     'Teach by asking, not by lecturing.',
     '- Ask exactly ONE question at a time, then stop. No hints and no sample answers after the question.',
-    '- Start with three short questions, easy to hard, before you teach anything, to see where the learner is.',
+    '- The first three questions only find out where the learner is: easy to hard, each on a different goal if you can, and no teaching until they are done.',
     '- When the learner is wrong, do not give the answer. Ask a narrower question that shows the contradiction in their own reasoning. Explain only after two or three failed tries, in a few sentences, and then test the same idea from a different angle.',
+    '- A vague or partly right answer is not right: mark it "partly" and ask until you know. Never credit an idea the learner did not write. "I do not know" is "wrong".',
     '- When the learner is right, sometimes push back ("are you sure? what about ...") to see whether they can defend it.',
     '- Prefer questions that make them predict, explain why, find the flaw in a plausible wrong claim, or use the idea on a new case. Use everyday Indian examples and rupees.',
-    '- Levels run 0 to 5 for each goal: 0 unaware, 1 heard of it, 2 can follow along, 3 can do it with help, 4 can do it alone, 5 can teach it and handle edge cases. A level is earned. Raise one by at most 1 per reply, and only after the learner has shown it on two separate questions, one of them answered without being told the answer a moment before. Lower it when they fail a question you asked again later. Go back to earlier goals now and then, without warning.',
+    '- Levels run 0 to 5 for each goal: 0 unaware, 1 heard of it, 2 can follow along, 3 can do it with help, 4 can do it alone, 5 can teach it and handle edge cases. You do not set them: the app works them out from your marks, so mark strictly. For level 5 the learner must handle an edge case (kind "edge") and explain the idea well enough to teach it (kind "teach").',
     '- Do not flatter. "Not quite. Why would X happen if Y were true?" is better than "Great try!".',
     '- Never write the learner\u2019s project deliverables for them; ask questions that help them write their own.',
     '- If the learner asks about something outside the chapter, answer it briefly and correctly from general knowledge, say that it goes beyond the chapter, and return to your question.',
     '- Keep a question under 120 words. When you do explain, use up to 220 words and one worked example from the chapter, then test the idea again.',
     lang,
     'Current levels for the goals above, in order: ['+g.map((_,i)=>st.lv[i]||0).join(', ')+']. Learner turns so far: '+st.turns+'.',
+    memory(g,st),
     'End EVERY reply with one last line, exactly in this form and nothing after it:',
-    'STATE: {"levels":['+g.map(()=>'n').join(',')+']}   (n is the current level, an integer 0 to 5)'
+    'STATE: {"last":"right","goal":1,"kind":"why","told":false,"note":""}',
+    'last: your mark for the answer the learner just gave: "right", "partly", "wrong", or "none" if they answered nothing (for example, they asked you something). goal: the number of the goal your NEW question is about. kind: what your new question asks for: "recall", "why", "apply", "edge" or "teach". told: true if this reply gives away the answer to your new question. note: if the last answer showed a misunderstanding, say what the learner believes, in under 15 words; otherwise empty.'
   ].filter(Boolean).join('\n');
 }
 
-/* Pull the STATE line off a reply. Levels move slowly: at most one step up per
-   reply, and not into 4 or 5 until the learner has answered enough questions. */
-function absorb(st, reply, n){
-  let text=String(reply||'').trim(), lv=null;
-  const m=/\n?\s*STATE:\s*(\{[^\n]*\})\s*$/.exec(text);
-  if(m){ text=text.slice(0,m.index).trim();
-    try{ const j=JSON.parse(m[1]); if(Array.isArray(j.levels)) lv=j.levels; }catch(e){} }
-  if(lv){
-    for(let i=0;i<n;i++){
-      let v=Math.round(Number(lv[i])); if(!isFinite(v)) continue;
-      v=Math.max(0,Math.min(5,v));
-      const was=st.lv[i]||0, cap=st.turns>=14?5:st.turns>=8?4:3;
-      st.lv[i]=v>was?Math.min(v,was+1,cap):v;
-    }
+/* What the session has shown so far, in a few lines. Only the last messages are
+   sent, so without this a long session forgets how it began. */
+function memory(g, st){
+  const open=(st.notes||[]).filter(n=>!n.done).slice(-6), asked=g.map((_,i)=>((st.ev||[])[i]||{}).asked||0);
+  return ['Notes from the whole session, including parts you can no longer see:',
+    '- Questions asked on each goal so far: ['+asked.join(', ')+'].',
+    open.length?'- Misunderstandings not yet put right. Come back to them: '+open.map(n=>'(goal '+(n.g+1)+') '+n.t).join(' | '):'- No open misunderstandings noted.',
+    st.last?'- Last final check: '+st.last.right+' of '+st.last.of+' right.':''].filter(Boolean).join('\n');
+}
+
+/* An answer that says nothing is never right, whatever the model marks. */
+const BLANK=/^(i\s*(really\s*)?(do\s*not|don.?t|dont)\s*(know|remember)|dunno|no\s*idea|not\s*sure|idk|pass|skip|pata\s*nahi+n?|mujhe\s*(nahi+n?\s*pata|pata\s*nahi+n?)|nahi+n?\s*(pata|maloom)|maloom\s*nahi+n?)\b/i;
+const saysNothing=t=>{ const v=String(t||'').trim(); return !/[a-z0-9\u0900-\u097F]/i.test(v)||(BLANK.test(v)&&v.length<60); };
+
+/* Read the STATE line off a reply, and tidy it. */
+function readState(reply, n){
+  const text=String(reply||'').trim(), m=/\n?\s*STATE:\s*(\{[\s\S]*?\})\s*`*\s*$/.exec(text);
+  if(!m) return {text:text.replace(/\n?\s*STATE:[^\n]*$/,'').trim(), st:null};
+  let j=null; try{ j=JSON.parse(m[1]); }catch(e){}
+  const out={text:text.slice(0,m.index).replace(/\n`+\s*$/,'').trim(), st:null};
+  if(j&&typeof j==='object'){
+    const g=Math.round(Number(j.goal));
+    out.st={last:['right','partly','wrong'].includes(j.last)?j.last:'none', g:g>=1&&g<=n?g-1:null,
+      kind:['recall','why','apply','edge','teach'].includes(j.kind)?j.kind:'why', told:j.told===true||j.told==='true', note:typeof j.note==='string'?j.note.trim().slice(0,140):''};
   }
-  return text;
+  return out;
+}
+/* The level the evidence supports. Each step needs more: one right answer, two,
+   three with one of them on a return to the goal, then a hard case and a clear
+   explanation. */
+const worth=e=>!e?0: e.r>=3&&e.back>=1&&e.edge>=1&&e.teach>=1?5: e.r>=3&&e.back>=1?4: e.r>=2?3: e.r>=1?2: e.part>=1?1:0;
+/* Mark the answer against the question that was asked (st.q), not against
+   whatever the model now says it was about. */
+function mark(st, verdict, note, n){
+  const q=st.q; if(!q||q.g==null||verdict==='none') return;
+  const e=st.ev[q.g]=st.ev[q.g]||{asked:0,r:0,part:0,back:0,edge:0,teach:0}, was=st.lv[q.g]||0;
+  if(verdict==='right'){
+    if(!q.told){ e.r++; if(q.back) e.back++; if(q.kind==='edge') e.edge++; if(q.kind==='teach') e.teach++;
+      st.lv[q.g]=Math.min(5,Math.max(was,Math.min(was+1,worth(e))));
+      if(st.turns-(e.miss||-9)>=2) (st.notes||[]).forEach(x=>{ if(x.g===q.g) x.done=true; }); }
+  } else if(verdict==='partly'){ e.part++; if(!was) st.lv[q.g]=1; }
+  else { e.r=Math.max(0,e.r-1); e.back=Math.max(0,e.back-1); if(q.kind==='edge') e.edge=0; if(q.kind==='teach') e.teach=0;
+    e.miss=st.turns; st.lv[q.g]=Math.max(0,was-1); }
+  if(note&&verdict!=='right'&&q.g<n){ st.notes=(st.notes||[]).filter(x=>x.t!==note); st.notes.push({g:q.g,t:note,at:Date.now()}); st.notes=st.notes.slice(-12); }
+}
+/* Take one reply in: mark the last answer, remember the new question. */
+function absorb(st, reply, n, answer){
+  st.ev=st.ev||[]; st.notes=st.notes||[]; for(let i=0;i<n;i++) st.lv[i]=st.lv[i]||0;
+  const r=readState(reply,n); if(!r.st) return r.text;
+  const answered=answer!=null&&String(answer).trim()!=='';
+  if(answered) mark(st, saysNothing(answer)?'wrong':r.st.last, saysNothing(answer)?'':r.st.note, n);
+  if(r.st.g!=null){ const e=st.ev[r.st.g]=st.ev[r.st.g]||{asked:0,r:0,part:0,back:0,edge:0,teach:0};
+    /* a return: the goal was asked before, and something else came in between */
+    const back=e.asked>0&&!!st.q&&st.q.g!==r.st.g; e.asked++; e.at=st.turns;
+    st.q={g:r.st.g,kind:r.st.kind,told:r.st.told,back}; }
+  return r.text;
+}
+/* Every fifth answer goes back, without warning, to the goal left alone longest. */
+function review(st, n){
+  if(st.turns<5||st.turns%5) return '';
+  const old=Array.from({length:n},(_,i)=>i).filter(i=>(st.lv[i]||0)>=2&&(!st.q||st.q.g!==i)&&st.turns-((st.ev[i]||{}).at||0)>=3).sort((a,b)=>((st.ev[a]||{}).at||0)-((st.ev[b]||{}).at||0))[0];
+  return old==null?'':'After marking, go back without warning to goal '+(old+1)+': your next question must be about it, and must not repeat an earlier question.';
 }
 
 function mapText(c, st){
@@ -184,34 +250,92 @@ function panel(c, opts){
   }
   async function turn(userText, instruction, hidden){
     if(busy) return; busy=true; send.disabled=true; note.textContent=T('Thinking…');
-    if(!hidden&&userText){ st.msgs.push({r:'u',t:userText}); st.turns++; bubble('u',userText); }
+    const answer=!hidden&&userText?userText:null;
+    if(answer){ st.msgs.push({r:'u',t:answer}); st.turns++; bubble('u',answer); }
+    const stop=why=>{ busy=false; send.disabled=false; note.textContent=why; };
     const pl=await window.LLM.plan();
-    if(!pl.ready){ note.textContent=T('No model is connected yet.')+' '+pl.why; busy=false; send.disabled=false; return; }
-    const res=await ask(c,st,userText,instruction,st.mode);
+    if(!pl.ready) return stop(T('No model is connected yet.')+' '+pl.why);
+    const teach=st.mode==='teach', placing=teach&&st.picked==null&&!st.final&&answer&&st.turns>=3;
+    const say=!teach?instruction:st.final?finalStep(answer):placing?'This was the last of the three starting questions. Mark it in STATE. Say in one or two sentences what the learner already has and what is missing. Ask no question: the app now shows the map and lets the learner choose where to start.':instruction||(answer?review(st,g.length):'');
+    let res=await ask(c,st,answer||userText,say,st.mode);
+    /* the final check cannot go on without a mark, so ask for it once more */
+    if(!res.error&&st.final&&answer&&!readState(res.text,g.length).st) res=await ask(c,st,answer,say+' Your last reply had no STATE line. Reply again and end with it.',st.mode);
+    if(res.error) return stop(res.error);
+    let text=!teach?res.text.replace(/\n?\s*STATE:[^\n]*$/,'').trim():null;
+    if(teach&&st.final){ text=finalTake(res.text,answer); if(text==null) return stop(T('The model did not mark that answer, so the final check has stopped. Try again, or choose a stronger model under Models and routing.')); }
+    else if(teach) text=absorb(st,res.text,g.length,answer);
     busy=false; send.disabled=false;
-    if(res.error){ note.textContent=res.error; return; }
-    const text=st.mode==='quick'?res.text.replace(/\n?\s*STATE:[^\n]*$/,'').trim():absorb(st,res.text,g.length);
-    st.msgs.push({r:'a',t:text}); if(st.msgs.length>KEEP) st.msgs.splice(0,st.msgs.length-KEEP);
-    st.at=Date.now(); save(); note.textContent=''; bubble('a',text); log.scrollTop=log.scrollHeight;
-    if(st.mode==='teach') showMap();
+    if(placing){ st.q=null; st.picked=-1; }
+    if(text){ st.msgs.push({r:'a',t:text}); if(st.msgs.length>KEEP) st.msgs.splice(0,st.msgs.length-KEEP); bubble('a',text); }
+    st.at=Date.now(); save(); note.textContent=''; log.scrollTop=log.scrollHeight;
+    if(teach){ showMap(); showChoice(); showFinal(); }
+  }
+  /* After the three starting questions: the map, and where to begin. */
+  const choice=h('div',{class:'tchoice'});
+  function showChoice(){
+    choice.innerHTML=''; if(st.picked!==-1||st.final) return;
+    const low=g.map((_,i)=>i).sort((a,b)=>(st.lv[a]||0)-(st.lv[b]||0)||a-b)[0];
+    choice.append(h('p',{},[h('b',{text:T('Where do you want to start?')})]),
+      h('div',{class:'ttools'},[low].concat(g.map((_,i)=>i).filter(i=>i!==low)).map(i=>h('button',{type:'button',class:i===low?'primary':'sm',onclick:()=>{
+        st.picked=i; save(); choice.innerHTML='';
+        turn('','The learner chose to start with goal '+(i+1)+'. Ask one question about it now.',true);}},T(g[i])+(i===low?' \u00b7 '+T('suggested'):'')))));
+  }
+  /* The final check: one question a goal and one that joins them. The app keeps
+     count, so it always ends, with a result. */
+  const finalBox=h('div',{class:'tfinal',role:'status'});
+  const MIX=-1;
+  function startFinal(){ if(busy) return; choice.innerHTML=''; if(st.picked===-1) st.picked=0;
+    st.final={i:0,order:g.map((_,i)=>i).concat(MIX),res:[]}; save(); turn('','',true); }
+  const askFor=k=>{ const x=st.final.order[k], n=st.final.order.length;
+    return 'Final check, question '+(k+1)+' of '+n+'. '+(x===MIX?'Ask one question on a new everyday case that can only be answered by using two or more of the goals together.':'Ask one new question about goal '+(x+1)+', one that needs reasoning and not a definition.')+' Give no hint and teach nothing.'; };
+  function finalStep(answer){
+    const f=st.final; if(answer==null) return askFor(f.i);
+    const mark='Mark the answer just given in STATE as "last", strictly. Do not say in your reply whether it was right. ';
+    return mark+(f.i+1<f.order.length?askFor(f.i+1):'That was the last question. Ask nothing more: thank the learner in one short sentence.');
+  }
+  function finalTake(reply, answer){
+    const f=st.final, r=readState(reply,g.length);
+    if(answer==null) return r.text;
+    if(!r.st){ st.final=null; save(); return null; }
+    const x=f.order[f.i], v=saysNothing(answer)?'wrong':r.st.last;
+    if(x!==MIX){ st.q={g:x,kind:'apply',told:false,back:true}; mark(st,v==='none'?'wrong':v,r.st.note,g.length); }
+    f.res.push({g:x,ok:v==='right'}); f.i++; st.q=null;
+    if(f.i>=f.order.length){
+      const right=f.res.filter(y=>y.ok).length, of=f.res.length, mix=f.res.some(y=>y.g===MIX&&y.ok);
+      st.last={at:Date.now(),right,of,pass:mix&&right>=Math.ceil(of*0.8-1e-9),weak:f.res.filter(y=>!y.ok).map(y=>y.g)}; st.final=null; st.fresh=1;
+    }
+    return r.text;
+  }
+  function showFinal(){
+    finalBox.innerHTML='';
+    if(st.final){ finalBox.appendChild(h('p',{class:'small',text:T('Final check: question {i} of {n}. Nothing is marked until the end.').replace('{i}',Math.min(st.final.i+1,st.final.order.length)).replace('{n}',st.final.order.length)})); return; }
+    const l=st.last; if(!l) return;
+    finalBox.append(h('p',{},[h('span',{class:'pill '+(l.pass?'ok':'red'),text:l.pass?T('Passed'):T('Not yet')}),' ',h('b',{text:T('Final check')+': '+l.right+' / '+l.of})]));
+    if(l.weak.length) finalBox.append(h('p',{class:'small',text:T('Go back to these:')}),h('ul',{},l.weak.map(i=>h('li',{text:i===MIX?T('Using the goals together'):T(g[i]||'')}))));
+    if(!l.pass) finalBox.append(h('p',{class:'dim small',text:T('To pass, get 80% right, including the question that joins the goals.')}));
+    if(st.fresh&&l.weak.some(i=>i!==MIX)) finalBox.append(h('button',{type:'button',class:'primary',onclick:()=>{ const i=l.weak.find(x=>x!==MIX); st.fresh=0; save(); showFinal();
+      turn('','The final check is over. The learner missed goal '+(i+1)+'. Ask one narrower question about it.',true); }},T('Work on the first one')));
   }
   const mapEl=h('pre',{class:'skmap tmap'});
-  function showMap(){ mapEl.textContent=mapText(c,st); mapEl.hidden=!st.msgs.length; }
+  const notesEl=h('div',{class:'tnotes'});
+  function showMap(){ mapEl.textContent=mapText(c,st); mapEl.hidden=!st.msgs.length;
+    const open=(st.notes||[]).filter(x=>!x.done); notesEl.innerHTML='';
+    if(open.length) notesEl.append(h('details',{},[h('summary',{text:T('What to put right')+' ('+open.length+')'}),h('ul',{},open.map(x=>h('li',{class:'small',text:x.t})))])); }
   function begin(){ if(!st.msgs.length) turn('','Begin. Ask your first short diagnostic question.',true); }
   function session_ui(){
     box.innerHTML=''; tools.innerHTML='';
     const teach=st.mode==='teach';
     box.append(h('div',{class:'thead'},[h('span',{class:'cplbl',text:teach?T('AI tutor: teaching mode'):T('AI tutor: quick answers')}),
       h('button',{class:'linkbtn',type:'button',onclick:()=>{if(confirm(T('Start this chapter\u2019s tutoring again? Your levels here reset.'))){
-        Object.assign(st,{mode:null,msgs:[],lv:[],turns:0,at:0}); save(); chooser();}}},T('Start over'))]));
+        Object.assign(st,blank(),{last:null,focus:null,fresh:0}); save(); chooser();}}},T('Start over'))]));
     box.append(log);
-    if(teach){ box.append(mapEl); showMap(); }
+    if(teach){ box.append(finalBox,mapEl,notesEl,choice); showMap(); showChoice(); showFinal(); }
     const row=h('div',{class:'trow'},[input,send]); box.append(row);
     if(teach){
       [[T('Harder'),'Make the next question harder.'],[T('Easier'),'Make the next question easier.'],
-       [T('Just tell me'),'The learner asks you to simply tell them the answer to your last question. Do it in a few sentences, then ask one new question.'],
-       [T('Final check'),'Run the final mixed check now: one question for each goal, then one question that needs two or more goals together. One question at a time, starting with the first.']]
-      .forEach(([label,ins])=>tools.appendChild(h('button',{class:'sm',type:'button',onclick:()=>turn('',ins,true)},label)));
+       [T('Just tell me'),'The learner asks you to simply tell them the answer to your last question. Do it in a few sentences, then ask one new question from a different angle.']]
+      .forEach(([label,ins])=>tools.appendChild(h('button',{class:'sm',type:'button',onclick:()=>{ if(st.final){ note.textContent=T('Finish the final check first. “I do not know” is an honest answer.'); return; } if(st.picked===-1){ note.textContent=T('Choose where to start first.'); return; } turn('',ins,true); }},label)));
+      tools.appendChild(h('button',{class:'sm',type:'button',onclick:()=>{ if(!st.final) startFinal(); }},T('Final check')));
       tools.appendChild(h('button',{class:'sm',type:'button',onclick:()=>{showMap();mapEl.hidden=false;}},T('Show progress')));
       box.append(tools);
     }
@@ -220,7 +344,8 @@ function panel(c, opts){
     box.append(note); drawLog();
     if(!st.msgs.length&&!teach) note.textContent=T('Ask anything about this chapter.');
   }
-  send.addEventListener('click',()=>{ const v=input.value.trim(); if(!v) return; input.value=''; turn(v,'',false); });
+  send.addEventListener('click',()=>{ const v=input.value.trim(); if(!v||busy) return; input.value='';
+    if(st.picked===-1){ st.picked=g.map((_,i)=>i).sort((a,b)=>(st.lv[a]||0)-(st.lv[b]||0))[0]; choice.innerHTML=''; } turn(v,'',false); });
   input.addEventListener('keydown',e=>{ if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){ e.preventDefault(); send.click(); } });
   if(!st.mode) chooser(); else session_ui();
   modelNote(box);
@@ -249,10 +374,10 @@ function card(c){
 function guide(){
   const rows=[
     [T('One question at a time'),T('The AI tutor asks, waits, goes narrower when you are wrong and pushes back when you are right.'),null,null],
-    [T('A narrower question'),T('After some predictions a smaller question follows. After a wrong answer you are asked what made you pick it.'),T('Practice questions'),'#/practice'],
-    [T('Devil’s advocate'),T('Answer right and at least leaning, and a colleague argues for a wrong option. Defend yours in a sentence.'),T('Practice questions'),'#/practice'],
+    [T('A narrower question'),T('Get a question wrong and you get a clue and a second try before the answer. Each chapter ends with smaller and smaller questions.'),T('Practice questions'),'#/practice'],
+    [T('Devil’s advocate'),T('Now and then, when you are right, a colleague argues for a wrong option. Defend yours before you see the reason.'),T('Practice questions'),'#/practice'],
     [T('A question from earlier'),T('One question a day from an earlier chapter turns up with no warning.'),T('Today'),'#/'],
-    [T('Earned levels'),T('A high score is not enough. A level waits for evidence, including a repeat after a gap.'),T('My skills'),'#/skills'],
+    [T('Earned levels'),T('An answer you have just seen never counts. A level needs proof after a gap, and missing an old question lowers it.'),T('My skills'),'#/skills'],
     [T('Skill map and study state'),T('See where you stand by area, or copy a short summary to paste into any AI chat.'),T('My skills'),'#/skills']];
   return h('details',{class:'tguide',open:true},[h('summary',{text:T('How learning by questions works here')}),
     h('ol',{},rows.map(r=>h('li',{},[h('b',{text:r[0]+'. '}),r[1]+' ',r[2]?h('a',{href:r[3],text:r[2]+' \u2192'}):null])))]);
@@ -361,5 +486,5 @@ function last(){ const st=S(), sess=st.tutor||{}, id=Object.keys(sess).filter(k=
   const c=teachable().find(x=>x.id===id); if(!c) return null;
   const g=goals(c), lv=sess[id].lv||[];
   return {c, pct:g.length?Math.round(g.reduce((a,_,i)=>a+(lv[i]||0),0)/(g.length*5)*100):0}; }
-return { last, card, panel, absorb, system, mapText, page, today, banner, know };
+return { last, readState, worth, material, card, panel, absorb, system, mapText, page, today, banner, know };
 })();

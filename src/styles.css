@@ -2057,6 +2057,14 @@ label.gmpick select{max-width:100%}
 .tguide summary{cursor:pointer;font-weight:600;padding:var(--rj-s2) 0}
 .tguide ol{margin:var(--rj-s1) 0 0;padding-left:var(--rj-s5);display:grid;gap:var(--rj-s2)}
 .tmapfold{margin-top:var(--rj-s2)}.tmapfold summary{cursor:pointer;font-size:var(--rj-t-s)}
+.devrow{display:flex;gap:var(--rj-s2);flex-wrap:wrap;margin-top:var(--rj-s2)}
+.wordin{width:100%;max-width:26em}
+.opt.wrong[disabled]{opacity:.7}
+.ftmiss{padding:var(--rj-s3) 0;border-top:1px solid var(--rule)}
+.finaltest .card{margin:var(--rj-s4) 0}
+.finaltest .stage>.sm{margin-top:var(--rj-s3)}
+.tchoice:not(:empty),.tfinal:not(:empty),.tnotes:not(:empty){margin:var(--rj-s3) 0;padding:var(--rj-s3);border-radius:var(--rj-r-l);background:var(--sunk)}
+.tchoice .ttools button{text-align:left;white-space:normal;height:auto}
 .devil textarea{width:100%;margin:var(--rj-s1) 0 var(--rj-s2)}
 /* learning by questions, made visible: Today cards, the tutor page, level notes (Dec 2026) */
 .learnhub{display:grid;gap:var(--rj-s3);margin:var(--rj-s4) 0}

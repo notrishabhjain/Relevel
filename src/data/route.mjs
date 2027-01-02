@@ -36,7 +36,7 @@ export const COUNTS = {
    "includesTrackC": true,
    "hours": {
     "avg": 4.5,
-    "max": 8.5
+    "max": 9.5
    }
   }
  }
@@ -2507,8 +2507,8 @@ export const WEEKS = [
   "n": 28,
   "start": "2027-04-26",
   "dates": "26 Apr – 2 May 2027",
-  "title": "The exit test, and interviews",
-  "ship": "The exit test done and your certificate claimed. Practice answers recorded. A timed build recorded. A review of the 28 weeks.",
+  "title": "The final test, and interviews",
+  "ship": "The final test passed and your certificate claimed. Practice answers recorded. A timed build recorded. A review of the 28 weeks.",
   "how": [
    "mock-interviews",
    "retro"
@@ -2516,15 +2516,15 @@ export const WEEKS = [
   "light": false,
   "why": "Everything is written down. This last week is for saying it aloud against a clock. Then you look back over the 28 weeks and decide what comes next.",
   "job": "Interviews test whether you can tell your story aloud and build while talking. You practise both. Then you set the loop that keeps you current after the route.",
-  "mins": 250,
+  "mins": 320,
   "steps": [
    {
     "id": "t:exit-test",
     "kind": "try",
-    "title": "The exit test, and your certificate",
-    "mins": 20,
-    "app": "#/evidence#exit-test",
-    "what": "Go through the thirteen abilities in the final exit test. Tick only what you could do in front of a stranger. Then open the certificate page. It lists what is still missing, and it issues your certificate when the evidence is there."
+    "title": "The final test, and your certificate",
+    "mins": 90,
+    "app": "#/practice/exam",
+    "what": "Take the final test. It asks one question on every skill, and you can pause it. You need 80%. Then go through the exit list on the evidence page, and tick only what you could do in front of a stranger. Last, open the certificate page. It lists what is still missing, and it issues your certificate when the evidence is there."
    },
    {
     "id": "t:interviews",
@@ -3870,7 +3870,7 @@ export const EXP_WEEKS = [
   "light": false,
   "why": "The last week turns the project into proof for the job, and practises saying it aloud against a clock.",
   "job": "A recruiter reads one page. The matrix shows you know the role; the case study shows a number you moved.",
-  "mins": 505,
+  "mins": 575,
   "steps": [
    {
     "id": "c:b7",
@@ -3922,10 +3922,10 @@ export const EXP_WEEKS = [
    {
     "id": "t:exit-test",
     "kind": "try",
-    "title": "The exit test, and your certificate",
-    "mins": 20,
-    "app": "#/evidence#exit-test",
-    "what": "Go through the thirteen abilities in the final exit test. Tick only what you could do in front of a stranger. Then open the certificate page. It lists what is still missing, and it issues your certificate when the evidence is there."
+    "title": "The final test, and your certificate",
+    "mins": 90,
+    "app": "#/practice/exam",
+    "what": "Take the final test. It asks one question on every skill, and you can pause it. You need 80%. Then go through the exit list on the evidence page, and tick only what you could do in front of a stranger. Last, open the certificate page. It lists what is still missing, and it issues your certificate when the evidence is there."
    },
    {
     "id": "t:interviews",
