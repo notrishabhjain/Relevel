@@ -65,6 +65,8 @@ const js = [
   'src/data/items6.js',
   'src/data/items7.js',
   'src/data/items8.js',
+  'src/data/items9.js',
+  'src/data/follow.js',
   'src/data/work.js',
   'src/data/exercises5.js',
   'src/data/reading.js',
@@ -95,6 +97,7 @@ const js = [
   'src/atlas.js',
   'src/play.js',
   'src/views.js',
+  'src/finaltest.js',
   'src/tutor.js',
   'src/focus.js',
   'src/qr.js',
@@ -162,8 +165,8 @@ const bridgeJs = 'window.BRIDGE=' + JSON.stringify({ story: BRIDGE.STORY, you: B
   '\nwindow.MOVED={map:' + JSON.stringify(MOVED) + ',fix:function(S){return (' + moveTicks.toString() + ')(S,window.MOVED.map);}};';
 /* the certificate's rules (src/data/cert.mjs), the same ones the server checks */
 const certJs = '(function(){\nconst CERT=window.CERT=' + JSON.stringify(CERTM.CERT) + ';\nCERT.site=' + JSON.stringify(SITE_ORIGIN) + ';\n' +
-  [CERTM.capEvidence, CERTM.skillsProven, CERTM.certHours, CERTM.certStatus, CERTM.makeId].map(f => f.toString()).join('\n') +
-  '\nwindow.CERT_STATUS=certStatus;window.CERT_HOURS=certHours;window.CERT_SKILLS=skillsProven;window.CERT_EVIDENCE=capEvidence;window.CERT_ID=makeId;\n})();';
+  [CERTM.capEvidence, CERTM.proofOf, CERTM.skillsProven, CERTM.testPassed, CERTM.certHours, CERTM.certStatus, CERTM.makeId].map(f => f.toString()).join('\n') +
+  '\nwindow.CERT_STATUS=certStatus;window.CERT_HOURS=certHours;window.CERT_SKILLS=skillsProven;window.PROOF=proofOf;window.CERT_EVIDENCE=capEvidence;window.CERT_ID=makeId;\n})();';
 const jsSource = js.map(f => f === 'src/app' ? bookJs + '\n' + routeJs + '\n' + whatsnewJs + '\n' + bridgeJs + '\n' + certJs + '\n' + appSource() : read(f)).join('\n');
 
 /* The hosted app splits what the single-file copies keep in one: the code and
@@ -563,7 +566,7 @@ const defaults = {
   chapters: (W.PARTS || []).reduce((a, p) => a.concat(W['PART' + p.n] || []), []),
   skills: W.SKILLS,
   items: [].concat(W.ITEMS1, W.ITEMS2, W.ITEMS3, W.ITEMS4 || [], W.ITEMS5 || [],
-                  W.ITEMS6 || [], W.ITEMS7 || [], W.ITEMS8 || []),
+                  W.ITEMS6 || [], W.ITEMS7 || [], W.ITEMS8 || [], W.ITEMS9 || []),
   exercises: [].concat(W.EXERCISES || [], W.EXERCISES5 || []),
   processes: W.PROCESSES,
   hinglish: W.HING || {},

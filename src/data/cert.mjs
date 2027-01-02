@@ -19,7 +19,9 @@ export const CERT = {
   industry: 'Consulting, public sector and technology',
   validMonths: 24,
   exitN: 13,                       // the final exit test (reference.js APPENDIX.exit), self-assessed
-  skillsN: 30,                     // skills proven: two different questions right in each
+  skillsN: 30,                     // skills proven: two different questions right in each, without having just seen the answer
+  testN: 50,                       // the final test: at least this many mixed questions in one test
+  testPass: 0.8,                   // and this share of them right
   perDomain: 2,                    // and at least this many in every domain
   capstone: 'ch21cap',             // Chapter 34: discover, build, break, measure, ship and defend
   project: {
@@ -50,14 +52,45 @@ export function capEvidence(S) {
     ? { url: e.url, caught: e.caught, alarms: e.alarms, cost: e.cost } : null;
 }
 
-/* Skills proven: a skill counts when two different questions on it were answered
-   right (the same evidence the Working level needs). */
+/* What the answers on each skill prove. One reading of the attempt log, used by
+   the skill levels (src/engine.js) and by the certificate, here and on the server.
+
+   An answer counts only when it was the learner's own: a right answer given
+   within a day of seeing that question or its answer is practice, not proof.
+   A miss takes the question's evidence away until it is answered right again on
+   another day; a miss on a question that used to be right is a slip, and a slip
+   also costs a level. */
+export function proofOf(att, only) {
+  const GAP = 20 * 3600000, out = {}, seen = {};
+  (Array.isArray(att) ? att : []).filter(a => a && a.i && a.sk).slice().sort((a, b) => a.t - b.t).forEach(a => {
+    const prev = seen[a.i], helped = !!a.h || (prev != null && a.t - prev < GAP);
+    seen[a.i] = a.t;
+    [a.sk].concat(Array.isArray(a.also) ? a.also : []).forEach(sk => {
+      if (only && sk !== only) return;
+      const q = (out[sk] = out[sk] || {}), x = (q[a.i] = q[a.i] || { ok: false, gap: false, hard: false, slip: false, was: null });
+      if (!a.k) { if (x.ok) x.was = { gap: x.gap, hard: x.hard }; x.slip = x.slip || x.ok; x.ok = x.gap = x.hard = false; return; }
+      if (helped) return;
+      x.ok = true; x.slip = false; x.was = null;
+      if (prev != null) { x.gap = true; if (a.d >= 3) x.hard = true; }
+    });
+  });
+  return out;
+}
+
+/* Skills proven: a skill counts when two different questions on it stand as right
+   (the same evidence the Working level needs). */
 export function skillsProven(S) {
-  const right = {}, done = [];
-  (S && Array.isArray(S.att) ? S.att : []).forEach(a => { if (a && a.k && a.sk && a.i) (right[a.sk] = right[a.sk] || {})[a.i] = 1; });
-  Object.keys(right).forEach(k => { if (Object.keys(right[k]).length >= 2) done.push(+String(k).slice(1)); });
+  const proof = proofOf(S && S.att), done = [];
+  Object.keys(proof).forEach(k => { if (Object.keys(proof[k]).filter(i => proof[k][i].ok).length >= 2) done.push(+String(k).slice(1)); });
   const domains = CERT.competencies.map(c => ({ id: c[0], d: done.filter(n => n >= c[2] && n <= c[3]).length }));
   return { n: domains.reduce((a, x) => a + x.d, 0), domains, short: domains.filter(x => x.d < CERT.perDomain).map(x => x.id) };
+}
+
+/* The final test (src/finaltest.js): the best result so far that meets the bar. */
+export function testPassed(S) {
+  const p = S && S.ft && S.ft.best, n = v => typeof v === 'number' && isFinite(v);
+  return p && n(p.right) && n(p.of) && p.of >= CERT.testN && p.right <= p.of && p.right >= Math.ceil(p.of * CERT.testPass - 1e-9)
+    ? { right: p.right, of: p.of, at: p.at || 0 } : null;
 }
 
 /* Hours: the route's own planned minutes, never the length of every chapter. */
@@ -74,9 +107,11 @@ export function certStatus(S, R) {
   const sk = skillsProven(S), ev = capEvidence(S), chapter = !!(S.done && S.done[CERT.capstone]);
   const route = { d: p.done, n: p.total, ok: p.total > 0 && p.done >= p.total };
   const skills = { d: Math.min(sk.n, CERT.skillsN), n: CERT.skillsN, short: sk.short, ok: sk.n >= CERT.skillsN && !sk.short.length };
+  const t = testPassed(S), b = (S.ft && S.ft.best) || {};
+  const test = { d: t ? 1 : 0, n: 1, best: b.of ? { right: b.right, of: b.of } : null, passed: t, ok: !!t };
   const exit = { d: Math.min(ex, CERT.exitN), n: CERT.exitN, ok: ex >= CERT.exitN };
   const capstone = { d: (chapter ? 1 : 0) + (ev ? 1 : 0), n: 2, chapter, evidence: ev, ok: chapter && !!ev };
-  return { route, skills, exit, capstone, ok: route.ok && skills.ok && exit.ok && capstone.ok };
+  return { route, skills, test, exit, capstone, ok: route.ok && skills.ok && test.ok && exit.ok && capstone.ok };
 }
 
 /* A credential id: NVI-AGP-2026-7K4Q-M2XP. Letters that cannot be misread.

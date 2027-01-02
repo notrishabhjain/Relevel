@@ -12,7 +12,7 @@ function reinit(){
   const raw = window.ALL_ITEMS ||
     [].concat(window.ITEMS1||[], window.ITEMS2||[], window.ITEMS3||[]);
   ITEMS = raw.map(a=>({id:a[0], sk:a[1], diff:a[2], type:a[3],
-                       stem:a[4], opts:a[5], ans:a[6], why:a[7]}));
+                       stem:a[4], opts:a[5], ans:a[6], why:a[7], also:a[8]||null}));
   Object.keys(byItem).forEach(k=>delete byItem[k]);
   Object.keys(bySkill).forEach(k=>delete bySkill[k]);
   Object.keys(SK).forEach(k=>delete SK[k]);
@@ -27,11 +27,12 @@ const days=(a,b)=>(b-a)/DAY;
 
 /* ---------- mastery ---------- */
 /* Raw mastery moves on evidence; displayed mastery decays with time since last
-   practice, to a floor of 70% of raw. Decay is what puts a skill back in the
-   review queue without pretending you forgot everything. */
+   practice, to a floor of half of raw: a strong skill left alone slips from
+   Authoritative within a month, from Proficient in about three, and rests at
+   Working. */
 function decayFactor(daysSince){
   if(daysSince<=3) return 1;
-  return 1 - 0.30*(1 - Math.exp(-(daysSince-3)/45));
+  return 1 - 0.5*(1 - Math.exp(-(daysSince-3)/90));
 }
 const blankSkill = () => ({m:0, n:0, ok:0, last:0, hist:[], peak:0});
 /* Reading must not write. The dashboard and the matrix ask for all thirty
@@ -56,35 +57,33 @@ function levelOf(m){
    also needs evidence that it was not luck or recent coaching:
      Aware        one correct answer
      Working      correct answers on two different questions
-     Proficient   and one of them recalled after a day or more away, with nobody
-                  having just told you the answer
+     Proficient   and one of them recalled after a day or more away
      Authoritative  four different questions right, two of them recalled after a
                   gap, one of them an analysis question
-   A level the score would give but the evidence does not is held back, and the
-   reason is returned so the page can say what would lift it. */
+   An answer you had just been shown never counts (PROOF, src/data/cert.mjs).
+   Missing a question you used to get right costs a level until you get it right
+   again on another day. A level the score would give but the evidence does not
+   is held back, and the reason is returned so the page can say what would lift it. */
 const GAP = 20*3600000;
+const capOf=(checks,rec,hard)=>checks>=4&&rec>=2&&hard?4:checks>=2&&rec>=1?3:checks>=2?2:checks>=1?1:0;
 function earned(S, id){
   const m = shown(S, id), raw = levelOf(m);
-  const att = (S.att||[]).filter(a=>a.sk===id).sort((a,b)=>a.t-b.t);
-  const seen = {}, right = new Set(), spaced = new Set(); let hard = false;
-  att.forEach(a=>{
-    const prev = seen[a.i];
-    if(a.k){ right.add(a.i);
-      if(prev!=null && a.t-prev>=GAP){ spaced.add(a.i); if(a.d>=3) hard=true; } }
-    seen[a.i] = a.t;
-  });
-  const checks = right.size, rec = spaced.size;
-  const cap = checks>=4 && rec>=2 && hard ? 4 : checks>=2 && rec>=1 ? 3 : checks>=2 ? 2 : checks>=1 ? 1 : 0;
-  const level = Math.min(raw, cap);
+  const qs = Object.values(window.PROOF(S.att, id)[id]||{});
+  const now_ = qs.filter(x=>x.ok), slips = qs.filter(x=>x.slip), all = now_.concat(slips.map(x=>x.was||x));
+  const checks = now_.length, rec = now_.filter(x=>x.gap).length, hard = now_.some(x=>x.hard);
+  const cap = capOf(checks, rec, hard);
+  const full = Math.min(raw, capOf(all.length, all.filter(x=>x.gap).length, all.some(x=>x.hard)));
+  const level = Math.min(slips.length ? Math.max(cap?1:0, full-1) : full, cap, raw);
   let why = null;
   if(raw>level){
-    why = cap===0 ? 'Answer one question correctly to earn Aware.'
+    why = slips.length ? 'You missed a question you used to get right. Get it right on another day to win the level back.'
+      : cap===0 ? 'Answer one question correctly, without seeing the answer first, to earn Aware.'
       : cap===1 ? 'Get a second, different question right to earn Working.'
       : cap===2 ? 'Get a question right that you last saw a day or more ago, to earn Proficient.'
       : checks<4||rec<2 ? 'Authoritative needs four different questions right, two of them after a gap.'
       : 'Authoritative also needs one analysis question right after a gap.';
   }
-  return {level, raw, why, checks, spaced:rec};
+  return {level, raw, why, checks, spaced:rec, slips:slips.length};
 }
 function nextBand(m){
   const B=window.LEVEL_BANDS;
@@ -214,23 +213,29 @@ function buildSession(S, mode, opts){
     return pickItems(S, ITEMS.filter(i=>i.diff===3), n);
   }
   if(mode==='exam'){
-    /* one item per skill where possible, difficulty-weighted */
-    const out=[];
+    /* the final test: one question for every skill, never a recall one where there
+       is a choice and never one you mark yourself, then questions that need
+       several skills at once */
+    const out=[], can=i=>i.type!=='judge', hard=i=>can(i)&&i.diff>=2;
     window.SKILLS.forEach(s=>{
-      const p=bySkill[s.id]||[];
-      if(p.length) out.push(pickItems(S,p,1)[0]);
+      const all=(bySkill[s.id]||[]).filter(i=>!i.also), p=all.filter(hard);
+      const q=pickItems(S,p.length?p:all.filter(can),1)[0]; if(q) out.push(q);
     });
-    return out.filter(Boolean);
+    return out.sort(()=>Math.random()-.5).concat(pickItems(S,ITEMS.filter(i=>i.also&&can(i)),6));
   }
   if(mode==='diagnostic'){
-    /* short placement: 2 per domain, mid difficulty, biased to untested skills */
+    /* the starting check: in every domain one easy, one middle and one hard
+       question, each on a different skill; easy ones first */
     const out=[];
     window.DOMAINS.forEach(d=>{
-      const ids=window.SKILLS.filter(s=>s.d===d.id).map(s=>s.id);
-      const p=ITEMS.filter(i=>ids.includes(i.sk) && i.diff>=2);
-      out.push(...pickItems(S,p,3));
+      const ids=window.SKILLS.filter(s=>s.d===d.id).map(s=>s.id), used=new Set();
+      [1,2,3].forEach(df=>{
+        const own=ITEMS.filter(i=>ids.includes(i.sk)&&!used.has(i.sk)&&i.type!=='judge'&&!i.also);
+        const p=own.filter(i=>i.diff===df), q=pickItems(S,p.length?p:own,1)[0];
+        if(q){ used.add(q.sk); out.push(q); }
+      });
     });
-    return out;
+    return out.sort((a,b)=>a.diff-b.diff);
   }
   return pickItems(S, ITEMS, n);   // mixed
 }
@@ -252,25 +257,56 @@ function grade(item, response){
     if(!Array.isArray(response)) return false;
     return response.join(',')===item.ans.join(',');
   }
+  if(item.type==='text') return sameWord(response, item.ans);
   return null;   // judge items are self-scored
 }
+/* A typed word or phrase: capitals, punctuation, "the" and a plural do not
+   matter, and one slip of the finger in a longer word is forgiven. */
+const wordOf=s=>String(s||'').toLowerCase().replace(/[^a-z0-9%₹. ]+/g,' ').replace(/\b(a|an|the)\b/g,' ').replace(/\s+/g,' ').trim();
+function near(a,b){
+  if(a===b||a===b+'s'||a+'s'===b) return true;
+  if(Math.min(a.length,b.length)<6||Math.abs(a.length-b.length)>1||/\d/.test(a+b)) return false;
+  let i=0,j=0,miss=0;
+  while(i<a.length&&j<b.length){ if(a[i]===b[j]){i++;j++;continue;} if(++miss>1) return false;
+    if(a.length>b.length) i++; else if(b.length>a.length) j++; else {i++;j++;} }
+  return miss+(a.length-i)+(b.length-j)<=1;
+}
+function sameWord(v, ok){ const a=wordOf(v); return !!a&&(ok||[]).some(x=>near(a,wordOf(x))); }
 
 /* ---------- recording ---------- */
-function submit(S, item, response, conf, ms, selfScore){
+/* Seen in the last day, with its answer? Then a right answer now is practice. */
+const justSeen=(S,id)=>{ const c=S.srs[id]; return !!(c&&c.seen&&now()-c.seen<GAP); };
+function submit(S, item, response, conf, ms, selfScore, tag){
   let correct;
   if(item.type==='judge') correct = selfScore>=2;      // 0-3 self score
   else correct = grade(item, response);
-  applyResult(S, item, correct);
-  const q = correct ? (conf>=0.75?5:4) : (conf>=0.75?1:2);
-  scheduleItem(S, item.id, q);
-  if(item.type!=='judge') recordCalibration(S, conf, correct);
-  S.att.push({t:now(), i:item.id, sk:item.sk, k:correct?1:0, c:conf, ms, d:item.diff});
+  const helped = justSeen(S,item.id), row={t:now(), i:item.id, sk:item.sk, k:correct?1:0, c:conf, ms, d:item.diff};
+  if(helped) row.h=1;
+  if(item.also) row.also=item.also;
+  if(tag) row.f=tag;
+  if(helped&&correct) S.srs[item.id].seen=now();       // no score, and the review date stays
+  else {
+    applyResult(S, item, correct);
+    (item.also||[]).forEach(sk=>applyResult(S, {sk, diff:item.diff}, correct));
+    scheduleItem(S, item.id, correct ? (conf>=0.75?5:4) : (conf>=0.75?1:2));
+    if(item.type!=='judge'&&conf!=null) recordCalibration(S, conf, correct);
+  }
+  S.att.push(row);
   /* keep the last 2000, and the first right answer to every question before
      them: the levels and the certificate count those as evidence */
   if(S.att.length>2000){ const cut=S.att.length-2000, kept={};
-    S.att=S.att.filter((a,i)=>{ if(i>=cut) return true; if(!a.k||kept[a.i]) return false; kept[a.i]=1; return true; }); }
+    S.att=S.att.filter((a,i)=>{ if(i>=cut) return true; if(!a.k||a.h||kept[a.i]) return false; kept[a.i]=1; return true; }); }
   return correct;
 }
+/* Words you wrote about a question: why you picked it, or how you defended it. */
+function keepReason(S, item, kind, text, ok){
+  const v=String(text||'').trim(); if(v.length<8) return null;
+  S.why=S.why||[]; const r={t:now(), i:item.id, sk:item.sk, x:kind, v:v.slice(0,400)}; if(ok!=null) r.ok=ok;
+  S.why.push(r); if(S.why.length>150) S.why.splice(0,S.why.length-150);
+  return r;
+}
+/* bring a question back tomorrow */
+function soon(S, id){ const c=srs(S,id); c.due=Math.min(c.due||Infinity, now()+DAY); }
 
 /* ---------- analytics ---------- */
 function accuracyByDay(S, nDays){
@@ -472,7 +508,7 @@ function recommend(S){
   const d=dueList(S).length;
   const untested=window.SKILLS.filter(s=>!skillState(S,s.id).n).length;
   if(untested===window.SKILLS.length)
-    out.push({k:'diagnostic', t:'Take the placement check', d:'18 questions across all six domains. It sets your starting profile so everything after it is measured against something.', h:'#/practice/diagnostic'});
+    out.push({k:'diagnostic', t:'Take the starting check', d:'24 questions, three from each of the eight areas. It sets your starting profile so everything after it is measured against something.', h:'#/practice/diagnostic'});
   if(d>0)
     out.push({k:'due', t:d+' item'+(d>1?'s':'')+' due for review', d:'Spaced repetition keeps mastery from decaying. This is the shortest useful session you can run.', h:'#/practice/due'});
   const w=weakest(S,3).filter(x=>skillState(S,x.s.id).n>0);
@@ -504,7 +540,7 @@ return {get ITEMS(){return ITEMS;}, byItem, bySkill, SK, DAY, reinit,
   shown, levelOf, earned, nextBand, skillState, decayFactor,
   streakDetail, daysSinceActive, chapterProgress, currentChapter, resume, routeNext,
   partProgress,
-  buildSession, grade, submit, scheduleItem, srs, dueList, dueForecast,
+  buildSession, grade, submit, justSeen, keepReason, soon, scheduleItem, srs, dueList, dueForecast,
   calibrationCurve, brier, overconfidence, CONF,
   accuracyByDay, streak, domainMastery, overall, velocity, timeInvested,
   weakest, recommend, readyExercise, exScore};

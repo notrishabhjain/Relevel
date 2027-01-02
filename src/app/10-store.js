@@ -34,6 +34,8 @@ const defaults=()=>({done:{},notes:{},grades:{},marks:{},later:{},pred:[],card:{
   py:{}, play:{},
   tutor:{},   // the AI tutor's sessions, per chapter (src/tutor.js)
   pop:{},     // the day of the last question from earlier, shown without warning
+  why:[],     // your own words about a question: {t, i, sk, x:'w' why you picked it | 'd' your defence, v, ok}
+  ft:{},      // the final test: the run in progress, the best result and the last one (src/finaltest.js)
   seen:{}     // one-time notes already shown, such as the "new: learning by questions" card
 });
 let S=defaults();

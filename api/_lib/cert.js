@@ -13,7 +13,7 @@ const pub = r => {
   const d = r.data || {}, now = Date.now(), exp = Number(r.expires_at);
   return { id: r.id, name: r.name, title: d.title || CERT.title, issuer: d.issuer || CERT.issuer,
     issued: Number(r.issued_at), expires: exp, project: d.project || CERT.project.name,
-    hours: d.hours || null, skills: d.skills || null, evidence: d.evidence || null, status: exp > now ? 'valid' : 'expired' };
+    hours: d.hours || null, skills: d.skills || null, test: d.test || null, evidence: d.evidence || null, status: exp > now ? 'valid' : 'expired' };
 };
 const cleanName = v => (typeof v === 'string' ? v.replace(/[\u0000-\u001f<>]/g, '').replace(/\s+/g, ' ').trim().slice(0, 80) : '');
 
@@ -43,7 +43,7 @@ export async function certHandler(req, res, user, which) {
   const t = Date.now(), exp = new Date(t); exp.setUTCMonth(exp.getUTCMonth() + CERT.validMonths);
   /* everything printed comes from the record the server checked, not from the request */
   const data = { title: CERT.title, issuer: CERT.issuer, project: CERT.project.name, hours: certHours(pr.data, ROUTE),
-    skills: skillsProven(pr.data).n, evidence: status.capstone.evidence };
+    skills: skillsProven(pr.data).n, test: status.test.passed, evidence: status.capstone.evidence };
   for (let i = 0; i < 5; i++) {
     const id = makeId(new Date(t).getUTCFullYear(), crypto.randomBytes(8));
     try {

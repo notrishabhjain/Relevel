@@ -403,7 +403,7 @@ function pageEvidence(){
     [tile(T('artifacts finished'),artDone()+' / '+arts.length,artDone()===arts.length?'ok':''),
      tile(T('in progress'),String(artWip())),
      tile(T('study blocks cleared'),Object.values(S.smap).filter(Boolean).length+' / '+map.length),
-     tile(T('exit test'),Object.values(S.exit).filter(Boolean).length+' / '+exit.length,
+     tile(T('exit list'),Object.values(S.exit).filter(Boolean).length+' / '+exit.length,
        Object.values(S.exit).filter(Boolean).length===exit.length?'ok':'')]
       .forEach(t=>stats.appendChild(t));};
   redrawStats();
@@ -472,9 +472,9 @@ function pageEvidence(){
 
   /* ---- the exit test ---- */
   const secX=h('section',{class:'part',id:'exit-test'});
-  secX.appendChild(sectionHead('✓',T('Final exit test')));
+  secX.appendChild(sectionHead('✓',T('The exit list')));
   secX.appendChild(h('p',{class:'prose',style:'font-size:var(--rj-t-m)',
-    html:T('Thirteen things, each of which is something you do rather than something you know. Tick one when you could do it in front of a stranger, with an unfamiliar system, without reaching for jargon.')}));
+    html:T('Thirteen things, each of which is something you do rather than something you know. You mark this list yourself; the <a href="#/practice/exam">final test</a> is marked for you. Tick one when you could do it in front of a stranger, with an unfamiliar system, without reaching for jargon.')}));
   const xl=h('ol',{class:'xtest'});
   exit.forEach((e,i)=>{
     const box=h('input',{type:'checkbox','aria-label':e});

@@ -303,6 +303,8 @@ await inlineQ.locator('.opt').first().click();
 await inlineQ.locator('.conf').first().click();
 await inlineQ.locator('button.primary.big').click();
 await r0.page.waitForTimeout(400);
+if (await r0.page.locator('.cp .devil.narrow').count()) await r0.page.locator('.cp .devil.narrow button:has-text("Show me the answer")').click();
+else if (await r0.page.locator('.cp .devil').count()) await r0.page.locator('.cp .devil button:has-text("Skip")').click();
 ok(await r0.page.locator('.cp .verdict').count() >= 1, 'answering one gives a verdict there and then');
 ok(await r0.page.locator('.cp .why').count() >= 1, 'with the explanation attached');
 ok(await r0.page.evaluate(() => Object.values(window.STORE.S.sk).some(x => x && x.n > 0)),
@@ -495,9 +497,12 @@ await boot(r1.page, '#/practice/mixed');
 await r1.page.waitForSelector('.qstem');
 const askedSkill = await r1.page.evaluate(() => window.STORE.S.sk);
 ok(Object.keys(askedSkill).length === 0, 'opening a drill has still written nothing');
-await r1.page.locator('.qbody .opt, .qbody input, .qbody button').first().click();
+/* the drill is drawn at random, so answer whichever kind of question came up */
+if (await r1.page.locator('.qbody .opt').count()) await r1.page.locator('.qbody .opt').first().click();
+else await r1.page.locator('.qbody input, .qbody textarea').first().fill('12345678901');
 await r1.page.locator('.confrow .conf').first().click();
 await r1.page.locator('button.primary.big').first().click();
+if (await r1.page.locator('.selfscore button').count()) await r1.page.locator('.selfscore button').first().click();
 await r1.page.waitForTimeout(400);
 const measured = await r1.page.evaluate(() => window.STORE.S.sk);
 ok(Object.values(measured).some(x => x && x.n > 0),
@@ -2855,25 +2860,34 @@ console.log('\n— the outside audit, Dec 2026: current MCP, three labs, questio
   await boot(d.page, '#/skills');
   await d.page.waitForSelector('.skmap');
   ok(await d.page.evaluate(() => document.querySelector('.skmap').textContent.trim().split('\n').length === window.DOMAINS.length), 'My skills opens with a text skill map, one row for each area');
-  await d.page.evaluate(() => { const it = window.ENG.bySkill[window.SKILLS[0].id].find(i => i.type === 'mcq'); window.__it = it;
-    const host = document.createElement('div'); host.id = 'tst'; document.body.appendChild(host); host.appendChild(window.VIEWS.questionCard(it, { inline: true })); });
-  await d.page.locator('#tst .opt[data-i=\"' + await d.page.evaluate(() => window.__it.ans) + '\"]').click();
-  await d.page.locator('#tst .conf').nth(3).click(); await d.page.locator('#tst .primary.big').click();
-  ok(await d.page.locator('#tst .devil').count() === 1, 'a right answer given with confidence gets a devil’s advocate to defend it against');
-  await d.page.evaluate(() => { const h = document.getElementById('tst'); h.innerHTML = ''; h.appendChild(window.VIEWS.questionCard(window.__it, { inline: true })); });
-  await d.page.locator('#tst .opt[data-i=\"' + await d.page.evaluate(() => window.__it.ans) + '\"]').click();
-  await d.page.locator('#tst .conf').nth(0).click(); await d.page.locator('#tst .primary.big').click();
-  ok(await d.page.locator('#tst .devil').count() === 0, 'and an unsure answer does not');
-  await d.page.evaluate(() => { const h = document.getElementById('tst'); h.innerHTML = ''; h.appendChild(window.VIEWS.questionCard(window.__it, { inline: true })); });
-  await d.page.locator('#tst .opt[data-i=\"' + await d.page.evaluate(() => window.__it.ans) + '\"]').click();
-  await d.page.locator('#tst .conf').nth(1).click(); await d.page.locator('#tst .primary.big').click();
-  ok(await d.page.locator('#tst .devil').count() === 1, 'leaning is enough to be pushed back on');
-  await d.page.evaluate(() => { const h = document.getElementById('tst'); h.innerHTML = ''; h.appendChild(window.VIEWS.questionCard(window.__it, { inline: true })); });
-  await d.page.locator('#tst .opt[data-i=\"' + await d.page.evaluate(() => (window.__it.ans + 1) % window.__it.opts.length) + '\"]').click();
-  await d.page.locator('#tst .conf').nth(1).click(); await d.page.locator('#tst .primary.big').click();
-  ok(await d.page.locator('#tst .devil.narrow textarea').count() === 1, 'a wrong answer asks what made you pick it, before you move on');
-  await d.page.fill('#tst .devil.narrow textarea', 'I thought it was the other one.'); await d.page.locator('#tst .devil.narrow button').click();
-  ok(await d.page.locator('#tst .why.flash').count() === 1, 'and then points you to the Why to compare');
+  /* a question card: a clue and a second try before the answer, a colleague before the explanation */
+  const card = async (pick, conf, devil) => { await d.page.evaluate(dv => { let h = document.getElementById('tst'); if (!h) { h = document.createElement('div'); h.id = 'tst'; document.body.appendChild(h); } h.innerHTML = ''; h.appendChild(window.VIEWS.questionCard(window.__it, { inline: true, devil: dv })); }, devil);
+    await d.page.locator('#tst .opt[data-i="' + await d.page.evaluate(p => (window.__it.ans + p) % window.__it.opts.length, pick) + '"]').click(); await d.page.locator('#tst .conf').nth(conf).click(); await d.page.locator('#tst .primary.big').click(); };
+  const n = q => d.page.locator('#tst ' + q).count();
+  await d.page.evaluate(() => { window.__it = window.ENG.bySkill[window.SKILLS[0].id].find(i => i.type === 'mcq'); });
+  await card(0, 3, true);
+  ok(await n('.devil') === 1 && await n('.why') === 0, 'a right, confident answer is challenged before the explanation is on the page');
+  await d.page.fill('#tst .devil textarea', 'Because you multiply the words, you do not divide.'); await d.page.locator('#tst .devil button.primary').click();
+  ok(await n('.why') === 1 && await d.page.evaluate(() => window.STORE.S.why.some(x => x.x === 'd' && /multiply/.test(x.v))), 'then the Why opens beside your own sentence, which is kept');
+  await d.page.locator('#tst button:has-text("Mine misses it")').click();
+  ok(await d.page.evaluate(() => window.STORE.S.why.slice(-1)[0].ok === false && window.STORE.S.srs[window.__it.id].due <= Date.now() + 864e5), 'and a weak defence brings the question back tomorrow');
+  await card(0, 0, true);
+  ok(await n('.devil') === 0 && await n('.why') === 1, 'an unsure answer is not challenged');
+  ok(await d.page.locator('#tst .lvnote.held:has-text("practice and not proof")').count() === 1, 'and a right answer you saw a moment ago says it does not count');
+  await card(1, 1, true);
+  ok(await n('.why') === 0 && await n('.opt.right') === 0 && await n('.devil.narrow textarea') === 1, 'a wrong answer gives a clue, not the answer');
+  await d.page.fill('#tst .devil.narrow textarea', 'I thought it was the other one.');
+  await d.page.locator('#tst .opt[data-i="' + await d.page.evaluate(() => window.__it.ans) + '"]').click(); await d.page.locator('#tst .devil.narrow button.primary').click();
+  ok(await n('.verdict.bad') === 1 && /second try/.test(await d.page.locator('#tst .verdict').textContent()) && await n('.why') === 1 && await d.page.evaluate(() => window.STORE.S.att.slice(-1)[0].k === 0 && window.STORE.S.why.slice(-1)[0].x === 'w'), 'the second try shows the answer, the first one is what is kept, and so is your reason');
+  for (const [type, wrong, right] of [['text', 'parrot', null], ['num', '1', null], ['multi', null, null], ['order', null, null]]) {
+    await d.page.evaluate(t => { window.__it = window.ENG.ITEMS.find(i => i.type === t); const h = document.getElementById('tst'); h.innerHTML = ''; h.appendChild(window.VIEWS.questionCard(window.__it, { inline: true })); }, type);
+    const answer = async good => { if (type === 'text' || type === 'num') await d.page.fill('#tst .qbody input', good ? String(await d.page.evaluate(() => window.__it.ans[0])) : wrong);
+      else for (const i of await d.page.evaluate(g => { const it = window.__it, a = it.ans; return g ? a : it.type === 'order' ? [...a].reverse() : [it.opts.findIndex((_, k) => !a.includes(k))]; }, good)) await d.page.locator('#tst .opt[data-i="' + i + '"]').click(); };
+    await answer(false); await d.page.locator('#tst .conf').nth(1).click(); await d.page.locator('#tst .primary.big').click();
+    const hid = await n('.why') === 0; await answer(true); await d.page.locator('#tst .devil.narrow button.primary').click();
+    ok(hid && /second try/.test(await d.page.locator('#tst .verdict').textContent()), 'a ' + type + ' question gets its second try too');
+  }
+  ok(await d.page.evaluate(() => { const g = (id, v) => window.ENG.grade(window.ENG.byItem[id], v); return g('I717', 'Pre mortem') && g('I717', 'a premortem') && g('I722', 'commits') && g('I708', 'The principle of least privlege') && !g('I717', 'retro') && !g('I722', 'comet') && !g('I722', ''); }), 'a typed answer forgives capitals, a plural and one slip, and nothing more');
   await d.page.evaluate(() => document.getElementById('tst').remove());
   ok(await d.page.evaluate(() => /^AI From Zero: study summary[\s\S]*Chapters finished: \d+ of \d+/.test(window.VIEWS.studySummary())), 'the study summary is short and readable');
   /* paths and placement */
@@ -2946,9 +2960,22 @@ console.log('\n— tutoring by questions: earned levels, a narrower question, a 
   await ctx.route('https://generativelanguage.googleapis.com/**', async r => {
     const body = JSON.parse(r.request().postData() || '{}'); calls.push(body);
     const last = body.messages[body.messages.length - 1].content;
-    const reply = /quick answer/i.test(body.messages[0].content) ? 'A token is a small piece of text.' : 'What is a token?\nSTATE: {"levels":[5,5,5]}';
+    const reply = /quick answer/i.test(body.messages[0].content) ? 'A token is a small piece of text.' : (say => say(body))(globalThis.__tutor || (() => 'What is a token?\nSTATE: {"last":"right","goal":1,"kind":"teach","told":false,"note":"","levels":[5,5,5]}'));
     r.fulfill({ contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify({ choices: [{ message: { content: reply } }] }) });
   });
+  /* the final test: nothing marked until the end, kept across a reload, a wrong one named, and a pass recorded */
+  const finalTest = async pg => {
+    await boot(pg, '#/practice/exam'); await pg.locator('button:has-text("Start the final test")').click(); await pg.waitForSelector('.finaltest .qcard');
+    const ft = await pg.evaluate(() => { const r = window.STORE.S.ft.run, its = r.ids.map(i => window.ENG.byItem[i]); return { n: its.length, sk: new Set(its.filter(i => !i.also).map(i => i.sk)).size, mix: its.filter(i => i.also).length, judge: its.filter(i => i.type === 'judge').length, conf: document.querySelectorAll('.finaltest .conf').length, all: window.SKILLS.filter(s => (window.ENG.bySkill[s.id] || []).length).length }; });
+    ok(ft.n >= 50 && ft.all >= 47 && ft.sk === ft.all && ft.mix === 6 && !ft.judge && !ft.conf, 'the final test asks one question on every skill and six that mix skills', JSON.stringify(ft));
+    await pg.locator('button:has-text("I do not know this one")').click(); await pg.waitForFunction(() => /^1 \//.test(document.querySelector('.qcount').textContent));
+    ok(await pg.locator('.finaltest .why, .finaltest .verdict').count() === 0, 'and marks nothing on the way');
+    await pg.evaluate(() => { const r = window.STORE.S.ft.run; r.ids.slice(1).forEach(i => { r.ans[i] = window.ENG.byItem[i].ans; const it = window.ENG.byItem[i]; if (it.type === 'num' || it.type === 'text') r.ans[i] = String(it.ans[0]); }); window.STORE.save(); window.STORE.flush(); });
+    await revisit(pg); await pg.locator('button:has-text("See my result")').click(); await pg.waitForSelector('.ftres');
+    const end = await pg.evaluate(() => ({ l: window.STORE.S.ft.last, ok: window.CERT_STATUS(window.STORE.S, window.ROUTE).test.ok, miss: document.querySelectorAll('.ftmiss').length, again: [...document.querySelectorAll('.finaltest button')].some(b => /new test/.test(b.textContent)) }));
+    ok(end.l.right === end.l.of - 1 && end.l.pass && end.ok && end.miss === 1 && !end.again, 'the result counts for the certificate, shows what was missed, and a new test waits a day', JSON.stringify({ r: end.l.right, of: end.l.of, ok: end.ok, miss: end.miss }));
+    await boot(pg, '#/certificate'); await pg.waitForSelector('.certev');
+  };
   await ctx.route('**/*', r => { const u = r.request().url(); return u.startsWith(B) || u.startsWith('https://generativelanguage.googleapis.com') ? r.fallback() : r.abort(); });
   const pg = await ctx.newPage(); const errs = []; pg.on('pageerror', e => errs.push(e.message));
   await pg.goto(B + '/app/#/skills'); await pg.waitForFunction(() => window.STORE && window.ENG);
@@ -2965,12 +2992,27 @@ console.log('\n— tutoring by questions: earned levels, a narrower question, a 
     out.spaced = E.earned(st, id).level; out.why = E.earned(st, id).why; out.raw = E.earned(st, id).raw;
     return out;
   });
+  const strict = await pg.evaluate(() => {
+    const E = window.ENG, id = window.SKILLS[1].id, its = E.bySkill[id], day = 86400000, rd = Date.now, out = {}; let t = rd() - 40 * day; Date.now = () => t;
+    const S = { sk: {}, srs: {}, att: [], cal: [] }, good = i => E.submit(S, i, i.type === 'judge' ? 'x' : i.ans, .95, 1, 3), bad = i => E.submit(S, i, i.type === 'judge' ? 'x' : null, .95, 1, 0);
+    try {
+      const q = its.filter(i => i.type === 'mcq').slice(0, 2); q.forEach(i => { bad(i); t += 5000; good(i); t += 5000; });
+      out.peek = E.earned(S, id).checks; out.cert = window.CERT_SKILLS(S).n;
+      for (let d = 0; d < 9; d++) { t += day; its.forEach(good); }
+      out.top = E.earned(S, id).level; t += day; bad(its[0]); out.slip = E.earned(S, id).level; t += 5000; good(its[0]); out.same = E.earned(S, id).level;
+      t += day; good(its[0]); out.back = E.earned(S, id).level;
+      t += 30 * day; out.month = E.earned(S, id).level; t += 90 * day; out.season = E.earned(S, id).level; t += 900 * day; out.years = E.earned(S, id).level;
+    } finally { Date.now = rd; } return out; });
+  ok(strict.peek === 0 && strict.cert === 0, 'an answer you have just been shown proves nothing, for a level or for the certificate', JSON.stringify(strict));
+  ok(strict.top === 4 && strict.slip === 3 && strict.same === 3 && strict.back === 4, 'missing an old question costs a level at once, and only another day wins it back', JSON.stringify(strict));
+  ok(strict.month < 4 && strict.season < 3 && strict.years === 2, 'and a skill left alone drifts down', JSON.stringify(strict));
   ok(lv.none === 0 && lv.one === 1 && lv.two === 2 && lv.spaced === 3 && lv.raw === 4 && /Authoritative/.test(lv.why || ''), 'a level is earned: held at Aware, Working, then Proficient until the evidence is there', JSON.stringify(lv));
   /* the narrower question */
   await boot(pg, '#/ch/ch13a'); { const a = await pg.$('.lsall'); if (a) { await a.click(); await pg.waitForTimeout(500); } }
   await pg.evaluate(() => window.CHAPTERS.find(c => c.id === 'ch26-replan') || 0);
   const lad = await pg.evaluate(() => { const c = window.CHAPTERS.find(x => x.id === 'ch13a'); const b = (c.story || []).find(x => Array.isArray(x) && x[0] === 'pred' && x[1].id === 'ch26-replan'); return b && b[1].ladder ? b[1].ladder.length : 0; });
-  ok(lad === 1, 'a prediction carries a narrower follow-up question', String(lad));
+  ok(lad >= 2, 'a prediction carries a series of narrower questions', String(lad));
+  ok(await pg.evaluate(() => window.CHAPTERS.every(c => (c.follow || []).length >= 2 || JSON.stringify(c.story).includes('"ladder"'))), 'and every chapter has one');
   await pg.locator('.cp-pred input, .cp-pred textarea').first().fill('replan'); await pg.locator('.cp-pred button.primary').first().click();
   await pg.waitForSelector('.ladder');
   ok(await pg.locator('.ladder button:has-text("Show a strong answer")').isDisabled(), 'the answer waits until you have tried');
@@ -3005,11 +3047,30 @@ console.log('\n— tutoring by questions: earned levels, a narrower question, a 
   ok((calls[0].max_tokens || 0) >= 1000, 'and room to answer in, so a model that thinks first is not cut off', String(calls[0].max_tokens));
   ok(!/STATE:/.test(await pg.locator('.tutor .tmsg.a').first().textContent()), 'the level report is taken off the message and not shown');
   const lvl = await pg.evaluate(() => { const s = window.STORE.S.tutor.ch1; return s.lv.slice(); });
-  ok(lvl.every(v => v <= 1), 'levels rise one step at a time, however much the model claims', JSON.stringify(lvl));
+  ok(lvl.every(v => v === 0), 'no answer yet, so no level, however much the model claims', JSON.stringify(lvl));
   await pg.fill('.tutor textarea', 'A token is a piece of text.'); await pg.click('.tutor button.primary');
   await pg.waitForFunction(() => document.querySelectorAll('.tutor .tmsg').length >= 3, null, { timeout: 10000 });
   ok(await pg.evaluate(() => window.STORE.S.tutor.ch1.msgs.length >= 3), 'the session is kept in your progress, so it follows you to other devices');
   ok(await pg.locator('.tutor pre.tmap').isVisible(), 'a skill map shows where you stand');
+  /* the app keeps the evidence: a generous model cannot give levels away */
+  const say = async t => { const n = await pg.locator('.tutor .tmsg.a').count(); await pg.fill('.tutor textarea', t); await pg.click('.tutor .trow button.primary'); await pg.waitForFunction(n => document.querySelectorAll('.tutor .tmsg.a').length > n, n, { timeout: 10000 }); };
+  const tt = f => pg.evaluate(f => { const s = window.STORE.S.tutor.ch1; return JSON.parse(JSON.stringify(f ? s[f] : s)); }, f || '');
+  await say('I do not know'); await say('pata nahi');
+  ok(await pg.locator('.tchoice button').count() === (await pg.evaluate(() => window.CHAPTERS.find(c => c.id === 'ch1').takeaway.length)) && await pg.locator('.tutor .tmap').isVisible(), 'after three questions the map opens and you choose where to start');
+  { const n = await pg.locator('.tutor .tmsg.a').count(); await pg.locator('.tchoice button').nth(1).click(); await pg.waitForFunction(n => window.STORE.S.tutor.ch1.picked >= 0 && !document.querySelector('.tchoice button') && document.querySelectorAll('.tutor .tmsg.a').length > n, n); }
+  for (let i = 0; i < 9; i++) await say('I don\u2019t know');
+  ok((await tt('lv')).every(v => v === 0), 'a dozen “I do not know” answers leave every level at 0', JSON.stringify(await tt('lv')));
+  globalThis.__tutor = body => { const ins = body.messages[body.messages.length - 1].content, g = /go back without warning to goal (\d)/.exec(ins); return 'Next question?\nSTATE: {"last":"' + (/mixed up/.test(ins) ? 'wrong' : 'right') + '","goal":' + (g ? g[1] : 1) + ',"kind":"why","told":false,"note":"' + (/mixed up/.test(ins) ? 'Thinks a token is a word' : '') + '"}'; };
+  await say('I mixed up tokens and words'); await say('You pay for input and output tokens'); const noted = calls[calls.length - 1].messages[0].content;
+  ok(/Thinks a token is a word/.test(noted) && await pg.locator('.tnotes li').count() === 1, 'a misunderstanding is noted, shown to you and sent with every later question');
+  for (let i = 0; i < 9; i++) await say('A real answer, number ' + i);
+  const grown = await tt('lv'); ok(grown[0] >= 3 && grown[0] < 5, 'right answers raise a level step by step, and never to 5 without a hard case and a clear explanation', JSON.stringify(grown));
+  /* the final check: every question is asked with its instruction, and it ends with a result */
+  let asked = []; globalThis.__tutor = body => { const ins = body.messages[body.messages.length - 1].content; asked.push((/Final check, question (\d+ of \d+)/.exec(ins) || [])[1] || 'end'); return 'Check question?\nSTATE: {"last":"' + (asked.length === 2 ? 'wrong' : 'right') + '","goal":1,"kind":"apply","told":false,"note":""}'; };
+  const goalsN = await pg.evaluate(() => window.CHAPTERS.find(c => c.id === 'ch1').takeaway.length); { const n = await pg.locator('.tutor .tmsg.a').count(); await pg.locator('.tutor button:has-text("Final check")').click(); await pg.waitForFunction(n => document.querySelectorAll('.tutor .tmsg.a').length > n, n); }
+  for (let i = 0; i <= goalsN; i++) await say('My answer ' + i);
+  const fin = await tt('last'); ok(asked.join() === [...Array.from({ length: goalsN + 1 }, (_, i) => (i + 1) + ' of ' + (goalsN + 1)), 'end'].join() && fin.of === goalsN + 1 && fin.right === goalsN && fin.weak.join() === '0' && await pg.locator('.tfinal .pill').count() === 1, 'the final check asks about every goal and one that joins them, then gives a result and what to go back to', JSON.stringify([asked, fin]));
+  globalThis.__tutor = null;
   /* made visible: the tutor's own page and sidebar entry, Today, and a note on every answer */
   await boot(pg, '#/tutor/ch2');
   ok(await pg.locator('.tutorpage select').inputValue() === 'ch2' && await pg.locator('.tutorpage .tutor').count() === 1, 'the AI tutor has its own page, opened on the chapter you pick');
@@ -3060,7 +3121,7 @@ console.log('\n— tutoring by questions: earned levels, a narrower question, a 
   await boot(pg, '#/'); await pg.waitForSelector('.hm-news', { timeout: 8000 });
   ok(await pg.locator('.hm-news li a').count() === 6 && await pg.evaluate(() => { const t = document.querySelector('.hm-news'), f = document.querySelector('.hm-now'); return !!(f.compareDocumentPosition(t) & Node.DOCUMENT_POSITION_FOLLOWING); }), 'Today says what is new, right under the step, with six links into the chapters');
   await pg.locator('.hm-news > summary').click(); await pg.locator('.hm-news a[href="#/new"]').click(); await pg.waitForSelector('.newpage');
-  ok(await pg.locator('.nwlist li').count() === 24 && await pg.locator('.nwlist .nbact a').count() === 72 && await pg.locator('.nwtools .lhcard').count() === 13, 'the What’s new page lists all twenty-four sections, each with three ways to act, and the study tools');
+  ok(await pg.locator('.nwlist li').count() === 24 && await pg.locator('.nwlist .nbact a').count() === 72 && await pg.locator('.nwtools .lhcard').count() === 15, 'the What’s new page lists all twenty-four sections, each with three ways to act, and the study tools');
   ok(await pg.locator('#rail a.railnewpill[href="#/new"]').count() === 1, 'and it is one tap from anywhere, in the sidebar header');
   await boot(pg, '#/'); await pg.waitForSelector('.hm-news'); await pg.locator('.hm-news > summary').click(); await pg.locator('.hm-news button').click();
   ok(await pg.locator('.hm-news').count() === 0 && await pg.evaluate(() => !!window.STORE.S.seen.pm1), '“Got it” puts the banner away for good');
@@ -3097,8 +3158,8 @@ console.log('\n— tutoring by questions: earned levels, a narrower question, a 
   await boot(pg, '#/rewards'); await pg.waitForSelector('.rewards .rwhero');
   { const xp = await pg.evaluate(() => { const R = window.REWARDS, f = R.facts(); return { x: R.xpOf(f).total, b: R.badges(f).length, won: R.badges(f).filter(b => b.won).map(b => b.id) }; });
     ok(xp.x > 0 && xp.won.length >= 1 && !xp.won.includes('cert') && xp.b >= 20, 'XP and badges come from the work done', JSON.stringify(xp)); }
-  ok(await pg.locator('.rwbadge').count() >= 20 && await pg.locator('.rwcert .rwcrow').count() === 4 && await pg.locator('#rail a.railrw[href="#/rewards"]').count() === 1,
-    'the Achievements page shows the level, every badge, the four parts of the certificate, and the sidebar links to it');
+  ok(await pg.locator('.rwbadge').count() >= 20 && await pg.locator('.rwcert .rwcrow').count() === 5 && await pg.locator('#rail a.railrw[href="#/rewards"]').count() === 1,
+    'the Achievements page shows the level, every badge, the five parts of the certificate, and the sidebar links to it');
   await boot(pg, '#/'); await pg.waitForSelector('.hm-facts');
   ok(/Level \d/.test(await pg.locator('#home-p-skills').textContent()) && /Certificate\s*\d+%/.test(await pg.locator('.hm-facts').textContent()), 'Today shows the level and how close the certificate is');
   await boot(pg, '#/certificate'); await pg.waitForSelector('.certsheet.sample');
@@ -3110,7 +3171,8 @@ console.log('\n— tutoring by questions: earned levels, a narrower question, a 
   await pg.fill('[data-k=url]', 'https://localhost/x'); await pg.fill('[data-k=caught]', '94'); await pg.fill('[data-k=alarms]', '6'); await pg.fill('[data-k=cost]', '0.12'); await pg.locator('.certev button').click();
   ok(/starts with https/.test(await pg.locator('.certev [role=status]').textContent()), 'a link nobody else can open is refused');
   await pg.fill('[data-k=url]', 'https://example.github.io/guard'); await pg.locator('.certev button').click(); await pg.waitForFunction(() => document.querySelectorAll('.rwcrow.ok').length === 3);
-  await pg.evaluate(() => { const S = window.STORE.S, by = {}; window.ENG.ITEMS.forEach(i => (by[i.sk] = by[i.sk] || []).push(i.id)); Object.keys(by).forEach(k => by[k].slice(0, 2).forEach(i => S.att.push({ t: Date.now(), i, sk: k, k: 1, c: .7, d: 2 }))); window.STORE.save(); window.STORE.flush(); });
+  await finalTest(pg);
+  await pg.evaluate(() => { const S = window.STORE.S, by = {}; window.ENG.ITEMS.forEach(i => (by[i.sk] = by[i.sk] || []).push(i.id)); Object.keys(by).forEach(k => by[k].slice(0, 2).forEach(i => S.att.push({ t: Date.now() - 90 * 864e5, i, sk: k, k: 1, c: .7, d: 2 }))); window.STORE.save(); window.STORE.flush(); });
   await revisit(pg); await pg.waitForSelector('.certclaim');
   await pg.fill('.certname', 'Asha Rao'); await pg.locator('.certclaim button').click(); await pg.waitForSelector('.certsheet:not(.sample)', { timeout: 8000 });
   ok(await pg.locator('.certsheet svg.qr').count() === 0 && /Not registered yet/.test(await pg.locator('.certsheet').textContent()) && await pg.locator('.certacts a[href*="linkedin"]').count() === 0, 'signed out, it has no ID, no QR code and no LinkedIn button, and says why');

@@ -213,12 +213,12 @@ It is a good portfolio project for a GovTech product manager, for three reasons.
 
 **Definition of done (Week 25):** a public findings document that opens with its headline numbers. It has an honest failure example and the cost per check. It has a three-minute screen-recorded demo. And it has a link anyone can open.
 
-## The finish: exit test, certificate, job search {#finish}
+## The finish: final test, certificate, job search {#finish}
 
 The route ends in Week 28 with three things, in this order.
 
-1. **The exit test.** Thirteen abilities, on the [evidence page](../app/#/evidence#exit-test). You tick each one yourself, so be strict: could you do it in front of a stranger?
-2. **The certificate.** The [certificate page](../app/#/certificate) checks four things: every step on your route, skills you proved by answering questions, the exit test, and the capstone published with its numbers. When you are signed in, it gets an ID and a QR code that an employer can scan. It is an independent certificate, not a degree. Your published work matters more, and the certificate links to it.
+1. **The final test.** One question on every skill, then a few that mix skills, in the [app](../app/#/practice/exam). Nothing is marked until the end, and you need 80%. You can pause it. Then go through the exit list: thirteen abilities, on the [evidence page](../app/#/evidence#exit-test). You tick each one yourself, so be strict.
+2. **The certificate.** The [certificate page](../app/#/certificate) checks five things: every step on your route, skills you proved by answering questions, the final test, the exit list, and the capstone published with its numbers. When you are signed in, it gets an ID and a QR code that an employer can scan. It is an independent certificate, not a degree. Your published work matters more, and the certificate links to it.
 3. **The job search.** Use the role matrix, the case study and the portfolio page from Week 27. Apply to your first door first.
 
 ## Interview preparation

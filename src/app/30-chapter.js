@@ -703,6 +703,7 @@ function renderChapter(c){
       'Three minutes. Then close it.'));
   }
 
+  { const fb=followBlock(c); if(fb) cs.appendChild(fb); }
   if((c.takeaway||[]).length){
     cs.appendChild(h('div',{class:'takeaway'},[
       h('span',{class:'cplbl',text:'You can now'}),

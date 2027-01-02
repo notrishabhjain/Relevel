@@ -324,6 +324,7 @@ function qSlot(id){
       return;
     }
     const card=window.VIEWS.questionCard(it,{inline:true,
+      onAnswered:()=>stuck.remove(),
       onSettled:()=>{updateProgress();refreshCpBars();}});
     slot.appendChild(card);
     /* The way out that is not the close button.
@@ -360,6 +361,32 @@ function qSlot(id){
   return slot;
 }
 
+/* Questions that get smaller: one at a time, each answer after you have tried.
+   What you write is kept in rec.lad, so it is there when you come back. */
+function ladderBox(steps,rec,label){
+  const lad=h('div',{class:'ladder'},[h('span',{class:'lbl',text:label})]);
+  const step=i=>{
+    if(i>=steps.length) return;
+    const q=steps[i], kept=(rec.lad||[])[i];
+    const ta=h('textarea',{rows:2,'aria-label':T('Your answer in a sentence'),placeholder:T('Your answer in a sentence')});
+    const show=h('button',{class:'sm',type:'button',disabled:'true'},T('Show a strong answer'));
+    const open=()=>{ta.disabled=true;show.remove();
+      lad.appendChild(h('div',{class:'why'},[h('p',{html:T(q[1])})]));step(i+1);};
+    ta.addEventListener('input',()=>{show.disabled=ta.value.trim().length<8;});
+    show.addEventListener('click',()=>{rec.lad=rec.lad||[];rec.lad[i]=ta.value.trim();save();open();});
+    lad.append(h('p',{class:'prose cpq',html:T(q[0])}),ta,show);
+    if(kept){ta.value=kept;open();}
+  };
+  step(0);
+  return lad;
+}
+/* the series at the end of a chapter (src/data/follow.js) */
+function followBlock(c){
+  if(!(c.follow||[]).length) return null;
+  const k='follow:'+c.id; if(!S.cp[k]) S.cp[k]={lad:[]};
+  return ladderBox(c.follow,S.cp[k],T('Think it through: two questions, each smaller than the last'));
+}
+
 /* Predict, then look. Writing a number down before you see the answer is what
    turns reading into a measurement of your own intuition — and the gap between
    the two is the thing worth knowing. */
@@ -378,21 +405,7 @@ function cpPredict(o){
       if(o.then)box.appendChild(h('p',{class:'prose cpthen',html:T(o.then)}));
       /* A narrower question, from the reveal. A tutor asks the next, smaller
          question rather than a bigger one; the answer comes after you try. */
-      if(o.ladder&&o.ladder.length){
-        const lad=h('div',{class:'ladder'},[h('span',{class:'lbl',text:T('A narrower question')})]);
-        const step=i=>{
-          if(i>=o.ladder.length) return;
-          const q=o.ladder[i];
-          const ta=h('textarea',{rows:2,placeholder:T('Your answer in a sentence')});
-          const show=h('button',{class:'sm',type:'button',disabled:'true'},T('Show a strong answer'));
-          ta.addEventListener('input',()=>{show.disabled=ta.value.trim().length<8;});
-          show.addEventListener('click',()=>{ta.disabled=true;show.remove();
-            lad.appendChild(h('div',{class:'why'},[h('p',{html:T(q[1])})]));step(i+1);});
-          lad.append(h('p',{class:'prose cpq',html:T(q[0])}),ta,show);
-        };
-        step(0);
-        box.appendChild(lad);
-      }
+      if(o.ladder&&o.ladder.length) box.appendChild(ladderBox(o.ladder,cur,T('A narrower question')));
       box.appendChild(h('button',{class:'sm',onclick:()=>{delete S.cp[o.id];save();draw();refreshCpBars();}},
         T('Guess again')));
       return;

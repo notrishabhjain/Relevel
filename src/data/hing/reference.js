@@ -2518,8 +2518,6 @@ Object.assign(window.HING = window.HING || {}, {
     "Is chapter se bante skills",
   "One sentence is enough":
     "Ek vaakya kaafi hai",
-  "Now read the Why above. If your sentence is missing its reason, that is the gap to close.":
-    "Ab upar ka Why padhiye. Agar aapke vaakya mein kaaran nahi tha, to wahi khaai bharni hai.",
   "Defend it":
     "Bachaav kijiye",
   "Devil’s advocate":
@@ -2606,8 +2604,6 @@ Object.assign(window.HING = window.HING || {}, {
     "Aapka score L",
   ", but a level has to be earned. ":
     " deta, lekin level kamaana padta hai. ",
-  "Answer one question correctly to earn Aware.":
-    "Aware kamaane ke liye ek sawaal sahi kijiye.",
   "Get a second, different question right to earn Working.":
     "Working kamaane ke liye ek doosra, alag sawaal sahi kijiye.",
   "Get a question right that you last saw a day or more ago, to earn Proficient.":
@@ -2842,16 +2838,10 @@ Object.assign(window.HING = window.HING || {}, {
     "Ek samay mein ek sawaal",
   "The AI tutor asks, waits, goes narrower when you are wrong and pushes back when you are right.":
     "AI tutor poochhta hai, intezaar karta hai, galat hone par chhota sawaal poochhta hai aur sahi hone par bhi sawaal uthata hai.",
-  "After some predictions a smaller question follows. After a wrong answer you are asked what made you pick it.":
-    "Kuch predictions ke baad ek chhota sawaal aata hai. Galat jawaab ke baad poochha jaata hai ki aapne use kyon chuna.",
-  "Answer right and at least leaning, and a colleague argues for a wrong option. Defend yours in a sentence.":
-    "Sahi jawaab dijiye aur kam se kam jhukav ke saath, to ek saathi galat option ki baat rakhta hai. Apna jawaab ek vaakya mein bachaiye.",
   "One question a day from an earlier chapter turns up with no warning.":
     "Roz pehle ke kisi chapter ka ek sawaal bina chetavni ke aata hai.",
   "Earned levels":
     "Kamaaye hue level",
-  "A high score is not enough. A level waits for evidence, including a repeat after a gap.":
-    "Ooncha score kaafi nahi hai. Level saboot ka intezaar karta hai, jismein gap ke baad dobara sahi karna bhi shaamil hai.",
   "Skill map and study state":
     "Skill map aur study state",
   "See where you stand by area, or copy a short summary to paste into any AI chat.":
@@ -2862,14 +2852,8 @@ Object.assign(window.HING = window.HING || {}, {
     "Copy nahi ho paaya",
   "See the skill map":
     "Skill map dekhiye",
-  "Now read the Why above. Does your reason match it? The gap between the two is what to work on.":
-    "Ab upar ka Why padhiye. Kya aapka kaaran usse milta hai? Dono ke beech ka fark hi aapko sudhaarna hai.",
-  "Compare with the Why":
-    "Why se milaiye",
   "Think it through":
     "Zara sochiye",
-  "Before you move on: in your own words, what made you pick that option?":
-    "Aage badhne se pehle: apne shabdon mein, aapne woh option kyon chuna?",
   "Label every line: finding or hypothesis":
     "Har line par label lagaiye: finding ya hypothesis",
   "The trouble starts when a summary mixes them. A guess dressed as a finding becomes a roadmap item, and nobody remembers where it came from. So tag each line, and write the evidence beside it: who said it, when, and how many of how many people.":
@@ -3332,16 +3316,8 @@ Object.assign(window.HING = window.HING || {}, {
     "Pehle ke kisi chapter ka ek sawaal bina chetavni ke aata hai. Use Aaj page par hal kijiye.",
   "Go to Today":
     "Aaj par jaaiye",
-  "Answer right and at least leaning, and a colleague argues for a wrong option. Defend yours.":
-    "Sahi jawaab dijiye aur kam se kam jhukav ke saath, to ek saathi galat option ki baat rakhta hai. Apna jawaab bachaiye.",
   "Try a practice question":
     "Ek practice sawaal aazmaiye",
-  "After a wrong answer, say in a sentence why you picked it, then compare with the Why.":
-    "Galat jawaab ke baad ek vaakya mein bataiye ki aapne use kyon chuna, phir Why se milaiye.",
-  "Levels you earn":
-    "Level jo aap kamaate hain",
-  "Every answer tells you if your level moved, or why it is held back.":
-    "Har jawaab batata hai ki aapka level badla ya kyon roka gaya.",
   "See what is new":
     "Naya kya hai dekhiye",
   "Done today. Streak: {n} days.":
@@ -3460,8 +3436,6 @@ Object.assign(window.HING = window.HING || {}, {
     "Kamaaye skill levels",
   "Boss levels won":
     "Jeete boss levels",
-  "Exit test abilities":
-    "Exit test ki kaabiliyatein",
   "Days you started":
     "Din jab aapne shuru kiya",
   "Glossary terms held":
@@ -3546,8 +3520,6 @@ Object.assign(window.HING = window.HING || {}, {
     "sabse lambi streak (din)",
   "Every step on your route":
     "Aapke route ka har kadam",
-  "The final exit test":
-    "Aakhri exit test",
   "First step":
     "Pehla kadam",
   "Tick any step on your route.":
@@ -3606,10 +3578,6 @@ Object.assign(window.HING = window.HING || {}, {
     "Pachaas glossary shabd yaad rakhiye.",
   "Finish the Bharat Privacy Guard capstone.":
     "Bharat Privacy Guard capstone poora kijiye.",
-  "Exit test passed":
-    "Exit test paas",
-  "Tick all thirteen abilities in the exit test.":
-    "Exit test ki saari terah kaabiliyatein tick kijiye.",
   "Earn the professional certificate.":
     "Professional certificate kamaaiye.",
   "Finish every chapter in this part.":
@@ -4066,14 +4034,6 @@ Object.assign(window.HING = window.HING || {}, {
     "Aapka product ship ho chuka hai. Ab woh sawaal aate hain jo client ya ministry aage poochhti hai. Paisa kaun dega? Log ise kaise paayenge aur rukenge? Kaise pata chalega ki yeh kaam karta hai? Aur jis raat yeh bigde, us raat kaun kaam karega? Yeh first pass hai. Lambe builds route ke baad tak ruk sakte hain.",
   "The business side is now in view. First you see how AI gets delivered in government, because that door is open to you. Then this week turns the project into proof for the job. You see what ten postings ask for. You write a case study with your numbers. And you put both on one page.":
     "Business ka hissa ab saamne hai. Pehle aap dekhte hain ki government mein AI kaise deliver hota hai, kyonki woh darwaza aapke liye khula hai. Phir yeh hafta project ko naukri ka saboot banata hai. Aap dekhte hain ki das postings kya maangti hain. Aap apne numbers ke saath case study likhte hain. Aur dono ko ek page par rakhte hain.",
-  "The exit test, and interviews":
-    "Exit test, aur interviews",
-  "The exit test done and your certificate claimed. Practice answers recorded. A timed build recorded. A review of the 28 weeks.":
-    "Exit test ho gaya aur certificate le liya. Practice ke jawaab record kiye. Samay baandhkar kiya build record kiya. 28 hafton ka review.",
-  "The exit test, and your certificate":
-    "Exit test, aur aapka certificate",
-  "Go through the thirteen abilities in the final exit test. Tick only what you could do in front of a stranger. Then open the certificate page. It lists what is still missing, and it issues your certificate when the evidence is there.":
-    "Aakhri exit test ki terah kaabiliyatein dekhiye. Sirf wahi tick kijiye jo aap kisi ajnabi ke saamne kar sakein. Phir certificate page kholiye. Woh batata hai ki kya baaki hai, aur saboot poora hone par certificate jaari karta hai.",
   "Optional: is a language model the right tool?":
     "Vaikalpik: kya language model sahi tool hai?",
   "Right after build or buy: rules, classical machine learning or a language model, decided on evidence.":
@@ -4098,8 +4058,6 @@ Object.assign(window.HING = window.HING || {}, {
     "Apne product ki ek list chuniye aur uski pehli paanch jagahon ko ank dijiye.",
   "A certificate that checks itself":
     "Ek certificate jo khud jaancha ja sakta hai",
-  "It needs skills you proved, the exit test and your published capstone. It carries a QR code that an employer can scan.":
-    "Ise aapki saabit ki hui skills, exit test aur aapka published capstone chahiye. Is par ek QR code hai jise employer scan kar sakta hai.",
   "See the certificate":
     "Certificate dekhiye",
   "Your level, your badges and what is left for each. Points come only from real work.":
@@ -4190,8 +4148,6 @@ Object.assign(window.HING = window.HING || {}, {
     "ID aur QR code paane ke liye sign in kijiye",
   "The {weeks} weeks above already hold the six delivery chapters that employers ask for most. These two are extra. Take each after the week it builds on, or both at the end: about {c} weeks in all.":
     "Upar ke {weeks} hafton mein delivery ke woh chhah chapters pehle se hain jo employers sabse zyaada maangte hain. Yeh do extra hain. Har ek ko us hafte ke baad kijiye jis par yeh tika hai, ya dono ant mein: kul lagbhag {c} hafte.",
-  "This is what you will earn. It unlocks when all four parts below are done.":
-    "Yahi aap kamaayenge. Neeche ke chaaron hisse poore hote hi yeh khul jaata hai.",
   "Two optional delivery chapters":
     "Delivery ke do vaikalpik chapters",
   "Type your name exactly as it should be printed. When you are signed in, the certificate is registered and gets its ID and QR code, so anyone can check it.":
@@ -4202,8 +4158,6 @@ Object.assign(window.HING = window.HING || {}, {
     "Aap sign in nahi hain, isliye is par abhi ID ya QR code nahi hoga.",
   "Your published capstone":
     "Aapka published capstone",
-  "Skills proven: two different questions right in each, and two skills in every area":
-    "Saabit skills: har ek mein do alag sawaal sahi, aur har area mein do skills",
   "The capstone finished and published, with its numbers":
     "Capstone poora aur published, uske numbers ke saath",
   "Link to your findings page":

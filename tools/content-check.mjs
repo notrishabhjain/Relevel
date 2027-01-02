@@ -281,6 +281,10 @@ C.chapters.forEach(c => {
   wantAdd(c.title); wantAdd(c.concept); wantWalk(c.takeaway);
   /* three questions to ask your team (src/data/ask.js) */
   wantWalk(c.ask);
+  /* the smaller questions at the end of a chapter (src/data/follow.js) */
+  wantWalk(c.follow);
+  { const lads = blocksOf(c).filter(b => Array.isArray(b) && b[0] === 'pred' && (b[1].ladder || []).length).map(b => b[1].ladder.length);
+    if (Math.max(0, (c.follow || []).length, ...lads) < 2) fail(`${c.id} has no series of smaller questions (src/data/follow.js)`); }
   /* the capstone renders through the same translator the story does */
   if (c.capstone) { wantAdd(c.capstone.title); wantAdd(c.capstone.brief); wantAdd(c.capstone.where);
     wantWalk(c.capstone.steps); wantWalk(c.capstone.done); }
@@ -618,7 +622,7 @@ if (tumForm.length)
    Hinglish too. Thirty labels and help texts once showed English inside the
    Hinglish view because nothing checked this side. */
 {
-  const UI = ['src/player.js', 'src/answers.js', 'src/rewards.js', 'src/focus.js', 'src/tutor.js', ...APP_FILES, 'src/atlas.js', 'src/play.js', 'src/views.js', 'src/sheets.js', 'src/labs.js', 'src/studio.js', 'src/engine.js', 'src/playground.js', 'src/install.js', 'src/aigp.js'];
+  const UI = ['src/player.js', 'src/answers.js', 'src/rewards.js', 'src/finaltest.js', 'src/focus.js', 'src/tutor.js', ...APP_FILES, 'src/atlas.js', 'src/play.js', 'src/views.js', 'src/sheets.js', 'src/labs.js', 'src/studio.js', 'src/engine.js', 'src/playground.js', 'src/install.js', 'src/aigp.js'];
   const missing = [];
   for (const f of UI) {
     if (!fs.existsSync(path.join(ROOT, f))) continue;
@@ -675,7 +679,7 @@ const unescapeU = s => s.replace(/\\u([0-9a-fA-F]{4})/g,
   (_, h) => String.fromCharCode(parseInt(h, 16)));
 /* views.js wraps T() as TR() and studio.js carries chrome of its own; leaving
    either out reports live translations as dead. */
-const chrome = ['src/player.js', 'src/answers.js', 'src/labs.js', 'src/labs2.js', 'src/tutor.js', 'src/focus.js', 'src/rewards.js', 'src/data/whatsnew.mjs', ...APP_FILES, 'src/atlas.js', 'src/play.js', 'src/views.js', 'src/studio.js', 'src/engine.js', 'src/pyrun.js', 'src/playground.js', 'src/llm.js', 'src/sheets.js', 'src/recorder.js', 'src/aigp.js', 'src/data/route.mjs', 'src/data/thread.mjs', 'plan/data.mjs', 'plan/ship.md']
+const chrome = ['src/player.js', 'src/answers.js', 'src/labs.js', 'src/labs2.js', 'src/tutor.js', 'src/finaltest.js', 'src/focus.js', 'src/rewards.js', 'src/data/whatsnew.mjs', ...APP_FILES, 'src/atlas.js', 'src/play.js', 'src/views.js', 'src/studio.js', 'src/engine.js', 'src/pyrun.js', 'src/playground.js', 'src/llm.js', 'src/sheets.js', 'src/recorder.js', 'src/aigp.js', 'src/data/route.mjs', 'src/data/thread.mjs', 'plan/data.mjs', 'plan/ship.md']
   /* the plan's Markdown writes the route length as {{weeks}}; the build fills it in */
   .map(f => unescapeU(fs.readFileSync(path.join(ROOT, f), 'utf8')).replace(/\{\{weeks\}\}/g, String(ROUTE_WEEKS))).join('');
 const stale = Object.keys(hing).filter(k => !need.has(k) && !chrome.includes(k));
@@ -693,6 +697,9 @@ if (stale.length) {
   const area = id => { const n = +id.slice(1); return (CERT.competencies.find(c => n >= c[2] && n <= c[3]) || [])[0]; };
   for (const s of C.skills) if (area(s.id) !== s.d) fail(`${s.id} is in ${s.d} but the certificate counts it in ${area(s.id)}`);
   if (CERT.exitN !== C.reference.APPENDIX.exit.length) fail(`the certificate asks for ${CERT.exitN} exit abilities; the exit test has ${C.reference.APPENDIX.exit.length}`);
+  for (const s of C.skills) if (!C.items.some(i => i[1] === s.id && ['num', 'text', 'judge'].includes(i[3]))) fail(`${s.id} has no question the learner answers from memory`);
+  for (const i of C.items) for (const x of i[8] || []) if (!skillIds.has(x) || x === i[1]) fail(`mixed question ${i[0]} names a bad extra skill: ${x}`);
+  { const mixed = C.items.filter(i => (i[8] || []).length).length, n = C.skills.length + Math.min(6, mixed); if (mixed < 6 || n < CERT.testN) fail(`the final test has ${n} questions, ${mixed} of them mixed; it needs ${CERT.testN}, with six mixed`); }
   for (const s of C.skills) { const q = C.items.filter(i => i[1] === s.id);
     if (q.length < 4 || !q.some(i => i[2] >= 3)) fail(`${s.id} cannot reach the top level: ${q.length} question(s), ${q.filter(i => i[2] >= 3).length} at analysis level`); }
 }
